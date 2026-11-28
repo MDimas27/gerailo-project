@@ -16,7 +16,7 @@ import {
 import { createSnapToken, verifyMidtransSignature, type SnapEnvironment } from "./lib/midtrans.js";
 import { parserMetricsHandler } from "./routes/admin.js";
 import { exportHandler } from "./routes/export.js";
-import { fetchExportReport } from "./lib/supabase.js";
+import { fetchExportReport, fetchPublicOrder } from "./lib/supabase.js";
 import {
   midtransWebhookHandler,
   snapTokenHandler,
@@ -25,7 +25,30 @@ import {
   smartPasteAiHandler,
   smartPasteHandler,
 } from "./routes/smart-paste.js";
+import { publicOrderHandler } from "./routes/public-order.js";
 import { createLlmCompleter, extractWithAi } from "./services/parser/llm.js";
+
+/** Fallback in-memory (per isolate) bila binding Ratelimit Cloudflare tak tersedia. */
+function ratelimitInMemory(
+  batas: number,
+  periodeMs: number,
+): (kunci: string) => Promise<boolean> {
+  const hitung = new Map<string, { n: number; reset: number }>();
+
+  return async (kunci) => {
+    const sekarang = Date.now();
+    const entri = hitung.get(kunci);
+
+    if (!entri || entri.reset <= sekarang) {
+      hitung.set(kunci, { n: 1, reset: sekarang + periodeMs });
+      return true;
+    }
+
+    entri.n += 1;
+
+    return entri.n <= batas;
+  };
+}
 
 type Env = { Bindings: WorkerEnv };
 
@@ -110,6 +133,18 @@ app.post("/api/payments/midtrans/token", (c) =>
 app.post("/api/webhooks/payments/midtrans", (c) =>
   midtransWebhookHandler(paymentDeps(c.env))(
     c as Parameters<ReturnType<typeof midtransWebhookHandler>>[0],
+  ),
+);
+
+app.get("/api/public/order/:token", (c) =>
+  publicOrderHandler({
+    fetchOrder: (token) => fetchPublicOrder(c.env, token),
+    // rules/00 §13: endpoint publik wajib rate limit — 30 permintaan per
+    // IP+token per menit. Binding Ratelimit Cloudflare dijadwalkan pada
+    // hardening; fallback in-memory per isolate tetap mengurangi paparan.
+    ratelimit: ratelimitInMemory(30, 60_000),
+  })(
+    c as Parameters<ReturnType<typeof publicOrderHandler>>[0],
   ),
 );
 

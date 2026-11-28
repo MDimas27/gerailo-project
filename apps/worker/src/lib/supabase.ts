@@ -403,6 +403,25 @@ const KONFIG_EXPORT: Record<Exclude<JenisExport, "persediaan">, KonfigView> = {
   },
 };
 
+export async function fetchPublicOrder(
+  env: WorkerEnv,
+  token: string,
+): Promise<Record<string, unknown> | null> {
+  // Halaman pembeli publik (M8): dipanggil TANPA JWT buyer — klien anon;
+  // baca data hanya via RPC SECURITY DEFINER `get_public_order` (RLS bypass
+  // terkontrol di dalam RPC, masking PII diuji pgTAP 0017).
+  const klien = klienDasar(env);
+  const { data, error } = await klien.rpc("get_public_order", {
+    p_token: token,
+  });
+
+  if (error) {
+    throw new Error(`PUBLIC_ORDER_GAGAL: ${error.message}`);
+  }
+
+  return (data ?? null) as Record<string, unknown> | null;
+}
+
 export async function fetchExportReport(
   env: WorkerEnv,
   token: string,
