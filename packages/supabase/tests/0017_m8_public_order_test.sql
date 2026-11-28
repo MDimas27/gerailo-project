@@ -8,7 +8,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(28);
+select plan(34);
 
 create temporary table test_ids (
   key text primary key,
@@ -67,7 +67,7 @@ select public.create_product(
   75000,
   0,
   array['sosis m8'],
-  0,
+  10,
   null
 );
 
@@ -87,6 +87,9 @@ select 'order_a', public.create_manual_order(
   array['TRANSFER']::text[],
   now() + interval '3 days'
 );
+
+-- DP parsial hanya memindah status dari DIKONFIRMASI (0005:206-207) → confirm dulu.
+select public.confirm_order((select id from test_ids where key = 'order_a'));
 
 select public.record_payment(
   (select id from test_ids where key = 'order_a'), 'DP', 100000, 'MANUAL'
@@ -247,6 +250,9 @@ select is(
   'G4 token baru tetap menampilkan order yang sama'
 );
 
+set local request.jwt.claims =
+  '{"sub":"27272727-bbbb-bbbb-bbbb-bbbbbbbbbbbb","role":"authenticated"}';
+
 select throws_ok(
   $$
     select public.rotate_share_token(
@@ -257,6 +263,9 @@ select throws_ok(
   'ORDER_TIDAK_DITEMUKAN',
   'G4 rotasi oleh non-owner (usaha B) ditolak guard owner'
 );
+
+set local request.jwt.claims =
+  '{"sub":"17171717-aaaa-aaaa-aaaa-aaaaaaaaaaaa","role":"authenticated"}';
 
 -- --- G6: RLS negatif publik (anon & usaha lain) ---
 set local role anon;
@@ -273,10 +282,11 @@ select is(
   'G6 anon tidak bisa SELECT bank_accounts'
 );
 
-select is(
-  (select count(*)::int from public.orders),
-  0,
-  'G6 anon tidak bisa SELECT orders (bypass token = dilarang)'
+select throws_ok(
+  $$ select count(*)::int from public.orders $$,
+  '42501',
+  null,
+  'G6 anon tidak bisa SELECT orders (REVOKE langsung, lebih kuat dari RLS 0-baris)'
 );
 
 select throws_ok(
@@ -339,6 +349,12 @@ select 'order_cod', public.create_manual_order(
   array['COD']::text[],
   null
 );
+
+-- COD hanya saat DIKIRIM (0005:179): confirm → mark_ready → ship_order → bayar COD
+-- → auto-SELESAI (re-pin 0013).
+select public.confirm_order((select id from test_ids where key = 'order_cod'));
+select public.mark_ready((select id from test_ids where key = 'order_cod'));
+select public.ship_order((select id from test_ids where key = 'order_cod'));
 
 select public.record_payment(
   (select id from test_ids where key = 'order_cod'), 'COD', 75000, 'COD'

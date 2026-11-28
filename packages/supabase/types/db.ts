@@ -83,6 +83,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"bank_accounts": {
+                  Row: {
+                    "aktif": boolean,"atas_nama": string,"bank": string,"business_id": string,"created_at": string,"id": string,"nomor_rekening": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aktif"?: boolean,"atas_nama": string,"bank": string,"business_id": string,"created_at"?: string,"id"?: string,"nomor_rekening": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "aktif"?: boolean,"atas_nama"?: string,"bank"?: string,"business_id"?: string,"created_at"?: string,"id"?: string,"nomor_rekening"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "bank_accounts_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"businesses": {
                   Row: {
                     "created_at": string,"id": string,"jenis": string,"metode_bayar": string,"nama": string,"onboarding_selesai": boolean,"owner_id": string,"pdpr_consent_at": string | null,"plan": string,"updated_at": string
@@ -503,6 +523,26 @@ isOneToOne: false
       referencedColumns: ["product_id","business_id"]
     }
                   ]
+                },"store_profiles": {
+                  Row: {
+                    "alamat_singkat": string | null,"business_id": string,"created_at": string,"katalog_aktif": boolean,"kontak": string | null,"logo_path": string | null,"nama_toko": string,"slug": string | null,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "alamat_singkat"?: string | null,"business_id": string,"created_at"?: string,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko": string,"slug"?: string | null,"updated_at"?: string
+                  }
+                  Update: {
+                    "alamat_singkat"?: string | null,"business_id"?: string,"created_at"?: string,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko"?: string,"slug"?: string | null,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "store_profiles_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -585,6 +625,9 @@ isOneToOne: false
 "_journal_event":
 { Args: { "p_biaya": number,"p_business_id": string,"p_dp": number,"p_hpp": number,"p_kejadian": string,"p_ongkir": number,"p_order_id": string,"p_tanggal": string,"p_total": number }; Returns: string
                            },
+"_mask_telepon":
+{ Args: { "p_telepon": string }; Returns: string
+                           },
 "_order_total":
 { Args: { "p_order_id": string }; Returns: number
                            },
@@ -627,6 +670,9 @@ isOneToOne: false
 "gagal_kirim":
 { Args: { "p_order_id": string }; Returns: undefined
                            },
+"get_public_order":
+{ Args: { "p_token": string }; Returns: Json
+                           },
 "hapus_customer":
 { Args: { "p_customer_id": string }; Returns: undefined
                            },
@@ -659,6 +705,9 @@ isOneToOne: false
                            },
 "record_stock_move":
 { Args: { "p_order_id"?: string,"p_product_id": string,"p_qty": number,"p_reason"?: string,"p_type": string,"p_unit_price"?: number }; Returns: string
+                           },
+"rotate_share_token":
+{ Args: { "p_order_id": string }; Returns: string
                            },
 "set_customer_aktif":
 { Args: { "p_aktif": boolean,"p_customer_id": string }; Returns: undefined
