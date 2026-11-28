@@ -1,4 +1,4 @@
-import { type CreateBusinessInput, parseAliasInput, parseRupiah, productFormSchema, type businessTypes, type paymentMethods } from "@gerailo/shared";
+import { identitasTokoFormSchema, susunIdentitasToko, type CreateBusinessInput, parseAliasInput, parseRupiah, productFormSchema, type businessTypes, type paymentMethods } from "@gerailo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -114,9 +114,90 @@ export function OnboardingPage() {
       }
 
       await queryClient.invalidateQueries({ queryKey: ["products"] });
-      setStep(3);
+      setFormIdentitas((nilai) => ({
+        ...nilai,
+        nama_toko: businesses.data?.[0]?.nama || nilai.nama_toko,
+      }));
+      setStep(2.5);
     } catch (e) {
       setStepError(e instanceof Error ? e.message : "Gagal membuat produk");
+    }
+  };
+
+  // Step 2b (opsional): identitas toko & rekening — dipakai halaman pembeli M8.
+  const [formIdentitas, setFormIdentitas] = useState({
+    nama_toko: "",
+    kontak: "",
+    alamat_singkat: "",
+    bank: "",
+    nomor_rekening: "",
+    atas_nama: "",
+  });
+
+  const onSubmitIdentitas = async (lewat: boolean) => {
+    setStepError(null);
+
+    if (lewat) {
+      setStep(3);
+      return;
+    }
+
+    const parsed = identitasTokoFormSchema.safeParse(formIdentitas);
+
+    if (!parsed.success) {
+      const masalah = parsed.error.issues[0]?.message ?? "";
+      setStepError(
+        masalah && !/Invalid input|Expected/i.test(masalah)
+          ? masalah
+          : "Periksa kembali identitas toko.",
+      );
+      return;
+    }
+
+    const businessId = businesses.data?.[0]?.id;
+
+    if (!businessId) {
+      setStepError("Tidak ada usaha terdaftar");
+      return;
+    }
+
+    const identitas = susunIdentitasToko(parsed.data);
+
+    try {
+      const { error } = await supabase
+        .from("store_profiles")
+        .upsert(
+          {
+            business_id: businessId,
+            nama_toko: identitas.nama_toko,
+            kontak: identitas.kontak,
+            alamat_singkat: identitas.alamat_singkat,
+          },
+          { onConflict: "business_id" },
+        );
+
+      if (error) {
+        setStepError(error.message || "Gagal menyimpan identitas toko");
+        return;
+      }
+
+      if (identitas.rekening) {
+        const { error: errorRek } = await supabase
+          .from("bank_accounts")
+          .insert({ business_id: businessId, ...identitas.rekening });
+
+        if (errorRek) {
+          setStepError(errorRek.message || "Gagal menyimpan rekening");
+          return;
+        }
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ["store-profile"] });
+      setStep(3);
+    } catch (e) {
+      setStepError(
+        e instanceof Error ? e.message : "Gagal menyimpan identitas",
+      );
     }
   };
 
@@ -391,6 +472,140 @@ export function OnboardingPage() {
             className="min-h-12 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink disabled:opacity-60"
           >
             Kembali
+          </button>
+        </form>
+      </main>
+    );
+  }
+
+  if (step === 2.5) {
+    return (
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+            <span>Langkah opsional</span>
+            <span className="text-primary">Identitas toko</span>
+          </div>
+          <div className="h-1.5 overflow-hidden rounded-full bg-border">
+            <div className="h-full w-2/3 rounded-full bg-primary" />
+          </div>
+          <h1 className="text-2xl font-semibold text-ink">
+            Identitas toko &amp; rekening (opsional)
+          </h1>
+          <p className="text-sm text-muted">
+            Dipakai di halaman transaksi pembeli: nama toko tampil di header dan
+            rekening menjadi instruksi pembayaran. Bisa dilewati dan diisi
+            nanti.
+          </p>
+        </div>
+
+        <form
+          className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void onSubmitIdentitas(false);
+          }}
+        >
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            Nama toko
+            <input
+              autoComplete="organization"
+              placeholder="Sama dengan nama usaha"
+              className={fieldClass}
+              value={formIdentitas.nama_toko}
+              onChange={(e) =>
+                setFormIdentitas({ ...formIdentitas, nama_toko: e.target.value })
+              }
+            />
+          </label>
+
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            Kontak / nomor WhatsApp toko (opsional)
+            <input
+              inputMode="tel"
+              placeholder="0812-9999-8888"
+              className={fieldClass}
+              value={formIdentitas.kontak}
+              onChange={(e) =>
+                setFormIdentitas({ ...formIdentitas, kontak: e.target.value })
+              }
+            />
+          </label>
+
+          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            Alamat singkat (opsional)
+            <input
+              placeholder="Jl. Sosis 1, Bekasi"
+              className={fieldClass}
+              value={formIdentitas.alamat_singkat}
+              onChange={(e) =>
+                setFormIdentitas({
+                  ...formIdentitas,
+                  alamat_singkat: e.target.value,
+                })
+              }
+            />
+          </label>
+
+          <div className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            <span>Rekening pembayaran (opsional)</span>
+            <div className="grid grid-cols-2 gap-2">
+              <input
+                placeholder="Nama bank (BCA)"
+                className={fieldClass}
+                value={formIdentitas.bank}
+                onChange={(e) =>
+                  setFormIdentitas({ ...formIdentitas, bank: e.target.value })
+                }
+              />
+              <input
+                inputMode="numeric"
+                placeholder="Nomor rekening"
+                className={fieldClass}
+                value={formIdentitas.nomor_rekening}
+                onChange={(e) =>
+                  setFormIdentitas({
+                    ...formIdentitas,
+                    nomor_rekening: e.target.value,
+                  })
+                }
+              />
+            </div>
+            <input
+              placeholder="Atas nama (a.n.)"
+              className={fieldClass}
+              value={formIdentitas.atas_nama}
+              onChange={(e) =>
+                setFormIdentitas({
+                  ...formIdentitas,
+                  atas_nama: e.target.value,
+                })
+              }
+            />
+          </div>
+
+          {stepError ? (
+            <p
+              role="alert"
+              className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+            >
+              {stepError}
+            </p>
+          ) : null}
+
+          <button
+            type="submit"
+            className="min-h-12 rounded-control bg-primary px-4 text-base font-semibold text-white disabled:opacity-60"
+          >
+            Simpan dan lanjut
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void onSubmitIdentitas(true)}
+            className="min-h-12 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink"
+          >
+            Lewati dulu
           </button>
         </form>
       </main>
