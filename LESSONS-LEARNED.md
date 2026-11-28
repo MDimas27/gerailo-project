@@ -242,6 +242,8 @@ diperbarui.
 
 #73 · 28 Nov 2026 · closing/produksi M6 · M6 SELESAI produksi: deploy `production.yml` run **`46132777400` 4/4** (approval reviewer founder) dari commit `e967b8d` → migrasi `0016` ter-apply → Worker `gerailo-production` version **`80fc7512-9cc2-41d6-bd50-9daec8385b8b`**, bundle `/assets/index-CYTvk6cO.js`, health OK; tag **`m6-production-v1`** → `e967b8d`. Smoke HP produksi `e8c955c3` **8/8 CEK1–CEK8** (stats 375.000/1 = REST, piutang+UMP 0 tidak berubah; hapus tanpa order 204 + FK 409/23503; pelanggan uji dibersihkan via `hapus_customer` 204); evidence `docs/evidence/m6/production/` (PII masked). Rollback target Worker M7 `3b4e9c52-6013-4ef5-bd36-e41c79cbbabb`; `0016` additive-only. · Tindakan: CEK8 = bundle check (selaras CI); angka regulasi baru tetap pgTAP 499/Vitest 165.
 
+#74 · 29 Nov 2026 · m8 · M8 P0 SELESAI STAGING test-first: pgTAP `0017` plan(34) MERAH (`42P01 relation store_profiles/bank_accounts does not exist` + `function public.get_public_order does not exist`; 0001–0016 tetap ok) → migrasi `0017` → kanonik **`Files=17, Tests=533`**; Vitest **202**. Smoke HP `e8c955c3` **PASSED 19 dtk**: 5 tahap status di LINK SAMA (menunggu→DP→lunas→siap→dikirim+resi→selesai), salin rekening, masking `0813-****-5678`, rotasi→404. **Bug penting: BIGINT di dalam jsonb PostgREST = number JSON** (berbeda dari kolom int8 top-level yang jadi string) — parser `.replace()` pada number diam-diam menghasilkan 0 sehingga blok instruksi bayar hilang; fix = `parseRupiah` menerima `string|number` (REVIEW RV-001). Recovery device: Chrome HP background → `/json/list` kosong + tab dibunuh → luncurkan `am start` + `forward` ulang + smoke satu-halaman. Lainnya: anon SELECT `orders` = **42501 REVOKE langsung** (bukan RLS 0-baris — REVOKE lebih kuat); tabel BARU dari Supabase default privileges dapat SELECT anon → policy RLS tetap wajib di-set. · Tindakan: sisa M8 = P1 (`payment_reports` 0018, PDF print, resi link, template WA) + Task 10 Pengaturan identitas; order uji yatim `ORD-20261129-004..006` di-cancel di sesi berikutnya; produksi menunggu ACC/tag.
+
 ## Backlog (ide yang datang, TIDAK dikerjakan di MVP)
 
 - Buyer order portal multi-order per pembeli (P2 — satu link untuk banyak transaksi;
@@ -268,6 +270,8 @@ diperbarui.
   `ORD-20261126-003`; dikecualikan dari uji M7.
 - **Pembersihan `metode_bayar` nilai tunggal warisan:** constraint `text[]` multi-nilai sudah
   benar sejak #24/#50; yang dibersihkan hanya data lama berbentuk string tunggal.
+- **Pembersihan order uji yatim M8** `ORD-20261129-004..006` (DRAFT, staging) — jalankan
+  `cancel_order` sesi berikutnya; order `007` (SELESAI) sengaja dipertahankan sebagai bukti smoke.
 - **Antrean modul pasca-M4:** `M5 → M6 → M7` sesuai `docs/ROADMAP.md:18` (posisi M6 antara
   M5 dan M7); jangan mulai M5 di sesi lama.
 

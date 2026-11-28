@@ -11,13 +11,17 @@
 
 ## Status
 
-Belum ada review — menunggu pengerjaan SPEC.md §3 Task 1 (T1.1).
+Task 1 (M8 P0) selesai staging + smoke HP 28–29 Nov 2026. Review MERGE dilakukan
+atas commit `42697ab..9a00825` — temuan di bawah; laporan lengkap di
+`plans/W4-M8-SMART-TRANSACTION.md`.
 
 ## Daftar Temuan
 
 | ID | Tanggal | Task/Commit | File | Severity | Ringkasan | Status |
 |---|---|---|---|---|---|---|
-| — | — | — | — | — | (kosong) | — |
+| RV-001 | 29 Nov | `9a00825` | `apps/web/src/routes/transaction.tsx` | P2 | **Bug uang: BIGINT di dalam jsonb PostgREST = number JSON** (bukan string seperti kolom int8 top-level); helper parse salah memanggil `.replace()` pada number → diam-diam jadi 0 → blok instruksi bayar tidak tampil. Tertangkap smoke HP, bukan unit test | **DIPERBAIKI** — semua angka jsonb via `parseRupiah` (menerima `string \| number`), tipe hook diperluas; tanpa `Number()` |
+| RV-002 | 29 Nov | sesi smoke | — | P3 | `.env*` (gitignored ✓, tak ter-track) memuat secret plaintext dan pernah di-`cat` ke output sesi — prinsip rules/00 §8: agent tidak boleh echo/menyimpan kunci | **SELESAI** — disiplin dicatat di LESSONS #74; tidak ada secret masuk repo/evidence |
+| RV-003 | 29 Nov | smoke runs gagal | staging DB | P3 | 3 order uji yatim (`ORD-20261129-004`–`006`, DRAFT) tersisa dari run smoke yang gagal sebelum alur penuh | **BACKLOG** — bersihkan via `cancel_order` (bukan hapus) pada sesi berikutnya; order `007` (SELESAI) sengaja dipertahankan sebagai bukti |
 
 ## Template Temuan (salin saat mengisi)
 
