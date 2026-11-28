@@ -16,7 +16,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { usePublicOrder, type PublicOrder } from "@/hooks/use-public-order";
-import { formatRupiah, moneyAdd, moneyMultiply } from "@gerailo/shared";
+import { formatRupiah, moneyAdd, moneyMultiply, parseRupiah } from "@gerailo/shared";
 
 const PATTERN_TOKEN = /^[0-9a-f]{32}$/;
 
@@ -106,7 +106,10 @@ function KontenHalamanBuyer({
   const chip = chipStatusBuyer(status, dpDibayar);
   const timeline = timelineBuyer(status, dpDibayar, sisa).filter((l) => l.aktif);
   const panel = panelPembayaranBuyer(dpDibayar, sisa);
-  const belumBayar = parseAngka(dpDibayar) === 0n && parseAngka(sisa) > 0n;
+  // PERHATIAN: BIGINT di dalam jsonb PostgREST = number JSON (bukan string
+  // seperti kolom int8 top-level) — selalu lewat parseRupiah, dilarang Number().
+  const belumBayar =
+    parseRupiah(dpDibayar) === 0n && parseRupiah(sisa) > 0n;
   const tanggal = formatTanggalBuyer(order.created_at);
   const dalamPengiriman = status === "DIKIRIM" || status === "SELESAI";
 
@@ -198,7 +201,7 @@ function KontenHalamanBuyer({
           <p className="text-sm font-semibold text-danger">
             Pesanan dibatalkan
           </p>
-          {parseAngka(sisa) > 0n && parseAngka(dpDibayar) > 0n ? (
+          {parseRupiah(sisa) > 0n && parseRupiah(dpDibayar) > 0n ? (
             <p className="mt-1 text-xs text-muted">
               Sisa pembayaran {formatRupiah(sisa)} tidak perlu dilunaskan lagi.
               Hubungi toko untuk pengembalian uang muka.
@@ -256,7 +259,7 @@ function KontenHalamanBuyer({
         </Card>
       ) : null}
 
-      {parseAngka(dpDibayar) > 0n ? (
+      {parseRupiah(dpDibayar) > 0n ? (
         <Card className="border-primary/30 bg-primary-soft/50">
           <p className="text-sm font-semibold text-success">
             Pembayaran dikonfirmasi ✓
@@ -424,16 +427,8 @@ function inisial(nama?: string): string {
   return (kata[0]?.[0] ?? "T").toUpperCase() + (kata[1]?.[0] ?? "").toUpperCase();
 }
 
-function parseAngka(nilai: string | undefined): bigint {
-  try {
-    return BigInt((nilai ?? "0").replace(/\./g, "")) || 0n;
-  } catch {
-    return 0n;
-  }
-}
-
 function moneySubItems(
-  pasangan: [string, number][],
+  pasangan: [string | number, number][],
 ): bigint {
   return pasangan.reduce<bigint>(
     (total, [harga, qty]) => moneyAdd(total, moneyMultiply(harga, qty)),

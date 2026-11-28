@@ -9,7 +9,8 @@ const workerUrl = import.meta.env.VITE_WORKER_URL?.replace(/\/$/, "") ?? "";
 export type PublicOrderItem = {
   nama: string;
   qty: number;
-  harga_satuan: string;
+  // BIGINT di dalam jsonb PostgREST = number JSON; kolom int8 = string.
+  harga_satuan: string | number;
 };
 
 export type PublicOrderRekening = {
@@ -24,10 +25,10 @@ export type PublicOrder = {
   status: BuyerOrderStatus;
   created_at?: string;
   metode_bayar?: string[];
-  ongkir?: string;
-  total?: string;
-  dp_dibayar?: string;
-  sisa?: string;
+  ongkir?: string | number;
+  total?: string | number;
+  dp_dibayar?: string | number;
+  sisa?: string | number;
   due_date?: string | null;
   kurir_nama?: string | null;
   nomor_resi?: string | null;
