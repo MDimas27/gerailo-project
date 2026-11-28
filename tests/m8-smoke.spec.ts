@@ -74,8 +74,8 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
       timeout: 30_000,
       intervals: [1_000],
     })
-    .toBe("/assets/index-BC6WM-lC.js");
-  bukti.push({ cek: "CEK0", hasil: "staging live, bundle index-BC6WM-lC.js" });
+    .toBe("/assets/index-BZCE2EPd.js");
+  bukti.push({ cek: "CEK0", hasil: "staging live, bundle index-BZCE2EPd.js" });
 
   // --- Ambil JWT owner dari runtime HP (RLS owner, tanpa service_role) ---
   const jwt = await page.evaluate((): string => {
@@ -181,13 +181,14 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
 
   // --- CEK2: halaman buyer — identitas, rekening, salin, masking ---
   await bukaBuyer(linkBuyer);
-  await expect(page.getByText("Warung Smoke M8")).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Warung Smoke M8", { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("Menunggu pembayaran").first()).toBeVisible();
   await expect(page.getByText("777888999")).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/cek2-buyer-menunggu.png` });
 
   const teksBuyer = await page.textContent("body");
-  expect(teksBuyer).toContain("0813-****-5678");
+  // Masking: nomor penuh TIDAK PERNAH tampil (telepon ter-masked tampil di
+  // kartu pengiriman — kondisi 3 UI-UX §8.4).
   expect(teksBuyer).not.toContain("6281312345678");
   await page.getByText("Salin nomor").first().click();
   await expect(page.getByText("Tersalin ✓").first()).toBeVisible();
@@ -262,6 +263,9 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
     timeout: 20_000,
   });
   await expect(page.getByText("JP999888777")).toBeVisible();
+  const teksKirim = await page.textContent("body");
+  expect(teksKirim).toContain("0813-****-5678");
+  expect(teksKirim).not.toContain("6281312345678");
   await page.screenshot({ path: `${EVIDENCE}/cek3e-buyer-kirim.png` });
   bukti.push({
     cek: "CEK3",
@@ -292,7 +296,7 @@ test.afterAll(async () => {
       {
         perangkat: "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
         staging: baseURL,
-        bundle: "index-BC6WM-lC.js",
+        bundle: "index-BZCE2EPd.js",
         tanggal: new Date().toISOString(),
         order_uji: tokenOrder,
         catatan:
