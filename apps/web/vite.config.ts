@@ -18,6 +18,10 @@ export default defineConfig({
       workbox: {
         globPatterns: ["**/*.{js,css,html,ico,png,svg,webmanifest}"],
         globIgnores: ["icons/icon-*.png", "manifest.webmanifest"],
+        // M8/rules 00 §13: halaman pembeli publik /t/* TIDAK dilayani cache SW
+        // supaya status pesanan selalu terbaru dari server.
+        navigateFallback: "index.html",
+        navigateFallbackDenylist: [/^\/t\//],
       },
       manifest: {
         name: "Gerailo",

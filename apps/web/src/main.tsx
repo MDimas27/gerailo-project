@@ -23,6 +23,7 @@ import { ReportsDailyPage } from "./routes/reports-daily.js";
 import { ReportsPnlPage } from "./routes/reports-pnl.js";
 import { ReportsReceivablesPage } from "./routes/reports-receivables.js";
 import { SharePage } from "./routes/share.js";
+import { TransactionPage } from "./routes/transaction.js";
 import { StockAdjustPage } from "./routes/stock-adjust.js";
 import { StockPage } from "./routes/stock.js";
 import { AuthProvider, RequireAuth } from "./lib/auth.js";
@@ -201,6 +202,11 @@ const router = createBrowserRouter([
         <ReportsReceivablesPage />
       </RequireAuth>
     ),
+  },
+  {
+    // M8: halaman pembeli publik ber-token — TANPA RequireAuth (rules/00 §13).
+    path: "/t/:token",
+    element: <TransactionPage />,
   },
   {
     path: "/privasi",
