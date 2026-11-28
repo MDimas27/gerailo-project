@@ -24,12 +24,13 @@ export function TransactionPage() {
   const params = useParams<{ token: string }>();
   const token = params.token ?? "";
   const queryClient = useQueryClient();
+  // Hook selalu dipanggil (rules react-hooks); token invalid dinonaktifkan
+  // lewat `enabled` di dalam hook, lalu dinilai ulang di bawah.
+  const kueri = usePublicOrder(token);
 
   if (!PATTERN_TOKEN.test(token)) {
     return <HalamanTidakDitemukan />;
   }
-
-  const kueri = usePublicOrder(token);
 
   if (kueri.isLoading) {
     return (
