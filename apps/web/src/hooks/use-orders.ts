@@ -33,6 +33,7 @@ export type OrderPayment = {
 export type OrderRecord = {
   id: string;
   nomor: string;
+  share_token: string;
   status: OrderStatus;
   created_at: string;
   due_date: string | null;
@@ -53,6 +54,7 @@ export type OrderRecord = {
 type RawOrder = {
   id: string;
   nomor: string;
+  share_token: string;
   status: OrderStatus;
   created_at: string;
   due_date: string | null;
@@ -125,6 +127,7 @@ function assemble(
     return {
       id: order.id,
       nomor: order.nomor,
+      share_token: order.share_token,
       status: order.status,
       created_at: order.created_at,
       due_date: order.due_date,
@@ -189,7 +192,7 @@ export function useOrders(
       let orderQuery = supabase
         .from("orders")
         .select(
-          "id,nomor,status,created_at,due_date,customer_id,ongkir,dp,metode_bayar,kurir_nama,nomor_resi",
+          "id,nomor,share_token,status,created_at,due_date,customer_id,ongkir,dp,metode_bayar,kurir_nama,nomor_resi",
         )
         .eq("business_id", businessId)
         .order("created_at", { ascending: false });

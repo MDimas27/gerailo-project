@@ -21,6 +21,7 @@ import { Select } from "@/components/ui/select";
 import {
   useOrders,
   usePaymentProofUrl,
+  type OrderRecord,
   type OrderStatus,
 } from "@/hooks/use-orders";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
@@ -113,6 +114,133 @@ function BuktiPembayaran({ path }: { path: string }) {
 }
 
 type RpcResult = { error: { message: string } | null };
+
+/** M8: kartu share halaman pembeli — lihat/salin/share WA/rotasi token. */
+function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
+  const queryClient = useQueryClient();
+  const [tersalin, setTersalin] = useState(false);
+  const [konfirmasiRotasi, setKonfirmasiRotasi] = useState(false);
+  const [busyRotasi, setBusyRotasi] = useState(false);
+  const [info, setInfo] = useState("");
+
+  const link = `${window.location.origin}/t/${order.share_token}`;
+  const teks = templateShareWa(order);
+
+  async function salin() {
+    try {
+      await navigator.clipboard.writeText(link);
+      setTersalin(true);
+      window.setTimeout(() => setTersalin(false), 2000);
+    } catch {
+      setInfo("Gagal menyalin. Salin manual dari kolom di atas.");
+    }
+  }
+
+  async function rotasi() {
+    setBusyRotasi(true);
+    setInfo("");
+
+    const { error } = await supabase.rpc("rotate_share_token", {
+      p_order_id: order.id,
+    });
+
+    if (error) {
+      setInfo(pesanAksi(error));
+      setBusyRotasi(false);
+      return;
+    }
+
+    await queryClient.invalidateQueries({ queryKey: ["orders"] });
+    setKonfirmasiRotasi(false);
+    setBusyRotasi(false);
+    setInfo("Link baru dibuat — link lama tidak berlaku lagi.");
+  }
+
+  return (
+    <Card className="flex flex-col gap-2 border-primary p-4">
+      <p className="text-sm font-semibold text-ink">Halaman pembeli</p>
+      <p className="break-all rounded-control bg-background p-2 font-mono text-xs text-ink">
+        {link}
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <a href={`/t/${order.share_token}`} target="_blank" rel="noreferrer">
+          <Button variant="secondary" size="sm">
+            Lihat halaman pembeli
+          </Button>
+        </a>
+        <Button variant="secondary" size="sm" onClick={() => void salin()}>
+          {tersalin ? "Tersalin ✓" : "Salin link"}
+        </Button>
+        <a
+          href={`https://api.whatsapp.com/send?text=${encodeURIComponent(teks)}`}
+          target="_blank"
+          rel="noreferrer"
+        >
+          <Button size="sm">Share WhatsApp</Button>
+        </a>
+        {konfirmasiRotasi ? (
+          <>
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={busyRotasi}
+              onClick={() => void rotasi()}
+            >
+              {busyRotasi ? "Merotasi…" : "Yakin — cabut link"}
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              onClick={() => setKonfirmasiRotasi(false)}
+            >
+              Batal
+            </Button>
+          </>
+        ) : (
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={() => setKonfirmasiRotasi(true)}
+          >
+            Rotasi/cabut link
+          </Button>
+        )}
+      </div>
+      <p className="text-xs text-muted">
+        Rotasi membuat link lama mati (404) — kirim link baru ke pembeli.
+      </p>
+      {info ? <p className="text-xs font-medium text-success">{info}</p> : null}
+    </Card>
+  );
+}
+
+/** Template WA per status (docs/MODULES/M8: dibuat/dikonfirmasi/dikirim). */
+function templateShareWa(order: OrderRecord): string {
+  const link = `${window.location.origin}/t/${order.share_token}`;
+
+  switch (order.status) {
+    case "DRAFT":
+      return `Pesanan ${order.nomor} sudah dicatat. Detail: ${link}`;
+    case "DIKONFIRMASI":
+      return order.sudah_dibayar > 0n
+        ? `Pembayaran pesanan ${order.nomor} diterima ✓ Pantau status: ${link}`
+        : `Pesanan ${order.nomor} terkonfirmasi! Rekening & rincian pembayaran: ${link}`;
+    case "DP_DITERIMA":
+      return `Pembayaran pesanan ${order.nomor} diterima ✓ Sisa ${formatRupiah(
+        moneySubtract(order.total, order.sudah_dibayar),
+      )} — pantau status: ${link}`;
+    case "SIAP_DIKIRIM":
+      return `Pesanan ${order.nomor} sedang disiapkan — pantau status: ${link}`;
+    case "DIKIRIM":
+      return `Pesanan ${order.nomor} dikirim${
+        order.kurir_nama ? ` via ${order.kurir_nama}` : ""
+      }${order.nomor_resi ? ` resi ${order.nomor_resi}` : ""}. Pantau di: ${link}`;
+    case "SELESAI":
+      return `Pesanan ${order.nomor} selesai — terima kasih! ${link}`;
+    case "BATAL":
+      return `Pesanan ${order.nomor} dibatalkan. ${link}`;
+  }
+}
 
 export function OrderDetailPage() {
   const { id } = useParams();
@@ -414,6 +542,8 @@ export function OrderDetailPage() {
           </p>
         ) : null}
       </Card>
+
+      {order.share_token ? <KartuBagikanBuyer order={order} /> : null}
 
       <Card className="flex flex-col gap-2 p-4">
         <p className="text-sm font-semibold text-ink">Item pesanan</p>
