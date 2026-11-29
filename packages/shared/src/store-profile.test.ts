@@ -5,6 +5,7 @@ import { describe, expect, it } from "vitest";
 
 import {
   identitasTokoFormSchema,
+  rekeningFormSchema,
   susunIdentitasToko,
 } from "./store-profile.js";
 
@@ -82,5 +83,44 @@ describe("identitasTokoFormSchema", () => {
     });
 
     expect(hasil.success).toBe(false);
+  });
+});
+
+describe("rekeningFormSchema (Pengaturan — tambah rekening baru)", () => {
+  it("rekening lengkap diterima (trim)", () => {
+    const hasil = rekeningFormSchema.safeParse({
+      bank: " BRI ",
+      nomor_rekening: " 0987654321 ",
+      atas_nama: " Warung Sosis A ",
+    });
+
+    expect(hasil.success).toBe(true);
+    if (hasil.success) {
+      expect(hasil.data).toEqual({
+        bank: "BRI",
+        nomor_rekening: "0987654321",
+        atas_nama: "Warung Sosis A",
+      });
+    }
+  });
+
+  it("field kosong ditolak", () => {
+    expect(
+      rekeningFormSchema.safeParse({
+        bank: "",
+        nomor_rekening: "1234567890",
+        atas_nama: "A",
+      }).success,
+    ).toBe(false);
+  });
+
+  it("nomor rekening non-angka ditolak", () => {
+    expect(
+      rekeningFormSchema.safeParse({
+        bank: "BCA",
+        nomor_rekening: "abc-123",
+        atas_nama: "A",
+      }).success,
+    ).toBe(false);
   });
 });

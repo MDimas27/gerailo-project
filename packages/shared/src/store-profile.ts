@@ -44,6 +44,30 @@ export const identitasTokoFormSchema = z
 
 export type IdentitasTokoForm = z.infer<typeof identitasTokoFormSchema>;
 
+/**
+ * Schema tambah rekening baru (Pengaturan M8 — Task 10).
+ * Bank/nomor/atas_nama wajib; nomor hanya angka 4–30 digit (kolom dipakai
+ * tombol "Salin nomor" di halaman pembeli).
+ */
+export const rekeningFormSchema = z.object({
+  bank: z
+    .string()
+    .trim()
+    .min(1, "Nama bank wajib diisi")
+    .max(30, "Nama bank maksimal 30 karakter"),
+  nomor_rekening: z
+    .string()
+    .trim()
+    .regex(/^\d{4,30}$/, "Nomor rekening hanya angka (4–30 digit)"),
+  atas_nama: z
+    .string()
+    .trim()
+    .min(1, "Atas nama wajib diisi")
+    .max(60, "Atas nama maksimal 60 karakter"),
+});
+
+export type RekeningForm = z.infer<typeof rekeningFormSchema>;
+
 /** Bentuk siap-kirim ke Supabase (rekening = null bila dilewati). */
 export function susunIdentitasToko(input: IdentitasTokoForm): {
   nama_toko: string;
