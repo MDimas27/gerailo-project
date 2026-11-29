@@ -90,8 +90,7 @@ function FormIdentitasToko({
       <div className="flex flex-col gap-1">
         <h2 className="text-base font-semibold text-ink">Profil toko</h2>
         <p className="text-xs text-muted">
-          Nama toko tampil di header halaman pembeli. Default: nama usaha
-          {" ("}{namaUsaha}{"})"}.
+          {`Nama toko tampil di header halaman pembeli. Default: nama usaha (${namaUsaha}).`}
         </p>
       </div>
 
