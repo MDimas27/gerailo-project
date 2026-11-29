@@ -1,0 +1,11 @@
+﻿{
+  "perangkat": "e8c955c3 (CDP 9223) — run parsial: Chrome HP diblok WAF/CF ke domain staging di tengah alur",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-37yR0Fr3.js",
+  "tanggal": "2026-11-29",
+  "status": "PARSIAL — CEK3+ tidak selesai di staging; verifikasi penuh 5 CEK ada di produksi: docs/evidence/m8/production/t10-retest-results.json",
+  "hasil": [
+    { "cek": "CEK1", "hasil": "halaman Pengaturan tampil (profil + rekening) di HP" },
+    { "cek": "CEK2", "hasil": "simpan nama toko via UI sukses — screenshot t10-cek2-buyer-nama-baru.png" }
+  ]
+}
