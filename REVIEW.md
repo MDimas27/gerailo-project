@@ -11,13 +11,13 @@
 
 ## Status
 
-Task 1 (M8 P0) **SELESAI PRODUKSI 29 Nov** — tag `m8-production-v1` → `7ab2bd0`,
-Worker Version `f537c26c-f598-48e0-9a87-5db99eef62f1`, bundle `index-DnDryxyt.js`,
-smoke HP produksi PASSED 2×. Task 2 (M8 P1) **SELESAI STAGING 29 Nov** — pgTAP
-`Files=18, Tests=557`, Vitest 210, smoke HP PASSED 14,4 dtk (CI `46229897210` 4/4,
-bundle `index-BeXK4l8B.js`); produksi menunggu deploy berikutnya. Review MERGE atas
-commit `42697ab..d8cafbb`; temuan di bawah; laporan lengkap di
-`plans/W4-M8-SMART-TRANSACTION.md`.
+**M8 selesai kecuali 3 item kecil P1:** Task 1 (P0) produksi (`m8-production-v1`),
+Task 2 (P1 lapor pembayaran) produksi + Task 3 (Pengaturan) produksi
+(`m8-production-v2` → `aac71da`, Worker `397c1279-…`, bundle `index-CWiyMheW.js`;
+smoke produksi P0 18,4 dtk + P1 15,3 dtk + T10 17,0 dtk — desktop mode karena
+WAF/CF menahan IP HP sementara). Sisa backlog M8: PDF print, resi link-tracking,
+template update WA. Review MERGE atas `42697ab..` terkini; temuan RV-001–RV-004
+di bawah; laporan lengkap di `plans/W4-M8-SMART-TRANSACTION.md`.
 
 ## Daftar Temuan
 
@@ -27,6 +27,7 @@ commit `42697ab..d8cafbb`; temuan di bawah; laporan lengkap di
 | RV-002 | 29 Nov | sesi smoke | — | P3 | `.env*` (gitignored ✓, tak ter-track) memuat secret plaintext dan pernah di-`cat` ke output sesi — prinsip rules/00 §8: agent tidak boleh echo/menyimpan kunci | **SELESAI** — disiplin dicatat di LESSONS #74; tidak ada secret masuk repo/evidence |
 | RV-003 | 29 Nov | smoke runs gagal | staging DB | P3 | 3 order uji yatim (`ORD-20261129-004`–`006`, DRAFT) tersisa dari run smoke yang gagal sebelum alur penuh | **BACKLOG** — bersihkan via `cancel_order` (bukan hapus) pada sesi berikutnya; order `007` (SELESAI) sengaja dipertahankan sebagai bukti |
 | RV-004 | 29 Nov | P1 smoke | `apps/worker/src/index.ts` | P2 | **Route POST lapor pembayaran tidak terdaftar di wiring `index.ts`** — hanya ada di `createPublicOrderRoute` (unit test lewat), sementara Worker wiring manual per-handler → staging menjawab 404 polos; tertangkap smoke HP, bukan unit test | **DIPERBAIKI** (`32a912c`) — handler POST diekspor terpisah + `app.post(...)` di `index.ts`; pelajaran: wiring index wajib dites smoke end-to-end |
+| RV-005 | 29 Nov | T10 smoke | `tests/m8-t10-smoke.spec.ts` | P3 | Klik via `getByText` pada teks tombol tidak selalu memicu handler React; sesi HP bisa expired tengah run; Chrome HP sesekali diblok WAF/CF ke domain staging | **DIPERBAIKI** — smoke memakai `getByRole("button")`, salin sesi fresh + mode desktop dua-lingkungan (`SMOKE_DESKTOP`/`SMOKE_SESSION_JSON`); dibuat idempoten |
 
 ## Template Temuan (salin saat mengisi)
 

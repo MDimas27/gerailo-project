@@ -1,17 +1,17 @@
 {
   "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
   "staging": "https://gerailo-production.mdimas-jobs.workers.dev",
-  "bundle": "index-DnDryxyt.js",
-  "tanggal": "2026-11-29T03:04:33.087Z",
+  "bundle": "index-CWiyMheW.js",
+  "tanggal": "2026-11-29T07:04:46.122Z",
   "order_uji": {
-    "order_id": "dc0c6750-f138-4a0a-bfe6-5f3d1a482494",
-    "nomor": "ORD-20261129-002"
+    "order_id": "da6b1bd3-d1b7-4414-8344-6d761c867169",
+    "nomor": "ORD-20261129-004"
   },
   "catatan": "Order uji sengaja dipertahankan sebagai bukti (SELESAI); data uji = Warung Smoke M8 pada usaha owner HP; identitas toko + rekening di-setup via REST RLS-owner (pola UI Task 5b). Masking PII terverifikasi.",
   "hasil": [
     {
       "cek": "CEK0",
-      "hasil": "https://gerailo-production.mdimas-jobs.workers.dev live, bundle index-DnDryxyt.js"
+      "hasil": "https://gerailo-production.mdimas-jobs.workers.dev live, bundle index-CWiyMheW.js"
     },
     {
       "cek": "CEK0b",
@@ -19,7 +19,7 @@
     },
     {
       "cek": "CEK0c",
-      "hasil": "order ORD-20261129-002 dibuat"
+      "hasil": "order ORD-20261129-004 dibuat"
     },
     {
       "cek": "CEK1",

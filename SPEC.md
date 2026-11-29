@@ -127,11 +127,16 @@ landing + trial, backup/restore, Sentry + status page, legal) → DoD Launch 13 
         hilang setelah DITOLAK
   - [ ] Rate limit endpoint POST teruji; smoke HP lapor bayar → konfirmasi seller
 
-### [ ] Task 3 — Halaman Pengaturan: identitas toko & rekening (default sesi berikutnya)
+### [x] Task 3 — Halaman Pengaturan: identitas toko & rekening — SELESAI PRODUKSI 29 Nov
 
-- **Tujuan:** seller mengubah identitas toko (`store_profiles`) dan daftar rekening
-  (`bank_accounts`) yang tampil di instruksi bayar halaman pembeli M8 — melengkapi
-  langkah opsional onboarding (T1.5b) dengan tempat edit permanen.
+- **Dikerjakan:** route `/settings` (Profil toko: nama/kontak/alamat singkat;
+  Rekening: tambah + Nonaktifkan/Aktifkan — `aktif=false`, bukan hapus),
+  `use-store-profile.ts` (RLS owner, tanpa RPC baru), schema `rekeningFormSchema`
+  (RED→HIJAU 8), link "Pengaturan toko" di beranda. Smoke T10 PASSED (desktop,
+  17,0 dtk): nama toko berubah → buyer page ikut di LINK SAMA → rekening
+  nonaktif → fallback "Hubungi toko" → aktifkan kembali + nama dikembalikan.
+  CI `46231377532` + deploy `46234269383` (Worker `397c1279-…`, bundle
+  `index-CWiyMheW.js`); tag `m8-production-v2` → `aac71da`.
 - **Target File:** `apps/web/src/routes/settings.tsx`, `apps/web/src/main.tsx`
   (route `/settings`), `packages/shared/src/store-profile.ts` (schema reuse).
 - **Detail Teknis:** UPDATE langsung via supabase-js dengan RLS owner (pola §C produk,
