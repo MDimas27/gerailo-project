@@ -298,7 +298,7 @@ test.afterAll(async () => {
       {
         perangkat: "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
         staging: baseURL,
-        bundle: "index-BZCE2EPd.js",
+        bundle: bundleHarap,
         tanggal: new Date().toISOString(),
         order_uji: tokenOrder,
         catatan:
