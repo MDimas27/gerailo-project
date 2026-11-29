@@ -49,32 +49,6 @@ async function rpc(nama: string, params: unknown, jwt: string) {
   return await rest("POST", `rpc/${nama}`, jwt, params);
 }
 
-async function rest(
-  metode: string,
-  path: string,
-  jwt: string,
-  body?: unknown,
-): Promise<unknown> {
-  const res = (await fetch(`${supabaseUrl}/rest/v1/${path}`, {
-    method: metode,
-    headers: {
-      apikey: anonKey,
-      Authorization: `Bearer ${jwt}`,
-      "Content-Type": "application/json",
-      ...(body ? { Prefer: "resolution=merge-duplicates,return=representation" } : {}),
-    },
-    body: body ? JSON.stringify(body) : undefined,
-  })) as Response;
-
-  const teks = await res.text();
-
-  if (!res.ok) {
-    throw new Error(`REST ${path} ${res.status}: ${teks}`);
-  }
-
-  return teks.length > 0 ? JSON.parse(teks) : null;
-}
-
 test.beforeAll(async () => {
   if (process.env.SMOKE_DESKTOP) {
     // Mode desktop (HP tak dapat menjangkau lingkungan — WAF/rate CF).
