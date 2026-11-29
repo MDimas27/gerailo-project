@@ -58,8 +58,36 @@ golden test "tanpa jurnal" tetap hijau.
 | 9 | Review MERGE (rules 00–03; hasil di REVIEW.md) → status AGENTS M8 + LESSONS #74 → laporan | docs | `AGENTS.md`, `LESSONS-LEARNED.md`, `REVIEW.md` | [ ] |
 | 10 | **Task sesi berikutnya (default) / opsional bila waktu sisa:** halaman Pengaturan identitas toko & rekening (route `/settings`, edit `store_profiles` + `bank_accounts`, UPDATE langsung RLS owner; bukan profil usaha M1) | UI | `apps/web/src/routes/settings.tsx`, `apps/web/src/main.tsx` | [ ] |
 
-> P1 (payment_reports, `0018`, POST route, form lapor bayar, konfirmasi laporan seller)
-> = task TERPISAH setelah P0 di-ACC founder — tidak dimulai di sesi ini.
+> **Addendum P1 (ACC founder 29 Nov 2026, sesi lanjutan):** P1 masuk sesi ini
+> sebagai Task 2a–2h di bawah — PREP modul tetap valid (satu modul per sesi),
+> gate dilakukan di level addendum (P1 = jalur tulis publik pertama, rules/00 §13).
+
+## Task P1 (addendum, urutan beku — 1 task 1 commit `M8: <task>`)
+
+| # | Task | Jenis | File utama | Selesai |
+|---|---|---|---|---|
+| 2a | Golden test pgTAP **MERAH** `0018_m8_payment_reports_test.sql` (matrix P1 di bawah) | test | `packages/supabase/tests/0018_m8_payment_reports_test.sql` | [ ] |
+| 2b | Migrasi **HIJAU** `0018_m8_payment_reports.sql`: tabel `payment_reports` (status DILAPORKAN/KONFIRMASI/DITOLAK, check jumlah>0, catatan ≤500) + RLS (SELECT owner saja, INSERT/UPDATE TANPA grant — tulis hanya via RPC) + RPC `add_payment_report(p_token,…)` SECURITY DEFINER → DILAPORKAN + `resolve_payment_report(p_report_id, p_status)` guard owner + sekali-putus; `gen types` | migrasi | `packages/supabase/migrations/0018_m8_payment_reports.sql`, `packages/supabase/types/db.ts` | [ ] |
+| 2c | `buyer-status`: langkah 3 "Menunggu konfirmasi" aktif saat ada laporan DILAPORKAN (param `adaLaporan`), hilang saat DITOLAK/KONFIRMASI — **MERAH** (assert baru) → HIJAU | kode | `packages/shared/src/buyer-status.test.ts`, `packages/shared/src/buyer-status.ts` | [ ] |
+| 2d | Worker `POST /api/public/order/:token/payment-report` (rate limit ketat 5/menit, zod jumlah>0 + catatan wajib ≤500, 404 token salah, respons DILAPORKAN) — RED probe → HIJAU | kode | `apps/worker/tests/public-order-route.test.ts`, `apps/worker/src/routes/public-order.ts`, `apps/worker/src/index.ts`, `apps/worker/src/lib/supabase.ts` | [ ] |
+| 2e | UI: form "Laporkan pembayaran" di `/t/:token` (kondisi menunggu/DP, tanpa upload — P2) + kartu "Laporan bayar" + aksi Konfirmasi/Ditolak di `/orders/:id` (uang tetap HANYA via `record_payment`) | UI | `apps/web/src/routes/transaction.tsx`, `apps/web/src/routes/orders-detail.tsx`, `apps/web/src/hooks/use-public-order.ts` | [ ] |
+| 2f | lint+typecheck+test+build hijau → CI 4/4 → deploy staging | ops | — | [ ] |
+| 2g | Smoke HP `e8c955c3`: lapor bayar → "Menunggu konfirmasi" → seller konfirmasi → chip "Pembayaran dikonfirmasi"; test negatif: laporan tidak pernah mengubah uang/status | ops | `docs/evidence/m8/` | [ ] |
+| 2h | Review MERGE → REVIEW.md → AGENTS/LESSONS #76 | docs | — | [ ] |
+
+### Golden test matrix P1 (ditetapkan di addendum, sebelum coding)
+
+| # | Test | Fixture (sumber docs) | Assert | RED proof | File |
+|---|---|---|---|---|---|
+| 10 | `add_payment_report` by token | (API-CONTRACTS §A/§E + rules 00 §13) order A DIKONFIRMASI sisa 65000 + lapor 100000 "sudah transfer" | row payment_reports DILAPORKAN by token; **payments count tetap; journal count tetap; orders.status tetap**; `get_public_order` sisa TIDAK berubah | RED: `function public.add_payment_report does not exist` | `0018_m8_payment_reports_test.sql` |
+| 11 | Token salah | token acak 32-hex | throws `22023 ORDER_TIDAK_DITEMUKAN` | RED sama | sama |
+| 12 | jumlah ≤ 0 / catatan > 500 | 0, −1, repeat('x',501) | `22023 JUMLAH_TIDAK_VALID` / `22023 CATATAN_TERLALU_PANJANG` | RED sama | sama |
+| 13 | `resolve_payment_report` guard | laporan A; usaha B mencoba | `22023 LAPORAN_TIDAK_DITEMUKAN`; status invalid → `22023 STATUS_TIDAK_VALID`; dobel-putus → `22023 LAPORAN_SUDAH_DIPUTUS`; DITOLAK ok (owner A) | RED sama | sama |
+| 14 | RLS publik | anon: SELECT payment_reports → 0 baris (policy none); INSERT langsung → 42501 (tanpa grant); usaha B SELECT → 0 | sesuai | RED: `relation payment_reports does not exist` | sama |
+| 15 | Route Worker | mock RPC | POST valid → 200 DILAPORKAN; token salah → 404; jumlah ≤ 0 / catatan kosong → 400; rate limit → 429; log tanpa token penuh | RED: handler belum ada | `public-order-route.test.ts` |
+| 16 | buyer-status langkah 3 | DILAPORKAN → "Menunggu konfirmasi"; DITOLAK/KONFIRMASI → hilang | timeline param `adaLaporan` | RED: assert baru gagal sebelum param ada | `buyer-status.test.ts` |
+
+Edge dibekukan: laporan berlebihan (200000 vs sisa 65000) = TETAP DILAPORKAN (laporan bukan uang — seller memutuskan); uang tetap HANYA `record_payment`; tanpa upload file (P2).
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN, bukan saat coding)
 

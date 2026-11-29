@@ -105,7 +105,7 @@ landing + trial, backup/restore, Sentry + status page, legal) → DoD Launch 13 
   - [ ] Evidence + provenance deploy (CI run, bundle hash, Worker Version ID) di
         `docs/evidence/m8/`
 
-### [ ] Task 2 — M8 P1: Lapor Pembayaran Buyer (setelah Task 1 ACC terpisah)
+### [~] Task 2 — M8 P1: Lapor Pembayaran Buyer (ACC addendum 29 Nov — eksekusi dimulai)
 
 - **Tujuan:** buyer melaporkan pembayaran di halaman yang sama → status
   "Menunggu konfirmasi"; seller konfirmasi via `record_payment` (uang tetap hanya
@@ -116,8 +116,10 @@ landing + trial, backup/restore, Sentry + status page, legal) → DoD Launch 13 
   `apps/web/src/routes/orders-detail.tsx` (konfirmasi laporan).
 - **Detail Teknis:** tabel `payment_reports` (status DILAPORKAN/KONFIRMASI/DITOLAK);
   RPC `add_payment_report(p_token, ...)` SECURITY DEFINER by token;
-  `resolve_payment_report(p_report_id, p_status)` guard owner; laporan TIDAK PERNAH
-  menulis `payments`/jurnal/`orders.status` — test negatif wajib; rate limit ketat.
+  `resolve_payment_report(p_report_id, p_status)` guard owner + sekali-putus;
+  laporan TIDAK PERNAH menulis `payments`/jurnal/`orders.status` — test negatif
+  wajib; rate limit ketat (5/menit). Matrix lengkap + RED proof:
+  `plans/W4-M8-SMART-TRANSACTION.md` §Task P1 (addendum ACC 29 Nov).
 - **Acceptance Criteria:**
   - [ ] pgTAP `0018` MERAH → HIJAU; test negatif "add_payment_report tidak menulis
         payments/jurnal/orders.status" hijau
