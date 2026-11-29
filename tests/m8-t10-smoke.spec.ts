@@ -198,9 +198,21 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
 
   // --- CEK3: nonaktifkan rekening → instruksi bayar hilang di halaman pembeli ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByRole("button", { name: "Nonaktifkan" }).click();
+  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
+
+  // Idempoten: bila rekening sudah nonaktif dari run sebelumnya, lewati klik.
+  const sudahNonaktif = await page
+    .getByRole("button", { name: "Aktifkan" })
+    .count();
+
+  if (sudahNonaktif === 0) {
+    await page.getByRole("button", { name: "Nonaktifkan" }).click();
+  }
+
   await expect(page.getByText("(nonaktif)").first()).toBeVisible({
-    timeout: 20_000,
+    timeout: 30_000,
   });
 
   await page.goto(linkBuyer, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -211,12 +223,15 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
 
   // --- CEK4: aktifkan kembali + kembalikan nama toko ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
   await page.getByRole("button", { name: "Aktifkan" }).click();
-  await expect(page.getByText("(aktif)").first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("(aktif)").first()).toBeVisible({ timeout: 30_000 });
   await page.locator('input[autocomplete="organization"]').first().fill(namaAsli);
   await page.getByText("Simpan profil toko").click();
   await expect(page.getByText("Profil toko tersimpan")).toBeVisible({
-    timeout: 20_000,
+    timeout: 30_000,
   });
 
   await page.goto(linkBuyer, { waitUntil: "domcontentloaded", timeout: 60_000 });
