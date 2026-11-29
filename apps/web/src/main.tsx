@@ -23,6 +23,7 @@ import { ReportsDailyPage } from "./routes/reports-daily.js";
 import { ReportsPnlPage } from "./routes/reports-pnl.js";
 import { ReportsReceivablesPage } from "./routes/reports-receivables.js";
 import { SharePage } from "./routes/share.js";
+import { SettingsPage } from "./routes/settings.js";
 import { TransactionPage } from "./routes/transaction.js";
 import { StockAdjustPage } from "./routes/stock-adjust.js";
 import { StockPage } from "./routes/stock.js";
@@ -200,6 +201,15 @@ const router = createBrowserRouter([
     element: (
       <RequireAuth>
         <ReportsReceivablesPage />
+      </RequireAuth>
+    ),
+  },
+  {
+    // M8 Task 10: pengaturan identitas toko & rekening halaman pembeli.
+    path: "/settings",
+    element: (
+      <RequireAuth>
+        <SettingsPage />
       </RequireAuth>
     ),
   },

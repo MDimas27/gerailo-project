@@ -183,6 +183,12 @@ export function HomePage() {
           >
             Catat stok &amp; HPP
           </Link>
+          <Link
+            className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-ink"
+            to="/settings"
+          >
+            Pengaturan toko
+          </Link>
         </div>
       </section>
 
