@@ -77,7 +77,7 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
     id: string;
     nama: string;
   }[];
-  const businessId = usaha[0]!.id;
+  void usaha;
   const namaAsli = "Warung Smoke M8";
   const namaBaru = "Warung Smoke M8 Edit";
 

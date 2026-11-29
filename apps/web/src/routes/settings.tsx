@@ -48,7 +48,6 @@ export function SettingsPage() {
       ) : (
         <>
           <FormIdentitasToko
-            businessId={business?.id ?? ""}
             namaUsaha={business?.nama ?? ""}
             profil={profil.data.profil}
           />
@@ -68,11 +67,9 @@ export function SettingsPage() {
 }
 
 function FormIdentitasToko({
-  businessId,
   namaUsaha,
   profil,
 }: {
-  businessId: string;
   namaUsaha: string;
   profil: { nama_toko: string; kontak: string | null; alamat_singkat: string | null } | null;
 }) {
@@ -176,7 +173,6 @@ function FormIdentitasToko({
       >
         {simpan.isPending ? "Menyimpan…" : "Simpan profil toko"}
       </Button>
-      {businessId ? null : null}
     </Card>
   );
 }
