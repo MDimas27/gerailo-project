@@ -65,6 +65,9 @@ test.beforeAll(async () => {
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
     });
+    await context.grantPermissions(["clipboard-write", "clipboard-read"], {
+      origin: baseURL,
+    });
     page = await context.newPage();
     if (process.env.SMOKE_SESSION_JSON) {
       const sesi = process.env.SMOKE_SESSION_JSON;

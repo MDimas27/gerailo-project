@@ -17,6 +17,37 @@ test.setTimeout(600_000);
 let browser: Browser;
 let page: Page;
 const bukti: { cek: string; hasil: string }[] = [];
+const tokenOrder: Record<string, string> = {};
+
+async function rest(
+  metode: string,
+  path: string,
+  jwt: string,
+  body?: unknown,
+): Promise<unknown> {
+  const res = (await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    method: metode,
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${jwt}`,
+      "Content-Type": "application/json",
+      ...(body ? { Prefer: "resolution=merge-duplicates,return=representation" } : {}),
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  })) as Response;
+
+  const teks = await res.text();
+
+  if (!res.ok) {
+    throw new Error(`REST ${path} ${res.status}: ${teks}`);
+  }
+
+  return teks.length > 0 ? JSON.parse(teks) : null;
+}
+
+async function rpc(nama: string, params: unknown, jwt: string) {
+  return await rest("POST", `rpc/${nama}`, jwt, params);
+}
 
 async function rest(
   metode: string,
@@ -117,15 +148,55 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
   const namaAsli = "Warung Smoke M8";
   const namaBaru = "Warung Smoke M8 Edit";
 
-  // Order uji terbaru untuk halaman pembeli (dibuat smoke P0, SELESAI — token valid)
-  const order = (
-    (await rest(
-      "GET",
-      "orders?order=created_at.desc&limit=1&select=nomor,share_token,status",
+  // Order uji khusus (DRAFT, belum bayar) — instruksi bayar harus tampil
+  const produkAda = (await rest(
+    "GET",
+    `products?business_id=eq.${businessId}&select=id,nama&nama=eq.Sosis Smoke M8`,
+    jwt,
+  )) as { id: string }[];
+  let productId = produkAda[0]?.id ?? null;
+
+  if (!productId) {
+    productId = (await rpc(
+      "create_product",
+      {
+        p_business_id: businessId,
+        p_nama: "Sosis Smoke M8",
+        p_harga_jual: "75000",
+        p_stok_min: "0",
+        p_aliases: ["sosis smoke m8"],
+        p_stok_awal: "10",
+        p_harga_beli: null,
+      },
       jwt,
-    )) as { nomor: string; share_token: string; status: string }[]
+    )) as string;
+  }
+
+  const orderId = (await rpc(
+    "create_manual_order",
+    {
+      p_items: [{ product_id: productId, qty: 1, harga_satuan: "75000" }],
+      p_ongkir: "0",
+      p_dp: "100000",
+      p_nama: "Uji Pengaturan",
+      p_telepon: "0815-1111-9999",
+      p_alamat: null,
+      p_catatan: null,
+      p_metode_bayar: ["TRANSFER"],
+      p_due_date: null,
+    },
+    jwt,
+  )) as string;
+  tokenOrder.order_id = orderId;
+
+  const orderInfo = (
+    (await rest("GET", `orders?id=eq.${orderId}&select=nomor,share_token`, jwt)) as {
+      nomor: string;
+      share_token: string;
+    }[]
   )[0]!;
-  const linkBuyer = `${baseURL}/t/${order.share_token}`;
+  const linkBuyer = `${baseURL}/t/${orderInfo.share_token}`;
+  tokenOrder.nomor = orderInfo.nomor;
 
   // --- CEK1: buka /settings → form profil + rekening ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
@@ -180,6 +251,18 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
   });
   await expect(page.getByText("777888999")).toBeVisible();
   bukti.push({ cek: "CEK4", hasil: "rekening aktif kembali + nama toko dikembalikan" });
+
+  // --- Rapikan: order uji dibatalkan (pra-kirim) ---
+  await rpc("cancel_order", { p_order_id: orderId }, jwt);
+  const statusAkhir = ((await rest(
+    "GET",
+    `orders?id=eq.${orderId}&select=status`,
+    jwt,
+  )) as { status: string }[])[0]!.status;
+
+  expect(statusAkhir).toBe("BATAL");
+  tokenOrder.status = statusAkhir;
+  bukti.push({ cek: "CEK5", hasil: "order uji di-cancel (BATAL) — lingkungan bersih" });
 });
 
 test.afterAll(async () => {
