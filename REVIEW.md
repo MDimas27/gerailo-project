@@ -11,9 +11,11 @@
 
 ## Status
 
-Task 1 (M8 P0) selesai staging + smoke HP 28–29 Nov 2026. Review MERGE dilakukan
-atas commit `42697ab..9a00825` — temuan di bawah; laporan lengkap di
-`plans/W4-M8-SMART-TRANSACTION.md`.
+Task 1 (M8 P0) **SELESAI PRODUKSI 29 Nov** — tag `m8-production-v1` → `7ab2bd0`,
+Worker Version `f537c26c-f598-48e0-9a87-5db99eef62f1`, bundle `index-DnDryxyt.js`,
+smoke HP produksi PASSED 2×. Review MERGE atas commit `42697ab..7ab2bd0`; temuan
+di bawah; laporan lengkap di `plans/W4-M8-SMART-TRANSACTION.md`. Lanjutan: Task 2
+(M8 P1 `payment_reports`) atau Task 3 (Pengaturan identitas).
 
 ## Daftar Temuan
 

@@ -53,7 +53,7 @@ landing + trial, backup/restore, Sentry + status page, legal) → DoD Launch 13 
 > Kontrak sesi = `plans/W4-M8-SMART-TRANSACTION.md` (GATE PLAN: MENUNGGU ACC).
 > Golden test MERAH dulu → implement → HIJAU → bukti RED probe per guard.
 
-### [ ] Task 1 — M8 P0: Halaman Transaksi Pembeli ber-Token (`/t/:token`)
+### [x] Task 1 — M8 P0: Halaman Transaksi Pembeli ber-Token (`/t/:token`) — SELESAI PRODUKSI 29 Nov
 
 - **Tujuan:** setiap order punya halaman publik ber-token yang dibagikan via WhatsApp;
   buyer melihat detail + instruksi bayar + status yang selalu diperbarui di LINK YANG
@@ -153,5 +153,8 @@ landing + trial, backup/restore, Sentry + status page, legal) → DoD Launch 13 
 
 ## 5. Catatan Review (`REVIEW.md` Reference)
 
-- Status: Menunggu pengerjaan Task 1 (T1.1). Hasil review Developer dicatat di
-  `REVIEW.md` (ID temuan `RV-###`); temuan berdampak masuk kembali ke §3 sebagai task.
+- Status: **Task 1 (M8 P0) SELESAI PRODUKSI** — tag `m8-production-v1` → `7ab2bd0`
+  (Worker `f537c26c-…`, bundle `index-DnDryxyt.js`, smoke HP produksi PASSED 2×).
+  Lanjutan terjadwal: Task 2 (M8 P1) / Task 3 (Pengaturan). Hasil review Developer
+  dicatat di `REVIEW.md` (ID temuan `RV-###`); temuan berdampak masuk kembali ke
+  §3 sebagai task.
