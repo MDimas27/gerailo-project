@@ -88,22 +88,27 @@ export function chipStatusBuyer(
 
 /**
  * Timeline 9 langkah (UI-UX §8.3) — `aktif` = langkah sudah/sedang berjalan.
- * Langkah 3 "Menunggu konfirmasi" aktif nanti (P1) saat ada laporan bayar buyer.
+ * `adaLaporan` (P1): buyer melaporkan pembayaran → langkah 3 "Menunggu
+ * konfirmasi" aktif (langsung 2 hilang) sampai seller memutuskan / uang
+ * terkonfirmasi via record_payment.
  */
 export function timelineBuyer(
   status: BuyerOrderStatus,
   dpDibayar: string | bigint | number,
   sisa: string | bigint | number,
+  adaLaporan = false,
 ): LangkahBuyer[] {
   const dibayar = parseRupiah(dpDibayar);
   const sisanya = parseRupiah(sisa);
   const sudahBayar = dibayar > 0n;
   const lunas = sisanya <= 0n;
+  const menungguBayar =
+    status === "DRAFT" || (status === "DIKONFIRMASI" && !sudahBayar);
 
   const aktif: boolean[] = [
     true, // 1 Pesanan dibuat — selalu
-    status === "DRAFT" || (status === "DIKONFIRMASI" && !sudahBayar),
-    false, // 3 Menunggu konfirmasi — P1 (payment_reports)
+    menungguBayar && !adaLaporan,
+    adaLaporan && !sudahBayar && status !== "BATAL" && status !== "SELESAI",
     sudahBayar, // 4 Pembayaran dikonfirmasi — HANYA record_payment
     sudahBayar &&
       (status === "DIKONFIRMASI" ||

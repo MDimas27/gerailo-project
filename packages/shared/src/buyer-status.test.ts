@@ -93,6 +93,25 @@ describe("timelineBuyer (9 langkah UI-UX §8.3, TURUNAN dari status + payments)"
     expect(aktifLangkah(timelineBuyer("BATAL", "0", "165000"))).toEqual([1, 9]);
   });
 
+  // --- P1: laporan bayar buyer (payment_reports DILAPORKAN) ---
+  it("laporan DILAPORKAN → langkah 3 Menunggu konfirmasi (langkah 2 hilang)", () => {
+    expect(
+      aktifLangkah(timelineBuyer("DIKONFIRMASI", "0", "165000", true)),
+    ).toEqual([1, 3]);
+  });
+
+  it("laporan hilang setelah pembayaran terkonfirmasi (record_payment)", () => {
+    expect(
+      aktifLangkah(timelineBuyer("DP_DITERIMA", "100000", "65000", true)),
+    ).toEqual([1, 4, 5]);
+  });
+
+  it("laporan DITOLAK → kembali ke Menunggu pembayaran (langkah 2)", () => {
+    expect(
+      aktifLangkah(timelineBuyer("DIKONFIRMASI", "0", "165000", false)),
+    ).toEqual([1, 2]);
+  });
+
   it("total 9 langkah dengan label eksplisit", () => {
     const langkah = timelineBuyer("DIKIRIM", "165000", "0");
 
