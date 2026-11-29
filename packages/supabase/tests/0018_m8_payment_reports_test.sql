@@ -7,7 +7,7 @@ begin;
 
 create extension if not exists pgtap with schema extensions;
 
-select plan(26);
+select plan(24);
 
 create temporary table test_ids (
   key text primary key,
@@ -74,7 +74,6 @@ insert into test_ids (key, id)
 select 'lapor_1', public.add_payment_report(
   (select token from test_tokens where key = 'token_a'),
   100000,
-  null,
   'Sudah transfer ya kak, mohon dicek.'
 );
 
@@ -132,7 +131,7 @@ select is(
 -- --- G2: token salah → ORDER_TIDAK_DITEMUKAN ---
 select throws_ok(
   $$ select public.add_payment_report(
-    'deadbeefdeadbeefdeadbeefdeadbeef', 100000, null, 'tes'
+    'deadbeefdeadbeefdeadbeefdeadbeef', 100000, 'tes'
   ) $$,
   '22023',
   'ORDER_TIDAK_DITEMUKAN',
@@ -142,7 +141,7 @@ select throws_ok(
 -- --- G12: jumlah ≤ 0 & catatan > 500 ---
 select throws_ok(
   $$ select public.add_payment_report(
-    (select token from test_tokens where key = 'token_a'), 0, null, 'nol'
+    (select token from test_tokens where key = 'token_a'), 0, 'nol'
   ) $$,
   '22023',
   'JUMLAH_TIDAK_VALID',
@@ -151,7 +150,7 @@ select throws_ok(
 
 select throws_ok(
   $$ select public.add_payment_report(
-    (select token from test_tokens where key = 'token_a'), -1000, null, 'minus'
+    (select token from test_tokens where key = 'token_a'), -1000, 'minus'
   ) $$,
   '22023',
   'JUMLAH_TIDAK_VALID',
@@ -162,7 +161,6 @@ select throws_ok(
   $$ select public.add_payment_report(
     (select token from test_tokens where key = 'token_a'),
     50000,
-    null,
     repeat('x', 501)
   ) $$,
   '22023',
@@ -175,7 +173,6 @@ insert into test_ids (key, id)
 select 'lapor_besar', public.add_payment_report(
   (select token from test_tokens where key = 'token_a'),
   200000,
-  null,
   'Transfer lebih dulu, sisa dianggap pelunasan.'
 );
 
@@ -246,19 +243,19 @@ select throws_ok(
   'G13 laporan yang sudah diputus tidak bisa diputus lagi'
 );
 
-select is(
-  public.get_public_order(
-    (select token from test_tokens where key = 'token_a')
-  )->>'laporan_pending',
-  'false',
-  'G13 laporan_pending false setelah diputus (menunggu konfirmasi hilang)'
-);
-
 select lives_ok(
   $$ select public.resolve_payment_report(
     (select id from test_ids where key = 'lapor_besar'), 'DITOLAK'
   ) $$,
   'G13 laporan kedua ditolak owner'
+);
+
+select is(
+  public.get_public_order(
+    (select token from test_tokens where key = 'token_a')
+  )->>'laporan_pending',
+  'false',
+  'G13 laporan_pending false setelah SEMUA laporan diputus'
 );
 
 -- --- G14: RLS publik — laporan hanya terlihat owner, tulis hanya via RPC ---

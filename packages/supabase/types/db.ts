@@ -381,6 +381,38 @@ isOneToOne: false
       referencedColumns: ["order_id","business_id"]
     }
                   ]
+                },"payment_reports": {
+                  Row: {
+                    "business_id": string,"catatan": string,"created_at": string,"id": string,"jumlah": number,"order_id": string,"status": string,"tanggal": string,"updated_at": string,"url_bukti": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "business_id": string,"catatan": string,"created_at"?: string,"id"?: string,"jumlah": number,"order_id": string,"status"?: string,"tanggal"?: string,"updated_at"?: string,"url_bukti"?: string | null
+                  }
+                  Update: {
+                    "business_id"?: string,"catatan"?: string,"created_at"?: string,"id"?: string,"jumlah"?: number,"order_id"?: string,"status"?: string,"tanggal"?: string,"updated_at"?: string,"url_bukti"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_reports_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "payment_reports_order_fkey"
+      columns: ["order_id","business_id"]
+isOneToOne: false
+      referencedRelation: "orders"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "payment_reports_order_fkey"
+      columns: ["order_id","business_id"]
+isOneToOne: false
+      referencedRelation: "v_piutang_ump"
+      referencedColumns: ["order_id","business_id"]
+    }
+                  ]
                 },"payments": {
                   Row: {
                     "bukti_path": string | null,"business_id": string,"catatan": string | null,"created_at": string,"id": string,"jenis": string,"jumlah": number,"kanal": string,"order_id": string,"updated_at": string
@@ -640,6 +672,9 @@ isOneToOne: false
 "_reverse_journal":
 { Args: { "p_entry_id": string }; Returns: string
                            },
+"add_payment_report":
+{ Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
+                           },
 "apply_payment_event":
 { Args: { "p_event_id": string,"p_fraud_status"?: string,"p_gross_amount": number,"p_provider_order_id": string,"p_status_code": string,"p_transaction_status": string }; Returns: string
                            },
@@ -705,6 +740,9 @@ isOneToOne: false
                            },
 "record_stock_move":
 { Args: { "p_order_id"?: string,"p_product_id": string,"p_qty": number,"p_reason"?: string,"p_type": string,"p_unit_price"?: number }; Returns: string
+                           },
+"resolve_payment_report":
+{ Args: { "p_report_id": string,"p_status": string }; Returns: undefined
                            },
 "rotate_share_token":
 { Args: { "p_order_id": string }; Returns: string
