@@ -51,15 +51,49 @@ async function rpc(nama: string, params: unknown, jwt: string) {
 }
 
 test.beforeAll(async () => {
-  browser = await chromium.connectOverCDP(cdpURL);
-  const context = browser.contexts()[0] ?? (await browser.newContext());
-  page = await context.newPage();
-  await page.setViewportSize({ width: 390, height: 844 });
+  if (process.env.SMOKE_DESKTOP) {
+    browser = await chromium.launch();
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    page = await context.newPage();
+    if (process.env.SMOKE_SESSION_JSON) {
+      const sesi = process.env.SMOKE_SESSION_JSON;
+      const ref = supabaseUrl
+        ? new URL(supabaseUrl).hostname.split(".")[0]
+        : "gerailo";
+      await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.evaluate(
+        ({ key, value }) => {
+          localStorage.setItem(key, value);
+        },
+        { key: `sb-${ref}-auth-token`, value: sesi },
+      );
+      await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    }
+  } else {
+    browser = await chromium.connectOverCDP(cdpURL);
+    const context = browser.contexts()[0] ?? (await browser.newContext());
+    page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
 test("M8 P1 smoke: lapor bayar → menunggu → seller putuskan → uang via record_payment", async () => {
   // --- CEK0: bundle terbaru ter-load di HP ---
+  await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // #40/#47: SW lama menyajikan bundle lama — unregister + clear cache dulu.
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) {
+        await r.unregister();
+      }
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
   await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect
     .poll(() => page.locator("script[src*='index-']").first().getAttribute("src"), {

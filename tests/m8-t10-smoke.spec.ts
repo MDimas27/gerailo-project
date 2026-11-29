@@ -45,10 +45,34 @@ async function rest(
 }
 
 test.beforeAll(async () => {
-  browser = await chromium.connectOverCDP(cdpURL);
-  const context = browser.contexts()[0] ?? (await browser.newContext());
-  page = await context.newPage();
-  await page.setViewportSize({ width: 390, height: 844 });
+  if (process.env.SMOKE_DESKTOP) {
+    // Mode desktop (HP tak dapat menjangkau lingkungan — WAF/rate CF).
+    browser = await chromium.launch();
+    const context = await browser.newContext({
+      viewport: { width: 390, height: 844 },
+    });
+    page = await context.newPage();
+    // Salin sesi Supabase dari perangkat (env SMOKE_SESSION_JSON) — tanpa print.
+    if (process.env.SMOKE_SESSION_JSON) {
+      const sesi = process.env.SMOKE_SESSION_JSON;
+      const ref = supabaseUrl
+        ? new URL(supabaseUrl).hostname.split(".")[0]
+        : "gerailo";
+      await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.evaluate(
+        ({ key, value }) => {
+          localStorage.setItem(key, value);
+        },
+        { key: `sb-${ref}-auth-token`, value: sesi },
+      );
+      await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    }
+  } else {
+    browser = await chromium.connectOverCDP(cdpURL);
+    const context = browser.contexts()[0] ?? (await browser.newContext());
+    page = await context.newPage();
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
