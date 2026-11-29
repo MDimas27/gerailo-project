@@ -54,6 +54,18 @@ test.beforeAll(async () => {
 
 test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembeli", async () => {
   await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  // #40/#47: SW lama menyajikan bundle lama — unregister + clear cache dulu.
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) {
+        await r.unregister();
+      }
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect
     .poll(() => page.locator("script[src*='index-']").first().getAttribute("src"), {
       timeout: 30_000,
