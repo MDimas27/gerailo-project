@@ -11,7 +11,8 @@ const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs
 const cdpURL = process.env.CDP_URL ?? "http://127.0.0.1:9223";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
 const anonKey = process.env.SMOKE_ANON_KEY ?? "";
-const EVIDENCE = "docs/evidence/m8";
+const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "index-BZCE2EPd.js";
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/m8";
 
 test.setTimeout(600_000);
 
@@ -74,8 +75,8 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
       timeout: 30_000,
       intervals: [1_000],
     })
-    .toBe("/assets/index-BZCE2EPd.js");
-  bukti.push({ cek: "CEK0", hasil: "staging live, bundle index-BZCE2EPd.js" });
+    .toBe(`/assets/${bundleHarap}`);
+  bukti.push({ cek: "CEK0", hasil: `${baseURL} live, bundle ${bundleHarap}` });
 
   // --- Ambil JWT owner dari runtime HP (RLS owner, tanpa service_role) ---
   const jwt = await page.evaluate((): string => {
@@ -96,12 +97,13 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
   }[];
   expect(usaha.length).toBeGreaterThan(0);
   const businessId = usaha[0]!.id;
+  const namaToko = usaha[0]!.nama;
   bukti.push({ cek: "CEK0b", hasil: `usaha: ${usaha[0]!.nama}` });
 
   // Identitas toko + rekening (RLS owner, pola UI Task 5b)
   await rest("POST", "store_profiles?on_conflict=business_id", jwt, {
     business_id: businessId,
-    nama_toko: "Warung Smoke M8",
+    nama_toko: namaToko,
     kontak: "0812-9999-8888",
     alamat_singkat: "Jl. Smoke 1",
   });
@@ -111,7 +113,7 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
       business_id: businessId,
       bank: "BCA",
       nomor_rekening: "777888999",
-      atas_nama: "Warung Smoke M8",
+      atas_nama: namaToko,
       aktif: true,
     });
   }
@@ -181,7 +183,7 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
 
   // --- CEK2: halaman buyer — identitas, rekening, salin, masking ---
   await bukaBuyer(linkBuyer);
-  await expect(page.getByText("Warung Smoke M8", { exact: true })).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText(namaToko, { exact: true })).toBeVisible({ timeout: 20_000 });
   await expect(page.getByText("Menunggu pembayaran").first()).toBeVisible();
   await expect(page.getByText("777888999")).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/cek2-buyer-menunggu.png` });
