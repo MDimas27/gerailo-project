@@ -422,6 +422,31 @@ export async function fetchPublicOrder(
   return (data ?? null) as Record<string, unknown> | null;
 }
 
+export async function laporPembayaranBuyer(
+  env: WorkerEnv,
+  token: string,
+  jumlah: bigint,
+  catatan: string,
+): Promise<Record<string, unknown>> {
+  // M8 P1: tulis publik satu-satunya — insert payment_reports (DILAPORKAN)
+  // via klien anon; TIDAK PERNAH menyentuh payments/jurnal/orders.status.
+  const klien = klienDasar(env);
+  const { data, error } = await klien.rpc("add_payment_report", {
+    p_token: token,
+    // argumen RPC BIGINT = string runtime, cast tipe sesuai konvensi (#36).
+    p_jumlah: jumlah.toString() as unknown as number,
+    p_catatan: catatan,
+  });
+
+  if (error || !data) {
+    throw new Error(
+      `LAPOR_GAGAL: ${error?.code ?? "RESPON_KOSONG"} ${error?.message ?? ""}`,
+    );
+  }
+
+  return data as unknown as Record<string, unknown>;
+}
+
 export async function fetchExportReport(
   env: WorkerEnv,
   token: string,

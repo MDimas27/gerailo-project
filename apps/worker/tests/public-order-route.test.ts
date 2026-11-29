@@ -106,3 +106,124 @@ describe("GET /api/public/order/:token (tanpa JWT)", () => {
     expect(semuaLog).not.toContain(token);
   });
 });
+
+describe("POST /api/public/order/:token/payment-report (M8 P1)", () => {
+  const token = "33".repeat(16);
+
+  function buatAppLapor(opsi: {
+    hasil?: unknown;
+    limitOke?: boolean;
+  } = {}) {
+    const lapor = vi.fn(async () => {
+      if (opsi.hasil instanceof Error) {
+        throw opsi.hasil;
+      }
+
+      return opsi.hasil ?? { id: "lap-1", status: "DILAPORKAN" };
+    });
+    const ratelimit = vi.fn(async () => opsi.limitOke ?? true);
+    const consoleLog = vi
+      .spyOn(console, "log")
+      .mockImplementation(() => undefined);
+
+    const app = new Hono();
+    app.route(
+      "/api",
+      createPublicOrderRoute({
+        fetchOrder: async () => null,
+        ratelimit,
+        laporPembayaran: lapor,
+      }),
+    );
+
+    return { app, lapor, ratelimit, consoleLog };
+  }
+
+  it("200 → DILAPORKAN (RPC apa adanya)", async () => {
+    const { app, lapor } = buatAppLapor();
+    const respons = await app.request(
+      `/api/public/order/${token}/payment-report`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          jumlah: "100000",
+          catatan: "Sudah transfer ya kak.",
+        }),
+      },
+    );
+    const json = await respons.json();
+
+    expect(respons.status).toBe(200);
+    expect(json.status).toBe("DILAPORKAN");
+    expect(lapor).toHaveBeenCalledWith(token, 100000n, "Sudah transfer ya kak.");
+  });
+
+  it("404 token salah format", async () => {
+    const { app, lapor } = buatAppLapor();
+    const respons = await app.request("/api/public/order/pendek/payment-report", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jumlah: "100000", catatan: "tes" }),
+    });
+
+    expect(respons.status).toBe(404);
+    expect(lapor).not.toHaveBeenCalled();
+  });
+
+  it("400 jumlah ≤ 0 / catatan kosong (zod, tanpa menyentuh RPC)", async () => {
+    const { app, lapor } = buatAppLapor();
+
+    const tanpaJumlah = await app.request(
+      `/api/public/order/${token}/payment-report`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jumlah: "0", catatan: "tes" }),
+      },
+    );
+    const tanpaCatatan = await app.request(
+      `/api/public/order/${token}/payment-report`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jumlah: "50000", catatan: "  " }),
+      },
+    );
+
+    expect(tanpaJumlah.status).toBe(400);
+    expect(tanpaCatatan.status).toBe(400);
+    expect(lapor).not.toHaveBeenCalled();
+  });
+
+  it("429 rate limit ketat (fetch RPC tidak dipanggil)", async () => {
+    const { app, lapor } = buatAppLapor({ limitOke: false });
+    const respons = await app.request(
+      `/api/public/order/${token}/payment-report`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jumlah: "50000", catatan: "tes" }),
+      },
+    );
+
+    expect(respons.status).toBe(429);
+    expect(lapor).not.toHaveBeenCalled();
+  });
+
+  it("502 saat RPC melempar kode (token salah → diubah 404)", async () => {
+    const { app } = buatAppLapor({
+      hasil: new Error("ORDER_TIDAK_DITEMUKAN"),
+    });
+    const respons = await app.request(
+      `/api/public/order/${token}/payment-report`,
+      {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ jumlah: "50000", catatan: "tes" }),
+      },
+    );
+
+    expect(respons.status).toBe(404);
+  });
+});

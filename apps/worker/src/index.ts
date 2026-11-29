@@ -16,7 +16,7 @@ import {
 import { createSnapToken, verifyMidtransSignature, type SnapEnvironment } from "./lib/midtrans.js";
 import { parserMetricsHandler } from "./routes/admin.js";
 import { exportHandler } from "./routes/export.js";
-import { fetchExportReport, fetchPublicOrder } from "./lib/supabase.js";
+import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer } from "./lib/supabase.js";
 import {
   midtransWebhookHandler,
   snapTokenHandler,
@@ -143,6 +143,8 @@ app.get("/api/public/order/:token", (c) =>
     // IP+token per menit. Binding Ratelimit Cloudflare dijadwalkan pada
     // hardening; fallback in-memory per isolate tetap mengurangi paparan.
     ratelimit: ratelimitInMemory(30, 60_000),
+    laporPembayaran: (token, jumlah, catatan) =>
+      laporPembayaranBuyer(c.env, token, jumlah, catatan),
   })(
     c as Parameters<ReturnType<typeof publicOrderHandler>>[0],
   ),
