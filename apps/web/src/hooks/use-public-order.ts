@@ -37,7 +37,40 @@ export type PublicOrder = {
   telepon_masked?: string | null;
   items?: PublicOrderItem[];
   rekening?: PublicOrderRekening[];
+  /** P1: ada laporan bayar buyer yang masih DILAPORKAN (menunggu seller). */
+  laporan_pending?: boolean;
 };
+
+export async function kirimLaporanPembayaran(
+  token: string,
+  jumlah: string,
+  catatan: string,
+): Promise<{ id: string; status: string }> {
+  const respons = await fetch(
+    `${workerUrl}/api/public/order/${encodeURIComponent(token)}/payment-report`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ jumlah, catatan }),
+    },
+  );
+
+  const json = (await respons.json()) as { error?: string; status?: string };
+
+  if (respons.status === 404) {
+    throw new Error("PESANAN_TIDAK_DITEMUKAN");
+  }
+
+  if (respons.status === 429) {
+    throw new Error("TERLALU_SERING");
+  }
+
+  if (!respons.ok || json.error) {
+    throw new Error(json.error ?? "LAPOR_GAGAL");
+  }
+
+  return { id: "", status: json.status ?? "DILAPORKAN" };
+}
 
 export function usePublicOrder(token: string) {
   return useQuery({

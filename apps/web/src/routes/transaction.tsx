@@ -10,12 +10,16 @@ import {
   panelPembayaranBuyer,
   timelineBuyer,
 } from "@gerailo/shared";
-import { useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { usePublicOrder, type PublicOrder } from "@/hooks/use-public-order";
+import {
+  kirimLaporanPembayaran,
+  usePublicOrder,
+  type PublicOrder,
+} from "@/hooks/use-public-order";
 import { formatRupiah, moneyAdd, moneyMultiply, parseRupiah } from "@gerailo/shared";
 
 const PATTERN_TOKEN = /^[0-9a-f]{32}$/;
@@ -70,6 +74,7 @@ export function TransactionPage() {
         onMuatUlang={() => void queryClient.invalidateQueries({
           queryKey: ["public-order", token],
         })}
+        token={token}
       />
     </Layar>
   );
@@ -95,16 +100,21 @@ function HalamanTidakDitemukan() {
 function KontenHalamanBuyer({
   order,
   onMuatUlang,
+  token,
 }: {
   order: PublicOrder;
   onMuatUlang: () => void;
+  token: string;
 }) {
   const status = order.status;
   const dpDibayar = order.dp_dibayar ?? "0";
   const sisa = order.sisa ?? "0";
   const total = order.total ?? "0";
   const chip = chipStatusBuyer(status, dpDibayar);
-  const timeline = timelineBuyer(status, dpDibayar, sisa).filter((l) => l.aktif);
+  const adaLaporan = order.laporan_pending === true;
+  const timeline = timelineBuyer(status, dpDibayar, sisa, adaLaporan).filter(
+    (l) => l.aktif,
+  );
   const panel = panelPembayaranBuyer(dpDibayar, sisa);
   // PERHATIAN: BIGINT di dalam jsonb PostgREST = number JSON (bukan string
   // seperti kolom int8 top-level) — selalu lewat parseRupiah, dilarang Number().
@@ -272,6 +282,26 @@ function KontenHalamanBuyer({
 
       {belumBayar ? <InstruksiBayar order={order} /> : null}
 
+      {belumBayar && !adaLaporan ? (
+        <FormLaporPembayaran
+          token={token}
+          sisa={sisa}
+          onSelesai={onMuatUlang}
+        />
+      ) : null}
+
+      {adaLaporan ? (
+        <Card className="border-warning/40 bg-warning/5">
+          <p className="text-sm font-semibold text-warning">
+            Menunggu konfirmasi — toko memeriksa pembayaranmu
+          </p>
+          <p className="mt-1 text-xs text-muted">
+            Toko akan mengonfirmasi setelah memeriksa transfer. Halaman ini
+            berubah sendiri saat dikonfirmasi.
+          </p>
+        </Card>
+      ) : null}
+
       {dalamPengiriman ? (
         <Card>
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
@@ -322,6 +352,87 @@ function InstruksiBayar({ order }: { order: PublicOrder }) {
       {order.kontak ? <TombolWhatsApp kontak={order.kontak} nomor={order.nomor} /> : null}
     </Card>
   );
+}
+
+/** P1: form lapor pembayaran buyer — tulis publik satu-satunya (DILAPORKAN). */
+function FormLaporPembayaran({
+  token,
+  sisa,
+  onSelesai,
+}: {
+  token: string;
+  sisa: string | number;
+  onSelesai: () => void;
+}) {
+  const [form, setForm] = useState({ jumlah: "", catatan: "" });
+  const [galat, setGalat] = useState<string | null>(null);
+
+  const mut = useMutation({
+    mutationFn: () =>
+      kirimLaporanPembayaran(token, form.jumlah, form.catatan),
+    onSuccess: () => {
+      setForm({ jumlah: "", catatan: "" });
+      setGalat(null);
+      onSelesai();
+    },
+    onError: (e) =>
+      setGalat(
+        pesanLapor(e instanceof Error ? e.message : "LAPOR_GAGAL"),
+      ),
+  });
+
+  return (
+    <Card>
+      <p className="text-sm font-semibold text-ink">Laporkan pembayaran</p>
+      <p className="mt-0.5 text-xs text-muted">
+        Sudah transfer? Laporkan di sini — sisa tagihan {formatRupiah(sisa)}.
+        Toko akan memeriksa lalu mengonfirmasi.
+      </p>
+      <div className="mt-2 flex flex-col gap-2">
+        <input
+          inputMode="numeric"
+          placeholder="Jumlah transfer (mis. 65000)"
+          className="min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          value={form.jumlah}
+          onChange={(e) => setForm({ ...form, jumlah: e.target.value })}
+        />
+        <textarea
+          rows={2}
+          maxLength={500}
+          placeholder="Catatan singkat (tanggal &amp; jam transfer)"
+          className="rounded-control border border-border bg-surface px-3 py-2 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          value={form.catatan}
+          onChange={(e) => setForm({ ...form, catatan: e.target.value })}
+        />
+        {galat ? (
+          <p role="alert" className="text-xs font-medium text-danger">
+            {galat}
+          </p>
+        ) : null}
+        <Button
+          disabled={mut.isPending}
+          onClick={() => void mut.mutate()}
+        >
+          {mut.isPending ? "Mengirim…" : "Kirim laporan"}
+        </Button>
+      </div>
+    </Card>
+  );
+}
+
+function pesanLapor(kode: string): string {
+  switch (kode) {
+    case "JUMLAH_TIDAK_VALID":
+      return "Jumlah harus angka rupiah bulat lebih dari nol (tanpa titik).";
+    case "CATATAN_WAJIB":
+      return "Tulis catatan singkat (maksimal 500 huruf).";
+    case "TERLALU_SERING":
+      return "Terlalu sering. Tunggu sebentar lalu coba lagi.";
+    case "PESANAN_TIDAK_DITEMUKAN":
+      return "Halaman tidak berlaku lagi. Muat ulang halaman.";
+    default:
+      return "Gagal mengirim laporan. Coba lagi sebentar.";
+  }
 }
 
 function SalinRekening({

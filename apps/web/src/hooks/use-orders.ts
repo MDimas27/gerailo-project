@@ -49,6 +49,8 @@ export type OrderRecord = {
   metode_bayar: string | string[];
   items: OrderItem[];
   payments: OrderPayment[];
+  /** P1: laporan bayar buyer yang masih DILAPORKAN. */
+  laporan: OrderLaporan[];
 };
 
 type RawOrder = {
@@ -90,11 +92,29 @@ type RawPayment = {
   created_at: string;
 };
 
+type RawLaporan = {
+  id: string;
+  order_id: string;
+  jumlah: string | number;
+  catatan: string;
+  tanggal: string;
+  status: string;
+};
+
+export type OrderLaporan = {
+  id: string;
+  jumlah: bigint;
+  catatan: string;
+  tanggal: string;
+  status: string;
+};
+
 function assemble(
   orders: RawOrder[],
   customers: RawCustomer[],
   items: RawItem[],
   payments: RawPayment[],
+  laporan: RawLaporan[] = [],
 ): OrderRecord[] {
   const customerMap = new Map(customers.map((customer) => [customer.id, customer]));
 
@@ -143,6 +163,15 @@ function assemble(
       metode_bayar: order.metode_bayar,
       items: orderItems,
       payments: orderPayments,
+      laporan: laporan
+        .filter((satu) => satu.order_id === order.id)
+        .map((satu) => ({
+          id: satu.id,
+          jumlah: parseRupiah(satu.jumlah),
+          catatan: satu.catatan,
+          tanggal: satu.tanggal,
+          status: satu.status,
+        })),
     };
   });
 }
@@ -205,7 +234,7 @@ export function useOrders(
         orderQuery = orderQuery.eq("id", orderId);
       }
 
-      const [ordersResult, customersResult, itemsResult, paymentsResult] =
+      const [ordersResult, customersResult, itemsResult, paymentsResult, laporanResult] =
         await Promise.all([
           orderQuery,
           supabase
@@ -220,6 +249,11 @@ export function useOrders(
             .from("payments")
             .select("id,order_id,jenis,jumlah,kanal,bukti_path,created_at")
             .eq("business_id", businessId),
+          supabase
+            .from("payment_reports")
+            .select("id,order_id,jumlah,catatan,tanggal,status")
+            .eq("business_id", businessId)
+            .order("created_at", { ascending: false }),
         ]);
 
       if (ordersResult.error) {
@@ -234,12 +268,16 @@ export function useOrders(
       if (paymentsResult.error) {
         throw paymentsResult.error;
       }
+      if (laporanResult.error) {
+        throw laporanResult.error;
+      }
 
       return assemble(
         (ordersResult.data ?? []) as unknown as RawOrder[],
         (customersResult.data ?? []) as unknown as RawCustomer[],
         (itemsResult.data ?? []) as unknown as RawItem[],
         (paymentsResult.data ?? []) as unknown as RawPayment[],
+        (laporanResult.data ?? []) as unknown as RawLaporan[],
       );
     },
   });

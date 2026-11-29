@@ -214,6 +214,91 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
   );
 }
 
+/** M8 P1: laporan bayar buyer — putuskan SETELAH uang dicatat via record_payment. */
+function KartuLaporanBayar({ order }: { order: OrderRecord }) {
+  const queryClient = useQueryClient();
+  const [busyId, setBusyId] = useState<string | null>(null);
+  const [info, setInfo] = useState("");
+  const [galat, setGalat] = useState("");
+
+  const laporanPending = order.laporan.filter((l) => l.status === "DILAPORKAN");
+
+  async function putuskan(laporanId: string, status: "KONFIRMASI" | "DITOLAK") {
+    setBusyId(laporanId);
+    setInfo("");
+    setGalat("");
+
+    const { error } = await supabase.rpc("resolve_payment_report", {
+      p_report_id: laporanId,
+      p_status: status,
+    });
+
+    if (error) {
+      setGalat(pesanAksi(error));
+      setBusyId(null);
+      return;
+    }
+
+    await queryClient.invalidateQueries({ queryKey: ["orders"] });
+    setBusyId(null);
+    setInfo(
+      status === "KONFIRMASI"
+        ? "Laporan ditandai terkonfirmasi. Uang tetap dicatat lewat form Catat pembayaran."
+        : "Laporan ditolak — status buyer kembali ke menunggu pembayaran.",
+    );
+  }
+
+  return (
+    <Card className="flex flex-col gap-2 border-warning/50 bg-warning/5 p-4">
+      <p className="text-sm font-semibold text-warning">
+        Laporan bayar dari pembeli ({laporanPending.length})
+      </p>
+      <p className="text-xs text-muted">
+        Cek transfer masuk, catat uang lewat form pembayaran, lalu tandai
+        laporannya. Laporan tidak pernah mengubah uang otomatis.
+      </p>
+      {laporanPending.map((l) => (
+        <div
+          key={l.id}
+          className="flex flex-col gap-2 rounded-control border border-border bg-surface p-3"
+        >
+          <div className="flex items-center justify-between gap-2">
+            <span className="text-sm font-semibold text-ink tabular-nums">
+              {formatRupiah(l.jumlah)}
+            </span>
+            <span className="text-xs text-muted">
+              {new Date(l.tanggal).toLocaleString("id-ID", {
+                dateStyle: "short",
+                timeStyle: "short",
+              })}
+            </span>
+          </div>
+          <p className="text-sm text-ink">{l.catatan}</p>
+          <div className="flex gap-2">
+            <Button
+              size="sm"
+              disabled={busyId !== null}
+              onClick={() => void putuskan(l.id, "KONFIRMASI")}
+            >
+              {busyId === l.id ? "Menyimpan…" : "Tandai terkonfirmasi"}
+            </Button>
+            <Button
+              variant="danger"
+              size="sm"
+              disabled={busyId !== null}
+              onClick={() => void putuskan(l.id, "DITOLAK")}
+            >
+              Tolak
+            </Button>
+          </div>
+        </div>
+      ))}
+      {info ? <p className="text-xs font-medium text-success">{info}</p> : null}
+      {galat ? <p role="alert" className="text-xs font-medium text-danger">{galat}</p> : null}
+    </Card>
+  );
+}
+
 /** Template WA per status (docs/MODULES/M8: dibuat/dikonfirmasi/dikirim). */
 function templateShareWa(order: OrderRecord): string {
   const link = `${window.location.origin}/t/${order.share_token}`;
@@ -544,6 +629,10 @@ export function OrderDetailPage() {
       </Card>
 
       {order.share_token ? <KartuBagikanBuyer order={order} /> : null}
+
+      {order.laporan.length > 0 ? (
+        <KartuLaporanBayar order={order} />
+      ) : null}
 
       <Card className="flex flex-col gap-2 p-4">
         <p className="text-sm font-semibold text-ink">Item pesanan</p>
