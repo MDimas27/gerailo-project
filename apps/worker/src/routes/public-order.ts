@@ -53,66 +53,64 @@ export function createPublicOrderRoute(deps: PublicOrderDeps) {
   const rute = new Hono();
 
   rute.get("/public/order/:token", publicOrderHandler(deps));
-
-  // P1: satu-satunya tulis publik (rules/00 §13) — insert payment_reports
-  // (DILAPORKAN) via RPC; TIDAK PERNAH menulis payments/jurnal/orders.status.
   rute.post(
     "/public/order/:token/payment-report",
-    async (c: Context) => {
-      const token = c.req.param("token") ?? "";
-
-      if (!PATTERN_TOKEN.test(token)) {
-        return c.json({ error: "PESANAN_TIDAK_DITEMUKAN" }, 404);
-      }
-
-      const ip = c.req.header("CF-Connecting-IP") ?? "tanpa-ip";
-      const boleh = await deps.ratelimit(`lapor:${ip}:${token}`);
-
-      if (!boleh) {
-        return c.json({ error: "TERLALU_SERING" }, 429);
-      }
-
-      let input: { jumlah?: string; catatan?: string };
-
-      try {
-        input = await c.req.json();
-      } catch {
-        return c.json({ error: "INPUT_TIDAK_VALID" }, 400);
-      }
-
-      const jumlah = input.jumlah ?? "";
-
-      if (!PATTERN_JUMLAH.test(jumlah) || BigInt(jumlah) <= 0n) {
-        return c.json({ error: "JUMLAH_TIDAK_VALID" }, 400);
-      }
-
-      const catatan = (input.catatan ?? "").trim();
-
-      if (catatan.length === 0 || catatan.length > 500) {
-        return c.json({ error: "CATATAN_WAJIB" }, 400);
-      }
-
-      try {
-        const hasil = await deps.laporPembayaran(
-          token,
-          BigInt(jumlah),
-          catatan,
-        );
-
-        return c.json(hasil, 200, { "Cache-Control": "no-store" });
-      } catch (error) {
-        const pesan =
-          error instanceof Error ? error.message : "LAPOR_GAGAL";
-
-        // Token salah/dirotasi di RPC → 404 seragam dengan GET.
-        if (pesan.includes("ORDER_TIDAK_DITEMUKAN")) {
-          return c.json({ error: "PESANAN_TIDAK_DITEMUKAN" }, 404);
-        }
-
-        return c.json({ error: "LAPOR_GAGAL" }, 502);
-      }
-    },
+    paymentReportHandler(deps),
   );
 
   return rute;
+}
+
+/** P1: satu-satunya tulis publik (rules/00 §13) — insert payment_reports
+ * (DILAPORKAN) via RPC; TIDAK PERNAH menulis payments/jurnal/orders.status. */
+export function paymentReportHandler(deps: PublicOrderDeps) {
+  return async (c: Context) => {
+    const token = c.req.param("token") ?? "";
+
+    if (!PATTERN_TOKEN.test(token)) {
+      return c.json({ error: "PESANAN_TIDAK_DITEMUKAN" }, 404);
+    }
+
+    const ip = c.req.header("CF-Connecting-IP") ?? "tanpa-ip";
+    const boleh = await deps.ratelimit(`lapor:${ip}:${token}`);
+
+    if (!boleh) {
+      return c.json({ error: "TERLALU_SERING" }, 429);
+    }
+
+    let input: { jumlah?: string; catatan?: string };
+
+    try {
+      input = await c.req.json();
+    } catch {
+      return c.json({ error: "INPUT_TIDAK_VALID" }, 400);
+    }
+
+    const jumlah = input.jumlah ?? "";
+
+    if (!PATTERN_JUMLAH.test(jumlah) || BigInt(jumlah) <= 0n) {
+      return c.json({ error: "JUMLAH_TIDAK_VALID" }, 400);
+    }
+
+    const catatan = (input.catatan ?? "").trim();
+
+    if (catatan.length === 0 || catatan.length > 500) {
+      return c.json({ error: "CATATAN_WAJIB" }, 400);
+    }
+
+    try {
+      const hasil = await deps.laporPembayaran(token, BigInt(jumlah), catatan);
+
+      return c.json(hasil, 200, { "Cache-Control": "no-store" });
+    } catch (error) {
+      const pesan = error instanceof Error ? error.message : "LAPOR_GAGAL";
+
+      // Token salah/dirotasi di RPC → 404 seragam dengan GET.
+      if (pesan.includes("ORDER_TIDAK_DITEMUKAN")) {
+        return c.json({ error: "PESANAN_TIDAK_DITEMUKAN" }, 404);
+      }
+
+      return c.json({ error: "LAPOR_GAGAL" }, 502);
+    }
+  };
 }

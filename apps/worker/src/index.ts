@@ -25,7 +25,7 @@ import {
   smartPasteAiHandler,
   smartPasteHandler,
 } from "./routes/smart-paste.js";
-import { publicOrderHandler } from "./routes/public-order.js";
+import { paymentReportHandler, publicOrderHandler } from "./routes/public-order.js";
 import { createLlmCompleter, extractWithAi } from "./services/parser/llm.js";
 
 /** Fallback in-memory (per isolate) bila binding Ratelimit Cloudflare tak tersedia. */
@@ -147,6 +147,17 @@ app.get("/api/public/order/:token", (c) =>
       laporPembayaranBuyer(c.env, token, jumlah, catatan),
   })(
     c as Parameters<ReturnType<typeof publicOrderHandler>>[0],
+  ),
+);
+
+app.post("/api/public/order/:token/payment-report", (c) =>
+  paymentReportHandler({
+    fetchOrder: (token) => fetchPublicOrder(c.env, token),
+    ratelimit: ratelimitInMemory(5, 60_000),
+    laporPembayaran: (token, jumlah, catatan) =>
+      laporPembayaranBuyer(c.env, token, jumlah, catatan),
+  })(
+    c as Parameters<ReturnType<typeof paymentReportHandler>>[0],
   ),
 );
 
