@@ -149,8 +149,8 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
   const orderId = (await rpc(
     "create_manual_order",
     {
-      p_items: [{ product_id: productId, qty: 1, harga_satuan: "75000" }],
-      p_ongkir: "0",
+      p_items: [{ product_id: productId, qty: 2, harga_satuan: "75000" }],
+      p_ongkir: "15000",
       p_dp: "100000",
       p_nama: "Uji Pengaturan",
       p_telepon: "0815-1111-9999",
