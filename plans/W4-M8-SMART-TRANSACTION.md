@@ -66,7 +66,7 @@ golden test "tanpa jurnal" tetap hijau.
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 2a | Golden test pgTAP **MERAH** `0018_m8_payment_reports_test.sql` (matrix P1 di bawah) | test | `packages/supabase/tests/0018_m8_payment_reports_test.sql` | [ ] |
+| 2a | Golden test pgTAP **MERAH** `0018_m8_payment_reports_test.sql` (matrix P1 di bawah) | test | `packages/supabase/tests/0018_m8_payment_reports_test.sql` | [x] RED 26/26: `function public.add_payment_report does not exist`; 0001–0017 tetap ok |
 | 2b | Migrasi **HIJAU** `0018_m8_payment_reports.sql`: tabel `payment_reports` (status DILAPORKAN/KONFIRMASI/DITOLAK, check jumlah>0, catatan ≤500) + RLS (SELECT owner saja, INSERT/UPDATE TANPA grant — tulis hanya via RPC) + RPC `add_payment_report(p_token,…)` SECURITY DEFINER → DILAPORKAN + `resolve_payment_report(p_report_id, p_status)` guard owner + sekali-putus; `gen types` | migrasi | `packages/supabase/migrations/0018_m8_payment_reports.sql`, `packages/supabase/types/db.ts` | [ ] |
 | 2c | `buyer-status`: langkah 3 "Menunggu konfirmasi" aktif saat ada laporan DILAPORKAN (param `adaLaporan`), hilang saat DITOLAK/KONFIRMASI — **MERAH** (assert baru) → HIJAU | kode | `packages/shared/src/buyer-status.test.ts`, `packages/shared/src/buyer-status.ts` | [ ] |
 | 2d | Worker `POST /api/public/order/:token/payment-report` (rate limit ketat 5/menit, zod jumlah>0 + catatan wajib ≤500, 404 token salah, respons DILAPORKAN) — RED probe → HIJAU | kode | `apps/worker/tests/public-order-route.test.ts`, `apps/worker/src/routes/public-order.ts`, `apps/worker/src/index.ts`, `apps/worker/src/lib/supabase.ts` | [ ] |
