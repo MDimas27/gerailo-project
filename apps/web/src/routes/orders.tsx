@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router";
-import { Plus } from "lucide-react";
+import { Plus, Search } from "lucide-react";
 
-import { formatRupiah, moneySubtract } from "@gerailo/shared";
+import { formatRupiah, moneySubtract, tahapanBuyer } from "@gerailo/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
@@ -11,20 +11,22 @@ import { useOrders, type OrderRecord } from "@/hooks/use-orders";
 import {
   labelWorkLane,
   ringkasOrder,
+  saringPesanan,
+  variantStatus,
   workLane,
-  type WorkLane,
+  type FilterLane,
 } from "@/lib/order-presentation";
 
-const LANE: WorkLane[] = ["BARU", "DIPROSES", "SIAP_DIKIRIM", "SELESAI"];
+const FILTER: FilterLane[] = [
+  "SEMUA",
+  "BARU",
+  "DIPROSES",
+  "SIAP_DIKIRIM",
+  "SELESAI",
+];
 
-function statusVariant(status: OrderRecord["status"]) {
-  if (status === "SELESAI") {
-    return "success" as const;
-  }
-  if (status === "BATAL") {
-    return "danger" as const;
-  }
-  return "warning" as const;
+function labelFilter(filter: FilterLane): string {
+  return filter === "SEMUA" ? "Semua" : labelWorkLane(filter);
 }
 
 function OrderCard({ order }: { order: OrderRecord }) {
@@ -35,6 +37,14 @@ function OrderCard({ order }: { order: OrderRecord }) {
     sudah_dibayar: order.sudah_dibayar,
     metode_bayar: order.metode_bayar,
   });
+  const tahap = tahapanBuyer(
+    order.status,
+    order.sudah_dibayar,
+    sisa,
+    order.adaLaporanPending,
+    { kurir: order.kurir_nama, resi: order.nomor_resi },
+  );
+  const aktif = tahap.find((t) => t.status === "aktif");
 
   return (
     <Card className="flex flex-col gap-2">
@@ -45,7 +55,32 @@ function OrderCard({ order }: { order: OrderRecord }) {
           </p>
           <p className="truncate text-xs text-muted">{order.nama_pelanggan}</p>
         </div>
-        <Badge variant={statusVariant(order.status)}>{ringkasan.label}</Badge>
+        <Badge variant={variantStatus(order.status)}>{ringkasan.label}</Badge>
+      </div>
+
+      <div className="flex flex-col gap-1">
+        <div className="flex items-center gap-1" aria-hidden="true">
+          {tahap.map((t) => (
+            <span
+              key={t.kunci}
+              className={
+                "h-1.5 flex-1 rounded-full " +
+                (t.status === "selesai"
+                  ? "bg-primary"
+                  : t.status === "aktif"
+                    ? "bg-primary/40"
+                    : "bg-border")
+              }
+            />
+          ))}
+        </div>
+        <p className="text-[11px] text-muted">
+          {order.status === "BATAL"
+            ? "Dibatalkan"
+            : aktif
+              ? `${aktif.label}${aktif.detail ? ` · ${aktif.detail}` : ""}`
+              : "Selesai"}
+        </p>
       </div>
 
       <div className="flex items-end justify-between gap-2">
@@ -83,7 +118,8 @@ function OrderCard({ order }: { order: OrderRecord }) {
 
 export function OrdersPage() {
   const { business, isPending, error } = usePrimaryBusiness();
-  const [lane, setLane] = useState<WorkLane>("BARU");
+  const [lane, setLane] = useState<FilterLane>("SEMUA");
+  const [cari, setCari] = useState("");
   const orders = useOrders(business?.id, { status: "SEMUA" });
 
   if (isPending) {
@@ -103,7 +139,7 @@ export function OrdersPage() {
   }
 
   const semuaOrder = orders.data ?? [];
-  const daftar = semuaOrder.filter((order) => workLane(order.status) === lane);
+  const daftar = saringPesanan(semuaOrder, { lane, kataKunci: cari });
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
@@ -126,10 +162,26 @@ export function OrdersPage() {
         </Link>
       </div>
 
+      <label className="relative block">
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+        />
+        <input
+          className="min-h-11 w-full rounded-control border border-border bg-surface pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          inputMode="search"
+          placeholder="Cari nomor pesanan, nama, atau telepon"
+          value={cari}
+          onChange={(event) => setCari(event.target.value)}
+        />
+      </label>
+
       <div className="flex flex-wrap gap-2" role="tablist" aria-label="Kelompok pekerjaan">
-        {LANE.map((opsi) => {
+        {FILTER.map((opsi) => {
           const aktif = opsi === lane;
-          const jumlah = semuaOrder.filter((order) => workLane(order.status) === opsi).length;
+          const jumlah = semuaOrder.filter(
+            (order) => opsi === "SEMUA" || workLane(order.status) === opsi,
+          ).length;
 
           return (
             <button
@@ -144,7 +196,7 @@ export function OrdersPage() {
               role="tab"
               type="button"
             >
-              {labelWorkLane(opsi)}
+              {labelFilter(opsi)}
               <span className="tabular-nums">{jumlah}</span>
             </button>
           );
@@ -161,9 +213,18 @@ export function OrdersPage() {
         </p>
       ) : null}
 
+      {!orders.isPending && !orders.error ? (
+        <p className="text-xs text-muted">
+          {daftar.length} pesanan
+          {cari.trim() ? ` cocok dengan “${cari.trim()}”` : ""}
+        </p>
+      ) : null}
+
       {!orders.isPending && !orders.error && daftar.length === 0 ? (
         <Card className="p-5 text-sm text-muted">
-          Belum ada pesanan di kelompok {labelWorkLane(lane).toLowerCase()}.
+          {cari.trim()
+            ? `Tidak ada pesanan yang cocok dengan “${cari.trim()}”.`
+            : `Belum ada pesanan di kelompok ${labelFilter(lane).toLowerCase()}.`}
         </Card>
       ) : null}
 

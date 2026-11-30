@@ -1,12 +1,15 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  cocokCari,
   labelPembayaran,
   labelStatus,
   labelWorkLane,
   nextAction,
   pembayaranEfektif,
   ringkasOrder,
+  saringPesanan,
+  variantStatus,
   workLane,
   type OrderView,
 } from "./order-presentation.js";
@@ -140,5 +143,53 @@ describe("ringkasOrder", () => {
       pembayaran: "Lunas",
       aksi: expect.objectContaining({ kind: "TERIMA" }),
     });
+  });
+});
+
+describe("pencarian & filter daftar pesanan (review 1 Des)", () => {
+  const baris = [
+    { nomor: "ORD-20261130-001", nama_pelanggan: "Siti Aminah", telepon_pelanggan: "6281312345678", status: "DRAFT" as const },
+    { nomor: "ORD-20261130-002", nama_pelanggan: "Budi Santoso", telepon_pelanggan: "6281299998888", status: "DIKIRIM" as const },
+    { nomor: "ORD-20261130-003", nama_pelanggan: "Siti Rahma", telepon_pelanggan: "628111112222", status: "SELESAI" as const },
+  ];
+
+  it("P1: cari nomor pesanan parsial & case-insensitive", () => {
+    expect(cocokCari(baris[0]!, "ord-20261130-001")).toBe(true);
+    expect(cocokCari(baris[0]!, "20261130-001")).toBe(true);
+    expect(cocokCari(baris[0]!, "999")).toBe(false);
+  });
+
+  it("P2: cari nama pelanggan", () => {
+    expect(cocokCari(baris[0]!, "siti")).toBe(true);
+    expect(cocokCari(baris[1]!, "BUDI")).toBe(true);
+  });
+
+  it("P3: cari nomor telepon (digit)", () => {
+    expect(cocokCari(baris[0]!, "8131234")).toBe(true);
+    expect(cocokCari(baris[1]!, "0812-9999-8888")).toBe(true);
+    expect(cocokCari(baris[1]!, "0812")).toBe(true);
+    expect(cocokCari(baris[1]!, "08")).toBe(false); // minimal 3 digit
+  });
+
+  it("P4: kata kunci kosong = semua", () => {
+    expect(cocokCari(baris[0]!, "   ")).toBe(true);
+    expect(saringPesanan(baris, { lane: "SEMUA" })).toHaveLength(3);
+  });
+
+  it("P5: filter lane + gabungan kata kunci", () => {
+    expect(saringPesanan(baris, { lane: "BARU" })).toHaveLength(1);
+    expect(saringPesanan(baris, { lane: "SEMUA", kataKunci: "budi" })).toHaveLength(1);
+    expect(saringPesanan(baris, { lane: "SELESAI", kataKunci: "budi" })).toHaveLength(0);
+  });
+});
+
+describe("variantStatus — warna badge berbeda per status", () => {
+  it("V1: minimal 4 varian berbeda; selesai hijau, batal merah", () => {
+    const semua = (["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"] as const).map((s) => variantStatus(s));
+
+    expect(new Set(semua).size).toBeGreaterThanOrEqual(4);
+    expect(variantStatus("SELESAI")).toBe("success");
+    expect(variantStatus("BATAL")).toBe("danger");
+    expect(variantStatus("DRAFT")).toBe("warning");
   });
 });

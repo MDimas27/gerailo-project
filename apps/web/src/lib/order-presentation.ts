@@ -81,6 +81,75 @@ export function labelPembayaran(order: OrderView): RingkasanOrder["pembayaran"] 
   return order.sudah_dibayar > 0n ? "DP diterima" : "Belum dibayar";
 }
 
+/** Filter daftar pesanan: semua lane atau salah satu lane. */
+export type FilterLane = WorkLane | "SEMUA";
+
+export type BarisCari = {
+  nomor: string;
+  nama_pelanggan?: string | null;
+  telepon_pelanggan?: string | null;
+};
+
+/** Cari pesanan berdasarkan nomor, nama pelanggan, atau nomor telepon. */
+export function cocokCari(order: BarisCari, kataKunci: string): boolean {
+  const kunci = kataKunci.trim().toLowerCase();
+
+  if (!kunci) {
+    return true;
+  }
+
+  const nomor = order.nomor.toLowerCase();
+  const nama = (order.nama_pelanggan ?? "").toLowerCase();
+  const telepon = (order.telepon_pelanggan ?? "").replace(/\D/g, "");
+  const kunciAngka = kunci.replace(/\D/g, "");
+  const kunciNormal = kunciAngka.startsWith("0")
+    ? `62${kunciAngka.slice(1)}`
+    : kunciAngka;
+
+  return (
+    nomor.includes(kunci) ||
+    nama.includes(kunci) ||
+    (kunciAngka.length >= 3 &&
+      (telepon.includes(kunciAngka) || telepon.includes(kunciNormal)))
+  );
+}
+
+/** Saring daftar pesanan berdasarkan lane kerja + kata kunci (tanpa query DB). */
+export function saringPesanan<T extends BarisCari & { status: OrderStatus }>(
+  daftar: T[],
+  filter: { lane: FilterLane; kataKunci?: string },
+): T[] {
+  return daftar.filter(
+    (order) =>
+      (filter.lane === "SEMUA" || workLane(order.status) === filter.lane) &&
+      cocokCari(order, filter.kataKunci ?? ""),
+  );
+}
+
+export type VarianBadgeStatus =
+  | "success"
+  | "warning"
+  | "danger"
+  | "neutral"
+  | "info";
+
+/** Warna badge per status — tiap tahap proses punya warna berbeda. */
+export function variantStatus(status: OrderStatus): VarianBadgeStatus {
+  switch (status) {
+    case "DRAFT":
+      return "warning";
+    case "DIKONFIRMASI":
+    case "DP_DITERIMA":
+    case "SIAP_DIKIRIM":
+    case "DIKIRIM":
+      return "info";
+    case "SELESAI":
+      return "success";
+    case "BATAL":
+      return "danger";
+  }
+}
+
 function aksi(
   kind: AksiUtama["kind"],
   label: string,
