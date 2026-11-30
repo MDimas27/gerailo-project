@@ -9,6 +9,7 @@ import {
   parseRupiah,
   recordPaymentSchema,
   setShippingSchema,
+  templateUpdateWa,
   type PaymentKanal,
   type PaymentJenis,
 } from "@gerailo/shared";
@@ -123,8 +124,23 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
   const [busyRotasi, setBusyRotasi] = useState(false);
   const [info, setInfo] = useState("");
 
-  const link = `${window.location.origin}/t/${order.share_token}`;
-  const teks = templateShareWa(order);
+  const baseUrl = window.location.origin;
+  const link = `${baseUrl}/t/${order.share_token}`;
+  const laporanPending = order.laporan.find((satu) => satu.status === "DILAPORKAN");
+  const teks = templateUpdateWa(
+    {
+      status: order.status,
+      nomor: order.nomor,
+      shareToken: order.share_token,
+      total: order.total,
+      sudahDibayar: order.sudah_dibayar,
+      kurirNama: order.kurir_nama,
+      nomorResi: order.nomor_resi,
+      adaLaporanPending: order.adaLaporanPending,
+      jumlahLaporan: laporanPending?.jumlah ?? null,
+    },
+    baseUrl,
+  );
 
   async function salin() {
     try {
@@ -176,7 +192,7 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
           target="_blank"
           rel="noreferrer"
         >
-          <Button size="sm">Share WhatsApp</Button>
+          <Button size="sm">Bagikan update</Button>
         </a>
         {konfirmasiRotasi ? (
           <>
@@ -297,34 +313,6 @@ function KartuLaporanBayar({ order }: { order: OrderRecord }) {
       {galat ? <p role="alert" className="text-xs font-medium text-danger">{galat}</p> : null}
     </Card>
   );
-}
-
-/** Template WA per status (docs/MODULES/M8: dibuat/dikonfirmasi/dikirim). */
-function templateShareWa(order: OrderRecord): string {
-  const link = `${window.location.origin}/t/${order.share_token}`;
-
-  switch (order.status) {
-    case "DRAFT":
-      return `Pesanan ${order.nomor} sudah dicatat. Detail: ${link}`;
-    case "DIKONFIRMASI":
-      return order.sudah_dibayar > 0n
-        ? `Pembayaran pesanan ${order.nomor} diterima ✓ Pantau status: ${link}`
-        : `Pesanan ${order.nomor} terkonfirmasi! Rekening & rincian pembayaran: ${link}`;
-    case "DP_DITERIMA":
-      return `Pembayaran pesanan ${order.nomor} diterima ✓ Sisa ${formatRupiah(
-        moneySubtract(order.total, order.sudah_dibayar),
-      )} — pantau status: ${link}`;
-    case "SIAP_DIKIRIM":
-      return `Pesanan ${order.nomor} sedang disiapkan — pantau status: ${link}`;
-    case "DIKIRIM":
-      return `Pesanan ${order.nomor} dikirim${
-        order.kurir_nama ? ` via ${order.kurir_nama}` : ""
-      }${order.nomor_resi ? ` resi ${order.nomor_resi}` : ""}. Pantau di: ${link}`;
-    case "SELESAI":
-      return `Pesanan ${order.nomor} selesai — terima kasih! ${link}`;
-    case "BATAL":
-      return `Pesanan ${order.nomor} dibatalkan. ${link}`;
-  }
 }
 
 export function OrderDetailPage() {

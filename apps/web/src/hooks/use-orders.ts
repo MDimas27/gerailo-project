@@ -51,6 +51,8 @@ export type OrderRecord = {
   payments: OrderPayment[];
   /** P1: laporan bayar buyer yang masih DILAPORKAN. */
   laporan: OrderLaporan[];
+  /** P1: turunan `laporan` — true bila ada laporan berstatus DILAPORKAN. */
+  adaLaporanPending: boolean;
 };
 
 type RawOrder = {
@@ -143,6 +145,15 @@ function assemble(
       }));
     const ongkir = parseRupiah(order.ongkir);
     const customer = customerMap.get(order.customer_id);
+    const laporanOrder = laporan
+      .filter((satu) => satu.order_id === order.id)
+      .map((satu) => ({
+        id: satu.id,
+        jumlah: parseRupiah(satu.jumlah),
+        catatan: satu.catatan,
+        tanggal: satu.tanggal,
+        status: satu.status,
+      }));
 
     return {
       id: order.id,
@@ -163,15 +174,8 @@ function assemble(
       metode_bayar: order.metode_bayar,
       items: orderItems,
       payments: orderPayments,
-      laporan: laporan
-        .filter((satu) => satu.order_id === order.id)
-        .map((satu) => ({
-          id: satu.id,
-          jumlah: parseRupiah(satu.jumlah),
-          catatan: satu.catatan,
-          tanggal: satu.tanggal,
-          status: satu.status,
-        })),
+      laporan: laporanOrder,
+      adaLaporanPending: laporanOrder.some((satu) => satu.status === "DILAPORKAN"),
     };
   });
 }
