@@ -93,6 +93,14 @@ Alur penuh di HP: order → share WA → buyer buka link → status ikut berubah
 sama (min. 4 tahap dites) → (P1) lapor bayar → konfirmasi seller → kirim + resi →
 security tests hijau; 404/rotasi jalan; status AGENTS.md + LESSONS-LEARNED diperbarui.
 
+## Status P1 sisa — SELESAI STAGING 30 Nov 2026
+
+- **Kuitansi PDF buyer** (`/t/:token`): tombol "Cetak / Simpan PDF" + print CSS (`@page` 12mm, `no-print`, tautan hitam); bukti `docs/evidence/m8/sisa/kuitansi.pdf` (129 KB). Print sisi seller = backlog.
+- **Resi = tautan lacak**: `packages/shared/src/kurir.ts` — 8 kurir, alias resmi EKSAK case-insensitive, trim, `encodeURIComponent`; JNE tanpa deep-link GET (verifikasi HTTP 404) → resi teks biasa + backlog.
+- **Template "Bagikan update" WA**: `packages/shared/src/wa-update.ts` — 7 status + "Menunggu konfirmasi" + fallback generik; `baseUrl` parameter; uang via `money.ts`; selalu memuat `/t/:token`; tanpa PII/rekening.
+- Smoke dua-mode **PASSED 17,8 dtk** (CEK0–CEK4: bundle, kuitansi PDF, href lacak, teks WA, tanpa PII); Vitest **213→228**; pgTAP tetap **557**; bundle staging `index-37yR0Fr3.js` → `index-C8IGge1v.js`.
+- Produksi/tag: menunggu ACC terpisah (+ cek manual dialog print di perangkat asli).
+
 ## Urutan build
 W4 PERTAMA (data order sudah siap dari M4). Dependensi: M4 (wajib), M1 (identitas toko
 opsional). Tidak bergantung M5–M7. Urutan: P0 (link, share, status dinamis) → P1 (lapor
