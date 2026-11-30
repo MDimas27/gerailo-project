@@ -101,6 +101,12 @@ security tests hijau; 404/rotasi jalan; status AGENTS.md + LESSONS-LEARNED diper
 - Smoke dua-mode **PASSED 17,8 dtk** (CEK0–CEK4: bundle, kuitansi PDF, href lacak, teks WA, tanpa PII); Vitest **213→228**; pgTAP tetap **557**; bundle staging `index-37yR0Fr3.js` → `index-C8IGge1v.js`.
 - Produksi/tag: menunggu ACC terpisah (+ cek manual dialog print di perangkat asli).
 
+## Review UI 30 Nov 2026 (pasca smoke HP)
+
+- **Stepper 5 tahap ala marketplace** (`tahapanBuyer`): Pesanan dibuat → Pembayaran → Diproses → Dikirim → Selesai; ikon centang/titik aktif, detail kurir+resi, label "Tahap saat ini" — tanpa angka 1–9 yang membingungkan.
+- **Konfirmasi bayar satu-ketukan**: tombol "Saya sudah transfer" (tanpa isi nominal/catatan) → laporan DILAPORKAN + langsung membuka WhatsApp seller dengan template berisi nomor + nominal + tautan. Tombol "Tanya / konfirmasi ke toko" kini memuat rincian item + total + tautan.
+- **"Bagikan update" pakai share sheet** (`navigator.share`) — pilih WhatsApp/DM/media lain; fallback WhatsApp bila Web Share API tidak ada.
+
 ## Urutan build
 W4 PERTAMA (data order sudah siap dari M4). Dependensi: M4 (wajib), M1 (identitas toko
 opsional). Tidak bergantung M5–M7. Urutan: P0 (link, share, status dinamis) → P1 (lapor

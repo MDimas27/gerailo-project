@@ -216,8 +216,9 @@ test("M8 P1 smoke: lapor bayar → menunggu → seller putuskan → uang via rec
     timeout: 20_000,
   });
   await expect(
-    page.getByText("Transfer BCA 28 Nov 20:15 Rp165.000"),
+    page.getByText("Konfirmasi cepat dari halaman transaksi"),
   ).toBeVisible();
+  await expect(page.getByText("Rp165.000").first()).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/p1-cek4-seller-kartu.png` });
   await page.getByText("Tandai terkonfirmasi").click();
   await expect(

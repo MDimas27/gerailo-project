@@ -1,0 +1,60 @@
+{
+  "tanggal": "2026-11-30T10:10:35.461Z",
+  "order_id": "ae4bbf1c-ba75-403a-b38e-df93950a9e65",
+  "nomor": "ORD-20261130-004",
+  "link": "https://gerailo-staging.mdimas-jobs.workers.dev/t/74a5276aea5b4acd01ea998f42b0cc4e",
+  "log": [
+    {
+      "cek": "STEP1",
+      "hasil": "order baru dibuat via UI: ae4bbf1c-ba75-403a-b38e-df93950a9e65"
+    },
+    {
+      "cek": "STEP2",
+      "hasil": "status DRAFT nomor ORD-20261130-004"
+    },
+    {
+      "cek": "STEP3",
+      "hasil": "buyer membuka link: timeline + instruksi bayar tampil"
+    },
+    {
+      "cek": "STEP4",
+      "hasil": "form lapor meminta nominal+catatan (input jumlah=1)"
+    },
+    {
+      "cek": "STEP5",
+      "hasil": "buyer lapor → Menunggu konfirmasi"
+    },
+    {
+      "cek": "STEP6",
+      "hasil": "pelaporan 100000 → seller catat DP via record_payment"
+    },
+    {
+      "cek": "SHOT",
+      "hasil": "screenshot 06-seller-kartu-laporan gagal (tidak fatal)"
+    },
+    {
+      "cek": "STEP7",
+      "hasil": "seller menandai laporan KONFIRMASI"
+    },
+    {
+      "cek": "STEP8",
+      "hasil": "buyer: Pembayaran dikonfirmasi + sisa 65.000"
+    },
+    {
+      "cek": "STEP9",
+      "hasil": "seller Tandai siap dikirim → buyer ikut berubah"
+    },
+    {
+      "cek": "STEP10",
+      "hasil": "form kurir tidak tampil — perlu cek manual"
+    },
+    {
+      "cek": "STEP10",
+      "hasil": "buyer: Dalam pengiriman; Lacak paket=(tidak ada)"
+    },
+    {
+      "cek": "STEP11",
+      "hasil": "tombol Cetak di halaman buyer=1"
+    }
+  ]
+}
