@@ -145,3 +145,5 @@ gate (pola sama dengan sesi M7/SSoT yang sudah di-ACC).
 
 **Verdict akhir: MERGE (1 Des 2026)** — semua checklist lolos, test hijau, bukti lengkap; siap ACC promosi produksi (`production.yml` + tag `m8-production-v3`) setelah cek manual founder (print native, share sheet, satu-ketukan). F3 (docs UI-UX §8) = backlog.
 
+**Cek manual founder (1 Des 2026): OK** — print native (Simpan PDF), share sheet asli, dan tombol "Saya sudah transfer" → WhatsApp berjalan sesuai. Evidence penutup: `docs/evidence/m8/closing/` (format README: `stamp`, `shotDir`, `results[]`). **Produksi belum dipromosikan — menunggu ACC eksplisit.**
+

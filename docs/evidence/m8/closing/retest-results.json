@@ -1,0 +1,26 @@
+{
+  "stamp": "011200",
+  "shotDir": "docs/evidence/m8/closing",
+  "device": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
+  "bundle": "index-DQ4QnsDW.js",
+  "ciRun": "46539774461",
+  "versionId": "397c1279-77b2-464b-b874-c7e45f227f47 (produksi — tidak berubah; sesi ini staging-only)",
+  "catatan": "Sesi M8-P1-sisa + review UI + UX daftar pesanan. Cek manual founder 1 Des 2026: print native, share sheet asli, satu-ketukan → OK. Produksi BELUM dipromosikan (menunggu ACC terpisah).",
+  "results": [
+    { "nama": "CEK1 kuitansi PDF print (buyer)", "lulus": true, "detail": "PDF 140 KB; print CSS @page + no-print; screenshot CEK1-kuitansi-print.png" },
+    { "nama": "CEK2 resi link tracking", "lulus": true, "detail": "JP 123/456 → https://jet.co.id/track?awb=JP%20123%2F456 (encodeURIComponent)" },
+    { "nama": "CEK3 Bagikan update via share sheet", "lulus": true, "detail": "navigator.share (fallback WA diuji; teks memuat /t/:token + tautan lacak)" },
+    { "nama": "CEK4 teks WA tanpa PII", "lulus": true, "detail": "tanpa telepon/alamat/rekening (rules/00 §13)" },
+    { "nama": "CEK5 konfirmasi bayar satu-ketukan", "lulus": true, "detail": "Tombol 'Saya sudah transfer' → laporan DILAPORKAN + WA prefilled berisi nomor+nominal+tautan (assert request wa.me); screenshot CEK5-satu-ketukan.png" },
+    { "nama": "CEK6 stepper 5 tahap buyer", "lulus": true, "detail": "Pesanan dibuat → Pembayaran → Diproses → Dikirim → Selesai; label 'Tahap saat ini'; tanpa angka" },
+    { "nama": "CEK7 kirim via form UI", "lulus": true, "detail": "Kartu 'Kirim pesanan' + input Kurir/Nomor resi + 'Tandai dikirim' (smoke 12,0 dtk)" },
+    { "nama": "CEK8 cek manual founder (perangkat asli)", "lulus": true, "detail": "Dikonfirmasi founder 1 Des 2026: print native, share sheet asli, satu-ketukan → OK" },
+    { "nama": "CEK9 UX daftar pesanan", "lulus": true, "detail": "Pencarian nomor/nama/telepon, tab Semua/status+jumlah, warna badge per status, bar progres 5 tahap; founder: 'sudah sesuai'" }
+  ],
+  "readme": {
+    "CEK1": { "order": "ORD-20261130-004", "snap": { "pdf_bytes": 143360, "label": "140 KB" } },
+    "CEK2": { "snap": { "href": "https://jet.co.id/track?awb=JP%20123%2F456" } },
+    "CEK5": { "snap": { "jenis_laporan": "DILAPORKAN", "uang": "tidak berubah (record_payment seller)" } },
+    "CEK7": { "snap": { "kurir": "J&T", "resi": "JP 123/456", "status": "DIKIRIM" } }
+  }
+}
