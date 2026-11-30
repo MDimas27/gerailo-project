@@ -1,0 +1,973 @@
+# GERAILO
+
+## Product, Business & Technical Blueprint
+
+**Dokumen Induk — Single Source of Truth (SSoT)**
+
+| Meta | Nilai |
+| --- | --- |
+| Versi | 2.0 |
+| Tanggal | 30 November 2026 |
+| Status | Baseline arah produk, bisnis, dan pengembangan |
+| Platform utama | Progressive Web App (PWA) |
+| Target pasar awal | Indonesia |
+| Model bisnis | SaaS (Software as a Service) |
+| Bahasa dokumen | Indonesia |
+
+**Riwayat versi**
+
+| Versi | Tanggal | Perubahan | Status |
+| --- | --- | --- | --- |
+| 1.0 | 30 November 2026 | Baseline awal blueprint induk: visi, dua mode operasional, halaman publik pelanggan, model data, arsitektur, roadmap, dan strategi bisnis | Baseline |
+| 2.0 | 30 November 2026 | Pemantapan konsep: katalog digital (Shareable Business Catalog) disatukan sebagai bagian organik ekosistem produk — tahap pra-pesanan pada rantai nilai, halaman publik kedua, entitas data, target milestone, strategi akuisisi, metrik, dan keputusan final | Baseline baru |
+
+> Dokumen ini adalah acuan bersama setiap kali mengambil keputusan produk, mendesain database, menulis kode, menentukan prioritas fitur, maupun menyusun strategi bisnis. Dokumen ini tidak berarti semua hipotesis bisnis sudah terbukti; aspek harga, segmentasi, diferensiasi, dan product-market fit harus terus divalidasi.
+
+---
+
+## Daftar Isi
+
+1. Executive Summary
+2. Latar Belakang dan Masalah yang Ingin Diselesaikan
+3. Visi, Misi, dan Arah Bisnis
+4. Target Pasar dan Segmen Pengguna
+5. Konsep Produk: Satu Aplikasi, Dua Mode Operasional
+6. Ekosistem Produk dari Perkenalan sampai Selesai
+7. Halaman Publik Gerailo: Katalog Digital & Customer Order Page
+8. Modul Produk dan Prioritas Fitur
+9. Model Data dan Prinsip Bisnis
+10. Arsitektur Teknis
+11. Strategi Platform dan Domain
+12. Strategi Bisnis dan Monetisasi
+13. Analisis Persaingan dan Diferensiasi
+14. Roadmap Pengembangan
+15. Metrik Keberhasilan
+16. Prinsip Pengembangan Produk
+17. Hal yang Tidak Menjadi Prioritas MVP
+18. Risiko dan Mitigasi
+19. Aturan SSoT dan Pengelolaan Perubahan
+20. Keputusan Final yang Dikunci untuk Tahap Saat Ini
+21. Arah Eksekusi Selanjutnya
+
+---
+
+## 1. Executive Summary
+
+Gerailo adalah aplikasi manajemen pesanan, pekerjaan, pelanggan, dan transaksi bisnis yang dirancang untuk membantu pelaku usaha kecil dan menengah mengelola operasional secara lebih terstruktur, transparan, dan profesional — **sekaligus membantu mereka memperkenalkan apa yang dijual** melalui katalog digital yang profesional dan mudah dibagikan.
+
+Gerailo berangkat dari masalah umum pelaku usaha yang menerima pesanan atau permintaan pekerjaan melalui WhatsApp, Instagram, telepon, maupun komunikasi langsung. Sebelum pesanan itu lahir, pemilik usaha berulang kali menjawab pertanyaan yang sama: produknya apa saja, harganya berapa, bisa custom, dan cara pesannya bagaimana. Setelah pesanan lahir, informasi pesanan sering tersebar di berbagai percakapan; pemilik usaha harus mengingat status pekerjaan, menginformasikan perkembangan kepada pelanggan, mencatat pembayaran, serta menghitung pemasukan dan pengeluaran secara terpisah.
+
+Gerailo menyatukan seluruh rantai tersebut dalam satu aplikasi. Pelanggan tidak harus menginstal aplikasi atau membuat akun; mereka cukup menerima tautan khusus untuk melihat katalog bisnis, informasi pesanan, perkembangan status, pembayaran, dan dokumen yang relevan.
+
+Gerailo bukan sekadar aplikasi kasir, aplikasi invoice, katalog e-commerce, atau aplikasi pencatat pesanan. Gerailo dibangun sebagai sistem operasional bisnis sederhana yang menghubungkan:
+
+1. Perkenalan produk dan layanan (katalog digital).
+2. Pelanggan.
+3. Pesanan atau pekerjaan.
+4. Proses operasional.
+5. Pembayaran.
+6. Pencatatan keuangan.
+7. Komunikasi dan transparansi kepada pelanggan.
+
+**Janji utama Gerailo:**
+
+- Calon pelanggan mudah melihat apa yang dijual bisnis melalui satu tautan katalog.
+- Pesanan dan pekerjaan tidak mudah terlewat.
+- Pelanggan tidak perlu terus-menerus menanyakan perkembangan.
+- Pemilik usaha tidak perlu mencatat informasi yang sama berulang kali.
+- Transaksi bisnis lebih mudah dipantau.
+
+Prinsip fondasi seluruh pengembangan:
+
+**Gerailo harus membantu pemilik usaha mengelola pekerjaan dan pesanan dengan lebih profesional, tanpa membuat mereka memiliki pekerjaan administrasi tambahan.**
+
+---
+
+## 2. Latar Belakang dan Masalah yang Ingin Diselesaikan
+
+### 2.1 Kondisi pasar
+
+Banyak usaha kecil dan menengah sudah menggunakan teknologi digital untuk mendapatkan pelanggan, tetapi operasional internalnya masih bergantung pada cara manual. Contohnya:
+
+- Pesanan diterima melalui WhatsApp.
+- Detail produk dicatat di chat atau buku.
+- Status pekerjaan diingat sendiri.
+- Pembayaran DP dan pelunasan dicatat terpisah.
+- Pengeluaran usaha tidak selalu tercatat.
+- Pelanggan harus bertanya secara manual mengenai perkembangan pesanan.
+- Foto hasil pekerjaan dan bukti serah terima tersebar di galeri atau percakapan.
+
+Permasalahan yang sama juga terjadi di sisi penjualan: ketika calon pelanggan bertanya "kamu jual apa? berapa harganya?", jawaban harus diketik ulang di setiap percakapan, katalog produk hanya hidup sebagai screenshot di galeri, dan informasi harga tidak pernah tampil dengan cara yang meyakinkan. Akibatnya, semakin banyak pesanan dan calon pelanggan, semakin besar risiko kesalahan administrasi dan semakin banyak penjualan yang hilang di tengah jalan.
+
+### 2.2 Masalah inti
+
+Gerailo berfokus pada enam masalah:
+
+**A. Informasi pesanan tidak terpusat**
+
+Informasi pelanggan, detail pesanan, harga, kesepakatan, dan catatan pekerjaan tersebar.
+
+**B. Proses pekerjaan sulit dipantau**
+
+Pemilik usaha tidak memiliki gambaran yang jelas mengenai pekerjaan baru, sedang dikerjakan, tertunda, atau sudah selesai.
+
+**C. Komunikasi pelanggan menyita waktu**
+
+Pelanggan berulang kali bertanya mengenai status pekerjaan, jadwal, dan pembayaran.
+
+**D. Pembayaran tidak terdokumentasi dengan baik**
+
+DP, pembayaran sebagian, pelunasan, dan pengembalian dana berpotensi tidak tercatat secara konsisten.
+
+**E. Keuangan usaha tidak terlihat secara menyeluruh**
+
+Pemilik usaha sulit membedakan nilai pesanan, uang yang benar-benar diterima, biaya operasional, dan estimasi keuntungan.
+
+**F. Produk dan layanan sulit diperkenalkan dengan profesional**
+
+Katalog, harga, dan ketentuan pemesanan tersebar di screenshot, chat, dan kepala pemilik usaha; calon pelanggan yang baru mengenal bisnis tidak punya satu tempat yang rapi untuk melihat apa yang ditawarkan.
+
+### 2.3 Prinsip penyelesaian
+
+Gerailo tidak berusaha menggantikan seluruh sistem bisnis yang sudah digunakan pelanggan. Gerailo menjadi pusat pencatatan dan pemantauan operasional yang mudah digunakan, sementara komunikasi pelanggan tetap berlangsung melalui WhatsApp atau kanal lain. Untuk sisi perkenalan produk, Gerailo menyediakan katalog digital berupa satu tautan publik — bukan toko online — sehingga pemilik usaha menjelaskan produknya sekali, dan tautan itu yang bekerja seterusnya.
+
+---
+
+## 3. Visi, Misi, dan Arah Bisnis
+
+### 3.1 Visi
+
+Menjadi platform manajemen operasional bisnis yang sederhana dan dapat digunakan oleh berbagai jenis usaha untuk mengelola pesanan, pekerjaan, pelanggan, dan transaksi secara profesional — dimulai dari memperkenalkan produk sampai pekerjaan selesai.
+
+### 3.2 Misi
+
+1. Menyederhanakan administrasi usaha.
+2. Membantu pemilik bisnis mengelola pesanan dan pekerjaan secara terstruktur.
+3. Membantu pemilik bisnis memperkenalkan produk dan layanan dengan satu tautan yang profesional.
+4. Meningkatkan kepercayaan pelanggan melalui informasi yang transparan.
+5. Menghubungkan proses operasional dengan pencatatan keuangan.
+6. Menyediakan teknologi yang mudah diakses tanpa mengharuskan pelanggan memasang aplikasi.
+
+### 3.3 Positioning
+
+**Gerailo — Simple Order & Business Management.**
+
+Alternatif positioning untuk komunikasi yang lebih spesifik:
+
+**Manage Orders. Track Work. Keep Customers Informed.**
+
+Gerailo diposisikan sebagai aplikasi pengelolaan pesanan dan pekerjaan yang praktis untuk bisnis kecil dan menengah. Katalog digital adalah bagian dari positioning ini, bukan produk terpisah: Gerailo membantu bisnis terlihat profesional sejak calon pelanggan membuka tautan pertama, sampai pesanan selesai dikerjakan.
+
+Gerailo tidak boleh mengklaim sebagai satu-satunya aplikasi di pasar atau tidak memiliki pesaing. Diferensiasi dibangun melalui kesederhanaan, fleksibilitas, pengalaman pengguna, dan integrasi proses operasional dengan pembayaran serta pencatatan transaksi.
+
+### 3.4 Target jangka panjang
+
+- Menjadi aplikasi operasional harian untuk usaha kecil dan menengah.
+- Memiliki ekosistem pelanggan dan pemilik usaha melalui tautan publik — katalog di satu sisi dan halaman pesanan di sisi lain.
+- Mengembangkan fitur pembayaran, otomatisasi, dan integrasi bisnis.
+- Memungkinkan penggunaan lintas sektor tanpa membuat aplikasi terpisah untuk setiap industri.
+- Membuka peluang ekspansi ke pasar internasional setelah validasi pasar awal.
+
+---
+
+## 4. Target Pasar dan Segmen Pengguna
+
+### 4.1 Target pasar awal
+
+Pelaku usaha kecil dan menengah di Indonesia yang mengelola pesanan atau pekerjaan melalui komunikasi langsung dengan pelanggan.
+
+Karakteristik utama:
+
+- Menggunakan WhatsApp sebagai kanal komunikasi.
+- Memiliki pesanan yang membutuhkan proses atau tahapan.
+- Memerlukan DP atau pembayaran bertahap.
+- Memiliki aktivitas operasional yang perlu dipantau.
+- Membutuhkan pencatatan transaksi sederhana.
+- Sering diminta menunjukkan daftar produk atau layanan beserta harganya.
+- Belum membutuhkan ERP atau sistem akuntansi kompleks.
+
+### 4.2 Segmen pengguna potensial
+
+**Segmen A — Product & Pre-Order Business**
+
+Contoh: kue dan bakery; hampers dan souvenir; konveksi dan pakaian custom; percetakan; kerajinan tangan; catering dan pesanan makanan; produk made-to-order.
+
+Kebutuhan khas: katalog produk dengan foto dan harga "mulai dari", konfirmasi desain custom, DP sebelum produksi.
+
+**Segmen B — Service & Work Order Business**
+
+Contoh: servis AC; perbaikan elektronik; bengkel dan reparasi; instalasi dan maintenance; jasa konstruksi skala kecil; pekerjaan lapangan; distribusi material dan pengiriman berbasis pesanan; jasa teknis dan pekerjaan proyek.
+
+Kebutuhan khas: katalog layanan/paket servis (harga bisa "mulai dari" atau "setelah survei"), penawaran sebelum pekerjaan, dokumentasi pekerjaan.
+
+### 4.3 Persona utama
+
+**Pemilik usaha atau operator:**
+
+- Mengelola sendiri atau bersama beberapa staf.
+- Tidak memiliki tim administrasi khusus.
+- Menginginkan proses yang mudah dipelajari.
+- Tidak ingin pelanggan diwajibkan menginstal aplikasi.
+- Membutuhkan informasi operasional dan keuangan yang mudah dipahami.
+- Membutuhkan cara cepat menjawab "jual apa dan berapa" tanpa mengetik ulang.
+
+**Pelanggan akhir:**
+
+- Ingin mengetahui produk atau layanan yang ditawarkan sebelum bertanya lebih jauh.
+- Ingin mengetahui status pesanan atau pekerjaan.
+- Ingin mengetahui jumlah pembayaran.
+- Membutuhkan bukti atau dokumen transaksi.
+- Tidak ingin membuat akun hanya untuk memantau pesanan.
+
+---
+
+## 5. Konsep Produk: Satu Aplikasi, Dua Mode Operasional
+
+Gerailo menggunakan satu aplikasi dan satu fondasi data, tetapi mendukung dua jenis proses bisnis. Pemilihan mode dilakukan pada tingkat pesanan atau pekerjaan. Satu bisnis dapat menggunakan kedua mode sekaligus. Katalog digital melayani kedua mode sekaligus: produk untuk Order Mode dan layanan untuk Work Mode (lihat Bagian 5.4).
+
+### 5.1 Order Mode — Product & Pre-Order Management
+
+Ditujukan untuk bisnis yang menerima pesanan produk, baik produk siap jual maupun produk yang perlu dibuat terlebih dahulu.
+
+Contoh alur: pesanan diterima; detail dan harga dikonfirmasi; menunggu pembayaran atau DP; produksi atau persiapan; produk siap; pengiriman atau pengambilan; pesanan selesai.
+
+Informasi yang relevan: nama produk; jumlah; varian atau spesifikasi; harga; tanggal pesanan; target selesai; DP dan pelunasan; catatan produksi; foto produk; informasi pengiriman.
+
+### 5.2 Work Mode — Service & Work Order Management
+
+Ditujukan untuk bisnis yang menerima permintaan pekerjaan atau layanan.
+
+Contoh alur: permintaan pekerjaan diterima; pemeriksaan atau inspeksi; penawaran harga; persetujuan pelanggan; penjadwalan dan persiapan; pekerjaan berlangsung; pekerjaan selesai; serah terima.
+
+Informasi yang relevan: jenis pekerjaan; deskripsi dan ruang lingkup; lokasi pekerjaan; jadwal; estimasi biaya; material atau kebutuhan pekerjaan; petugas atau teknisi; foto sebelum dan sesudah; checklist pekerjaan; bukti serah terima.
+
+Untuk distribusi material atau pengiriman berbasis pekerjaan, informasi tambahan dapat mencakup kendaraan, pengemudi, lokasi pengambilan, lokasi pengiriman, dokumen pengiriman, dan bukti penerimaan. Fitur tersebut dikembangkan sebagai ekstensi Work Mode, bukan sebagai sistem logistik terpisah pada MVP.
+
+### 5.3 Prinsip desain dua mode
+
+- Satu aplikasi.
+- Satu akun bisnis.
+- Satu database inti.
+- Satu sistem pelanggan.
+- Satu sistem pembayaran.
+- Satu sistem transaksi keuangan.
+- Satu mesin tautan pelanggan.
+- Template status berbeda berdasarkan mode.
+- Informasi tambahan muncul sesuai kebutuhan.
+
+Jangan membangun dua aplikasi atau dua sistem order yang terpisah.
+
+### 5.4 Katalog digital untuk kedua mode
+
+Katalog adalah etalase pra-pesanan yang melayani kedua mode dari satu struktur data yang sama:
+
+| Aspek | Order Mode — katalog produk | Work Mode — katalog layanan |
+| --- | --- | --- |
+| Jenis item | Produk, paket, variasi, ukuran | Jenis pekerjaan, paket servis, cakupan layanan |
+| Contoh isi | Hampers, kue custom, konveksi, percetakan | Cuci AC, tambah freon, instalasi AC, maintenance rutin |
+| Tampilan harga | Harga tetap atau "mulai dari" | Harga tetap, "mulai dari", atau estimasi melalui penawaran |
+| Tindakan lanjutan | Pelanggan menghubungi untuk memesan | Pelanggan menghubungi untuk pemeriksaan atau penawaran final |
+
+Setiap item katalog memiliki **mode tampilan harga** dengan empat nilai, sehingga katalog berguna untuk toko produk maupun bisnis jasa yang harganya baru bisa ditentukan setelah konsultasi atau survei:
+
+| Mode | Tampilan di katalog | Cocok untuk |
+| --- | --- | --- |
+| `fixed` | Harga pasti, misal "Rp75.000" | Produk siap jual dengan harga stabil |
+| `starting_from` | "Mulai Rp150.000" | Produk custom atau paket dengan variasi ruang lingkup |
+| `on_request` | "Minta penawaran" (tombol WhatsApp tetap ada) | Jasa yang harganya baru diketahui setelah survei atau konsultasi |
+| `none` | Tanpa elemen harga sama sekali | Daftar layanan/paket yang sifatnya showcase kompetensi |
+
+Contoh katalog bisnis jasa — service AC "Cooling Studio": Cuci AC Reguler mulai Rp75.000/unit (`starting_from`); Isi Ulang Freon mulai Rp150.000/unit (`starting_from`); Instalasi AC Baru harga setelah survei lokasi (`on_request`); Kontrak Maintenance Bulanan untuk perkantoran dan ruko (`none`). Contoh katalog bisnis produk — "Toko Maju": Hampers Premium mulai Rp150.000; Custom Cake mulai Rp250.000.
+
+Katalog **bukan toko online**. Ia tidak memiliki keranjang, checkout, pembayaran online, promo, review, stok real-time, maupun rekomendasi produk. Katalog berhenti pada ajakan kontak WhatsApp; seluruh transaksi dikelola oleh mesin order, invoice, dan keuangan Gerailo.
+
+---
+
+## 6. Ekosistem Produk dari Perkenalan sampai Selesai
+
+Rangkaian nilai Gerailo membentuk satu rantai utuh. Katalog menempati tahap paling awal yang sebelumnya tidak dijamah: tahap sebelum pesanan lahir.
+
+![Ekosistem Gerailo](assets/ekosistem-gerailo.png)
+
+**Gambar 1. Ekosistem Gerailo — dari perkenalan produk sampai pelanggan melihat pekerjaan selesai.**
+
+| Tahap | Peran Gerailo | Keluaran |
+| --- | --- | --- |
+| 1. Katalog digital | Memperkenalkan produk dan layanan kepada publik | Satu tautan katalog profesional |
+| 2. Kontak WhatsApp | Percakapan dan klarifikasi kebutuhan | Kebutuhan yang jelas |
+| 3. Penawaran & order | Mencatat permintaan dan kesepakatan | Order tercatat, terstruktur, dan terlacak |
+| 4. Invoice & pembayaran | Mencatat tagihan dan penerimaan | Tagihan, DP, pelunasan yang rapi |
+| 5. Customer tracking | Memberikan informasi perkembangan sampai selesai | Tautan pelanggan yang selalu mutakhir |
+
+Dengan rantai ini, Gerailo tidak hanya membantu bisnis **setelah** pelanggan memesan, tetapi juga membantu bisnis **memperkenalkan apa yang mereka jual**. Dampak pemasarannya langsung: katalog adalah demo produk terbaik saat menjual Gerailo sendiri — pesan akuisisi yang didorong menjadi: *"Buat katalog profesionalmu sekali, bagikan satu link di WhatsApp — dan setiap pesanan yang masuk langsung terkelola di Gerailo."*
+
+Titik serah terima antara tahap 1-2 dan tahap 3-5 tegas dan sederhana: katalog tidak mengumpulkan data pelanggan dan tidak memproses transaksi; identitas pelanggan masuk ke sistem tepat saat pemilik bisnis membuat order, dan order yang dibuat dari item katalog ditandai bersumber dari katalog (`source = catalog`) untuk keperluan pengukuran.
+
+---
+
+## 7. Halaman Publik Gerailo: Katalog Digital & Customer Order Page
+
+Gerailo memiliki **dua halaman publik yang dibangun sebagai satu sistem**: katalog digital untuk memperkenalkan bisnis kepada publik, dan customer order page untuk memantau satu pesanan milik satu pelanggan. Keduanya berbagi komponen desain (header bisnis, tipografi, tombol WhatsApp), satu pola endpoint publik, dan satu prinsip: membuka di browser tanpa login dan tanpa instalasi.
+
+### 7.1 Katalog Digital (Shareable Business Catalog)
+
+Satu halaman publik milik satu bisnis yang menyatukan empat blok: identitas bisnis, produk dan layanan, informasi pemesanan, dan kontak. Halaman dirancang seperti dokumen bisnis yang rapi — dengan hierarki tipografi dan struktur yang terasa seperti penawaran atau invoice profesional — bukan seperti etalase toko online.
+
+![Struktur halaman katalog Gerailo](assets/struktur-katalog.png)
+
+**Gambar 2. Ilustrasi struktur halaman katalog — empat blok logis, bukan tampilan final.**
+
+| Blok | Isi | Sumber data |
+| --- | --- | --- |
+| 01 — Business Profile | Nama bisnis, logo, slug URL, deskripsi singkat, nomor WhatsApp, lokasi (opsional), jam operasional (opsional) | Tabel `businesses` + pengaturan `catalogs` |
+| 02 — Products & Services | Daftar item terkelompok per kategori sederhana; tiap item: nama, 1–3 foto, deskripsi singkat, harga sesuai mode tampilan | Tabel `catalog_items`, `catalog_categories`, `catalog_item_images` |
+| 03 — Order Information | Cara memesan, ketentuan DP, estimasi pengerjaan, informasi pengiriman atau layanan | Field pengaturan pada `catalogs` |
+| 04 — Contact & CTA | Tombol WhatsApp dengan pesan prefilled, jam kontak, ajakan bertindak yang jelas | Field kontak pada `catalogs` |
+
+Aturan konten: maksimal 3 foto per item pada MVP (dikompresi otomatis); kategori daftar datar maksimal 10, item tanpa kategori tampil di grup "Lainnya"; blok informasi pemesanan wajib ada. Alur pemilik bisnis: buat item; isi nama, deskripsi, foto, dan mode harga; atur kategori, urutan, dan status aktif; publikasikan dan bagikan tautan — target pengalaman **sepuluh menit pertama kali** dengan preview sebelum publikasi.
+
+Contoh struktur URL:
+
+```text
+gerailo.app/{business-slug}/catalog
+gerailo.app/toko-maju/catalog
+```
+
+### 7.2 Customer Order Page (Customer Tracking)
+
+Setiap pesanan atau pekerjaan memiliki tautan publik khusus yang dapat dibagikan kepada pelanggan:
+
+```text
+gerailo.app/{business-slug}/o/{public-token}
+gerailo.app/toko-maju/o/a8f3x9...
+```
+
+Pelanggan membuka tautan melalui browser tanpa harus menginstal aplikasi atau membuat akun. Komponen halaman:
+
+**A. Ringkasan pesanan atau pekerjaan** — nama bisnis; nomor pesanan; deskripsi; informasi produk atau layanan; tanggal dan target selesai.
+
+**B. Status dan timeline** — status saat ini; riwayat perubahan status; waktu pembaruan; catatan perkembangan yang aman untuk pelanggan.
+
+**C. Pembayaran** — total tagihan; DP yang telah diterima; pembayaran berikutnya; sisa tagihan; instruksi pembayaran; status pembayaran.
+
+**D. Dokumen dan komunikasi** — foto perkembangan; dokumen yang dibagikan; bukti pekerjaan atau serah terima; tombol komunikasi dengan bisnis.
+
+### 7.3 Dua model akses, satu sistem
+
+Perbedaan model akses kedua halaman disengaja dan penting:
+
+| Aspek | Katalog digital | Customer order page |
+| --- | --- | --- |
+| Tujuan | Memperkenalkan bisnis kepada publik | Memantau satu pesanan milik satu pelanggan |
+| URL | Berbasis slug, publik by design | Berbasis token acak berentropi tinggi |
+| Kerahasiaan | Tidak relevan — memang untuk disebarluaskan | Wajib — berisi data transaksi |
+| Kendali akses | Status publikasi katalog | Token dapat dicabut atau dirotasi |
+| Bila tidak tersedia | 404, keberadaan katalog tidak terungkap | 404, keberadaan pesanan tidak terungkap |
+
+### 7.4 Aturan keamanan halaman publik
+
+Berlaku untuk kedua halaman sekaligus:
+
+1. Katalog dan item nonaktif tidak pernah tampil; halaman pesanan tanpa token valid mengembalikan 404.
+2. Jangan menggunakan ID database berurutan sebagai kredensial akses; slug hanya identitas, bukan keamanan.
+3. Token pesanan acak, terpisah dari ID internal, dan dapat dicabut atau dirotasi.
+4. Endpoint publik memvalidasi di server dan hanya mengembalikan field yang diizinkan (whitelist) — katalog dan item tidak pernah dibaca langsung dari tabel internal.
+5. Catatan internal, biaya internal, margin, dan data sensitif tidak boleh terekspos.
+6. Akses file publik dibatasi pada dokumen dan gambar yang memang ditujukan untuk publik/pelanggan.
+7. Rate limiting dan caching sederhana di sisi endpoint untuk menahan penyalahgunaan.
+8. Tanpa form input publik pada MVP — satu-satunya ajakan adalah tombol WhatsApp.
+
+---
+
+## 8. Modul Produk dan Prioritas Fitur
+
+### 8.1 MVP — Fitur inti yang wajib tersedia
+
+**1. Business Management**
+
+- Registrasi dan login.
+- Profil bisnis: nama, slug, logo, deskripsi singkat, kontak, lokasi, jam operasional.
+- Pengaturan dasar.
+- Dukungan pengguna dengan beberapa bisnis.
+
+**2. Customer Management**
+
+- Data pelanggan.
+- Nama dan nomor kontak.
+- Riwayat pesanan atau pekerjaan.
+- Catatan pelanggan.
+
+**3. Order & Work Management**
+
+- Membuat pesanan atau pekerjaan.
+- Memilih Order Mode atau Work Mode.
+- Nomor pesanan.
+- Detail produk atau pekerjaan.
+- Harga dan estimasi biaya.
+- Tanggal dan target penyelesaian.
+- Status dan riwayat perubahan.
+- Catatan internal.
+- Pembuatan order dari item katalog dengan prefill detail dan penandaan `source = catalog`.
+
+**4. Customer Tracking Page**
+
+- Pembuatan tautan publik.
+- Tampilan status.
+- Ringkasan pesanan.
+- Informasi pembayaran.
+- Informasi yang dibagikan pelanggan.
+- Tombol WhatsApp atau komunikasi.
+
+**5. Payment Management**
+
+- Tagihan.
+- DP.
+- Pembayaran sebagian.
+- Pelunasan.
+- Sisa tagihan.
+- Riwayat pembayaran.
+- Status pembayaran.
+
+**6. Financial Management**
+
+- Pemasukan.
+- Pengeluaran.
+- Kategori transaksi.
+- Referensi transaksi ke pesanan.
+- Ringkasan arus kas.
+- Estimasi laba sederhana.
+
+**7. Katalog Digital & Business Showcase**
+
+- Katalog per bisnis dengan status publikasi (`draft` / `published`).
+- Item produk atau layanan dengan deskripsi, foto (maks. 3 per item, dikompresi), dan empat mode tampilan harga.
+- Kategori sederhana (daftar datar, maks. 10), urutan tampilan, dan status aktif/nonaktif per item.
+- Blok informasi pemesanan (cara pesan, ketentuan DP, estimasi pengerjaan, pengiriman).
+- Tautan katalog publik yang dapat dibagikan + preview sebelum publikasi.
+- Tombol WhatsApp dengan pesan prefilled per item.
+- Penghitung tampilan dan klik WhatsApp (ringan).
+
+**8. Sharing**
+
+- Berbagi tautan pesanan.
+- Berbagi tautan katalog melalui WhatsApp, media sosial, atau bio profil usaha.
+- Berbagi ringkasan melalui WhatsApp.
+- Membagikan informasi pembayaran.
+
+### 8.2 Pengembangan setelah MVP
+
+- Penugasan staf atau teknisi.
+- Checklist pekerjaan.
+- Foto sebelum dan sesudah.
+- Garansi pekerjaan.
+- Pengingat otomatis.
+- Penjadwalan.
+- Dokumen pengiriman.
+- Bukti serah terima.
+- Pengiriman bertahap.
+- Manajemen material sederhana.
+- Template pesan pelanggan.
+- Dashboard performa usaha.
+- Kustomisasi tema katalog dan item featured.
+
+### 8.3 Pengembangan lanjutan
+
+- Payment gateway.
+- Integrasi WhatsApp Business API.
+- Otomatisasi notifikasi.
+- Multi-user dan pengaturan hak akses lanjutan.
+- Multi-cabang.
+- Custom domain (termasuk untuk katalog).
+- AI untuk membaca chat dan membuat draft pesanan.
+- AI assistant untuk membantu operasional.
+- Integrasi akuntansi.
+- API integrasi eksternal.
+
+Semua fitur lanjutan harus berdasarkan kebutuhan pengguna yang sudah tervalidasi.
+
+---
+
+## 9. Model Data dan Prinsip Bisnis
+
+Fondasi database harus dirancang dengan benar sejak awal karena akan memengaruhi seluruh pengembangan.
+
+### 9.1 Entitas inti
+
+Struktur konseptual:
+
+**Business** — identitas bisnis; pemilik; pengaturan; slug; kontak dan informasi profil yang menjadi sumber blok Business Profile pada halaman publik.
+
+**Business Membership** — relasi pengguna dengan bisnis; peran dan hak akses.
+
+**Customer** — identitas pelanggan; kontak; informasi tambahan.
+
+**Order** — identitas pesanan; Business ID; Customer ID; Order type; status; nilai transaksi; tanggal; target penyelesaian; public token; `source` (termasuk `catalog` untuk atribusi).
+
+**Order Item / Work Detail** — detail produk atau pekerjaan; jumlah; spesifikasi; harga; biaya estimasi; referensi item katalog bila order berasal dari katalog.
+
+**Order Activity** — riwayat perubahan status; catatan perkembangan; waktu; pengguna yang melakukan perubahan.
+
+**Invoice / Payment Obligation** — nilai tagihan; jatuh tempo; status tagihan.
+
+**Payment** — pembayaran yang diterima; nominal; metode; waktu; referensi pembayaran.
+
+**Financial Transaction** — pemasukan; pengeluaran; kategori; nominal; referensi order bila relevan.
+
+**Order Attachment** — foto; dokumen; bukti pekerjaan; pengaturan visibilitas internal atau pelanggan.
+
+**Business Slug Alias** — riwayat slug lama; redirect agar tautan lama tetap berfungsi.
+
+**Catalog (kelompok katalog digital)** — empat tabel pendukung etalase:
+
+| Tabel | Fungsi | Field kunci |
+| --- | --- | --- |
+| `catalogs` | Pengaturan katalog milik satu bisnis (satu katalog per bisnis pada MVP) | `id`, `business_id` (unique), `status` (`draft`/`published`), blok informasi pemesanan, jam operasional, `published_at` |
+| `catalog_categories` | Kategori produk/layanan (daftar datar) | `id`, `business_id`, `name`, `sort_order`, `is_active` |
+| `catalog_items` | Produk atau layanan yang ditampilkan | `id`, `business_id`, `category_id` (nullable), `item_type` (`product`/`service`), `name`, `description`, `price_display` (`fixed`/`starting_from`/`on_request`/`none`), `price_amount` (nullable, numerik), `price_unit`, `sort_order`, `is_active`, `is_featured` |
+| `catalog_item_images` | Foto produk/layanan | `id`, `business_id`, `item_id`, `storage_path`, `sort_order`, `alt_text` |
+
+Untuk metrik, disertakan satu mekanisme penghitung ringan (misalnya `catalog_metrics` per bisnis: `views`, `whatsapp_clicks`). Instrumen ini sederhana tetapi wajib sejak MVP karena menjadi dasar pengukuran funnel katalog.
+
+### 9.2 Aturan penting database
+
+- Setiap data milik bisnis harus memiliki `business_id`.
+- Relasi antar data harus memeriksa kepemilikan bisnis yang sama — termasuk gambar katalog yang hanya boleh menunjuk item dalam bisnis yang sama.
+- Pengguna dapat menjadi anggota lebih dari satu bisnis; jangan mengasumsikan satu pengguna hanya memiliki satu bisnis.
+- Gunakan UUID untuk ID internal.
+- Gunakan token publik acak terpisah dari ID internal (halaman pesanan); katalog memakai slug sebagai identitas publik dengan status publikasi sebagai kendali.
+- Simpan riwayat perubahan status.
+- Simpan transaksi pembayaran sebagai catatan tersendiri.
+- Gunakan timestamp yang konsisten dan simpan timezone bisnis.
+- Gunakan tipe numerik yang tepat untuk nominal uang dan harga, bukan floating point.
+- Pertimbangkan soft delete dan audit log untuk data penting, termasuk perubahan status publikasi katalog.
+- Akses publik katalog hanya melalui endpoint/fungsi publik yang mengembalikan whitelist field; jangan membuka tabel internal secara luas demi menampilkan halaman publik.
+
+### 9.3 Prinsip keuangan
+
+Gerailo harus membedakan: nilai pesanan; nilai tagihan; uang yang sudah diterima; sisa tagihan; pengeluaran; estimasi biaya; estimasi keuntungan.
+
+Contoh: pesanan Rp1.000.000; DP diterima Rp300.000; pelunasan Rp700.000 — total penerimaan Rp1.000.000. Pengeluaran material Rp400.000. Estimasi keuntungan sederhana Rp600.000, sebelum biaya lain yang belum tercatat.
+
+Perubahan status pesanan tidak boleh otomatis menciptakan pemasukan yang sama berulang kali. Pembayaran, refund, pembatalan, dan pengeluaran harus memiliki catatan transaksi yang jelas. MVP menyediakan pencatatan keuangan operasional sederhana, bukan sistem akuntansi lengkap atau laporan pajak.
+
+---
+
+## 10. Arsitektur Teknis
+
+### 10.1 Keputusan teknologi
+
+| Lapisan | Teknologi |
+| --- | --- |
+| Frontend | React |
+| Build tool | Vite |
+| Bahasa | TypeScript |
+| Platform | PWA |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth |
+| Data access | Supabase JavaScript SDK |
+| Security | Supabase RLS |
+| File storage | Supabase Storage |
+| Server-side logic | Supabase Edge Functions |
+| Hosting frontend | Static hosting |
+| Source control | Git |
+
+Rust API tidak digunakan pada tahap ini. Backend Node.js terpisah juga belum diperlukan selama kebutuhan aplikasi dapat dipenuhi dengan Supabase dan Edge Functions.
+
+### 10.2 Arsitektur sistem
+
+**Frontend: React + Vite** — antarmuka dashboard; formulir; navigasi; validasi input dasar; tampilan data; pengalaman pengguna; halaman publik pelanggan (katalog dan halaman pesanan).
+
+**Supabase PostgreSQL** — penyimpanan data; relasi; query; constraint; database functions bila diperlukan.
+
+**Supabase Auth** — registrasi; login; session; identitas pengguna.
+
+**Supabase RLS** — isolasi data antar bisnis; hak akses berdasarkan membership dan role; perlindungan data pada level database.
+
+**Supabase Storage** — foto pekerjaan; dokumen pesanan; lampiran; bukti serah terima; foto katalog (bucket publik terpisah, kompresi otomatis, `alt_text` untuk aksesibilitas).
+
+**Supabase Edge Functions** — operasi sensitif; validasi server-side; akses data publik untuk kedua halaman publik (`GET /public/catalog/{slug}` dan endpoint tracking berbasis token); webhook; integrasi layanan eksternal.
+
+Endpoint publik katalog memiliki lima sifat: hanya mengembalikan katalog berstatus `published` (selain itu 404); hanya mengembalikan item aktif dalam urutan tampil beserta kategori dan gambar; mengembalikan whitelist field aman saja; membatasi ukuran respons dengan caching sederhana; dan menerapkan rate limiting. Pola ini menjadi acuan seluruh halaman publik Gerailo.
+
+### 10.3 Environment configuration
+
+Frontend menggunakan konfigurasi environment, misalnya `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (atau publishable key sesuai konfigurasi proyek). Nilai tersebut digunakan untuk menginisialisasi Supabase client. Jangan pernah memasukkan service role key, secret API key, atau kredensial server ke dalam frontend maupun variabel `VITE_`.
+
+### 10.4 Keamanan wajib
+
+Keamanan merupakan persyaratan dasar, bukan fitur tambahan.
+
+1. RLS aktif pada seluruh tabel yang dapat diakses melalui API.
+2. Policy harus membatasi akses berdasarkan business membership dan hak akses.
+3. Jangan mempercayai `business_id` yang dikirim oleh frontend tanpa memverifikasinya.
+4. Operasi sensitif harus divalidasi di server.
+5. Token publik harus acak dan dapat dicabut.
+6. Endpoint publik hanya mengembalikan field yang diizinkan.
+7. File pelanggan dan file internal harus memiliki aturan akses berbeda — bucket publik katalog terpisah dari bucket privat order.
+8. Webhook pembayaran harus diverifikasi.
+9. Perubahan transaksi dan status penting harus memiliki audit trail.
+10. Database harus memiliki strategi backup dan pemulihan.
+
+### 10.5 Kapan backend terpisah diperlukan?
+
+Backend Node.js/TypeScript dapat ditambahkan ketika terdapat kebutuhan nyata seperti background job yang kompleks; antrean pekerjaan; integrasi API eksternal yang semakin banyak; pemrosesan data berat; atau layanan khusus yang tidak cocok ditempatkan di Edge Functions. Rust dapat dipertimbangkan bila ada kebutuhan performa atau concurrency khusus dan kemampuan tim mendukungnya. Keputusan ini tidak perlu diambil sekarang.
+
+---
+
+## 11. Strategi Platform dan Domain
+
+### 11.1 PWA sebagai platform utama
+
+Gerailo dimulai sebagai PWA agar dapat digunakan dari browser; dapat dipasang di perangkat yang mendukung instalasi PWA; dapat diakses melalui desktop dan ponsel; tidak memerlukan proses publikasi aplikasi untuk setiap perubahan; dan pelanggan dapat membuka tautan katalog maupun tautan pesanan tanpa instalasi.
+
+### 11.2 Struktur domain
+
+Rekomendasi:
+
+- `gerailo.app` — landing page dan informasi produk.
+- `app.gerailo.app` — dashboard pemilik usaha.
+- `gerailo.app/{slug}/catalog` — katalog publik bisnis.
+- `gerailo.app/{slug}/o/{token}` — halaman pesanan pelanggan.
+
+Custom domain untuk bisnis — termasuk untuk katalog — dapat menjadi fitur berbayar di masa depan.
+
+### 11.3 Android dan Play Store
+
+Aplikasi Android native belum menjadi prioritas. Jika kebutuhan pengguna sudah terbukti, Gerailo dapat dipaketkan melalui pendekatan seperti Trusted Web Activity atau teknologi pembungkus yang sesuai. Kualitas PWA, keamanan, pengalaman pengguna, dan persyaratan distribusi tetap harus dipenuhi; publikasi ke Play Store bukan jaminan otomatis.
+
+### 11.4 Kesiapan internasional
+
+Arsitektur perlu menyiapkan locale, currency, timezone, format tanggal, dan bahasa. Namun pemasaran dan validasi awal difokuskan pada Indonesia.
+
+---
+
+## 12. Strategi Bisnis dan Monetisasi
+
+### 12.1 Model bisnis
+
+Gerailo menggunakan model SaaS dengan kemungkinan paket gratis dan berlangganan. Pendapatan utama berasal dari langganan bulanan atau tahunan. Pendapatan tambahan dapat berasal dari: custom domain; kapasitas penyimpanan tambahan; fitur otomatisasi; integrasi premium; paket multi-user; fitur bisnis lanjutan.
+
+### 12.2 Rancangan paket awal
+
+Harga dan batas penggunaan berikut merupakan hipotesis awal untuk diuji, bukan harga final.
+
+**Free** — satu bisnis; fitur dasar pesanan; customer tracking page; katalog digital dasar (etalase + tombol WhatsApp); pencatatan transaksi sederhana; batas penggunaan tertentu.
+
+**Pro** — pengelolaan order lebih banyak; fitur keuangan lebih lengkap; foto dan dokumen lebih banyak; template dan pengaturan tambahan; kustomisasi katalog (tema tampilan, item featured); riwayat dan laporan lebih lengkap.
+
+**Business** — multi-user; pengaturan role; operasional tim; fitur Work Mode lanjutan; otomatisasi; fitur bisnis tambahan; domain kustom untuk katalog (kandidat).
+
+Katalog dasar sengaja tersedia sejak paket Free karena berfungsi sebagai alat akuisisi: semakin banyak katalog publik yang hidup, semakin banyak bisnis yang terikat pada alur order Gerailo. Paket dan harga final ditentukan setelah pengujian willingness to pay.
+
+### 12.3 Strategi masuk pasar
+
+Fokus awal pada kelompok pengguna yang memiliki masalah operasional jelas. Prioritas validasi: usaha produk custom dan pre-order; usaha jasa perbaikan atau servis; usaha teknis dan pekerjaan lapangan. Jangan langsung memasarkan Gerailo sebagai aplikasi untuk semua industri dengan pesan yang terlalu umum. Gunakan contoh penggunaan yang spesifik untuk setiap segmen, tetapi tetap menggunakan produk inti yang sama.
+
+### 12.4 Kanal pemasaran
+
+- Konten edukasi melalui Instagram dan TikTok.
+- Video demonstrasi alur pesanan.
+- Konten tentang masalah administrasi usaha.
+- Komunitas UMKM.
+- Kemitraan dengan konsultan atau pendamping UMKM.
+- Program referral.
+- SEO melalui artikel dan landing page.
+- Demo langsung kepada calon pengguna.
+
+### 12.5 Strategi akuisisi utama
+
+Ada dua pesan pintu masuk yang dipakai bersama:
+
+1. **Perkenalan (katalog):** "Buat katalog profesionalmu sekali, bagikan satu link di WhatsApp — dan setiap pesanan yang masuk langsung terkelola di Gerailo."
+2. **Transparansi (tracking link):** "Bagikan satu link kepada pelanggan. Mereka bisa melihat status pesanan, informasi pembayaran, dan perkembangan pekerjaan tanpa harus terus bertanya melalui WhatsApp."
+
+Katalog adalah demo produk terbaik untuk materi pemasaran, konten edukasi Instagram/TikTok, dan bahan program referral; katalog nyata milik pengguna awal menjadi bukti sosial. Kedua pengalaman tersebut harus menjadi pengalaman pertama yang mudah dipahami calon pengguna.
+
+---
+
+## 13. Analisis Persaingan dan Diferensiasi
+
+Gerailo memasuki pasar yang sudah memiliki aplikasi POS, invoice, order management, accounting, dan field service management. Contoh kategori kompetitor: aplikasi POS dan manajemen jasa; aplikasi invoice dan pembayaran; aplikasi pencatatan order; aplikasi manajemen pekerjaan lapangan; sistem ERP dan akuntansi. Beberapa produk yang pernah menjadi referensi analisis antara lain Sadee POS, BengkelBaik POS, NotaPro, CatatOrder, Pantauin, JastipOS, dan Krealogi. Keberadaan produk tersebut berarti Gerailo tidak boleh mengandalkan klaim bahwa pasar belum memiliki solusi.
+
+**Diferensiasi yang ingin dibangun:**
+
+1. Satu sistem untuk pesanan produk dan pekerjaan jasa.
+2. Katalog etalase yang menyatu dengan alur order — perkenalan, kesepakatan, dan pelaporan dalam satu rantai, bukan tiga alat terpisah.
+3. Alur sederhana tanpa konfigurasi rumit.
+4. Halaman publik tanpa instalasi aplikasi — katalog untuk calon pelanggan, tracking link untuk pelanggan yang sudah memesan.
+5. Pembayaran dan transaksi terhubung dengan pesanan.
+6. Cocok untuk usaha kecil yang belum membutuhkan ERP kompleks.
+7. Fokus pada pengurangan pekerjaan administrasi.
+
+Diferensiasi ini harus dibuktikan melalui penggunaan nyata dan feedback pelanggan.
+
+---
+
+## 14. Roadmap Pengembangan
+
+Roadmap menggunakan milestone, bukan tanggal rilis yang kaku. Setiap milestone harus memenuhi kriteria selesai sebelum berpindah ke tahap berikutnya.
+
+### Milestone 1 — Fondasi
+
+- Audit aplikasi React + Vite yang sudah ada.
+- Audit struktur folder dan dependency.
+- Memastikan Supabase terhubung.
+- Menetapkan database schema (termasuk skema katalog).
+- Menetapkan Auth.
+- Mengaktifkan dan menguji RLS.
+- Membuat business profile dan membership.
+
+**Hasil:** Fondasi aplikasi dan isolasi data siap digunakan.
+
+### Milestone 2 — Core Order & Work Management
+
+- Customer management.
+- Order Mode.
+- Work Mode.
+- Order detail.
+- Status dan timeline.
+- Catatan internal.
+- Nomor pesanan.
+
+**Hasil:** Pemilik usaha dapat membuat dan mengelola pesanan atau pekerjaan.
+
+### Milestone 3 — Halaman Publik: Tracking & Katalog
+
+- Public token, generator tautan, dan revocation token.
+- Halaman pelanggan: status, informasi pembayaran, dokumen yang dapat dibagikan.
+- Entitas katalog, CRUD item di dashboard, dan status publikasi.
+- Halaman katalog publik: empat blok, tombol WhatsApp prefilled, mode tampilan harga.
+- Komponen halaman publik bersama (header bisnis, tipografi, tombol WhatsApp) dan pola endpoint publik.
+- Penghitung tampilan dan klik WhatsApp.
+
+**Hasil:** Pelanggan dapat memantau pesanan tanpa akun, dan calon pelanggan dapat menjelajah katalog bisnis — satu sistem halaman publik untuk keduanya.
+
+### Milestone 4 — Payment & Finance
+
+- Invoice atau tagihan.
+- DP.
+- Pembayaran bertahap.
+- Pelunasan.
+- Pengeluaran.
+- Transaksi keuangan.
+- Ringkasan keuangan.
+
+**Hasil:** Pesanan terhubung dengan pencatatan uang masuk dan keluar.
+
+### Milestone 5 — PWA & Product Readiness
+
+- Responsive design.
+- PWA manifest.
+- Service worker.
+- Installability.
+- Loading dan error states.
+- Empty states.
+- Backup dan monitoring.
+- Pengujian keamanan (termasuk pengujian akses halaman publik).
+- Pengujian penggunaan nyata.
+
+**Hasil:** Produk siap diuji secara lebih luas.
+
+### Milestone 6 — Beta dan Monetisasi
+
+- Onboarding pengguna.
+- Dokumentasi singkat.
+- Pengumpulan feedback.
+- Analisis penggunaan.
+- Penyempurnaan UX.
+- Eksperimen paket dan harga.
+- Referral dan kanal pemasaran.
+
+**Hasil:** Validasi product-market fit tahap awal.
+
+### Milestone 7 — Pengembangan Lanjutan
+
+Berdasarkan kebutuhan nyata: multi-user; penjadwalan; checklist; otomatisasi; payment gateway; integrasi WhatsApp; AI assistant; custom domain; aplikasi Android.
+
+---
+
+## 15. Metrik Keberhasilan
+
+Gerailo tidak boleh hanya mengukur jumlah pendaftaran. Metrik harus menunjukkan apakah aplikasi benar-benar dipakai untuk mengelola bisnis.
+
+### 15.1 Product metrics
+
+- Jumlah bisnis yang membuat order pertama.
+- Jumlah order aktif.
+- Jumlah bisnis yang aktif setiap minggu.
+- Persentase order yang memiliki customer link.
+- Persentase order dengan status yang diperbarui.
+- Persentase pembayaran yang tercatat.
+- Persentase bisnis yang mempublikasikan katalog dalam 14 hari pertama.
+- Jumlah item aktif per katalog dan persentase item dengan foto.
+- CTR katalog: katalog views ke klik tombol WhatsApp.
+- Persentase order baru dengan `source = catalog`.
+- Retensi bisnis setelah 30 dan 90 hari.
+
+### 15.2 Business metrics
+
+- Free-to-paid conversion.
+- Monthly Recurring Revenue (MRR).
+- Churn rate.
+- Customer Acquisition Cost (CAC).
+- Customer Lifetime Value (LTV).
+- Pendapatan rata-rata per bisnis berbayar.
+- Konversi free-ke-paid pada kohort pengguna katalog aktif vs non-katalog.
+
+### 15.3 North Star Metric
+
+**Jumlah pesanan atau pekerjaan yang berhasil dikelola melalui Gerailo setiap bulan.**
+
+Metrik ini lebih dekat dengan nilai utama produk dibandingkan sekadar jumlah akun terdaftar. Katalog berkontribusi pada North Star dari hulu: funnel katalog (views → klik WhatsApp → order bersumber katalog) adalah indikator awal apakah fitur ini benar-benar menghasilkan pesanan, bukan sekadar halaman yang ada.
+
+---
+
+## 16. Prinsip Pengembangan Produk
+
+Prinsip berikut menjadi pedoman untuk setiap keputusan fitur.
+
+1. **Simplicity first.** Fitur harus mengurangi pekerjaan, bukan menambah administrasi.
+2. **One core, multiple use cases.** Jangan membuat aplikasi berbeda untuk setiap industri.
+3. **Customer-first transparency.** Pelanggan harus mudah memperoleh informasi yang memang boleh mereka lihat.
+4. **Data integrity.** Pembayaran dan transaksi harus konsisten dan dapat ditelusuri.
+5. **Security by design.** Keamanan harus menjadi bagian dari desain database dan API sejak awal.
+6. **Mobile-first.** Pengalaman utama harus nyaman digunakan dari ponsel.
+7. **Progressive enhancement.** Fitur tambahan dikembangkan ketika kebutuhan nyata muncul.
+8. **Validate before scaling.** Validasi kebutuhan dan kesediaan membayar sebelum memperbesar investasi.
+9. **No premature complexity.** Jangan menambahkan microservices, backend terpisah, atau teknologi baru tanpa kebutuhan nyata.
+10. **Showcase dengan batas.** Katalog memperkenalkan produk dan layanan; ia tidak memproses transaksi, tidak menyimpan keranjang, dan tidak meniru toko online. Begitu katalog menuntut fitur e-commerce, itu tanda kehilangan arah.
+11. **One source of truth.** Semua keputusan harus konsisten dengan blueprint ini atau diperbarui secara resmi.
+
+---
+
+## 17. Hal yang Tidak Menjadi Prioritas MVP
+
+Untuk menjaga fokus, Gerailo tidak akan langsung membangun:
+
+- Sistem akuntansi lengkap.
+- ERP perusahaan.
+- Marketplace.
+- POS retail kompleks.
+- Manajemen inventori skala besar.
+- Sistem logistik lengkap.
+- Payroll.
+- Sistem perpajakan.
+- Aplikasi native Android dan iOS terpisah.
+- Workflow builder yang kompleks.
+- AI assistant sebelum alur operasional dasar stabil.
+- Fitur e-commerce pada katalog: keranjang belanja, checkout otomatis, pembayaran online di katalog, promo dan voucher, review pelanggan, stok real-time, sistem rekomendasi, dan manajemen varian kompleks.
+
+Fitur tersebut tidak ditolak selamanya. Hanya tidak menjadi prioritas pada tahap awal.
+
+---
+
+## 18. Risiko dan Mitigasi
+
+**Risiko: Produk terlalu luas**
+Mitigasi: Fokus pada dua mode inti, satu pengalaman pengguna, dan fitur MVP.
+
+**Risiko: Katalog melorot ke arah e-commerce (scope creep)**
+Mitigasi: Batasan MVP katalog ditulis sebagai kontrak (Bagian 8.1 dan 17); setiap permintaan fitur diuji dengan prinsip "showcase dengan batas" (Bagian 16) dan diklasifikasikan sebagai keputusan produk pada Bagian 19.
+
+**Risiko: Pengguna tidak mau mengubah kebiasaan**
+Mitigasi: Tetap dukung WhatsApp sebagai kanal komunikasi dan buat input order sesederhana mungkin.
+
+**Risiko: Persaingan produk sejenis**
+Mitigasi: Fokus pada pengalaman yang sederhana, implementasi cepat, dan validasi segmen pengguna.
+
+**Risiko: Kebocoran data antar bisnis**
+Mitigasi: RLS, membership-based authorization, pengujian akses, dan validasi server-side; halaman publik katalog hanya membaca whitelist field melalui endpoint khusus.
+
+**Risiko: Konten katalog usang (harga berubah, item tidak lagi tersedia)**
+Mitigasi: Edit item semudah edit order; status aktif/nonaktif per item satu ketukan; blok "terakhir diperbarui" pada halaman.
+
+**Risiko: Ketidaksesuaian catatan keuangan**
+Mitigasi: Pisahkan tagihan, pembayaran, refund, dan transaksi keuangan. Gunakan audit trail dan aturan konsistensi.
+
+**Risiko: Biaya infrastruktur meningkat**
+Mitigasi: Pantau penggunaan database, storage, bandwidth, dan Edge Functions. Tetapkan batas paket berdasarkan biaya aktual; caching dan rate limiting pada halaman publik.
+
+**Risiko: Pengguna tidak bersedia membayar**
+Mitigasi: Validasi willingness to pay melalui wawancara, beta berbayar, dan eksperimen harga.
+
+---
+
+## 19. Aturan SSoT dan Pengelolaan Perubahan
+
+Dokumen ini menjadi acuan utama pengembangan Gerailo. Setiap perubahan besar harus diklasifikasikan:
+
+**A. Keputusan produk** — perubahan positioning; penambahan atau penghapusan fitur; perubahan target pasar; perubahan alur pengguna.
+
+**B. Keputusan teknis** — perubahan stack; perubahan arsitektur; perubahan schema database; perubahan sistem keamanan; perubahan integrasi.
+
+**C. Keputusan bisnis** — perubahan paket harga; perubahan model monetisasi; perubahan strategi akuisisi; perubahan prioritas segmen pasar.
+
+Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak; bagian yang berubah; dan versi dokumen baru (lihat tabel riwayat versi di awal dokumen).
+
+---
+
+## 20. Keputusan Final yang Dikunci untuk Tahap Saat Ini
+
+| Area | Keputusan |
+| --- | --- |
+| Nama produk | Gerailo |
+| Arah produk | Simple Order & Business Management |
+| Target awal | UMKM Indonesia |
+| Model bisnis | SaaS |
+| Platform | PWA / Web-first |
+| Frontend | React + Vite + TypeScript |
+| Backend utama | Supabase |
+| Database | PostgreSQL |
+| Authentication | Supabase Auth |
+| Authorization | RLS |
+| Server-side logic | Supabase Edge Functions |
+| API Node.js terpisah | Belum diperlukan |
+| Rust API | Ditunda |
+| Model operasional | Order Mode + Work Mode |
+| Ekosistem | Katalog digital → Kontak WhatsApp → Penawaran & Order → Invoice & Pembayaran → Customer Tracking |
+| Katalog digital | Shareable Business Catalog — etalase pra-pesanan publik, satu katalog per bisnis, bukan e-commerce |
+| Mode harga katalog | `fixed` / `starting_from` / `on_request` / `none` |
+| URL katalog | `gerailo.app/{slug}/catalog`, publik by design; kendali = status publikasi |
+| Halaman publik | Tracking (token acak) + Katalog (slug) — satu sistem komponen dan endpoint |
+| Kanal kontak katalog | Tombol WhatsApp dengan pesan prefilled per item; tanpa form publik pada MVP |
+| Atribusi katalog | Order dari item katalog ditandai `source = catalog` dengan prefill detail |
+| Pembayaran | DP, partial payment, pelunasan |
+| Keuangan | Pencatatan transaksi sederhana |
+| Pasar awal | Indonesia |
+| Android | Tahap lanjutan |
+| Internasionalisasi | Disiapkan secara arsitektural, bukan fokus awal |
+
+---
+
+## 21. Arah Eksekusi Selanjutnya
+
+Setelah blueprint ini ditetapkan, pengembangan tidak dimulai dengan menambahkan banyak fitur baru. Langkah pertama adalah melakukan audit terhadap aplikasi React + Vite yang sudah setengah jadi.
+
+Urutan pekerjaan berikutnya:
+
+1. Audit kondisi frontend dan fitur yang sudah tersedia.
+2. Audit koneksi dan struktur Supabase.
+3. Bandingkan database saat ini dengan model data Gerailo (termasuk entitas katalog).
+4. Tentukan bagian yang dipertahankan, diperbaiki, atau dibangun ulang.
+5. Finalisasi database schema dan RLS.
+6. Finalisasi user flow.
+7. Implementasikan fitur inti berdasarkan milestone.
+8. Uji seluruh alur dari sisi pemilik usaha dan pelanggan — termasuk alur katalog sampai menjadi order.
+
+**Dokumen turunan yang perlu dibuat** (blueprint ini adalah kompas; dokumen turunan menjadi petunjuk teknis untuk membangunnya):
+
+1. **Product Requirements Document (PRD)** — semua fitur, kebutuhan pengguna, aturan bisnis, acceptance criteria, dan batas MVP, termasuk batasan katalog.
+2. **Database & Security Specification** — ERD, tabel, relasi, enum, indeks, RLS policies, Storage policies, dan Edge Functions, termasuk endpoint publik katalog dan tracking.
+3. **User Flow & UI/UX Specification** — alur onboarding, dashboard, Order Mode, Work Mode, pembayaran, keuangan, halaman pelanggan, dan alur katalog (buat item 10 menit, preview, publikasi).
+4. **Technical Implementation Plan** — struktur folder, pembagian modul, standar coding, integrasi Supabase, testing, dan deployment.
+5. **Go-to-Market Plan** — target pengguna beta, strategi akuisisi (pesan katalog dan pesan tracking), validasi harga, paket langganan, dan metrik bisnis.
+
+Saran urutan: jangan langsung coding fitur berikutnya. Audit aplikasi setengah jadi dan susun Database & Security Specification terlebih dahulu — kalau fondasi data dan RLS salah, fitur-fitur berikutnya akan ikut membawa masalah tersebut.
+
+**Prinsip akhir:**
+
+Jangan membangun Gerailo sebagai aplikasi yang memiliki fitur sebanyak mungkin.
+
+Bangun Gerailo sebagai aplikasi yang membuat pemilik usaha merasa bahwa memperkenalkan produk, mengelola pesanan, pekerjaan, pelanggan, dan uang bisnisnya menjadi jauh lebih mudah.
+
+Itulah nilai produk yang harus selalu dijaga.
