@@ -119,3 +119,27 @@ gate (pola sama dengan sesi M7/SSoT yang sudah di-ACC).
 - Kurir tanpa deep-link GET yang lolos → tautan halaman tracking saja.
 - Setelah produksi M8 penuh: micro-commit docs menyinkronkan status M8 di SSoT §8 (bukan sesi ini).
 - Eksisting tidak dibuka: sisa M1, hardening W4, cancel order yatim `ORD-20261129-004..006`.
+
+## Review (ecc-review 1 Des 2026 — target M8 + UX daftar pesanan)
+
+**Bukti:** 10 commit `390a0b4..fc8e33c` (1 task 1 commit) · pgTAP **557** (tetap) · Vitest **247** · lint 0 error · build hijau · bundle `index-DQ4QnsDW.js` · smoke HP penuh (order baru via UI) + sisa 22,0 dtk + p1 20,8 dtk · tanpa deploy produksi/tag.
+
+**Audit HARD-RULES:** core posting tunggal ✓ (tanpa logika uang baru; RPC lama) · tanpa enum/status baru ✓ · RED proof verbatim tercatat (`Cannot find module './kurir.js'`/`'./wa-update.js'`; `tahapanBuyer`/`templateKonfirmasiBayar`/`templateKonfirmasiPesanan`/`cocokCari` not a function) ✓ · HPP N/A ✓ · angka kanonik dicatat ✓ · provenance CI+bundle per push ✓.
+
+**Audit rules/00:** jurnal tak disentuh ✓ · tanpa query tanpa `business_id` ✓ · uang hanya `money.ts` (`Number(` di kurir/wa-update = 0) ✓ · tanpa secret ✓ · scope sesuai permintaan founder ✓ · rules/03 ✓.
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | `tests/m8-sisa-smoke.spec.ts` diubah (CEK0d: kirim via FORM UI) di `517ae65` tetapi **belum dijalankan ulang** — bukti jalur UI-ship belum ada | riwayat eksekusi | wajib re-run di `index-DQ4QnsDW.js` |
+| F2 | CI `fc8e33c` merah 2× di `deploy-staging` — gangguan API Cloudflare ("malformed response"/"upstream connect error"); `quality`+`db-tests` sukses; docs-only, tanpa dampak fungsional | run `46535798042` | retry sampai hijau |
+| F3 | `docs/UI-UX.md` §8 belum mencerminkan alur baru (satu-ketukan, stepper, share sheet) | docs | backlog (non-blocking) |
+
+**Verdict: FIX (ringan, non-kode)** — F1 + F2 sebelum MERGE penuh & ACC promosi produksi. Tidak ada temuan kode; tidak ada revert.
+
+**Hasil eksekusi perbaikan (1 Des 2026):**
+
+- F2: rerun `--failed` → lihat catatan CI di bawah.
+- F1: re-run smoke sisa → lihat catatan CI di bawah.
+
