@@ -6,9 +6,9 @@
 
 | Meta | Nilai |
 | --- | --- |
-| Versi | 2.0 |
+| Versi | 2.1 |
 | Tanggal | 30 November 2026 |
-| Status | Baseline arah produk, bisnis, dan pengembangan |
+| Status | Baseline arah produk, bisnis, dan pengembangan (pra-rilis publik) |
 | Platform utama | Progressive Web App (PWA) |
 | Target pasar awal | Indonesia |
 | Model bisnis | SaaS (Software as a Service) |
@@ -20,6 +20,7 @@
 | --- | --- | --- | --- |
 | 1.0 | 30 November 2026 | Baseline awal blueprint induk: visi, dua mode operasional, halaman publik pelanggan, model data, arsitektur, roadmap, dan strategi bisnis | Baseline |
 | 2.0 | 30 November 2026 | Pemantapan konsep: katalog digital (Shareable Business Catalog) disatukan sebagai bagian organik ekosistem produk — tahap pra-pesanan pada rantai nilai, halaman publik kedua, entitas data, target milestone, strategi akuisisi, metrik, dan keputusan final | Baseline baru |
+| 2.1 | 30 November 2026 | Pemantapan dengan realita build: M1–M8 produksi; stack ADR-10 (Cloudflare Workers + Hono) menggantikan asumsi Edge Functions; URL publik `/t/{token}` dan `/toko/{slug}`; tulis publik staging-only; rules/00 §13–§14 naik ke §7.4; katalog = tampilan produk master M2 (ADR-12); Smart Paste = modul inti; jurnal double-entry immutable; narasi bisnis §1–4 dimatangkan; terminologi rilis (MVP publik vs backlog pengembangan berikutnya) | Baseline baru |
 
 > Dokumen ini adalah acuan bersama setiap kali mengambil keputusan produk, mendesain database, menulis kode, menentukan prioritas fitur, maupun menyusun strategi bisnis. Dokumen ini tidak berarti semua hipotesis bisnis sudah terbukti; aspek harga, segmentasi, diferensiasi, dan product-market fit harus terus divalidasi.
 
@@ -669,7 +670,7 @@ Gerailo menggunakan model SaaS dengan kemungkinan paket gratis dan berlangganan.
 
 ### 12.2 Rancangan paket awal
 
-Harga dan batas penggunaan berikut merupakan hipotesis awal untuk diuji, bukan harga final.
+Harga dan batas penggunaan berikut merupakan hipotesis awal untuk diuji, bukan harga final. Paket eksekusi untuk rilis publik saat ini adalah **STARTER** (fitur MVP publik + kuota AI; billing QRIS/link dengan fallback transfer manual terdokumentasi).
 
 **Free** — satu bisnis; fitur dasar pesanan; customer tracking page; katalog digital dasar (etalase + tombol WhatsApp); pencatatan transaksi sederhana; batas penggunaan tertentu.
 
@@ -725,7 +726,7 @@ Diferensiasi ini harus dibuktikan melalui penggunaan nyata dan feedback pelangga
 
 ## 14. Roadmap Pengembangan
 
-Roadmap menggunakan milestone, bukan tanggal rilis yang kaku. Setiap milestone harus memenuhi kriteria selesai sebelum berpindah ke tahap berikutnya.
+Roadmap di bawah menyatakan **semantik milestone** (kriteria selesai), bukan jadwal. Jadwal eksekusi yang berlaku ada di `docs/ROADMAP.md` (W1–W4, DoD launch 13 butir, deviasi urutan ber-ACC). Setiap milestone harus memenuhi kriteria selesai sebelum berpindah ke tahap berikutnya.
 
 ### Milestone 1 — Fondasi
 
@@ -739,26 +740,25 @@ Roadmap menggunakan milestone, bukan tanggal rilis yang kaku. Setiap milestone h
 
 **Hasil:** Fondasi aplikasi dan isolasi data siap digunakan.
 
-### Milestone 2 — Core Order & Work Management
+### Milestone 2 — Core Order Management (Work Mode: backlog)
 
 - Customer management.
 - Order Mode.
-- Work Mode.
 - Order detail.
 - Status dan timeline.
 - Catatan internal.
 - Nomor pesanan.
+- Work Mode — backlog pengembangan berikutnya.
 
-**Hasil:** Pemilik usaha dapat membuat dan mengelola pesanan atau pekerjaan.
+**Hasil:** Pemilik usaha dapat membuat dan mengelola pesanan (Order Mode).
 
 ### Milestone 3 — Halaman Publik: Tracking & Katalog
 
-- Public token, generator tautan, dan revocation token.
-- Halaman pelanggan: status, informasi pembayaran, dokumen yang dapat dibagikan.
-- Entitas katalog, CRUD item di dashboard, dan status publikasi.
-- Halaman katalog publik: empat blok, tombol WhatsApp prefilled, mode tampilan harga.
-- Komponen halaman publik bersama (header bisnis, tipografi, tombol WhatsApp) dan pola endpoint publik.
-- Penghitung tampilan dan klik WhatsApp.
+- Public token (≥128-bit), generator tautan, dan revocation/rotasi token — selesai (M8 produksi).
+- Halaman pelanggan `/t/{token}`: status, timeline, informasi pembayaran, lapor pembayaran, dokumen yang dapat dibagikan — selesai (M8 produksi).
+- Katalog publik `/toko/{slug}` (Fase 1): tampilan produk `aktif + tampil_katalog`, share WhatsApp + QR, tombol "Pesan via WhatsApp" → Smart Paste — sesuai `docs/ROADMAP.md`.
+- Form pemesanan publik → `order_leads` (Fase 2) — backlog pengembangan berikutnya.
+- Pola endpoint publik bersama (Worker `/api/public/*`, RPC `SECURITY DEFINER`, rate limit, no-store) dan komponen halaman publik bersama.
 
 **Hasil:** Pelanggan dapat memantau pesanan tanpa akun, dan calon pelanggan dapat menjelajah katalog bisnis — satu sistem halaman publik untuk keduanya.
 
@@ -800,15 +800,17 @@ Roadmap menggunakan milestone, bukan tanggal rilis yang kaku. Setiap milestone h
 
 **Hasil:** Validasi product-market fit tahap awal.
 
-### Milestone 7 — Pengembangan Lanjutan
+### Milestone 7 — Backlog pengembangan berikutnya
 
-Berdasarkan kebutuhan nyata: multi-user; penjadwalan; checklist; otomatisasi; payment gateway; integrasi WhatsApp; AI assistant; custom domain; aplikasi Android.
+Berdasarkan kebutuhan nyata (lihat Bagian 8.2): multi-user; penjadwalan; checklist; otomatisasi; payment gateway; integrasi WhatsApp; AI Business Assistant; custom domain; aplikasi Android.
 
 ---
 
 ## 15. Metrik Keberhasilan
 
 Gerailo tidak boleh hanya mengukur jumlah pendaftaran. Metrik harus menunjukkan apakah aplikasi benar-benar dipakai untuk mengelola bisnis.
+
+Sumber data metrik: event produk (PostHog) untuk funnel katalog — skema `katalog_view` dan `wa_click` dikunci sejak Fase 1 — serta laporan internal dari database. Tabel agregat katalog baru dibuat bila dibutuhkan (Fase 2, bukan syarat rilis publik).
 
 ### 15.1 Product metrics
 
@@ -922,7 +924,7 @@ Dokumen ini menjadi acuan utama pengembangan Gerailo. Setiap perubahan besar har
 
 **C. Keputusan bisnis** — perubahan paket harga; perubahan model monetisasi; perubahan strategi akuisisi; perubahan prioritas segmen pasar.
 
-Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak; bagian yang berubah; dan versi dokumen baru (lihat tabel riwayat versi di awal dokumen).
+Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak; bagian yang berubah; dan versi dokumen baru (lihat tabel riwayat versi di awal dokumen). Keputusan teknis yang terkunci (misalnya stack pada ADR-10) dicatat sebagai ADR di repo; perubahan dokumen ini wajib lewat versi baru, bukan edit diam-diam. `Gerailo_Blueprint.md` adalah sumber yang diedit; `.docx`/`.pdf` adalah artefak publikasi.
 
 ---
 
@@ -932,57 +934,57 @@ Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak
 | --- | --- |
 | Nama produk | Gerailo |
 | Arah produk | Simple Order & Business Management |
+| Status | Pra-rilis publik — MVP publik = M1–M8 produksi + katalog M9 Fase 1 (ROADMAP) + paket STARTER |
 | Target awal | UMKM Indonesia |
 | Model bisnis | SaaS |
-| Platform | PWA / Web-first |
-| Frontend | React + Vite + TypeScript |
-| Backend utama | Supabase |
-| Database | PostgreSQL |
-| Authentication | Supabase Auth |
-| Authorization | RLS |
-| Server-side logic | Supabase Edge Functions |
-| API Node.js terpisah | Belum diperlukan |
-| Rust API | Ditunda |
-| Model operasional | Order Mode + Work Mode |
+| Platform | PWA / web-first |
+| Frontend | React + Vite + TypeScript (strict) |
+| Backend / API | Cloudflare Workers + Hono — satu Worker: `/api/*` + aset statis PWA (ADR-10) |
+| Database | Supabase PostgreSQL |
+| Authentication | Supabase Auth (JWT diverifikasi di Worker) |
+| Authorization | RLS `business_id` + RPC `SECURITY DEFINER` untuk halaman publik |
+| AI | NVIDIA NIM via Worker — Smart Paste (parser + fallback AI berkuota) |
+| API Node.js terpisah | Belum diperlukan (Worker tipis sudah menjadi backend) |
+| Rust API | Tidak digunakan |
+| Model operasional | Order Mode pada MVP publik; Work Mode = backlog pengembangan berikutnya |
 | Ekosistem | Katalog digital → Kontak WhatsApp → Penawaran & Order → Invoice & Pembayaran → Customer Tracking |
-| Katalog digital | Shareable Business Catalog — etalase pra-pesanan publik, satu katalog per bisnis, bukan e-commerce |
-| Mode harga katalog | `fixed` / `starting_from` / `on_request` / `none` |
-| URL katalog | `gerailo.app/{slug}/catalog`, publik by design; kendali = status publikasi |
-| Halaman publik | Tracking (token acak) + Katalog (slug) — satu sistem komponen dan endpoint |
-| Kanal kontak katalog | Tombol WhatsApp dengan pesan prefilled per item; tanpa form publik pada MVP |
-| Atribusi katalog | Order dari item katalog ditandai `source = catalog` dengan prefill detail |
-| Pembayaran | DP, partial payment, pelunasan |
-| Keuangan | Pencatatan transaksi sederhana |
+| Katalog digital | Tampilan publik produk master M2 (`aktif + tampil_katalog`); bukan e-commerce |
+| Mode harga katalog | MVP publik: `fixed` (harga/harga promo). `starting_from`/`on_request`/`none` = backlog |
+| URL katalog | `/toko/{slug}` publik by design; kendali = `katalog_aktif` |
+| URL halaman pesanan | `/t/{token}` — token acak ≥128-bit; rotasi = link lama 404 |
+| Halaman publik | Tracking (token) + Katalog (slug) — satu sistem komponen dan endpoint Worker |
+| Tulis publik | Hanya tabel staging (`payment_reports`; `order_leads` Fase 2) + rate limit + konfirmasi seller |
+| Kanal kontak katalog | Tombol WhatsApp dengan pesan prefilled per produk |
+| Atribusi katalog | Fase 1: teks terstruktur → Smart Paste + event PostHog; Fase 2: `orders.source` (`manual`/`catalog`) |
+| Pembayaran | Manual buyer→seller (rekening/QRIS seller + `record_payment`); DP, partial, pelunasan, COD; platform tidak memegang dana buyer |
+| Keuangan | Jurnal double-entry immutable + COA 19 akun; laba rugi, arus kas, piutang/UMP; bukan akuntansi lengkap/pajak |
 | Pasar awal | Indonesia |
-| Android | Tahap lanjutan |
+| Android | Backlog pengembangan berikutnya |
 | Internasionalisasi | Disiapkan secara arsitektural, bukan fokus awal |
 
 ---
 
 ## 21. Arah Eksekusi Selanjutnya
 
-Setelah blueprint ini ditetapkan, pengembangan tidak dimulai dengan menambahkan banyak fitur baru. Langkah pertama adalah melakukan audit terhadap aplikasi React + Vite yang sudah setengah jadi.
+Blueprint ini berstatus **pra-rilis publik**. Audit awal aplikasi sudah selesai; modul M1–M8 berjalan di produksi dan katalog M9 Fase 1 dijadwalkan sesuai `docs/ROADMAP.md`. Arah eksekusi berikutnya:
 
-Urutan pekerjaan berikutnya:
+1. Selesaikan sisa MVP publik: tiga item kecil M8 (PDF print, resi link-tracking, template update WhatsApp) dan sisa M1 (edit profil/pengaturan usaha).
+2. Jalankan hardening W4 sesuai `docs/ROADMAP.md` (backup + uji restore, Sentry + halaman status, billing, landing + trial, privasi).
+3. Rilis publik MVP (target 19 Desember 2026) — tanpa menambah atau mengurangi fitur.
+4. Setelah MVP publik berjalan, kerjakan **backlog pengembangan berikutnya** (Bagian 8.2) berdasarkan kebutuhan pengguna tervalidasi.
 
-1. Audit kondisi frontend dan fitur yang sudah tersedia.
-2. Audit koneksi dan struktur Supabase.
-3. Bandingkan database saat ini dengan model data Gerailo (termasuk entitas katalog).
-4. Tentukan bagian yang dipertahankan, diperbaiki, atau dibangun ulang.
-5. Finalisasi database schema dan RLS.
-6. Finalisasi user flow.
-7. Implementasikan fitur inti berdasarkan milestone.
-8. Uji seluruh alur dari sisi pemilik usaha dan pelanggan — termasuk alur katalog sampai menjadi order.
+**Peta dokumen di repo** (blueprint ini adalah kompas; dokumen turunan menjadi petunjuk teknis):
 
-**Dokumen turunan yang perlu dibuat** (blueprint ini adalah kompas; dokumen turunan menjadi petunjuk teknis untuk membangunnya):
+| Dokumen | Isi |
+| --- | --- |
+| `docs/PRODUCT.md` | PRD ringkas: fitur, aturan bisnis, batas MVP |
+| `docs/DATA-MODEL.md` + `rules/01-accounting-safety.md` | Skema, RPC, RLS, aturan jurnal |
+| `docs/UI-UX.md` + `docs/STITCH-DESIGN.md` | User flow dan UI/UX |
+| `docs/TECH-STACK.md` + `docs/ARCHITECTURE.md` | Implementasi teknis (ADR-10) |
+| `docs/ROADMAP.md` | Jadwal W1–W4 + DoD launch 13 butir |
+| `rules/` + `AGENTS.md` + `sop/` | Aturan mengikat dan proses kerja agent |
 
-1. **Product Requirements Document (PRD)** — semua fitur, kebutuhan pengguna, aturan bisnis, acceptance criteria, dan batas MVP, termasuk batasan katalog.
-2. **Database & Security Specification** — ERD, tabel, relasi, enum, indeks, RLS policies, Storage policies, dan Edge Functions, termasuk endpoint publik katalog dan tracking.
-3. **User Flow & UI/UX Specification** — alur onboarding, dashboard, Order Mode, Work Mode, pembayaran, keuangan, halaman pelanggan, dan alur katalog (buat item 10 menit, preview, publikasi).
-4. **Technical Implementation Plan** — struktur folder, pembagian modul, standar coding, integrasi Supabase, testing, dan deployment.
-5. **Go-to-Market Plan** — target pengguna beta, strategi akuisisi (pesan katalog dan pesan tracking), validasi harga, paket langganan, dan metrik bisnis.
-
-Saran urutan: jangan langsung coding fitur berikutnya. Audit aplikasi setengah jadi dan susun Database & Security Specification terlebih dahulu — kalau fondasi data dan RLS salah, fitur-fitur berikutnya akan ikut membawa masalah tersebut.
+**Hierarki dokumen** (rules/00 §12): SSoT > `docs/` > `AGENTS.md` > `rules/` > `skills/` > `commands/`. Perubahan SSoT wajib lewat versi baru di tabel riwayat di awal dokumen, bukan edit diam-diam. `Gerailo_Blueprint.md` adalah sumber yang diedit; `.docx`/`.pdf` adalah artefak publikasi.
 
 **Prinsip akhir:**
 
