@@ -1,0 +1,136 @@
+{
+  "sesi": "Revisi SSoT Gerailo_Blueprint v2.0 → v2.1",
+  "tanggal": "2026-11-30",
+  "sifat": "docs-only — tanpa deploy produksi, tanpa tag, tanpa perubahan kode/migrasi",
+  "commit": [
+    {
+      "id": "C0",
+      "short": "e28f3db",
+      "judul": "tambah baseline SSoT v2.0 (md+pdf) apa adanya + plan sesi v2.1",
+      "ci": "46363052181",
+      "ci_conclusion": "success"
+    },
+    {
+      "id": "C1",
+      "short": "b2d21d8",
+      "judul": "SSoT §10 arsitektur = realita ADR-10 (Workers+Hono, RPC publik, no-store)",
+      "ci": "46363420127",
+      "ci_conclusion": "success",
+      "catatan": "push gabungan C1–C4, tip 6da53ad"
+    },
+    {
+      "id": "C2",
+      "short": "5d1da43",
+      "judul": "SSoT §7 halaman publik = URL terkunci + 11 butir keamanan produksi",
+      "ci": "46363420127",
+      "ci_conclusion": "success",
+      "catatan": "push gabungan C1–C4"
+    },
+    {
+      "id": "C3",
+      "short": "5927d53",
+      "judul": "SSoT §1-4 narasi bisnis dimatangkan + framing pra-rilis publik",
+      "ci": "46363420127",
+      "ci_conclusion": "success",
+      "catatan": "push gabungan C1–C4"
+    },
+    {
+      "id": "C4",
+      "short": "6da53ad",
+      "judul": "SSoT §5-6 Work Mode/mode harga = backlog berlabel; hapus rujukan PNG",
+      "ci": "46363420127",
+      "ci_conclusion": "success",
+      "catatan": "push gabungan C1–C4"
+    },
+    {
+      "id": "C5",
+      "short": "58dba97",
+      "judul": "SSoT §8-9 MVP list aktual + katalog=M2 + orders.source + jurnal double-entry",
+      "ci": "46363851416",
+      "ci_conclusion": "success"
+    },
+    {
+      "id": "C6",
+      "short": "1879cc6",
+      "judul": "SSoT §12/14/15/19-21 + terbit v2.1 (STARTER, ROADMAP, peta dokumen, changelog)",
+      "ci": "46364179003",
+      "ci_conclusion": "success"
+    },
+    {
+      "id": "C7",
+      "short": "5d49c0d",
+      "judul": "sweep terminologi rilis + pointer AGENTS v2.1 + PDF v2.1 + LESSONS SSoT closed",
+      "ci": "46364780695",
+      "ci_conclusion": "success"
+    }
+  ],
+  "ci_final_evidence": "commit C8 ini — run id dilaporkan di /ecc-laporan (sebuah commit tidak dapat memuat run id CI-nya sendiri)",
+  "golden_gate": {
+    "G1_istilah_terlarang": [
+      {
+        "istilah": "pasca-launch",
+        "baseline_hits_target_files": 3,
+        "final_hits_target_files": 0
+      },
+      {
+        "istilah": "jalur fitur lanjutan setelah launch",
+        "baseline_hits_target_files": 0,
+        "final_hits_target_files": 0
+      },
+      {
+        "istilah": "Bulan 2+",
+        "baseline_hits_target_files": 0,
+        "final_hits_target_files": 0,
+        "catatan": "2 kemunculan hanya di plans/W4-SSOT-V2-1.md sebagai definisi test (bukan dokumen produk)"
+      }
+    ],
+    "G1_scope": [
+      "docs/SSOT/Gerailo_Blueprint.md",
+      "AGENTS.md",
+      "docs/ROADMAP.md",
+      "docs/MODULES/M9-DIGITAL-CATALOG.md"
+    ],
+    "G2_rujukan_gambar": {
+      "baseline": 2,
+      "final": 0
+    },
+    "G3_klaim_basi": [
+      { "klaim": "Supabase Edge Functions", "baseline": 3, "final_occurrences": 1, "konteks": "ALLOWED — kalimat 'tidak dipakai'" },
+      { "klaim": "{slug}/o/", "baseline": 1, "final_occurrences": 0 },
+      { "klaim": "{business-slug}/catalog", "baseline": 1, "final_occurrences": 0 },
+      { "klaim": "catalog_items", "baseline": 2, "final_occurrences": 1, "konteks": "ALLOWED — kalimat 'dipertimbangkan dan ditunda'" },
+      { "klaim": "catalog_categories", "baseline": 2, "final_occurrences": 1, "konteks": "ALLOWED — kalimat 'dipertimbangkan dan ditunda'" },
+      { "klaim": "catalog_item_images", "baseline": 2, "final_occurrences": 1, "konteks": "ALLOWED — kalimat 'dipertimbangkan dan ditunda'" },
+      { "klaim": "catalog_metrics", "baseline": 1, "final_occurrences": 0 },
+      { "klaim": "tanpa form input publik", "baseline": 1, "final_occurrences": 0 },
+      { "klaim": "pencatatan keuangan operasional sederhana", "baseline": 1, "final_occurrences": 0 }
+    ],
+    "G5_rujukan_section": {
+      "jumlah_heading": 62,
+      "jumlah_rujukan": 6,
+      "dangling": 0
+    },
+    "G4_ci": "semua run hijau (lihat daftar commit); bundle staging identik index-37yR0Fr3.js sebelum/sesudah"
+  },
+  "kanonik": {
+    "pgtap": "Files=18, Tests=557",
+    "vitest": 213,
+    "ci_hijau_terakhir_sebelum_sesi": "46239120763",
+    "bundle_staging": "index-37yR0Fr3.js",
+    "bundle_produksi": "index-CWiyMheW.js",
+    "worker_produksi": "397c1279-77b2-464b-b874-c7e45f227f47",
+    "tag_produksi_terakhir": "m8-production-v2 → aac71da"
+  },
+  "artefak": {
+    "sumber": "docs/SSOT/Gerailo_Blueprint.md (v2.1)",
+    "pdf": "docs/SSOT/Gerailo_Blueprint.pdf",
+    "pdf_bytes": 310668,
+    "pdf_pages": 27
+  },
+  "deviasi": [
+    "Push gabungan C1–C4 dalam satu CI run (commit tetap atomik; C5/C6/C7 dipush satu per satu)",
+    "§20 dipusatkan di C6 agar tabel keputusan final berubah dalam satu commit",
+    "G3 diperhalus: istilah 'Supabase Edge Functions' dan nama entitas katalog terpisah boleh muncul hanya dalam konteks 'tidak dipakai'/'ditunda' (wajib per kontrak)",
+    "Routing model: GLM mengerjakan semua task (di-ACC founder; preseden #70/#71)"
+  ]
+}
