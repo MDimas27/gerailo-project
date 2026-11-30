@@ -396,14 +396,13 @@ Berlaku untuk kedua halaman sekaligus:
 
 ## 8. Modul Produk dan Prioritas Fitur
 
-### 8.1 MVP — Fitur inti yang wajib tersedia
+### 8.1 MVP publik — fitur inti yang wajib tersedia
 
 **1. Business Management**
 
 - Registrasi dan login.
-- Profil bisnis: nama, slug, logo, deskripsi singkat, kontak, lokasi, jam operasional.
-- Pengaturan dasar.
-- Dukungan pengguna dengan beberapa bisnis.
+- Profil bisnis: nama usaha, jenis usaha, metode bayar, serta identitas toko (nama tampil, kontak, alamat singkat) dan rekening pembayaran melalui halaman Pengaturan.
+- Pengaturan dasar (paket dan kuota).
 
 **2. Customer Management**
 
@@ -412,24 +411,25 @@ Berlaku untuk kedua halaman sekaligus:
 - Riwayat pesanan atau pekerjaan.
 - Catatan pelanggan.
 
-**3. Order & Work Management**
+**3. Order Management & Smart Paste**
 
-- Membuat pesanan atau pekerjaan.
-- Memilih Order Mode atau Work Mode.
+- Smart Paste: menempel teks chat WhatsApp → draft order terstruktur (parser pola + fallback AI berkuota; AI hanya di Worker).
+- Membuat pesanan manual (Order Mode; Work Mode masuk backlog).
 - Nomor pesanan.
 - Detail produk atau pekerjaan.
 - Harga dan estimasi biaya.
 - Tanggal dan target penyelesaian.
 - Status dan riwayat perubahan.
 - Catatan internal.
-- Pembuatan order dari item katalog dengan prefill detail dan penandaan `source = catalog`.
+- Pembuatan order dari item katalog: Fase 1 lewat teks terstruktur katalog → Smart Paste; Fase 2 lewat `order_leads` + konversi seller (penandaan `orders.source`).
 
 **4. Customer Tracking Page**
 
-- Pembuatan tautan publik.
-- Tampilan status.
+- Pembuatan tautan publik (`/t/{token}`); rotasi token = link lama mati.
+- Tampilan status dan timeline.
 - Ringkasan pesanan.
-- Informasi pembayaran.
+- Informasi pembayaran + salin rekening.
+- Lapor pembayaran dari buyer (status DILAPORKAN — tidak mengubah uang/jurnal).
 - Informasi yang dibagikan pelanggan.
 - Tombol WhatsApp atau komunikasi.
 
@@ -443,62 +443,56 @@ Berlaku untuk kedua halaman sekaligus:
 - Riwayat pembayaran.
 - Status pembayaran.
 
+Metode: transfer/QRIS manual ke rekening seller + COD. Platform tidak memegang dana buyer; gateway hanya untuk tagihan langganan seller→Gerailo.
+
 **6. Financial Management**
 
-- Pemasukan.
-- Pengeluaran.
-- Kategori transaksi.
-- Referensi transaksi ke pesanan.
-- Ringkasan arus kas.
-- Estimasi laba sederhana.
+- Jurnal double-entry immutable per transaksi (COA 19 akun; koreksi/batal = entri reversi).
+- Pemasukan, pengeluaran, HPP rata-rata bergerak.
+- Referensi transaksi ke pesanan; piutang dan UMP terpisah.
+- Laporan laba rugi, arus kas, piutang/UMP; rekap harian; export CSV.
 
-**7. Katalog Digital & Business Showcase**
+**7. Katalog Digital & Business Showcase (Fase 1 — sesuai `docs/ROADMAP.md`)**
 
-- Katalog per bisnis dengan status publikasi (`draft` / `published`).
-- Item produk atau layanan dengan deskripsi, foto (maks. 3 per item, dikompresi), dan empat mode tampilan harga.
-- Kategori sederhana (daftar datar, maks. 10), urutan tampilan, dan status aktif/nonaktif per item.
-- Blok informasi pemesanan (cara pesan, ketentuan DP, estimasi pengerjaan, pengiriman).
-- Tautan katalog publik yang dapat dibagikan + preview sebelum publikasi.
-- Tombol WhatsApp dengan pesan prefilled per item.
-- Penghitung tampilan dan klik WhatsApp (ringan).
+- Katalog publik per toko di `/toko/{slug}`: produk `aktif + tampil_katalog` (foto maks. 3, deskripsi singkat, kategori teks bebas, harga/harga promo, chip ketersediaan Tersedia/Menipis/Habis — tanpa angka stok).
+- Kendali publikasi melalui profil toko (`katalog_aktif`; `false` → 404); share WhatsApp + salin link + QR code.
+- Tombol "Pesan via WhatsApp" per produk dengan teks terstruktur → masuk ke Smart Paste → draft order.
+- Penghitung funnel ringan via event PostHog (`katalog_view`, `wa_click`).
+- Backlog terkait (tidak termasuk MVP publik): form pemesanan publik → `order_leads` (Fase 2), mode harga `starting_from`/`on_request`/`none`, tabel kategori, item featured, tema kustom.
 
 **8. Sharing**
 
 - Berbagi tautan pesanan.
 - Berbagi tautan katalog melalui WhatsApp, media sosial, atau bio profil usaha.
+- QR code katalog untuk materi cetak/offline.
 - Berbagi ringkasan melalui WhatsApp.
 - Membagikan informasi pembayaran.
 
-### 8.2 Pengembangan setelah MVP
+### 8.2 Backlog pengembangan berikutnya
 
-- Penugasan staf atau teknisi.
-- Checklist pekerjaan.
-- Foto sebelum dan sesudah.
-- Garansi pekerjaan.
-- Pengingat otomatis.
-- Penjadwalan.
-- Dokumen pengiriman.
-- Bukti serah terima.
-- Pengiriman bertahap.
-- Manajemen material sederhana.
-- Template pesan pelanggan.
-- Dashboard performa usaha.
-- Kustomisasi tema katalog dan item featured.
+Fitur yang **belum dibangun** dan **tidak termasuk MVP publik**. Dikerjakan setelah MVP publik berjalan, dengan fokus pada fitur yang lebih advance.
 
-### 8.3 Pengembangan lanjutan
+**Melengkapi dasar:**
 
-- Payment gateway.
-- Integrasi WhatsApp Business API.
-- Otomatisasi notifikasi.
-- Multi-user dan pengaturan hak akses lanjutan.
-- Multi-cabang.
+- Work Mode penuh (pekerjaan jasa, penugasan staf/teknisi, checklist, foto sebelum/sesudah, garansi, penjadwalan, pengingat otomatis).
+- Katalog layanan + mode harga `starting_from`/`on_request`/`none`, tabel kategori, item featured, tema kustom katalog.
+- Form pemesanan publik → `order_leads` (M9 Fase 2) + kolom `orders.source`.
+- Dokumen pengiriman, bukti serah terima, pengiriman bertahap, manajemen material sederhana.
+- Template pesan pelanggan, dashboard performa usaha.
+- Edit profil usaha dan edit pengaturan usaha (sisa M1).
+- Business slug alias; multi-bisnis per pengguna.
+
+**Fitur advance:**
+
+- Payment gateway untuk tagihan langganan (ADR-6) dan integrasi akuntansi.
+- WhatsApp Business API (Cloud API) dan otomatisasi notifikasi.
+- Multi-user dengan hak akses lanjutan, multi-cabang.
 - Custom domain (termasuk untuk katalog).
-- AI untuk membaca chat dan membuat draft pesanan.
-- AI assistant untuk membantu operasional.
-- Integrasi akuntansi.
+- AI Business Assistant untuk operasional.
 - API integrasi eksternal.
+- Aplikasi Android (TWA/pembungkus).
 
-Semua fitur lanjutan harus berdasarkan kebutuhan pengguna yang sudah tervalidasi.
+Semua fitur di backlog harus berdasarkan kebutuhan pengguna yang sudah tervalidasi.
 
 ---
 
@@ -510,38 +504,39 @@ Fondasi database harus dirancang dengan benar sejak awal karena akan memengaruhi
 
 Struktur konseptual:
 
-**Business** — identitas bisnis; pemilik; pengaturan; slug; kontak dan informasi profil yang menjadi sumber blok Business Profile pada halaman publik.
+**Business** — identitas bisnis; pemilik; pengaturan; kontak dan informasi profil; `store_profiles` (slug unik, nama tampil, kontak, alamat singkat, `katalog_aktif`) sebagai sumber blok Business Profile pada halaman publik.
 
-**Business Membership** — relasi pengguna dengan bisnis; peran dan hak akses.
+**Business Membership** — relasi pengguna dengan bisnis; peran dan hak akses. MVP publik berjalan dengan satu pemilik per usaha; multi-bisnis dan hak akses lanjutan masuk backlog (prinsip `business_id` di semua data tetap berlaku sejak awal).
 
 **Customer** — identitas pelanggan; kontak; informasi tambahan.
 
-**Order** — identitas pesanan; Business ID; Customer ID; Order type; status; nilai transaksi; tanggal; target penyelesaian; public token; `source` (termasuk `catalog` untuk atribusi).
+**Order** — identitas pesanan; Business ID; Customer ID; status; nilai transaksi; tanggal; target penyelesaian; nomor; public token; `source` (`manual`/`catalog`, default `manual`; diisi `catalog` oleh konversi lead di Fase 2).
 
-**Order Item / Work Detail** — detail produk atau pekerjaan; jumlah; spesifikasi; harga; biaya estimasi; referensi item katalog bila order berasal dari katalog.
+**Order Item** — detail produk; jumlah; varian/spesifikasi; harga; referensi produk bila order berasal dari katalog. Work Detail menyusul bersama Work Mode (backlog).
 
-**Order Activity** — riwayat perubahan status; catatan perkembangan; waktu; pengguna yang melakukan perubahan.
+**Order Activity** — riwayat perubahan status (order history); catatan perkembangan; waktu; pengguna yang melakukan perubahan.
 
-**Invoice / Payment Obligation** — nilai tagihan; jatuh tempo; status tagihan.
+**Invoice / Payment Obligation** — MVP tidak memiliki objek Invoice terpisah; tagihan dihitung dari order + payments (DP/pelunasan/COD), termasuk `due_date` DP.
 
-**Payment** — pembayaran yang diterima; nominal; metode; waktu; referensi pembayaran.
+**Payment** — pembayaran yang diterima; nominal (BIGINT rupiah); metode (`text[]`: TRANSFER/COD/QRIS/LAINNYA); waktu; referensi; bukti di Storage privat (signed URL).
 
-**Financial Transaction** — pemasukan; pengeluaran; kategori; nominal; referensi order bila relevan.
+**Jurnal double-entry** — `journal_entries`/`journal_lines` + COA 19 akun; pemasukan, pengeluaran, HPP; referensi order bila relevan; immutable (koreksi = entri reversi). Menggantikan entitas "Financial Transaction" pada konsep awal.
 
-**Order Attachment** — foto; dokumen; bukti pekerjaan; pengaturan visibilitas internal atau pelanggan.
+**Order Attachment** — foto/dokumen/bukti via Supabase Storage; bucket privat untuk order (signed URL), bucket publik terpisah untuk katalog; visibilitas publik/internal diatur per bucket.
 
-**Business Slug Alias** — riwayat slug lama; redirect agar tautan lama tetap berfungsi.
+**Business Slug Alias** — riwayat slug lama; redirect agar tautan lama tetap berfungsi. Belum dibangun; masuk backlog pengembangan berikutnya.
 
-**Catalog (kelompok katalog digital)** — empat tabel pendukung etalase:
+**Katalog (tampilan publik produk master)** — katalog bukan entitas terpisah; ia adalah tampilan publik atas produk yang sudah ada, dengan kendali publikasi pada profil toko:
 
-| Tabel | Fungsi | Field kunci |
+| Sumber data | Fungsi | Field kunci |
 | --- | --- | --- |
-| `catalogs` | Pengaturan katalog milik satu bisnis (satu katalog per bisnis pada MVP) | `id`, `business_id` (unique), `status` (`draft`/`published`), blok informasi pemesanan, jam operasional, `published_at` |
-| `catalog_categories` | Kategori produk/layanan (daftar datar) | `id`, `business_id`, `name`, `sort_order`, `is_active` |
-| `catalog_items` | Produk atau layanan yang ditampilkan | `id`, `business_id`, `category_id` (nullable), `item_type` (`product`/`service`), `name`, `description`, `price_display` (`fixed`/`starting_from`/`on_request`/`none`), `price_amount` (nullable, numerik), `price_unit`, `sort_order`, `is_active`, `is_featured` |
-| `catalog_item_images` | Foto produk/layanan | `id`, `business_id`, `item_id`, `storage_path`, `sort_order`, `alt_text` |
+| `products` | Master produk (M2) yang tampil di katalog | `aktif`, `tampil_katalog`, `nama`, `harga_jual`, `harga_promo?`, `deskripsi_singkat`, `kategori` (teks bebas), `foto_paths` (maks. 3, Storage), varian |
+| `store_profiles` | Kendali publikasi dan identitas tampil | `slug` (unik), `nama_toko`, `kontak`, `alamat_singkat`, `katalog_aktif` (`false` → 404) |
+| `order_leads` (Fase 2) | Staging pesanan dari form katalog | `business_id`, `slug`, `items` (jsonb), `nama`, `telepon`, `alamat?`, `catatan?`, `status` (`BARU`/`DIKONVERSI`/`DITOLAK`) — tidak pernah otomatis menjadi order |
 
-Untuk metrik, disertakan satu mekanisme penghitung ringan (misalnya `catalog_metrics` per bisnis: `views`, `whatsapp_clicks`). Instrumen ini sederhana tetapi wajib sejak MVP karena menjadi dasar pengukuran funnel katalog.
+Opsi yang dipertimbangkan dan ditunda: keluarga entitas katalog terpisah (`catalogs`, `catalog_categories`, `catalog_items`, `catalog_item_images`) — aktif kembali hanya bila muncul kebutuhan nyata, misalnya katalog layanan terpisah dari produk.
+
+Untuk metrik funnel, skema event PostHog dikunci sejak Fase 1: `katalog_view` (`slug`) dan `wa_click` (`slug`, `item_id`). Tabel agregat baru dibuat di Fase 2 hanya bila dashboard seller membutuhkannya — bukan syarat rilis publik.
 
 ### 9.2 Aturan penting database
 
@@ -563,7 +558,11 @@ Gerailo harus membedakan: nilai pesanan; nilai tagihan; uang yang sudah diterima
 
 Contoh: pesanan Rp1.000.000; DP diterima Rp300.000; pelunasan Rp700.000 — total penerimaan Rp1.000.000. Pengeluaran material Rp400.000. Estimasi keuntungan sederhana Rp600.000, sebelum biaya lain yang belum tercatat.
 
-Perubahan status pesanan tidak boleh otomatis menciptakan pemasukan yang sama berulang kali. Pembayaran, refund, pembatalan, dan pengeluaran harus memiliki catatan transaksi yang jelas. MVP menyediakan pencatatan keuangan operasional sederhana, bukan sistem akuntansi lengkap atau laporan pajak.
+Perubahan status pesanan tidak boleh otomatis menciptakan pemasukan yang sama berulang kali. Pembayaran, refund, pembatalan, dan pengeluaran harus memiliki catatan transaksi yang jelas.
+
+Mesin keuangan MVP adalah **jurnal double-entry ringan yang immutable**: setiap transaksi tercatat sebagai pasangan debit-kredit di `journal_entries`/`journal_lines` dengan COA 19 akun; jurnal tidak pernah diubah atau dihapus — koreksi dan pembatalan dilakukan dengan entri reversi. Invariant debit = kredit dijaga ganda: assertion di RPC `post_journal` dan constraint trigger DEFERRED di database; menulis jurnal hanya lewat RPC. Ini bukan sistem akuntansi lengkap atau laporan pajak — laporan MVP meliputi laba rugi, arus kas, piutang/UMP, dan export CSV.
+
+**Platform tidak pernah memegang dana buyer.** Pembayaran buyer→seller bersifat manual ke rekening/QRIS seller dan dicatat lewat `record_payment` (DP, pelunasan, COD). Gateway pembayaran hanya dipakai untuk tagihan langganan seller→Gerailo pada slice billing.
 
 ---
 
