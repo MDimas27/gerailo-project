@@ -286,10 +286,9 @@ diperbarui.
 - 25 Nov 2026: `https://gerailo-production.mdimas-jobs.workers.dev` — Worker `gerailo-production`, migrasi 0001–0009, bundle `index-BRLaIdz4.js`, version `57a2c302-032a-4a37-bddf-44d9544b84cf`. Pada saat itu Slice 3 (`0010`–`0013`) belum ikut deploy; lihat entri 26 Nov di bawah.
 - 26 Nov 2026: produksi dipromosikan ke bundle `index-DgwjxP9i.js`, version `2dcaea96-f34b-4d88-aee7-d94fd3390e8e`, migrasi `0010`–`0013` ter-apply, health OK. Smoke HP produksi `ORD-20261126-003` SELESAI/Lunas/Sisa 0, T1/T2/T3 seimbang, stok 17.
 
-## PERLU SSoT v1.x
+## SSoT — tercatat di v2.1 (selesai)
 
-- Modul M8 Smart Transaction Page (ADR-11, 20 Nov 2026): scope MVP, arsitektur halaman
-  publik ber-token, mapping status buyer — perlu masuk SSoT v1.1 (Bab 6 scope, Bab 9/10
-  tabel & RPC baru, Bab 11 roadmap W4).
-- Modul M9 Digital Catalog (ADR-12, 20 Nov 2026): dua fase, order_leads, kolom katalog
-  M2, RPC publik katalog — masuk SSoT v1.1 (Bab 6, 9/10, 11).
+- M8 (ADR-11) dan M9 (ADR-12) sudah tercatat di `docs/SSOT/Gerailo_Blueprint.md`
+  v2.1: scope MVP publik, halaman publik ber-token, katalog = tampilan produk master
+  M2, `order_leads`/`orders.source` (backlog Fase 2), dan roadmap menunjuk
+  `docs/ROADMAP.md`. Tidak ada lagi entri "perlu masuk SSoT v1.x".

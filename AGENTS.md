@@ -34,7 +34,7 @@ Gerailo = PWA SaaS untuk UMKM Indonesia yang menjual via WhatsApp. Alur inti:
 Tiga pilar satu sumber data: **Digital Catalog (M9) → Order & Transaction (M4/M8) →
 Business Management (M2–M7)**.
 Dibangun 1 founder + agent (vibe coding), target launch 19 Desember 2026.
-SSoT tertinggi: `docs/SSOT/Gerailo_Blueprint_SSoT_v1.0.docx` (atau PDF-nya).
+SSoT tertinggi: `docs/SSOT/Gerailo_Blueprint.md` (v2.1 — sumber yang diedit; `.docx`/`.pdf` = artefak publikasi).
 
 ## Stack (TERKUNCI, ADR-10 — jangan diganti/tambah tanpa ADR baru)
 
@@ -58,7 +58,7 @@ Monorepo pnpm: `apps/web` · `apps/worker` · `packages/shared` · `packages/sup
 | M6 | Pelanggan (data ringkas + histori otomatis) | [x] |
 | M7 | Laporan & export (rekap harian, laba rugi, arus kas, piutang/UMP, CSV/PDF) | [x] |
 | M8 | Smart Transaction Page (halaman transaksi pembeli ber-token, share WA, bukti bayar, status pengiriman) | [~] P0 selesai staging |
-| M9 | Digital Catalog & Product Showcase (katalog publik /toko/:slug, share WA + QR, pesan via WA→Smart Paste; Fase 2 pasca-launch: form pemesanan → order_leads) | [ ] |
+| M9 | Digital Catalog & Product Showcase (katalog publik /toko/:slug, share WA + QR, pesan via WA→Smart Paste; Fase 2 = backlog pengembangan berikutnya, bukan syarat rilis: form pemesanan → order_leads) | [ ] |
 
 Perbarui status [x] setiap akhir sesi. Fitur di luar daftar ini = TOLAK, tawarkan
 catat ke backlog di `LESSONS-LEARNED.md`. M9 Fase 1 hanya dikerjakan di W4 BILA sisa

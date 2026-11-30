@@ -8,8 +8,8 @@ Business Management (M2–M7)** — satu sumber data. Bukan marketplace; showcas
 yang mudah dibagi via WA, bekerja untuk seller WA biasa maupun WA Business (katalog WA
 Business tetap boleh dipakai berdampingan — TANPA janji sinkronisasi dua arah).
 **Prioritas: data foundation di M2 = P0 (W1); Fase 1 katalog publik + share + QR +
-pesan via WA = P1 W4 (bila sisa waktu); Fase 2 form pemesanan (order_leads) = P1
-bulan ke-2 pasca-launch.** (ADR-12, keputusan founder 20 Nov 2026.)
+pesan via WA = P1 W4 (bila sisa waktu); Fase 2 form pemesanan (order_leads) = backlog
+pengembangan berikutnya (bulan ke-2 setelah MVP publik).** (ADR-12, keputusan founder 20 Nov 2026.)
 
 ## Fase 1 — katalog publik read-only (W4 P1)
 - Data foundation (M2, W1): `products` + `foto_paths` (text[], max 3, Storage),
@@ -70,5 +70,5 @@ order terkonfirmasi ujung-ke-ujung; test negatif privasi hijau. Fase 2: lead →
 ## Urutan build
 Fase 1: setelah M8 P0 selesai (W4, P1 bila sisa waktu) — dependensi: M2 (data
 foundation, W1), M5 (saldo stok), M8 (pola halaman publik + Worker rate limit). Fase 2:
-bulan ke-2 pasca-launch, setelah stabilisasi; tidak boleh menggeser tanggal launch
+bulan ke-2 setelah MVP publik, setelah stabilisasi); tidak boleh menggeser rilis publik
 19 Des.

@@ -38,7 +38,7 @@
     (menunggu bayar / terkonfirmasi / dikirim) teruji di HP, rotasi token jalan.
 13. Freeze fitur sejak 17 Des: hanya bugfix.
 
-## Setelah launch (ringkas)
+## Backlog pengembangan berikutnya (ringkas)
 
 - Bulan 2 (20 Des–17 Jan): stabilisasi, metrik mingguan, parser dari log nyata,
   neraca + wizard saldo awal + CaLK, multi-user, billing langganan penuh (BUSINESS),

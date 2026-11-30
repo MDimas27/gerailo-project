@@ -121,8 +121,17 @@ utuh di history C0; tanpa rollback infra (tidak ada deploy/tag).
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- — ( routing model GLM semua task = deviasi yang SUDAH di-ACC founder, dicatat
-  kembali di LESSONS #78)
+- **Push gabungan C1–C4** (`git push` mengirim semua commit lokal) dalam satu CI run
+  `46363420127` — commit tetap atomik di history; C5 dan C6 dipush satu per satu
+  (`46363851416`, `46364179003`). Tidak ada perubahan isi.
+- **§20 dipusatkan di C6** (bukan dipecah C2/C6) agar tabel keputusan final berubah
+  dalam satu commit yang reviewable.
+- **G3 diperhalus:** istilah `Supabase Edge Functions` dan nama entitas katalog
+  terpisah tetap muncul HANYA dalam kalimat "tidak dipakai"/"ditunda" (wajib per
+  kontrak Gate #1/A1). Assert = 0 untuk pemakaian sebagai baseline; verifikasi
+  konteks per-baris (ALLOWED) dicatat di checklist.json.
+- **Routing model GLM semua task** = deviasi yang SUDAH di-ACC founder (dicatat di
+  LESSONS #78).
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 
