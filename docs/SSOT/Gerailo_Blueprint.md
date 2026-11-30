@@ -81,6 +81,8 @@ Prinsip fondasi seluruh pengembangan:
 
 **Gerailo harus membantu pemilik usaha mengelola pekerjaan dan pesanan dengan lebih profesional, tanpa membuat mereka memiliki pekerjaan administrasi tambahan.**
 
+**Status dan framing rilis.** Gerailo saat ini berada pada tahap **pra-rilis publik**: fitur inti sudah berjalan di lingkungan staging dan produksi sebagai bagian dari proses build, tetapi aplikasi belum diperkenalkan kepada pengguna publik. **MVP publik** — yaitu yang akan dirilis ke pengguna — terdiri atas M1–M8 yang sudah dibangun (produksi) + katalog digital M9 Fase 1 sesuai `docs/ROADMAP.md` + paket STARTER; tidak ditambah dan tidak dikurangi sebagai syarat rilis. Fitur yang belum dibangun dicatat sebagai **backlog pengembangan berikutnya**, bukan bagian MVP publik. Istilah "launch" dalam dokumen ini selalu berarti rilis publik kepada pengguna — bukan deploy infrastruktur.
+
 ---
 
 ## 2. Latar Belakang dan Masalah yang Ingin Diselesaikan
@@ -92,7 +94,7 @@ Banyak usaha kecil dan menengah sudah menggunakan teknologi digital untuk mendap
 - Pesanan diterima melalui WhatsApp.
 - Detail produk dicatat di chat atau buku.
 - Status pekerjaan diingat sendiri.
-- Pembayaran DP dan pelunasan dicatat terpisah.
+- DP dan pelunasan ditagih manual via transfer/QRIS, lalu dicatat terpisah dari pesanan — catatan uang tidak menyambung dengan pesanan.
 - Pengeluaran usaha tidak selalu tercatat.
 - Pelanggan harus bertanya secara manual mengenai perkembangan pesanan.
 - Foto hasil pekerjaan dan bukti serah terima tersebar di galeri atau percakapan.
@@ -131,6 +133,8 @@ Katalog, harga, dan ketentuan pemesanan tersebar di screenshot, chat, dan kepala
 
 Gerailo tidak berusaha menggantikan seluruh sistem bisnis yang sudah digunakan pelanggan. Gerailo menjadi pusat pencatatan dan pemantauan operasional yang mudah digunakan, sementara komunikasi pelanggan tetap berlangsung melalui WhatsApp atau kanal lain. Untuk sisi perkenalan produk, Gerailo menyediakan katalog digital berupa satu tautan publik — bukan toko online — sehingga pemilik usaha menjelaskan produknya sekali, dan tautan itu yang bekerja seterusnya.
 
+Hambatan utama ketika jumlah pesanan bertambah adalah administrasi manual — bukan kurangnya fitur kasir. Karena itu setiap fitur Gerailo dinilai dari apakah ia mengurangi pekerjaan administrasi, bukan dari apakah ia menambah kemampuan.
+
 ---
 
 ## 3. Visi, Misi, dan Arah Bisnis
@@ -168,6 +172,16 @@ Gerailo tidak boleh mengklaim sebagai satu-satunya aplikasi di pasar atau tidak 
 - Memungkinkan penggunaan lintas sektor tanpa membuat aplikasi terpisah untuk setiap industri.
 - Membuka peluang ekspansi ke pasar internasional setelah validasi pasar awal.
 
+### 3.5 Ukuran keberhasilan
+
+Nilai Gerailo diukur dari lima hasil yang dirasakan pemilik usaha:
+
+1. Pesanan dan pekerjaan tidak terlewat.
+2. Pembayaran tercatat dengan rapi sampai lunas.
+3. Pelanggan terinformasi melalui satu tautan tanpa perlu terus bertanya.
+4. Bisnis memiliki katalog satu tautan yang profesional untuk memperkenalkan produk.
+5. Pemilik mengetahui uang masuk, uang keluar, dan estimasi laba.
+
 ---
 
 ## 4. Target Pasar dan Segmen Pengguna
@@ -185,6 +199,8 @@ Karakteristik utama:
 - Membutuhkan pencatatan transaksi sederhana.
 - Sering diminta menunjukkan daftar produk atau layanan beserta harganya.
 - Belum membutuhkan ERP atau sistem akuntansi kompleks.
+- Dikelola sendiri atau bersama 1–3 staf, tanpa tim administrasi khusus.
+- Menagih DP dan pelunasan secara manual melalui transfer atau QRIS.
 
 ### 4.2 Segmen pengguna potensial
 
