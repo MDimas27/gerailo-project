@@ -1,22 +1,26 @@
 {
   "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844)",
   "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle_lama": "index-C8IGge1v.js",
-  "bundle_baru": "index-DNEF0QIh.js",
+  "bundle_lama": "index-Dgd7GIdT.js",
+  "bundle_baru": "index-DQ4QnsDW.js",
   "vitest": {
     "lama": 213,
     "baru": 228
   },
   "pgtap": "Files=18, Tests=557 (tidak berubah — tanpa DB)",
-  "tanggal": "2026-11-30T10:47:13.975Z",
+  "tanggal": "2026-11-30T23:47:09.545Z",
   "catatan": "Order uji DIKIRIM dipertahankan sebagai bukti (tidak bisa dibatalkan pasca-kirim).",
-  "order_id": "4ae43d82-8cf6-4589-a86d-977f37795a5c",
-  "nomor": "ORD-20261130-006",
-  "teks_wa": "Pesanan ORD-20261130-006 dikirim via J&T resi JP 123/456 — lacak: https://jet.co.id/track?awb=JP%20123%2F456. Pantau di: https://gerailo-staging.mdimas-jobs.workers.dev/t/37db3228fa7b0a2464beeb53a1d40547",
+  "order_id": "74823a3f-9288-459d-9546-feb4c54cd215",
+  "nomor": "ORD-20261201-001",
+  "teks_wa": "Pesanan ORD-20261201-001 dikirim via J&T resi JP 123/456 — lacak: https://jet.co.id/track?awb=JP%20123%2F456. Pantau di: https://gerailo-staging.mdimas-jobs.workers.dev/t/7658fe63d1b8e43192f9e99a4ae12ba3",
   "hasil": [
     {
       "cek": "CEK0",
-      "hasil": "bundle index-DNEF0QIh.js (lama index-C8IGge1v.js)"
+      "hasil": "bundle index-DQ4QnsDW.js (lama index-Dgd7GIdT.js)"
+    },
+    {
+      "cek": "CEK0d",
+      "hasil": "kirim via FORM UI (J&T, resi JP 123/456)"
     },
     {
       "cek": "CEK1",

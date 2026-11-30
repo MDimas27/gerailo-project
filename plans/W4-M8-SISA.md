@@ -140,6 +140,8 @@ gate (pola sama dengan sesi M7/SSoT yang sudah di-ACC).
 
 **Hasil eksekusi perbaikan (1 Des 2026):**
 
-- F2: rerun `--failed` → lihat catatan CI di bawah.
-- F1: re-run smoke sisa → lihat catatan CI di bawah.
+- **F1 ✓** — re-run `tests/m8-sisa-smoke.spec.ts` di staging bundle `index-DQ4QnsDW.js`: **PASSED 12,0 dtk**, CEK0–CEK4 + **CEK0d kirim via FORM UI (J&T, resi `JP 123/456`)**; kuitansi PDF 140 KB; `docs/evidence/m8/sisa-v2/retest-results.json` diperbarui.
+- **F2 ✓** — CI `46539265007` **success** @ `24eda09` (deploy-staging pulih; gangguan Cloudflare usai). Run `46535798042` (fc8e33c) tetap tercatat failure 2× — infra, sudah disusul run hijau di atasnya.
+
+**Verdict akhir: MERGE (1 Des 2026)** — semua checklist lolos, test hijau, bukti lengkap; siap ACC promosi produksi (`production.yml` + tag `m8-production-v3`) setelah cek manual founder (print native, share sheet, satu-ketukan). F3 (docs UI-UX §8) = backlog.
 
