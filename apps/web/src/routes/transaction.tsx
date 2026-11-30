@@ -8,6 +8,7 @@ import {
   chipStatusBuyer,
   formatTanggalBuyer,
   panelPembayaranBuyer,
+  tautanLacak,
   timelineBuyer,
 } from "@gerailo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
@@ -122,6 +123,7 @@ function KontenHalamanBuyer({
     parseRupiah(dpDibayar) === 0n && parseRupiah(sisa) > 0n;
   const tanggal = formatTanggalBuyer(order.created_at);
   const dalamPengiriman = status === "DIKIRIM" || status === "SELESAI";
+  const lacak = tautanLacak(order.kurir_nama, order.nomor_resi);
 
   return (
     <div className="flex flex-col gap-3">
@@ -168,10 +170,18 @@ function KontenHalamanBuyer({
         <button
           type="button"
           onClick={onMuatUlang}
-          className="mt-2 text-xs font-medium text-primary"
+          className="no-print mt-2 text-xs font-medium text-primary"
         >
           Perbarui status
         </button>
+        <Button
+          variant="secondary"
+          size="sm"
+          className="no-print mt-2"
+          onClick={() => window.print()}
+        >
+          Cetak / Simpan PDF
+        </Button>
       </Card>
 
       <Card>
@@ -312,6 +322,19 @@ function KontenHalamanBuyer({
           </p>
           <p className="text-sm text-muted">
             Resi: {order.nomor_resi ?? "—"}
+            {lacak ? (
+              <>
+                {" · "}
+                <a
+                  href={lacak}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="font-medium text-primary underline"
+                >
+                  Lacak paket
+                </a>
+              </>
+            ) : null}
           </p>
           {order.telepon_masked ? (
             <p className="mt-1 text-xs text-muted">
