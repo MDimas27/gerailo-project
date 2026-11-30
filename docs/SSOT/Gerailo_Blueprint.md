@@ -239,7 +239,7 @@ Kebutuhan khas: katalog layanan/paket servis (harga bisa "mulai dari" atau "sete
 
 ## 5. Konsep Produk: Satu Aplikasi, Dua Mode Operasional
 
-Gerailo menggunakan satu aplikasi dan satu fondasi data, tetapi mendukung dua jenis proses bisnis. Pemilihan mode dilakukan pada tingkat pesanan atau pekerjaan. Satu bisnis dapat menggunakan kedua mode sekaligus. Katalog digital melayani kedua mode sekaligus: produk untuk Order Mode dan layanan untuk Work Mode (lihat Bagian 5.4).
+Gerailo menggunakan satu aplikasi dan satu fondasi data, tetapi mendukung dua jenis proses bisnis. Pemilihan mode dilakukan pada tingkat pesanan atau pekerjaan. Satu bisnis dapat menggunakan kedua mode sekaligus. Katalog digital melayani kedua mode sekaligus: produk untuk Order Mode dan layanan untuk Work Mode (lihat Bagian 5.4). Pada **MVP publik**, yang berjalan adalah Order Mode; Work Mode dipertahankan sebagai konsep dan masuk **backlog pengembangan berikutnya** — dikerjakan setelah segmen jasa tervalidasi.
 
 ### 5.1 Order Mode — Product & Pre-Order Management
 
@@ -249,7 +249,7 @@ Contoh alur: pesanan diterima; detail dan harga dikonfirmasi; menunggu pembayara
 
 Informasi yang relevan: nama produk; jumlah; varian atau spesifikasi; harga; tanggal pesanan; target selesai; DP dan pelunasan; catatan produksi; foto produk; informasi pengiriman.
 
-### 5.2 Work Mode — Service & Work Order Management
+### 5.2 Work Mode — Service & Work Order Management (backlog pengembangan berikutnya)
 
 Ditujukan untuk bisnis yang menerima permintaan pekerjaan atau layanan.
 
@@ -257,7 +257,7 @@ Contoh alur: permintaan pekerjaan diterima; pemeriksaan atau inspeksi; penawaran
 
 Informasi yang relevan: jenis pekerjaan; deskripsi dan ruang lingkup; lokasi pekerjaan; jadwal; estimasi biaya; material atau kebutuhan pekerjaan; petugas atau teknisi; foto sebelum dan sesudah; checklist pekerjaan; bukti serah terima.
 
-Untuk distribusi material atau pengiriman berbasis pekerjaan, informasi tambahan dapat mencakup kendaraan, pengemudi, lokasi pengambilan, lokasi pengiriman, dokumen pengiriman, dan bukti penerimaan. Fitur tersebut dikembangkan sebagai ekstensi Work Mode, bukan sebagai sistem logistik terpisah pada MVP.
+Untuk distribusi material atau pengiriman berbasis pekerjaan, informasi tambahan dapat mencakup kendaraan, pengemudi, lokasi pengambilan, lokasi pengiriman, dokumen pengiriman, dan bukti penerimaan. Fitur tersebut dikembangkan sebagai ekstensi Work Mode — bukan sistem logistik terpisah — dan **tidak termasuk MVP publik**.
 
 ### 5.3 Prinsip desain dua mode
 
@@ -284,7 +284,7 @@ Katalog adalah etalase pra-pesanan yang melayani kedua mode dari satu struktur d
 | Tampilan harga | Harga tetap atau "mulai dari" | Harga tetap, "mulai dari", atau estimasi melalui penawaran |
 | Tindakan lanjutan | Pelanggan menghubungi untuk memesan | Pelanggan menghubungi untuk pemeriksaan atau penawaran final |
 
-Setiap item katalog memiliki **mode tampilan harga** dengan empat nilai, sehingga katalog berguna untuk toko produk maupun bisnis jasa yang harganya baru bisa ditentukan setelah konsultasi atau survei:
+Katalog **MVP publik** menampilkan harga pasti: `harga_jual` dan, bila ada, `harga_promo` (mode `fixed`). Empat mode tampilan harga berikut dicatat sebagai **konsep backlog pengembangan berikutnya** — relevan saat katalog menampung jasa yang harganya baru diketahui setelah konsultasi atau survei:
 
 | Mode | Tampilan di katalog | Cocok untuk |
 | --- | --- | --- |
@@ -293,7 +293,7 @@ Setiap item katalog memiliki **mode tampilan harga** dengan empat nilai, sehingg
 | `on_request` | "Minta penawaran" (tombol WhatsApp tetap ada) | Jasa yang harganya baru diketahui setelah survei atau konsultasi |
 | `none` | Tanpa elemen harga sama sekali | Daftar layanan/paket yang sifatnya showcase kompetensi |
 
-Contoh katalog bisnis jasa — service AC "Cooling Studio": Cuci AC Reguler mulai Rp75.000/unit (`starting_from`); Isi Ulang Freon mulai Rp150.000/unit (`starting_from`); Instalasi AC Baru harga setelah survei lokasi (`on_request`); Kontrak Maintenance Bulanan untuk perkantoran dan ruko (`none`). Contoh katalog bisnis produk — "Toko Maju": Hampers Premium mulai Rp150.000; Custom Cake mulai Rp250.000.
+Ilustrasi konsep backlog — katalog bisnis jasa "Cooling Studio": Cuci AC Reguler mulai Rp75.000/unit (`starting_from`); Isi Ulang Freon mulai Rp150.000/unit (`starting_from`); Instalasi AC Baru harga setelah survei lokasi (`on_request`); Kontrak Maintenance Bulanan untuk perkantoran dan ruko (`none`). Contoh katalog bisnis produk — "Toko Maju": Hampers Premium mulai Rp150.000; Custom Cake mulai Rp250.000.
 
 Katalog **bukan toko online**. Ia tidak memiliki keranjang, checkout, pembayaran online, promo, review, stok real-time, maupun rekomendasi produk. Katalog berhenti pada ajakan kontak WhatsApp; seluruh transaksi dikelola oleh mesin order, invoice, dan keuangan Gerailo.
 
@@ -302,10 +302,6 @@ Katalog **bukan toko online**. Ia tidak memiliki keranjang, checkout, pembayaran
 ## 6. Ekosistem Produk dari Perkenalan sampai Selesai
 
 Rangkaian nilai Gerailo membentuk satu rantai utuh. Katalog menempati tahap paling awal yang sebelumnya tidak dijamah: tahap sebelum pesanan lahir.
-
-![Ekosistem Gerailo](assets/ekosistem-gerailo.png)
-
-**Gambar 1. Ekosistem Gerailo — dari perkenalan produk sampai pelanggan melihat pekerjaan selesai.**
 
 | Tahap | Peran Gerailo | Keluaran |
 | --- | --- | --- |
@@ -317,7 +313,7 @@ Rangkaian nilai Gerailo membentuk satu rantai utuh. Katalog menempati tahap pali
 
 Dengan rantai ini, Gerailo tidak hanya membantu bisnis **setelah** pelanggan memesan, tetapi juga membantu bisnis **memperkenalkan apa yang mereka jual**. Dampak pemasarannya langsung: katalog adalah demo produk terbaik saat menjual Gerailo sendiri — pesan akuisisi yang didorong menjadi: *"Buat katalog profesionalmu sekali, bagikan satu link di WhatsApp — dan setiap pesanan yang masuk langsung terkelola di Gerailo."*
 
-Titik serah terima antara tahap 1-2 dan tahap 3-5 tegas dan sederhana: katalog tidak mengumpulkan data pelanggan dan tidak memproses transaksi; identitas pelanggan masuk ke sistem tepat saat pemilik bisnis membuat order, dan order yang dibuat dari item katalog ditandai bersumber dari katalog (`source = catalog`) untuk keperluan pengukuran.
+Titik serah terima antara tahap 1-2 dan tahap 3-5 tegas dan sederhana: katalog tidak mengumpulkan data pelanggan dan tidak memproses transaksi; identitas pelanggan masuk ke sistem tepat saat pemilik bisnis membuat order, dan order yang berasal dari item katalog ditandai untuk keperluan pengukuran — Fase 1: format pesan terstruktur katalog → Smart Paste + event PostHog; Fase 2: kolom `orders.source` (`manual`/`catalog`) diisi saat konversi lead.
 
 ---
 
@@ -328,10 +324,6 @@ Gerailo memiliki **dua halaman publik yang dibangun sebagai satu sistem**: katal
 ### 7.1 Katalog Digital (Shareable Business Catalog)
 
 Satu halaman publik milik satu bisnis yang menyatukan empat blok: identitas bisnis, produk dan layanan, informasi pemesanan, dan kontak. Halaman dirancang seperti dokumen bisnis yang rapi — dengan hierarki tipografi dan struktur yang terasa seperti penawaran atau invoice profesional — bukan seperti etalase toko online.
-
-![Struktur halaman katalog Gerailo](assets/struktur-katalog.png)
-
-**Gambar 2. Ilustrasi struktur halaman katalog — empat blok logis, bukan tampilan final.**
 
 | Blok | Isi | Sumber data |
 | --- | --- | --- |
