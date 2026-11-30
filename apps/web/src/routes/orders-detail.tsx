@@ -842,17 +842,7 @@ export function OrderDetailPage() {
                 Tandai siap dikirim
               </Button>
             ) : null}
-            {bisaKirim ? (
-              <Button
-                type="button"
-                variant="secondary"
-                size="sm"
-                disabled={busy}
-                onClick={kirimOrder}
-              >
-                Tandai dikirim
-              </Button>
-            ) : null}
+
           </div>
         </Card>
       ) : null}
@@ -876,29 +866,18 @@ export function OrderDetailPage() {
           >
             Tandai siap dikirim
           </Button>
-          {bisaKirim ? (
-            <Button
-              type="button"
-              variant="secondary"
-              size="sm"
-              disabled={busy}
-              onClick={kirimOrder}
-            >
-              Tandai dikirim
-            </Button>
-          ) : null}
         </Card>
       ) : null}
 
-      {aksi.kind === "KIRIM" || order.status === "DIKIRIM" ? (
+      {aksi.kind === "KIRIM" || order.status === "DIKIRIM" || bisaKirim ? (
         <Card className="flex flex-col gap-3 p-4">
           <p className="text-sm font-semibold text-ink">
-            {order.status === "DIKIRIM" ? "Pengiriman" : aksi.label}
+            {order.status === "DIKIRIM" ? "Pengiriman" : "Kirim pesanan"}
           </p>
           <p className="text-xs text-muted">
             {order.status === "DIKIRIM"
               ? "Perbarui kurir/resi bila perlu."
-              : aksi.bantuan}
+              : "Isi kurir dan nomor resi agar pembeli bisa melacak. Kosongkan bila diantar sendiri."}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="flex flex-col gap-1">

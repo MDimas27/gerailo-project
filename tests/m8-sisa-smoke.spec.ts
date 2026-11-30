@@ -156,7 +156,7 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
   )) as string;
   info.order_id = orderId;
 
-  // DRAFT → DIKONFIRMASI → DP → siap → kirim (J&T, resi ber-spasi).
+  // DRAFT → DIKONFIRMASI → DP → siap → kirim via FORM UI (kurir + resi).
   await rpc("confirm_order", { p_order_id: orderId }, jwt);
   await rpc(
     "record_payment",
@@ -164,11 +164,25 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
     jwt,
   );
   await rpc("mark_ready", { p_order_id: orderId }, jwt);
-  await rpc(
-    "ship_order",
-    { p_order_id: orderId, p_kurir_nama: "J&T", p_nomor_resi: RESI, p_biaya_kurir: "0" },
-    jwt,
-  );
+
+  await page.goto(`${baseURL}/orders/${orderId}`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await expect(page.getByText("Kirim pesanan", { exact: true })).toBeVisible({
+    timeout: 30_000,
+  });
+  await page
+    .locator('label:has(span:text-is("Kurir")) input')
+    .fill("J&T");
+  await page
+    .locator('label:has(span:text-is("Nomor resi")) input')
+    .fill(RESI);
+  await page.getByRole("button", { name: "Tandai dikirim" }).click();
+  await expect(page.getByText("Order ditandai dikirim.")).toBeVisible({
+    timeout: 20_000,
+  });
+  bukti.push({ cek: "CEK0d", hasil: `kirim via FORM UI (J&T, resi ${RESI})` });
 
   const orderInfo = (
     (await rest("GET", `orders?id=eq.${orderId}&select=nomor,share_token,status`, jwt)) as {

@@ -106,6 +106,7 @@ security tests hijau; 404/rotasi jalan; status AGENTS.md + LESSONS-LEARNED diper
 - **Stepper 5 tahap ala marketplace** (`tahapanBuyer`): Pesanan dibuat → Pembayaran → Diproses → Dikirim → Selesai; ikon centang/titik aktif, detail kurir+resi, label "Tahap saat ini" — tanpa angka 1–9 yang membingungkan.
 - **Konfirmasi bayar satu-ketukan**: tombol "Saya sudah transfer" (tanpa isi nominal/catatan) → laporan DILAPORKAN + langsung membuka WhatsApp seller dengan template berisi nomor + nominal + tautan. Tombol "Tanya / konfirmasi ke toko" kini memuat rincian item + total + tautan.
 - **"Bagikan update" pakai share sheet** (`navigator.share`) — pilih WhatsApp/DM/media lain; fallback WhatsApp bila Web Share API tidak ada.
+- **Form kirim selalu terlihat**: kartu "Kirim pesanan" tampil setiap kali pengiriman memungkinkan (DIKONFIRMASI/DP_DITERIMA/SIAP_DIKIRIM) dan untuk update resi saat DIKIRIM; tombol "Tandai dikirim" ganda di kartu lain dihapus agar kurir/resi tidak terlewat.
 
 ## Urutan build
 W4 PERTAMA (data order sudah siap dari M4). Dependensi: M4 (wajib), M1 (identitas toko
