@@ -319,28 +319,32 @@ Satu halaman publik milik satu bisnis yang menyatukan empat blok: identitas bisn
 
 | Blok | Isi | Sumber data |
 | --- | --- | --- |
-| 01 — Business Profile | Nama bisnis, logo, slug URL, deskripsi singkat, nomor WhatsApp, lokasi (opsional), jam operasional (opsional) | Tabel `businesses` + pengaturan `catalogs` |
-| 02 — Products & Services | Daftar item terkelompok per kategori sederhana; tiap item: nama, 1–3 foto, deskripsi singkat, harga sesuai mode tampilan | Tabel `catalog_items`, `catalog_categories`, `catalog_item_images` |
-| 03 — Order Information | Cara memesan, ketentuan DP, estimasi pengerjaan, informasi pengiriman atau layanan | Field pengaturan pada `catalogs` |
-| 04 — Contact & CTA | Tombol WhatsApp dengan pesan prefilled, jam kontak, ajakan bertindak yang jelas | Field kontak pada `catalogs` |
+| 01 — Business Profile | Nama toko, logo, slug URL, deskripsi singkat, nomor WhatsApp, lokasi (opsional) | Tabel `businesses` + `store_profiles` |
+| 02 — Products & Services | Daftar produk aktif yang dipilih tampil; tiap item: nama, 1–3 foto, varian, harga/harga promo, chip ketersediaan | Tabel `products` (`aktif + tampil_katalog`, `foto_paths`, `deskripsi_singkat`, `kategori`) |
+| 03 — Order Information | Cara memesan (tombol WhatsApp dengan teks terstruktur) | `store_profiles` + `businesses` |
+| 04 — Contact & CTA | Tombol WhatsApp dengan pesan prefilled per produk, ajakan bertindak yang jelas | `store_profiles.kontak` + `businesses` |
 
-Aturan konten: maksimal 3 foto per item pada MVP (dikompresi otomatis); kategori daftar datar maksimal 10, item tanpa kategori tampil di grup "Lainnya"; blok informasi pemesanan wajib ada. Alur pemilik bisnis: buat item; isi nama, deskripsi, foto, dan mode harga; atur kategori, urutan, dan status aktif; publikasikan dan bagikan tautan — target pengalaman **sepuluh menit pertama kali** dengan preview sebelum publikasi.
+Aturan konten: maksimal 3 foto per produk pada MVP (dikompresi di sisi klien sebelum unggah); kategori berupa teks bebas per produk, item tanpa kategori tampil di grup "Lainnya". Alur pemilik bisnis: produk dibuat di master produk (M2) dengan nama, harga/varian, dan alias; tandai "tampil di katalog"; lengkapi foto dan deskripsi singkat; aktifkan katalog; bagikan tautan — target pengalaman **sepuluh menit pertama kali** dengan preview sebelum publikasi. Katalog tidak memerlukan entri data kedua: ia menampilkan produk yang sudah ada.
 
 Contoh struktur URL:
 
 ```text
-gerailo.app/{business-slug}/catalog
-gerailo.app/toko-maju/catalog
+gerailo.app/toko/{slug}
+gerailo.app/toko/toko-maju
 ```
+
+Slug = identitas publik toko (bukan kredensial). `katalog_aktif=false` atau slug tidak dikenal → 404 tanpa mengungkap keberadaan katalog.
 
 ### 7.2 Customer Order Page (Customer Tracking)
 
 Setiap pesanan atau pekerjaan memiliki tautan publik khusus yang dapat dibagikan kepada pelanggan:
 
 ```text
-gerailo.app/{business-slug}/o/{public-token}
-gerailo.app/toko-maju/o/a8f3x9...
+gerailo.app/t/{public-token}
+gerailo.app/t/a8f3x9...
 ```
+
+Token acak ≥128-bit adalah satu-satunya kredensial; slug tidak disertakan pada URL pesanan agar link pendek dan tidak bergantung pada identitas toko yang bisa berubah.
 
 Pelanggan membuka tautan melalui browser tanpa harus menginstal aplikasi atau membuat akun. Komponen halaman:
 
@@ -368,14 +372,17 @@ Perbedaan model akses kedua halaman disengaja dan penting:
 
 Berlaku untuk kedua halaman sekaligus:
 
-1. Katalog dan item nonaktif tidak pernah tampil; halaman pesanan tanpa token valid mengembalikan 404.
-2. Jangan menggunakan ID database berurutan sebagai kredensial akses; slug hanya identitas, bukan keamanan.
-3. Token pesanan acak, terpisah dari ID internal, dan dapat dicabut atau dirotasi.
-4. Endpoint publik memvalidasi di server dan hanya mengembalikan field yang diizinkan (whitelist) — katalog dan item tidak pernah dibaca langsung dari tabel internal.
-5. Catatan internal, biaya internal, margin, dan data sensitif tidak boleh terekspos.
-6. Akses file publik dibatasi pada dokumen dan gambar yang memang ditujukan untuk publik/pelanggan.
-7. Rate limiting dan caching sederhana di sisi endpoint untuk menahan penyalahgunaan.
-8. Tanpa form input publik pada MVP — satu-satunya ajakan adalah tombol WhatsApp.
+1. Katalog hanya menampilkan produk `aktif + tampil_katalog`; halaman pesanan tanpa token valid mengembalikan 404 tanpa mengungkap keberadaan pesanan.
+2. ID database berurutan bukan kredensial akses; slug hanya identitas, bukan keamanan.
+3. Token pesanan acak ≥128-bit, terpisah dari ID internal, dapat dicabut/dirotasi; rotasi = link lama mati (404).
+4. Endpoint publik memvalidasi di server melalui RPC `SECURITY DEFINER` dan hanya mengembalikan whitelist field — tabel internal tidak pernah dibaca langsung.
+5. Masking data sensitif: TANPA telepon, alamat penuh, HPP/harga beli, atau margin — berlaku di halaman pembeli dan katalog. Angka stok dilarang tampil; chip status ketersediaan (Tersedia/Menipis/Habis) diizinkan.
+6. Label "terverifikasi" hanya muncul setelah seller konfirmasi — bukan dari unggahan buyer.
+7. Akses file publik dibatasi pada dokumen/gambar yang memang ditujukan publik; bucket katalog publik terpisah dari bucket order privat.
+8. Rate limit per IP + header `no-store` pada data transaksi; service worker tidak menyimpan cache halaman transaksi (`/t/*`).
+9. Tulis publik hanya melalui tabel staging (lapor pembayaran M8 → `payment_reports`; order-lead M9 Fase 2 → `order_leads`) + rate limit + konfirmasi seller — tidak pernah mengubah transaksi, uang, atau jurnal langsung.
+10. Katalog bukan toko online: tanpa keranjang, checkout, review, atau pembayaran online; satu-satunya ajakan adalah tombol WhatsApp.
+11. Aturan operasional turunan yang mengikat agent: `rules/00` §13–§14.
 
 ---
 
@@ -630,8 +637,10 @@ Rekomendasi:
 
 - `gerailo.app` — landing page dan informasi produk.
 - `app.gerailo.app` — dashboard pemilik usaha.
-- `gerailo.app/{slug}/catalog` — katalog publik bisnis.
-- `gerailo.app/{slug}/o/{token}` — halaman pesanan pelanggan.
+- `gerailo.app/toko/{slug}` — katalog publik bisnis.
+- `gerailo.app/t/{token}` — halaman pesanan pelanggan.
+
+Saat ini aplikasi berjalan pada domain `*.workers.dev` (staging dan produksi); pemetaan ke domain di atas menyusul tanpa mengubah pola path.
 
 Custom domain untuk bisnis — termasuk untuk katalog — dapat menjadi fitur berbayar di masa depan.
 
