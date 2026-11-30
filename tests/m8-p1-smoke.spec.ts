@@ -155,22 +155,27 @@ test("M8 P1 smoke: lapor bayar → menunggu → seller putuskan → uang via rec
   const linkBuyer = `${baseURL}/t/${orderInfo.share_token}`;
   bukti.push({ cek: "CEK0c", hasil: `order ${orderInfo.nomor} dibuat (DRAFT)` });
 
-  // --- CEK1: buyer buka link → form lapor tampil (kondisi menunggu) ---
+  // --- CEK1: buyer buka link → tombol satu-ketukan tampil ---
   await page.goto(linkBuyer, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByText("Laporkan pembayaran")).toBeVisible({
+  await expect(page.getByText("Sudah transfer?")).toBeVisible({
     timeout: 20_000,
   });
+  await expect(
+    page.getByRole("button", { name: "Saya sudah transfer" }),
+  ).toBeVisible();
 
-  // --- CEK2: kirim laporan via FORM UI buyer ---
-  await page
-    .locator('input[inputmode="numeric"]')
-    .first()
-    .fill("165000");
-  await page
-    .locator("textarea")
-    .first()
-    .fill("Transfer BCA 28 Nov 20:15 Rp165.000");
-  await page.getByText("Kirim laporan").click();
+  // --- CEK2: satu ketukan → laporan DILAPORKAN + WhatsApp prefilled ---
+  await page.route(/wa\.me|api\.whatsapp\.com/, (route) => route.abort());
+  const waRequest = page.waitForRequest(/wa\.me|api\.whatsapp\.com/, {
+    timeout: 20_000,
+  });
+  await page.getByRole("button", { name: "Saya sudah transfer" }).click();
+  const reqWa = await waRequest;
+  const teksWa = new URL(reqWa.url()).searchParams.get("text") ?? "";
+  expect(teksWa).toContain(orderInfo.nomor);
+  expect(teksWa).toContain("Rp165.000");
+  await page.unroute(/wa\.me|api\.whatsapp\.com/);
+  await page.goto(linkBuyer, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(
     page.getByText("Menunggu konfirmasi — toko memeriksa pembayaranmu"),
   ).toBeVisible({ timeout: 20_000 });

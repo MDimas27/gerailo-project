@@ -172,6 +172,25 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
     setInfo("Link baru dibuat — link lama tidak berlaku lagi.");
   }
 
+  async function bagikan() {
+    try {
+      if (typeof navigator.share === "function") {
+        await navigator.share({
+          title: `Update pesanan ${order.nomor}`,
+          text: teks,
+        });
+        return;
+      }
+    } catch (error) {
+      if (error instanceof Error && error.name === "AbortError") {
+        return;
+      }
+    }
+
+    // Fallback desktop / browser tanpa Web Share API.
+    window.open(`https://wa.me/?text=${encodeURIComponent(teks)}`, "_blank");
+  }
+
   return (
     <Card className="flex flex-col gap-2 border-primary p-4">
       <p className="text-sm font-semibold text-ink">Halaman pembeli</p>
@@ -187,13 +206,9 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
         <Button variant="secondary" size="sm" onClick={() => void salin()}>
           {tersalin ? "Tersalin ✓" : "Salin link"}
         </Button>
-        <a
-          href={`https://api.whatsapp.com/send?text=${encodeURIComponent(teks)}`}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <Button size="sm">Bagikan update</Button>
-        </a>
+        <Button size="sm" onClick={() => void bagikan()}>
+          Bagikan update
+        </Button>
         {konfirmasiRotasi ? (
           <>
             <Button

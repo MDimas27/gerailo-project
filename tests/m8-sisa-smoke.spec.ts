@@ -186,6 +186,7 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
   // --- CEK1: tombol Cetak + print CSS + PDF (hanya mode desktop headless) ---
   await page.goto(linkBuyer, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.getByText("Dalam pengiriman").first()).toBeVisible({ timeout: 20_000 });
+  await expect(page.getByText("Tahap saat ini").first()).toBeVisible();
   await expect(
     page.getByRole("button", { name: "Cetak / Simpan PDF" }),
   ).toBeVisible();
@@ -211,7 +212,7 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
   await expect(tautan).toHaveAttribute("href", TRACKING);
   bukti.push({ cek: "CEK2", hasil: `resi ${RESI} → ${TRACKING}` });
 
-  // --- CEK3: seller "Bagikan update" memakai template per status (decode dulu) ---
+  // --- CEK3: seller "Bagikan update" = share sheet (fallback WA diuji) ---
   await page.goto(`${baseURL}/orders/${orderId}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
@@ -220,17 +221,27 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
     timeout: 30_000,
   });
   await expect(page.getByRole("button", { name: "Bagikan update" })).toBeVisible();
-  const hrefWa = await page
-    .locator('a[href*="api.whatsapp.com/send?text="]')
-    .first()
-    .getAttribute("href");
-  expect(hrefWa).toBeTruthy();
+  // Paksa fallback WA (headless tidak punya share sheet yang bisa diuji).
+  await page.evaluate(() => {
+    try {
+      Object.defineProperty(navigator, "share", {
+        value: undefined,
+        configurable: true,
+      });
+    } catch {
+      /* diabaikan */
+    }
+  });
+  const popupPromise = page.waitForEvent("popup", { timeout: 15_000 });
+  await page.getByRole("button", { name: "Bagikan update" }).click();
+  const popup = await popupPromise;
   // Catatan ACC: param text URL-encoded — decode sebelum assert.
-  const teksWa = new URL(hrefWa!).searchParams.get("text") ?? "";
+  const teksWa = new URL(popup.url()).searchParams.get("text") ?? "";
+  await popup.close();
   info.teks_wa = teksWa;
   expect(teksWa).toContain(`${baseURL}/t/${orderInfo.share_token}`);
   expect(teksWa).toContain(TRACKING);
-  bukti.push({ cek: "CEK3", hasil: "teks WA DIKIRIM memuat link buyer + tautan lacak" });
+  bukti.push({ cek: "CEK3", hasil: "Bagikan update via share sheet (fallback WA) + tautan lacak" });
 
   // --- CEK4: teks WA tidak memuat PII (telepon/alamat) ---
   expect(teksWa).not.toContain("0815-1111-9999");

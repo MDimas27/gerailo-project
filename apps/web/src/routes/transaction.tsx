@@ -3,13 +3,16 @@
 // footer powered-by); rules/00 §13: TANPA telepon/alamat penuh/HPP, badge aman.
 import { useParams } from "react-router";
 import { useState } from "react";
+import { Check } from "lucide-react";
 
 import {
   chipStatusBuyer,
   formatTanggalBuyer,
   panelPembayaranBuyer,
+  tahapanBuyer,
   tautanLacak,
-  timelineBuyer,
+  templateKonfirmasiBayar,
+  templateKonfirmasiPesanan,
 } from "@gerailo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
@@ -113,9 +116,10 @@ function KontenHalamanBuyer({
   const total = order.total ?? "0";
   const chip = chipStatusBuyer(status, dpDibayar);
   const adaLaporan = order.laporan_pending === true;
-  const timeline = timelineBuyer(status, dpDibayar, sisa, adaLaporan).filter(
-    (l) => l.aktif,
-  );
+  const tahap = tahapanBuyer(status, dpDibayar, sisa, adaLaporan, {
+    kurir: order.kurir_nama,
+    resi: order.nomor_resi,
+  });
   const panel = panelPembayaranBuyer(dpDibayar, sisa);
   // PERHATIAN: BIGINT di dalam jsonb PostgREST = number JSON (bukan string
   // seperti kolom int8 top-level) — selalu lewat parseRupiah, dilarang Number().
@@ -185,34 +189,64 @@ function KontenHalamanBuyer({
       </Card>
 
       <Card>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
           Status pesanan
         </p>
-        <ol className="flex flex-col gap-2">
-          {timeline.map((langkah, index) => (
-            <li key={langkah.id} className="flex items-center gap-2">
-              <span
-                className={
-                  "flex size-6 shrink-0 items-center justify-center rounded-full text-xs font-bold " +
-                  (langkah.aktif
-                    ? "bg-primary text-white"
-                    : "bg-background text-muted")
-                }
-              >
-                {langkah.id}
-              </span>
-              <span
-                className={
-                  "text-sm " +
-                  (index === timeline.length - 1
-                    ? "font-semibold text-ink"
-                    : "text-muted")
-                }
-              >
-                {langkah.label}
-              </span>
-            </li>
-          ))}
+        <ol className="flex flex-col">
+          {tahap.map((t, index) => {
+            const terakhir = index === tahap.length - 1;
+
+            return (
+              <li key={t.kunci} className="relative flex gap-3 pb-4 last:pb-0">
+                {!terakhir ? (
+                  <span
+                    className="absolute left-[11px] top-6 h-[calc(100%-24px)] w-px bg-border"
+                    aria-hidden="true"
+                  />
+                ) : null}
+                <span
+                  className={
+                    "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full " +
+                    (t.status === "selesai"
+                      ? "bg-primary text-white"
+                      : t.status === "aktif"
+                        ? "bg-primary-soft text-primary ring-2 ring-primary"
+                        : "bg-background ring-1 ring-border")
+                  }
+                  aria-label={t.status}
+                >
+                  {t.status === "selesai" ? (
+                    <Check aria-hidden="true" className="size-3.5" />
+                  ) : null}
+                  {t.status === "aktif" ? (
+                    <span className="size-2 rounded-full bg-primary" />
+                  ) : null}
+                </span>
+                <div className="min-w-0 pt-0.5">
+                  <p
+                    className={
+                      "text-sm " +
+                      (t.status === "aktif"
+                        ? "font-semibold text-ink"
+                        : t.status === "selesai"
+                          ? "font-medium text-ink"
+                          : "text-muted")
+                    }
+                  >
+                    {t.label}
+                  </p>
+                  {t.detail ? (
+                    <p className="text-xs text-muted">{t.detail}</p>
+                  ) : null}
+                  {t.status === "aktif" ? (
+                    <p className="mt-0.5 text-[11px] font-medium text-primary">
+                      Tahap saat ini
+                    </p>
+                  ) : null}
+                </div>
+              </li>
+            );
+          })}
         </ol>
       </Card>
 
@@ -290,12 +324,14 @@ function KontenHalamanBuyer({
         </Card>
       ) : null}
 
-      {belumBayar ? <InstruksiBayar order={order} /> : null}
+      {belumBayar ? <InstruksiBayar order={order} token={token} /> : null}
 
       {belumBayar && !adaLaporan ? (
         <FormLaporPembayaran
           token={token}
           sisa={sisa}
+          kontak={order.kontak ?? null}
+          nomor={order.nomor}
           onSelesai={onMuatUlang}
         />
       ) : null}
@@ -349,7 +385,13 @@ function KontenHalamanBuyer({
   );
 }
 
-function InstruksiBayar({ order }: { order: PublicOrder }) {
+function InstruksiBayar({
+  order,
+  token,
+}: {
+  order: PublicOrder;
+  token: string;
+}) {
   const rekening = order.rekening ?? [];
 
   return (
@@ -372,31 +414,51 @@ function InstruksiBayar({ order }: { order: PublicOrder }) {
         Pastikan nama penerima rekening sesuai dengan informasi toko sebelum
         melakukan transfer.
       </p>
-      {order.kontak ? <TombolWhatsApp kontak={order.kontak} nomor={order.nomor} /> : null}
+      {order.kontak ? (
+        <TombolWhatsApp kontak={order.kontak} order={order} token={token} />
+      ) : null}
     </Card>
   );
 }
 
-/** P1: form lapor pembayaran buyer — tulis publik satu-satunya (DILAPORKAN). */
+/** P1: konfirmasi bayar buyer — SATU ketukan: laporan DILAPORKAN + WhatsApp seller. */
 function FormLaporPembayaran({
   token,
   sisa,
+  kontak,
+  nomor,
   onSelesai,
 }: {
   token: string;
   sisa: string | number;
+  kontak: string | null;
+  nomor: string;
   onSelesai: () => void;
 }) {
-  const [form, setForm] = useState({ jumlah: "", catatan: "" });
   const [galat, setGalat] = useState<string | null>(null);
 
   const mut = useMutation({
     mutationFn: () =>
-      kirimLaporanPembayaran(token, form.jumlah, form.catatan),
+      kirimLaporanPembayaran(
+        token,
+        String(sisa),
+        "Konfirmasi cepat dari halaman transaksi",
+      ),
     onSuccess: () => {
-      setForm({ jumlah: "", catatan: "" });
       setGalat(null);
       onSelesai();
+
+      // Langsung arahkan ke WhatsApp seller dengan pesan siap kirim.
+      const wa = kontak ? nomorWhatsApp(kontak) : null;
+      if (wa) {
+        const teks = encodeURIComponent(
+          templateKonfirmasiBayar(
+            { nomor, jumlah: sisa, shareToken: token },
+            window.location.origin,
+          ),
+        );
+        window.location.href = `https://wa.me/${wa}?text=${teks}`;
+      }
     },
     onError: (e) =>
       setGalat(
@@ -406,39 +468,23 @@ function FormLaporPembayaran({
 
   return (
     <Card>
-      <p className="text-sm font-semibold text-ink">Laporkan pembayaran</p>
+      <p className="text-sm font-semibold text-ink">Sudah transfer?</p>
       <p className="mt-0.5 text-xs text-muted">
-        Sudah transfer? Laporkan di sini — sisa tagihan {formatRupiah(sisa)}.
-        Toko akan memeriksa lalu mengonfirmasi.
+        Sisa tagihan {formatRupiah(sisa)}. Satu ketukan: toko diberi tahu dan
+        WhatsApp terbuka dengan pesan siap kirim.
       </p>
-      <div className="mt-2 flex flex-col gap-2">
-        <input
-          inputMode="numeric"
-          placeholder="Jumlah transfer (mis. 65000)"
-          className="min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
-          value={form.jumlah}
-          onChange={(e) => setForm({ ...form, jumlah: e.target.value })}
-        />
-        <textarea
-          rows={2}
-          maxLength={500}
-          placeholder="Catatan singkat (tanggal &amp; jam transfer)"
-          className="rounded-control border border-border bg-surface px-3 py-2 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
-          value={form.catatan}
-          onChange={(e) => setForm({ ...form, catatan: e.target.value })}
-        />
-        {galat ? (
-          <p role="alert" className="text-xs font-medium text-danger">
-            {galat}
-          </p>
-        ) : null}
-        <Button
-          disabled={mut.isPending}
-          onClick={() => void mut.mutate()}
-        >
-          {mut.isPending ? "Mengirim…" : "Kirim laporan"}
-        </Button>
-      </div>
+      <Button
+        className="mt-2 w-full"
+        disabled={mut.isPending}
+        onClick={() => void mut.mutate()}
+      >
+        {mut.isPending ? "Mengirim…" : "Saya sudah transfer"}
+      </Button>
+      {galat ? (
+        <p role="alert" className="mt-2 text-xs font-medium text-danger">
+          {galat}
+        </p>
+      ) : null}
     </Card>
   );
 }
@@ -491,7 +537,15 @@ function SalinRekening({
   );
 }
 
-function TombolWhatsApp({ kontak, nomor }: { kontak: string; nomor: string }) {
+function TombolWhatsApp({
+  kontak,
+  order,
+  token,
+}: {
+  kontak: string;
+  order: PublicOrder;
+  token: string;
+}) {
   const wa = nomorWhatsApp(kontak);
 
   if (!wa) {
@@ -499,7 +553,19 @@ function TombolWhatsApp({ kontak, nomor }: { kontak: string; nomor: string }) {
   }
 
   const teks = encodeURIComponent(
-    `Halo, saya mau konfirmasi pesanan ${nomor}.`,
+    templateKonfirmasiPesanan(
+      {
+        nomor: order.nomor,
+        toko: order.nama_toko,
+        items: (order.items ?? []).map((item) => ({
+          nama: item.nama,
+          qty: item.qty,
+        })),
+        total: order.total ?? "0",
+        shareToken: token,
+      },
+      window.location.origin,
+    ),
   );
 
   return (
@@ -509,7 +575,9 @@ function TombolWhatsApp({ kontak, nomor }: { kontak: string; nomor: string }) {
       target="_blank"
       rel="noreferrer"
     >
-      <Button className="w-full">Konfirmasi via WhatsApp</Button>
+      <Button className="w-full" variant="secondary">
+        Tanya / konfirmasi ke toko via WhatsApp
+      </Button>
     </a>
   );
 }
