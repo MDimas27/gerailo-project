@@ -558,20 +558,24 @@ Perubahan status pesanan tidak boleh otomatis menciptakan pemasukan yang sama be
 
 | Lapisan | Teknologi |
 | --- | --- |
-| Frontend | React |
-| Build tool | Vite |
-| Bahasa | TypeScript |
-| Platform | PWA |
+| UI | React 19 + Vite + TypeScript (strict) |
+| Styling & komponen | Tailwind CSS + shadcn/ui |
+| Server state | TanStack Query v5 |
+| Routing & form | react-router + react-hook-form + zod |
+| PWA | vite-plugin-pwa (Workbox) |
+| Platform | PWA (web-first) |
+| API / server-side logic | Cloudflare Workers + Hono — SATU Worker untuk `/api/*` dan aset statis PWA (ADR-10) |
 | Database | Supabase PostgreSQL |
 | Authentication | Supabase Auth |
-| Data access | Supabase JavaScript SDK |
-| Security | Supabase RLS |
-| File storage | Supabase Storage |
-| Server-side logic | Supabase Edge Functions |
-| Hosting frontend | Static hosting |
-| Source control | Git |
+| Data access | supabase-js di browser + RPC Postgres untuk operasi atomik; TANPA ORM |
+| Security | Supabase RLS (`business_id`) + verifikasi JWT dan validasi zod di Worker |
+| File storage | Supabase Storage (bucket katalog publik terpisah dari bucket order privat) |
+| Observability | Sentry + PostHog |
+| AI | NVIDIA NIM, dipanggil hanya dari Worker (kunci = secret Worker) |
+| Billing langganan | Midtrans/Xendit (ADR-6) pada slice billing — bukan pembayaran buyer |
+| Source control & CI | Git + GitHub Actions; monorepo pnpm (`apps/web`, `apps/worker`, `packages/shared`, `packages/supabase`) |
 
-Rust API tidak digunakan pada tahap ini. Backend Node.js terpisah juga belum diperlukan selama kebutuhan aplikasi dapat dipenuhi dengan Supabase dan Edge Functions.
+Supabase Edge Functions tidak dipakai. Backend Node.js terpisah juga tidak diperlukan: Worker Hono sudah berperan sebagai backend tipis. Detail keputusan teknis ada di `docs/TECH-STACK.md`.
 
 ### 10.2 Arsitektur sistem
 
@@ -585,9 +589,9 @@ Rust API tidak digunakan pada tahap ini. Backend Node.js terpisah juga belum dip
 
 **Supabase Storage** — foto pekerjaan; dokumen pesanan; lampiran; bukti serah terima; foto katalog (bucket publik terpisah, kompresi otomatis, `alt_text` untuk aksesibilitas).
 
-**Supabase Edge Functions** — operasi sensitif; validasi server-side; akses data publik untuk kedua halaman publik (`GET /public/catalog/{slug}` dan endpoint tracking berbasis token); webhook; integrasi layanan eksternal.
+**Cloudflare Worker (Hono)** — backend tipis untuk seluruh `/api/*` dan penyaji aset statis PWA: verifikasi JWT Supabase + validasi zod; endpoint publik kedua halaman publik (`GET /api/public/order/:token`, `POST /api/public/order/:token/payment-report`, katalog `GET /api/public/catalog/:slug`); integrasi AI (NVIDIA NIM); rate limit; `service_role` hanya untuk endpoint terbatas (webhook billing langganan).
 
-Endpoint publik katalog memiliki lima sifat: hanya mengembalikan katalog berstatus `published` (selain itu 404); hanya mengembalikan item aktif dalam urutan tampil beserta kategori dan gambar; mengembalikan whitelist field aman saja; membatasi ukuran respons dengan caching sederhana; dan menerapkan rate limiting. Pola ini menjadi acuan seluruh halaman publik Gerailo.
+Endpoint publik memiliki lima sifat: hanya mengembalikan data berstatus publik (katalog `published`; halaman pesanan dengan token valid — selain itu 404 tanpa mengungkap keberadaan); hanya mengembalikan whitelist field aman melalui RPC `SECURITY DEFINER` (tabel internal tidak pernah dibaca langsung); menerapkan rate limit per IP; header `no-store` pada data transaksi; dan tulis publik hanya ke tabel staging (`payment_reports`, `order_leads`) yang tidak pernah mengubah transaksi, uang, atau jurnal. Pola ini menjadi acuan seluruh halaman publik Gerailo.
 
 ### 10.3 Environment configuration
 
@@ -608,9 +612,9 @@ Keamanan merupakan persyaratan dasar, bukan fitur tambahan.
 9. Perubahan transaksi dan status penting harus memiliki audit trail.
 10. Database harus memiliki strategi backup dan pemulihan.
 
-### 10.5 Kapan backend terpisah diperlukan?
+### 10.5 Kapan backend yang lebih besar diperlukan?
 
-Backend Node.js/TypeScript dapat ditambahkan ketika terdapat kebutuhan nyata seperti background job yang kompleks; antrean pekerjaan; integrasi API eksternal yang semakin banyak; pemrosesan data berat; atau layanan khusus yang tidak cocok ditempatkan di Edge Functions. Rust dapat dipertimbangkan bila ada kebutuhan performa atau concurrency khusus dan kemampuan tim mendukungnya. Keputusan ini tidak perlu diambil sekarang.
+Cloudflare Worker (Hono) sudah berperan sebagai backend tipis sejak awal: satu Worker menyajikan seluruh `/api/*` dan aset statis PWA (ADR-10), tanpa CORS dan dengan satu deploy. Backend terpisah yang lebih besar baru dipertimbangkan bila muncul kebutuhan nyata — antrean pekerjaan, background job kompleks, integrasi API eksternal yang banyak, atau pemrosesan data berat — dan tidak diperlukan untuk MVP publik. Rust tidak digunakan (ADR-10). Detail keputusan teknis ada di `docs/TECH-STACK.md`.
 
 ---
 
