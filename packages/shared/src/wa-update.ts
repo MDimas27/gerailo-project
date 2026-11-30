@@ -31,6 +31,55 @@ function tautanBuyer(baseUrl: string, shareToken: string): string {
   return `${baseUrl.replace(/\/+$/, "")}/t/${shareToken}`;
 }
 
+/** Pesan buyer → seller saat menekan "Saya sudah transfer" (satu ketukan). */
+export type DataKonfirmasiBayar = {
+  nomor: string;
+  jumlah: MoneyInput;
+  shareToken?: string;
+};
+
+export function templateKonfirmasiBayar(
+  data: DataKonfirmasiBayar,
+  baseUrl?: string,
+): string {
+  const tautan =
+    data.shareToken && baseUrl
+      ? ` Detail: ${tautanBuyer(baseUrl, data.shareToken)}.`
+      : "";
+
+  return `Halo, saya sudah transfer untuk pesanan ${data.nomor} sebesar ${formatRupiah(
+    data.jumlah,
+  )}. Mohon dicek dan dikonfirmasi.${tautan} Terima kasih.`;
+}
+
+/** Pesan buyer → seller untuk "Konfirmasi via WhatsApp" — dengan detail pesanan. */
+export type DataKonfirmasiPesanan = {
+  nomor: string;
+  toko?: string | null;
+  items: { nama: string; qty: number }[];
+  total: MoneyInput;
+  shareToken: string;
+};
+
+export function templateKonfirmasiPesanan(
+  data: DataKonfirmasiPesanan,
+  baseUrl: string,
+): string {
+  const maks = 3;
+  const ringkas = data.items
+    .slice(0, maks)
+    .map((item) => `${item.qty}× ${item.nama}`)
+    .join(", ");
+  const sisa = data.items.length - maks;
+  const rincian = ringkas
+    ? `: ${ringkas}${sisa > 0 ? `, +${sisa} lainnya` : ""}`
+    : "";
+
+  return `Halo${data.toko ? ` ${data.toko}` : ""}, saya mau konfirmasi pesanan ${data.nomor}${rincian} — total ${formatRupiah(
+    data.total,
+  )}. Detail: ${tautanBuyer(baseUrl, data.shareToken)}`;
+}
+
 /** Template WhatsApp yang siap dipakai di `wa.me`/`api.whatsapp.com/send?text=`. */
 export function templateUpdateWa(
   data: DataTemplateUpdate,

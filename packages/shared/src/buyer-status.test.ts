@@ -7,6 +7,7 @@ import {
   formatTanggalBuyer,
   maskTelepon,
   panelPembayaranBuyer,
+  tahapanBuyer,
   timelineBuyer,
 } from "./buyer-status.js";
 
@@ -179,3 +180,58 @@ function aktifLangkah(
 ): number[] {
   return langkah.filter((l) => l.aktif).map((l) => l.id);
 }
+
+describe("tahapanBuyer — stepper ala marketplace (M8 review 30 Nov)", () => {
+  const status5 = (t: ReturnType<typeof tahapanBuyer>) => t.map((x) => x.status);
+
+  it("T1: belum bayar → tahap 2 aktif 'Menunggu pembayaran'", () => {
+    const t = tahapanBuyer("DIKONFIRMASI", "0", "165000");
+    expect(t).toHaveLength(5);
+    expect(t[1]!.label).toBe("Menunggu pembayaran");
+    expect(t[1]!.status).toBe("aktif");
+    expect(status5(t)).toEqual(["selesai", "aktif", "menunggu", "menunggu", "menunggu"]);
+  });
+
+  it("T2: ada laporan buyer → tahap 2 'Menunggu konfirmasi'", () => {
+    const t = tahapanBuyer("DIKONFIRMASI", "0", "165000", true);
+    expect(t[1]!.label).toBe("Menunggu konfirmasi");
+    expect(t[1]!.detail).toContain("memeriksa");
+  });
+
+  it("T3: DP → tahap bayar selesai + sisa terformat, tahap proses aktif", () => {
+    const t = tahapanBuyer("DP_DITERIMA", "100000", "65000");
+    expect(t[1]!.status).toBe("selesai");
+    expect(t[1]!.detail).toBe("Sisa Rp65.000");
+    expect(t[2]!.status).toBe("aktif");
+  });
+
+  it("T4: SIAP_DIKIRIM → tahap kirim aktif, tanpa angka membingungkan", () => {
+    const t = tahapanBuyer("SIAP_DIKIRIM", "100000", "65000");
+    expect(t[3]!.label).toBe("Siap dikirim");
+    expect(t[3]!.status).toBe("aktif");
+    expect(t.every((x) => !/^\d+$/.test(x.label))).toBe(true);
+  });
+
+  it("T5: DIKIRIM → detail kurir + resi", () => {
+    const t = tahapanBuyer("DIKIRIM", "100000", "65000", false, { kurir: "J&T", resi: "JP 123/456" });
+    expect(t[3]!.label).toBe("Dalam pengiriman");
+    expect(t[3]!.detail).toContain("J&T");
+    expect(t[3]!.detail).toContain("JP 123/456");
+  });
+
+  it("T6: SELESAI → semua tahap selesai", () => {
+    const t = tahapanBuyer("SELESAI", "165000", "0");
+    expect(status5(t)).toEqual(["selesai", "selesai", "selesai", "selesai", "selesai"]);
+  });
+
+  it("T7: BATAL → tidak ada tahap aktif", () => {
+    const t = tahapanBuyer("BATAL", "100000", "65000");
+    expect(t.every((x) => x.status !== "aktif")).toBe(true);
+  });
+
+  it("T8: detail tidak memuat PII (telepon/alamat)", () => {
+    const t = tahapanBuyer("DIKIRIM", "100000", "65000", false, { kurir: "J&T", resi: "JP1" });
+    const teksDetail = t.map((x) => x.detail ?? "").join(" ");
+    expect(teksDetail).not.toMatch(/0\d{8,}|alamat/i);
+  });
+});

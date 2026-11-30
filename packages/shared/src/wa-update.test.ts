@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { templateUpdateWa, type DataTemplateUpdate } from "./wa-update.js";
+import {
+  templateKonfirmasiBayar,
+  templateKonfirmasiPesanan,
+  templateUpdateWa,
+  type DataTemplateUpdate,
+} from "./wa-update.js";
 
 /**
  * Golden test M8 P1 — template "Bagikan update" WhatsApp per status.
@@ -110,5 +115,66 @@ describe("wa-update.ts — template update WhatsApp (M8 P1)", () => {
     expect(staging).toContain("https://gerailo-staging.contoh.dev/t/abc123");
     expect(produksi).toContain("https://gerailo-production.contoh.dev/t/abc123");
     expect(produksi).not.toContain("//t/abc123");
+  });
+});
+
+describe("template konfirmasi bayar buyer (satu ketukan)", () => {
+  it("W8: memuat nomor pesanan + nominal terformat money.ts", () => {
+    const hasil = templateKonfirmasiBayar({ nomor: "ORD-20261130-003", jumlah: "65000" });
+
+    expect(hasil).toContain("ORD-20261130-003");
+    expect(hasil).toContain("Rp65.000");
+    expect(hasil).not.toContain("65000");
+  });
+
+  it("W9: menerima bigint dan tetap tanpa PII/rekening", () => {
+    const hasil = templateKonfirmasiBayar({ nomor: "ORD-1", jumlah: 100000n });
+
+    expect(hasil).toContain("Rp100.000");
+    expect(hasil).not.toMatch(/0\d{8,}/);
+    expect(hasil).not.toMatch(/alamat|rekening|hpp/i);
+  });
+});
+
+describe("template konfirmasi pesanan (buyer→seller, berisi detail)", () => {
+  it("W10: memuat nama toko, ringkasan item, total terformat, dan tautan", () => {
+    const t = templateKonfirmasiPesanan(
+      {
+        nomor: "ORD-20261130-004",
+        toko: "Toko Maju",
+        items: [
+          { nama: "Sosis", qty: 2 },
+          { nama: "Kue", qty: 1 },
+        ],
+        total: "165000",
+        shareToken: "abc123",
+      },
+      "https://staging.contoh",
+    );
+
+    expect(t).toContain("Toko Maju");
+    expect(t).toContain("2× Sosis");
+    expect(t).toContain("Rp165.000");
+    expect(t).toContain("https://staging.contoh/t/abc123");
+  });
+
+  it("W11: item banyak diringkas + tanpa PII/rekening", () => {
+    const items = Array.from({ length: 5 }, (_, i) => ({ nama: `Item ${i + 1}`, qty: 1 }));
+    const t = templateKonfirmasiPesanan(
+      { nomor: "ORD-1", items, total: "100000", shareToken: "x" },
+      "https://s",
+    );
+
+    expect(t).toContain("+2 lainnya");
+    expect(t).not.toMatch(/0\d{8,}|alamat|rekening/i);
+  });
+
+  it("W12: konfirmasi transfer menyertakan tautan bila shareToken diberi", () => {
+    const t = templateKonfirmasiBayar(
+      { nomor: "ORD-1", jumlah: "65000", shareToken: "abc" },
+      "https://s",
+    );
+
+    expect(t).toContain("https://s/t/abc");
   });
 });

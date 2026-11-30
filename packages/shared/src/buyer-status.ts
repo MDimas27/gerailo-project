@@ -11,7 +11,7 @@
  * - Uang BIGINT string dari supabase-js — dihitung via money.ts, tanpa Number().
  * - Masking telepon identik dengan `public._mask_telepon` (migrasi 0017).
  */
-import { parseRupiah } from "./money.js";
+import { formatRupiah, parseRupiah } from "./money.js";
 
 export type BuyerOrderStatus =
   | "DRAFT"
@@ -136,11 +136,113 @@ export function timelineBuyer(
   }));
 }
 
+/** Tahap stepper ala marketplace — status visual per tahap. */
+export type StatusTahap = "selesai" | "aktif" | "menunggu";
+
+export type TahapBuyer = {
+  kunci: "dibuat" | "bayar" | "proses" | "kirim" | "selesai";
+  label: string;
+  detail: string | null;
+  status: StatusTahap;
+};
+
+/**
+ * Stepper 5 tahap untuk halaman buyer (review founder 30 Nov 2026):
+ * Pesanan dibuat → Pembayaran → Diproses → Dikirim → Selesai.
+ * Menggantikan timeline bernomor 1–9 yang membingungkan (nomor tidak berurutan
+ * karena langkah kondisional dihapus). TANPA angka; label + detail informatif.
+ * Detail hanya berisi kurir/resi/sisa — tidak pernah PII (rules/00 §13).
+ */
+export function tahapanBuyer(
+  status: BuyerOrderStatus,
+  dpDibayar: string | bigint | number,
+  sisa: string | bigint | number,
+  adaLaporan = false,
+  info: { kurir?: string | null; resi?: string | null } = {},
+): TahapBuyer[] {
+  const dibayar = parseRupiah(dpDibayar);
+  const sisanya = parseRupiah(sisa);
+  const sudahBayar = dibayar > 0n;
+
+  const tahap: TahapBuyer[] = [
+    { kunci: "dibuat", label: "Pesanan dibuat", detail: null, status: "selesai" },
+    { kunci: "bayar", label: "Pembayaran", detail: null, status: "menunggu" },
+    { kunci: "proses", label: "Diproses", detail: null, status: "menunggu" },
+    { kunci: "kirim", label: "Dikirim", detail: null, status: "menunggu" },
+    { kunci: "selesai", label: "Selesai", detail: null, status: "menunggu" },
+  ];
+
+  if (status === "BATAL") {
+    return tahap;
+  }
+
+  if (!sudahBayar) {
+    tahap[1] = {
+      kunci: "bayar",
+      label: adaLaporan ? "Menunggu konfirmasi" : "Menunggu pembayaran",
+      detail: adaLaporan ? "Toko memeriksa pembayaranmu" : null,
+      status: "aktif",
+    };
+    return tahap;
+  }
+
+  tahap[1] = {
+    kunci: "bayar",
+    label: "Pembayaran dikonfirmasi",
+    detail: sisanya > 0n ? `Sisa ${formatRupiah(sisanya)}` : "Lunas",
+    status: "selesai",
+  };
+
+  if (status === "DIKONFIRMASI" || status === "DP_DITERIMA") {
+    tahap[2] = {
+      kunci: "proses",
+      label: "Diproses",
+      detail: "Barang disiapkan toko",
+      status: "aktif",
+    };
+    return tahap;
+  }
+
+  tahap[2] = { kunci: "proses", label: "Diproses", detail: null, status: "selesai" };
+
+  if (status === "SIAP_DIKIRIM") {
+    tahap[3] = {
+      kunci: "kirim",
+      label: "Siap dikirim",
+      detail: "Menunggu diserahkan ke kurir",
+      status: "aktif",
+    };
+    return tahap;
+  }
+
+  if (status === "DIKIRIM") {
+    const bagian = [info.kurir, info.resi ? `resi ${info.resi}` : null]
+      .filter(Boolean)
+      .join(" · ");
+
+    tahap[3] = {
+      kunci: "kirim",
+      label: "Dalam pengiriman",
+      detail: bagian || null,
+      status: "aktif",
+    };
+    return tahap;
+  }
+
+  tahap[3] = { kunci: "kirim", label: "Dikirim", detail: null, status: "selesai" };
+  tahap[4] = {
+    kunci: "selesai",
+    label: "Selesai",
+    detail: "Pesanan selesai — terima kasih",
+    status: "selesai",
+  };
+  return tahap;
+}
+
 /**
  * Panel DP (kondisi 2 docs/UI-UX §8.4): tampil hanya bila sudah ada pembayaran
  * terkonfirmasi dan masih ada sisa (termasuk BATAL DP belum lunas — reminder UMP).
- */
-export function panelPembayaranBuyer(
+ */export function panelPembayaranBuyer(
   dpDibayar: string | bigint | number,
   sisa: string | bigint | number,
 ): PanelPembayaranBuyer {
