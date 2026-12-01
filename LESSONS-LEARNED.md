@@ -262,6 +262,8 @@ diperbarui.
 
 #83 · 1 Des 2026 · promosi produksi M8 v3 · Deploy `production.yml` run `46551476286` hijau (quality + deploy, approval founder) → Worker Version `33c5bc96-9fa6-488b-892b-dc24ed03b8a3`, bundle **`index-liqlkr5K.js`** (hash produksi beda dari staging `DQ4QnsDW` karena env VITE_*); **tanpa migrasi** (DB "up to date", terakhir `0018`). Smoke produksi 4 suite PASSED (m8 16,4 / p1 14,4 / t10 15,9 / sisa 14,8 dtk) + assert string kunci bundle live; sesi owner diekstrak dari HP via raw CDP, eksekusi desktop (PDF). Dua kegagalan awal **bukan bug produk**: (a) `getByRole(name:"Aktifkan")` cocok substring "**Non**aktifkan" → spec melewati klik (fix `exact: true`); (b) stok produk smoke habis 5× pengiriman → `STOK_TIDAK_CUKUP` (fix: MASUK 20). Order pra-kirim dibatalkan; yang sudah lewat proses dipertahankan. · Tindakan: tag `m8-production-v3` → `77204b1` dibuat **sebelum** docs (pola #75); M8 `[x]`; F3 docs UI-UX §8 tetap backlog.
 
+#84 · 1 Des 2026 · tooling/encoding · Roundtrip PowerShell (`Get-Content -Raw` + `Set-Content`) untuk "replace sederhana" menulis **BOM + mojibake** (— → `â€"`, → `â†'`) pada dua file repo non-ASCII (`tests/m8-t10-smoke.spec.ts` 14 baris, `plans/W4-M8-SISA.md` 55 baris). CI tetap hijau karena logika tak berubah — hanya *review* yang menangkapnya (diff vs `77204b1`). · Tindakan: **jangan** memakai roundtrip PowerShell untuk menyunting file repo berkarakter non-ASCII; pakai edit tool (UTF-8-preserving) atau `git checkout` + re-apply. Verifikasi pasca-commit: `git diff` per file ≤ titik yang dimaksud + grep `â€|â†` = 0 + cek BOM (`EF BB BF`).
+
 ## Backlog (ide yang datang, TIDAK dikerjakan di MVP)
 
 - Buyer order portal multi-order per pembeli (P2 — satu link untuk banyak transaksi;
