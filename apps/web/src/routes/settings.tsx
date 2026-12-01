@@ -388,7 +388,7 @@ function KartuQris() {
 
           <div className="flex flex-wrap items-center gap-2">
             <label className="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-control border border-border bg-surface px-3 text-xs font-semibold text-ink">
-              Ganti gambar
+              Ganti gambar QRIS
               <input
                 accept="image/jpeg,image/png"
                 className="hidden"
@@ -423,7 +423,7 @@ function KartuQris() {
               type="button"
               variant="secondary"
             >
-              {data.aktif ? "Nonaktifkan" : "Aktifkan"}
+              {data.aktif ? "Nonaktifkan QRIS" : "Aktifkan QRIS"}
             </Button>
             <Button
               disabled={hapus.isPending}
@@ -446,7 +446,7 @@ function KartuQris() {
               type="button"
               variant="secondary"
             >
-              Hapus
+              Hapus QRIS
             </Button>
           </div>
         </div>
