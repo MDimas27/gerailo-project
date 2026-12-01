@@ -319,8 +319,13 @@ sisanya `di luar referensi Stitch` (auth, form antara, legal, 404).
 
 ### 11.3 Quick wins terpilih — keputusan founder
 
-_Diisi founder setelah membaca §11.1–11.2._ Kandidat yang sudah diidentifikasi (estimasi
-kecil, tanpa sentuhan data/RPC): G4, G5, G3, G7.
+**Dipilih (ACC 1 Des 2026): G4 + G3 + G5** — mojibake Beranda (paling murah & terlihat),
+header konsisten (nilai konsistensi tertinggi per usaha), onboarding langkah 3 (relevan pilot).
+Fallback: bila PREP sesi quick wins menemukan G5 tumpang-tindih dengan rencana M1 sisa,
+G5 dipindahkan ke sesi **M1 sisa** (keputusan di PREP, tanpa gate baru).
+**Ditunda pasca-launch: G7** (foto kartu produk — kosmetik, tanpa ketergantungan pilot).
+**G1 (+G2 bila muat) = slice tersendiri**, wajib tuntas sebelum pilot 17 Des; smoke HP wajib
+dua mode (LESSONS #74/#77); tidak digabung dengan billing/hardening.
 
 ### 11.4 Catatan di luar UI
 
