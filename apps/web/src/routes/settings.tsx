@@ -18,6 +18,13 @@ import {
   useToggleRekening,
   useProfilToko,
 } from "@/hooks/use-store-profile";
+import {
+  useHapusQris,
+  useQris,
+  useToggleQris,
+  useUnggahQris,
+  useUrlQris,
+} from "@/hooks/use-qris";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 
 const fieldClass =
@@ -49,6 +56,8 @@ export function SettingsPage() {
           />
 
           <DaftarRekening rekening={profil.data.rekening} />
+
+          <KartuQris />
         </>
       )}
 
@@ -300,6 +309,173 @@ function DaftarRekening({
           {tambah.isPending ? "Menyimpan…" : "Tambah rekening"}
         </Button>
       </div>
+    </Card>
+  );
+}
+
+// QRIS seller (opsional): upload/ganti/nonaktif/hapus. Tampil ke pembeli di
+// halaman /t/:token (Worker menandatangani URL hanya saat aktif).
+function KartuQris() {
+  const qris = useQris();
+  const url = useUrlQris(qris.data?.image_path ?? null);
+  const unggah = useUnggahQris();
+  const toggle = useToggleQris();
+  const hapus = useHapusQris();
+  const [galat, setGalat] = useState<string | null>(null);
+  const [info, setInfo] = useState<string | null>(null);
+
+  const pilih = (berkas: File | undefined) => {
+    if (!berkas) {
+      return;
+    }
+
+    setGalat(null);
+    setInfo(null);
+    unggah.mutate(
+      { berkas, lama: qris.data ?? null },
+      {
+        onSuccess: () =>
+          setInfo("QRIS tersimpan. Pembeli melihatnya di halaman pembayaran."),
+        onError: (e) =>
+          setGalat(e instanceof Error ? e.message : "Gagal mengunggah QRIS."),
+      },
+    );
+  };
+
+  const data = qris.data;
+
+  return (
+    <Card className="flex flex-col gap-3 p-5">
+      <div className="flex flex-col gap-1">
+        <h2 className="text-base font-semibold text-ink">QRIS (opsional)</h2>
+        <p className="text-xs text-muted">
+          Pembeli bisa scan QRIS di halaman pembayaran. Tetap opsional —
+          pencatatan uang dilakukan manual oleh Anda.
+        </p>
+      </div>
+
+      {qris.isPending ? (
+        <p className="text-sm text-muted">Memuat QRIS…</p>
+      ) : qris.error ? (
+        <p role="alert" className="text-sm font-medium text-danger">
+          Gagal memuat QRIS. Coba muat ulang halaman.
+        </p>
+      ) : data ? (
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-medium text-ink">QRIS toko</p>
+            <span
+              className={
+                "rounded-full px-2 py-0.5 text-xs font-semibold " +
+                (data.aktif
+                  ? "bg-success/10 text-success"
+                  : "bg-muted/10 text-muted")
+              }
+            >
+              {data.aktif ? "Tampil ke pembeli" : "Nonaktif"}
+            </span>
+          </div>
+
+          {url.data ? (
+            <img
+              alt="QRIS toko"
+              className="max-h-64 w-auto self-start rounded-control border border-border bg-white p-2"
+              src={url.data}
+            />
+          ) : (
+            <p className="text-xs text-muted">Menyiapkan pratinjau…</p>
+          )}
+
+          <div className="flex flex-wrap items-center gap-2">
+            <label className="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-control border border-border bg-surface px-3 text-xs font-semibold text-ink">
+              Ganti gambar
+              <input
+                accept="image/jpeg,image/png"
+                className="hidden"
+                onChange={(event) => pilih(event.target.files?.[0])}
+                type="file"
+              />
+            </label>
+            <Button
+              disabled={toggle.isPending}
+              onClick={() => {
+                setGalat(null);
+                setInfo(null);
+                toggle.mutate(
+                  { id: data.id, aktif: !data.aktif },
+                  {
+                    onSuccess: () =>
+                      setInfo(
+                        data.aktif
+                          ? "QRIS dinonaktifkan. Pembeli tidak melihatnya lagi."
+                          : "QRIS diaktifkan kembali.",
+                      ),
+                    onError: (e) =>
+                      setGalat(
+                        e instanceof Error
+                          ? e.message
+                          : "Gagal mengubah status QRIS.",
+                      ),
+                  },
+                );
+              }}
+              size="sm"
+              type="button"
+              variant="secondary"
+            >
+              {data.aktif ? "Nonaktifkan" : "Aktifkan"}
+            </Button>
+            <Button
+              disabled={hapus.isPending}
+              onClick={() => {
+                if (!window.confirm("Hapus QRIS toko?")) {
+                  return;
+                }
+
+                setGalat(null);
+                setInfo(null);
+                hapus.mutate(data, {
+                  onSuccess: () => setInfo("QRIS dihapus."),
+                  onError: (e) =>
+                    setGalat(
+                      e instanceof Error ? e.message : "Gagal menghapus QRIS.",
+                    ),
+                });
+              }}
+              size="sm"
+              type="button"
+              variant="secondary"
+            >
+              Hapus
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-control border border-dashed border-border bg-surface px-4 py-6 text-center">
+          <span className="text-sm font-semibold text-ink">
+            Unggah gambar QRIS
+          </span>
+          <span className="text-xs text-muted">
+            JPG atau PNG, maksimal 1 MB. Bisa dihapus kapan saja.
+          </span>
+          <input
+            accept="image/jpeg,image/png"
+            className="hidden"
+            onChange={(event) => pilih(event.target.files?.[0])}
+            type="file"
+          />
+        </label>
+      )}
+
+      {galat ? (
+        <p role="alert" className="text-sm font-medium text-danger">
+          {galat}
+        </p>
+      ) : null}
+      {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
+      {unggah.isPending ? (
+        <p className="text-sm text-muted">Mengunggah QRIS…</p>
+      ) : null}
     </Card>
   );
 }
