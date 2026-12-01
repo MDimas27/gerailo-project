@@ -33,6 +33,21 @@ produksi `index-liqlkr5K.js`). Artefak yang jadi:
   SSoT/ADR = **BERHENTI, lapor, minta ACC**; gap halaman publik `/t/:token` tunduk
   rules/00 §13/§14.
 
+### Amend ACC PLAN (1 Des 2026 — 3 binding, tanpa gate baru)
+
+1. **Halaman internal/admin = status saja, TANPA usulan gap** (agar §11 tidak tercemar
+   gap yang tidak relevan pilot). Route internal/admin yang ternyata tidak punya entri
+   di `apps/web/src/routes/*.tsx` (murni RPC/Worker) otomatis **keluar cakupan**.
+2. **Taksonomi status wajib punya opsi `di luar referensi Stitch`** — 10 layar Stitch ≠
+   29 entri; route tanpa padanan (auth, sub-halaman, wildcard) TIDAK dipaksa dicocokkan.
+   Gap untuk entri semacam ini hanya dicatat bila menyentuh navigasi/konsistensi krusial
+   (sudah diikat klasifikasi konservatif).
+3. **Peta file → path wajib tampil** di tabel inventaris (24 file ↔ 29 entri) supaya
+   setiap status bisa diverifikasi balik ke file sumbernya.
+
+> DoD yang bisa lolos diam-diam diberi A-check eksplisit: A13 (diff hanya plans/docs),
+> A14 (§11 tanpa duplikasi tabel route), A15 (mojibake/BOM 0).
+
 ## Konteks yang dibaca
 
 - [x] AGENTS.md (PROSES WAJIB + status M8 v3) · [x] sop/HARD-RULES.md (6 butir)
@@ -92,6 +107,47 @@ pelacakan_pesanan_pembeli · katalog_produk_publik.
   navigasi hari ini = tautan per-halaman (mis. `home.tsx:121-207`). UI-UX §3 (bottom-nav
   5 tujuan + sidebar desktop) **terdefinisi, belum terealisasi**.
 
+**Taksonomi status (dipakai di tabel inventaris):**
+
+| Status | Arti |
+|---|---|
+| `sesuai` | Komposisi/elemen kunci sama dengan layar Stitch rujukan |
+| `parsel` | Ada elemen inti tetapi berbeda dari Stitch (gap dicatat berbukti) |
+| `belum-dibuat` | Layar Stitch ada, halaman kit belum ada |
+| `status-saja` | Halaman internal/admin: hanya status, TANPA usulan gap |
+| `di luar referensi Stitch` | Route tanpa padanan layar Stitch (auth, sub-halaman, wildcard): tidak dipaksa dicocokkan; gap hanya bila menyentuh navigasi/konsistensi krusial |
+| `n-a` | Entri non-UI (wildcard 404) |
+
+**Peta file → path (24 file ↔ 29 entri; binding 3):**
+
+| File | Path yang didefinisikan |
+|---|---|
+| home.tsx | `/` |
+| auth.tsx | `/auth/login`, `/auth/register` |
+| auth-callback.tsx | `/auth/callback` |
+| onboarding.tsx | `/onboarding` |
+| admin-parser.tsx | `/admin/parser` (status-saja) |
+| share.tsx | `/share` |
+| paste.tsx | `/tes-smart-paste`, `/paste` |
+| paste-confirm.tsx | `/paste/confirm` |
+| orders.tsx | `/orders` |
+| orders-new.tsx | `/orders/new` |
+| orders-detail.tsx | `/orders/:id` |
+| products.tsx | `/products` |
+| product-form.tsx | `/products/new`, `/products/:id/edit` |
+| customers.tsx | `/customers` |
+| customers-detail.tsx | `/customers/:id` |
+| stock.tsx | `/stock` |
+| stock-adjust.tsx | `/stock/adjust` |
+| reports-daily.tsx | `/reports/daily` |
+| reports-pnl.tsx | `/reports/pnl` |
+| reports-cashflow.tsx | `/reports/cashflow` |
+| reports-receivables.tsx | `/reports/receivables` |
+| settings.tsx | `/settings` |
+| transaction.tsx | `/t/:token` |
+| legal.tsx | `/privasi`, `/syarat` |
+| main.tsx (bukan `routes/`) | `*` (404) — `n-a` |
+
 ## Task berurutan (urutan beku)
 
 | # | Task | Jenis | File utama | Selesai |
@@ -128,6 +184,9 @@ tulis gap berbukti → klasifikasi → estimasi**; tidak ada task "menyiapkan im
 | A10 | Onboarding M1 | UI-UX §4 (onboarding) + DoD launch #9 | 3 langkah user-facing terealisasi? | Buka onboarding.tsx | onboarding.tsx |
 | A11 | Katalog M9 | katalog_produk_publik + rules/00 §14 | **0 layar terpasang** — penanda posisi saja (ADR-12) | Membuat tabel/route katalog = pelanggaran scope | — |
 | A12 | Semua route berstatus | — | 29/29 entri punya status + bukti; TANPA "kira-kira oke" | Satu route tanpa status = DoD gagal | tabel inventaris |
+| A13 | Scope tidak bocor | ACC PREP (docs-only) | `git diff` sesi hanya `plans/`, `docs/`, `AGENTS.md`, `LESSONS-LEARNED.md` | Ada diff di `apps/`/`packages/` = pelanggaran → stop | `git status`/`git diff --stat` |
+| A14 | §11 tanpa duplikasi | ACC PLAN binding (tanpa duplikasi tabel route) | §11 memuat gap+estimasi+slot quick wins; TIDAK memuat tabel 29 entri | Tabel route muncul di §11 = DoD gagal | `docs/UI-UX.md` §11 |
+| A15 | Encoding bersih | LESSONS #84 | grep `â€|â†` = 0 dan BOM = 0 pada file yang disentuh | 1 match/BOM = revert & re-apply | file yang disentuh |
 
 > Divergensi yang TIDAK boleh dibalik (STITCH-DESIGN mengikat): tanpa angka stok di katalog,
 > tanpa rating, keranjang WA hanya Fase 1, timeline buyer = 9 langkah kit (Stitch subset),
