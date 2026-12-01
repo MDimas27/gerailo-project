@@ -1,7 +1,7 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
-import { Navigate, RouterProvider, createBrowserRouter } from "react-router";
+import { Navigate, Outlet, RouterProvider, createBrowserRouter } from "react-router";
 
 import { AdminParserPage } from "./routes/admin-parser.js";
 import { CustomerDetailPage } from "./routes/customers-detail.js";
@@ -27,192 +27,61 @@ import { SettingsPage } from "./routes/settings.js";
 import { TransactionPage } from "./routes/transaction.js";
 import { StockAdjustPage } from "./routes/stock-adjust.js";
 import { StockPage } from "./routes/stock.js";
+import { AppShell } from "./components/app-shell.js";
 import { AuthProvider, RequireAuth } from "./lib/auth.js";
 import "./index.css";
 
 const queryClient = new QueryClient();
 
+// G1 AppShell (ACC PLAN W4-G1-APPSHELL): tiga grup route.
+// (a) shell — 8 halaman level-atas seller (bottom-nav + sidebar);
+// (b) RequireAuth tanpa shell — onboarding/admin/share/sub-halaman (header kembali);
+// (c) publik — /t/:token (rules/00 §13), auth, legal, 404.
+// Guard tiap route TIDAK berubah: hanya dibungkus ulang (catatan ACC 3b).
 const router = createBrowserRouter([
   {
-    path: "/",
     element: (
       <RequireAuth>
-        <HomePage />
+        <AppShell />
       </RequireAuth>
     ),
+    children: [
+      { path: "/", element: <HomePage /> },
+      { path: "/orders", element: <OrdersPage /> },
+      { path: "/paste", element: <PastePage /> },
+      { path: "/products", element: <ProductsPage /> },
+      { path: "/customers", element: <CustomersPage /> },
+      { path: "/stock", element: <StockPage /> },
+      { path: "/reports/daily", element: <ReportsDailyPage /> },
+      { path: "/settings", element: <SettingsPage /> },
+    ],
+  },
+  {
+    element: (
+      <RequireAuth>
+        <Outlet />
+      </RequireAuth>
+    ),
+    children: [
+      { path: "/onboarding", element: <OnboardingPage /> },
+      { path: "/admin/parser", element: <AdminParserPage /> },
+      { path: "/share", element: <SharePage /> },
+      { path: "/tes-smart-paste", element: <Navigate to="/paste" replace /> },
+      { path: "/paste/confirm", element: <PasteConfirmPage /> },
+      { path: "/orders/new", element: <OrderNewPage /> },
+      { path: "/orders/:id", element: <OrderDetailPage /> },
+      { path: "/products/new", element: <ProductFormPage mode="create" /> },
+      { path: "/products/:id/edit", element: <ProductFormPage mode="edit" /> },
+      { path: "/customers/:id", element: <CustomerDetailPage /> },
+      { path: "/stock/adjust", element: <StockAdjustPage /> },
+      { path: "/reports/pnl", element: <ReportsPnlPage /> },
+      { path: "/reports/cashflow", element: <ReportsCashflowPage /> },
+      { path: "/reports/receivables", element: <ReportsReceivablesPage /> },
+    ],
   },
   { path: "/auth/login", element: <AuthPage mode="login" /> },
   { path: "/auth/register", element: <AuthPage mode="register" /> },
   { path: "/auth/callback", element: <AuthCallbackPage /> },
-  {
-    path: "/onboarding",
-    element: (
-      <RequireAuth>
-        <OnboardingPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/admin/parser",
-    element: (
-      <RequireAuth>
-        <AdminParserPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/share",
-    element: (
-      <RequireAuth>
-        <SharePage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/tes-smart-paste",
-    element: (
-      <RequireAuth>
-        <Navigate to="/paste" replace />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/paste",
-    element: (
-      <RequireAuth>
-        <PastePage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/paste/confirm",
-    element: (
-      <RequireAuth>
-        <PasteConfirmPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/orders",
-    element: (
-      <RequireAuth>
-        <OrdersPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/orders/new",
-    element: (
-      <RequireAuth>
-        <OrderNewPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/orders/:id",
-    element: (
-      <RequireAuth>
-        <OrderDetailPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/products",
-    element: (
-      <RequireAuth>
-        <ProductsPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/products/new",
-    element: (
-      <RequireAuth>
-        <ProductFormPage mode="create" />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/products/:id/edit",
-    element: (
-      <RequireAuth>
-        <ProductFormPage mode="edit" />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/customers",
-    element: (
-      <RequireAuth>
-        <CustomersPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/customers/:id",
-    element: (
-      <RequireAuth>
-        <CustomerDetailPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/stock",
-    element: (
-      <RequireAuth>
-        <StockPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/stock/adjust",
-    element: (
-      <RequireAuth>
-        <StockAdjustPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/reports/daily",
-    element: (
-      <RequireAuth>
-        <ReportsDailyPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/reports/pnl",
-    element: (
-      <RequireAuth>
-        <ReportsPnlPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/reports/cashflow",
-    element: (
-      <RequireAuth>
-        <ReportsCashflowPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    path: "/reports/receivables",
-    element: (
-      <RequireAuth>
-        <ReportsReceivablesPage />
-      </RequireAuth>
-    ),
-  },
-  {
-    // M8 Task 10: pengaturan identitas toko & rekening halaman pembeli.
-    path: "/settings",
-    element: (
-      <RequireAuth>
-        <SettingsPage />
-      </RequireAuth>
-    ),
-  },
   {
     // M8: halaman pembeli publik ber-token — TANPA RequireAuth (rules/00 §13).
     path: "/t/:token",
