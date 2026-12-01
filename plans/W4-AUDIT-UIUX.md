@@ -148,16 +148,74 @@ pelacakan_pesanan_pembeli · katalog_produk_publik.
 | legal.tsx | `/privasi`, `/syarat` |
 | main.tsx (bukan `routes/`) | `*` (404) — `n-a` |
 
+## Inventaris & status (hasil Task 3 — 29/29 entri, bukti file dibuka)
+
+| # | Path | Status | Bukti (file:baris) | Catatan |
+|---|---|---|---|---|
+| 1 | `/` | `parsel` | `home.tsx:87-213` | Ringkasan 4 angka + 4 link laporan + checklist; TIDAK ada hero sapaan, "Perlu Ditangani", aktivitas, nav global; mojibake `Â·`/`â†’` (`home.tsx:96,122`) |
+| 2 | `/auth/login` | `di luar referensi Stitch` | `auth.tsx:104-212` | Form email+kode; tanpa padanan Stitch; konsisten token |
+| 3 | `/auth/register` | `di luar referensi Stitch` | `auth.tsx:102` | Sama (mode daftar) |
+| 4 | `/auth/callback` | `di luar referensi Stitch` | `auth-callback.tsx:63-93` | Halaman proses tautan; internal |
+| 5 | `/onboarding` | `parsel` | `onboarding.tsx:239-761` | 3 langkah + 1 opsional (2.5); progress bar langkah 3 tetap `w-1/3` (`:624`); step 3 pakai Material Symbols + gambar Google (`:652,689`) ≠ keputusan Lucide |
+| 6 | `/admin/parser` | `status-saja` | `admin-parser.tsx:19-120` | Internal; 6 kartu metrik; TANPA usulan gap (binding 1) |
+| 7 | `/share` | `parsel` | `share.tsx:42-86` | Textarea + tempel clipboard + Baca pesanan; tanpa penanda Cocok/Periksa (ada di `/paste`); tanpa nav |
+| 8 | `/tes-smart-paste` | `parsel` | `paste.tsx:156-200` | Alias `/paste`; struktur cocok smart_paste (Baca pesanan + Coba AI + penanda) |
+| 9 | `/paste` | `parsel` | `paste.tsx:156-200` | Sama; beda dari Stitch: tanpa header toko/nav, lebar `max-w-3xl` |
+| 10 | `/paste/confirm` | `di luar referensi Stitch` | `paste-confirm.tsx:135-200` | Form konfirmasi (tidak ada di Stitch); gaya konsisten |
+| 11 | `/orders` | `parsel` | `orders.tsx:144-200` | 4 lane + jumlah + cari + badge + progres (v3); header kita "← Beranda", Stitch pakai nama toko + chip "Buka" + notifikasi |
+| 12 | `/orders/new` | `di luar referensi Stitch` | `orders-new.tsx:146-219` | Form manual (gap resmi di STITCH-DESIGN §Gap) |
+| 13 | `/orders/:id` | `parsel` | `orders-detail.tsx:588-705` | Item/total/sisa + riwayat + Next Best Action; Stitch header back+share kanan atas |
+| 14 | `/products` | `parsel` | `products.tsx:108-200` | Judul sama dengan Stitch ("Katalog & Stok Produk"); statistik + cari + arsip; tanpa nav; kartu tanpa foto (Stitch ada foto) |
+| 15 | `/products/new` | `di luar referensi Stitch` | `product-form.tsx:63-160` | Form (tidak didesain Stitch) |
+| 16 | `/products/:id/edit` | `di luar referensi Stitch` | `product-form.tsx:91-109` | Sama (mode edit) |
+| 17 | `/customers` | `di luar referensi Stitch` | `customers.tsx:79-120` | Gap resmi STITCH-DESIGN (pelanggan belum didesain) |
+| 18 | `/customers/:id` | `di luar referensi Stitch` | `customers-detail.tsx:46-110` | Sama |
+| 19 | `/stock` | `parsel` | `stock.tsx:40-129` | Stitch `produk_stok` menggabung katalog+stok; kit memisah `/products` + `/stock` (+HPP/T8) |
+| 20 | `/stock/adjust` | `di luar referensi Stitch` | `stock-adjust.tsx:30-120` | Form penyesuaian |
+| 21 | `/reports/daily` | `parsel` | `reports-daily.tsx:30-78` | Tabel rekap + CSV; Stitch `keuangan_sederhana` = layar keuangan tunggal (saldo/masuk-keluar/tagihan/ekspor) |
+| 22 | `/reports/pnl` | `parsel` | `reports-pnl.tsx:24-58` | Tabel laba rugi |
+| 23 | `/reports/cashflow` | `parsel` | `reports-cashflow.tsx:33-77` | Tabel arus kas |
+| 24 | `/reports/receivables` | `parsel` | `reports-receivables.tsx:48-96` | Piutang & UMP terpisah (keputusan akuntansi) |
+| 25 | `/settings` | `parsel` | `settings.tsx:29-67` | Hanya identitas toko + rekening (M8 T10); Stitch `pengaturan_usaha` mencakup profil/preferensi; edit profil usaha = backlog M1 |
+| 26 | `/t/:token` | `parsel` | `transaction.tsx:132-251` | Stepper 5 tahap + satu-ketukan + salin rekening + masking + print/PDF; melampaui Stitch (P1) |
+| 27 | `/privasi` | `di luar referensi Stitch` | `legal.tsx:10-23` | Placeholder "Dokumen lengkap akan tayang sebelum peluncuran" (`:17-20`) → risiko DoD launch #8, dicatat bukan gap UI |
+| 28 | `/syarat` | `di luar referensi Stitch` | `legal.tsx:10-23` | Sama |
+| 29 | `*` (404) | `n-a` | `legal.tsx:25-36` | Non-UI (halaman error) |
+
+## Gap berbukti (hasil Task 4)
+
+| ID | Gap | Bukti | Klasifikasi (Task 5) | Estimasi (Task 6) |
+|---|---|---|---|---|
+| G1 | **Navigasi global belum ada**: tidak ada AppShell/bottom-nav 5 tujuan/sidebar desktop; tiap halaman punya tautan "← Beranda" manual | grep `Sidebar\|AppShell\|BottomNav\|md:hidden` = 0; `home.tsx:121-207`; 7/10 layar Stitch memakai `<nav fixed bottom-0>` | **wajib-sebelum-pilot** | sedang |
+| G2 | **Beranda seller** belum mengikuti `beranda_operasional`: tanpa hero sapaan, tanpa "Perlu Ditangani", tanpa aktivitas; berisi checklist onboarding | `home.tsx:87-213` vs `beranda_operasional/code.html:20` (h1 sapaan) | **wajib-sebelum-pilot** | sedang |
+| G3 | Header layar tidak konsisten dengan Stitch (nama toko + chip "Buka" + notifikasi + avatar) | `home.tsx:89-109` (label "Beranda" + tombol "Keluar"); `orders.tsx:146-163`; Stitch header (`beranda_operasional/code.html:9`) | pasca-launch | kecil |
+| G4 | Mojibake tampil ke pengguna: `Â·` (pemisah) dan `â†’` (panah) | `home.tsx:96`, `home.tsx:122` | pasca-launch | kecil |
+| G5 | Onboarding langkah 3: progress bar tetap 1/3, ikon Material Symbols + gambar Google (bukan Lucide), demo hardcoded | `onboarding.tsx:624`, `:652`, `:689`, `:205-229` | pasca-launch | kecil |
+| G6 | Tidak ada layar "Keuangan Usaha" tunggal (saldo, uang masuk/keluar, tagihan, ekspor) seperti `keuangan_sederhana`; fungsi tersebar di Beranda + 4 tabel laporan | `reports-daily.tsx:30-78` dkk; Stitch `keuangan_sederhana/code.html:20` | pasca-launch | sedang |
+| G7 | `produk_stok` Stitch menggabung katalog+stok dengan foto; kit memisah 2 layar dan kartu tanpa foto | `products.tsx:25-59`; `stock.tsx:40-129` | pasca-launch | kecil–sedang |
+| G8 | Stitch punya layar `catat_uang_keluar` (pengeluaran P1); kit **belum punya** route/layar | tidak ada route di `apps/web/src/routes`; `design/stitch/catat_uang_keluar/code.html` | pasca-launch (belum-dibuat) | besar |
+| G9 | Katalog M9 belum terpasang (layar Stitch ada) | 0 route `/toko/:slug`; `katalog_produk_publik/code.html` | pasca-launch (M9, ADR-12) | besar |
+| G10 | `/settings` baru identitas toko+rekening; belum profil/preferensi seperti `pengaturan_usaha` | `settings.tsx:29-67`; backlog M1 (edit profil/pengaturan) | pasca-launch | sedang |
+| G11 | Legal `/privasi` & `/syarat` masih placeholder | `legal.tsx:17-20` | **di luar UI** — jalur legal (DoD launch #8), dicatat untuk founder | — |
+
+> Catatan konservatif: hanya **G1 + G2** masuk "wajib-sebelum-pilot" (navigasi + layar utama seller).
+> Divergensi Stitch yang mengikat TIDAK dibalik (tanpa angka stok/rating; timeline 9 langkah kit).
+
+## Quick wins KANDIDAT (belum dipilih — keputusan founder setelah membaca §11)
+
+G4 (mojibake 2 baris) · G5 (progress bar + Lucide) · G3 (header konsisten) · G7 (foto kartu produk) —
+semua estimasi kecil dan tidak menyentuh data/RPC.
+
 ## Task berurutan (urutan beku)
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 1 | **Buka & baca setiap route** (24 file) + catat struktur halaman (header/nav/CTA/empty state); klaim `parsel` wajib hasil membuka file | riset | `apps/web/src/routes/*.tsx` (baca; TANPA tulis) | [ ] |
-| 2 | **Cocokkan ke layar Stitch** per halaman (komposisi, CTA utama, chip status, bottom-nav) menggunakan STITCH-DESIGN §peta + divergensi yang mengikat | riset | `design/stitch/*/code.html` (baca) | [ ] |
-| 3 | **Tulis status SEMUA 29 entri route** di tabel inventaris (file ini): `sesuai`/`parsel`/`belum-dibuat`/`status-saja`/`n-a` + **bukti file:baris** | docs | `plans/W4-AUDIT-UIUX.md` | [ ] |
-| 4 | **Tulis gap berbukti** (file:baris; satu gap = satu baris; tanpa solusi implementasi) | docs | `plans/W4-AUDIT-UIUX.md` | [ ] |
-| 5 | **Klasifikasi konservatif**: wajib-sebelum-pilot = navigasi global + layar utama seller SAJA; sisanya pasca-launch; gap publik tunduk rules/00 §13/§14 | docs | `plans/W4-AUDIT-UIUX.md` | [ ] |
-| 6 | **Estimasi kecil/sedang/besar** per gap (tanpa membuka pekerjaan) | docs | `plans/W4-AUDIT-UIUX.md` | [ ] |
+| 1 | **Buka & baca setiap route** (24 file) + catat struktur halaman (header/nav/CTA/empty state); klaim `parsel` wajib hasil membuka file | riset | `apps/web/src/routes/*.tsx` (baca; TANPA tulis) | [x] |
+| 2 | **Cocokkan ke layar Stitch** per halaman (komposisi, CTA utama, chip status, bottom-nav) menggunakan STITCH-DESIGN §peta + divergensi yang mengikat | riset | `design/stitch/*/code.html` (baca) | [x] |
+| 3 | **Tulis status SEMUA 29 entri route** di tabel inventaris (file ini): `sesuai`/`parsel`/`belum-dibuat`/`status-saja`/`n-a` + **bukti file:baris** | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
+| 4 | **Tulis gap berbukti** (file:baris; satu gap = satu baris; tanpa solusi implementasi) | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
+| 5 | **Klasifikasi konservatif**: wajib-sebelum-pilot = navigasi global + layar utama seller SAJA; sisanya pasca-launch; gap publik tunduk rules/00 §13/§14 | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
+| 6 | **Estimasi kecil/sedang/besar** per gap (tanpa membuka pekerjaan) | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
 | 7 | **Tulis `docs/UI-UX.md` §11** (gap list final + estimasi + slot quick wins founder; tanpa duplikasi tabel route) | docs | `docs/UI-UX.md` | [ ] |
 | 8 | **Verifikasi LESSONS #84**: grep mojibake (`â€|â†`) = 0 + BOM = 0 untuk semua file yang disentuh; commit kecil per task; push; CI docs hijau | ops | — | [ ] |
 | 9 | **Laporan penutup**: hasil vs DoD, bukti, deviasi, daftar quick wins KANDIDAT (bukan terpilih), AGENTS/LESSONS diperbarui | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
