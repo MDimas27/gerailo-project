@@ -1,7 +1,7 @@
-﻿// Smoke HP M8 Task 10 â€” Pengaturan identitas toko (/settings).
-// Alur: ubah nama toko via UI â†’ tersimpan â†’ halaman pembeli menampilkan nama
-// baru â†’ nonaktifkan rekening â†’ instruksi bayar hilang di halaman pembeli â†’
-// aktifkan kembali â†’ kembalikan nama semula (Warung Smoke M8).
+// Smoke HP M8 Task 10 — Pengaturan identitas toko (/settings).
+// Alur: ubah nama toko via UI → tersimpan → halaman pembeli menampilkan nama
+// baru → nonaktifkan rekening → instruksi bayar hilang di halaman pembeli →
+// aktifkan kembali → kembalikan nama semula (Warung Smoke M8).
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -51,13 +51,13 @@ async function rpc(nama: string, params: unknown, jwt: string) {
 
 test.beforeAll(async () => {
   if (process.env.SMOKE_DESKTOP) {
-    // Mode desktop (HP tak dapat menjangkau lingkungan â€” WAF/rate CF).
+    // Mode desktop (HP tak dapat menjangkau lingkungan — WAF/rate CF).
     browser = await chromium.launch();
     const context = await browser.newContext({
       viewport: { width: 390, height: 844 },
     });
     page = await context.newPage();
-    // Salin sesi Supabase dari perangkat (env SMOKE_SESSION_JSON) â€” tanpa print.
+    // Salin sesi Supabase dari perangkat (env SMOKE_SESSION_JSON) — tanpa print.
     if (process.env.SMOKE_SESSION_JSON) {
       const sesi = process.env.SMOKE_SESSION_JSON;
       const ref = supabaseUrl
@@ -81,9 +81,9 @@ test.beforeAll(async () => {
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
-test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman pembeli", async () => {
+test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembeli", async () => {
   await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  // #40/#47: SW lama menyajikan bundle lama â€” unregister + clear cache dulu.
+  // #40/#47: SW lama menyajikan bundle lama — unregister + clear cache dulu.
   await page.evaluate(async () => {
     if ("serviceWorker" in navigator) {
       for (const r of await navigator.serviceWorker.getRegistrations()) {
@@ -122,7 +122,7 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
   const namaAsli = "Warung Smoke M8";
   const namaBaru = "Warung Smoke M8 Edit";
 
-  // Order uji khusus (DRAFT, belum bayar) â€” instruksi bayar harus tampil
+  // Order uji khusus (DRAFT, belum bayar) — instruksi bayar harus tampil
   const produkAda = (await rest(
     "GET",
     `products?business_id=eq.${businessId}&select=id,nama&nama=eq.Sosis Smoke M8`,
@@ -172,7 +172,7 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
   const linkBuyer = `${baseURL}/t/${orderInfo.share_token}`;
   tokenOrder.nomor = orderInfo.nomor;
 
-  // --- CEK1: buka /settings â†’ form profil + rekening ---
+  // --- CEK1: buka /settings → form profil + rekening ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
     timeout: 20_000,
@@ -181,7 +181,7 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
   await page.screenshot({ path: `${EVIDENCE}/t10-cek1-settings.png` });
   bukti.push({ cek: "CEK1", hasil: "halaman Pengaturan tampil (profil + rekening)" });
 
-  // --- CEK2: ubah nama toko â†’ simpan â†’ halaman pembeli menampilkan nama baru ---
+  // --- CEK2: ubah nama toko → simpan → halaman pembeli menampilkan nama baru ---
   const inputNama = page.locator('input[autocomplete="organization"]').first();
   await inputNama.fill(namaBaru);
   await page.getByText("Simpan profil toko").click();
@@ -196,7 +196,7 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
   await page.screenshot({ path: `${EVIDENCE}/t10-cek2-buyer-nama-baru.png` });
   bukti.push({ cek: "CEK2", hasil: `nama toko "${namaBaru}" tampil di halaman pembeli` });
 
-  // --- CEK3: nonaktifkan rekening â†’ instruksi bayar hilang di halaman pembeli ---
+  // --- CEK3: nonaktifkan rekening → instruksi bayar hilang di halaman pembeli ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
     timeout: 30_000,
@@ -204,11 +204,14 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
 
   // Idempoten: bila rekening sudah nonaktif dari run sebelumnya, lewati klik.
   const sudahNonaktif = await page
+    // exact:true — "Aktifkan" tanpa exact cocok substring dengan "Nonaktifkan".
     .getByRole("button", { name: "Aktifkan", exact: true })
     .count();
 
   if (sudahNonaktif === 0) {
-    await page.getByRole("button", { name: "Nonaktifkan", exact: true }).click();
+    await page
+      .getByRole("button", { name: "Nonaktifkan", exact: true })
+      .click();
   }
 
   await expect(page.getByText("(nonaktif)").first()).toBeVisible({
@@ -219,14 +222,16 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
   await expect(page.getByText("Hubungi toko untuk mengetahui cara pembayaran.")).toBeVisible({
     timeout: 20_000,
   });
-  bukti.push({ cek: "CEK3", hasil: "rekening nonaktif â†’ instruksi bayar hilang (fallback)" });
+  bukti.push({ cek: "CEK3", hasil: "rekening nonaktif → instruksi bayar hilang (fallback)" });
 
   // --- CEK4: aktifkan kembali + kembalikan nama toko ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
     timeout: 30_000,
   });
-  await page.getByRole("button", { name: "Aktifkan", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Aktifkan", exact: true })
+    .click();
   await expect(page.getByText("(aktif)").first()).toBeVisible({ timeout: 30_000 });
   await page.locator('input[autocomplete="organization"]').first().fill(namaAsli);
   await page.getByText("Simpan profil toko").click();
@@ -251,7 +256,7 @@ test("M8 T10 smoke: Pengaturan â†’ nama toko & rekening berubah di halaman 
 
   expect(statusAkhir).toBe("BATAL");
   tokenOrder.status = statusAkhir;
-  bukti.push({ cek: "CEK5", hasil: "order uji di-cancel (BATAL) â€” lingkungan bersih" });
+  bukti.push({ cek: "CEK5", hasil: "order uji di-cancel (BATAL) — lingkungan bersih" });
 });
 
 test.afterAll(async () => {

@@ -2,7 +2,7 @@
   "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
   "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
   "bundle": "index-liqlkr5K.js",
-  "tanggal": "2026-12-01T01:35:28.370Z",
+  "tanggal": "2026-12-01T01:53:41.945Z",
   "catatan": "Pengaturan identitas = UI-only (RLS owner, tanpa RPC baru); halaman pembeli mengikuti perubahan di LINK SAMA. Data uji dikembalikan ke kondisi awal.",
   "hasil": [
     {
@@ -19,7 +19,7 @@
     },
     {
       "cek": "CEK3",
-      "hasil": "rekening nonaktif â†’ instruksi bayar hilang (fallback)"
+      "hasil": "rekening nonaktif → instruksi bayar hilang (fallback)"
     },
     {
       "cek": "CEK4",
@@ -27,7 +27,7 @@
     },
     {
       "cek": "CEK5",
-      "hasil": "order uji di-cancel (BATAL) â€” lingkungan bersih"
+      "hasil": "order uji di-cancel (BATAL) — lingkungan bersih"
     }
   ]
 }
