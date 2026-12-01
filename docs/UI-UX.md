@@ -284,3 +284,47 @@ wiring UI mengikuti design Stitch → polish: token §2 tetap menang di atas Sti
 bahasa UI Indonesia, tanpa istilah teknis, angka tabular via `money.ts`. Layar yang
 belum ada di Stitch dibangun dengan pola gaya Stitch + panduan §4; tidak ada
 perubahan skema/RPC yang dipicu Stitch (lapisan presentasi saja).
+
+## 11. Audit UI/UX global vs Stitch — 1 Desember 2026 (docs-only)
+
+Audit pertama seluruh aplikasi terhadap Stitch: **29 entri route** (28 path + wildcard,
+24 file `apps/web/src/routes`) dipetakan ke 10 layar Stitch. Tabel inventaris lengkap
+beserta bukti file:baris ada di `plans/W4-AUDIT-UIUX.md` (tidak diduplikasi di sini).
+Sesi ini **tidak mengubah kode**; temuan = daftar keputusan.
+
+**Ringkas status:** tidak ada halaman `sesuai` penuh; mayoritas `parsel` (struktur inti
+ada, komposisi Stitch belum); 0 layar "belum-dibuat" untuk Stitch yang wajib MVP
+kecuali `catat_uang_keluar` (P1) dan katalog M9; 1 halaman `status-saja` (admin-parser);
+sisanya `di luar referensi Stitch` (auth, form antara, legal, 404).
+
+### 11.1 Wajib sebelum pilot (konservatif — hanya navigasi + layar utama seller)
+
+| ID | Gap | Estimasi |
+|---|---|---|
+| G1 | **Navigasi global belum ada**: tidak ada AppShell, bottom-nav 5 tujuan (Beranda · Pesanan · Paste · Produk · Keuangan), maupun sidebar desktop; tiap halaman memakai tautan "← Beranda" manual. 7/10 layar Stitch memakai `<nav fixed bottom-0>`, kit tidak punya satu pun. | sedang |
+| G2 | **Beranda seller** belum mengikuti `beranda_operasional`: tanpa hero sapaan, tanpa "Perlu Ditangani", tanpa aktivitas terkini; isinya ringkasan angka + checklist onboarding. | sedang |
+
+### 11.2 Pasca-launch (penyempurnaan realisasi Stitch)
+
+| ID | Gap | Estimasi |
+|---|---|---|
+| G3 | Header layar belum konsisten dengan Stitch (nama toko + chip "Buka" + notifikasi + avatar); kit memakai label "Beranda" + tombol "Keluar". | kecil |
+| G4 | Mojibake tampil ke pengguna: `Â·` (pemisah) dan `â†’` (panah) di Beranda. | kecil |
+| G5 | Onboarding langkah 3: progress bar tetap 1/3, ikon Material Symbols + gambar Google (bukan Lucide), demo hardcoded. | kecil |
+| G6 | Belum ada layar "Keuangan Usaha" tunggal (saldo, uang masuk/keluar, tagihan pelanggan, ekspor) seperti `keuangan_sederhana`; fungsi tersebar di Beranda + 4 tabel laporan. | sedang |
+| G7 | `produk_stok` Stitch menggabung katalog + stok dengan foto; kit memisah `/products` + `/stock` dan kartu tanpa foto. | kecil–sedang |
+| G8 | Layar `catat_uang_keluar` (pengeluaran P1) belum ada di kit (belum-dibuat). | besar |
+| G9 | Katalog publik M9 belum terpasang (0 route `/toko/:slug`) — menunggu ADR-12/W4 sisa waktu. | besar |
+| G10 | `/settings` baru identitas toko + rekening; belum profil/preferensi seperti `pengaturan_usaha` (backlog M1). | sedang |
+
+### 11.3 Quick wins terpilih — keputusan founder
+
+_Diisi founder setelah membaca §11.1–11.2._ Kandidat yang sudah diidentifikasi (estimasi
+kecil, tanpa sentuhan data/RPC): G4, G5, G3, G7.
+
+### 11.4 Catatan di luar UI
+
+`/privasi` & `/syarat` masih placeholder ("Dokumen lengkap akan tayang sebelum
+peluncuran") → risiko **DoD launch #8**, ditangani di jalur legal, bukan di sesi UI.
+Divergensi Stitch yang mengikat tetap berlaku (tanpa angka stok/rating di katalog;
+timeline buyer 9 langkah; ikon Lucide).

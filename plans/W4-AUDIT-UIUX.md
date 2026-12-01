@@ -216,7 +216,7 @@ semua estimasi kecil dan tidak menyentuh data/RPC.
 | 4 | **Tulis gap berbukti** (file:baris; satu gap = satu baris; tanpa solusi implementasi) | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
 | 5 | **Klasifikasi konservatif**: wajib-sebelum-pilot = navigasi global + layar utama seller SAJA; sisanya pasca-launch; gap publik tunduk rules/00 §13/§14 | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
 | 6 | **Estimasi kecil/sedang/besar** per gap (tanpa membuka pekerjaan) | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
-| 7 | **Tulis `docs/UI-UX.md` §11** (gap list final + estimasi + slot quick wins founder; tanpa duplikasi tabel route) | docs | `docs/UI-UX.md` | [ ] |
+| 7 | **Tulis `docs/UI-UX.md` §11** (gap list final + estimasi + slot quick wins founder; tanpa duplikasi tabel route) | docs | `docs/UI-UX.md` | [x] |
 | 8 | **Verifikasi LESSONS #84**: grep mojibake (`â€|â†`) = 0 + BOM = 0 untuk semua file yang disentuh; commit kecil per task; push; CI docs hijau | ops | — | [ ] |
 | 9 | **Laporan penutup**: hasil vs DoD, bukti, deviasi, daftar quick wins KANDIDAT (bukan terpilih), AGENTS/LESSONS diperbarui | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
 
