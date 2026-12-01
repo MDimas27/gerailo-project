@@ -1,0 +1,9 @@
+﻿G1 smoke mode HP (staging) — GAGAL INFRA, bukan bug produk
+==========================================================
+Stamp: 2026-12-01T22:57:11.2280886+07:00
+Penyebab: page.goto https://gerailo-staging.mdimas-jobs.workers.dev/orders
+          → net::ERR_NAME_NOT_RESOLVED (Chrome Android tidak dapat me-resolve host staging)
+Pola: LESSONS #61/#77 — HP kadang diblok/miskonfigurasi DNS-WAF ke staging;
+      produksi sebelumnya terjangkau dari HP.
+Tindakan: smoke staging dijalankan mode desktop (viewport 390x844 + sesi HP) = PASSED;
+      mode HP dijadwalkan di PRODUKSI pada Task 10 (setelah promosi + ACC founder).
