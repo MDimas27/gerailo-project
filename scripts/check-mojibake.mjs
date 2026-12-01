@@ -1,7 +1,9 @@
 #!/usr/bin/env node
 // Guard encoding: menolak mojibake tampil-ke-pengguna dan BOM di apps/web/src.
 // Pola (LESSONS #84): "Â" (U+00C2), "â€" (U+00E2 U+20AC), "â†" (U+00E2 U+2020),
-// dan BOM (U+FEFF). Ditulis sebagai escape Unicode agar file ini sendiri aman.
+// "â€™" (U+00E2 U+20AC U+2122 — apostrof; secara teknis sudah tercakup "â€",
+// ditulis eksplisit sesuai ACC F3 sesi G1), dan BOM (U+FEFF). Ditulis sebagai
+// escape Unicode agar file ini sendiri aman.
 // Scope sengaja apps/web/src saja (keputusan founder ACC PREP #3): dokumen
 // LESSONS/docs boleh memuat pola sebagai contoh.
 import { readdirSync, readFileSync } from "node:fs";
@@ -9,7 +11,7 @@ import { join } from "node:path";
 
 const AKAR = "apps/web/src";
 const EKSTENSI = new Set([".ts", ".tsx", ".css", ".html", ".json"]);
-const POLA = /\u00C2|\u00E2[\u20AC\u2020]|\uFEFF/g;
+const POLA = /\u00C2|\u00E2[\u20AC\u2020]|\u00E2\u20AC\u2122|\uFEFF/g;
 
 function* berkas(dir) {
   for (const entri of readdirSync(dir, { withFileTypes: true })) {

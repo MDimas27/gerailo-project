@@ -1,0 +1,3 @@
+check:mojibake GAGAL — 2 temuan di apps/web/src
+  apps\web\src\__fixture-f3.tmp.ts:1  // Fixture RED proof F3 (ACC G1): berisi mojibake apostrof â€™ — guard WAJIB gag
+  apps\web\src\__fixture-f3.tmp.ts:3  export const fixtureF3 = "Total â€™ 100.000";
