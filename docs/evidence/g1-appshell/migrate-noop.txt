@@ -1,0 +1,15 @@
+﻿CI 46682261199 @ 46a0d45 — bukti "nol DB" (ACC 2: job CI tetap menjalankan db-migrate-staging)
+=========================================================================================
+db-migrate-staging:
+  $ supabase db push --db-url "$DB_URL" --workdir packages --yes
+  Connecting to remote database...
+  Remote database is up to date.
+  (tidak ada migrasi baru; 0019 = migrasi terakhir)
+
+db-tests (pgTAP, angka kanonik):
+  All tests successful.
+  Files=19, Tests=584
+  Result: PASS
+
+quality: success · deploy-staging: success
+Bundle staging: index-BQ4V9qpa.js
