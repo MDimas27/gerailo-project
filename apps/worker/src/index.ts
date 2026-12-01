@@ -16,7 +16,7 @@ import {
 import { createSnapToken, verifyMidtransSignature, type SnapEnvironment } from "./lib/midtrans.js";
 import { parserMetricsHandler } from "./routes/admin.js";
 import { exportHandler } from "./routes/export.js";
-import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer } from "./lib/supabase.js";
+import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer, ambilQrisPublik } from "./lib/supabase.js";
 import {
   midtransWebhookHandler,
   snapTokenHandler,
@@ -26,6 +26,7 @@ import {
   smartPasteHandler,
 } from "./routes/smart-paste.js";
 import { paymentReportHandler, publicOrderHandler } from "./routes/public-order.js";
+import { qrisHandler } from "./routes/qris.js";
 import { createLlmCompleter, extractWithAi } from "./services/parser/llm.js";
 
 /** Fallback in-memory (per isolate) bila binding Ratelimit Cloudflare tak tersedia. */
@@ -158,6 +159,17 @@ app.post("/api/public/order/:token/payment-report", (c) =>
       laporPembayaranBuyer(c.env, token, jumlah, catatan),
   })(
     c as Parameters<ReturnType<typeof paymentReportHandler>>[0],
+  ),
+);
+
+// QRIS seller (E1): signed URL hanya bila QR aktif. 404 paritas untuk token
+// salah/nonaktif/hapus. Tanpa cache; ratelimit sama dengan endpoint publik lain.
+app.get("/api/public/order/:token/qris", (c) =>
+  qrisHandler({
+    ambilQris: (token) => ambilQrisPublik(c.env, token),
+    ratelimit: ratelimitInMemory(30, 60_000),
+  })(
+    c as Parameters<ReturnType<typeof qrisHandler>>[0],
   ),
 );
 

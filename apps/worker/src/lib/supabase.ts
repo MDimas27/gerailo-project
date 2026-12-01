@@ -447,6 +447,39 @@ export async function laporPembayaranBuyer(
   return data as unknown as Record<string, unknown>;
 }
 
+// QRIS seller (E1): baca path via RPC anon (aktif saja) lalu tandatangani
+// signed URL 10 menit dengan service_role (hanya di Worker). Nonaktif/hapus/
+// token salah → null → route menjawab 404 (tidak bisa diakses publik).
+export async function ambilQrisPublik(
+  env: WorkerEnv,
+  token: string,
+): Promise<{ url: string } | null> {
+  const { data, error } = await klienDasar(env).rpc("get_public_qris", {
+    p_token: token,
+  });
+
+  if (error) {
+    throw new Error(`PUBLIC_QRIS_GAGAL: ${error.message}`);
+  }
+
+  const baris = (data ?? []) as unknown as Array<{ image_path: string | null }>;
+  const path = baris[0]?.image_path ?? null;
+
+  if (!path) {
+    return null;
+  }
+
+  const { data: signed, error: signError } = await klienServiceRole(env)
+    .storage.from("qris-seller")
+    .createSignedUrl(path, 10 * 60);
+
+  if (signError || !signed?.signedUrl) {
+    return null;
+  }
+
+  return { url: signed.signedUrl };
+}
+
 export async function fetchExportReport(
   env: WorkerEnv,
   token: string,
