@@ -66,7 +66,7 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
 | 1 | **pgTAP MERAH**: `0019_qris_seller_test.sql` (plan ~14 assertion: tabel+RLS+storage policy) — jalankan → MERAH (`42P01` + storage denied) | test | `packages/supabase/migrations/0019_qris_seller_test.sql` | [ ] |
-| 2 | **Migrasi `0019_qris_seller.sql`** (S2 + bucket/policy per N1) → pgTAP **HIJAU** → `supabase gen types` → commit types bersama migrasi | migrasi | `packages/supabase/migrations/0019_qris_seller.sql`, `packages/supabase/types/` | [ ] |
+| 2 | **Migrasi `0019_qris_seller.sql`** (S2 + bucket/policy per N1 + **BINDING 2**: bucket `qris-seller` dibuat dengan `file_size_limit = 1048576` dan `allowed_mime_types = {image/jpeg,image/png}`) → pgTAP **HIJAU** → `supabase gen types` → commit types bersama migrasi | migrasi | `packages/supabase/migrations/0019_qris_seller.sql`, `packages/supabase/types/` | [ ] |
 | 3 | **Vitest MERAH**: `apps/worker/tests/qris-route.test.ts` (`qrisHandler` not exists) — 5 kasus: token salah 404 · nonaktif 404 · hapus 404 · aktif 200 `{url}`+no-store · 429 | test | `apps/worker/tests/qris-route.test.ts` | [ ] |
 | 4 | **Handler + wiring**: `apps/worker/src/routes/qris.ts` (deps `ambilQris`, `ratelimit`; 404 paritas; no-store) + implementasi `ambilQris` di `index.ts` (service client: token→business→`payment_qris` aktif→`createSignedUrl('qris-seller', 600s)`) + **wiring `app.get(.../qris)`** → Vitest HIJAU | kode | `apps/worker/src/routes/qris.ts`, `apps/worker/src/index.ts` | [ ] |
 | 5 | **UI seller**: `hooks/use-qris.ts` (query/upload via Storage owner path `business_id/qris-<ts>.<ext>`; ganti = upload+update path+hapus objek lama; toggle `aktif`; hapus = remove+delete row) + `KartuQris` di `settings.tsx` (preview signed owner; JPG/PNG ≤1 MB ditolak di UI) | UI | `apps/web/src/hooks/use-qris.ts`, `routes/settings.tsx` | [ ] |
@@ -75,7 +75,7 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 | 8 | **Lokal + CI/staging**: lint (0 error) · typecheck · `pnpm test` (Vitest baru) · build · `check:mojibake` · push → CI 4/4 → staging (migrasi `0019` ter-apply, pgTAP naik) | ops | — | [ ] |
 | 9 | **Smoke HP dua-mode + evidence**: `CEK1` upload (HP) · `CEK1b` tolak >1MB/non-image · `CEK2` QR tampil di `/t/:token` (zoom/scan) · `CEK2b` refresh setelah kedaluwarsa (N2) · `CEK3` nonaktif → hilang + endpoint 404 · `CEK4` hapus → hilang + 404 · `CEK5` negatif: probe REST cross-business + **curl anon ke bucket (N1)** · artefak RED (pgTAP+Vitest) · `retest-results.json` | smoke | `tests/`, `docs/evidence/qris/` | [ ] |
 | 10 | **/ecc-review** → verdict; N3: catat pgTAP & Vitest baru + hash staging | review | `plans/W4-QRIS-SELLER.md` | [ ] |
-| 11 | **Cek manual founder** → ACC → promosi produksi: `production.yml` + tag **`qris-production-v1`** + smoke produksi (CEK1–CEK4) + provenance | ops | — | [ ] |
+| 11 | **Cek manual founder** → ACC → promosi produksi: `production.yml` + tag **`qris-production-v1`** + **smoke produksi padanan CEK1–CEK4 dua-mode** (upload → tampil → nonaktif → hapus, **dengan cleanup data uji**), konfirmasi bundle produksi **berubah dari `index-B91hF5PU.js`**, catat Worker Version ID baru + CI run + tag di provenance. Smoke produksi gagal → **stop, tanpa tag, rollback `2cc54ca6-…`** | ops | — | [ ] |
 | 12 | **Penutup**: AGENTS + LESSONS #87 + laporan (hasil vs DoD, bukti, deviasi, backlog) | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)
@@ -85,11 +85,11 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 | G1 | Tabel + RLS owner CRUD | S2 (ACC) + DATA-MODEL `bank_accounts` (pola owner) | owner insert/update `aktif`/ganti path/hapus milik sendiri OK | `42P01 payment_qris does not exist` sebelum migrasi | `0019_qris_seller_test.sql` |
 | G2 | Negatif lintas usaha | rules/00 #6 (RLS `business_id`) | usaha B **tidak** melihat/mengubah QR usaha A (SELECT=0, UPDATE=0) | sebelum migrasi: query error; setelah: 0 baris | idem |
 | G3 | Negatif anon tabel | rules/00 #13 + LESSONS #74 (REVOKE > 0-baris) | anon `SELECT payment_qris` → **42501** | sebelum REVOKE: 0 baris (lemah) → setelah: 42501 | idem |
-| G4 | Storage policy | N1 + `0005:48-73` | anon insert/select **ditolak**; owner prefix salah **ditolak**; owner `business_id/...` diizinkan | sebelum policy: operasi gagal beda cara → probe curl artefak | idem |
+| G4 | Storage policy | N1 + `0005:48-73` | anon insert/select **ditolak**; owner prefix salah **ditolak**; owner `business_id/...` diizinkan; **BINDING 2**: mime non-JPG/PNG & file >1 MB ditolak bucket | sebelum policy: operasi gagal beda cara → probe curl artefak | idem |
 | G5 | Handler 404-paritas + aktif | E1 (ACC) + `public-order.ts:28-49` | token salah/nonaktif/hapus → **404 sama**; aktif → 200 `{url}` + `no-store`; 429 bila flood | `qrisHandler is not a function` sebelum implement | `apps/worker/tests/qris-route.test.ts` |
 | G6 | Wiring end-to-end | LESSONS #76 (RV-004) | halaman pembeli menampilkan QR setelah upload (staging, bukan mock) | wiring lupa → 404 di halaman walau unit hijau | smoke `tests/qris-smoke.spec.ts` |
 | G7 | Negatif uang/jurnal | scope instruksi bayar (ACC) | payments & journal_lines **tidak berubah** oleh semua operasi QR (REST negative) | count berubah = pelanggaran scope | smoke + REST probe |
-| G8 | Edge file | N1 batasan | file >1 MB atau non-JPG/PNG **ditolak di UI** (tanpa upload) | tombol aktif walau file salah | smoke `CEK1b` |
+| G8 | Edge file (dua lapis) | N1 batasan + **BINDING 2** | (a) UI menolak file >1 MB / non-JPG/PNG **tanpa upload**; (b) **Storage menolak bypass REST** (mime/size) — dua assert terpisah | tombol aktif walau file salah; bypass REST lolos | smoke `CEK1b` + probe REST/storage |
 
 > Tidak ada perubahan enum/status/jurnal. `record_payment` tak disentuh.
 
@@ -122,7 +122,7 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 - [ ] Smoke HP dua-mode CEK1–CEK5 lulus + evidence `docs/evidence/qris/` (retest-results.json, screenshot, artefak RED, probe curl N1).
 - [ ] Data uji QRIS dihapus di staging (CEK4); tidak ada data QR tertinggal.
 - [ ] Review `/ecc-review` MERGE.
-- [ ] Cek manual founder OK → promosi `production.yml` + tag **`qris-production-v1`** + smoke produksi + provenance (CI id, commit, bundle, Worker Version ID, tag).
+- [ ] Cek manual founder OK → promosi `production.yml` + tag **`qris-production-v1`** + **smoke produksi CEK1–CEK4 dua-mode + cleanup** + konfirmasi bundle berubah dari `index-B91hF5PU.js` + provenance (CI id, commit, bundle, Worker Version ID, tag); gagal → stop tanpa tag + rollback `2cc54ca6-…`.
 - [ ] Rollback tercatat: `wrangler versions rollback` ke **`2cc54ca6-…`**; DB forward-only (tabel additive).
 - [ ] Status AGENTS + LESSONS #87 diperbarui.
 
