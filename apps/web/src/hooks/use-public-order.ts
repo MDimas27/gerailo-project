@@ -95,3 +95,36 @@ export function usePublicOrder(token: string) {
     retry: false,
   });
 }
+
+/**
+ * QRIS seller (E1): Worker hanya mengembalikan signed URL bila QR aktif.
+ * 404 = tidak ada/nonaktif → null (blok QR disembunyikan, halaman tetap jalan).
+ * TTL URL 10 menit; staleTime < TTL agar halaman yang lama terbuka me-refresh
+ * URL sebelum kedaluwarsa (N2).
+ */
+export function useQrisPublik(token: string) {
+  return useQuery({
+    queryKey: ["public-qris", token],
+    queryFn: async (): Promise<string | null> => {
+      const respons = await fetch(
+        `${workerUrl}/api/public/order/${encodeURIComponent(token)}/qris`,
+        { headers: { Accept: "application/json" }, cache: "no-store" },
+      );
+
+      if (respons.status === 404) {
+        return null;
+      }
+
+      if (!respons.ok) {
+        return null;
+      }
+
+      const data = (await respons.json()) as { url?: string };
+      return data.url ?? null;
+    },
+    enabled: /^[0-9a-f]{32}$/.test(token),
+    retry: false,
+    staleTime: 9 * 60_000,
+    refetchOnWindowFocus: true,
+  });
+}

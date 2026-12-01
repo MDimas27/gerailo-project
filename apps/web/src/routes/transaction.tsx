@@ -16,6 +16,8 @@ import {
 } from "@gerailo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 
+import { useQrisPublik } from "@/hooks/use-public-order";
+
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -393,12 +395,41 @@ function InstruksiBayar({
   token: string;
 }) {
   const rekening = order.rekening ?? [];
+  const qrisUrl = useQrisPublik(token).data ?? null;
+  const [perbesar, setPerbesar] = useState(false);
 
   return (
     <Card>
       <p className="mb-2 text-sm font-semibold text-ink">
         Instruksi pembayaran
       </p>
+
+      {qrisUrl ? (
+        <div className="mb-3 flex flex-col items-start gap-1">
+          <button
+            className="rounded-control border border-border bg-white p-2"
+            onClick={() => setPerbesar(true)}
+            type="button"
+          >
+            <img
+              alt="QRIS toko"
+              className="size-40 object-contain"
+              src={qrisUrl}
+            />
+          </button>
+          <p className="text-xs text-muted">
+            Scan QRIS dengan aplikasi bank/e-wallet. Ketuk gambar untuk
+            memperbesar.
+          </p>
+        </div>
+      ) : null}
+
+      {qrisUrl && rekening.length > 0 ? (
+        <p className="mb-2 text-xs font-semibold text-muted">
+          atau transfer ke rekening:
+        </p>
+      ) : null}
+
       {rekening.length > 0 ? (
         <ul className="flex flex-col gap-2">
           {rekening.map((rek, index) => (
@@ -416,6 +447,30 @@ function InstruksiBayar({
       </p>
       {order.kontak ? (
         <TombolWhatsApp kontak={order.kontak} order={order} token={token} />
+      ) : null}
+
+      {perbesar && qrisUrl ? (
+        <div
+          aria-label="QRIS diperbesar"
+          aria-modal="true"
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-3 bg-black/70 p-4"
+          onClick={() => setPerbesar(false)}
+          role="dialog"
+        >
+          {/* Lightbox memakai objek yang sudah termuat (N2) — tanpa fetch ulang. */}
+          <img
+            alt="QRIS toko diperbesar"
+            className="max-h-[80vh] w-auto rounded-lg bg-white p-3"
+            src={qrisUrl}
+          />
+          <button
+            className="rounded-control bg-white px-4 py-2 text-sm font-semibold text-ink"
+            onClick={() => setPerbesar(false)}
+            type="button"
+          >
+            Tutup
+          </button>
+        </div>
       ) : null}
     </Card>
   );
