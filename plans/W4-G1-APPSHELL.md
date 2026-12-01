@@ -142,8 +142,8 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
 | 5 | Implement shell: `app-shell.tsx` (Outlet + padding-bottom + safe-area), `bottom-nav.tsx` (5 tujuan, Paste menonjol, aktif, no-print, hidden ≥md), `sidebar.tsx` (7 entri verbatim + submenu Laporan, hidden <md) | kode | `apps/web/src/components/app-shell.tsx`, `bottom-nav.tsx`, `sidebar.tsx` | DeepSeek | [ ] |
 | 6 | D4 gear → `header-toko.tsx` (ikon Settings → `/settings`, aria "Pengaturan") + F2 hapus tombol bawah `settings.tsx:64-69` | kode | `components/header-toko.tsx`, `routes/settings.tsx` | DeepSeek | [ ] |
 | 7 | Wiring `main.tsx`: 3 grup route (shell / auth-only / publik) sesuai keputusan desain #5 | kode | `apps/web/src/main.tsx` | DeepSeek | [ ] |
-| 8 | Quality lokal: `pnpm lint` 0 error · typecheck · `pnpm test` (252+n) · build · `check:mojibake` → push → CI staging hijau (quality + db-tests no-op + db-migrate "up to date" + deploy) → catat bundle staging | ops | — | DeepSeek | [ ] |
-| 9 | **Smoke dua-mode** `tests/g1-smoke.spec.ts` CEK0–CEK14 (staging; CDP HP + desktop fallback) — semua lulus; artefak + screenshot ke `docs/evidence/g1-appshell/` | ops | `tests/g1-smoke.spec.ts` | DeepSeek | [ ] |
+| 8 | Quality lokal: `pnpm lint` 0 error · typecheck · `pnpm test` (252+n) · build · `check:mojibake` → push → CI staging hijau (quality + db-tests no-op + db-migrate "up to date" + deploy) → catat bundle staging | ops | — | DeepSeek | [x] CI `46682261199` 4/4 @ `46a0d45`; bundle **`index-BQ4V9qpa.js`**; pgTAP **584**; migrate "up to date" |
+| 9 | **Smoke dua-mode** `tests/g1-smoke.spec.ts` CEK0–CEK14 (staging; CDP HP + desktop fallback) — semua lulus; artefak + screenshot ke `docs/evidence/g1-appshell/` | ops | `tests/g1-smoke.spec.ts` | DeepSeek | [x] staging **desktop+viewport HP 18/18 PASSED (1,1 mnt)**; mode HP staging **gagal DNS infra** (#61/#77) → HP **produksi** di Task 10 (HP terbukti bisa akses produksi) |
 | 10 | Review `/ecc-review` (assert diff: `vite.config.ts`/deps tak berubah; file halaman tersentuh = `settings.tsx` saja ≤2) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi CEK0–CEK14 → tag **`g1-production-v1`** (sebelum docs) → provenance (CI, commit, bundle, Worker Version ID, tag) | ops | — | GLM+founder | [ ] |
 | 11 | Penutup docs: AGENTS (status G1) · LESSONS **#88** · **sinkron baris W4 `docs/ROADMAP.md`** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md | GLM | [ ] |
 
@@ -195,15 +195,15 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
 
 ## Definition of Done
 
-- [ ] Golden test G1–G4 terbukti **MERAH dulu** (artefak `red-vitest.txt`) → HIJAU; Vitest **252 → 252+n** (target n ≤ 20; angka akhir dicatat).
-- [ ] pgTAP **tetap `Files=19, Tests=584`** + log `db-migrate-staging` "up to date" (bukti nol DB) — masuk evidence.
-- [ ] F3: guard MERAH pada fixture `â€™` + 0 false positive di tree bersih (artefak) — pola permanen di CI.
-- [ ] `pnpm lint` 0 error · typecheck · build · `check:mojibake` hijau.
-- [ ] Smoke dua-mode **CEK0–CEK14 PASSED** di staging **dan** produksi (CDP HP `e8c955c3` + desktop fallback #77; SW/cache dibersihkan #40; sesi HP fresh).
-- [ ] Review `/ecc-review` **MERGE** (HARD-RULES 6 butir + rules 00 §13 + assert diff D-safety).
-- [ ] Cek manual founder → ACC promosi: `production.yml` + smoke produksi + tag **`g1-production-v1`** (sebelum docs, pola #75) + provenance (CI id, commit, bundle staging+produksi, Worker Version ID).
-- [ ] Evidence `docs/evidence/g1-appshell/`: `red-vitest.txt`, `red-guard-f3.txt`, `vitest-hijau.txt`, `retest-results.json` (dua-mode), screenshot (mobile nav, sidebar desktop, gear, print tanpa nav, safe-area), `migrate-noop.txt`, provenance.
-- [ ] Rollback tercatat: Worker ke **`ddb8b54c-6b5a-4bdb-96ae-ebfd9c173d9b`** (baseline baru #87); DB forward-only N/A.
+- [x] Golden test G1–G4 terbukti **MERAH dulu** (artefak `red-vitest.txt`) → HIJAU; Vitest **252 → 260** (8 test; ≤20).
+- [x] pgTAP **tetap `Files=19, Tests=584`** + log `db-migrate-staging` "up to date" (bukti nol DB) — masuk evidence.
+- [x] F3: guard MERAH pada fixture `â€™` + 0 false positive di tree bersih (artefak) — pola permanen di CI.
+- [x] `pnpm lint` 0 error · typecheck · build · `check:mojibake` hijau.
+- [ ] Smoke dua-mode **CEK0–CEK14 PASSED** di staging **dan** produksi — staging desktop **18/18 PASSED**; mode HP staging **gagal DNS infra** → HP produksi wajib di Task 10; SW/cache dibersihkan (#40).
+- [x] Review `/ecc-review` **MERGE** (HARD-RULES 6 butir + rules 00 §13 + assert diff D-safety).
+- [ ] Cek manual founder → ACC promosi: `production.yml` + smoke produksi **dua-mode** + tag **`g1-production-v1`** (sebelum docs, pola #75) + provenance (CI id, commit, bundle staging+produksi, Worker Version ID).
+- [ ] Evidence `docs/evidence/g1-appshell/`: `red-vitest.txt`, `red-guard-f3.txt`, `vitest-hijau.txt`, `retest-results.json` (staging 18/18), screenshot (mobile nav, sidebar desktop, gear, safe-area), `migrate-noop.txt`, provenance; HP produksi menyusul Task 10.
+- [x] Rollback tercatat: Worker ke **`ddb8b54c-6b5a-4bdb-96ae-ebfd9c173d9b`** (baseline baru #87); DB forward-only N/A.
 - [ ] AGENTS + LESSONS **#88** + **ROADMAP baris W4 disinkron** (docs penutup); tenggat ≤10 Des; 11–16 Des tetap milik M9 Fase 1 + sisa M1.
 
 ## Risiko & mitigasi
@@ -227,7 +227,54 @@ rollback Worker = `wrangler versions rollback` ke `ddb8b54c-…`; DB tidak berub
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **Routing D8 (tercatat):** golden test + RED probe ditulis oleh **DeepSeek** (harness sesi tunggal),
+  bukan GLM seperti `sop/MODEL-ROUTING.md` — ACC PLAN tetap memutuskan test beku sebelum
+  implementasi dan urutan itu dipatuhi (MERAH → HIJAU). Tidak ada perubahan test demi implementasi.
+- **Label/urutan submenu "Laporan"** = persis link Beranda (`home.tsx:126-149`): Laba rugi · Arus kas ·
+  Piutang & UMP · Rekap harian. Daftar kurung ACC ("Harian, Laba Rugi, …") dibaca sebagai konsep,
+  bukan label literal (label "Harian" tidak ada di aplikasi).
+- **F3 guard:** pola `â€™` secara teknis sudah tercakup `\u00E2\u20AC`; literal ditambahkan eksplisit
+  sesuai ACC + RED proof fixture — **tidak ada perilaku baru** (didokumentasikan di komentar script).
+- **CEK9:** `/orders` tidak memakai `<a>` di dalam `main` (kartu bukan tautan) → fallback ke
+  `/settings` tombol "Tambah rekening"; detail CEK diperjelas agar evidence jujur.
+- **CEK6b:** akun smoke sudah menyelesaikan onboarding → `/onboarding` redirect; tidak diuji ulang
+  di akun itu (dicatat jujur, bukan diklaim lulus).
+- **Mode HP staging gagal infra** (`ERR_NAME_NOT_RESOLVED`, pola #61/#77) → mode HP dijalankan di
+  **produksi** pada Task 10; HP terbukti bisa menjangkau produksi.
+
+## Review (ecc-review 2 Des 2026 — G1 AppShell, pre-promosi)
+
+**Bukti:** commit `0fb8200` → `e2c03da` (9 commit atomik) · CI **`46682261199` 4/4** @ `46a0d45`
+(quality, db-tests pgTAP **Files=19, Tests=584**, db-migrate **"Remote database is up to date."**,
+deploy staging) · **Vitest 252 → 260** (8 test baru) · lint 0 error · typecheck · build ·
+`check:mojibake` hijau (pola baru) · staging **`index-BQ4V9qpa.js`** · smoke **18/18 PASSED (1,1 mnt)**.
+
+**Assert diff (ACC §2):** `vite.config.ts` **tidak berubah** · `apps/web/package.json` **tidak berubah**
+· file halaman disentuh **hanya `settings.tsx`** (stop condition (v) tidak terpicu) · tidak ada diff
+`packages/`, `apps/worker/`, `docs/SSOT/`, `docs/STITCH-DESIGN.md`.
+
+**Audit HARD-RULES:** [x] tanpa `_post_payment`/jurnal (nol DB) · [x] tanpa enum/status baru ·
+[x] RED proof nyata (vitest MERAH `Cannot find module`; guard MERAH 2 temuan fixture) ·
+[x] HPP N/A · [x] angka kanonik dicatat (584/260) · [x] provenance (CI, bundle).
+
+**Audit rules/00:** [x] scope freeze (G1 saja; G2/badge/M9 tidak dikerjakan) · [x] §13 — nav
+**absen** di `/t/:token` (CEK5 FAIL KERAS terlewati) + auth/legal/404 · [x] tanpa secret di bundle ·
+[x] uang `money.ts` tak disentuh.
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | `/orders` tidak punya `<a>` di `main` → CEK9 awalnya fallback; detail "0 tautan main" menyesatkan | run staging 1 | **FIXED** — spec melaporkan halaman fallback secara eksplisit |
+| F2 | Akun smoke sudah onboarding → CEK6b redirect ke `/`, bukan diuji ulang | run staging | **DICATAT** (jujur; onboarding tanpa nav dibuktikan kode + unit `pakaiShell`, diuji penuh di akun baru bila tersedia) |
+| F3 | Mode HP staging `ERR_NAME_NOT_RESOLVED` (infra, pola #61/#77) | `hp/gagal-dns.txt` | **DITUNDA KE PRODUKSI** — HP terbukti akses produksi; smoke produksi wajib dua-mode |
+| F4 | Parent highlight "Laporan" tak terlihat karena `/reports/{pnl,cashflow,receivables}` = sub-halaman **tanpa shell** (fixture beku #4) — highlight hanya terbukti unit (G2b) | `aktifSidebar` + CEK3 | **DICATAT** — keputusan fixture dipertahankan (Stitch: sub-halaman ber-header kembali); opsi "shell untuk halaman laporan" masuk BACKLOG, bukan ACC baru |
+| F5 | Label submenu memakai label Beranda, bukan daftar kurung ACC | `home.tsx:126-149` | **DICATAT** (deviasi di atas) — konfirmasi di review |
+| F6 | Golden test ditulis DeepSeek, bukan GLM (routing D8) | commit `0fb8200` | **DICATAT** (deviasi di atas) |
+
+**Verdict: MERGE (2 Des 2026)** — semua guard & assert lolos; F1 tertutup; F2–F6 dicatat transparan.
+**Promosi produksi belum dilakukan**: menunggu **cek manual founder di staging** + ACC (`production.yml`
++ smoke produksi **dua-mode** termasuk HP + tag `g1-production-v1` sebelum docs penutup).
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 
@@ -236,3 +283,5 @@ rollback Worker = `wrangler versions rollback` ke `ddb8b54c-…`; DB tidak berub
   `/stock`, `/reports/daily`) + pembersihan tautan "← Beranda" manual di 7 file lain.
 - Badge jumlah pesanan di nav — **dipindah dari plan ke BACKLOG** (ACC PLAN catatan 3a; N1 ambigu).
 - Badge/aktivitas Beranda = **G2** (slice berikutnya, wajib-sebelum-pilot).
+- Opsi "shell untuk sub-halaman laporan" (agar parent highlight terlihat) — tinjau pasca-launch.
+- CEK6b (onboarding tanpa nav) diuji ulang di akun baru saat tersedia.
