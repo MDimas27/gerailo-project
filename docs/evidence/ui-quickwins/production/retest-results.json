@@ -1,0 +1,41 @@
+{
+  "stamp": "2026-12-01T06:37:20.851Z",
+  "shotDir": "docs/evidence/ui-quickwins/production",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844) + sesi dari HP",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-B91hF5PU.js",
+  "bundle_lama": "index-liqlkr5K.js",
+  "ciRun": "46590230210",
+  "commit": "ebf3bb7",
+  "versionId": "2cc54ca6-3e3a-4803-b231-6720c7bc4bd0",
+  "tag": "ui-quickwins-production-v1",
+  "migrasi": "tidak ada migrasi baru (UI-only)",
+  "catatan": "CEK1–CEK4 = PRODUKSI (SW/cache dibersihkan, sesi fresh dari HP). CEK5 onboarding = verifikasi dev-lokal terpisah (bukan staging/produksi).",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-B91hF5PU.js"
+    },
+    {
+      "nama": "CEK1 beranda",
+      "lulus": true,
+      "detail": "header toko + Keluar; teks tanpa mojibake"
+    },
+    {
+      "nama": "CEK2 orders",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Order baru"
+    },
+    {
+      "nama": "CEK3 products",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Tambah"
+    },
+    {
+      "nama": "CEK4 settings",
+      "lulus": true,
+      "detail": "HeaderToko + kembali ke beranda"
+    }
+  ]
+}

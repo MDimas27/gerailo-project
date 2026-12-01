@@ -327,6 +327,10 @@ G5 dipindahkan ke sesi **M1 sisa** (keputusan di PREP, tanpa gate baru).
 **G1 (+G2 bila muat) = slice tersendiri**, wajib tuntas sebelum pilot 17 Des; smoke HP wajib
 dua mode (LESSONS #74/#77); tidak digabung dengan billing/hardening.
 
+**Status 1 Des 2026:** **G4, G3, G5 selesai produksi** (tag `ui-quickwins-production-v1` → `ebf3bb7`;
+bundle `index-B91hF5PU.js`) — G4 kini dijaga guard CI `check:mojibake`. G7 tetap ditunda;
+G1/G2 berikutnya.
+
 ### 11.4 Catatan di luar UI
 
 `/privasi` & `/syarat` masih placeholder ("Dokumen lengkap akan tayang sebelum

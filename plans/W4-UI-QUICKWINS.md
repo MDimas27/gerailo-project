@@ -1,9 +1,6 @@
 # W4-UI-QUICKWINS — G4 Mojibake + G3 Header Konsisten + G5 Onboarding
 
-> dibuat oleh /ecc-plan pada 1 Des 2026 · status: DRAFT
-> ACC PREP: founder 1 Des 2026 — 4 keputusan terkunci (cakupan G3 4 halaman · tag
-> `ui-quickwins-production-v1` · guard mojibake+BOM di `apps/web/src` · jalur dev-lokal G5)
-> + N1–N3 (lihat bagian "Keputusan founder").
+> dibuat oleh /ecc-plan pada 1 Des 2026 · status: SELESAI — produksi 1 Des 2026 (tag `ui-quickwins-production-v1`)
 
 ## Tujuan sesi
 
@@ -61,8 +58,8 @@ setelah smoke + cek manual founder + review MERGE (rules/03 #4 — putusan found
 | 5 | **Verifikasi lokal + push + CI/staging**: `pnpm lint` (0 error) · `pnpm typecheck` · `pnpm test` (**Vitest 247** — guard bukan test vitest) · `pnpm build` · `check:mojibake` hijau → push → CI 4/4 → staging bundle baru | ops | — | [x] CI 4/4, staging `index-BL_hm6Io.js` |
 | 6 | **Smoke**: (a) staging dua-mode via HP — `CEK1` beranda (header toko + tanpa mojibake), `CEK2` orders header, `CEK3` products header, `CEK4` settings header + Keluar; (b) **dev-lokal** via `adb reverse tcp:5173` + Mailpit + akun seed — `CEK5` onboarding step 3 (progress penuh, Lucide, tanpa gambar Google) **berlabel "verifikasi dev-lokal, bukan staging"**; evidence + `retest-results.json` format README | smoke | `tests/` (bila perlu), `docs/evidence/ui-quickwins/` | [ ] |
 | 7 | **/ecc-review** → verdict (target MERGE); N2: koreksi §11.2 G4 angka (5 baris/3 file) | review/docs | `plans/W4-UI-QUICKWINS.md`, `docs/UI-UX.md` | [ ] |
-| 8 | **Cek manual founder (HP staging)** → ACC → **promosi produksi**: `production.yml` (approval founder) → smoke produksi (CEK1–CEK4) → tag **`ui-quickwins-production-v1`** → provenance (CI id, commit, bundle, Worker Version ID, tag) | ops | — | [ ] |
-| 9 | **Penutup**: AGENTS (status), LESSONS #86, laporan (hasil vs DoD, bukti, deviasi, backlog) | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
+| 8 | **Cek manual founder (HP staging)** → ACC → **promosi produksi**: `production.yml` (approval founder) → smoke produksi (CEK1–CEK4) → tag **`ui-quickwins-production-v1`** → provenance (CI id, commit, bundle, Worker Version ID, tag) | ops | — | [x] 1 Des: cek manual OK · CI `46590230210` · bundle `index-B91hF5PU.js` · Worker `2cc54ca6-3e3a-4803-b231-6720c7bc4bd0` · smoke produksi PASSED 14,3 dtk · tag → `ebf3bb7` |
+| 9 | **Penutup**: AGENTS (status), LESSONS #86, laporan (hasil vs DoD, bukti, deviasi, backlog) | docs | AGENTS.md, LESSONS-LEARNED.md | [x] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)
 
@@ -105,8 +102,8 @@ setelah smoke + cek manual founder + review MERGE (rules/03 #4 — putusan found
 - [x] pgTAP **557** & Vitest **247** tidak berubah; lint 0 error; typecheck + build hijau (CI `46569923143` 4/4).
 - [x] Smoke: CEK1–CEK4 lulus di **staging** (`index-BL_hm6Io.js`, 3× run) ; CEK5 lulus di **dev-lokal** 7/7 dengan label jujur; evidence `docs/evidence/ui-quickwins/` (retest-results.json + 5 screenshot + `cek5-devlocal.json`).
 - [x] Review `/ecc-review` MERGE + N2 (koreksi G4 → 5 baris/3 file) ter-apply.
-- [ ] Cek manual founder OK → promosi produksi via `production.yml` + tag **`ui-quickwins-production-v1`** + smoke produksi CEK1–CEK4 + provenance lengkap (CI run id, commit, bundle `index-*.js`, Worker Version ID, tag). **Menunggu putusan founder (T8).**
-- [ ] Status AGENTS + LESSONS #86 diperbarui; rollback tercatat (`wrangler versions rollback` ke `33c5bc96-…`) — dikerjakan bersama T9 setelah T8.
+- [x] Cek manual founder OK → promosi produksi via `production.yml` + tag **`ui-quickwins-production-v1`** + smoke produksi CEK1–CEK4 + provenance lengkap — CI `46590230210`, commit `ebf3bb7`, bundle `index-B91hF5PU.js`, Worker `2cc54ca6-3e3a-4803-b231-6720c7bc4bd0`, tag → `ebf3bb7`.
+- [x] Status AGENTS + LESSONS #86 diperbarui; rollback tercatat (`wrangler versions rollback` ke `33c5bc96-…`).
 
 ## Risiko & mitigasi
 
@@ -174,4 +171,6 @@ putusan founder (T8).
 
 - G3-sisa: header konsisten di 8 halaman lain (`customers`, `stock*`, `paste*`, `orders/new`, `orders/:id`, onboarding, admin-parser).
 - Chip "Buka"/notifikasi header (butuh data/status usaha) → bagian G1 AppShell slice.
+- **QRIS seller (opsional)** — ACC founder 1 Des: seller upload QR di Pengaturan, tampil di halaman pembeli `/t/:token` sebagai pelengkap rekening; jadwal **2–4 Des**, sebelum G1. Butuh PREP/PLAN sendiri (migrasi additive + Storage + RLS + smoke).
+- **Logo/avatar toko (opsional)** — permintaan founder 1 Des: upload di Pengaturan, tampil di katalog/link publik; menyusul (butuh Storage + halaman publik), slot belum ditetapkan.
 - —
