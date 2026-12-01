@@ -1,5 +1,6 @@
 import { identitasTokoFormSchema, susunIdentitasToko, type CreateBusinessInput, parseAliasInput, parseRupiah, productFormSchema, type businessTypes, type paymentMethods } from "@gerailo/shared";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { CheckCircle2, RotateCcw, Sparkles } from "lucide-react";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router";
@@ -365,7 +366,7 @@ export function OnboardingPage() {
             <span className="text-primary">Produk pertama</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
-            <div className="h-full w-1/3 rounded-full bg-primary" />
+            <div className="h-full w-2/3 rounded-full bg-primary" />
           </div>
           <h1 className="text-2xl font-semibold text-ink">Tambah produk pertama</h1>
           <p className="text-sm text-muted">
@@ -621,7 +622,7 @@ export function OnboardingPage() {
             <span className="text-success">Smart Paste</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
-            <div className="h-full w-1/3 rounded-full bg-primary" />
+            <div className="h-full w-full rounded-full bg-primary" />
           </div>
           <h1 className="text-2xl font-semibold text-ink">Demo Smart Paste</h1>
           <p className="text-sm text-muted">
@@ -649,13 +650,13 @@ export function OnboardingPage() {
             <button
               className="flex items-center gap-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-lg flex items-center justify-center gap-2 py-2 shadow-sm active:bg-primary transition-all"
             >
-              <span className="material-symbols-outlined">psychology</span>
-              <span>Baca & Ekstraksi</span>
+              <Sparkles aria-hidden="true" className="size-4" />
+              <span>Baca &amp; Ekstraksi</span>
             </button>
             <button
               className="flex items-center gap-2 rounded-lg bg-surface hover:bg-surface-bright text-text-secondary font-label-md text-label-md flex items-center justify-center gap-2 py-2 transition-all"
             >
-              <span className="material-symbols-outlined">refresh</span>
+              <RotateCcw aria-hidden="true" className="size-4" />
               <span>Reset</span>
             </button>
           </div>
@@ -667,9 +668,10 @@ export function OnboardingPage() {
               </h3>
               <div className="space-y-3">
                 <div className="flex items-center gap-3">
-                  <span className="material-symbols-outlined text-status-success">
-                    verified
-                  </span>
+                  <CheckCircle2
+                    aria-hidden="true"
+                    className="size-5 shrink-0 text-success"
+                  />
                   <div>
                     <span className="font-label-md text-label-md text-on-surface">
                       Item teridentifikasi
@@ -682,13 +684,10 @@ export function OnboardingPage() {
 
                 {parsedChat.products.map((p, idx: number) => (
                   <div key={idx} className="bg-surface-bright rounded-xl p-3 flex items-start gap-3">
-                    <div className="w-10 h-10 rounded-lg overflow-hidden shrink-0 bg-surface-container relative">
-                      <img
-                        className="w-full h-full object-cover"
-                        alt={p.nama}
-                        src="https://lh3.googleusercontent.com/aida-public/AB6AXuBf_PKlKOLB3mfPXkCdH-6jwymfKDoKyusHQlk1idIJfqcUUVysUal5Q-DkAa2vjYFRiDrOTqsUwKW33Ov3jFz6KIlD7_EdhQ6VzMsm788wDHN21Zo0CuP3x82p9DNNfTHijw99yVG5JGHpMeY492WVT8QX3_Aw71rqeZkwnmvF9CNZAmCq36zPzvCKov9uqOHpQG-PDA_NwYkz3O-mD9iWnNKbyVDC4seReion6Dc"
-                      />
-                    </div>
+                    <div
+                      aria-hidden="true"
+                      className="w-10 h-10 rounded-lg shrink-0 bg-primary-soft"
+                    />
                     <div className="flex-1 min-w-0">
                       <h4 className="font-label-lg text-label-lg text-on-surface truncate">
                         {p.nama}
