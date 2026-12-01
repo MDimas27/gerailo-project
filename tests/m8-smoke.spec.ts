@@ -259,7 +259,9 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
     timeout: 20_000,
   });
   await expect(page.getByText("Menunggu pelunasan").first()).toBeVisible();
-  await expect(page.getByText("Rp65.000")).toBeVisible();
+  // v3: halaman buyer menampilkan "Sisa Rp65.000" dan nominal di panel yang
+  // sama → dua elemen; cukup salah satu terlihat (bukan duplikasi data).
+  await expect(page.getByText("Rp65.000").first()).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/cek3b-buyer-dp.png` });
   bukti.push({ cek: "CEK3b", hasil: "DP → chip terkonfirmasi + panel sisa 65.000" });
 
@@ -301,7 +303,8 @@ test("M8 smoke penuh: share → status di link sama → rotasi 404", async () =>
   await expect(page.getByText("Dalam pengiriman").first()).toBeVisible({
     timeout: 20_000,
   });
-  await expect(page.getByText("JP999888777")).toBeVisible();
+  // v3: resi muncul di baris kurir dan di tautan lacak → dua elemen.
+  await expect(page.getByText("JP999888777").first()).toBeVisible();
   const teksKirim = await page.textContent("body");
   expect(teksKirim).toContain("0813-****-5678");
   expect(teksKirim).not.toContain("6281312345678");
