@@ -10,6 +10,7 @@
 |---|---|---|---|
 | `GET /api/health` | Cek hidup untuk monitoring | publik | dipakai uptime check |
 | `GET /api/public/order/:token` | Data halaman transaksi pembeli (M8) | publik + rate limit | panggil RPC `get_public_order`; respons hanya kolom aman; token tidak di-log penuh |
+| `GET /api/public/order/:token/qris` | Signed URL QRIS seller (M8, opsional — ACC 1 Des) | publik + rate limit | RPC `get_public_qris` (path hanya bila `aktif`) → Worker `createSignedUrl` 10 menit (service_role hanya di Worker); nonaktif/hapus/token salah = **404 paritas**; `no-store` |
 | `POST /api/public/order/:token/payment-report` | Lapor pembayaran dari buyer (M8 P1) | publik + rate limit ketat | RPC `add_payment_report` → status DILAPORKAN; TIDAK pernah mengubah transaksi |
 | `GET /api/public/catalog/:slug` | Data katalog publik toko (M9) | publik + rate limit | RPC `get_public_catalog`; respons hanya produk aktif+tampil_katalog; slug tidak di-log penuh |
 | `POST /api/public/catalog/:slug/order-lead` | Form pemesanan dari katalog (M9 Fase 2) | publik + rate limit ketat + honeypot | RPC `add_order_lead` → order_leads (BARU); TIDAK pernah membuat order langsung |
@@ -53,6 +54,7 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 | `gagal_kirim(p_order_id)` | DIKIRIM → BATAL; guard owner + status; reversi jurnal T2/T3 (+T4/T5/T6/T7 yang relevan) via `_reverse_journal`, `stock_movements` MASUK pengembalian per item yang punya KELUAR dengan `harga_beli` = snapshot KELUAR asli; T1/UMP tidak direversi (DP tetap liabilitas s/d refund/manual); pemanggilan kedua ditolak | kiriman gagal/retur M4 |
 | `set_shipping(p_order_id, p_kurir, p_resi)` | Perbarui kurir/resi setelah kirim — tanpa jurnal | update resi M8 |
 | `get_public_order(p_token)` | SECURITY DEFINER: hanya kolom aman (masking PII, tanpa HPP); token salah = kosong | halaman publik M8 |
+| `get_public_qris(p_token)` | SECURITY DEFINER: `image_path` HANYA bila QR `aktif`; token salah/QR nonaktif = kosong (0 baris) | halaman publik M8 (QRIS) |
 | `rotate_share_token(p_order_id)` | Token baru → link lama 404 | pencabutan akses M8 |
 | `mark_ready(p_order_id)` | DIKONFIRMASI/DP_DITERIMA → SIAP_DIKIRIM; tanpa jurnal/stok | aksi "siap dikirim" M8 |
 | `add_payment_report(p_token, p_jumlah, p_tanggal?, p_catatan, p_url_bukti?)` | SECURITY DEFINER by token → insert payment_reports (DILAPORKAN); TIDAK menulis payments/jurnal/status | lapor bayar buyer P1 |

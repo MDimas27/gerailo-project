@@ -12,6 +12,7 @@
 | businesses | Profil usaha | id, owner_id (auth.users), nama, jenis, metode_bayar, plan, onboarding_selesai, pdpr_consent_at (izin simpan teks chat) |
 | store_profiles | Identitas toko: halaman pembeli (M8) & katalog publik (M9) | business_id unique, nama_toko, logo_path, kontak, alamat_singkat, slug (unique, katalog), katalog_aktif |
 | bank_accounts | Rekening tampil di instruksi pembayaran (M8) | id, business_id, bank, nomor_rekening, atas_nama, aktif |
+| payment_qris | QRIS opsional seller (M8, ACC 1 Des) | id, business_id unique (FK cascade), image_path (bucket privat `qris-seller`, JPG/PNG ≤1 MB), aktif; RLS owner; baca publik via RPC `get_public_qris` |
 | products | Master produk (+ data katalog publik M9) | id, business_id, nama, harga_jual BIGINT, harga_promo BIGINT?, hpp_rata_rata BIGINT (default 0), foto_paths text[] (max 3), deskripsi_singkat, kategori, tampil_katalog (default false), stok_min, aktif |
 | product_aliases | Alias nama untuk parser M3 (unik case-insensitive per usaha) | id, business_id, product_id, alias |
 | product_variants | Varian teks sederhana | id, business_id, product_id, nama, selisih_harga BIGINT, aktif |
