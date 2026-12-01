@@ -1,6 +1,6 @@
 # W4-AUDIT-UIUX — Audit UI/UX Global vs Stitch (docs-only)
 
-> dibuat oleh /ecc-plan pada 1 Des 2026 · status: DRAFT
+> dibuat oleh /ecc-plan pada 1 Des 2026 · status: SELESAI (1 Des 2026 — docs-only, tanpa perubahan kode)
 > ACC PREP: founder 1 Des 2026 (scope dibekukan di bagian "Keputusan founder").
 
 ## Tujuan sesi
@@ -217,8 +217,8 @@ semua estimasi kecil dan tidak menyentuh data/RPC.
 | 5 | **Klasifikasi konservatif**: wajib-sebelum-pilot = navigasi global + layar utama seller SAJA; sisanya pasca-launch; gap publik tunduk rules/00 §13/§14 | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
 | 6 | **Estimasi kecil/sedang/besar** per gap (tanpa membuka pekerjaan) | docs | `plans/W4-AUDIT-UIUX.md` | [x] |
 | 7 | **Tulis `docs/UI-UX.md` §11** (gap list final + estimasi + slot quick wins founder; tanpa duplikasi tabel route) | docs | `docs/UI-UX.md` | [x] |
-| 8 | **Verifikasi LESSONS #84**: grep mojibake (`â€|â†`) = 0 + BOM = 0 untuk semua file yang disentuh; commit kecil per task; push; CI docs hijau | ops | — | [ ] |
-| 9 | **Laporan penutup**: hasil vs DoD, bukti, deviasi, daftar quick wins KANDIDAT (bukan terpilih), AGENTS/LESSONS diperbarui | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
+| 8 | **Verifikasi LESSONS #84**: grep mojibake (`â€|â†`) = 0 + BOM = 0 untuk semua file yang disentuh; commit kecil per task; push; CI docs hijau | ops | — | [x] |
+| 9 | **Laporan penutup**: hasil vs DoD, bukti, deviasi, daftar quick wins KANDIDAT (bukan terpilih), AGENTS/LESSONS diperbarui | docs | AGENTS.md, LESSONS-LEARNED.md | [x] |
 
 Urutan beku sesuai keputusan founder: **baca route → cocokkan Stitch → tulis status →
 tulis gap berbukti → klasifikasi → estimasi**; tidak ada task "menyiapkan implementasi".
