@@ -1,7 +1,8 @@
 # W4-G1-APPSHELL — Navigasi global (bottom-nav 5 tujuan + sidebar desktop)
 
-> dibuat oleh /ecc-plan pada 2 Des 2026 · status: DRAFT — menunggu ACC PLAN
-> Gap G1 = satu-satunya gap `wajib-sebelum-pilot` yang tersisa (`docs/UI-UX.md` §11.1; audit #85).
+> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **ACC PLAN (founder, 2 Des 2026) — beku; EXECUTE berjalan**
+> Gap G1 = satu dari **dua** gap `wajib-sebelum-pilot` di `docs/UI-UX.md` §11.1 (G2 Beranda sengaja
+> dipisah ke slice berikutnya; audit #85).
 > ACC PREP founder 1 Des 2026: koreksi binding D1–D8 (semua diadopsi di bawah, tanpa diubah).
 > Slice tunggal UI-only: **tanpa G2, tanpa billing/hardening, tanpa M9, tanpa DB/RPC/jurnal/Worker logic**.
 
@@ -88,6 +89,10 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
    Keuangan=`/reports/daily` · **Laporan = entri ber-submenu (collapse) berisi 4 deep-link**:
    Harian `/reports/daily`, Laba Rugi `/reports/pnl`, Arus Kas `/reports/cashflow`,
    Piutang & UMP `/reports/receivables` — sekaligus menutup jalur antar-laporan di desktop; Pengaturan=`/settings`.
+   **Detail beku (ACC PLAN 2 Des — Opsi A):** default **collapsed**; klik label "Laporan" = **toggle
+   `<button>` + `aria-expanded` + chevron**, bukan navigate; parent highlight saat path match
+   `/reports/{pnl,cashflow,receivables}` (semantik #3) — di `/reports/daily` yang aktif tetap **Keuangan**,
+   tanpa exception; 4 anak urutan & label **persis** 4 link laporan di Beranda.
 3. **Semantik aktif (D1):** mobile — `"/"` exact→Beranda; `startsWith("/orders")`→Pesanan;
    `startsWith("/paste")`→Paste; `startsWith("/products")`→Produk; exact `/reports/daily`→Keuangan;
    path lain = tidak ada yang aktif (idle, bukan salah). Sidebar — daftar di atas + `/stock*`→
@@ -112,6 +117,19 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
    badge jumlah pesanan aktif ala Stitch = **opsional** — hanya bila data sudah ada di halaman
    (TanStack Query cache existing), **tanpa fetch baru** (N1); jika ambigu, skip + catat.
 7. **Ikon:** Lucide saja (keputusan mengikat — tanpa Material Symbols).
+8. **Badge jumlah pesanan di nav: SKIP slice ini** (ACC PLAN catatan 3a) — dipindah ke BACKLOG;
+   N1/cache TanStack ambigu dan tidak ada test penjaganya. Nol dampak test.
+
+### Catatan binding ACC PLAN (founder, 2 Des 2026 — disalin, jangan diubah)
+
+- **3a** Badge pesanan: **SKIP** slice ini, pindah BACKLOG sekarang (jangan biarkan "opsional" hidup).
+- **3b** Grup route mengikuti guard eksisting hari ini, bukan sebaliknya: yang hari ini `RequireAuth`
+  masuk grup (b); yang publik masuk grup (c) — `/onboarding`, `/share`, `/admin/parser` ikut guard
+  masing-masing saat ini. **Nol perubahan auth**; dibuktikan di CEK13.
+- **3c** Bentuk test agar n ≤ 20 realistis: fixture array di-iterate **di dalam satu test case per
+  blok** (bukan `test.each` per path); 4 blok ≈ 4–8 test.
+- **3d** Doc hygiene (Task ⑪, non-blocking): (i) klaim "satu-satunya gap" vs G2 di BACKLOG — diseragamkan
+  (G1 dari dua gap, G2 slice berikutnya); (ii) typo "publih" → "publik".
 
 ## Task berurutan (urutan beku)
 
@@ -195,7 +213,7 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
 | Konversi flat→nested mematahkan route lama | S13 sweep 8 shell + representatif non-shell + deep-link; rute tidak dihapus/berganti path; stop (v) bila >2 file halaman |
 | Nav menutupi CTA terbawah (regresi UX) | padding-bottom konten `pb-24 md:pb-0` + CEK9 eksplisit |
 | Nav ikut tercetak di laporan (M7 print) | `no-print` pada nav & sidebar + CEK8 `emulateMedia` |
-| Nav bocor ke halaman publih/auth (§13) | fixture G3 + smoke negatif S6/S12 = stop & fix |
+| Nav bocor ke halaman publik/auth (§13) | fixture G3 + smoke negatif S6/S12 = stop & fix |
 | Beranda aktif di semua halaman (bug klasik exact-match) | G2 unit assert exact-match + CEK2 |
 | Breakpoint `md` dipakai luas pertama kali | default Tailwind v4 (CSS-first, tanpa config); CEK3 dua viewport |
 | SW/cache HP menyajikan bundle lama → assert palsu | bersihkan SW/cache + CEK0 bundle (#40/#74) |
@@ -216,5 +234,5 @@ rollback Worker = `wrangler versions rollback` ke `ddb8b54c-…`; DB tidak berub
 - Jalur antar-laporan di **mobile** (D2 temuan: tidak ada; desktop ditutup oleh submenu Laporan).
 - G3-sisa: HeaderToko (judul+gear) di halaman shell yang belum punya (`/paste`, `/customers`,
   `/stock`, `/reports/daily`) + pembersihan tautan "← Beranda" manual di 7 file lain.
-- Badge jumlah pesanan di nav (data siap) — bila tidak jadi di slice ini.
+- Badge jumlah pesanan di nav — **dipindah dari plan ke BACKLOG** (ACC PLAN catatan 3a; N1 ambigu).
 - Badge/aktivitas Beranda = **G2** (slice berikutnya, wajib-sebelum-pilot).
