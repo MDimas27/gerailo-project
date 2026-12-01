@@ -145,5 +145,48 @@ gate (pola sama dengan sesi M7/SSoT yang sudah di-ACC).
 
 **Verdict akhir: MERGE (1 Des 2026)** — semua checklist lolos, test hijau, bukti lengkap; siap ACC promosi produksi (`production.yml` + tag `m8-production-v3`) setelah cek manual founder (print native, share sheet, satu-ketukan). F3 (docs UI-UX §8) = backlog.
 
-**Cek manual founder (1 Des 2026): OK** — print native (Simpan PDF), share sheet asli, dan tombol "Saya sudah transfer" → WhatsApp berjalan sesuai. Evidence penutup: `docs/evidence/m8/closing/` (format README: `stamp`, `shotDir`, `results[]`). **Produksi belum dipromosikan — menunggu ACC eksplisit.**
+**Cek manual founder (1 Des 2026): OK** — print native (Simpan PDF), share sheet asli, dan tombol "Saya sudah transfer" → WhatsApp berjalan sesuai. Evidence penutup: `docs/evidence/m8/closing/` (format README: `stamp`, `shotDir`, `results[]`).
+
+## Promosi Produksi v3 (1 Des 2026) — [x]
+
+- **Deploy:** `production.yml` run **`46551476286`** @ `main`/`77204b1` — quality + deploy-production **success** (approval environment founder). DB `supabase db push`: "Remote database is up to date" (tanpa migrasi baru; terakhir `0018`).
+- **Provenance:** Worker `gerailo-production` Version **`33c5bc96-9fa6-488b-892b-dc24ed03b8a3`** · bundle **`index-liqlkr5K.js`** (922.319 byte; hash produksi berbeda dari staging `index-DQ4QnsDW.js` karena env `VITE_*`) · health `{"status":"ok","service":"gerailo-worker"}`.
+- **Assert string kunci bundle live:** `Saya sudah transfer`, `Bagikan update`, `Kirim pesanan`, `Cari nomor pesanan, nama, atau telepon`, `Tahap saat ini` — semua ADA (bukti bundle baru benar tersaji, bukan `index-CWiyMheW.js`).
+- **Smoke produksi (desktop dua-mode; sesi owner diekstrak dari HP `e8c955c3` via raw CDP 9223):** `m8-smoke` **PASSED 16,4 dtk** · `m8-p1` **14,4 dtk** · `m8-t10` **15,9 dtk** · `m8-sisa` **14,8 dtk**. Evidence `docs/evidence/m8/production/v3/` (+ provenance `retest-results.json` format README).
+- **Dua kegagalan awal (bukan bug produk):** (a) `getByRole("button", { name: "Aktifkan" })` cocok substring "Nonaktifkan" → spec melewati klik (fix spec `exact: true`); (b) stok produk smoke habis akibat 5× pengiriman → `STOK_TIDAK_CUKUP` (fix data: MASUK 20).
+- **Bersih-bersih:** order uji pra-kirim `ORD-20261201-001/005/006/007/008` → BATAL (`cancel_order`); yang sudah lewat proses (`002`/`010` DIKIRIM, `003` SELESAI) dipertahankan sebagai data smoke (ACC founder). Identitas toko & rekening dikembalikan; stok smoke ditop-up.
+- **Tag:** **`m8-production-v3` → `77204b1`** dibuat & di-push **sebelum** commit docs penutup (pola #75/#71). Rollback target: Worker `397c1279-77b2-464b-b874-c7e45f227f47` (DB forward-only).
+
+## Review (ecc-review 1 Des 2026 — promosi produksi M8 v3)
+
+**Bukti:** 2 commit sesi (`54f3cb5` spec smoke fix · `f6506b9` docs/evidence; 1 task 1 commit) · tag `m8-production-v3` → `77204b1` · CI produksi `46551476286` 4/4 · CI penutup `46555434618` **success** @ `f6506b9` (4/4: db-tests, quality, db-migrate-staging, deploy-staging) · pgTAP **557** (CI db-tests, tetap — tanpa DB) · Vitest **247** (CI quality `pnpm test`) · lint **0 error** (1 warning lama) · typecheck + build hijau (CI quality) · bundle produksi `index-liqlkr5K.js`, Worker `33c5bc96-9fa6-488b-892b-dc24ed03b8a3`, health OK.
+
+**Audit HARD-RULES:**
+
+- [x] **Core posting tunggal** — tanpa RPC/logika uang baru; data uji hanya lewat RPC yang ada (`cancel_order`, `record_stock_move`, `create_manual_order`, `record_payment`, `confirm_order`, `mark_ready`, `ship_order`, `receive_order`, `rotate_share_token`).
+- [x] **Tanpa enum/status baru** — hanya perbaikan teks aksi Playwright; enum DB tak tersentuh.
+- [x] **Guard + bukti MERAH** — tanpa guard baru sesi ini; kegagalan smoke terbukti & tercatat (STOK_TIDAK_CUKUP; strict-mode) dengan fix + re-run hijau.
+- [x] **HPP snapshot** — `record_stock_move` MASUK pakai `p_unit_price` eksplisit (bukan harga produk terkini); produk uji saja.
+- [x] **Angka pgTAP kanonik** — **557** dipertahankan (CI `46555434618` db-tests hijau); selisih = 0.
+- [x] **Provenance deploy** — CI run id, commit, bundle, Worker Version ID, tag: lengkap di `docs/evidence/m8/production/v3/retest-results.json` + AGENTS + LESSONS #83 + plan.
+
+**Audit rules/00 + domain:**
+
+- [x] Jurnal immutable — tidak ada UPDATE/DELETE `journal_*`; uang tetap hanya `record_payment` (dibuktikan test negatif P1: payments 0 / jurnal 0).
+- [x] RLS/business_id — semua query REST filter `business_id`; identitas toko & rekening dikembalikan (state akhir diverifikasi REST).
+- [x] Uang BIGINT — tanpa perubahan money path; tanpa `Number()` baru.
+- [x] Secret — CI quality guard (grep bundle) hijau; tanpa env baru.
+- [x] Scope — promosi + docs + fix spec smoke; tanpa fitur baru.
+- [x] rules/03 — deploy hanya via CI; tag sebelum docs; produksi dari `main`.
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | **Korupsi encoding di-introduksi sendiri** oleh agent: roundtrip PowerShell (`Get-Content`/`Set-Content`) menulis BOM + mojibake ke `tests/m8-t10-smoke.spec.ts` (14 baris) dan `plans/W4-M8-SISA.md` (55 baris) — CI tetap hijau (BOM tidak mengubah logika), tapi konten rusak | diff `54f3cb5`/`f6506b9` vs `77204b1` | **✓ FIXED**: restore dari `77204b1` → re-apply 3 perubahan `exact: true` + bagian Promosi via edit UTF-8-safe; mojibake 0, BOM 0, diff minimal; `m8-t10` re-run **PASSED 16,0 dtk** |
+| F2 | Teks `catatan` di `retest-results.json` spec (`p1`/`sisa`) dan kunci `"staging"` di JSON smoke menyebut "staging" padahal run ini produksi — salah label lokasi, bukan salah data | `docs/evidence/m8/production/v3/*` | Minor (cosmetic, evidence tetap dilengkapi provenance `lingkungan` di file utama) → BACKLOG ketika spec berikutnya disentuh |
+| F3 | Sesi ini mengubah data produksi (cancel 5 order uji pra-kirim, top-up stok produk uji +20) — dilakukan via RPC, di-ACC founder, tercatat di evidence + plan | `retest-results.json` CEK-BERSIH | Terdokumentasi (bukan pelanggaran) |
+
+**Verdict akhir: MERGE (1 Des 2026)** — F1 tertutup dengan restore + re-bukti; F2 minor backlog; tidak ada revert.
+
 
