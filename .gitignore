@@ -15,3 +15,4 @@ supabase/.temp
 !.opencode/command/
 !.opencode/command/**
 .DS_Store
+.opencode
