@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { LogOut } from "lucide-react";
+import { LogOut, Settings } from "lucide-react";
 import { Link } from "react-router";
 
 import { useBusinesses } from "@/hooks/use-businesses";
@@ -48,6 +48,13 @@ export function HeaderToko({
           >
             {inisial}
           </span>
+          <Link
+            aria-label="Pengaturan"
+            className="flex size-9 shrink-0 items-center justify-center rounded-control border border-border bg-surface text-ink"
+            to="/settings"
+          >
+            <Settings aria-hidden="true" className="size-4" />
+          </Link>
           <button
             className="flex min-h-9 shrink-0 items-center gap-1 rounded-control border border-border bg-surface px-2 text-xs font-semibold text-ink"
             onClick={() => {

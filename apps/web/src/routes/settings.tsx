@@ -2,7 +2,6 @@
 // bank_accounts via RLS owner. Halaman pembeli /t/:token membaca data ini.
 // BUKAN pengaturan profil usaha (businesses) — backlog M1 tetap terpisah.
 import { useState } from "react";
-import { Link } from "react-router";
 
 import {
   identitasTokoFormSchema,
@@ -61,12 +60,6 @@ export function SettingsPage() {
         </>
       )}
 
-      <Link
-        className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink"
-        to="/"
-      >
-        Kembali ke beranda
-      </Link>
     </main>
   );
 }
