@@ -1,0 +1,45 @@
+{
+  "stamp": "2026-12-01T05:00:17.475Z",
+  "shotDir": "docs/evidence/ui-quickwins",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844) + sesi dari HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-BL_hm6Io.js",
+  "catatan": "CEK1–CEK4 = staging. CEK5 onboarding = verifikasi dev-lokal terpisah (bukan staging).",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-BL_hm6Io.js"
+    },
+    {
+      "nama": "CEK1 beranda",
+      "lulus": true,
+      "detail": "header toko + Keluar; teks tanpa mojibake"
+    },
+    {
+      "nama": "CEK2 orders",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Order baru"
+    },
+    {
+      "nama": "CEK3 products",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Tambah"
+    },
+    {
+      "nama": "CEK4 settings",
+      "lulus": true,
+      "detail": "HeaderToko + kembali ke beranda"
+    },
+    {
+      "nama": "CEK5 onboarding langkah 3",
+      "lulus": true,
+      "detail": "VERIFIKASI DEV-LOKAL, BUKAN STAGING — Supabase lokal :54321 + Mailpit :54324 + dev server :5173. 7/7: kode OTP, sesi, progress 2/3 -> penuh, 0 ikon Material, 0 gambar Google, 3 svg Lucide; screenshot CEK5-onboarding-step3.png"
+    }
+  ],
+  "dev_lokal": {
+    "label": "verifikasi dev-lokal, bukan staging",
+    "dasar": "onboarding.tsx:232-237 redirect bila usaha sudah ada; akun staging tidak bisa membuka /onboarding, dan membuat usaha uji di staging meninggalkan COA/jurnal yang tidak bisa dihapus bersih",
+    "detail_file": "docs/evidence/ui-quickwins/cek5-devlocal.json"
+  }
+}

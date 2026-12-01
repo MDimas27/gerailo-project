@@ -1,0 +1,44 @@
+{
+  "label": "VERIFIKASI DEV-LOKAL, BUKAN STAGING",
+  "lingkungan": "http://localhost:5173",
+  "supabase": "http://127.0.0.1:54321 (lokal, Docker) + Mailpit :54324",
+  "emailUji": "cek5-ui-1796102871685@gerailo.local",
+  "tanggal": "2026-12-01T05:27:57.059Z",
+  "results": [
+    {
+      "nama": "CEK5a kirim kode",
+      "lulus": true,
+      "detail": "email uji cek5-ui-1796102871685@gerailo.local (dev-lokal)"
+    },
+    {
+      "nama": "CEK5b sesi lokal",
+      "lulus": true,
+      "detail": "register -> kode OTP Mailpit -> /onboarding"
+    },
+    {
+      "nama": "CEK5c progres langkah 2",
+      "lulus": true,
+      "detail": "h-full w-2/3 rounded-full bg-primary"
+    },
+    {
+      "nama": "CEK5d progres langkah 3 penuh",
+      "lulus": true,
+      "detail": "h-full w-full rounded-full bg-primary"
+    },
+    {
+      "nama": "CEK5e ikon Lucide",
+      "lulus": true,
+      "detail": "0 ikon Material tersisa"
+    },
+    {
+      "nama": "CEK5f tanpa gambar Google",
+      "lulus": true,
+      "detail": "0 gambar eksternal"
+    },
+    {
+      "nama": "CEK5g ikon svg hadir",
+      "lulus": true,
+      "detail": "3 svg"
+    }
+  ]
+}
