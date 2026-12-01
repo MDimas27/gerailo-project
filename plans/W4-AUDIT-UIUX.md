@@ -270,17 +270,17 @@ tulis gap berbukti → klasifikasi → estimasi**; tidak ada task "menyiapkan im
 
 ## Definition of Done
 
-- [ ] Inventaris 29/29 entri route berstatus + bukti file:baris (A12).
-- [ ] Setiap klaim `parsel` dibuktikan dengan file yang DIBUKA (bukan grep).
-- [ ] `docs/UI-UX.md` §11 tersimpan: gap berklasifikasi + estimasi + slot quick wins.
-- [ ] Klasifikasi konservatif: ≤ (navigasi + layar utama seller) masuk wajib-sebelum-pilot.
-- [ ] Tanpa perubahan kode: `git diff` hanya plans/ + docs/ + AGENTS/LESSONS.
-- [ ] Verifikasi LESSONS #84 (grep mojibake 0 + BOM 0) dicantumkan di laporan.
-- [ ] Commit kecil per task (`Docs:`/`Plan:`), CI docs hijau; provenance = CI run id.
-- [ ] Review `/ecc-review` MERGE.
-- [ ] Laporan menyajikan daftar quick wins KANDIDAT (pemilihan = founder, di luar sesi).
-- [ ] Angka kanonik tidak berubah: pgTAP 557 · Vitest 247.
-- [ ] Status AGENTS + LESSONS diperbarui.
+- [x] Inventaris 29/29 entri route berstatus + bukti file:baris (A12).
+- [x] Setiap klaim `parsel` dibuktikan dengan file yang DIBUKA (bukan grep).
+- [x] `docs/UI-UX.md` §11 tersimpan: gap berklasifikasi + estimasi + slot quick wins.
+- [x] Klasifikasi konservatif: ≤ (navigasi + layar utama seller) masuk wajib-sebelum-pilot.
+- [x] Tanpa perubahan kode: `git diff` hanya plans/ + docs/ + AGENTS/LESSONS (A13).
+- [x] Verifikasi LESSONS #84: mojibake 0 (kecuali baris dokumentasi guard) + BOM 0 (A15).
+- [x] Commit kecil per task (`Docs:`/`Plan:`); CI `46560966648` hijau @ `fee4cc0` (provenance).
+- [ ] Review `/ecc-review` MERGE — menunggu permintaan founder (sesi eksekusi ditutup dengan laporan).
+- [x] Laporan menyajikan daftar quick wins KANDIDAT (pemilihan = founder, di luar sesi).
+- [x] Angka kanonik tidak berubah: pgTAP 557 · Vitest 247 (tanpa diff kode).
+- [x] Status AGENTS + LESSONS diperbarui (#85).
 
 ## Risiko & mitigasi
 
