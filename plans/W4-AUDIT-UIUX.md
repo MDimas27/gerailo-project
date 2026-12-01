@@ -186,7 +186,7 @@ pelacakan_pesanan_pembeli · katalog_produk_publik.
 
 | ID | Gap | Bukti | Klasifikasi (Task 5) | Estimasi (Task 6) |
 |---|---|---|---|---|
-| G1 | **Navigasi global belum ada**: tidak ada AppShell/bottom-nav 5 tujuan/sidebar desktop; tiap halaman punya tautan "← Beranda" manual | grep `Sidebar\|AppShell\|BottomNav\|md:hidden` = 0; `home.tsx:121-207`; 7/10 layar Stitch memakai `<nav fixed bottom-0>` | **wajib-sebelum-pilot** | sedang |
+| G1 | **Navigasi global belum ada**: tidak ada AppShell/bottom-nav 5 tujuan/sidebar desktop; tiap halaman punya tautan "← Beranda" manual (8 file) | grep `Sidebar\|AppShell\|BottomNav\|md:hidden` = 0; `home.tsx:121-207`; **6/10** layar Stitch memakai nav bawah 5 tujuan (`<nav fixed bottom-0>` + `data-path`), 3 layar sisanya sub-halaman ber-header kembali, 9/10 punya elemen `fixed bottom-0` (sebagian bar aksi, bukan nav) | **wajib-sebelum-pilot** | sedang |
 | G2 | **Beranda seller** belum mengikuti `beranda_operasional`: tanpa hero sapaan, tanpa "Perlu Ditangani", tanpa aktivitas; berisi checklist onboarding | `home.tsx:87-213` vs `beranda_operasional/code.html:20` (h1 sapaan) | **wajib-sebelum-pilot** | sedang |
 | G3 | Header layar tidak konsisten dengan Stitch (nama toko + chip "Buka" + notifikasi + avatar) | `home.tsx:89-109` (label "Beranda" + tombol "Keluar"); `orders.tsx:146-163`; Stitch header (`beranda_operasional/code.html:9`) | pasca-launch | kecil |
 | G4 | Mojibake tampil ke pengguna: `Â·` (pemisah) dan `â†’` (panah) | `home.tsx:96`, `home.tsx:122` | pasca-launch | kecil |
@@ -277,7 +277,7 @@ tulis gap berbukti → klasifikasi → estimasi**; tidak ada task "menyiapkan im
 - [x] Tanpa perubahan kode: `git diff` hanya plans/ + docs/ + AGENTS/LESSONS (A13).
 - [x] Verifikasi LESSONS #84: mojibake 0 (kecuali baris dokumentasi guard) + BOM 0 (A15).
 - [x] Commit kecil per task (`Docs:`/`Plan:`); CI `46560966648` hijau @ `fee4cc0` (provenance).
-- [ ] Review `/ecc-review` MERGE — menunggu permintaan founder (sesi eksekusi ditutup dengan laporan).
+- [x] Review `/ecc-review` **MERGE** (1 Des 2026) — F1 (klaim 6/10 vs 7/10) diperbaiki; lihat bagian Review.
 - [x] Laporan menyajikan daftar quick wins KANDIDAT (pemilihan = founder, di luar sesi).
 - [x] Angka kanonik tidak berubah: pgTAP 557 · Vitest 247 (tanpa diff kode).
 - [x] Status AGENTS + LESSONS diperbarui (#85).
@@ -302,4 +302,26 @@ tulis gap berbukti → klasifikasi → estimasi**; tidak ada task "menyiapkan im
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 
-- —
+- Foto kartu produk (G7) — ditunda founder pasca-launch.
+
+## Review (ecc-review 1 Des 2026 — audit UI/UX, docs-only)
+
+**Bukti:** diff sesi `dbc85be..HEAD` = **4 file** (`plans/W4-AUDIT-UIUX.md`, `docs/UI-UX.md`, `AGENTS.md`, `LESSONS-LEARNED.md`); `git diff --name-only` **tidak menyentuh** `apps/`, `packages/`, `docs/SSOT/`, `docs/STITCH-DESIGN.md`; CI `46560966648` @ `fee4cc0` + `46561360594` @ `33c30d5` hijau; kanonik tidak berubah (pgTAP 557 / Vitest 247).
+
+**(a) Spot-check binding 3 (peta file→path):** `main.tsx` berisi **29** baris `path:`; `routes/*.tsx` = **24 file**; tabel peta = 24 baris file + 1 baris `main.tsx (bukan routes/)`; 4 file multi-path (auth 2, paste 2, product-form 2, legal 2) → 24 + 4 = 28 path + wildcard = **29 entri**. ✓
+
+**(b) Verifikasi klaim G1–G2:** grep `Sidebar|AppShell|BottomNav|md:hidden` = **0** (ulang, benar); tautan "← Beranda"/"Kembali ke beranda" manual = **8 file** (`admin-parser:23`, `customers:84`, `legal:33`, `orders:149`, `paste-confirm:257`, `products:113`, `settings:63`, `stock:202`); G2: `home.tsx` tanpa hero sapaan/"Perlu Ditangani"/aktivitas, ada checklist `home.tsx:196` + mojibake `:96,122`. Distribusi status 29 entri: `parsel` 15 · `di luar referensi Stitch` 12 · `status-saja` 1 · `n-a` 1 · **`sesuai` 0** ✓ (klaim "0 halaman sesuai penuh" benar).
+
+**(c) Kepatuhan STITCH-DESIGN/SSoT:** tidak ada diff di keduanya; §11 tidak membalik divergensi mengikat (angka stok/rating/keranjang/timeline 9 langkah); M9 tetap penanda posisi.
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | Klaim "**7/10** layar Stitch memakai bottom-nav" **salah** — sebenarnya **6/10** (beranda, kelola_pesanan, smart_paste, keuangan, produk_stok, catat_uang_keluar); 3 layar sisanya sub-halaman ber-header kembali; 9/10 hanya punya elemen `fixed bottom-0` (sebagian bar aksi) | hitung `data-path` per `code.html` | **FIXED** — dikoreksi di plan G1, `docs/UI-UX.md` §11 G1, dan LESSONS #85 (catatan koreksi review) |
+| F2 | Peta file→path baru *implisit* di laporan penutup (binding 3 minta eksplisit) | tabel peta plan | Terverifikasi ✓ (a); tidak perlu ubah |
+| F3 | Klasifikasi wajib-sebelum-pilot memuat tepat 2 gap (G1, G2) | tabel gap | Sesuai ACC ✓ |
+| F4 | Pekan ini quick wins belum dipilih di artefak | §11.3 slot kosong | Sesuai kontrak (keputusan founder; ACC: G4+G3+G5, G7 ditunda) |
+
+**Verdict: FIX (docs, non-kode) → MERGE (1 Des 2026)** — F1 diperbaiki; tidak ada pelanggaran scope/keputusan; §11 siap jadi fondasi slice G1.
+

@@ -301,7 +301,7 @@ sisanya `di luar referensi Stitch` (auth, form antara, legal, 404).
 
 | ID | Gap | Estimasi |
 |---|---|---|
-| G1 | **Navigasi global belum ada**: tidak ada AppShell, bottom-nav 5 tujuan (Beranda · Pesanan · Paste · Produk · Keuangan), maupun sidebar desktop; tiap halaman memakai tautan "← Beranda" manual. 7/10 layar Stitch memakai `<nav fixed bottom-0>`, kit tidak punya satu pun. | sedang |
+| G1 | **Navigasi global belum ada**: tidak ada AppShell, bottom-nav 5 tujuan (Beranda · Pesanan · Paste · Produk · Keuangan), maupun sidebar desktop; tiap halaman memakai tautan "← Beranda" manual (8 file). **6/10** layar Stitch memakai nav bawah 5 tujuan; 3 layar sisanya sub-halaman ber-header kembali; kit tidak punya satu pun (grep = 0). | sedang |
 | G2 | **Beranda seller** belum mengikuti `beranda_operasional`: tanpa hero sapaan, tanpa "Perlu Ditangani", tanpa aktivitas terkini; isinya ringkasan angka + checklist onboarding. | sedang |
 
 ### 11.2 Pasca-launch (penyempurnaan realisasi Stitch)
