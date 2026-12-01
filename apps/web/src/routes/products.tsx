@@ -7,6 +7,7 @@ import { formatRupiah } from "@gerailo/shared";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { HeaderToko } from "@/components/header-toko";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useProducts, type ProductListItem } from "@/hooks/use-products";
 
@@ -107,27 +108,25 @@ export function ProductsPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <Link className="text-xs font-semibold text-primary" to="/">
-            ← Beranda
-          </Link>
-          <h1 className="text-2xl font-semibold text-ink">
-            Katalog &amp; Stok Produk
-          </h1>
-          <p className="text-sm text-muted">Pantau persediaan &amp; update stok jualan</p>
-          <Link className="text-xs font-semibold text-primary" to="/stock">
-            Catat stok &amp; HPP →
-          </Link>
-        </div>
-        <Link
-          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
-          to="/products/new"
-        >
-          <Plus aria-hidden="true" className="size-4" />
-          Tambah
-        </Link>
-      </div>
+      <HeaderToko
+        judul="Katalog & Stok Produk"
+        deskripsi="Pantau persediaan & update stok jualan"
+        kembali={{ to: "/", label: "← Beranda" }}
+        aksi={
+          <>
+            <Link className="text-xs font-semibold text-primary" to="/stock">
+              Catat stok &amp; HPP →
+            </Link>
+            <Link
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
+              to="/products/new"
+            >
+              <Plus aria-hidden="true" className="size-4" />
+              Tambah
+            </Link>
+          </>
+        }
+      />
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Card className="p-3">

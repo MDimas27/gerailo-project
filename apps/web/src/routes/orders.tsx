@@ -6,6 +6,7 @@ import { formatRupiah, moneySubtract, tahapanBuyer } from "@gerailo/shared";
 
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
+import { HeaderToko } from "@/components/header-toko";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useOrders, type OrderRecord } from "@/hooks/use-orders";
 import {
@@ -143,24 +144,20 @@ export function OrdersPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <Link className="text-xs font-semibold text-primary" to="/">
-            ← Beranda
+      <HeaderToko
+        judul="Pesanan"
+        deskripsi="Kerjakan pesanan satu per satu, dari baru sampai selesai"
+        kembali={{ to: "/", label: "← Beranda" }}
+        aksi={
+          <Link
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
+            to="/orders/new"
+          >
+            <Plus aria-hidden="true" className="size-4" />
+            Order baru
           </Link>
-          <h1 className="text-2xl font-semibold text-ink">Pesanan</h1>
-          <p className="text-sm text-muted">
-            Kerjakan pesanan satu per satu, dari baru sampai selesai
-          </p>
-        </div>
-        <Link
-          className="inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
-          to="/orders/new"
-        >
-          <Plus aria-hidden="true" className="size-4" />
-          Order baru
-        </Link>
-      </div>
+        }
+      />
 
       <label className="relative block">
         <Search

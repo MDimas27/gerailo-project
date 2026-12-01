@@ -11,6 +11,7 @@ import {
 
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { HeaderToko } from "@/components/header-toko";
 import {
   useSimpanProfilToko,
   useTambahRekening,
@@ -28,16 +29,11 @@ export function SettingsPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
-      <header className="flex flex-col gap-1">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-          Pengaturan
-        </p>
-        <h1 className="text-2xl font-semibold text-ink">Identitas toko</h1>
-        <p className="text-sm text-muted">
-          Dipakai di halaman transaksi pembeli (nama toko, kontak, dan
-          rekening instruksi pembayaran). Bisa diubah kapan saja.
-        </p>
-      </header>
+      <HeaderToko
+        judul="Identitas toko"
+        deskripsi="Dipakai di halaman transaksi pembeli (nama toko, kontak, dan rekening instruksi pembayaran). Bisa diubah kapan saja."
+        kembali={{ to: "/", label: "← Beranda" }}
+      />
 
       {profil.isPending ? (
         <p className="text-sm text-muted">Memuat pengaturan…</p>

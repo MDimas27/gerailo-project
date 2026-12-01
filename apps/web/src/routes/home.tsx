@@ -10,7 +10,8 @@ import {
 } from "@/hooks/use-reports";
 import { useBusinesses } from "@/hooks/use-businesses";
 import { dashboardLaporan } from "@gerailo/shared";
-import { useAuth } from "@/lib/auth";
+
+import { HeaderToko } from "@/components/header-toko";
 
 const jenisLabel: Record<string, string> = {
   makanan: "Makanan / minuman",
@@ -27,7 +28,6 @@ const metodeLabel: Record<string, string> = {
 };
 
 export function HomePage() {
-  const { signOut } = useAuth();
   const businesses = useBusinesses();
   const business = businesses.data?.[0];
   const bulan = bulanBerjalan();
@@ -86,27 +86,12 @@ export function HomePage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
-      <header className="flex items-start justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-            Beranda
-          </p>
-          <h1 className="text-2xl font-semibold text-ink">{business.nama}</h1>
-          <p className="text-sm text-muted">
-            {jenisLabel[business.jenis] ?? business.jenis} ·{" "}
-            {metodeLabel[business.metode_bayar] ?? business.metode_bayar}
-          </p>
-        </div>
-        <button
-          type="button"
-          className="min-h-11 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
-          onClick={() => {
-            void signOut();
-          }}
-        >
-          Keluar
-        </button>
-      </header>
+      <HeaderToko
+        judul="Beranda"
+        deskripsi={`${jenisLabel[business.jenis] ?? business.jenis} · ${
+          metodeLabel[business.metode_bayar] ?? business.metode_bayar
+        }`}
+      />
 
       <section className="rounded-card border border-border bg-surface p-5">
         <div className="flex items-start justify-between gap-2">
