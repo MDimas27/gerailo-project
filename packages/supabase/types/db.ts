@@ -381,6 +381,26 @@ isOneToOne: false
       referencedColumns: ["order_id","business_id"]
     }
                   ]
+                },"payment_qris": {
+                  Row: {
+                    "aktif": boolean,"business_id": string,"created_at": string,"id": string,"image_path": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "aktif"?: boolean,"business_id": string,"created_at"?: string,"id"?: string,"image_path": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "aktif"?: boolean,"business_id"?: string,"created_at"?: string,"id"?: string,"image_path"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "payment_qris_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: true
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"payment_reports": {
                   Row: {
                     "business_id": string,"catatan": string,"created_at": string,"id": string,"jumlah": number,"order_id": string,"status": string,"tanggal": string,"updated_at": string,"url_bukti": string | null
@@ -707,6 +727,11 @@ isOneToOne: false
                            },
 "get_public_order":
 { Args: { "p_token": string }; Returns: Json
+                           },
+"get_public_qris":
+{ Args: { "p_token": string }; Returns: {
+              "image_path": string
+            }[]
                            },
 "hapus_customer":
 { Args: { "p_customer_id": string }; Returns: undefined

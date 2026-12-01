@@ -1,0 +1,25 @@
+BEGIN
+CREATE TABLE
+ALTER TABLE
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+CREATE POLICY
+GRANT
+CREATE FUNCTION
+REVOKE
+GRANT
+INSERT 0 1
+psql:packages/supabase/migrations/0019_qris_seller.sql:97: NOTICE:  policy "qris_seller_insert_own" for relation "storage.objects" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+psql:packages/supabase/migrations/0019_qris_seller.sql:112: NOTICE:  policy "qris_seller_select_own" for relation "storage.objects" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+psql:packages/supabase/migrations/0019_qris_seller.sql:127: NOTICE:  policy "qris_seller_update_own" for relation "storage.objects" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+psql:packages/supabase/migrations/0019_qris_seller.sql:151: NOTICE:  policy "qris_seller_delete_own" for relation "storage.objects" does not exist, skipping
+DROP POLICY
+CREATE POLICY
+COMMIT
