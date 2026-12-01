@@ -1,0 +1,75 @@
+{
+  "stamp": "2026-12-01T11:47:35.475Z",
+  "shotDir": "docs/evidence/qris",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP, viewport 390x844) + sesi staging dari HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-LtB1MYzT.js",
+  "catatan": "CEK5 menyertakan probe anon Storage & REST (N1) dan lintas usaha; G7 memastikan uang/jurnal tidak tersentuh.",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-LtB1MYzT.js"
+    },
+    {
+      "nama": "CEK1 upload QRIS",
+      "lulus": true,
+      "detail": "tersimpan + pratinjau tampil di Pengaturan"
+    },
+    {
+      "nama": "CEK5a storage anon",
+      "lulus": true,
+      "detail": "status 400 (bukan 200)"
+    },
+    {
+      "nama": "CEK5b tabel anon",
+      "lulus": true,
+      "detail": "status 401"
+    },
+    {
+      "nama": "CEK5c lintas usaha",
+      "lulus": true,
+      "detail": "0 baris (RLS owner)"
+    },
+    {
+      "nama": "CEK2 buyer QR + lightbox",
+      "lulus": true,
+      "detail": "QR tampil & bisa diperbesar (objek sama, N2)"
+    },
+    {
+      "nama": "CEK2b reload",
+      "lulus": true,
+      "detail": "URL baru ditandatangani otomatis setelah reload"
+    },
+    {
+      "nama": "CEK1b validasi UI",
+      "lulus": true,
+      "detail": "file non-gambar ditolak sebelum upload"
+    },
+    {
+      "nama": "CEK3 endpoint nonaktif",
+      "lulus": true,
+      "detail": "status 404"
+    },
+    {
+      "nama": "CEK3 buyer tanpa QR",
+      "lulus": true,
+      "detail": "blok QR hilang saat nonaktif"
+    },
+    {
+      "nama": "CEK4 hapus",
+      "lulus": true,
+      "detail": "baris payment_qris 0 (cleanup)"
+    },
+    {
+      "nama": "CEK4 endpoint hapus",
+      "lulus": true,
+      "detail": "status 404"
+    },
+    {
+      "nama": "G7 payments tak berubah",
+      "lulus": true,
+      "detail": "awal 31 → akhir 31"
+    }
+  ]
+}

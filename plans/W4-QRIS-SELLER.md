@@ -115,16 +115,16 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 
 ## Definition of Done
 
-- [ ] pgTAP G1–G4 MERAH dulu (artefak output tersimpan) → HIJAU; migrasi `0019` additive murni.
-- [ ] Vitest G5 MERAH dulu → HIJAU; wiring G6 terbukti via smoke end-to-end.
-- [ ] Angka kanonik baru (N3): pgTAP `Files=19, Tests=<akhir CI>` & Vitest `<247+baru>` + hash bundle staging — dicatat LESSONS dengan provenance.
-- [ ] lint 0 error · typecheck · `check:mojibake` hijau · build hijau.
-- [ ] Smoke HP dua-mode CEK1–CEK5 lulus + evidence `docs/evidence/qris/` (retest-results.json, screenshot, artefak RED, probe curl N1).
-- [ ] Data uji QRIS dihapus di staging (CEK4); tidak ada data QR tertinggal.
-- [ ] Review `/ecc-review` MERGE.
-- [ ] Cek manual founder OK → promosi `production.yml` + tag **`qris-production-v1`** + **smoke produksi CEK1–CEK4 dua-mode + cleanup** + konfirmasi bundle berubah dari `index-B91hF5PU.js` + provenance (CI id, commit, bundle, Worker Version ID, tag); gagal → stop tanpa tag + rollback `2cc54ca6-…`.
+- [x] pgTAP G1–G4 MERAH dulu (artefak tersimpan) → HIJAU; migrasi `0019` additive murni.
+- [x] Vitest G5 MERAH dulu → HIJAU; wiring G6 terbukti via smoke end-to-end.
+- [x] Angka kanonik baru (N3): pgTAP **Files=19, Tests=584** & Vitest **252** + hash staging (`index-Dwoqhz7w.js` → final `index-LtB1MYzT.js`) — dicatat LESSONS dengan provenance.
+- [x] lint 0 error · typecheck · `check:mojibake` hijau · build hijau.
+- [x] Smoke HP dua-mode CEK1–CEK5 lulus (13/13) + evidence `docs/evidence/qris/` (retest-results.json, 5 screenshot, artefak RED, probe curl N1).
+- [x] Data uji QRIS dihapus di staging (CEK4: baris 0 + endpoint 404).
+- [ ] Review `/ecc-review` MERGE → (diisi di bagian Review).
+- [ ] Cek manual founder OK → promosi `production.yml` + tag **`qris-production-v1`** + **smoke produksi CEK1–CEK4 dua-mode + cleanup** + konfirmasi bundle berubah dari `index-B91hF5PU.js` + provenance (CI id, commit, bundle, Worker Version ID, tag); gagal → stop tanpa tag + rollback `2cc54ca6-…`. **Menunggu putusan founder (T11).**
 - [ ] Rollback tercatat: `wrangler versions rollback` ke **`2cc54ca6-…`**; DB forward-only (tabel additive).
-- [ ] Status AGENTS + LESSONS #87 diperbarui.
+- [ ] Status AGENTS + LESSONS #87 diperbarui (bersama T12).
 
 ## Risiko & mitigasi
 
@@ -144,7 +144,42 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **`supabase gen types --local` menggantung** (CLI/Docker) → digenerate via `--db-url 127.0.0.1:54322` (hasil sama; drift check CI tetap).
+- **Prinsip PRASYARAT DEPLOY BARU:** Worker staging & production **wajib** punya secret
+  `SUPABASE_SERVICE_ROLE_KEY` (dipakai signing QRIS; sudah dipasang founder 1 Des di
+  staging + production — terverifikasi `wrangler secret list`). Tanpa itu endpoint 500.
+- **Label tombol QRIS dibuat unik** (`Nonaktifkan QRIS`/`Aktifkan QRIS`/`Hapus QRIS`/`Ganti gambar QRIS`) karena bentrok dengan tombol rekening (`Nonaktifkan`) — ditemukan smoke strict-mode.
+- **Smoke memilih order yang tepat**: instruksi bayar hanya dirender untuk order belum bayar dan **milik business yang sama** dengan QR (`transaction.tsx:329`).
+
+## Review (ecc-review 1 Des 2026 — QRIS seller)
+
+**Bukti:** 10 commit (`d89b977` plan → `cc3a1b8` label) · CI `46634516655` **4/4** @ `2e56a54`
+(pgTAP **Files=19, Tests=584**; quality; migrate; deploy staging) · CI `46639234264` hijau @ `cc3a1b8`
+(label) · Vitest **252** · lint 0 error · typecheck/build hijau · guard OK ·
+staging final **`index-LtB1MYzT.js`** · smoke **13/13 PASSED 32,8 dtk**.
+
+**Audit HARD-RULES:** [x] tanpa duplikasi `_post_payment` (payments tak tersentuh; G7 count 31→31) ·
+[x] tanpa enum/status baru · [x] RED proof nyata (pgTAP 27 MERAH `42P01` + Vitest MERAH module
+missing; artefak tersimpan) · [x] HPP N/A · [x] angka kanonik baru dicatat (584/252) · [x] provenance
+(CI id, commit, bundle).
+
+**Audit rules/00:** [x] jurnal/uang tak tersentuh · [x] RLS `business_id` (owner CRUD, negatif
+lintas usaha 0 baris) · [x] anon & service_role **tanpa grant tabel** (REVOKE eksplisit — LESSONS #74
+terkonfirmasi) · [x] uang `money.ts` (tanpa perubahan) · [x] tanpa secret di bundle · [x] halaman
+publik tetap tanpa PII (#13) · [x] scope additive (tanpa menyentuh 0001–0018).
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | Tombol "Nonaktifkan" ambigu (rekening vs QRIS) — strict-mode smoke gagal | `settings.tsx` sebelum label | **FIXED** — label unik `cc3a1b8` (UX lebih jelas) |
+| F2 | Staging & production Worker **belum punya** `SUPABASE_SERVICE_ROLE_KEY` → endpoint 500 | `wrangler secret list` sebelum; smoke 500 | **FIXED (ops)** — founder memasang di staging+production; jadi prasyarat deploy tercatat |
+| F3 | Spec smoke awalnya memilih order ber-DP & beda usaha (instruksi tak dirender) | run gagal sebelum fix | **FIXED** — spec memilih order belum bayar milik business QR |
+| F4 | Roundtrip PowerShell mengorupsi `settings.tsx` (BOM+mojibake) — **kambuh** LESSONS #84 | guard MERAH; BOM=True | **FIXED** — `git checkout` + edit tool; guard menangkap sebelum commit |
+| F5 | Anon/service_role mendapat SELECT default pada tabel baru | pgTAP G3 merah sebelum REVOKE | **FIXED** — `revoke all ... from anon, service_role` + test |
+
+**Verdict: MERGE (1 Des 2026)** — semua checklist lolos; F1–F5 tertutup; production belum
+disentuh (menunggu T11).
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 
