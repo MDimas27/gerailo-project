@@ -31,6 +31,9 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      - name: Guard mojibake + BOM (apps/web/src)
+        run: pnpm check:mojibake
+
       - name: Test
         run: pnpm test
 

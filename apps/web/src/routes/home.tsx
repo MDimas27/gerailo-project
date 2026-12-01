@@ -93,7 +93,7 @@ export function HomePage() {
           </p>
           <h1 className="text-2xl font-semibold text-ink">{business.nama}</h1>
           <p className="text-sm text-muted">
-            {jenisLabel[business.jenis] ?? business.jenis} Â·{" "}
+            {jenisLabel[business.jenis] ?? business.jenis} ·{" "}
             {metodeLabel[business.metode_bayar] ?? business.metode_bayar}
           </p>
         </div>
@@ -119,7 +119,7 @@ export function HomePage() {
             </p>
           </div>
           <Link className="text-xs font-semibold text-primary no-print" to="/reports/daily">
-            Laporan â†’
+            Laporan →
           </Link>
         </div>
 

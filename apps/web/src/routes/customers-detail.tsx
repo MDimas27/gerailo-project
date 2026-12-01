@@ -135,7 +135,7 @@ export function CustomerDetailPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-5 px-5 py-8">
       <header className="flex flex-col gap-1">
         <Link className="text-xs font-semibold text-primary" to="/customers">
-          â† Pelanggan
+          ← Pelanggan
         </Link>
         <div className="flex items-center gap-2">
           <h1 className="text-2xl font-semibold text-ink">{data.nama}</h1>
@@ -280,7 +280,7 @@ export function CustomerDetailPage() {
                     {order.nomor}
                   </Link>
                   <p className="text-xs text-muted">
-                    {labelStatus(order.status as never)} Â·{" "}
+                    {labelStatus(order.status as never)} ·{" "}
                     {tanggal.format(new Date(order.created_at))}
                   </p>
                 </div>

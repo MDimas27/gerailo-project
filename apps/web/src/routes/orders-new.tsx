@@ -222,7 +222,7 @@ export function OrderNewPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
       <div className="flex flex-col gap-1">
         <Link className="text-xs font-semibold text-primary" to="/orders">
-          â† Daftar pesanan
+          ← Daftar pesanan
         </Link>
         <h1 className="text-2xl font-semibold text-ink">Order manual</h1>
         <p className="text-sm text-muted">
