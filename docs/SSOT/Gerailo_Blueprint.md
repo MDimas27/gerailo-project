@@ -968,7 +968,7 @@ Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak
 
 Blueprint ini berstatus **pra-rilis publik**. Audit awal aplikasi sudah selesai; modul M1–M8 berjalan di produksi dan katalog M9 Fase 1 dijadwalkan sesuai `docs/ROADMAP.md`. Arah eksekusi berikutnya:
 
-1. Selesaikan sisa MVP publik: tiga item kecil M8 (PDF print, resi link-tracking, template update WhatsApp) dan sisa M1 (edit profil/pengaturan usaha).
+1. Selesaikan sisa MVP publik: sisa M1 (edit profil/pengaturan usaha) — tiga item kecil M8 (PDF print, resi link-tracking, template update WhatsApp) sudah selesai produksi 1 Desember 2026 (tag `m8-production-v3`, M8 `[x]`).
 2. Jalankan hardening W4 sesuai `docs/ROADMAP.md` (backup + uji restore, Sentry + halaman status, billing, landing + trial, privasi).
 3. Rilis publik MVP (target 19 Desember 2026) — tanpa menambah atau mengurangi fitur.
 4. Setelah MVP publik berjalan, kerjakan **backlog pengembangan berikutnya** (Bagian 8.2) berdasarkan kebutuhan pengguna tervalidasi.

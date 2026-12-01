@@ -1,0 +1,45 @@
+{
+  "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
+  "staging": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-liqlkr5K.js",
+  "tanggal": "2026-12-01T01:26:34.428Z",
+  "order_uji": {
+    "order_id": "6b8e468a-eb55-4dd5-8ebf-06dd29d72490",
+    "nomor": "ORD-20261201-003"
+  },
+  "catatan": "Order uji sengaja dipertahankan sebagai bukti (SELESAI); data uji = Warung Smoke M8 pada usaha owner HP; identitas toko + rekening di-setup via REST RLS-owner (pola UI Task 5b). Masking PII terverifikasi.",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "https://gerailo-production.mdimas-jobs.workers.dev live, bundle index-liqlkr5K.js"
+    },
+    {
+      "cek": "CEK0b",
+      "hasil": "usaha: Dapur Bu Siti Smoke"
+    },
+    {
+      "cek": "CEK0c",
+      "hasil": "order ORD-20261201-003 dibuat"
+    },
+    {
+      "cek": "CEK1",
+      "hasil": "kartu Halaman pembeli + rotasi tampil"
+    },
+    {
+      "cek": "CEK2",
+      "hasil": "identitas + rekening + salin + masking telepon 0813-****-5678"
+    },
+    {
+      "cek": "CEK3b",
+      "hasil": "DP → chip terkonfirmasi + panel sisa 65.000"
+    },
+    {
+      "cek": "CEK3",
+      "hasil": "4+ tahap di LINK SAMA: menunggu → DP → siap → dikirim (resi tampil)"
+    },
+    {
+      "cek": "CEK4",
+      "hasil": "rotasi → link lama 404 di tab yang sama"
+    }
+  ]
+}

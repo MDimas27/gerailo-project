@@ -1,0 +1,32 @@
+{
+  "stamp": "011200",
+  "shotDir": "docs/evidence/m8/production/v3",
+  "device": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844) + sesi diekstrak dari HP e8c955c3 via raw CDP 9223 (Android-Package com.android.chrome)",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-liqlkr5K.js",
+  "bundle_lama": "index-CWiyMheW.js",
+  "ciRun": "46551476286",
+  "commit": "77204b1",
+  "versionId": "33c5bc96-9fa6-488b-892b-dc24ed03b8a3",
+  "tag": "m8-production-v3",
+  "migrasi": "tidak ada migrasi baru (supabase db push: Remote database is up to date; terakhir 0018)",
+  "angka_kanonik": { "pgtap": "Files=18, Tests=557", "vitest": 247 },
+  "catatan": "Promosi produksi M8 v3 (P1 sisa + review UI + UX daftar pesanan). Smoke dua-mode terhadap produksi: sesi owner diekstrak dari HP (raw CDP), eksekusi di desktop karena page.pdf() tidak didukung via CDP (pola #74). Assert string kunci pada aset live membuktikan bundle baru benar tersaji. Order uji pra-kirim dibatalkan; order yang sudah melewati proses dipertahankan sebagai data smoke.",
+  "results": [
+    { "nama": "CEK-PROVENANCE CI produksi", "lulus": true, "detail": "run 46551476286 (workflow production.yml @ main, commit 77204b1): quality + deploy-production success" },
+    { "nama": "CEK-BUNDLE aset live", "lulus": true, "detail": "HTML / menyajikan /assets/index-liqlkr5K.js (922.319 byte)" },
+    { "nama": "CEK-STRING kunci bundle", "lulus": true, "detail": "memuat 'Saya sudah transfer', 'Bagikan update', 'Kirim pesanan', 'Cari nomor pesanan, nama, atau telepon', 'Tahap saat ini'" },
+    { "nama": "CEK-HEALTH Worker", "lulus": true, "detail": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}" },
+    { "nama": "CEK-SMOKE M8 penuh", "lulus": true, "detail": "PASSED 16,4 dtk — share → 4+ tahap di link sama (menunggu→DP→siap→dikirim→selesai) → rotasi 404; masking 0813-****-5678" },
+    { "nama": "CEK-P1 lapor bayar", "lulus": true, "detail": "PASSED 14,4 dtk — lapor (DILAPORKAN) → negatif: payments 0/jurnal 0/status DRAFT → seller konfirmasi → uang hanya via record_payment" },
+    { "nama": "CEK-T10 pengaturan", "lulus": true, "detail": "PASSED 15,9 dtk — nama toko & rekening berubah di halaman pembeli (link sama), data uji dikembalikan" },
+    { "nama": "CEK-SISA kuitansi/resi/template", "lulus": true, "detail": "PASSED 14,8 dtk — PDF 139 KB, resi J&T ter-encode, share sheet fallback WA, teks tanpa PII, kirim via FORM UI" },
+    { "nama": "CEK-BERSIH order pra-kirim", "lulus": true, "detail": "ORD-20261201-001/005/006/007/008 dibatalkan (cancel_order); ORD-20261201-002/010 (DIKIRIM), 003 (SELESAI) dipertahankan sebagai data smoke" }
+  ],
+  "readme": {
+    "smoke": "docs/evidence/m8/production/v3/smoke/retest-results.json",
+    "p1": "docs/evidence/m8/production/v3/p1/p1-retest-results.json",
+    "t10": "docs/evidence/m8/production/v3/t10/t10-retest-results.json",
+    "sisa": "docs/evidence/m8/production/v3/sisa/retest-results.json"
+  }
+}
