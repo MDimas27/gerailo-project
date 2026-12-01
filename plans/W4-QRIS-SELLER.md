@@ -1,6 +1,6 @@
 # W4-QRIS-SELLER — QRIS opsional di instruksi pembayaran halaman pembeli
 
-> dibuat oleh /ecc-plan pada 1 Des 2026 · status: DRAFT
+> dibuat oleh /ecc-plan pada 1 Des 2026 · status: SELESAI — produksi 1 Des 2026 (tag `qris-production-v1` → `7b1db29`)
 > ACC PREP: founder 1 Des 2026 — **S2 (tabel `payment_qris`) & E1 (bucket privat +
 > endpoint Worker) DIPUTUSKAN** + 4 catatan N1–N4 (di bawah). Kalender terkunci:
 > QRIS 2–4 Des → **G1 mulai 4 Des tepat waktu**; QRIS lewat 4 Des = pause & lapor.
@@ -75,8 +75,8 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 | 8 | **Lokal + CI/staging**: lint (0 error) · typecheck · `pnpm test` (Vitest baru) · build · `check:mojibake` · push → CI 4/4 → staging (migrasi `0019` ter-apply, pgTAP naik) | ops | — | [ ] |
 | 9 | **Smoke HP dua-mode + evidence**: `CEK1` upload (HP) · `CEK1b` tolak >1MB/non-image · `CEK2` QR tampil di `/t/:token` (zoom/scan) · `CEK2b` refresh setelah kedaluwarsa (N2) · `CEK3` nonaktif → hilang + endpoint 404 · `CEK4` hapus → hilang + 404 · `CEK5` negatif: probe REST cross-business + **curl anon ke bucket (N1)** · artefak RED (pgTAP+Vitest) · `retest-results.json` | smoke | `tests/`, `docs/evidence/qris/` | [ ] |
 | 10 | **/ecc-review** → verdict; N3: catat pgTAP & Vitest baru + hash staging | review | `plans/W4-QRIS-SELLER.md` | [ ] |
-| 11 | **Cek manual founder** → ACC → promosi produksi: `production.yml` + tag **`qris-production-v1`** + **smoke produksi padanan CEK1–CEK4 dua-mode** (upload → tampil → nonaktif → hapus, **dengan cleanup data uji**), konfirmasi bundle produksi **berubah dari `index-B91hF5PU.js`**, catat Worker Version ID baru + CI run + tag di provenance. Smoke produksi gagal → **stop, tanpa tag, rollback `2cc54ca6-…`** | ops | — | [ ] |
-| 12 | **Penutup**: AGENTS + LESSONS #87 + laporan (hasil vs DoD, bukti, deviasi, backlog) | docs | AGENTS.md, LESSONS-LEARNED.md | [ ] |
+| 11 | **Cek manual founder** → ACC → promosi produksi: `production.yml` + tag **`qris-production-v1`** + **smoke produksi padanan CEK1–CEK4 dua-mode** (upload → tampil → nonaktif → hapus, **dengan cleanup data uji**), konfirmasi bundle produksi **berubah dari `index-B91hF5PU.js`**, catat Worker Version ID baru + CI run + tag di provenance. Smoke produksi gagal → **stop, tanpa tag, rollback `2cc54ca6-…`** | ops | — | [x] CI `46665419893` · bundle `BXaRVYY3` · Worker `ddb8b54c-…` · smoke 13/13 · tag → `7b1db29` |
+| 12 | **Penutup**: AGENTS + LESSONS #87 + laporan (hasil vs DoD, bukti, deviasi, backlog) | docs | AGENTS.md, LESSONS-LEARNED.md | [x] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)
 
@@ -121,10 +121,10 @@ migrasi `0019` ter-apply + pgTAP/Vitest **naik** (angka baru tercatat); data uji
 - [x] lint 0 error · typecheck · `check:mojibake` hijau · build hijau.
 - [x] Smoke HP dua-mode CEK1–CEK5 lulus (13/13) + evidence `docs/evidence/qris/` (retest-results.json, 5 screenshot, artefak RED, probe curl N1).
 - [x] Data uji QRIS dihapus di staging (CEK4: baris 0 + endpoint 404).
-- [ ] Review `/ecc-review` MERGE → (diisi di bagian Review).
-- [ ] Cek manual founder OK → promosi `production.yml` + tag **`qris-production-v1`** + **smoke produksi CEK1–CEK4 dua-mode + cleanup** + konfirmasi bundle berubah dari `index-B91hF5PU.js` + provenance (CI id, commit, bundle, Worker Version ID, tag); gagal → stop tanpa tag + rollback `2cc54ca6-…`. **Menunggu putusan founder (T11).**
-- [ ] Rollback tercatat: `wrangler versions rollback` ke **`2cc54ca6-…`**; DB forward-only (tabel additive).
-- [ ] Status AGENTS + LESSONS #87 diperbarui (bersama T12).
+- [x] Review `/ecc-review` MERGE → lihat bagian Review (F1–F5 tertutup).
+- [x] Cek manual founder OK (1 Des) → promosi `production.yml` **`46665419893`** + tag **`qris-production-v1`** → `7b1db29` + smoke produksi **13/13 PASSED 30,6 dtk** (cleanup: order `ORD-20261201-012` BATAL, QRIS 0 baris) + bundle berubah `B91hF5PU` → **`BXaRVYY3`** + Worker **`ddb8b54c-…`** + provenance di evidence produksi.
+- [x] Rollback tercatat: `wrangler versions rollback` ke **`2cc54ca6-…`**; DB forward-only (tabel additive).
+- [x] Status AGENTS + LESSONS #87 diperbarui.
 
 ## Risiko & mitigasi
 
