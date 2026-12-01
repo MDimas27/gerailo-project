@@ -54,11 +54,11 @@ setelah smoke + cek manual founder + review MERGE (rules/03 #4 — putusan found
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 1 | **Guard mojibake + BOM (MERAH dulu)**: `scripts/check-mojibake.mjs` (pola `Â|â€|â†` + `\uFEFF`, scope `apps/web/src`, exit 1 + daftar file:baris) + wiring `pnpm check:mojibake` di job quality; jalankan SEBELUM fix → **MERAH 5 temuan** → simpan output ke `docs/evidence/ui-quickwins/red-mojibake.txt` | test/guard | `scripts/check-mojibake.mjs`, `package.json`, `.github/workflows/ci.yml` | [ ] |
-| 2 | **G4 — hapus mojibake 5 baris / 3 file**: `home.tsx:96` (`·`), `home.tsx:122` (`→`), `customers-detail.tsx:138` (`← Pelanggan`), `customers-detail.tsx:283` (`·`), `orders-new.tsx:225` (`← Daftar pesanan`) — edit tool; guard HIJAU; `git diff --check` | kode | `apps/web/src/routes/home.tsx`, `customers-detail.tsx`, `orders-new.tsx` | [ ] |
-| 3 | **G3 — komponen `HeaderToko` + pasang di 4 halaman**: komponen presentasional (props: judul/deskripsi/kembali; data: `useBusinesses()` nama toko + avatar inisial; `useAuth().signOut` untuk Keluar) — pasang di `home.tsx`, `orders.tsx`, `products.tsx`, `settings.tsx`; gaya Stitch (§11 G3): tanpa notifikasi/chip "Buka" (itu butuh data baru — di luar scope) | UI | `apps/web/src/components/header-toko.tsx` (baru), 4 route | [ ] |
-| 4 | **G5 — polish onboarding langkah 3**: progress bar langkah 2 `w-2/3` (`onboarding.tsx:368`) & 2.5 tetap `w-2/3` (`:490`), langkah 3 `w-full` (`:624`); ikon Material Symbols → **Lucide** (`:652` psychology→`Sparkles`, `:658` refresh→`RotateCcw`, `:670` verified→`CheckCircle2`); `<img>` Google (`:689`) → placeholder blok warna `bg-primary-soft`; demo chat hardcoded DIPERTAHANKAN (`M1-ONBOARDING.md:30`) | UI | `apps/web/src/routes/onboarding.tsx` | [ ] |
-| 5 | **Verifikasi lokal + push + CI/staging**: `pnpm lint` (0 error) · `pnpm typecheck` · `pnpm test` (**Vitest 247** — guard bukan test vitest) · `pnpm build` · `check:mojibake` hijau → push → CI 4/4 → staging bundle baru | ops | — | [ ] |
+| 1 | **Guard mojibake + BOM (MERAH dulu)**: `scripts/check-mojibake.mjs` (pola `Â|â€|â†` + `\uFEFF`, scope `apps/web/src`, exit 1 + daftar file:baris) + wiring `pnpm check:mojibake` di job quality; jalankan SEBELUM fix → **MERAH 5 temuan** → simpan output ke `docs/evidence/ui-quickwins/red-mojibake.txt` | test/guard | `scripts/check-mojibake.mjs`, `package.json`, `.github/workflows/ci.yml` | [x] (MERAH 5 temuan, artefak tersimpan `e660083`) |
+| 2 | **G4 — hapus mojibake 5 baris / 3 file**: `home.tsx:96` (`·`), `home.tsx:122` (`→`), `customers-detail.tsx:138` (`← Pelanggan`), `customers-detail.tsx:283` (`·`), `orders-new.tsx:225` (`← Daftar pesanan`) — edit tool; guard HIJAU; `git diff --check` | kode | `apps/web/src/routes/home.tsx`, `customers-detail.tsx`, `orders-new.tsx` | [x] guard HIJAU (`acaf537`) |
+| 3 | **G3 — komponen `HeaderToko` + pasang di 4 halaman**: komponen presentasional (props: judul/deskripsi/kembali; data: `useBusinesses()` nama toko + avatar inisial; `useAuth().signOut` untuk Keluar) — pasang di `home.tsx`, `orders.tsx`, `products.tsx`, `settings.tsx`; gaya Stitch (§11 G3): tanpa notifikasi/chip "Buka" (itu butuh data baru — di luar scope) | UI | `apps/web/src/components/header-toko.tsx` (baru), 4 route | [x] (`cb46b31`) |
+| 4 | **G5 — polish onboarding langkah 3**: progress bar langkah 2 `w-2/3` (`onboarding.tsx:368`) & 2.5 tetap `w-2/3` (`:490`), langkah 3 `w-full` (`:624`); ikon Material Symbols → **Lucide** (`:652` psychology→`Sparkles`, `:658` refresh→`RotateCcw`, `:670` verified→`CheckCircle2`); `<img>` Google (`:689`) → placeholder blok warna `bg-primary-soft`; demo chat hardcoded DIPERTAHANKAN (`M1-ONBOARDING.md:30`) | UI | `apps/web/src/routes/onboarding.tsx` | [x] (`550791d`) |
+| 5 | **Verifikasi lokal + push + CI/staging**: `pnpm lint` (0 error) · `pnpm typecheck` · `pnpm test` (**Vitest 247** — guard bukan test vitest) · `pnpm build` · `check:mojibake` hijau → push → CI 4/4 → staging bundle baru | ops | — | [x] CI 4/4, staging `index-BL_hm6Io.js` |
 | 6 | **Smoke**: (a) staging dua-mode via HP — `CEK1` beranda (header toko + tanpa mojibake), `CEK2` orders header, `CEK3` products header, `CEK4` settings header + Keluar; (b) **dev-lokal** via `adb reverse tcp:5173` + Mailpit + akun seed — `CEK5` onboarding step 3 (progress penuh, Lucide, tanpa gambar Google) **berlabel "verifikasi dev-lokal, bukan staging"**; evidence + `retest-results.json` format README | smoke | `tests/` (bila perlu), `docs/evidence/ui-quickwins/` | [ ] |
 | 7 | **/ecc-review** → verdict (target MERGE); N2: koreksi §11.2 G4 angka (5 baris/3 file) | review/docs | `plans/W4-UI-QUICKWINS.md`, `docs/UI-UX.md` | [ ] |
 | 8 | **Cek manual founder (HP staging)** → ACC → **promosi produksi**: `production.yml` (approval founder) → smoke produksi (CEK1–CEK4) → tag **`ui-quickwins-production-v1`** → provenance (CI id, commit, bundle, Worker Version ID, tag) | ops | — | [ ] |
@@ -101,12 +101,12 @@ setelah smoke + cek manual founder + review MERGE (rules/03 #4 — putusan found
 
 ## Definition of Done
 
-- [ ] Guard M1 MERAH (5 temuan, artefak tersimpan) → HIJAU setelah G4; terpasang permanen di CI.
-- [ ] pgTAP **557** & Vitest **247** tidak berubah (M6); lint 0 error; typecheck + build hijau.
-- [ ] Smoke: CEK1–CEK4 lulus di **staging** (dua-mode HP); CEK5 lulus di **dev-lokal** dengan label jujur; evidence `docs/evidence/ui-quickwins/` (retest-results.json + 5 screenshot).
-- [ ] Review `/ecc-review` MERGE + N2 (koreksi §11 G4) ter-apply.
-- [ ] Cek manual founder OK → promosi produksi via `production.yml` + tag **`ui-quickwins-production-v1`** + smoke produksi CEK1–CEK4 + provenance lengkap (CI run id, commit, bundle `index-*.js`, Worker Version ID, tag).
-- [ ] Status AGENTS + LESSONS #86 diperbarui; rollback tercatat (`wrangler versions rollback` ke `33c5bc96-…`).
+- [x] Guard M1 MERAH (5 temuan, artefak `red-mojibake.txt`) → HIJAU setelah G4; terpasang permanen di CI (`e660083`, `acaf537`).
+- [x] pgTAP **557** & Vitest **247** tidak berubah; lint 0 error; typecheck + build hijau (CI `46569923143` 4/4).
+- [x] Smoke: CEK1–CEK4 lulus di **staging** (`index-BL_hm6Io.js`, 3× run) ; CEK5 lulus di **dev-lokal** 7/7 dengan label jujur; evidence `docs/evidence/ui-quickwins/` (retest-results.json + 5 screenshot + `cek5-devlocal.json`).
+- [x] Review `/ecc-review` MERGE + N2 (koreksi G4 → 5 baris/3 file) ter-apply.
+- [ ] Cek manual founder OK → promosi produksi via `production.yml` + tag **`ui-quickwins-production-v1`** + smoke produksi CEK1–CEK4 + provenance lengkap (CI run id, commit, bundle `index-*.js`, Worker Version ID, tag). **Menunggu putusan founder (T8).**
+- [ ] Status AGENTS + LESSONS #86 diperbarui; rollback tercatat (`wrangler versions rollback` ke `33c5bc96-…`) — dikerjakan bersama T9 setelah T8.
 
 ## Risiko & mitigasi
 
@@ -127,6 +127,48 @@ setelah smoke + cek manual founder + review MERGE (rules/03 #4 — putusan found
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
 - —
+
+## Deviasi dari plan (diisi saat berjalan, dengan alasan)
+
+- **CI wiring dipindah dari T1 ke T2** (alasan: `main` wajib hijau; guard MERAH tidak boleh masuk
+  CI sebelum fix). RED proof tetap sah: output 5 temuan dijalankan & disimpan SEBELUM fix.
+- **Smoke CEK1–CEK4 dijalankan desktop dengan sesi HP** (`SMOKE_DESKTOP=1`) — pola #74/#77;
+  keterbatasan CDP Android yang tidak stabil pada sesi ini.
+- **CEK5 alur via OTP 6 digit** (bukan tautan): template email Supabase lokal mengirim kode;
+  UI onboarding sudah mendukung langkah kode. Bukti tetap berlabel dev-lokal.
+- **Screenshot CEK2–CEK4 awalnya terambil saat state "Memuat…"** → spec ditambah assertion
+  tunggu konten; re-run 3× (14,9 → 12,7 → 13,7 dtk) sebelum bukti final.
+
+## Review (ecc-review 1 Des 2026 — quick wins G4+G3+G5)
+
+**Bukti:** commit sesi `e660083` (guard MERAH) · `acaf537` (G4 + CI guard) · `cb46b31` (G3) ·
+`550791d` (G5) · `5484513` (smoke+evidence); CI `46569923143` **4/4 hijau** @ `550791d`
+(pgTAP 557, quality, db-migrate-staging, deploy-staging); Vitest **247**; lint 0 error;
+typecheck + build hijau; guard `check:mojibake OK`.
+
+**Audit HARD-RULES:** [x] core posting tunggal (tanpa RPC/uang; diff hanya `apps/web`) ·
+[x] tanpa enum/status baru · [x] RED proof nyata (guard MERAH 5 temuan, artefak tersimpan;
+plus RED-equivalent smoke state) · [x] HPP N/A · [x] angka pgTAP kanonik tidak berubah
+(tanpa diff SQL) · [x] provenance: CI id + commit + bundle staging `index-BL_hm6Io.js`
+(produksi menyusul T8).
+
+**Audit rules/00:** [x] jurnal/RLS/uang tak tersentuh · [x] `business_id` tak berubah ·
+[x] uang via `money.ts` (tanpa perubahan) · [x] tanpa secret · [x] scope: hanya
+`apps/web/src` + `scripts/` + `ci.yml` + `package.json` + tests/docs · [x] halaman publik
+`transaction.tsx` **tidak tersentuh** (M5 verified) · [x] rules/03 (commit kecil, staging via CI).
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | Screenshot CEK2–CEK4 awalnya menampilkan "Memuat…" (bukti lemah) | `CEK2/3/4` sebelum re-run | **FIXED** — assertion tunggu konten + re-run 3×; bukti final lengkap (terlihat header+data) |
+| F2 | `/settings` kini punya **dua** tautan "← Beranda" (header + tombol bawah) | `settings.tsx` HeaderToko + tombol akhir | Minor → BACKLOG (di luar scope G3; keduanya menuju `/`) |
+| F3 | Guard hanya mendeteksi pola yang disepakati (`Â|â€|â†` + BOM); varian mojibake lain (mis. `â€™` E2 80 99) belum tercakup | `scripts/check-mojibake.mjs:12` | Minor → BACKLOG (memperluas pola butuh ACC; tidak diam-diam) |
+| F4 | `home.tsx` h1 berubah dari nama usaha → "Beranda"; nama usaha kini di header (span) | `home.tsx` + `header-toko.tsx` | **Diterima** (konsisten Stitch; terverifikasi visual CEK1) |
+
+**Verdict: MERGE (1 Des 2026)** — tidak ada temuan kode yang menghalangi; F1 diperbaiki,
+F2/F3 backlog, F4 keputusan desain yang disetujui. **Produksi belum disentuh** — menunggu
+putusan founder (T8).
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 

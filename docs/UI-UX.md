@@ -309,7 +309,7 @@ sisanya `di luar referensi Stitch` (auth, form antara, legal, 404).
 | ID | Gap | Estimasi |
 |---|---|---|
 | G3 | Header layar belum konsisten dengan Stitch (nama toko + chip "Buka" + notifikasi + avatar); kit memakai label "Beranda" + tombol "Keluar". | kecil |
-| G4 | Mojibake tampil ke pengguna: `Â·` (pemisah) dan `â†’` (panah) di Beranda. | kecil |
+| G4 | Mojibake tampil ke pengguna: `Â·` (pemisah) dan `â†’` (panah) — **5 baris / 3 file**: `home.tsx:96,122`, `customers-detail.tsx:138,283`, `orders-new.tsx:225`. | kecil |
 | G5 | Onboarding langkah 3: progress bar tetap 1/3, ikon Material Symbols + gambar Google (bukan Lucide), demo hardcoded. | kecil |
 | G6 | Belum ada layar "Keuangan Usaha" tunggal (saldo, uang masuk/keluar, tagihan pelanggan, ekspor) seperti `keuangan_sederhana`; fungsi tersebar di Beranda + 4 tabel laporan. | sedang |
 | G7 | `produk_stok` Stitch menggabung katalog + stok dengan foto; kit memisah `/products` + `/stock` dan kartu tanpa foto. | kecil–sedang |
