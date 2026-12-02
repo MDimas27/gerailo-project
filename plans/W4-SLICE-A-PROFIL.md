@@ -152,7 +152,7 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 | 5 | Implement helper → Vitest HIJAU (260+n): schema zod, `urlGambarPublik` (tolak URL absolut), validasi tipe/ukuran + scale murni | kode | `lib/profil-usaha.ts`, `lib/katalog-media.ts`, `lib/kompresi-gambar.ts` | DeepSeek | [ ] |
 | 6 | UI: hook `use-profil-usaha` + `KartuUploadGambar` + form "Profil usaha & katalog" di `/settings` + judul header + `HeaderToko` logo (fallback inisial) + komentar 0017 (binding c) | kode | `hooks/use-profil-usaha.ts`, `hooks/use-store-profile.ts`, `components/kartu-upload-gambar.tsx`, `components/header-toko.tsx`, `routes/settings.tsx` | DeepSeek | [ ] |
 | 7 | Quality: lint 0 error · typecheck · `pnpm test` · build · `check:mojibake` → push → CI staging hijau (quality + db-tests + migrate "1 migration" + deploy) → catat bundle staging | ops | — | DeepSeek | [ ] |
-| 8 | **Smoke dua-mode** `tests/profil-smoke.spec.ts` CEK0–CEK10 (staging; desktop + sesi HP; HP bila WAF hidup — label jujur) + evidence | ops | `tests/profil-smoke.spec.ts` | DeepSeek | [ ] |
+| 8 | **Smoke dua-mode** `tests/profil-smoke.spec.ts` CEK0–CEK10 (staging; desktop + sesi HP; HP bila WAF hidup — label jujur) + evidence | ops | `tests/profil-smoke.spec.ts` | DeepSeek | [x] staging **13/13 PASSED 22,1 dtk** (desktop 390×844 + sesi HP); HP fisik belum tersambung/WAF — dicatat |
 | 9 | Review `/ecc-review` (assert diff: allowlist; **Worker unchanged**) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi + tag **`profil-toko-production-v1`** (sebelum docs) + provenance + "Worker Version unchanged" | ops | — | GLM+founder | [ ] |
 | 10 | Penutup docs: AGENTS (status slice A + **angka kanonik baru**) · LESSONS **#89** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md | GLM | [ ] |
 
@@ -261,6 +261,36 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 **Rollback:** `git revert` + redeploy; produksi tidak tersentuh sampai ACC; rollback Worker =
 `wrangler versions rollback` ke **`4c7388a2-…`**; DB forward-only (kolom nullable additive — aman
 dibiarkan).
+
+## Review (ecc-review 2 Des 2026 — Slice A, pre-promosi)
+
+**Bukti:** commit `e587366` (pgTAP RED) → `3d4ca9c` (DB+types) → `72eca6b` (helper) → `bd6c9d1`
+(UI) → `c91422e` (types paritas CI) + spec/evidence · CI staging **`46790210759` 4/4**
+@ `c91422e` (quality, db-tests **Files=20, Tests=598**, drift hijau, migrate **0020 applied**,
+deploy) · staging **`index-T2c8UuUX.js`** · Vitest **260 → 271** · smoke staging **13/13
+PASSED 22,1 dtk** (form, logo, ganti, hapus/fallback, validasi, anon 400/401, lintas usaha 0,
+boundary 200, G7 31→31, restore data).
+
+**Audit HARD-RULES:** [x] tanpa jurnal/uang (nol RPC) · [x] tanpa enum baru · [x] RED proof
+(pgTAP `42703`; Vitest module missing) · [x] angka kanonik baru **598/271** · [x] provenance.
+
+**Audit rules/00:** [x] RLS owner tetap + **REVOKE anon/service_role** (least privilege, temuan
+nyata P4) · [x] bucket publik trade-off eksplisit, path acak 400, anon tabel 401 · [x] tanpa
+secret · [x] `logo_path` path-saja (bukan URL) · [x] tanpa menyentuh Worker/`packages/shared`.
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | `0017` tidak me-REVOKE default privileges → anon/service_role punya akses `store_profiles` | P4 gagal sebelum REVOKE | **FIXED** di 0020 + test 0017 G6 disesuaikan (42501) |
+| F2 | Usulan backfill ACC tanpa `nama_toko` (NOT NULL 0017:12) akan gagal | grep 0017 | **FIXED** — backfill menyertakan `nama_toko = businesses.nama` |
+| F3 | `gen types --db-url` ≠ CI (`graphql_public`) → drift FAIL | CI run pertama db-tests failure | **FIXED** — `--local`, CI 4/4 |
+| F4 | Strict-mode "Simpan profil" vs "Simpan profil toko" | smoke run 1 | **FIXED** — `exact: true` (#83) |
+| F5 | Mode HP: device terputus & WAF belum terverifikasi | `adb devices` kosong | **TERBUKA** — item gate pra-pilot ≤10 Des (bukan blocker slice A) |
+| F6 | CEK10 onboarding akun baru baru diuji dev-lokal (belum) | spec | **DICATAT** — label jujur, jangan diklaim |
+
+**Verdict: MERGE (2 Des 2026, pre-promosi)** — promosi menunggu cek manual founder + ACC;
+provenance produksi wajib mencatat **"Worker Version unchanged: `4c7388a2-…`"**.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
