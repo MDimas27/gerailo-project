@@ -55,9 +55,12 @@ test.beforeAll(async () => {
   } else {
     browser = await chromium.connectOverCDP(cdpURL);
     const context = browser.contexts()[0] ?? (await browser.newContext());
-    // Pakai tab staging yang SUDAH login di HP — tab baru bisa tidak memuat sesi.
+    // Pakai tab Gerailo yang SUDAH login di HP — tab baru bisa tidak memuat sesi.
+    // Cocokkan "gerailo" (staging ATAU produksi — smoke produksi memakai mode HP).
     page =
-      context.pages().find((p) => p.url().includes("gerailo-staging")) ??
+      context
+        .pages()
+        .find((p) => p.url().includes("gerailo-staging") || p.url().includes("gerailo-production")) ??
       (await context.newPage());
   }
   page.on("dialog", (d) => {
