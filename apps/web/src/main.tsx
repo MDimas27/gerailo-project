@@ -9,6 +9,7 @@ import { CustomersPage } from "./routes/customers.js";
 import { AuthPage } from "./routes/auth.js";
 import { AuthCallbackPage } from "./routes/auth-callback.js";
 import { HomePage } from "./routes/home.js";
+import { KatalogTokoPage } from "./routes/katalog-toko.js";
 import { LegalPage, NotFoundPage } from "./routes/legal.js";
 import { OnboardingPage } from "./routes/onboarding.js";
 import { OrderDetailPage } from "./routes/orders-detail.js";
@@ -86,6 +87,11 @@ const router = createBrowserRouter([
     // M8: halaman pembeli publik ber-token — TANPA RequireAuth (rules/00 §13).
     path: "/t/:token",
     element: <TransactionPage />,
+  },
+  {
+    // M9: katalog publik toko — TANPA RequireAuth (rules/00 §14).
+    path: "/toko/:slug",
+    element: <KatalogTokoPage />,
   },
   {
     path: "/privasi",

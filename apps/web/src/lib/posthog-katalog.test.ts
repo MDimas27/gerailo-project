@@ -9,7 +9,9 @@ import { kirimEventKatalog } from "./posthog-katalog.js";
 const KONFIG = { key: "phc_uji", host: "https://us.i.posthog.com" };
 
 function tangkapFetch() {
-  const fetchMock = vi.fn(async () => new Response("{}", { status: 200 }));
+  const fetchMock = vi.fn<
+    (url: string, init?: RequestInit) => Promise<Response>
+  >(async () => new Response("{}", { status: 200 }));
   globalThis.fetch = fetchMock as unknown as typeof fetch;
   return fetchMock;
 }
@@ -63,7 +65,7 @@ describe("kirimEventKatalog", () => {
     );
 
     const badan = JSON.parse(
-      String((fetchMock.mock.calls[0]![1] as RequestInit).body),
+      String((fetchMock.mock.calls[0]![1] as RequestInit | undefined)?.body),
     ) as Record<string, unknown>;
     expect(badan.event).toBe("wa_click");
     expect(badan.properties).toEqual({ slug: "toko-rena", item_id: "p1" });
@@ -76,12 +78,16 @@ describe("kirimEventKatalog", () => {
     kirimEventKatalog("katalog_view", { slug: "a" }, KONFIG);
 
     const id1 = (
-      JSON.parse(String((fetchMock.mock.calls[0]![1] as RequestInit).body)) as {
+      JSON.parse(
+        String((fetchMock.mock.calls[0]![1] as RequestInit | undefined)?.body),
+      ) as {
         distinct_id: string;
       }
     ).distinct_id;
     const id2 = (
-      JSON.parse(String((fetchMock.mock.calls[1]![1] as RequestInit).body)) as {
+      JSON.parse(
+        String((fetchMock.mock.calls[1]![1] as RequestInit | undefined)?.body),
+      ) as {
         distinct_id: string;
       }
     ).distinct_id;
