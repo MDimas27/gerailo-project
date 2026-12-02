@@ -1,19 +1,24 @@
 {
-  "stamp": "2026-12-02T10:34:07.810Z",
+  "stamp": "2026-12-02T23:34:56.553Z",
   "shotDir": "docs/evidence/katalog",
   "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
   "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle": "index-DqqfE5vl.js",
+  "bundle": "index-CPdtpl19.js",
   "results": [
     {
       "nama": "CEK0 bundle",
       "lulus": true,
-      "detail": "index-DqqfE5vl.js"
+      "detail": "index-CPdtpl19.js"
     },
     {
       "nama": "CEK1 settings katalog",
       "lulus": true,
       "detail": "slug toko-bu-siti & tombol toggle tampil"
+    },
+    {
+      "nama": "CEK1b sidebar Smart Paste",
+      "lulus": true,
+      "detail": "desktop sidebar → /paste (textarea) terbuka"
     },
     {
       "nama": "CEK2 form produk katalog",

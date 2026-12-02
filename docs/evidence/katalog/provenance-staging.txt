@@ -1,19 +1,17 @@
-Slice B — Katalog M9 Fase 1 — provenance STAGING (2 Des 2026, rev-3 QR UX)
+Slice B — Katalog M9 Fase 1 — provenance STAGING (3 Des 2026, rev-4)
 ================================================================================
-commit: 19f8fe0
-ciStaging: 46861922129 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
+commit: 20c6675
+ciStaging: 46995441233 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
 db-tests: Files=21, Tests=631 (pgTAP) · Vitest 296
-bundle staging: index-DqqfE5vl.js (973.43 kB / gzip 274.96 kB)
-QR chunk (dynamic): browser-DBdUtvjV.js (23.45 kB / gzip 8.85 kB)
-workerVersionId staging: 6fb5389d-8522-4472-8b7d-60f1bb522563
-workerSource: BERUBAH (route katalog + og /toko/*) — Version ID baru (bukan unchanged).
+bundle staging: index-CPdtpl19.js (973.41 kB / gzip 274.90 kB)
+QR chunk (dynamic): browser-*.js (23.45 kB / gzip 8.85 kB)
+workerVersionId staging: c6287fd4-348d-422f-afb6-d402e63d765b
+workerSource: BERUBAH (route katalog + og /toko/*) — Version ID baru.
 migrasi: 0021_katalog_publik.sql ter-apply staging.
-smoke staging: PASSED 33,4 dtk — 20 baris CEK termasuk galeri foto buyer dan
-  QR otomatis tampil + instruksi pemakaian; G7 payments 31→31; restore slug.
-rev-2 UX (2 Des): settings dipisah (Profil usaha internal / Identitas toko publik /
-  Katalog publik) + thumbnail foto daftar produk + galeri foto buyer.
-rev-3 UX (2 Des): QR katalog TAMPIL OTOMATIS (tanpa klik) dengan penjelasan
-  "tempel di kemasan, poster, status WA, bio sosmed"; share WhatsApp memakai
-  nama toko; tombol "Tampilkan QR" dihapus.
-catatan: QR = aset publikasi seller (cetak/tempel). wa.me hanya mengirim teks/link,
-  jadi share WA berisi link; gambar QR diunduh seller untuk dipasang manual.
+smoke staging: PASSED 28,5 dtk — 21 baris CEK (termasuk CEK1b sidebar Smart Paste).
+rev-2 UX (2 Des): settings dipisah (Profil usaha / Identitas toko / Katalog publik);
+  thumbnail foto daftar produk; galeri foto buyer.
+rev-3 UX (2 Des): QR katalog tampil otomatis + instruksi.
+rev-4 UX (3 Des): copy QR to-the-point (kalimat "Bagikan via WhatsApp memakai link
+  (bukan gambar QR)" dihapus); Smart Paste ditambahkan ke sidebar desktop
+  (permintaan founder — alur salin pesan WhatsApp Web/Desktop → /paste).
