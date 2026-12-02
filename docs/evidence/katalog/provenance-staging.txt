@@ -1,0 +1,17 @@
+Slice B — Katalog M9 Fase 1 — provenance STAGING (2 Des 2026)
+=============================================================
+commit: 70471fc
+ciStaging: 46830422157 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
+db-tests: Files=21, Tests=631 (pgTAP) · Vitest 296
+bundle staging: index-BVppcOaN.js (index-CUZqDXCG.css)
+workerVersionId staging: 3da13b88-9e2f-47de-8e51-d63296f08cf0
+workerSource: BERUBAH (route /api/public/catalog/:slug + og /toko/:slug +
+  run_worker_first + binding ASSETS) — Version ID baru dicatat jujur, BUKAN "unchanged".
+migrasi: 0021_katalog_publik.sql ter-apply staging (RPC get_public_catalog).
+smoke staging: PASSED 25,0 dtk (desktop 390x844 + sesi HP) — 19 baris CEK,
+  termasuk og:title/url, escape input hostil, 404 parity, katalog mati,
+  produk nonaktif, QR seller, events no-op (VITE_POSTHOG_KEY belum diset — label jujur),
+  G7 payments 31→31, restore slug NULL + produk.
+catatan: staging store_profiles.slug NULL (baris lama 0017; backfill 0020 hanya baris
+  baru) → smoke menetapkan slug uji lalu mengembalikan ke NULL. Seller mengisi slug
+  lewat Pengaturan → Katalog publik.

@@ -87,16 +87,16 @@ katalog_produk_publik/code.html  [x] sop/SWARM-DISCIPLINE.md  [x] docs/ROADMAP.m
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 1 | Sinkron `API-CONTRACTS.md` §F (respons `{toko, produk[]}`, 404 paritas, og:image) + commit plan | docs | docs/API-CONTRACTS.md, plans/W4-SLICE-B-KATALOG.md | [ ] |
-| 2 | **RED pgTAP**: test `0021` (matrix P1–P10) → jalankan lokal → fungsi tidak ada (`42883`) → artefak `red-pgtap.txt` | test | packages/supabase/tests/0021_katalog_publik_test.sql | [ ] |
-| 3 | Migrasi `0021_katalog_publik.sql` (RPC SECURITY DEFINER pin search_path + grant/revoke, nol tabel baru) + `gen types --local --workdir packages` → pgTAP HIJAU (`db reset` + `test db`, workdir packages, port 54322) → artefak | migrasi | packages/supabase/migrations/0021_katalog_publik.sql, packages/supabase/types | [ ] |
-| 4 | **RED Vitest** V1–V5 (semua `Cannot find module` / parser RED) → artefak `red-vitest.txt` | test | packages/shared/src/katalog-wa.test.ts, apps/worker/tests/{katalog-og,katalog-route}.test.ts, apps/worker/tests/parser/12-wa-katalog-e2e.test.ts, apps/web/src/lib/posthog-katalog.test.ts | [ ] |
-| 5 | Implement komposer WA terstruktur di `packages/shared` (format ter-cek golden #11) + schema produk (`foto_paths`/`tampil_katalog`/`kategori`/`harga_promo`/`deskripsi_singkat`) + tests hijau | kode | packages/shared/src/katalog-wa.ts, packages/shared/src/schemas/product.ts (+test) | [ ] |
-| 6 | Implement worker: lib og-inject (escape keras) + route API katalog + helper `ambilKatalog` (anon) + type `ASSETS` di WorkerEnv + wiring `index.ts` (anti RV-004) + `wrangler.jsonc` `run_worker_first += "/toko/*"` → Vitest hijau + **RED probe curl** (route 404 sebelum wiring; shell tanpa meta sebelum og) → artefak `red-worker.txt` | kode | apps/worker/src/lib/katalog-og.ts, apps/worker/src/routes/katalog.ts, apps/worker/src/lib/supabase.ts, apps/worker/src/index.ts, apps/worker/wrangler.jsonc | [ ] |
-| 7 | Implement buyer: hook `use-katalog` (fetch relatif Worker) + halaman `/toko/:slug` (header/grid kategori/chip/harga `formatRupiah`/tombol WA/footer/404) + route publik di `main.tsx` + helper events | UI | apps/web/src/routes/katalog-toko.tsx, apps/web/src/hooks/use-katalog.ts, apps/web/src/lib/posthog-katalog.ts, apps/web/src/main.tsx | [ ] |
-| 8 | Implement seller settings: bagian "Katalog publik" (edit slug + error unik, toggle `katalog_aktif`, link + salin, Share WA, **QR dynamic import** `qrcode`, preview) + extend `use-profil-usaha` (PATCH slug/katalog_aktif) | UI | apps/web/src/routes/settings.tsx, apps/web/src/hooks/use-profil-usaha.ts | [ ] |
-| 9 | Implement form produk: komponen `DaftarFotoProduk` (1–3, kompres webp, hapus; reuse `KartuUploadGambar`+`kompresi-gambar`) + field deskripsi/kategori/harga promo/toggle tampil katalog + update hook produk | UI | apps/web/src/components/daftar-foto-produk.tsx, apps/web/src/routes/product-form.tsx, apps/web/src/hooks/use-product.ts | [ ] |
-| 10 | lint 0 error + typecheck + `pnpm test` (angka kanonik baru) + build + `check:mojibake` → CI staging 4/4 → **smoke dua-mode** `tests/katalog-smoke.spec.ts` CEK0–CEK12 + evidence | ops | tests/katalog-smoke.spec.ts, docs/evidence/katalog/ | [ ] |
+| 1 | Sinkron `API-CONTRACTS.md` §F (respons `{toko, produk[]}`, 404 paritas, og:image) + commit plan | docs | docs/API-CONTRACTS.md, plans/W4-SLICE-B-KATALOG.md | [x] `35f13df` |
+| 2 | **RED pgTAP**: test `0021` (matrix P1–P10) → jalankan lokal → fungsi tidak ada (`42883`) → artefak `red-pgtap.txt` | test | packages/supabase/tests/0021_katalog_publik_test.sql | [x] `6d31167` (3 ran/33, `42883`) |
+| 3 | Migrasi `0021_katalog_publik.sql` (RPC SECURITY DEFINER pin search_path + grant/revoke, nol tabel baru) + `gen types --local --workdir packages` → pgTAP HIJAU (`db reset` + `test db`, workdir packages, port 54322) → artefak | migrasi | packages/supabase/migrations/0021_katalog_publik.sql, packages/supabase/types | [x] `e952402` — **Files=21, Tests=631** |
+| 4 | **RED Vitest** V1–V5 (semua `Cannot find module` / parser RED) → artefak `red-vitest.txt` | test | packages/shared/src/katalog-wa.test.ts, apps/worker/tests/{katalog-og,katalog-route}.test.ts, apps/worker/tests/parser/12-wa-katalog-e2e.test.ts, apps/web/src/lib/posthog-katalog.test.ts | [x] `f5b59cb` (5 file gagal) |
+| 5 | Implement komposer WA terstruktur di `packages/shared` (format ter-cek golden #11) + schema produk (`foto_paths`/`tampil_katalog`/`kategori`/`harga_promo`/`deskripsi_singkat`) + tests hijau | kode | packages/shared/src/katalog-wa.ts, packages/shared/src/schemas/product.ts (+test) | [x] `d3d12b4` (V1 6 + V2 1 hijau) |
+| 6 | Implement worker: lib og-inject (escape keras) + route API katalog + helper `ambilKatalog` (anon) + type `ASSETS` di WorkerEnv + wiring `index.ts` (anti RV-004) + `wrangler.jsonc` `run_worker_first += "/toko/*"` → Vitest hijau + **RED probe curl** (route 404 sebelum wiring; shell tanpa meta sebelum og) → artefak `red-worker.txt` | kode | apps/worker/src/lib/katalog-og.ts, apps/worker/src/routes/katalog.ts, apps/worker/src/lib/supabase.ts, apps/worker/src/index.ts, apps/worker/wrangler.jsonc | [x] `f54eed0` + fix binding `70471fc` |
+| 7 | Implement buyer: hook `use-katalog` (fetch relatif Worker) + halaman `/toko/:slug` (header/grid kategori/chip/harga `formatRupiah`/tombol WA/footer/404) + route publik di `main.tsx` + helper events | UI | apps/web/src/routes/katalog-toko.tsx, apps/web/src/hooks/use-katalog.ts, apps/web/src/lib/posthog-katalog.ts, apps/web/src/main.tsx | [x] `24968c1` |
+| 8 | Implement seller settings: bagian "Katalog publik" (edit slug + error unik, toggle `katalog_aktif`, link + salin, Share WA, **QR dynamic import** `qrcode`, preview) + extend `use-profil-usaha` (PATCH slug/katalog_aktif) | UI | apps/web/src/routes/settings.tsx, apps/web/src/hooks/use-profil-usaha.ts | [x] `21e78fe` |
+| 9 | Implement form produk: komponen `DaftarFotoProduk` (1–3, kompres webp, hapus; reuse `KartuUploadGambar`+`kompresi-gambar`) + field deskripsi/kategori/harga promo/toggle tampil katalog + update hook produk | UI | apps/web/src/components/daftar-foto-produk.tsx, apps/web/src/routes/product-form.tsx, apps/web/src/hooks/use-product.ts | [x] `62bd778` |
+| 10 | lint 0 error + typecheck + `pnpm test` (angka kanonik baru) + build + `check:mojibake` → CI staging 4/4 → **smoke dua-mode** `tests/katalog-smoke.spec.ts` CEK0–CEK12 + evidence | ops | tests/katalog-smoke.spec.ts, docs/evidence/katalog/ | [x] CI `46830422157` · smoke **PASSED 25,0 dtk** · Vitest **296** · bundle `index-BVppcOaN.js` |
 | 11 | Review `/ecc-review` (assert diff allowlist; escape keras; tanpa HPP/stok di payload) → **cek manual founder** → ACC promosi → `production.yml` → smoke produksi → **tag `katalog-production-v1`** (sebelum docs, pola #75) → provenance (Worker ID baru + diff) | ops | docs/evidence/katalog/produksi/ | [ ] |
 | 12 | Penutup docs: AGENTS (status + kanonik) · LESSONS **#90** (termasuk qrcode ber-ACC + koreksi disiplin n≤10) · ROADMAP sinkron · plan status SELESAI · `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md | [ ] |
 
@@ -233,9 +233,69 @@ dengan ACC tersendiri) · `vite.config.ts` (pembekuan #8) · `auth.tsx` ·
 c5b6a7918698`; DB forward-only (0021 additive — RPC `drop` aman, nol kolom/tabel
 baru); bundle sebelumnya tersimpan di Worker sebelumnya.
 
+## Review (ecc-review 2 Des 2026 — Slice B, pre-promosi)
+
+**Bukti:** commit `35f13df` (plan+kontrak) → `6d31167` (pgTAP RED) → `e952402`
+(migrasi+types, pgTAP **631**) → `f5b59cb` (Vitest RED) → `d3d12b4` (komposer) →
+`f54eed0` (worker) + `70471fc` (fix binding ASSETS) → `24968c1`/`21e78fe`/`62bd778`
+(web buyer/seller/form) → CI staging **`46830422157` 4/4** @ `70471fc`
+(quality, db-tests **Files=21, Tests=631**, db-migrate 0021 applied, deploy) ·
+staging bundle **`index-BVppcOaN.js`** · Worker Version
+**`3da13b88-9e2f-47de-8e51-d63296f08cf0`** (source BERUBAH — dicatat) ·
+Vitest **271 → 296** · smoke staging **PASSED 25,0 dtk** (19 baris CEK).
+
+**Audit HARD-RULES:** [x] tanpa jurnal/uang (nol RPC tulis; RPC baca saja) ·
+[x] tanpa enum/status baru · [x] RED proof (pgTAP `42883`; Vitest 5 file gagal;
+worker curl 404 & shell tanpa og) · [x] angka kanonik baru **631/296** ·
+[x] provenance (CI, bundle, Worker ID, migrasi, tag menyusul).
+
+**Audit rules/00 §14:** [x] hanya `aktif+tampil_katalog` (pgTAP P4b/P4c; smoke
+CEK4) · [x] TANPA HPP/stok_min/alias/angka stok (pgTAP P6 + smoke CEK6d) ·
+[x] `katalog_aktif=false` = 404 API + shell 404 tanpa meta (P5c; smoke CEK9) ·
+[x] varian = LABEL (P8) · [x] rate limit 30/menit ip+slug + no-store (V4; smoke) ·
+[x] RLS owner utuh + anon tabel 401 (P3/P10; smoke CEK6a/b) · [x] tanpa
+`service_role` di bundle web (secret Worker) · [x] foto path saja + bucket
+owner-prefix (0020) · [x] events tanpa PII (V5 payload persis).
+
+**Temuan:**
+
+| # | Temuan | Bukti | Status |
+|---|---|---|---|
+| F1 | `env.ASSETS` undefined tanpa `assets.binding` → `/toko/*` = 404 `NOT_FOUND` | smoke run 2 CEK8a 404 | **FIXED** `70471fc` + smoke hijau |
+| F2 | `slug` NULL pada baris `store_profiles` lama (0017) — backfill 0020 hanya baris baru | REST staging `slug:null` | **DICATAT** — seller isi slug di Pengaturan; smoke restore NULL |
+| F3 | Roundtrip PowerShell → mojibake+BOM di spec smoke (kambuh #84) | node cek `â€`/`â†` | **FIXED** via node |
+| F4 | `watch()` RHF → React Compiler warning | lint | **FIXED** → `Controller` (0 error) |
+| F5 | Event PostHog no-op (key belum diset staging) | smoke CEK5b | **DICATAT** label jujur |
+| F6 | HP fisik/WAF belum terverifikasi | device tidak tersambung | **TERBUKA** — gate pra-pilot ≤10 Des |
+| F7 | `dist` lokal ≠ angka CI | 265,0 vs 273,87 KB gz | **DICATAT** (pakai angka CI) |
+
+**Verdict: MERGE (2 Des 2026, pre-promosi)** — promosi menunggu cek manual
+founder + ACC; provenance produksi wajib mencatat **Worker source berubah
+(route + og) → Version ID baru**, rollback `ced509ab-…`.
+
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+1. **Binding `ASSETS` wajib eksplisit** (founder Q5 risiko terbesar TERBUKTI): smoke
+   staging pertama `/toko/:slug` → `404 NOT_FOUND` (teks) karena `c.env.ASSETS`
+   undefined; `wrangler.jsonc` `assets.binding: "ASSETS"` ditambahkan (commit
+   `70471fc`) → shell HTML 404 + og meta normal. Smoke menangkap, bukan unit test.
+2. **`slug` NULL pada baris `store_profiles` lama** (bukan bug 0020): backfill
+   0020 `on conflict do nothing` hanya mengisi baris yang BELUM ada; baris lama
+   0017 (staging & produksi) punya `slug = null`. Konsekuensi sah: seller wajib
+   mengisi slug di Pengaturan sebelum katalog tayang (UI sudah ada + validasi).
+   Smoke menetapkan slug uji lalu **mengembalikan ke NULL** (restore terbukti).
+3. **Roundtrip PowerShell mengorupsi spec smoke** (kambuh #84): `.Replace() |
+   Set-Content` menulis mojibake (`â€"`, `â†'`, `Â·`) + BOM; diperbaiki via node
+   (`\u2014`/`\u2192`/`\u00B7`, BOM dihapus). Pelajaran: **jangan** edit file
+   ber-UTF-8 lewat PowerShell; gunakan tool edit atau node.
+4. **`watch()` react-hook-form memicu React Compiler warning** → diganti
+   `Controller` (0 error; 1 warning lama `auth.tsx` tetap).
+5. Angka kanonik aktual: pgTAP **631** (target ≤632), Vitest **296** (target ≤297),
+   smoke **19 baris CEK** (bukan 13 — CEK0–CEK12 dengan beberapa sub-CEK, dicatat
+   apa adanya per catatan founder).
+6. Parser M3 **tidak berubah**: golden #12 membuktikan komposer katalog ter-parse
+   lewat fixture #11 yang sudah ada (tanpa perubahan konfigurasi parser).
+7. `dist` lokal ≠ angka CI (LESSONS #88): delta bundle dicatat dari angka build CI.
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 

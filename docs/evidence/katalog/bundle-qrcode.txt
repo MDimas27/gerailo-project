@@ -1,0 +1,15 @@
+Delta bundle `qrcode` — ACC Q3① (bukti founder Q4c)
+=====================================================
+Sumber angka: log build CI (bukan ukuran lokal — LESSONS #88 hash/size env).
+- SEBELUM (slice A, CI 46790210759, staging `index-T2c8UuUX.js`):
+    index-T2c8UuUX.js  raw 944.95 KB  gzip 266.44 KB
+- SESUDAH (slice B, CI 46830422157, staging `index-BVppcOaN.js`):
+    index-BVppcOaN.js  raw 969.29 KB  gzip 273.87 KB
+    delta main bundle: +24.34 KB raw / +7.43 KB gzip
+    (termasuk halaman buyer, hook katalog, events, bagian settings, form produk)
+- CHUNK QR (dynamic import `qrcode`, hanya diunduh saat seller klik "Tampilkan QR"):
+    browser-UuXP9V0e.js  raw 23.45 KB  gzip 8.85 KB
+    → TIDAK dimuat halaman buyer; tidak ada import statis di route /toko/:slug.
+
+Kesimpulan: dependency `qrcode` (pengecualian ADR-10 ber-ACC) terisolasi di chunk
+dinamis; biaya muat halaman buyer tidak mencakup chunk QR.
