@@ -725,6 +725,9 @@ isOneToOne: false
 "gagal_kirim":
 { Args: { "p_order_id": string }; Returns: undefined
                            },
+"get_public_catalog":
+{ Args: { "p_slug": string }; Returns: Json
+                           },
 "get_public_order":
 { Args: { "p_token": string }; Returns: Json
                            },
