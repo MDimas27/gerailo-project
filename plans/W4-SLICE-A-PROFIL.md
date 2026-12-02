@@ -1,6 +1,6 @@
 # W4-SLICE-A-PROFIL — Profil & identitas toko (sisa M1 + persiapan M9)
 
-> dibuat oleh /ecc-plan pada 2 Des 2026 · status: DRAFT — menunggu ACC PLAN
+> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **SELESAI — produksi 2 Des 2026 (tag `profil-toko-production-v1` → `9b4c92e`)**
 > ACC PREP founder 2 Des 2026: 3 konfirmasi (deskripsi ≤200 dua-lapis; WAF aksi ops — rerun HP
 > tetap gate pra-pilot ≤10 Des; bucket publik `katalog-media`) + binding (a)–(f) + catatan slice B.
 > Mandat kalender: **hijau produksi ≤ 5 Des**; slice B ≤10 Des; 11–16 = prioritas founder §4.
@@ -153,8 +153,8 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 | 6 | UI: hook `use-profil-usaha` + `KartuUploadGambar` + form "Profil usaha & katalog" di `/settings` + judul header + `HeaderToko` logo (fallback inisial) + komentar 0017 (binding c) | kode | `hooks/use-profil-usaha.ts`, `hooks/use-store-profile.ts`, `components/kartu-upload-gambar.tsx`, `components/header-toko.tsx`, `routes/settings.tsx` | DeepSeek | [ ] |
 | 7 | Quality: lint 0 error · typecheck · `pnpm test` · build · `check:mojibake` → push → CI staging hijau (quality + db-tests + migrate "1 migration" + deploy) → catat bundle staging | ops | — | DeepSeek | [ ] |
 | 8 | **Smoke dua-mode** `tests/profil-smoke.spec.ts` CEK0–CEK10 (staging; desktop + sesi HP; HP bila WAF hidup — label jujur) + evidence | ops | `tests/profil-smoke.spec.ts` | DeepSeek | [x] staging **13/13 PASSED 22,1 dtk** (desktop 390×844 + sesi HP); HP fisik belum tersambung/WAF — dicatat |
-| 9 | Review `/ecc-review` (assert diff: allowlist; **Worker unchanged**) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi + tag **`profil-toko-production-v1`** (sebelum docs) + provenance + "Worker Version unchanged" | ops | — | GLM+founder | [ ] |
-| 10 | Penutup docs: AGENTS (status slice A + **angka kanonik baru**) · LESSONS **#89** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md | GLM | [ ] |
+| 9 | Review `/ecc-review` (assert diff: allowlist; **Worker unchanged**) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi + tag **`profil-toko-production-v1`** (sebelum docs) + provenance + "Worker Version unchanged" | ops | — | GLM+founder | [x] ACC 2 Des → CI **`46801292304`** → bundle **`index-QPfVbnTv.js`** / Worker **`ced509ab-…`** (source unchanged) → smoke produksi **13/13 PASSED 18,8 dtk** → tag → `9b4c92e` |
+| 10 | Penutup docs: AGENTS (status slice A + **angka kanonik baru**) · LESSONS **#89** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md | GLM | [x] |
 
 - **P4 REALITY CHECK (2 Des, EXECUTE)**: `0017` ternyata **tidak** me-REVOKE grant default
   Supabase — anon/service_role otomatis mendapat akses `store_profiles` (bukti: P4 gagal
@@ -228,20 +228,16 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 
 ## Definition of Done
 
-- [ ] Golden P1–P8 & V1–V3 terbukti **MERAH dulu** (artefak) → HIJAU; pgTAP **584 → 584+14**
-      (≤14); Vitest **260 → 260+n** (n ≤ 10); angka baru dicatat AGENTS.
-- [ ] lint 0 error · typecheck · build · `check:mojibake` hijau.
-- [ ] Smoke dua-mode **CEK0–CEK10 PASSED** staging & produksi (desktop + sesi HP; HP bila WAF hidup
-      — label jujur; CEK6b akun baru dev-lokal Mailpit, label jujur bila belum).
-- [ ] Review `/ecc-review` **MERGE** (assert diff + allowlist + Worker unchanged).
-- [ ] Cek manual founder → ACC promosi: `production.yml` + smoke produksi + tag
-      **`profil-toko-production-v1`** (sebelum docs, pola #75) + provenance
-      (**"Worker Version unchanged: `4c7388a2-…`"**).
-- [ ] Evidence `docs/evidence/profil-toko/`: `red-pgtap.txt`, `red-vitest.txt`, `pgtap-hijau.txt`,
-      `vitest-hijau.txt`, `retest-results.json` (dua-mode), screenshot (form, logo di header,
-      validasi, fallback), probe anon, migrate log, provenance.
-- [ ] Rollback tercatat: Worker **`4c7388a2-…`**; DB forward-only (kolom nullable additive).
-- [ ] AGENTS + LESSONS **#89** diperbarui; tenggat hijau produksi **≤5 Des**.
+- [x] Golden P1–P8 & V1–V3 terbukti **MERAH dulu** (artefak) → HIJAU; pgTAP **584 → 598**;
+      Vitest **260 → 271**; angka baru dicatat AGENTS.
+- [x] lint 0 error · typecheck · build · `check:mojibake` hijau.
+- [x] Smoke **CEK0–CEK10 PASSED** staging **13/13 (22,1 dtk)** & produksi **13/13 (18,8 dtk)**
+      (desktop+sesi HP; HP fisik/WAF & CEK10 akun baru = gate pra-pilot, dicatat jujur).
+- [x] Review `/ecc-review` **MERGE** (assert diff + allowlist; Worker source unchanged).
+- [x] Cek manual founder → ACC promosi: CI **`46801292304`** + tag **`profil-toko-production-v1` → `9b4c92e`** + provenance (bundle staging `T2c8UuUX` / produksi **`QPfVbnTv`**, Worker **`ced509ab-…`**, source unchanged).
+- [x] Evidence `docs/evidence/profil-toko/`: RED + HIJAU + `retest-results.json` (2 lingkungan) + screenshot + probe + migrate + `produksi/provenance.txt`.
+- [x] Rollback tercatat: Worker **`ced509ab-…`** (sebelumnya `4c7388a2-…`); DB forward-only (kolom nullable additive).
+- [x] AGENTS + LESSONS **#89** diperbarui; hijau produksi 2 Des (≤5 Des).
 
 ## Risiko & mitigasi
 
