@@ -156,6 +156,13 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 | 9 | Review `/ecc-review` (assert diff: allowlist; **Worker unchanged**) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi + tag **`profil-toko-production-v1`** (sebelum docs) + provenance + "Worker Version unchanged" | ops | — | GLM+founder | [ ] |
 | 10 | Penutup docs: AGENTS (status slice A + **angka kanonik baru**) · LESSONS **#89** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md | GLM | [ ] |
 
+- **P4 REALITY CHECK (2 Des, EXECUTE)**: `0017` ternyata **tidak** me-REVOKE grant default
+  Supabase — anon/service_role otomatis mendapat akses `store_profiles` (bukti: P4 gagal
+  "anon SELECT ditolak"). `0020` menutupnya (`revoke all ... from anon, service_role` — postur
+  #74/#87); **test `0017 G6` disesuaikan** dari "0 baris" → **42501** (satu assertion, bukan
+  pelanggaran scope — akibat langsung keputusan least-privilege; masuk allowlist).
+  `bank_accounts` (celah default privilege serupa) = **BACKLOG**, bukan scope slice A.
+
 ## Golden test matrix (WAJIB — dibekukan di fase PLAN)
 
 | # | Test | Fixture (sumber dokumentasi) | Assert | RED proof (cara bukti gagal) | File |
@@ -195,8 +202,10 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 | R — review & penutup | GLM-5.3-Flash | plan (status), AGENTS.md, LESSONS-LEARNED.md | serial, setelah O | MERGE + provenance |
 
 - **Allowlist file (assert diff review)**: 12 file kode di atas + `tests/profil-smoke.spec.ts` +
-  `packages/supabase/types/db.ts` + evidence + plan/AGENTS/LESSONS. **Pre-approved (binding c):
-  `hooks/use-store-profile.ts`** (comment 0018→0017 + select menambah 2 kolom baru).
+  `packages/supabase/types/db.ts` + **`tests/0017_m8_public_order_test.sql`** (1 assertion G6
+  disesuaikan 0-baris → 42501 akibat REVOKE 0020; tercatat di deviasi) + evidence +
+  plan/AGENTS/LESSONS. **Pre-approved (binding c): `hooks/use-store-profile.ts`** (comment
+  0018→0017 + select menambah 2 kolom baru).
 - **Dilarang menulis**: `apps/worker/**` (**Worker unchanged `4c7388a2-…`**, binding d),
   `packages/shared`, `main.tsx`, `components/app-shell|bottom-nav|sidebar`, `apps/web/vite.config.ts`,
   `docs/SSOT/**` (tanpa keputusan baru; foto produk = slice B).

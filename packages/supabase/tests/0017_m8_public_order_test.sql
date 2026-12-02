@@ -270,10 +270,11 @@ set local request.jwt.claims =
 -- --- G6: RLS negatif publik (anon & usaha lain) ---
 set local role anon;
 
-select is(
-  (select count(*)::int from public.store_profiles),
-  0,
-  'G6 anon tidak bisa SELECT store_profiles'
+select throws_ok(
+  $$ select count(*)::int from public.store_profiles $$,
+  '42501',
+  null,
+  'G6 anon ditolak SELECT store_profiles (REVOKE 0020; postur #74 lebih kuat dari RLS 0-baris)'
 );
 
 select is(

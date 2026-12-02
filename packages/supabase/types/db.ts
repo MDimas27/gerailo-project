@@ -3,25 +3,7 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "graphql_public": {
-          Tables: {
-            [_ in never]: never
-          }
-          Views: {
-            [_ in never]: never
-          }
-          Functions: {
-            "graphql":
-{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
-                           }
-          }
-          Enums: {
-            [_ in never]: never
-          }
-          CompositeTypes: {
-            [_ in never]: never
-          }
-        },"public": {
+  "public": {
           Tables: {
             "accounts": {
                   Row: {
@@ -577,14 +559,14 @@ isOneToOne: false
                   ]
                 },"store_profiles": {
                   Row: {
-                    "alamat_singkat": string | null,"business_id": string,"created_at": string,"katalog_aktif": boolean,"kontak": string | null,"logo_path": string | null,"nama_toko": string,"slug": string | null,"updated_at": string
+                    "alamat_singkat": string | null,"business_id": string,"created_at": string,"deskripsi_singkat": string | null,"katalog_aktif": boolean,"kontak": string | null,"logo_path": string | null,"nama_toko": string,"slug": string | null,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "alamat_singkat"?: string | null,"business_id": string,"created_at"?: string,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko": string,"slug"?: string | null,"updated_at"?: string
+                    "alamat_singkat"?: string | null,"business_id": string,"created_at"?: string,"deskripsi_singkat"?: string | null,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko": string,"slug"?: string | null,"updated_at"?: string
                   }
                   Update: {
-                    "alamat_singkat"?: string | null,"business_id"?: string,"created_at"?: string,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko"?: string,"slug"?: string | null,"updated_at"?: string
+                    "alamat_singkat"?: string | null,"business_id"?: string,"created_at"?: string,"deskripsi_singkat"?: string | null,"katalog_aktif"?: boolean,"kontak"?: string | null,"logo_path"?: string | null,"nama_toko"?: string,"slug"?: string | null,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -903,11 +885,7 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "graphql_public": {
-          Enums: {
-            
-          }
-        },"public": {
+  "public": {
           Enums: {
             "account_type": ["ASET", "LIABILITAS", "EKUITAS", "PENDAPATAN", "HPP", "BEBAN"],"order_status": ["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"],"stock_movement_type": ["MASUK", "KELUAR", "PENYESUAIAN"]
           }
