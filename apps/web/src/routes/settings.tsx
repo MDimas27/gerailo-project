@@ -1,7 +1,7 @@
 // Pengaturan identitas toko & rekening (M8 Task 10) — edit store_profiles +
 // bank_accounts via RLS owner. Halaman pembeli /t/:token membaca data ini.
 // BUKAN pengaturan profil usaha (businesses) — backlog M1 tetap terpisah.
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 import {
   identitasTokoFormSchema,
@@ -25,6 +25,16 @@ import {
   useUrlQris,
 } from "@/hooks/use-qris";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
+import { useBusinesses } from "@/hooks/use-businesses";
+import {
+  useHapusLogo,
+  useSimpanDeskripsiToko,
+  useSimpanProfilUsaha,
+  useUnggahLogo,
+} from "@/hooks/use-profil-usaha";
+import { KartuUploadGambar } from "@/components/kartu-upload-gambar";
+import { BUCKET_GAMBAR } from "@/lib/katalog-media";
+import { batasDeskripsi, profilUsahaSchema } from "@/lib/profil-usaha";
 
 const fieldClass =
   "min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
@@ -36,10 +46,12 @@ export function SettingsPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
       <HeaderToko
-        judul="Identitas toko"
-        deskripsi="Dipakai di halaman transaksi pembeli (nama toko, kontak, dan rekening instruksi pembayaran). Bisa diubah kapan saja."
+        judul="Pengaturan usaha"
+        deskripsi="Kelola profil usaha, logo, dan identitas toko yang tampil di halaman pembeli serta katalog."
         kembali={{ to: "/", label: "← Beranda" }}
       />
+
+      <FormProfilUsaha />
 
       {profil.isPending ? (
         <p className="text-sm text-muted">Memuat pengaturan…</p>
@@ -61,6 +73,180 @@ export function SettingsPage() {
       )}
 
     </main>
+  );
+}
+
+// Slice A — satu form "Profil usaha & katalog" (sisa M1 + logo/deskripsi untuk M9).
+// Ikut pola form eksisting (binding f); ukuran deskripsi dua-lapis (UI maxlength +
+// CHECK DB 0020). Logo memakai KartuUploadGambar reusable (bucket katalog-media).
+function FormProfilUsaha() {
+  const businesses = useBusinesses();
+  const profil = useProfilToko();
+  const business = businesses.data?.[0];
+  const profilToko = profil.data?.profil ?? null;
+
+  if (businesses.isPending || profil.isPending) {
+    return (
+      <Card>
+        <p className="text-sm text-muted">Memuat profil usaha…</p>
+      </Card>
+    );
+  }
+
+  if (businesses.error || profil.error || !business) {
+    return (
+      <Card>
+        <p className="text-sm font-medium text-danger" role="alert">
+          Gagal memuat profil usaha. Coba muat ulang halaman.
+        </p>
+      </Card>
+    );
+  }
+
+  return <FormProfilFields business={business} profilToko={profilToko} />;
+}
+
+type ProfilTokoRingkas = {
+  logo_path: string | null;
+  deskripsi_singkat: string | null;
+};
+
+function FormProfilFields({
+  business,
+  profilToko,
+}: {
+  business: { nama: string; jenis: string; metode_bayar: string };
+  profilToko: ProfilTokoRingkas | null;
+}) {
+  const [nama, setNama] = useState(business.nama);
+  const [jenis, setJenis] = useState(business.jenis);
+  const [metode, setMetode] = useState(business.metode_bayar);
+  const [deskripsi, setDeskripsi] = useState(profilToko?.deskripsi_singkat ?? "");
+  const [galat, setGalat] = useState<string | null>(null);
+  const [sukses, setSukses] = useState<string | null>(null);
+  const [sibuk, setSibuk] = useState(false);
+
+  const simpanUsaha = useSimpanProfilUsaha();
+  const simpanDeskripsi = useSimpanDeskripsiToko();
+  const unggahLogo = useUnggahLogo();
+  const hapusLogo = useHapusLogo();
+
+  const kirim = async (event: FormEvent) => {
+    event.preventDefault();
+    setGalat(null);
+    setSukses(null);
+
+    const hasil = profilUsahaSchema.safeParse({
+      nama,
+      jenis,
+      metode_bayar: metode,
+      deskripsi_singkat: deskripsi,
+    });
+
+    if (!hasil.success) {
+      setGalat("Periksa nama (1–120), jenis (1–60), dan deskripsi (maks 200 karakter).");
+      return;
+    }
+
+    setSibuk(true);
+    try {
+      await simpanUsaha.mutateAsync({
+        nama: hasil.data.nama,
+        jenis: hasil.data.jenis,
+        metode_bayar: hasil.data.metode_bayar,
+      });
+      await simpanDeskripsi.mutateAsync(hasil.data.deskripsi_singkat);
+      setSukses("Profil usaha tersimpan.");
+    } catch (error) {
+      setGalat(error instanceof Error ? error.message : "Gagal menyimpan profil usaha.");
+    } finally {
+      setSibuk(false);
+    }
+  };
+
+  return (
+    <Card className="flex flex-col gap-4">
+      <div>
+        <h2 className="text-base font-semibold text-ink">Profil usaha &amp; katalog</h2>
+        <p className="mt-0.5 text-xs text-muted">
+          Identitas usaha dan deskripsi yang akan tampil di halaman pembeli/katalog.
+        </p>
+      </div>
+
+      <form className="flex flex-col gap-3" onSubmit={(event) => void kirim(event)}>
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          Nama usaha
+          <input
+            className={fieldClass}
+            maxLength={120}
+            onChange={(event) => setNama(event.target.value)}
+            required
+            value={nama}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          Jenis usaha
+          <input
+            className={fieldClass}
+            maxLength={60}
+            onChange={(event) => setJenis(event.target.value)}
+            required
+            value={jenis}
+          />
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          Metode pembayaran utama
+          <select
+            className={fieldClass}
+            onChange={(event) => setMetode(event.target.value)}
+            value={metode}
+          >
+            <option value="TRANSFER">Transfer bank</option>
+            <option value="COD">COD</option>
+            <option value="QRIS">QRIS</option>
+            <option value="LAINNYA">Lainnya</option>
+          </select>
+        </label>
+
+        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          Deskripsi singkat (maks {batasDeskripsi})
+          <textarea
+            className={`${fieldClass} min-h-20 py-2`}
+            maxLength={batasDeskripsi}
+            onChange={(event) => setDeskripsi(event.target.value)}
+            value={deskripsi}
+          />
+          <span className="text-xs font-normal text-muted">
+            {deskripsi.length}/{batasDeskripsi}
+          </span>
+        </label>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <Button disabled={sibuk} type="submit">
+            {sibuk ? "Menyimpan..." : "Simpan profil"}
+          </Button>
+          {sukses ? <p className="text-sm font-medium text-success">{sukses}</p> : null}
+        </div>
+
+        {galat ? (
+          <p className="text-sm font-medium text-danger" role="alert">
+            {galat}
+          </p>
+        ) : null}
+      </form>
+
+      <KartuUploadGambar
+        altGambar="Logo toko"
+        bucket={BUCKET_GAMBAR}
+        deskripsi="Tampil di header aplikasi dan (nanti) katalog publik. JPG/PNG/WebP maks 1 MB."
+        judul="Logo toko"
+        onHapus={() => hapusLogo.mutateAsync()}
+        onUnggah={(berkas) => unggahLogo.mutateAsync(berkas)}
+        path={profilToko?.logo_path ?? null}
+      />
+    </Card>
   );
 }
 

@@ -1,8 +1,11 @@
 import type { ReactNode } from "react";
+import { useState } from "react";
 import { LogOut, Settings } from "lucide-react";
 import { Link } from "react-router";
 
+import { urlGambarPublik } from "@/lib/katalog-media";
 import { useBusinesses } from "@/hooks/use-businesses";
+import { useProfilToko } from "@/hooks/use-store-profile";
 import { useAuth } from "@/lib/auth";
 
 // Header konsisten gaya Stitch untuk 4 layar utama seller (ACC: G3 cakupan
@@ -22,8 +25,12 @@ export function HeaderToko({
 }) {
   const { signOut } = useAuth();
   const businesses = useBusinesses();
+  const profil = useProfilToko();
   const namaToko = businesses.data?.[0]?.nama?.trim() ?? "";
   const inisial = namaToko.slice(0, 2).toUpperCase() || "G";
+  const logoPath = profil.data?.profil?.logo_path ?? null;
+  // Fallback: logo hilang/URL rusak → avatar inisial (pembekuan ACC #3).
+  const [gagalLogo, setGagalLogo] = useState<string | null>(null);
 
   return (
     <header className="flex flex-col gap-3">
@@ -42,12 +49,21 @@ export function HeaderToko({
           <span className="max-w-[8.5rem] truncate text-xs text-muted">
             {namaToko || "Toko"}
           </span>
-          <span
-            aria-hidden="true"
-            className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
-          >
-            {inisial}
-          </span>
+          {logoPath && gagalLogo !== logoPath ? (
+            <img
+              alt="Logo toko"
+              className="size-8 shrink-0 rounded-full border border-border object-cover"
+              onError={() => setGagalLogo(logoPath)}
+              src={urlGambarPublik(logoPath)}
+            />
+          ) : (
+            <span
+              aria-hidden="true"
+              className="flex size-8 shrink-0 items-center justify-center rounded-full bg-primary-soft text-xs font-semibold text-primary"
+            >
+              {inisial}
+            </span>
+          )}
           <Link
             aria-label="Pengaturan"
             className="flex size-9 shrink-0 items-center justify-center rounded-control border border-border bg-surface text-ink"

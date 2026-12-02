@@ -1,5 +1,7 @@
 // Hook Pengaturan identitas toko (M8 Task 10) — akses via supabase-js dengan
-// RLS owner (pola API-CONTRACTS §C, TANPA RPC baru); tabel 0017/0018.
+// RLS owner (pola API-CONTRACTS §C, TANPA RPC baru); tabel 0017 (profil toko).
+// 0018 = payment_reports (bukan di hook ini). Slice A menambah logo_path &
+// deskripsi_singkat (0020) — key ["store-profile", businessId] tunggal.
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 
 import { supabase } from "@/lib/supabase";
@@ -10,6 +12,8 @@ export type ProfilToko = {
   nama_toko: string;
   kontak: string | null;
   alamat_singkat: string | null;
+  logo_path: string | null;
+  deskripsi_singkat: string | null;
 };
 
 export type RekeningToko = {
@@ -34,7 +38,7 @@ export function useProfilToko() {
       const [profilRes, rekeningRes] = await Promise.all([
         supabase
           .from("store_profiles")
-          .select("business_id,nama_toko,kontak,alamat_singkat")
+          .select("business_id,nama_toko,kontak,alamat_singkat,logo_path,deskripsi_singkat")
           .eq("business_id", businessId!)
           .maybeSingle(),
         supabase

@@ -3,8 +3,9 @@
 // tahan perubahan domain/project.
 export const BUCKET_GAMBAR = "katalog-media";
 
-/** Membangun URL Storage publik dari path relatif. Menolak URL absolut & path kosong. */
-export function urlGambarPublik(path: string): string {
+/** Membangun URL Storage publik dari path relatif. Menolak URL absolut & path kosong.
+ *  `bucket` opsional supaya komponen upload reusable (Slice B: foto produk). */
+export function urlGambarPublik(path: string, bucket: string = BUCKET_GAMBAR): string {
   const bersih = path.trim().replace(/^\/+/, "");
 
   if (bersih === "" || /^[a-z][a-z0-9+.-]*:\/\//i.test(bersih) || bersih.includes("..")) {
@@ -12,5 +13,5 @@ export function urlGambarPublik(path: string): string {
   }
 
   const dasar = (import.meta.env.VITE_SUPABASE_URL ?? "").replace(/\/+$/, "");
-  return `${dasar}/storage/v1/object/public/${BUCKET_GAMBAR}/${bersih}`;
+  return `${dasar}/storage/v1/object/public/${bucket}/${bersih}`;
 }
