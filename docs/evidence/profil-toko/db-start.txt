@@ -1,0 +1,1 @@
+{"_tag":"Error","error":{"code":"StatusDbNotRunningError","message":"supabase_db_gerailo container is not running: created"}}

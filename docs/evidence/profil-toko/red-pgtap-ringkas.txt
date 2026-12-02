@@ -1,0 +1,12 @@
+﻿psql:/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+psql:/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:96: ERROR:  column "deskripsi_singkat" of relation "store_profiles" does not exist
+LINE 2: set deskripsi_singkat = 'hacked'
+/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql .. 
+# Failed test 1: "logo_path & deskripsi_singkat ada dan nullable (P1)"
+#     died: 42703: column "deskripsi_singkat" of relation "store_profiles" does not exist
+#       caught: 42703: column "deskripsi_singkat" of relation "store_profiles" does not exist
+/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql (Wstat: 768 (exited 3) Tests: 4 Failed: 3)
+  Failed tests:  1, 3-4
+  Parse errors: Bad plan.  You planned 14 tests but ran 4.
+Files=1, Tests=4,  0 wallclock secs ( 0.05 usr  0.01 sys +  0.02 cusr  0.01 csys =  0.09 CPU)
+Result: FAIL
