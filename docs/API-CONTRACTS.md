@@ -59,7 +59,7 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 | `mark_ready(p_order_id)` | DIKONFIRMASI/DP_DITERIMA → SIAP_DIKIRIM; tanpa jurnal/stok | aksi "siap dikirim" M8 |
 | `add_payment_report(p_token, p_jumlah, p_tanggal?, p_catatan, p_url_bukti?)` | SECURITY DEFINER by token → insert payment_reports (DILAPORKAN); TIDAK menulis payments/jurnal/status | lapor bayar buyer P1 |
 | `resolve_payment_report(p_report_id, p_status)` | KONFIRMASI/DITOLAK; uang tetap dicatat via `record_payment` | konfirmasi laporan P1 |
-| `get_public_catalog(p_slug)` | SECURITY DEFINER: hanya produk aktif+tampil_katalog (tanpa HPP/stok_min/alias); slug salah = kosong | katalog publik M9 |
+| `get_public_catalog(p_slug)` | SECURITY DEFINER pin search_path: `{toko, produk[]}` — toko {nama_toko, logo_path, deskripsi, kontak, alamat_singkat, slug}; produk aktif+tampil_katalog (foto, nama, harga/promo, varian = LABEL, chip stok) — TANPA HPP/stok_min/alias/angka stok; slug salah/katalog mati = NULL | katalog publik M9 |
 | `add_order_lead(p_slug, p_items, p_nama, p_telepon, p_alamat?, p_catatan?)` | SECURITY DEFINER by slug → insert order_leads; TIDAK menulis orders/payments/jurnal | form pemesanan Fase 2 |
 | `convert_order_lead(p_lead_id)` | Dedup/buat customer + order DRAFT + items — satu transaksi, tanpa jurnal; lead → DIKONVERSI | inbox lead Fase 2 |
 | `post_journal(p_business_id, p_kejadian, p_tanggal, p_order_id, p_reversi_dari_id, p_lines)` | **INTERNAL** — REVOKE dari anon/authenticated; dipanggil RPC lain; assertion debit=kredit + constraint trigger DEFERRED + jurnal immutable | mesin jurnal |
@@ -116,9 +116,23 @@ ditutup dari akses langsung (termasuk `service_role`).
 ## F. Katalog publik toko (M9 — `/toko/:slug`, ADR-12)
 
 - Route SPA publik (tanpa login) memanggil `GET /api/public/catalog/:slug` → RPC
-  `get_public_catalog`; share WA + QR dari layar katalog seller.
-- Fase 1: tombol "Pesan via WhatsApp" → wa.me seller + teks terstruktur → masuk lewat
-  Smart Paste (M3, fixture khusus) — TANPA tulis publik.
+  `get_public_catalog(p_slug)` SECURITY DEFINER (pin `search_path`, pola 0019;
+  guard `aktif + tampil_katalog + katalog_aktif` dievaluasi di dalam fungsi) —
+  respons SATU-PANGGILAN `{toko, produk[]}`: `toko` = {nama_toko, logo_path,
+  deskripsi_singkat, kontak, alamat_singkat, slug} (blok 01 Blueprint); `produk[]`
+  = {id, nama, foto_paths (≤3), varian = LABEL saja (tanpa angka stok/qty),
+  harga_jual, harga_promo, chip stok Tersedia/Menipis/Habis} (blok 02).
+- 404 paritas: slug salah ATAU `katalog_aktif=false` → RPC NULL → Worker API balas
+  **404 JSON**; halaman `/toko/*` = shell SPA **status 404 tanpa meta per-toko**
+  (tanpa kebocoran eksistensi). Slug tidak di-log penuh.
+- `og:image` server-side: Worker menyuntik og:title/og:description/og:image(logo
+  bila ada)/og:url ke HTML `/toko/:slug` — semua nilai **ter-escape** (input
+  hostil `<script>`/`>`/`"` = FAIL KERAS, test Vitest); tanpa logo → tanpa
+  og:image. Rate limit 30/menit + `no-store` (pola QRIS/M8).
+- Share WA + salin link + QR code di layar katalog seller; events PostHog
+  `katalog_view{slug}` & `wa_click{slug, item_id}` (skema §9.1 SSoT, tanpa PII).
+- Fase 1: tombol "Pesan via WhatsApp" → wa.me seller + teks terstruktur (format
+  ter-cek golden parser #11) → masuk lewat Smart Paste (M3) — TANPA tulis publik.
 - Fase 2 (bulan ke-2): form pemesanan → `POST .../order-lead` → `order_leads` (BARU) →
   seller konversi via `convert_order_lead` → order DRAFT M4 → link transaksi M8.
 - WAJIB: hanya produk `aktif+tampil_katalog`, TANPA HPP/stok_min/stok angka, rate
