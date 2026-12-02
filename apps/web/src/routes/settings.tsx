@@ -870,10 +870,8 @@ function KartuKatalogPublik({
       <div className="flex flex-col gap-2 rounded-control bg-background p-3">
         <p className="text-sm font-semibold text-ink">QR katalog</p>
         <p className="text-xs text-muted">
-          QR ini membuka katalog Anda. Tempel di kemasan, poster, status
-          WhatsApp, atau bio sosmed — pembeli scan lalu langsung melihat
-          katalog. Bagikan via WhatsApp memakai link (bukan gambar QR); unduh
-          QR untuk dipasang manual.
+          Scan untuk membuka katalog. Tempel di kemasan, poster, status WA, atau
+          bio sosmed.
         </p>
 
         {slugValid ? (

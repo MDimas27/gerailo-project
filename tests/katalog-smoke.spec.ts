@@ -172,6 +172,19 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   await page.screenshot({ path: `${EVIDENCE}/CEK1-settings-katalog.png`, fullPage: true });
   catat("CEK1 settings katalog", true, `slug ${profilAwal!.slug} & tombol toggle tampil`);
 
+  // === CEK1b: Smart Paste tersedia di sidebar desktop (permintaan founder 3 Des) ===
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  const tautanPaste = page.getByRole("link", { name: "Smart Paste" });
+  await expect(tautanPaste).toBeVisible({ timeout: 30_000 });
+  await tautanPaste.click();
+  await page.waitForURL("**/paste", { timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Smart Paste" })).toBeVisible({ timeout: 30_000 });
+  await page.screenshot({ path: `${EVIDENCE}/CEK1b-smart-paste-desktop.png` });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  catat("CEK1b sidebar Smart Paste", true, "desktop sidebar → /paste (textarea) terbuka");
+
   // Pastikan katalog aktif + produk tampil (setup via REST, lalu buktikan halaman).
   await rest(`store_profiles?business_id=eq.${businessId}`, "PATCH", { katalog_aktif: true });
   await rest(`products?id=eq.${produkAwal!.id}`, "PATCH", { tampil_katalog: true });
