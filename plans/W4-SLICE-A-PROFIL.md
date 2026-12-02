@@ -72,13 +72,38 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 - N/A: docs/ACCOUNTING-RULES.md — nol jurnal/uang. `apps/worker/**` = **dilarang** (binding d).
 - [x] sop/SWARM-DISCIPLINE.md · sop/MODEL-ROUTING.md (tanpa deviasi)
 
+### Amendemen ACC PLAN (2 Des 2026 — WAJIB, dibekukan sebelum Task ④)
+
+- **§2 Backfill & UPDATE-only**: `create_business` (0001:125) tidak membuat `store_profiles`;
+  `0017` tanpa backfill ⇒ baris **tidak dijamin** ada. Keputusan: 0020 menambah **backfill
+  idempotent** (`on conflict (business_id) do nothing`, `katalog_aktif=false`, **`nama_toko` =
+  `businesses.nama`** — NOT NULL 0017:12) + hook **UPDATE-only**; pgTAP menambah assertion
+  backfill (jalankan statement 2× → cakupan `count(store_profiles) ≥ count(businesses)` dan
+  tidak berlipat).
+- **P7 (baru)**: grant `UPDATE` kolom `businesses(nama,jenis,metode_bayar)` untuk `authenticated`
+  diuji via `information_schema.column_privileges` — jangan sampai Task ⑥ berhenti di tengah.
+- **V3 no-upscale**: `ukuranTarget(800,600) → (800,600)` (kompresi tidak memperbesar).
+- **Fallback `<img onError>`** di HeaderToko (logo hilang/URL rusak → avatar inisial) — S3/S5.
+- **Satu keluarga query key**: hook gabung + HeaderToko memakai key identik (dedup TanStack).
+- **`KartuUploadGambar` parametrizable** (`bucket`, `prefixPath`, `onUpload`) — reusable slice B.
+- **PK/grant**: granat kolom `0002:19` mencakup ketiga kolom — P7 membuktikannya, bukan asumsi.
+
 ## Keputusan desain dibekukan (usulan PLAN — final di GATE PLAN)
 
 1. **Migrasi `0020_profil_usaha.sql`** (additive murni):
    `alter table public.store_profiles add column logo_path text, add column deskripsi_singkat text;`
    + named constraint `store_profiles_deskripsi_max`
    `check (deskripsi_singkat is null or char_length(deskripsi_singkat) <= 200)` — nullable,
-   tanpa backfill, tanpa tabel baru, tanpa RPC, tanpa sentuh kolom eksisting.
+   tanpa backfill data bisnis, tanpa tabel baru, tanpa RPC, tanpa sentuh kolom eksisting.
+   **+ BACKFILL idempotent (amendemen ACC PLAN §2; koreksi teknis: `nama_toko` NOT NULL):**
+   `insert into public.store_profiles (business_id, nama_toko, slug, katalog_aktif)
+    select id, nama, 'toko-' || id, false from public.businesses
+    on conflict (business_id) do nothing;`
+   — `nama_toko` wajib diisi dari `businesses.nama` (0017:12 NOT NULL; usulan awal tanpa kolom
+   ini akan gagal — koreksi dicatat); slug default unik aman (format constraint 0017),
+   `katalog_aktif=false` = tidak mengubah permukaan publik. **Fakta pendukung**: `create_business`
+   (0001:125) TIDAK membuat `store_profiles`; `0017` tanpa backfill → baris tidak dijamin ada ⇒
+   hook = **UPDATE-only** (bukan upsert; `nama_toko not null` membuat INSERT parsial gagal).
 2. **Bucket `katalog-media`**: `public=true, file_size_limit=1048576,
    allowed_mime_types=['image/jpeg','image/png','image/webp']`, `on conflict (id) do nothing`.
    Policy `katalog_media_{insert,select,update,delete}_own` = **adaptasi persis 0019**
@@ -102,8 +127,15 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
    sama `store-profile`** (cache TanStack, tanpa endpoint baru); fallback avatar inisial.
 8. **Hook baru `use-profil-usaha.ts`**: query gabung (businesses + store_profiles) + mutations:
    `simpanProfilUsaha` (UPDATE `businesses` set nama/jenis/metode_bayar — RLS owner, tanpa RPC),
-   `simpanProfilKatalog` (upsert store_profiles deskripsi_singkat), `unggahLogo` (storage upload +
-   set logo_path), `hapusLogo` (remove + null-kan). INVALIDATE query keys sesuai.
+   `simpanProfilKatalog` (**UPDATE-only** `store_profiles.deskripsi_singkat` — bukan upsert,
+   amendemen §2), `unggahLogo` (storage upload + set logo_path), `hapusLogo` (remove + null-kan).
+   **Satu keluarga query key (pembekuan #4)**: hook gabung dan `HeaderToko` memakai key yang sama
+   (`["store-profile", businessId]` diperluas / key gabungan tunggal) — tidak ada dua key untuk
+   data identik; HeaderToko boleh konsumsi hook gabung (dedup cache TanStack).
+9. **`KartuUploadGambar` parametrizable (pembekuan #5)**: props `bucket`, `prefixPath`,
+   `onUpload(path)` — TIDAK hardcode store_profiles; slice B memakainya untuk `foto_paths`.
+10. **Fallback `<img onError>` (pembekuan #3)**: logo yang gagal dimuat (objek hilang/URL rusak)
+    → HeaderToko jatuh ke avatar inisial; diuji S3/S5.
 9. **Tag produksi `profil-toko-production-v1`** — dibuat **sebelum** docs penutup (pola #75);
    provenance mencatat **Worker Version unchanged: `4c7388a2-…`** (binding d).
 10. **Dilarang**: menyentuh `apps/worker/**`, `packages/shared`, `main.tsx`, `app-shell`,
@@ -134,9 +166,11 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 | P4 | Anon ditolak | `0017:110-112` + LESSONS #74 | anon SELECT `store_profiles` → **42501** (tanpa grant); anon INSERT ditolak | Guard permanen (0017 sudah benar); RED utama = P1/P5 | idem |
 | P5 | Bucket config | ACC (iii) + `0019:89-98` | `storage.buckets`: public=**true**, limit=1048576, mime = 3 (jpeg/png/webp) | MERAH: bucket belum ada (`select ... = 0`) | idem |
 | P6 | Policy storage owner | binding (b) + `0019:100-165` | owner INSERT path `{own_id}/x` **OK**; INSERT path usaha lain **ditolak**; DELETE path sendiri OK; anon INSERT ditolak | MERAH: policy belum ada (insert anon diterima bila bucket belum ada → test gagal) | idem |
+| P7 | Grant update businesses | amendemen ACC §3.1 + `0002:19` | `information_schema.column_privileges`: `authenticated` punya UPDATE untuk `nama`,`jenis`,`metode_bayar` (3 baris) | Bukan RED (grant sejak 0002) — **guard permanen**; bila gagal, EXECUTE berhenti sebelum Task ⑥ | idem |
+| P8 | Backfill idempotent | amendemen ACC §2 | jalankan statement backfill **2×** setelah fixture business → `count(store_profiles) ≥ count(businesses)` & count tidak berlipat | MERAH: kolom/bucket belum ada; sebelum migrasi statement gagal (42703) | idem |
 | V1 | `profilUsahaSchema` | ACC (i) + `0001` kolom | nama 1–120 (trim), jenis 1–60, metode_bayar ∈ 4 nilai, deskripsi 0–200; **200 ok / 201 ditolak**; nama kosong/121 ditolak | MERAH: `Cannot find module './profil-usaha.js'` — artefak `red-vitest.txt` | `lib/profil-usaha.ts` + test |
 | V2 | `urlGambarPublik` | binding (a) | path valid → URL publik `…/object/public/katalog-media/{path}`; **URL absolut ditolak**; path kosong ditolak | MERAH bersama V1 | `lib/katalog-media.ts` + test |
-| V3 | Validasi gambar murni | ACC (iii) + Blueprint kompresi | `tipeUkuranValid`: jpeg/png/webp ≤1 MB **ok**; >1 MB **ditolak**; `image/gif`/txt **ditolak**; `ukuranTarget(2400,800)` → (1200,400); EXIF-drop via re-encode = **smoke CEK5** (jujur, tanpa jsdom) | MERAH bersama V1 | `lib/kompresi-gambar.ts` + test |
+| V3 | Validasi gambar murni | ACC (iii) + Blueprint kompresi + amendemen §3.2 | `tipeUkuranValid`: jpeg/png/webp ≤1 MB **ok**; >1 MB **ditolak**; `image/gif`/txt **ditolak**; `ukuranTarget(2400,800)` → (1200,400); **`ukuranTarget(800,600)` → (800,600) tanpa upscale**; EXIF-drop via re-encode = **smoke CEK5** (jujur, tanpa jsdom) | MERAH bersama V1 | `lib/kompresi-gambar.ts` + test |
 | S1 | CEK0 bundle | kontrak #56 | bundle staging ter-load (SW/cache dibersihkan #40) | bundle lama → fail | `tests/profil-smoke.spec.ts` |
 | S2 | CEK1 form profil tersimpan | binding (f) pola form QRIS | edit nama/jenis/metode_bayar/deskripsi → tersimpan & tampil; badge sukses | form belum ada → fail | idem |
 | S3 | CEK2 upload logo → header | binding (a)/(c)+Stitch | upload → pratinjau + **HeaderToko 4 halaman menampilkan logo** (bukan inisial) | logo belum ada → fail | idem |
@@ -181,8 +215,8 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
 
 ## Definition of Done
 
-- [ ] Golden P1–P6 & V1–V3 terbukti **MERAH dulu** (artefak) → HIJAU; pgTAP **584 → 584+n** (n ≤ 14);
-      Vitest **260 → 260+n** (n ≤ 10); angka baru dicatat AGENTS.
+- [ ] Golden P1–P8 & V1–V3 terbukti **MERAH dulu** (artefak) → HIJAU; pgTAP **584 → 584+14**
+      (≤14); Vitest **260 → 260+n** (n ≤ 10); angka baru dicatat AGENTS.
 - [ ] lint 0 error · typecheck · build · `check:mojibake` hijau.
 - [ ] Smoke dua-mode **CEK0–CEK10 PASSED** staging & produksi (desktop + sesi HP; HP bila WAF hidup
       — label jujur; CEK6b akun baru dev-lokal Mailpit, label jujur bila belum).
