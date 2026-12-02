@@ -6,8 +6,8 @@
 
 | Meta | Nilai |
 | --- | --- |
-| Versi | 2.1 |
-| Tanggal | 30 November 2026 |
+| Versi | 2.2 |
+| Tanggal | 2 Desember 2026 |
 | Status | Baseline arah produk, bisnis, dan pengembangan (pra-rilis publik) |
 | Platform utama | Progressive Web App (PWA) |
 | Target pasar awal | Indonesia |
@@ -21,6 +21,7 @@
 | 1.0 | 30 November 2026 | Baseline awal blueprint induk: visi, dua mode operasional, halaman publik pelanggan, model data, arsitektur, roadmap, dan strategi bisnis | Baseline |
 | 2.0 | 30 November 2026 | Pemantapan konsep: katalog digital (Shareable Business Catalog) disatukan sebagai bagian organik ekosistem produk — tahap pra-pesanan pada rantai nilai, halaman publik kedua, entitas data, target milestone, strategi akuisisi, metrik, dan keputusan final | Baseline baru |
 | 2.1 | 30 November 2026 | Pemantapan dengan realita build: M1–M8 produksi; stack ADR-10 (Cloudflare Workers + Hono) menggantikan asumsi Edge Functions; URL publik `/t/{token}` dan `/toko/{slug}`; tulis publik staging-only; rules/00 §13–§14 naik ke §7.4; katalog = tampilan produk master M2 (ADR-12); Smart Paste = modul inti; jurnal double-entry immutable; narasi bisnis §1–4 dimatangkan; terminologi rilis (MVP publik vs backlog pengembangan berikutnya) | Baseline baru |
+| 2.2 | 2 Desember 2026 | Keputusan post-audit UI: navigasi global G1 produksi (tag `g1-production-v1`); foto produk 1–3 + logo/deskripsi toko **adalah isi M9 Fase 1** (slice A "profil & identitas toko" + slice B katalog `/toko/{slug}`), termasuk `og:image` server-side untuk preview share WhatsApp; re-open gap audit G7 (foto kartu seller) ke window M9; upload dokumen/quotation **ditolak di MVP** (backlog pascalaunch — citra saja, bukan dokumen); laporan cetak formal **pascalaunch** (print CSS murni, nomor dokumen deterministik `{slug}-{periode}`, disclaimer bukan-audit) | Baseline baru |
 
 > Dokumen ini adalah acuan bersama setiap kali mengambil keputusan produk, mendesain database, menulis kode, menentukan prioritas fitur, maupun menyusun strategi bisnis. Dokumen ini tidak berarti semua hipotesis bisnis sudah terbukti; aspek harga, segmentasi, diferensiasi, dan product-market fit harus terus divalidasi.
 

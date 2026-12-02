@@ -8,7 +8,7 @@
 | W1 · 19–25 Nov | Fondasi: repo, CI deploy, skema DB+migrasi, auth, COA seed, **M2 produk** (+ kolom katalog M9: foto/deskripsi/kategori/harga promo/tampil_katalog), onboarding dasar; daftar KYC | Produk mentah di staging; CRUD produk jalan; KYC terkirim | Deploy otomatis jalan; pengguna internal bisa daftar & buat produk |
 | W2 · 26 Nov–2 Des | **M3 Smart Paste**: parser pola, matching katalog, form konfirmasi, golden test, fallback AI; KYC follow-up | Alur chat→draft order; log ekstraksi aktif | Seluruh kasus uji parser lulus; draft tersimpan & bisa diedit |
 | W3 · 3–9 Des | **M4 order & pembayaran** + **M5 stok** + **M6 pelanggan** + mesin jurnal + **M7 laporan inti** + export | Alur ujung-ke-ujung: chat→order→DP→kirim→lunas→laporan | Semua jurnal fixture seimbang; laba rugi & arus kas cocok jurnal |
-| W4 · 10–16 Des | **M8 Smart Transaction Page** (P0: halaman pembeli ber-token, share WhatsApp, status dinamis; P1: lapor bukti bayar + PDF print + resi klik) + **M9 Fase 1 katalog publik + share + QR + pesan via WA (P1, bila sisa waktu)** + hardening: PWA install + Web Share Target, RLS audit, backup + uji restore, billing QRIS/link, landing + harga + trial, privasi & syarat, onboarding 3 langkah | Produk siap jual; halaman pembeli tayang & teruji 3 kondisi; dokumen legal tayang; monitoring aktif | Uji penerimaan 3–5 penjual kenalan lolos tanpa bug penghalang |
+| W4 · 10–16 Des | **Realita (sinkron 2 Des):** M8 produksi 29 Nov–1 Des (tag `m8-production-v3`); **G1 AppShell produksi 2 Des** (tag `g1-production-v1`); **3–10 Des: slice A profil & identitas toko** (migrasi additive `store_profiles` + bucket publik `katalog-media` + komponen foto + edit profil usaha = sisa M1) **→ slice B katalog M9 Fase 1** (`/toko/{slug}` per Blueprint: header toko + kartu foto 1–3 + kategori + chip ketersediaan + share WA/QR + `og:image` Worker + events `katalog_view`/`wa_click`; foto juga di kartu seller — re-open gap audit G7); **11–16 Des: hardening** (backup/restore, Sentry+status, billing STARTER, landing+trial, legal PDP, onboarding) + uji iOS fisik + dry run pilot. Molor → pangkas scope dalam slice (urutan pemangkasan: multi-foto → slogan; tak dipotong: og:image, `katalog_aktif`, share), JANGAN geser tanggal | Produk siap jual; navigasi global terealisasi; katalog tayang & teruji; dokumen legal tayang; monitoring aktif | Uji penerimaan 3–5 penjual kenalan lolos tanpa bug penghalang |
 | 17–19 Des | Soft launch 10–20 UMKM pilot (17 Des) → **LAUNCH + trial 19 Des** | Pilot aktif; kanal dukungan WA siap | Checklist DoD launch 12/12 (di bawah) |
 
 ## Sprint → modul mapping
@@ -19,7 +19,7 @@
   - **Deviasi 27 Nov 2026 (ACC founder):** M7 dikerjakan **sebelum M6** —
     urutan aktual W3 = M4 → M5 → M7 → M6. M6 tidak dibatalkan, tetap setelah
     M7; alasan: laporan memvalidasi angka M1–M5 + menutup utang `.env`/smoke.
-- W4: M8 (utama, P0) → hardening semua modul + billing + legal
+- W4: realita (2 Des): M8 produksi → G1 AppShell produksi → slice A (profil/identitas, sisa M1) → slice B (M9 Fase 1 katalog + foto + og:image) → hardening + iOS fisik + dry run (11–16 Des)
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
 

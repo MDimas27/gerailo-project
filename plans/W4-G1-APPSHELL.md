@@ -1,6 +1,6 @@
 # W4-G1-APPSHELL — Navigasi global (bottom-nav 5 tujuan + sidebar desktop)
 
-> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **ACC PLAN (founder, 2 Des 2026) — beku; EXECUTE berjalan**
+> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **SELESAI — produksi 2 Des 2026 (tag `g1-production-v1` → `1e20294`)**
 > Gap G1 = satu dari **dua** gap `wajib-sebelum-pilot` di `docs/UI-UX.md` §11.1 (G2 Beranda sengaja
 > dipisah ke slice berikutnya; audit #85).
 > ACC PREP founder 1 Des 2026: koreksi binding D1–D8 (semua diadopsi di bawah, tanpa diubah).
@@ -144,8 +144,8 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
 | 7 | Wiring `main.tsx`: 3 grup route (shell / auth-only / publik) sesuai keputusan desain #5 | kode | `apps/web/src/main.tsx` | DeepSeek | [ ] |
 | 8 | Quality lokal: `pnpm lint` 0 error · typecheck · `pnpm test` (252+n) · build · `check:mojibake` → push → CI staging hijau (quality + db-tests no-op + db-migrate "up to date" + deploy) → catat bundle staging | ops | — | DeepSeek | [x] CI `46682261199` 4/4 @ `46a0d45`; bundle **`index-BQ4V9qpa.js`**; pgTAP **584**; migrate "up to date" |
 | 9 | **Smoke dua-mode** `tests/g1-smoke.spec.ts` CEK0–CEK14 (staging; CDP HP + desktop fallback) — semua lulus; artefak + screenshot ke `docs/evidence/g1-appshell/` | ops | `tests/g1-smoke.spec.ts` | DeepSeek | [x] staging **desktop+viewport HP 18/18 PASSED (1,1 mnt)**; mode HP staging **gagal DNS infra** (#61/#77) → HP **produksi** di Task 10 (HP terbukti bisa akses produksi) |
-| 10 | Review `/ecc-review` (assert diff: `vite.config.ts`/deps tak berubah; file halaman tersentuh = `settings.tsx` saja ≤2) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi CEK0–CEK14 → tag **`g1-production-v1`** (sebelum docs) → provenance (CI, commit, bundle, Worker Version ID, tag) | ops | — | GLM+founder | [ ] |
-| 11 | Penutup docs: AGENTS (status G1) · LESSONS **#88** · **sinkron baris W4 `docs/ROADMAP.md`** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md | GLM | [ ] |
+| 10 | Review `/ecc-review` (assert diff: `vite.config.ts`/deps tak berubah; file halaman tersentuh = `settings.tsx` saja ≤2) → cek manual founder → **ACC promosi** → `production.yml` + smoke produksi CEK0–CEK14 → tag **`g1-production-v1`** (sebelum docs) → provenance (CI, commit, bundle, Worker Version ID, tag) | ops | — | GLM+founder | [x] ACC 2 Des → CI **`46776796647`** → bundle **`index-DzVf33ls.js`** / Worker **`4c7388a2-…`** → smoke produksi **desktop 18/18 PASSED 23,6 dtk** (mode HP = WAF `net::ERR_FAILED` #46; cek manual founder HP incognito OK) → tag → `1e20294` |
+| 11 | Penutup docs: AGENTS (status G1) · LESSONS **#88** · **sinkron baris W4 `docs/ROADMAP.md`** · **SSoT changelog v2.2** · laporan `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md, docs/SSOT/Gerailo_Blueprint.md | GLM | [x] |
 
 ## Golden test matrix (WAJIB — dibekukan di fase PLAN)
 
@@ -199,12 +199,12 @@ Vitest 252 → 252+n; tag `g1-production-v1`; tenggat tuntas ≤10 Des.
 - [x] pgTAP **tetap `Files=19, Tests=584`** + log `db-migrate-staging` "up to date" (bukti nol DB) — masuk evidence.
 - [x] F3: guard MERAH pada fixture `â€™` + 0 false positive di tree bersih (artefak) — pola permanen di CI.
 - [x] `pnpm lint` 0 error · typecheck · build · `check:mojibake` hijau.
-- [ ] Smoke dua-mode **CEK0–CEK14 PASSED** di staging **dan** produksi — staging desktop **18/18 PASSED**; mode HP staging **gagal DNS infra** → HP produksi wajib di Task 10; SW/cache dibersihkan (#40).
+- [x] Smoke dua-mode **CEK0–CEK14 PASSED** di staging **dan** produksi — staging desktop **18/18 PASSED** (HP staging DNS infra); produksi **desktop 18/18 PASSED (23,6 dtk)**; mode HP produksi **WAF `net::ERR_FAILED` (#46)** — bukti HP = cek manual founder incognito (`produksi/hp/gagal-infra.txt`); SW/cache dibersihkan (#40).
 - [x] Review `/ecc-review` **MERGE** (HARD-RULES 6 butir + rules 00 §13 + assert diff D-safety).
-- [ ] Cek manual founder → ACC promosi: `production.yml` + smoke produksi **dua-mode** + tag **`g1-production-v1`** (sebelum docs, pola #75) + provenance (CI id, commit, bundle staging+produksi, Worker Version ID).
-- [ ] Evidence `docs/evidence/g1-appshell/`: `red-vitest.txt`, `red-guard-f3.txt`, `vitest-hijau.txt`, `retest-results.json` (staging 18/18), screenshot (mobile nav, sidebar desktop, gear, safe-area), `migrate-noop.txt`, provenance; HP produksi menyusul Task 10.
+- [x] Cek manual founder → ACC promosi: `production.yml` **`46776796647`** + tag **`g1-production-v1` → `1e20294`** (sebelum docs, pola #75) + provenance (bundle staging `BQ4V9qpa` / produksi **`DzVf33ls`**, Worker **`4c7388a2-3557-48ac-8be3-abbf46212942`**).
+- [x] Evidence `docs/evidence/g1-appshell/`: `red-vitest.txt`, `red-guard-f3.txt`, `vitest-hijau.txt`, `retest-results.json` (staging 18/18 + produksi 18/18), screenshot (mobile nav, sidebar desktop, gear, safe-area), `migrate-noop.txt`, `produksi/provenance.txt`.
 - [x] Rollback tercatat: Worker ke **`ddb8b54c-6b5a-4bdb-96ae-ebfd9c173d9b`** (baseline baru #87); DB forward-only N/A.
-- [ ] AGENTS + LESSONS **#88** + **ROADMAP baris W4 disinkron** (docs penutup); tenggat ≤10 Des; 11–16 Des tetap milik M9 Fase 1 + sisa M1.
+- [x] AGENTS + LESSONS **#88** + **ROADMAP baris W4 disinkron** + **SSoT changelog v2.2** (docs penutup); tenggat ≤10 Des terpenuhi 2 Des; 11–16 Des milik slice A/B + hardening.
 
 ## Risiko & mitigasi
 
