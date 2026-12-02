@@ -110,8 +110,7 @@ export function useUnggahLogo() {
 }
 
 /** Hapus objek + null-kan kolom; gagal hapus objek tidak menggagalkan reset kolom. */
-export function useHapusLogo() {
-  const { business } = usePrimaryBusiness();
+export function useHapusLogo() {  const { business } = usePrimaryBusiness();
   const businessId = business?.id ?? null;
   const queryClient = useQueryClient();
 
@@ -129,6 +128,31 @@ export function useHapusLogo() {
       if (lama) {
         await supabase.storage.from(BUCKET_GAMBAR).remove([lama]);
       }
+    },
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: kunciProfil(businessId) });
+    },
+  });
+}
+
+// M9 Fase 1 — identitas katalog publik: slug (CHECK 0017:21) + katalog_aktif.
+// UPDATE-only (baris dijamin backfill 0020); unique slug dilaporkan ke UI.
+export function useSimpanKatalogToko() {
+  const { business } = usePrimaryBusiness();
+  const businessId = business?.id ?? null;
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (input: { slug: string; katalog_aktif: boolean }) => {
+      if (!businessId) throw new Error("USAHA_TIDAK_DITEMUKAN");
+      const { error } = await supabase
+        .from("store_profiles")
+        .update({
+          slug: input.slug.trim(),
+          katalog_aktif: input.katalog_aktif,
+        })
+        .eq("business_id", businessId);
+      if (error) throw error;
     },
     onSuccess: async () => {
       await queryClient.invalidateQueries({ queryKey: kunciProfil(businessId) });

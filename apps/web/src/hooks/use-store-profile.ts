@@ -14,6 +14,9 @@ export type ProfilToko = {
   alamat_singkat: string | null;
   logo_path: string | null;
   deskripsi_singkat: string | null;
+  /** M9 Fase 1 — identitas katalog publik. */
+  slug: string | null;
+  katalog_aktif: boolean;
 };
 
 export type RekeningToko = {
@@ -38,7 +41,7 @@ export function useProfilToko() {
       const [profilRes, rekeningRes] = await Promise.all([
         supabase
           .from("store_profiles")
-          .select("business_id,nama_toko,kontak,alamat_singkat,logo_path,deskripsi_singkat")
+          .select("business_id,nama_toko,kontak,alamat_singkat,logo_path,deskripsi_singkat,slug,katalog_aktif")
           .eq("business_id", businessId!)
           .maybeSingle(),
         supabase

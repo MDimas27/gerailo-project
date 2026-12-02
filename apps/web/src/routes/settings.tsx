@@ -29,9 +29,11 @@ import { useBusinesses } from "@/hooks/use-businesses";
 import {
   useHapusLogo,
   useSimpanDeskripsiToko,
+  useSimpanKatalogToko,
   useSimpanProfilUsaha,
   useUnggahLogo,
 } from "@/hooks/use-profil-usaha";
+import { Copy, ExternalLink, QrCode, Share2 } from "lucide-react";
 import { KartuUploadGambar } from "@/components/kartu-upload-gambar";
 import { BUCKET_GAMBAR } from "@/lib/katalog-media";
 import { batasDeskripsi, profilUsahaSchema } from "@/lib/profil-usaha";
@@ -65,6 +67,13 @@ export function SettingsPage() {
             namaUsaha={business?.nama ?? ""}
             profil={profil.data.profil}
           />
+
+          {profil.data.profil ? (
+            <KartuKatalogPublik
+              aktifAwal={profil.data.profil.katalog_aktif}
+              slugAwal={profil.data.profil.slug ?? ""}
+            />
+          ) : null}
 
           <DaftarRekening rekening={profil.data.rekening} />
 
@@ -655,6 +664,206 @@ function KartuQris() {
       {unggah.isPending ? (
         <p className="text-sm text-muted">Mengunggah QRIS…</p>
       ) : null}
+    </Card>
+  );
+}
+
+// M9 Fase 1 — katalog publik seller: slug, toggle katalog_aktif, salin link,
+// Share WhatsApp, QR (dinamis; `qrcode` hanya dimuat saat diminta — ACC Q3①),
+// preview. Pola form eksisting, tanpa komponen visual baru di luar Stitch.
+const POLA_SLUG = /^[a-z0-9][a-z0-9-]{1,48}$/;
+
+function KartuKatalogPublik({
+  slugAwal,
+  aktifAwal,
+}: {
+  slugAwal: string;
+  aktifAwal: boolean;
+}) {
+  const simpan = useSimpanKatalogToko();
+  const [slug, setSlug] = useState(slugAwal);
+  const [aktif, setAktif] = useState(aktifAwal);
+  const [info, setInfo] = useState<string | null>(null);
+  const [galat, setGalat] = useState<string | null>(null);
+  const [qr, setQr] = useState<string | null>(null);
+  const [sibukQr, setSibukQr] = useState(false);
+
+  const link = `${window.location.origin}/toko/${slug}`;
+
+  const simpanSlug = async () => {
+    setInfo(null);
+    setGalat(null);
+
+    if (!POLA_SLUG.test(slug)) {
+      setGalat("Slug 3–49 karakter: huruf kecil, angka, tanda hubung.");
+      return;
+    }
+
+    try {
+      await simpan.mutateAsync({ slug, katalog_aktif: aktif });
+      setInfo("Slug katalog tersimpan.");
+    } catch (e) {
+      const pesan = e instanceof Error ? e.message : "";
+      setGalat(
+        pesan.includes("duplicate") || pesan.includes("23505")
+          ? "Slug sudah dipakai toko lain. Pilih slug berbeda."
+          : "Gagal menyimpan slug. Coba lagi.",
+      );
+    }
+  };
+
+  const toggleKatalog = async () => {
+    const baru = !aktif;
+    setInfo(null);
+    setGalat(null);
+
+    try {
+      await simpan.mutateAsync({ slug, katalog_aktif: baru });
+      setAktif(baru);
+      setInfo(
+        baru
+          ? "Katalog aktif — halaman publik tayang."
+          : "Katalog dimatikan — halaman publik 404.",
+      );
+    } catch {
+      setGalat("Gagal mengubah status katalog. Coba lagi.");
+    }
+  };
+
+  const salin = async () => {
+    setInfo(null);
+    setGalat(null);
+
+    try {
+      await navigator.clipboard.writeText(link);
+      setInfo("Link katalog disalin.");
+    } catch {
+      setGalat("Gagal menyalin link. Salin manual dari kolom link.");
+    }
+  };
+
+  const tampilkanQr = async () => {
+    setSibukQr(true);
+    setGalat(null);
+
+    try {
+      // Dynamic import: chunk qrcode hanya diunduh seller saat tombol ditekan.
+      const QRCode = await import("qrcode");
+      setQr(await QRCode.toDataURL(link, { width: 512, margin: 1 }));
+    } catch {
+      setGalat("Gagal membuat QR. Coba lagi.");
+    } finally {
+      setSibukQr(false);
+    }
+  };
+
+  return (
+    <Card className="flex flex-col gap-3">
+      <div>
+        <h2 className="text-base font-semibold text-ink">Katalog publik</h2>
+        <p className="text-xs text-muted">
+          Halaman <span className="font-mono">/toko/{slug || "slug"}</span>{" "}
+          menampilkan produk yang ditandai "Tampil di katalog". Status:{" "}
+          {aktif ? "aktif" : "mati (404)"}.
+        </p>
+      </div>
+
+      <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        Slug katalog
+        <input
+          className={fieldClass}
+          onChange={(event) =>
+            setSlug(
+              event.target.value.toLowerCase().replace(/[^a-z0-9-]/g, ""),
+            )
+          }
+          placeholder="toko-bu-siti"
+          value={slug}
+        />
+      </label>
+      <p className="break-all text-xs text-muted">Link: {link}</p>
+
+      <div className="flex flex-wrap gap-2">
+        <Button
+          disabled={simpan.isPending}
+          onClick={() => void simpanSlug()}
+          size="sm"
+          type="button"
+          variant="secondary"
+        >
+          Simpan slug
+        </Button>
+        <Button
+          onClick={() => void salin()}
+          size="sm"
+          type="button"
+          variant="secondary"
+        >
+          <Copy aria-hidden="true" className="size-3.5" />
+          Salin link
+        </Button>
+        <a
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
+          href={`https://wa.me/?text=${encodeURIComponent(`Lihat katalog toko kami: ${link}`)}`}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <Share2 aria-hidden="true" className="size-3.5" />
+          Share WhatsApp
+        </a>
+        <Button
+          disabled={sibukQr}
+          onClick={() => void tampilkanQr()}
+          size="sm"
+          type="button"
+          variant="secondary"
+        >
+          <QrCode aria-hidden="true" className="size-3.5" />
+          {sibukQr ? "Membuat QR…" : "Tampilkan QR"}
+        </Button>
+        <a
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
+          href={`/toko/${slug}`}
+          rel="noreferrer"
+          target="_blank"
+        >
+          <ExternalLink aria-hidden="true" className="size-3.5" />
+          Preview
+        </a>
+      </div>
+
+      <Button
+        onClick={() => void toggleKatalog()}
+        size="sm"
+        type="button"
+        variant="secondary"
+      >
+        {aktif ? "Matikan katalog (404)" : "Aktifkan katalog"}
+      </Button>
+
+      {qr ? (
+        <div className="flex flex-col items-center gap-2 pt-1">
+          <img
+            alt="QR katalog publik"
+            className="h-40 w-40 rounded-lg border border-border bg-white p-1"
+            src={qr}
+          />
+          <a
+            className="text-xs font-semibold text-primary"
+            download={`qr-${slug || "katalog"}.png`}
+            href={qr}
+          >
+            Unduh QR PNG
+          </a>
+        </div>
+      ) : null}
+
+      {galat ? (
+        <p className="text-sm font-medium text-danger" role="alert">
+          {galat}
+        </p>
+      ) : null}
+      {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
     </Card>
   );
 }
