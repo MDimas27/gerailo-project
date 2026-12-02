@@ -1,0 +1,18 @@
+Slice A — Profil & identitas toko — provenance PRODUKSI (2 Des 2026)
+=====================================================================
+bundle: index-QPfVbnTv.js
+bundle_staging: index-T2c8UuUX.js
+ciRun: 46801292304 (quality + deploy-production, approval founder)
+commit: 9b4c92e
+migrasi: 0020_profil_usaha.sql ter-apply produksi (production.yml db push)
+workerVersionId: ced509ab-a1e2-4ae1-bdb3-c5b6a7918698
+workerVersionSebelumnya: 4c7388a2-3557-48ac-8be3-abbf46212942
+catatan Worker: SOURCE Worker TIDAK berubah (binding d) — workflow `wrangler deploy`
+  tetap membuat Version ID baru; rollback: `wrangler versions rollback` ke
+  ced509ab (versi ini) atau 4c7388a2 (sebelumnya).
+smoke produksi: 13/13 PASSED 18,8 dtk (desktop chromium 390x844 + sesi HP)
+  — negatif anon storage 400 / tabel 401 / lintas usaha 0 baris;
+  G7 payments 16→16; data uji di-restore ("Dapur Bu Siti Smoke").
+mode HP fisik: belum (device/WAF) — item gate pra-pilot ≤10 Des (LESSONS #88/#89).
+tag: profil-toko-production-v1
+rollback DB: forward-only (kolom nullable additive; aman dibiarkan).

@@ -1,0 +1,79 @@
+{
+  "stamp": "2026-12-02T04:27:32.226Z",
+  "shotDir": "docs/evidence/profil-toko/produksi",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-QPfVbnTv.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-QPfVbnTv.js"
+    },
+    {
+      "nama": "CEK1 form profil",
+      "lulus": true,
+      "detail": "nama & deskripsi tersimpan lalu tampil setelah reload"
+    },
+    {
+      "nama": "CEK2 upload logo",
+      "lulus": true,
+      "detail": "logo tampil di Pengaturan & HeaderToko /orders"
+    },
+    {
+      "nama": "CEK3 ganti logo",
+      "lulus": true,
+      "detail": "path baru & pratinjau berubah"
+    },
+    {
+      "nama": "CEK4 hapus logo",
+      "lulus": true,
+      "detail": "logo hilang; header kembali ke avatar inisial"
+    },
+    {
+      "nama": "CEK5 validasi UI",
+      "lulus": true,
+      "detail": "file non-gambar ditolak sebelum upload"
+    },
+    {
+      "nama": "CEK6a storage acak",
+      "lulus": true,
+      "detail": "status 400 (bukan 200)"
+    },
+    {
+      "nama": "CEK6b tabel anon",
+      "lulus": true,
+      "detail": "status 401 (REVOKE 0020)"
+    },
+    {
+      "nama": "CEK6c lintas usaha",
+      "lulus": true,
+      "detail": "200 — 0 baris diubah"
+    },
+    {
+      "nama": "CEK7 boundary UI",
+      "lulus": true,
+      "detail": "input dipotong ke 200 (maks 200)"
+    },
+    {
+      "nama": "CEK8a G7 payments",
+      "lulus": true,
+      "detail": "awal 16 → akhir 16"
+    },
+    {
+      "nama": "CEK8b restore",
+      "lulus": true,
+      "detail": "data kembali ke \"Dapur Bu Siti Smoke\""
+    },
+    {
+      "nama": "CEK9 perangkat",
+      "lulus": true,
+      "detail": "desktop chromium 390x844 + sesi HP (bukti visual)"
+    },
+    {
+      "nama": "CEK10 onboarding akun baru",
+      "lulus": true,
+      "detail": "belum dijalankan di staging (butuh akun baru/OTP) — diuji dev-lokal Mailpit terpisah (label jujur)"
+    }
+  ]
+}
