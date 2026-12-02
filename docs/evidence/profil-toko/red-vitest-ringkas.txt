@@ -1,0 +1,13 @@
+﻿[31mâŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯[39m[1m[41m Failed Suites 3 [49m[22m[31mâŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯âŽ¯[39m
+[41m[1m FAIL [22m[49m apps/web/src/lib/katalog-media.test.ts[2m [ apps/web/src/lib/katalog-media.test.ts ][22m
+[31m[1mError[22m: Cannot find module './katalog-media.js' imported from 'D:/myproject/gerailo-project/apps/web/src/lib/katalog-media.test.ts'[39m
+[31m[1mCaused by: Error[22m: Failed to load url ./katalog-media.js (resolved id: ./katalog-media.js) in D:/myproject/gerailo-project/apps/web/src/lib/katalog-media.test.ts. Does the file exist?[39m
+[41m[1m FAIL [22m[49m apps/web/src/lib/kompresi-gambar.test.ts[2m [ apps/web/src/lib/kompresi-gambar.test.ts ][22m
+[31m[1mError[22m: Cannot find module './kompresi-gambar.js' imported from 'D:/myproject/gerailo-project/apps/web/src/lib/kompresi-gambar.test.ts'[39m
+[31m[1mCaused by: Error[22m: Failed to load url ./kompresi-gambar.js (resolved id: ./kompresi-gambar.js) in D:/myproject/gerailo-project/apps/web/src/lib/kompresi-gambar.test.ts. Does the file exist?[39m
+[41m[1m FAIL [22m[49m apps/web/src/lib/profil-usaha.test.ts[2m [ apps/web/src/lib/profil-usaha.test.ts ][22m
+[31m[1mError[22m: Cannot find module './profil-usaha.js' imported from 'D:/myproject/gerailo-project/apps/web/src/lib/profil-usaha.test.ts'[39m
+[31m[1mCaused by: Error[22m: Failed to load url ./profil-usaha.js (resolved id: ./profil-usaha.js) in D:/myproject/gerailo-project/apps/web/src/lib/profil-usaha.test.ts. Does the file exist?[39m
+[2m Test Files [22m [1m[31m3 failed[39m[22m[90m (3)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Duration [22m 1.30s[2m (transform 205ms, setup 0ms, collect 0ms, tests 0ms, environment 1ms, prepare 1.81s)[22m
