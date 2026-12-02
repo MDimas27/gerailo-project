@@ -1,6 +1,7 @@
 import { useState } from "react";
 import {
   ChevronDown,
+  ClipboardPaste,
   FileText,
   Home,
   Inbox,
@@ -17,6 +18,7 @@ import { aktifSidebar, navSidebar } from "@/lib/nav-items";
 const IKON: Record<string, LucideIcon> = {
   home: Home,
   inbox: Inbox,
+  "clipboard-paste": ClipboardPaste,
   package: Package,
   users: Users,
   wallet: Wallet,
@@ -24,11 +26,11 @@ const IKON: Record<string, LucideIcon> = {
   settings: Settings,
 };
 
-// Sidebar desktop G1 (UI-UX §3 verbatim, 7 entri). "Laporan" = toggle submenu
-// (Opsi A, ACC 2 Des): default collapsed, <button aria-expanded> bukan navigate;
-// parent highlight saat di /reports/{pnl,cashflow,receivables}; di /reports/daily
-// yang aktif tetap Keuangan (tanpa exception). Disembunyikan di mobile,
-// tidak tercetak (no-print).
+// Sidebar desktop G1 (UI-UX §3 + Smart Paste, permintaan founder 3 Des — 8 entri).
+// "Laporan" = toggle submenu (Opsi A, ACC 2 Des): default collapsed,
+// <button aria-expanded> bukan navigate; parent highlight saat di
+// /reports/{pnl,cashflow,receivables}; di /reports/daily yang aktif tetap
+// Keuangan (tanpa exception). Disembunyikan di mobile, tidak tercetak (no-print).
 export function Sidebar() {
   const { pathname } = useLocation();
   const aktif = aktifSidebar(pathname);

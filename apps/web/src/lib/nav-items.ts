@@ -11,6 +11,7 @@ export type IdMobile = "beranda" | "pesanan" | "paste" | "produk" | "keuangan";
 export type IdSidebar =
   | "beranda"
   | "pesanan"
+  | "paste"
   | "produk"
   | "pelanggan"
   | "keuangan"
@@ -50,6 +51,9 @@ export const navMobile: readonly TujuanMobile[] = [
 export const navSidebar: readonly TujuanSidebar[] = [
   { id: "beranda", label: "Beranda", path: "/", ikon: "home" },
   { id: "pesanan", label: "Pesanan", path: "/orders", ikon: "inbox" },
+  // Smart Paste di desktop (permintaan founder 3 Des — WhatsApp Web/Desktop
+  // disalin ke /paste). Mobile memakai aksi tengah bottom-nav.
+  { id: "paste", label: "Smart Paste", path: "/paste", ikon: "clipboard-paste" },
   { id: "produk", label: "Produk & Stok", path: "/products", ikon: "package" },
   { id: "pelanggan", label: "Pelanggan", path: "/customers", ikon: "users" },
   { id: "keuangan", label: "Keuangan", path: "/reports/daily", ikon: "wallet" },
@@ -114,6 +118,7 @@ export function aktifSidebar(path: string): IdSidebar | null {
   // Daily = Keuangan (D2), bukan Laporan — cek sebelum prefix /reports/.
   if (bersih === "/reports/daily") return "keuangan";
   if (bersih.startsWith("/reports/")) return "laporan";
+  if (cocok(bersih, "/paste")) return "paste";
   if (cocok(bersih, "/products") || cocok(bersih, "/stock")) return "produk";
   if (cocok(bersih, "/orders")) return "pesanan";
   if (cocok(bersih, "/customers")) return "pelanggan";

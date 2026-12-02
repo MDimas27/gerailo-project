@@ -50,8 +50,10 @@
   docs/STITCH-DESIGN.md) — **Beranda, Pesanan, aksi tengah "Paste" (teal menonjol),
   Produk, Keuangan**; Pengaturan/Lainnya via ikon profil di header; tombol
   "Tambah Pesanan" menonjol di Beranda & Pesanan.
-- Desktop: sidebar kiri collapsible (Beranda, Pesanan, Produk & Stok, Pelanggan,
-  Keuangan, Laporan, Pengaturan) + header halaman (judul, deskripsi singkat, filter, satu CTA).
+- Desktop: sidebar kiri collapsible (Beranda, Pesanan, **Smart Paste**, Produk &
+  Stok, Pelanggan, Keuangan, Laporan, Pengaturan) + header halaman (judul,
+  deskripsi singkat, filter, satu CTA). *Smart Paste ditambahkan 3 Des 2026 atas
+  permintaan founder (alur salin dari WhatsApp Web/Desktop).*
 
 ## 4. Spesifikasi layar seller (ringkas — detail penuh: panduan lengkap §5)
 

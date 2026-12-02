@@ -88,7 +88,8 @@ describe("G2b — semantik aktif sidebar (7 entri §3 + submenu Laporan)", () =>
       ["/reports/cashflow", "laporan"],
       ["/reports/receivables", "laporan"],
       ["/settings", "pengaturan"],
-      ["/paste", null],
+      ["/paste", "paste"],
+      ["/paste/confirm", "paste"],
     ];
 
     for (const [path, harapan] of kasus) {
@@ -157,11 +158,12 @@ describe("G3 — fixture pakaiShell (D5 + 3 tambahan founder, rules 00 §13)", (
   });
 });
 
-describe("G4 — sidebar 7 entri §3 verbatim + submenu Laporan (Opsi A)", () => {
-  it("7 entri persis teks UI-UX §3, berurutan", () => {
+describe("G4 — sidebar §3 + Smart Paste (8 entri) + submenu Laporan (Opsi A)", () => {
+  it("8 entri berurutan (Smart Paste ditambahkan permintaan founder 3 Des)", () => {
     expect(navSidebar.map((t) => t.label)).toEqual([
       "Beranda",
       "Pesanan",
+      "Smart Paste",
       "Produk & Stok",
       "Pelanggan",
       "Keuangan",
