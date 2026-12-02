@@ -16,7 +16,7 @@ import {
 import { createSnapToken, verifyMidtransSignature, type SnapEnvironment } from "./lib/midtrans.js";
 import { parserMetricsHandler } from "./routes/admin.js";
 import { exportHandler } from "./routes/export.js";
-import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer, ambilQrisPublik } from "./lib/supabase.js";
+import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer, ambilQrisPublik, ambilKatalogPublik } from "./lib/supabase.js";
 import {
   midtransWebhookHandler,
   snapTokenHandler,
@@ -27,6 +27,8 @@ import {
 } from "./routes/smart-paste.js";
 import { paymentReportHandler, publicOrderHandler } from "./routes/public-order.js";
 import { qrisHandler } from "./routes/qris.js";
+import { katalogHandler } from "./routes/katalog.js";
+import { katalogOgHandler } from "./routes/katalog-og.js";
 import { createLlmCompleter, extractWithAi } from "./services/parser/llm.js";
 
 /** Fallback in-memory (per isolate) bila binding Ratelimit Cloudflare tak tersedia. */
@@ -172,6 +174,32 @@ app.get("/api/public/order/:token/qris", (c) =>
     c as Parameters<ReturnType<typeof qrisHandler>>[0],
   ),
 );
+
+// Katalog publik M9 Fase 1: 404 paritas slug salah/katalog mati, rate limit
+// 30/menit (ip+slug), no-store (rules/00 §14 + API-CONTRACTS §F).
+app.get("/api/public/catalog/:slug", (c) =>
+  katalogHandler({
+    ambilKatalog: (slug) => ambilKatalogPublik(c.env, slug),
+    ratelimit: ratelimitInMemory(30, 60_000),
+  })(c as Parameters<ReturnType<typeof katalogHandler>>[0]),
+);
+
+// og:image server-side /toko/:slug (run_worker_first di wrangler.jsonc):
+// shell SPA + meta og per-toko; slug salah/katalog mati → shell 404 TANPA meta.
+app.get("/toko/:slug", (c) => {
+  const aset = c.env.ASSETS;
+
+  if (!aset) {
+    return c.text("NOT_FOUND", 404);
+  }
+
+  return katalogOgHandler({
+    ambilKatalog: (slug) => ambilKatalogPublik(c.env, slug),
+    ambilAset: (req) => aset.fetch(req),
+    origin: new URL(c.req.url).origin,
+    supabaseUrl: c.env.SUPABASE_URL,
+  })(c as Parameters<ReturnType<typeof katalogOgHandler>>[0]);
+});
 
 app.get("/api/export/:jenis", (c) =>
   exportHandler({

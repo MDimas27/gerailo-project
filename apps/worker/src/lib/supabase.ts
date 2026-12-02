@@ -14,6 +14,8 @@ export type WorkerEnv = {
   SUPABASE_URL: string;
   SUPABASE_ANON_KEY: string;
   SUPABASE_SERVICE_ROLE_KEY?: string;
+  /** Binding aset statis (wrangler `assets`) — dipakai /toko/* untuk og:image. */
+  ASSETS?: { fetch: (req: Request) => Promise<Response> };
   LLM_API_KEY?: string;
   LLM_BASE_URL?: string;
   LLM_MODEL?: string;
@@ -478,6 +480,24 @@ export async function ambilQrisPublik(
   }
 
   return { url: signed.signedUrl };
+}
+
+// Katalog publik (M9 Fase 1): baca {toko, produk[]} via RPC anon — paritas
+// penuh dengan browser (grant EXECUTE anon; tabel tetap REVOKE). Slug salah/
+// katalog mati → RPC NULL → route menjawab 404 (tanpa bocor eksistensi).
+export async function ambilKatalogPublik(
+  env: WorkerEnv,
+  slug: string,
+): Promise<Record<string, unknown> | null> {
+  const { data, error } = await klienDasar(env).rpc("get_public_catalog", {
+    p_slug: slug,
+  });
+
+  if (error) {
+    throw new Error(`PUBLIC_KATALOG_GAGAL: ${error.message}`);
+  }
+
+  return (data ?? null) as Record<string, unknown> | null;
 }
 
 export async function fetchExportReport(
