@@ -55,13 +55,17 @@ test.beforeAll(async () => {
   } else {
     browser = await chromium.connectOverCDP(cdpURL);
     const context = browser.contexts()[0] ?? (await browser.newContext());
-    // Pakai tab Gerailo yang SUDAH login di HP — tab baru bisa tidak memuat sesi.
-    // Cocokkan "gerailo" (staging ATAU produksi — smoke produksi memakai mode HP).
-    page =
-      context
-        .pages()
-        .find((p) => p.url().includes("gerailo-staging") || p.url().includes("gerailo-production")) ??
-      (await context.newPage());
+    // Page BARU (tab HP existing tidak diimpor Playwright CDP) + injeksi sesi:
+    // sesi dikirim via SMOKE_SESSION_JSON (diekstrak dari HP sebelum run, pola #77).
+    page = await context.newPage();
+    if (process.env.SMOKE_SESSION_JSON) {
+      const ref = supabaseUrl ? new URL(supabaseUrl).hostname.split(".")[0] : "gerailo";
+      await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.evaluate(({ key, value }) => localStorage.setItem(key, value), {
+        key: `sb-${ref}-auth-token`,
+        value: process.env.SMOKE_SESSION_JSON,
+      });
+    }
   }
   page.on("dialog", (d) => {
     void d.accept();
@@ -111,7 +115,9 @@ test("G1 AppShell: nav mobile + sidebar + pengecualian + print + F2", async () =
   paymentsAwal = bayar.data.length;
 
   // === CEK1: nav mobile tampil, 5 tujuan, Paste menonjol ===
-  await page.setViewportSize({ width: 390, height: 844 });
+  if (process.env.SMOKE_DESKTOP) {
+    await page.setViewportSize({ width: 390, height: 844 });
+  }
   await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await expect(page.locator(NAV)).toBeVisible({ timeout: 30_000 });
   const nav = page.locator(NAV);
@@ -155,36 +161,49 @@ test("G1 AppShell: nav mobile + sidebar + pengecualian + print + F2", async () =
   );
 
   // === CEK3: sidebar desktop 7 entri + submenu Laporan (Opsi A) ===
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  const sidebar = page.locator(SIDEBAR);
-  await expect(sidebar).toBeVisible({ timeout: 30_000 });
-  await expect(page.locator(NAV)).toBeHidden();
-  const entri = ["Beranda", "Pesanan", "Produk & Stok", "Pelanggan", "Keuangan", "Pengaturan"];
-  for (const label of entri) {
-    await expect(sidebar.locator("a", { hasText: label }).first()).toBeVisible();
+  // Mode HP asli (viewport <768px): sidebar memang hidden — dibuktikan penuh di
+  // mode desktop; di HP cukup assert "tetap hidden" (sesuai desain, bukan bug).
+  if (process.env.SMOKE_DESKTOP) {
+    await page.setViewportSize({ width: 1280, height: 800 });
+    await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const sidebar = page.locator(SIDEBAR);
+    await expect(sidebar).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(NAV)).toBeHidden();
+    const entri = ["Beranda", "Pesanan", "Produk & Stok", "Pelanggan", "Keuangan", "Pengaturan"];
+    for (const label of entri) {
+      await expect(sidebar.locator("a", { hasText: label }).first()).toBeVisible();
+    }
+    const tombolLaporan = sidebar.getByRole("button", { name: "Laporan" });
+    await expect(tombolLaporan).toHaveAttribute("aria-expanded", "false");
+    await tombolLaporan.click();
+    await expect(tombolLaporan).toHaveAttribute("aria-expanded", "true");
+    for (const anak of ["Laba rugi", "Arus kas", "Piutang & UMP", "Rekap harian"]) {
+      await expect(sidebar.locator("a", { hasText: anak })).toBeVisible();
+    }
+    await sidebar.locator("a", { hasText: "Laba rugi" }).click();
+    await expect(page).toHaveURL(/\/reports\/pnl$/, { timeout: 30_000 });
+    await expect(page.getByRole("heading", { name: "Laba rugi bulanan" })).toBeVisible({
+      timeout: 30_000,
+    });
+    // Catatan: /reports/pnl = sub-halaman tanpa shell (fixture beku #4), sehingga
+    // highlight parent "Laporan" (semantik aktif) dibuktikan unit G2b, bukan di sini.
+    await page.screenshot({ path: `${EVIDENCE}/CEK3-sidebar-desktop.png`, fullPage: false });
+    catat(
+      "CEK3 sidebar desktop",
+      true,
+      "7 entri; Laporan toggle aria-expanded; 4 anak; klik anak → /reports/pnl render",
+    );
+    await page.setViewportSize({ width: 390, height: 844 });
+  } else {
+    await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.locator(NAV)).toBeVisible({ timeout: 30_000 });
+    await expect(page.locator(SIDEBAR)).toBeHidden({ timeout: 30_000 });
+    catat(
+      "CEK3 sidebar di HP",
+      true,
+      "HP asli <768px: sidebar display:none (sesuai desain); penuh diuji mode desktop",
+    );
   }
-  const tombolLaporan = sidebar.getByRole("button", { name: "Laporan" });
-  await expect(tombolLaporan).toHaveAttribute("aria-expanded", "false");
-  await tombolLaporan.click();
-  await expect(tombolLaporan).toHaveAttribute("aria-expanded", "true");
-  for (const anak of ["Laba rugi", "Arus kas", "Piutang & UMP", "Rekap harian"]) {
-    await expect(sidebar.locator("a", { hasText: anak })).toBeVisible();
-  }
-  await sidebar.locator("a", { hasText: "Laba rugi" }).click();
-  await expect(page).toHaveURL(/\/reports\/pnl$/, { timeout: 30_000 });
-  await expect(page.getByRole("heading", { name: "Laba rugi bulanan" })).toBeVisible({
-    timeout: 30_000,
-  });
-  // Catatan: /reports/pnl = sub-halaman tanpa shell (fixture beku #4), sehingga
-  // highlight parent "Laporan" (semantik aktif) dibuktikan unit G2b, bukan di sini.
-  await page.screenshot({ path: `${EVIDENCE}/CEK3-sidebar-desktop.png`, fullPage: false });
-  catat(
-    "CEK3 sidebar desktop",
-    true,
-    "7 entri; Laporan toggle aria-expanded; 4 anak; klik anak → /reports/pnl render",
-  );
-  await page.setViewportSize({ width: 390, height: 844 });
 
   // === CEK4: gear Pengaturan mobile (D4) — tanpa item nav ke-6 ===
   await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });

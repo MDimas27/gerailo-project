@@ -1,0 +1,7 @@
+﻿bundle: index-DzVf33ls.js
+bundle_lama: index-BXaRVYY3.js
+ciRun: 46776796647
+commit: 1e20294
+versionId: 4c7388a2-3557-48ac-8be3-abbf46212942
+tag: g1-production-v1
+smoke: desktop 18/18 PASSED 23.6s; mode HP gagal infra WAF (hp/gagal-infra.txt) + cek manual founder HP incognito OK

@@ -1,0 +1,99 @@
+{
+  "stamp": "2026-12-02T00:35:31.228Z",
+  "shotDir": "docs/evidence/g1-appshell/produksi",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844 + 1280x800) + sesi HP",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-DzVf33ls.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-DzVf33ls.js"
+    },
+    {
+      "nama": "CEK1 nav mobile",
+      "lulus": true,
+      "detail": "5 tujuan tampil; Paste tengah menonjol (rounded-full)"
+    },
+    {
+      "nama": "CEK2 navigasi + aktif SPA",
+      "lulus": true,
+      "detail": "klik tiap tujuan → URL + active berpindah tanpa reload penuh"
+    },
+    {
+      "nama": "CEK3 sidebar desktop",
+      "lulus": true,
+      "detail": "7 entri; Laporan toggle aria-expanded; 4 anak; klik anak → /reports/pnl render"
+    },
+    {
+      "nama": "CEK4 gear Pengaturan",
+      "lulus": true,
+      "detail": "gear HeaderToko → /settings; nav tetap 5 tujuan"
+    },
+    {
+      "nama": "CEK5 /t/:token tanpa nav",
+      "lulus": true,
+      "detail": "halaman publik pembeli tidak memakai shell"
+    },
+    {
+      "nama": "CEK6a auth tanpa nav",
+      "lulus": true,
+      "detail": "halaman login tanpa shell"
+    },
+    {
+      "nama": "CEK6b onboarding tanpa nav",
+      "lulus": true,
+      "detail": "halaman onboarding tanpa shell"
+    },
+    {
+      "nama": "CEK7a orders/new tanpa nav",
+      "lulus": true,
+      "detail": "form manual render tanpa shell"
+    },
+    {
+      "nama": "CEK7b deep link laporan tanpa nav",
+      "lulus": true,
+      "detail": "laporan render + header '← Beranda' utuh (deep link hidup)"
+    },
+    {
+      "nama": "CEK8 print tanpa nav",
+      "lulus": true,
+      "detail": "emulateMedia(print): nav & sidebar display none"
+    },
+    {
+      "nama": "CEK9 CTA terbawah",
+      "lulus": true,
+      "detail": "elemen terakhir /settings dapat diklik — tidak tertutup nav (fallback tombol tambah rekening)"
+    },
+    {
+      "nama": "CEK10 safe-area",
+      "lulus": true,
+      "detail": "screenshot nav di viewport 390x844 (env() tidak terukur di Chromium desktop — bukti visual)"
+    },
+    {
+      "nama": "CEK11 F2",
+      "lulus": true,
+      "detail": "tombol bawah 0 (harus 0), tautan header 1 (harus 1)"
+    },
+    {
+      "nama": "CEK12 legal/404 tanpa nav",
+      "lulus": true,
+      "detail": "/privasi, /syarat, wildcard 404 bersih dari shell"
+    },
+    {
+      "nama": "CEK13 sweep 8 halaman shell",
+      "lulus": true,
+      "detail": "8/8 render + Produk→Stok bekerja + cashflow/receivables deep link hidup"
+    },
+    {
+      "nama": "CEK14a G7 payments",
+      "lulus": true,
+      "detail": "awal 16 → akhir 16"
+    },
+    {
+      "nama": "CEK14b marker bundle",
+      "lulus": true,
+      "detail": "marker nav ada di bundle live"
+    }
+  ]
+}

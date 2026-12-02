@@ -1,0 +1,9 @@
+Smoke G1 mode HP (produksi) — GAGAL INFRA, bukan bug produk
+===========================================================
+Stamp: 2026-12-02
+Penyebab: page.goto /orders → net::ERR_FAILED; probe CDP: chrome-error://chromewebdata
+          ("This site can't be reached")
+Pola: #46/#61/#77 — WAF/CF menahan IP HP sementara (kemarin: staging; hari ini: produksi).
+Bukti HP pengganti: cek manual FOUNDER (2 Des) di HP produksi incognito /orders — nav sesuai
+harapan; smoke otomatis penuh dijalankan mode desktop (viewport 390x844 + sesi HP).
+Tindakan: rerun mode HP bila WAF lepas (tidak menghambat tag; bukti = desktop smoke + cek manual).
