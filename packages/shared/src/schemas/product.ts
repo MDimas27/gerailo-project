@@ -78,6 +78,24 @@ export const productFormSchema = z.object({
     .string()
     .trim()
     .refine(isOptionalRupiah, "Harga beli tidak valid"),
+  /** M9 Fase 1 — data katalog produk (kolom sudah ada sejak 0002). */
+  harga_promo: z
+    .string()
+    .trim()
+    .refine(isOptionalRupiah, "Harga promo tidak valid")
+    .default(""),
+  kategori: z
+    .string()
+    .trim()
+    .max(60, "Kategori maksimal 60 karakter")
+    .default(""),
+  deskripsi_singkat: z
+    .string()
+    .trim()
+    .max(280, "Deskripsi singkat maksimal 280 karakter")
+    .default(""),
+  foto_paths: z.array(z.string()).max(3, "Maksimal 3 foto produk").default([]),
+  tampil_katalog: z.boolean().default(false),
   variants: z
     .array(
       z.object({
@@ -95,6 +113,22 @@ export const productFormSchema = z.object({
     )
     .max(20, "Maksimal 20 varian per produk")
     .default([]),
+}).superRefine((nilai, ctx) => {
+  if (nilai.harga_promo.trim() === "") {
+    return;
+  }
+
+  try {
+    if (parseRupiah(nilai.harga_promo) > parseRupiah(nilai.harga_jual)) {
+      ctx.addIssue({
+        code: "custom",
+        path: ["harga_promo"],
+        message: "Harga promo tidak boleh melebihi harga jual",
+      });
+    }
+  } catch {
+    // Format tidak valid sudah ditangani refine field harga_promo.
+  }
 });
 
 export type ProductFormInput = z.infer<typeof productFormSchema>;
