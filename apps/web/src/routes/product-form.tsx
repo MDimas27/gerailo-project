@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Navigate, useNavigate, useParams } from "react-router";
 import { Plus, Trash2 } from "lucide-react";
-import { useFieldArray, useForm } from "react-hook-form";
+import { Controller, useFieldArray, useForm } from "react-hook-form";
 import { useQueryClient } from "@tanstack/react-query";
 
 import {
@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useProduct } from "@/hooks/use-product";
+import { DaftarFotoProduk } from "@/components/daftar-foto-produk";
 import { supabase } from "@/lib/supabase";
 
 function emptyValues(): ProductFormInput {
@@ -28,6 +29,11 @@ function emptyValues(): ProductFormInput {
     aliases: "",
     stok_awal: 0,
     harga_beli: "",
+    harga_promo: "",
+    kategori: "",
+    deskripsi_singkat: "",
+    foto_paths: [],
+    tampil_katalog: false,
     variants: [],
   };
 }
@@ -100,6 +106,14 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
       aliases: product.data.aliases.map((alias) => alias.alias).join(", "),
       stok_awal: 0,
       harga_beli: "",
+      harga_promo:
+        product.data.harga_promo === null
+          ? ""
+          : formatRupiah(product.data.harga_promo),
+      kategori: product.data.kategori ?? "",
+      deskripsi_singkat: product.data.deskripsi_singkat ?? "",
+      foto_paths: product.data.foto_paths,
+      tampil_katalog: product.data.tampil_katalog,
       variants: product.data.variants.map((variant) => ({
         id: variant.id,
         nama: variant.nama,
@@ -149,7 +163,10 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           field === "stok_min" ||
           field === "aliases" ||
           field === "stok_awal" ||
-          field === "harga_beli"
+          field === "harga_beli" ||
+          field === "harga_promo" ||
+          field === "kategori" ||
+          field === "deskripsi_singkat"
         ) {
           setError(field, { message: issue.message });
         }
@@ -162,7 +179,22 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
     const input = parsed.data;
     const hargaJual = parseRupiah(input.harga_jual);
     const hargaBeli = input.harga_beli === "" ? null : parseRupiah(input.harga_beli);
+    const hargaPromo =
+      input.harga_promo === "" ? null : parseRupiah(input.harga_promo);
     const aliases = parseAliasInput(input.aliases);
+    const kolomKatalog = {
+      harga_promo:
+        hargaPromo === null
+          ? null
+          : (hargaPromo.toString() as unknown as number),
+      kategori: input.kategori.trim() === "" ? null : input.kategori.trim(),
+      deskripsi_singkat:
+        input.deskripsi_singkat.trim() === ""
+          ? null
+          : input.deskripsi_singkat.trim(),
+      foto_paths: input.foto_paths,
+      tampil_katalog: input.tampil_katalog,
+    };
 
     setBusy(true);
 
@@ -183,6 +215,20 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
 
         if (error) {
           setFormError(mapProductError(`${error.message} ${error.details ?? ""}`));
+          return;
+        }
+
+        // M9 Fase 1: lengkapi data katalog (kolom 0002) setelah RPC create_product.
+        const { error: katalogError } = await supabase
+          .from("products")
+          .update(kolomKatalog)
+          .eq("id", productId);
+
+        if (katalogError) {
+          setCreatedProductId(productId);
+          setFormError(
+            "Produk tersimpan, tetapi data katalog gagal disimpan. Buka edit produk untuk melengkapi.",
+          );
           return;
         }
 
@@ -224,6 +270,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           nama: input.nama,
           harga_jual: hargaJual.toString() as unknown as number,
           stok_min: input.stok_min,
+          ...kolomKatalog,
         })
         .eq("id", product.data.id);
 
@@ -547,6 +594,76 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
               ))}
             </div>
           )}
+        </Card>
+
+        <Card className="flex flex-col gap-4">
+          <div>
+            <h2 className="text-sm font-semibold text-ink">
+              Katalog publik (M9)
+            </h2>
+            <p className="text-xs text-muted">
+              Produk muncul di /toko/… bila "Tampil di katalog" aktif dan
+              katalog toko dinyalakan di Pengaturan.
+            </p>
+          </div>
+
+          <div className="flex flex-col gap-2">
+            <p className="text-xs font-medium text-ink">Foto produk</p>
+            <Controller
+              control={control}
+              name="foto_paths"
+              render={({ field }) => (
+                <DaftarFotoProduk
+                  businessId={business.id}
+                  onChange={(next) => field.onChange(next)}
+                  paths={field.value}
+                />
+              )}
+            />
+          </div>
+
+          <Label>
+            Kategori (opsional)
+            <Input placeholder="Sambal & Bumbu" {...register("kategori")} />
+            <FieldError>{errors.kategori?.message}</FieldError>
+          </Label>
+
+          <Label>
+            Deskripsi singkat (opsional, tampil di katalog)
+            <Input
+              placeholder="Potongan cumi melimpah, cabai segar."
+              {...register("deskripsi_singkat")}
+            />
+            <FieldError>{errors.deskripsi_singkat?.message}</FieldError>
+          </Label>
+
+          <Label>
+            Harga promo (opsional, di bawah harga jual)
+            <Input
+              inputMode="numeric"
+              placeholder="40000"
+              {...register("harga_promo", {
+                onBlur: (event) =>
+                  setValue("harga_promo", formatMoneyInput(event.target.value)),
+              })}
+            />
+            <FieldError>{errors.harga_promo?.message}</FieldError>
+          </Label>
+
+          <Controller
+            control={control}
+            name="tampil_katalog"
+            render={({ field }) => (
+              <Button
+                aria-pressed={field.value}
+                onClick={() => field.onChange(!field.value)}
+                type="button"
+                variant={field.value ? "primary" : "secondary"}
+              >
+                {field.value ? "✓ Tampil di katalog" : "Tampilkan di katalog"}
+              </Button>
+            )}
+          />
         </Card>
 
         {formError ? (

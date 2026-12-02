@@ -12,6 +12,10 @@ export type ProductDetail = {
   harga_promo: string | null;
   stok_min: number;
   aktif: boolean;
+  kategori: string | null;
+  deskripsi_singkat: string | null;
+  foto_paths: string[];
+  tampil_katalog: boolean;
   aliases: { id: string; alias: string }[];
   variants: { id: string; nama: string; selisih_harga: string }[];
   saldo: bigint;
@@ -25,6 +29,10 @@ type RawProduct = {
   harga_promo: string | number | null;
   stok_min: number;
   aktif: boolean;
+  kategori: string | null;
+  deskripsi_singkat: string | null;
+  foto_paths: string[];
+  tampil_katalog: boolean;
   product_aliases: { id: string; alias: string }[] | null;
   product_variants:
     | { id: string; nama: string; selisih_harga: string | number; aktif: boolean }[]
@@ -44,7 +52,7 @@ export function useProduct(productId: string | undefined) {
         supabase
           .from("products")
           .select(
-            "id,business_id,nama,harga_jual,harga_promo,stok_min,aktif,product_aliases(id,alias),product_variants(id,nama,selisih_harga,aktif)",
+            "id,business_id,nama,harga_jual,harga_promo,stok_min,aktif,kategori,deskripsi_singkat,foto_paths,tampil_katalog,product_aliases(id,alias),product_variants(id,nama,selisih_harga,aktif)",
           )
           .eq("id", productId)
           .single(),
@@ -74,6 +82,10 @@ export function useProduct(productId: string | undefined) {
           product.harga_promo === null ? null : String(product.harga_promo),
         stok_min: product.stok_min,
         aktif: product.aktif,
+        kategori: product.kategori,
+        deskripsi_singkat: product.deskripsi_singkat,
+        foto_paths: product.foto_paths ?? [],
+        tampil_katalog: product.tampil_katalog,
         aliases: product.product_aliases ?? [],
         variants: (product.product_variants ?? [])
           .filter((variant) => variant.aktif)
