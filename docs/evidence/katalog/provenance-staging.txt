@@ -1,21 +1,19 @@
-Slice B — Katalog M9 Fase 1 — provenance STAGING (2 Des 2026, rev-2 pasca UX)
+Slice B — Katalog M9 Fase 1 — provenance STAGING (2 Des 2026, rev-3 QR UX)
 ================================================================================
-commit: 60becab (+ smoke test fix sesudahnya)
-ciStaging: 46848316333 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
+commit: 19f8fe0
+ciStaging: 46861922129 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
 db-tests: Files=21, Tests=631 (pgTAP) · Vitest 296
-bundle staging: index-b4GRUel7.js (972.72 kB / gzip 274.77 kB)
-QR chunk (dynamic): browser-BEEw8sbW.js (23.45 kB / gzip 8.85 kB)
-workerVersionId staging: c9cacb08-39d2-4bf3-863d-f16a9c958a10
+bundle staging: index-DqqfE5vl.js (973.43 kB / gzip 274.96 kB)
+QR chunk (dynamic): browser-DBdUtvjV.js (23.45 kB / gzip 8.85 kB)
+workerVersionId staging: 6fb5389d-8522-4472-8b7d-60f1bb522563
 workerSource: BERUBAH (route katalog + og /toko/*) — Version ID baru (bukan unchanged).
 migrasi: 0021_katalog_publik.sql ter-apply staging.
-smoke staging: PASSED 24,5 dtk — 20 baris CEK (desktop + sesi HP):
-  settings katalog, form produk 2 foto, buyer header/grid/chip, GALERI foto
-  (2/N + panah + dot), wa.me teks, anon tabel 401 / RPC 200 / tanpa HPP,
-  404 parity, og normal + escape hostil, katalog mati 404, produk nonaktif
-  tersembunyi, QR seller, G7 payments 31→31, restore slug toko-bu-siti.
-rev-2 UX (cek manual founder 2 Des): settings dipisah — Profil usaha (internal),
-  Identitas toko (publik: nama/kontak/alamat/deskripsi/logo), Katalog publik
-  (slug/status/share/QR/preview); daftar produk seller pakai thumbnail foto +
-  badge "Tampil di katalog"; buyer punya galeri foto 1–3 (lightbox).
-catatan: foto produk pada staging milik founder (manual test) TIDAK dihapus;
-  smoke hanya menambah 2 foto pada produk uji lalu restore foto_paths.
+smoke staging: PASSED 33,4 dtk — 20 baris CEK termasuk galeri foto buyer dan
+  QR otomatis tampil + instruksi pemakaian; G7 payments 31→31; restore slug.
+rev-2 UX (2 Des): settings dipisah (Profil usaha internal / Identitas toko publik /
+  Katalog publik) + thumbnail foto daftar produk + galeri foto buyer.
+rev-3 UX (2 Des): QR katalog TAMPIL OTOMATIS (tanpa klik) dengan penjelasan
+  "tempel di kemasan, poster, status WA, bio sosmed"; share WhatsApp memakai
+  nama toko; tombol "Tampilkan QR" dihapus.
+catatan: QR = aset publikasi seller (cetak/tempel). wa.me hanya mengirim teks/link,
+  jadi share WA berisi link; gambar QR diunduh seller untuk dipasang manual.

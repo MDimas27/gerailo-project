@@ -1,14 +1,14 @@
 {
-  "stamp": "2026-12-02T09:15:52.453Z",
+  "stamp": "2026-12-02T10:34:07.810Z",
   "shotDir": "docs/evidence/katalog",
   "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
   "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle": "index-b4GRUel7.js",
+  "bundle": "index-DqqfE5vl.js",
   "results": [
     {
       "nama": "CEK0 bundle",
       "lulus": true,
-      "detail": "index-b4GRUel7.js"
+      "detail": "index-DqqfE5vl.js"
     },
     {
       "nama": "CEK1 settings katalog",
@@ -93,7 +93,7 @@
     {
       "nama": "CEK10 share/QR",
       "lulus": true,
-      "detail": "QR tampil + unduh + share/salin tersedia"
+      "detail": "QR otomatis tampil + instruksi + unduh + share/salin"
     },
     {
       "nama": "CEK11a G7 payments",
