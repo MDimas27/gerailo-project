@@ -49,7 +49,7 @@ export function SettingsPage() {
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
       <HeaderToko
         judul="Pengaturan usaha"
-        deskripsi="Kelola profil usaha, logo, dan identitas toko yang tampil di halaman pembeli serta katalog."
+        deskripsi="Profil usaha (internal), identitas toko yang dilihat pembeli, dan pengaturan katalog publik."
         kembali={{ to: "/", label: "← Beranda" }}
       />
 
@@ -85,14 +85,12 @@ export function SettingsPage() {
   );
 }
 
-// Slice A — satu form "Profil usaha & katalog" (sisa M1 + logo/deskripsi untuk M9).
-// Ikut pola form eksisting (binding f); ukuran deskripsi dua-lapis (UI maxlength +
-// CHECK DB 0020). Logo memakai KartuUploadGambar reusable (bucket katalog-media).
+// Profil usaha (internal) — businesses; identitas publik & logo ada di
+// FormIdentitasToko; deskripsi dua-lapis (UI maxlength + CHECK DB 0020).
 function FormProfilUsaha() {
   const businesses = useBusinesses();
   const profil = useProfilToko();
   const business = businesses.data?.[0];
-  const profilToko = profil.data?.profil ?? null;
 
   if (businesses.isPending || profil.isPending) {
     return (
@@ -112,33 +110,22 @@ function FormProfilUsaha() {
     );
   }
 
-  return <FormProfilFields business={business} profilToko={profilToko} />;
+  return <FormProfilFields business={business} />;
 }
-
-type ProfilTokoRingkas = {
-  logo_path: string | null;
-  deskripsi_singkat: string | null;
-};
 
 function FormProfilFields({
   business,
-  profilToko,
 }: {
   business: { nama: string; jenis: string; metode_bayar: string };
-  profilToko: ProfilTokoRingkas | null;
 }) {
   const [nama, setNama] = useState(business.nama);
   const [jenis, setJenis] = useState(business.jenis);
   const [metode, setMetode] = useState(business.metode_bayar);
-  const [deskripsi, setDeskripsi] = useState(profilToko?.deskripsi_singkat ?? "");
   const [galat, setGalat] = useState<string | null>(null);
   const [sukses, setSukses] = useState<string | null>(null);
   const [sibuk, setSibuk] = useState(false);
 
   const simpanUsaha = useSimpanProfilUsaha();
-  const simpanDeskripsi = useSimpanDeskripsiToko();
-  const unggahLogo = useUnggahLogo();
-  const hapusLogo = useHapusLogo();
 
   const kirim = async (event: FormEvent) => {
     event.preventDefault();
@@ -149,11 +136,10 @@ function FormProfilFields({
       nama,
       jenis,
       metode_bayar: metode,
-      deskripsi_singkat: deskripsi,
     });
 
     if (!hasil.success) {
-      setGalat("Periksa nama (1–120), jenis (1–60), dan deskripsi (maks 200 karakter).");
+      setGalat("Periksa nama (1–120) dan jenis usaha (1–60).");
       return;
     }
 
@@ -164,10 +150,9 @@ function FormProfilFields({
         jenis: hasil.data.jenis,
         metode_bayar: hasil.data.metode_bayar,
       });
-      await simpanDeskripsi.mutateAsync(hasil.data.deskripsi_singkat);
-      setSukses("Profil usaha tersimpan.");
+      setSukses("Data usaha tersimpan.");
     } catch (error) {
-      setGalat(error instanceof Error ? error.message : "Gagal menyimpan profil usaha.");
+      setGalat(error instanceof Error ? error.message : "Gagal menyimpan data usaha.");
     } finally {
       setSibuk(false);
     }
@@ -176,9 +161,10 @@ function FormProfilFields({
   return (
     <Card className="flex flex-col gap-4">
       <div>
-        <h2 className="text-base font-semibold text-ink">Profil usaha &amp; katalog</h2>
+        <h2 className="text-base font-semibold text-ink">Profil usaha</h2>
         <p className="mt-0.5 text-xs text-muted">
-          Identitas usaha dan deskripsi yang akan tampil di halaman pembeli/katalog.
+          Data dasar usaha untuk pencatatan internal. Tidak tampil di halaman
+          pembeli maupun katalog.
         </p>
       </div>
 
@@ -219,22 +205,9 @@ function FormProfilFields({
           </select>
         </label>
 
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
-          Deskripsi singkat (maks {batasDeskripsi})
-          <textarea
-            className={`${fieldClass} min-h-20 py-2`}
-            maxLength={batasDeskripsi}
-            onChange={(event) => setDeskripsi(event.target.value)}
-            value={deskripsi}
-          />
-          <span className="text-xs font-normal text-muted">
-            {deskripsi.length}/{batasDeskripsi}
-          </span>
-        </label>
-
         <div className="flex flex-wrap items-center gap-3">
           <Button disabled={sibuk} type="submit">
-            {sibuk ? "Menyimpan..." : "Simpan profil"}
+            {sibuk ? "Menyimpan..." : "Simpan profil usaha"}
           </Button>
           {sukses ? <p className="text-sm font-medium text-success">{sukses}</p> : null}
         </div>
@@ -245,16 +218,6 @@ function FormProfilFields({
           </p>
         ) : null}
       </form>
-
-      <KartuUploadGambar
-        altGambar="Logo toko"
-        bucket={BUCKET_GAMBAR}
-        deskripsi="Tampil di header aplikasi dan (nanti) katalog publik. JPG/PNG/WebP maks 1 MB."
-        judul="Logo toko"
-        onHapus={() => hapusLogo.mutateAsync()}
-        onUnggah={(berkas) => unggahLogo.mutateAsync(berkas)}
-        path={profilToko?.logo_path ?? null}
-      />
     </Card>
   );
 }
@@ -264,28 +227,40 @@ function FormIdentitasToko({
   profil,
 }: {
   namaUsaha: string;
-  profil: { nama_toko: string; kontak: string | null; alamat_singkat: string | null } | null;
+  profil: {
+    nama_toko: string;
+    kontak: string | null;
+    alamat_singkat: string | null;
+    deskripsi_singkat: string | null;
+    logo_path: string | null;
+  } | null;
 }) {
   const [form, setForm] = useState({
     nama_toko: profil?.nama_toko ?? namaUsaha,
     kontak: profil?.kontak ?? "",
     alamat_singkat: profil?.alamat_singkat ?? "",
   });
+  const [deskripsi, setDeskripsi] = useState(profil?.deskripsi_singkat ?? "");
   const [galat, setGalat] = useState<string | null>(null);
   const [sukses, setSukses] = useState<string | null>(null);
   const simpan = useSimpanProfilToko();
+  const simpanDeskripsi = useSimpanDeskripsiToko();
+  const unggahLogo = useUnggahLogo();
+  const hapusLogo = useHapusLogo();
 
   return (
     <Card className="flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold text-ink">Profil toko</h2>
+        <h2 className="text-base font-semibold text-ink">Identitas toko</h2>
         <p className="text-xs text-muted">
-          {`Nama toko tampil di header halaman pembeli. Default: nama usaha (${namaUsaha}).`}
+          Yang dilihat pembeli di halaman transaksi (/t/…) dan katalog publik
+          (/toko/…). Default nama toko: nama usaha (
+          {namaUsaha}).
         </p>
       </div>
 
       <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
-        Nama toko
+        Nama toko (tampil ke pembeli)
         <input
           autoComplete="organization"
           className={fieldClass}
@@ -315,6 +290,30 @@ function FormIdentitasToko({
         />
       </label>
 
+      <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+        Deskripsi singkat toko (maks {batasDeskripsi})
+        <textarea
+          className={`${fieldClass} min-h-20 py-2`}
+          maxLength={batasDeskripsi}
+          onChange={(event) => setDeskripsi(event.target.value)}
+          placeholder="Contoh: Sambal rumahan tanpa pengawet, kirim se-Indonesia."
+          value={deskripsi}
+        />
+        <span className="text-xs font-normal text-muted">
+          {deskripsi.length}/{batasDeskripsi} — tampil di header katalog publik.
+        </span>
+      </label>
+
+      <KartuUploadGambar
+        altGambar="Logo toko"
+        bucket={BUCKET_GAMBAR}
+        deskripsi="Tampil di header aplikasi dan katalog publik. JPG/PNG/WebP maks 1 MB."
+        judul="Logo toko"
+        onHapus={() => hapusLogo.mutateAsync()}
+        onUnggah={(berkas) => unggahLogo.mutateAsync(berkas)}
+        path={profil?.logo_path ?? null}
+      />
+
       {galat ? (
         <p role="alert" className="text-sm font-medium text-danger">
           {galat}
@@ -325,7 +324,7 @@ function FormIdentitasToko({
       ) : null}
 
       <Button
-        disabled={simpan.isPending}
+        disabled={simpan.isPending || simpanDeskripsi.isPending}
         onClick={() => {
           setGalat(null);
           setSukses(null);
@@ -346,6 +345,11 @@ function FormIdentitasToko({
             return;
           }
 
+          if (deskripsi.length > batasDeskripsi) {
+            setGalat(`Deskripsi maksimal ${batasDeskripsi} karakter.`);
+            return;
+          }
+
           simpan.mutate(
             {
               nama_toko: parsed.data.nama_toko,
@@ -356,15 +360,29 @@ function FormIdentitasToko({
                   : parsed.data.alamat_singkat ?? null,
             },
             {
-              onSuccess: () =>
-                setSukses("Profil toko tersimpan — halaman pembeli ikut berubah."),
+              onSuccess: () => {
+                simpanDeskripsi.mutate(deskripsi, {
+                  onSuccess: () =>
+                    setSukses(
+                      "Identitas toko tersimpan — halaman transaksi & katalog ikut berubah.",
+                    ),
+                  onError: (e) =>
+                    setGalat(
+                      e instanceof Error
+                        ? e.message
+                        : "Identitas tersimpan, tetapi deskripsi gagal.",
+                    ),
+                });
+              },
               onError: (e) =>
                 setGalat(e instanceof Error ? e.message : "Gagal menyimpan."),
             },
           );
         }}
       >
-        {simpan.isPending ? "Menyimpan…" : "Simpan profil toko"}
+        {simpan.isPending || simpanDeskripsi.isPending
+          ? "Menyimpan…"
+          : "Simpan identitas toko"}
       </Button>
     </Card>
   );
@@ -762,9 +780,10 @@ function KartuKatalogPublik({
       <div>
         <h2 className="text-base font-semibold text-ink">Katalog publik</h2>
         <p className="text-xs text-muted">
-          Halaman <span className="font-mono">/toko/{slug || "slug"}</span>{" "}
-          menampilkan produk yang ditandai "Tampil di katalog". Status:{" "}
-          {aktif ? "aktif" : "mati (404)"}.
+          Halaman daftar produk untuk dibagikan ke pembeli (WhatsApp/QR):{" "}
+          <span className="font-mono">/toko/{slug || "slug"}</span>. Produk
+          diatur di menu <strong>Produk</strong> (centang "Tampilkan di
+          katalog"). Status: {aktif ? "aktif" : "mati (404)"}.
         </p>
       </div>
 

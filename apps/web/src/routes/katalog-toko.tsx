@@ -3,9 +3,9 @@
 // hanya produk aktif+tampil_katalog (dijamin RPC), TANPA HPP/stok_min/angka stok
 // (chip Tersedia/Menipis/Habis), varian = LABEL, tanpa rating/keranjang;
 // tombol per produk "Pesan via WhatsApp" → teks terstruktur (ter-parse M3).
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
-import { MapPin, MessageCircle } from "lucide-react";
+import { ChevronLeft, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
 import {
   formatRupiah,
   parseRupiah,
@@ -61,7 +61,10 @@ function KartuProduk({
   slug: string;
   linkKatalog: string;
 }) {
-  const foto = urlAman(produk.foto_paths[0] ?? null);
+  const [galeri, setGaleri] = useState<number | null>(null);
+  const foto = produk.foto_paths
+    .map((path) => urlAman(path))
+    .filter((url): url is string => url !== null);
   const teks = teksPesanKatalog({
     namaToko: toko.nama_toko,
     produk: produk.nama,
@@ -77,19 +80,98 @@ function KartuProduk({
   return (
     <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface">
       <div className="aspect-square w-full bg-surface-container">
-        {foto ? (
-          <img
-            alt={produk.nama}
-            className="h-full w-full object-cover"
-            loading="lazy"
-            src={foto}
-          />
+        {foto.length > 0 ? (
+          <button
+            aria-label={`Lihat foto ${produk.nama}`}
+            className="relative h-full w-full"
+            onClick={() => setGaleri(0)}
+            type="button"
+          >
+            <img
+              alt={produk.nama}
+              className="h-full w-full object-cover"
+              loading="lazy"
+              src={foto[0]}
+            />
+            {foto.length > 1 ? (
+              <span className="absolute bottom-1 right-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                {foto.length} foto
+              </span>
+            ) : null}
+          </button>
         ) : (
           <div className="flex h-full w-full items-center justify-center text-2xl font-semibold text-muted">
             {inisial(produk.nama)}
           </div>
         )}
       </div>
+
+      {galeri !== null && foto.length > 0 ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+          onClick={() => setGaleri(null)}
+          role="dialog"
+          aria-label={`Galeri foto ${produk.nama}`}
+        >
+          <div
+            className="relative w-full max-w-md"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <img
+              alt={`${produk.nama} ${galeri + 1}`}
+              className="max-h-[70vh] w-full rounded-lg bg-black object-contain"
+              src={foto[galeri]}
+            />
+            <button
+              aria-label="Tutup galeri"
+              className="absolute right-1 top-1 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 text-white"
+              onClick={() => setGaleri(null)}
+              type="button"
+            >
+              <X className="h-4 w-4" aria-hidden />
+            </button>
+            <div className="mt-2 flex items-center justify-between text-white">
+              <button
+                aria-label="Foto sebelumnya"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 disabled:opacity-40"
+                disabled={galeri === 0}
+                onClick={() => setGaleri(Math.max(0, galeri - 1))}
+                type="button"
+              >
+                <ChevronLeft className="h-5 w-5" aria-hidden />
+              </button>
+              <span className="text-xs font-semibold">
+                {galeri + 1}/{foto.length}
+              </span>
+              <button
+                aria-label="Foto berikutnya"
+                className="flex h-9 w-9 items-center justify-center rounded-full bg-white/15 disabled:opacity-40"
+                disabled={galeri === foto.length - 1}
+                onClick={() => setGaleri(Math.min(foto.length - 1, galeri + 1))}
+                type="button"
+              >
+                <ChevronRight className="h-5 w-5" aria-hidden />
+              </button>
+            </div>
+            {foto.length > 1 ? (
+              <div className="mt-2 flex justify-center gap-1.5">
+                {foto.map((url, index) => (
+                  <button
+                    aria-label={`Foto ${index + 1}`}
+                    className={`h-2 w-2 rounded-full ${
+                      index === galeri ? "bg-white" : "bg-white/40"
+                    }`}
+                    key={url}
+                    onClick={() => setGaleri(index)}
+                    type="button"
+                  />
+                ))}
+              </div>
+            ) : null}
+          </div>
+        </div>
+      ) : null}
+
       <div className="flex flex-1 flex-col gap-1 p-3">
         <h3 className="line-clamp-2 text-sm font-semibold text-ink">
           {produk.nama}

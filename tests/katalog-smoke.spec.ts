@@ -186,6 +186,14 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   await page.locator('input[type="file"]').setInputFiles(berkasPng);
   // Tunggu thumbnail lokal tampil (unggah storage selesai, path masuk form state).
   await expect(page.locator('img[alt="Foto produk"]').first()).toBeVisible({ timeout: 60_000 });
+  // Foto kedua (uji galeri buyer: marketplace bisa lihat foto secondary).
+  await page.locator('input[type="file"]').setInputFiles(berkasPng);
+  await expect
+    .poll(async () => page.locator('img[alt="Foto produk"]').count(), {
+      timeout: 60_000,
+      intervals: [1_000],
+    })
+    .toBeGreaterThanOrEqual(2);
   await page.getByRole("button", { name: "Simpan produk" }).click();
   await page.waitForURL("**/products", { timeout: 30_000 });
   const produkSetelah = (await rest(
@@ -193,7 +201,7 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   )) as { data: { foto_paths: string[]; tampil_katalog: boolean }[] };
   catat(
     "CEK2 form produk katalog",
-    (produkSetelah.data?.[0]?.foto_paths.length ?? 0) >= 1 &&
+    (produkSetelah.data?.[0]?.foto_paths.length ?? 0) >= 2 &&
       produkSetelah.data?.[0]?.tampil_katalog === true,
     `foto=${produkSetelah.data?.[0]?.foto_paths.length} tampil=${produkSetelah.data?.[0]?.tampil_katalog}`,
   );
@@ -210,6 +218,15 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   await expect(page.getByText(/Katalog diterbitkan melalui/)).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/CEK3-katalog-buyer.png`, fullPage: true });
   catat("CEK3 buyer tampil", true, `header + produk "${produkAwal!.nama}" + footer`);
+
+  // === CEK3b: galeri foto buyer (foto secondary bisa dilihat) ===
+  await page.getByRole("button", { name: /Lihat foto/ }).first().click();
+  await expect(page.getByRole("dialog")).toBeVisible({ timeout: 20_000 });
+  await page.getByRole("button", { name: "Foto berikutnya" }).click();
+  await expect(page.getByText("2/2")).toBeVisible({ timeout: 10_000 });
+  await page.screenshot({ path: `${EVIDENCE}/CEK3b-galeri-foto.png` });
+  await page.getByRole("button", { name: "Tutup galeri" }).click();
+  catat("CEK3b galeri buyer", true, "foto 1-2 bisa dibuka (2/2) + panah/dot");
 
   // === CEK5: wa.me + teks terstruktur ===
   const tautan = page.getByRole("link", { name: "Pesan via WhatsApp" }).first();

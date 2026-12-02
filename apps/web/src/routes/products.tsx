@@ -10,6 +10,7 @@ import { Input } from "@/components/ui/input";
 import { HeaderToko } from "@/components/header-toko";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useProducts, type ProductListItem } from "@/hooks/use-products";
+import { urlGambarPublik } from "@/lib/katalog-media";
 
 function stockStatus(product: ProductListItem) {
   if (product.saldo <= 0n) {
@@ -25,14 +26,44 @@ function stockStatus(product: ProductListItem) {
 
 function ProductCard({ product }: { product: ProductListItem }) {
   const status = stockStatus(product);
+  const foto = product.foto_paths[0]
+    ? (() => {
+        try {
+          return urlGambarPublik(product.foto_paths[0]!);
+        } catch {
+          return null;
+        }
+      })()
+    : null;
 
   return (
     <Card className="flex flex-col gap-2">
-      <div className="flex items-start justify-between gap-2">
-        <h2 className="min-w-0 flex-1 text-sm font-semibold leading-tight text-ink">
-          {product.nama}
-        </h2>
-        <Badge variant={status.variant}>{status.label}</Badge>
+      <div className="flex items-start gap-3">
+        {foto ? (
+          <img
+            alt={`Foto ${product.nama}`}
+            className="h-14 w-14 shrink-0 rounded-lg object-cover"
+            loading="lazy"
+            src={foto}
+          />
+        ) : (
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-sm font-semibold text-primary">
+            {product.nama.slice(0, 2).toUpperCase()}
+          </span>
+        )}
+        <div className="min-w-0 flex-1">
+          <div className="flex items-start justify-between gap-2">
+            <h2 className="min-w-0 flex-1 text-sm font-semibold leading-tight text-ink">
+              {product.nama}
+            </h2>
+            <Badge variant={status.variant}>{status.label}</Badge>
+          </div>
+          {product.tampil_katalog ? (
+            <span className="mt-1 inline-flex items-center rounded-full bg-secondary-container px-2 py-0.5 text-[10px] font-semibold text-on-secondary-container">
+              Tampil di katalog
+            </span>
+          ) : null}
+        </div>
       </div>
 
       <p className="text-base font-semibold tabular-nums text-ink">

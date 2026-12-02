@@ -11,6 +11,8 @@ export type ProductListItem = {
   harga_promo: string | null;
   stok_min: number;
   aktif: boolean;
+  tampil_katalog: boolean;
+  foto_paths: string[];
   created_at: string;
   aliases: string[];
   saldo: bigint;
@@ -23,6 +25,8 @@ type RawProduct = {
   harga_promo: string | number | null;
   stok_min: number;
   aktif: boolean;
+  tampil_katalog: boolean;
+  foto_paths: string[];
   created_at: string;
   product_aliases: { alias: string }[] | null;
 };
@@ -40,7 +44,7 @@ export function useProducts(businessId: string | null | undefined) {
         supabase
           .from("products")
           .select(
-            "id,nama,harga_jual,harga_promo,stok_min,aktif,created_at,product_aliases(alias)",
+            "id,nama,harga_jual,harga_promo,stok_min,aktif,tampil_katalog,foto_paths,created_at,product_aliases(alias)",
           )
           .eq("business_id", businessId)
           .order("created_at", { ascending: false }),
@@ -74,6 +78,8 @@ export function useProducts(businessId: string | null | undefined) {
             product.harga_promo === null ? null : String(product.harga_promo),
           stok_min: product.stok_min,
           aktif: product.aktif,
+          tampil_katalog: product.tampil_katalog,
+          foto_paths: product.foto_paths ?? [],
           created_at: product.created_at,
           aliases: (product.product_aliases ?? []).map((alias) => alias.alias),
           saldo: balances.get(product.id) ?? 0n,
