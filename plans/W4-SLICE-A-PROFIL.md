@@ -162,6 +162,10 @@ setelah ACC (tag, pola #75) dengan **Worker unchanged `4c7388a2-…`** (binding 
   #74/#87); **test `0017 G6` disesuaikan** dari "0 baris" → **42501** (satu assertion, bukan
   pelanggaran scope — akibat langsung keputusan least-privilege; masuk allowlist).
   `bank_accounts` (celah default privilege serupa) = **BACKLOG**, bukan scope slice A.
+- **GEN TYPES PARITAS CI (2 Des, EXECUTE)**: `gen types --db-url` menghasilkan format **tanpa**
+  `graphql_public` → **type drift CI gagal** (`Files=20, Tests=598` PASS, step drift FAIL). Koreksi:
+  generate dengan **`--local --workdir packages`** (config `schemas = ["public","graphql_public"]`);
+  terbukti tidak menggantung lagi (koreksi catatan lama). Types disinkronkan; CI diulang.
 
 ## Golden test matrix (WAJIB — dibekukan di fase PLAN)
 
