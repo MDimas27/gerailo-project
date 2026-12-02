@@ -1,29 +1,34 @@
 {
-  "stamp": "2026-12-02T07:13:57.487Z",
+  "stamp": "2026-12-02T09:15:52.453Z",
   "shotDir": "docs/evidence/katalog",
   "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
   "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle": "index-BVppcOaN.js",
+  "bundle": "index-b4GRUel7.js",
   "results": [
     {
       "nama": "CEK0 bundle",
       "lulus": true,
-      "detail": "index-BVppcOaN.js"
+      "detail": "index-b4GRUel7.js"
     },
     {
       "nama": "CEK1 settings katalog",
       "lulus": true,
-      "detail": "slug smoke-katalog-shu2l & tombol toggle tampil"
+      "detail": "slug toko-bu-siti & tombol toggle tampil"
     },
     {
       "nama": "CEK2 form produk katalog",
       "lulus": true,
-      "detail": "foto=1 tampil=true"
+      "detail": "foto=2 tampil=true"
     },
     {
       "nama": "CEK3 buyer tampil",
       "lulus": true,
       "detail": "header + produk \"Sosis So Good\" + footer"
+    },
+    {
+      "nama": "CEK3b galeri buyer",
+      "lulus": true,
+      "detail": "foto 1-2 bisa dibuka (2/N) + panah/dot"
     },
     {
       "nama": "CEK5 wa.me",
@@ -83,7 +88,7 @@
     {
       "nama": "CEK4 produk nonaktif",
       "lulus": true,
-      "detail": "produk tampil=0"
+      "detail": "1 produk tampil, tanpa \"Sosis So Good\""
     },
     {
       "nama": "CEK10 share/QR",
@@ -98,7 +103,7 @@
     {
       "nama": "CEK11b restore",
       "lulus": true,
-      "detail": "kembali ke NULL (slug asli)"
+      "detail": "kembali ke toko-bu-siti"
     },
     {
       "nama": "CEK12 perangkat",

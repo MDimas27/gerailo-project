@@ -220,16 +220,20 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   catat("CEK3 buyer tampil", true, `header + produk "${produkAwal!.nama}" + footer`);
 
   // === CEK3b: galeri foto buyer (foto secondary bisa dilihat) ===
-  await page.getByRole("button", { name: /Lihat foto/ }).first().click();
+  const kartuProduk = page
+    .locator("article")
+    .filter({ hasText: produkAwal!.nama })
+    .first();
+  await kartuProduk.getByRole("button", { name: /Lihat foto/ }).click();
   await expect(page.getByRole("dialog")).toBeVisible({ timeout: 20_000 });
   await page.getByRole("button", { name: "Foto berikutnya" }).click();
-  await expect(page.getByText("2/2")).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByText(/^2\/\d+$/)).toBeVisible({ timeout: 10_000 });
   await page.screenshot({ path: `${EVIDENCE}/CEK3b-galeri-foto.png` });
   await page.getByRole("button", { name: "Tutup galeri" }).click();
-  catat("CEK3b galeri buyer", true, "foto 1-2 bisa dibuka (2/2) + panah/dot");
+  catat("CEK3b galeri buyer", true, "foto 1-2 bisa dibuka (2/N) + panah/dot");
 
-  // === CEK5: wa.me + teks terstruktur ===
-  const tautan = page.getByRole("link", { name: "Pesan via WhatsApp" }).first();
+  // === CEK5: wa.me + teks terstruktur (kartu produk yang diuji) ===
+  const tautan = kartuProduk.getByRole("link", { name: "Pesan via WhatsApp" });
   const href = (await tautan.getAttribute("href")) ?? "";
   const teksPesan = decodeURIComponent(new URL(href).searchParams.get("text") ?? "");
   catat(
@@ -323,11 +327,12 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   // === CEK4: negatif produk nonaktif tidak muncul ===
   await rest(`products?id=eq.${produkAwal!.id}`, "PATCH", { aktif: false });
   const halamanNeg = await fetch(`${baseURL}/api/public/catalog/${profilAwal!.slug}`);
-  const badanNeg = (await halamanNeg.json()) as { produk: unknown[] };
+  const badanNeg = (await halamanNeg.json()) as { produk: { nama: string }[] };
+  const namaTampil = (badanNeg.produk ?? []).map((p) => p.nama);
   catat(
     "CEK4 produk nonaktif",
-    halamanNeg.status === 200 && (badanNeg.produk?.length ?? -1) === 0,
-    `produk tampil=${badanNeg.produk?.length}`,
+    halamanNeg.status === 200 && !namaTampil.includes(produkAwal!.nama),
+    `${namaTampil.length} produk tampil, tanpa "${produkAwal!.nama}"`,
   );
   await rest(`products?id=eq.${produkAwal!.id}`, "PATCH", { aktif: true, tampil_katalog: true });
 

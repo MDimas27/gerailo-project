@@ -296,6 +296,14 @@ founder + ACC; provenance produksi wajib mencatat **Worker source berubah
 6. Parser M3 **tidak berubah**: golden #12 membuktikan komposer katalog ter-parse
    lewat fixture #11 yang sudah ada (tanpa perubahan konfigurasi parser).
 7. `dist` lokal ≠ angka CI (LESSONS #88): delta bundle dicatat dari angka build CI.
+8. **UX pasca cek manual founder (2 Des)** — disetujui sebagai perbaikan dalam
+   scope slice: (a) Pengaturan dipisah jelas — **Profil usaha** (internal),
+   **Identitas toko** (publik: nama/kontak/alamat/deskripsi/logo), **Katalog
+   publik** (slug/status/share/QR/preview), copy tidak lagi menyebut "halaman
+   pembeli" tanpa path; (b) daftar **/products** menampilkan **thumbnail foto**
+   + badge "Tampil di katalog"; (c) halaman buyer punya **galeri foto 1–3**
+   (lightbox, panah + dot) — bukan hanya foto primer. Smoke bertambah CEK3b →
+   **20 baris CEK**.
 
 ## BACKLOG (temuan sesi ini yang di luar scope)
 
