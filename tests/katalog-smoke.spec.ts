@@ -336,13 +336,13 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   );
   await rest(`products?id=eq.${produkAwal!.id}`, "PATCH", { aktif: true, tampil_katalog: true });
 
-  // === CEK10: share/QR seller (QR dynamic import) ===
+  // === CEK10: share/QR seller (QR tampil otomatis; chunk qrcode dinamis) ===
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByRole("button", { name: "Tampilkan QR" }).click();
   await expect(page.locator('img[alt="QR katalog publik"]')).toBeVisible({ timeout: 60_000 });
   await expect(page.getByRole("link", { name: /Unduh QR PNG/ })).toBeVisible();
+  await expect(page.getByText(/Tempel di kemasan, poster, status/)).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/CEK10-qr-seller.png`, fullPage: true });
-  catat("CEK10 share/QR", true, "QR tampil + unduh + share/salin tersedia");
+  catat("CEK10 share/QR", true, "QR otomatis tampil + instruksi + unduh + share/salin");
 
   // === CEK11: G7 payments tak berubah + restore data ===
   const bayarAkhir = (await rest("payments?select=id&limit=1000")) as { data: unknown[] };

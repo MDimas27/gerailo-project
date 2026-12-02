@@ -1,7 +1,7 @@
 // Pengaturan identitas toko & rekening (M8 Task 10) — edit store_profiles +
 // bank_accounts via RLS owner. Halaman pembeli /t/:token membaca data ini.
 // BUKAN pengaturan profil usaha (businesses) — backlog M1 tetap terpisah.
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 
 import {
   identitasTokoFormSchema,
@@ -71,6 +71,7 @@ export function SettingsPage() {
           {profil.data.profil ? (
             <KartuKatalogPublik
               aktifAwal={profil.data.profil.katalog_aktif}
+              namaToko={profil.data.profil.nama_toko}
               slugAwal={profil.data.profil.slug ?? ""}
             />
           ) : null}
@@ -687,16 +688,18 @@ function KartuQris() {
 }
 
 // M9 Fase 1 — katalog publik seller: slug, toggle katalog_aktif, salin link,
-// Share WhatsApp, QR (dinamis; `qrcode` hanya dimuat saat diminta — ACC Q3①),
-// preview. Pola form eksisting, tanpa komponen visual baru di luar Stitch.
+// Share WhatsApp, QR (dinamis; chunk `qrcode` hanya dimuat di halaman ini —
+// ACC Q3①), preview. QR = aset publikasi seller (kemasan/poster/status WA/bio).
 const POLA_SLUG = /^[a-z0-9][a-z0-9-]{1,48}$/;
 
 function KartuKatalogPublik({
   slugAwal,
   aktifAwal,
+  namaToko,
 }: {
   slugAwal: string;
   aktifAwal: boolean;
+  namaToko: string;
 }) {
   const simpan = useSimpanKatalogToko();
   const [slug, setSlug] = useState(slugAwal);
@@ -704,9 +707,36 @@ function KartuKatalogPublik({
   const [info, setInfo] = useState<string | null>(null);
   const [galat, setGalat] = useState<string | null>(null);
   const [qr, setQr] = useState<string | null>(null);
-  const [sibukQr, setSibukQr] = useState(false);
 
   const link = `${window.location.origin}/toko/${slug}`;
+  const slugValid = POLA_SLUG.test(slug);
+
+  // QR dibuat otomatis saat slug valid (tidak perlu klik) — seller langsung
+  // melihat aset untuk ditempel di kemasan/poster/status WA/bio sosmed.
+  useEffect(() => {
+    if (!slugValid) {
+      return;
+    }
+
+    let batal = false;
+
+    void import("qrcode")
+      .then((QRCode) => QRCode.toDataURL(link, { width: 512, margin: 1 }))
+      .then((url) => {
+        if (!batal) {
+          setQr(url);
+        }
+      })
+      .catch(() => {
+        if (!batal) {
+          setGalat("Gagal membuat QR. Coba muat ulang halaman.");
+        }
+      });
+
+    return () => {
+      batal = true;
+    };
+  }, [link, slugValid]);
 
   const simpanSlug = async () => {
     setInfo(null);
@@ -760,27 +790,12 @@ function KartuKatalogPublik({
     }
   };
 
-  const tampilkanQr = async () => {
-    setSibukQr(true);
-    setGalat(null);
-
-    try {
-      // Dynamic import: chunk qrcode hanya diunduh seller saat tombol ditekan.
-      const QRCode = await import("qrcode");
-      setQr(await QRCode.toDataURL(link, { width: 512, margin: 1 }));
-    } catch {
-      setGalat("Gagal membuat QR. Coba lagi.");
-    } finally {
-      setSibukQr(false);
-    }
-  };
-
   return (
     <Card className="flex flex-col gap-3">
       <div>
         <h2 className="text-base font-semibold text-ink">Katalog publik</h2>
         <p className="text-xs text-muted">
-          Halaman daftar produk untuk dibagikan ke pembeli (WhatsApp/QR):{" "}
+          Halaman daftar produk untuk dibagikan ke pembeli:{" "}
           <span className="font-mono">/toko/{slug || "slug"}</span>. Produk
           diatur di menu <strong>Produk</strong> (centang "Tampilkan di
           katalog"). Status: {aktif ? "aktif" : "mati (404)"}.
@@ -823,23 +838,15 @@ function KartuKatalogPublik({
         </Button>
         <a
           className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
-          href={`https://wa.me/?text=${encodeURIComponent(`Lihat katalog toko kami: ${link}`)}`}
+          href={`https://wa.me/?text=${encodeURIComponent(
+            `Lihat katalog ${namaToko || "toko kami"}: ${link}`,
+          )}`}
           rel="noreferrer"
           target="_blank"
         >
           <Share2 aria-hidden="true" className="size-3.5" />
           Share WhatsApp
         </a>
-        <Button
-          disabled={sibukQr}
-          onClick={() => void tampilkanQr()}
-          size="sm"
-          type="button"
-          variant="secondary"
-        >
-          <QrCode aria-hidden="true" className="size-3.5" />
-          {sibukQr ? "Membuat QR…" : "Tampilkan QR"}
-        </Button>
         <a
           className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
           href={`/toko/${slug}`}
@@ -860,22 +867,41 @@ function KartuKatalogPublik({
         {aktif ? "Matikan katalog (404)" : "Aktifkan katalog"}
       </Button>
 
-      {qr ? (
-        <div className="flex flex-col items-center gap-2 pt-1">
-          <img
-            alt="QR katalog publik"
-            className="h-40 w-40 rounded-lg border border-border bg-white p-1"
-            src={qr}
-          />
-          <a
-            className="text-xs font-semibold text-primary"
-            download={`qr-${slug || "katalog"}.png`}
-            href={qr}
-          >
-            Unduh QR PNG
-          </a>
-        </div>
-      ) : null}
+      <div className="flex flex-col gap-2 rounded-control bg-background p-3">
+        <p className="text-sm font-semibold text-ink">QR katalog</p>
+        <p className="text-xs text-muted">
+          QR ini membuka katalog Anda. Tempel di kemasan, poster, status
+          WhatsApp, atau bio sosmed — pembeli scan lalu langsung melihat
+          katalog. Bagikan via WhatsApp memakai link (bukan gambar QR); unduh
+          QR untuk dipasang manual.
+        </p>
+
+        {slugValid ? (
+          qr ? (
+            <div className="flex flex-col items-center gap-2 pt-1">
+              <img
+                alt="QR katalog publik"
+                className="h-40 w-40 rounded-lg border border-border bg-white p-1"
+                src={qr}
+              />
+              <a
+                className="inline-flex min-h-9 items-center justify-center rounded-control border border-border bg-surface px-3 text-xs font-semibold text-primary"
+                download={`qr-${slug || "katalog"}.png`}
+                href={qr}
+              >
+                <QrCode aria-hidden="true" className="mr-1 size-3.5" />
+                Unduh QR PNG
+              </a>
+            </div>
+          ) : (
+            <p className="text-xs text-muted">Membuat QR…</p>
+          )
+        ) : (
+          <p className="text-xs text-muted">
+            Isi slug dulu (huruf kecil, angka, tanda hubung) untuk membuat QR.
+          </p>
+        )}
+      </div>
 
       {galat ? (
         <p className="text-sm font-medium text-danger" role="alert">
