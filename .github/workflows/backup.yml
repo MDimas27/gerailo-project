@@ -98,20 +98,26 @@ jobs:
             if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
           end
           $$;
-          alter database restore set session_replication_role = replica;
           SQL
+      - name: Isi stub auth.users dari owner_id di dump (sebelum restore)
+        run: |
+          set -euo pipefail
+          DB="postgresql://restore:restore@localhost:5432/restore"
+          pg_restore --data-only --table=businesses --schema=public gerailo-public.dump > businesses-data.sql
+          grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-' businesses-data.sql | cut -f2 | sort -u > owner_ids.txt
+          echo "owner_ids=$(wc -l < owner_ids.txt)"
+          IDS=$(paste -sd, owner_ids.txt | sed "s/[^,]*/'&'/g")
+          psql "$DB" -v ON_ERROR_STOP=1 -c "insert into auth.users (id) select unnest(array[$IDS]::uuid[]) on conflict do nothing"
       - name: Restore ke Postgres bersih
         run: |
           set -euo pipefail
           pg_restore --single-transaction --no-owner --no-privileges \
             --dbname "postgresql://restore:restore@localhost:5432/restore" \
             gerailo-public.dump
-      - name: Lengkapi stub auth.users + sanity query (data + integritas)
+      - name: Sanity query (data + integritas)
         run: |
           set -euo pipefail
           DB="postgresql://restore:restore@localhost:5432/restore"
-          psql "$DB" -v ON_ERROR_STOP=1 -c "alter database restore reset session_replication_role"
-          psql "$DB" -v ON_ERROR_STOP=1 -c "insert into auth.users (id) select distinct owner_id from businesses on conflict do nothing"
           psql "$DB" -t -A -c "select 'businesses=' || count(*) from businesses"
           psql "$DB" -t -A -c "select 'orders=' || count(*) from orders"
           psql "$DB" -t -A -c "select 'journal_lines=' || count(*) from journal_lines"
