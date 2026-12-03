@@ -1,14 +1,14 @@
 {
-  "stamp": "2026-12-02T23:34:56.553Z",
+  "stamp": "2026-12-03T00:07:06.779Z",
   "shotDir": "docs/evidence/katalog",
   "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
   "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle": "index-CPdtpl19.js",
+  "bundle": "index-DckR-aka.js",
   "results": [
     {
       "nama": "CEK0 bundle",
       "lulus": true,
-      "detail": "index-CPdtpl19.js"
+      "detail": "index-DckR-aka.js"
     },
     {
       "nama": "CEK1 settings katalog",

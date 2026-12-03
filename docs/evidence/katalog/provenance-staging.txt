@@ -1,17 +1,18 @@
-Slice B — Katalog M9 Fase 1 — provenance STAGING (3 Des 2026, rev-4)
+Slice B — Katalog M9 Fase 1 — provenance STAGING (3 Des 2026, rev-5)
 ================================================================================
-commit: 20c6675
-ciStaging: 46995441233 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
-db-tests: Files=21, Tests=631 (pgTAP) · Vitest 296
-bundle staging: index-CPdtpl19.js (973.41 kB / gzip 274.90 kB)
-QR chunk (dynamic): browser-*.js (23.45 kB / gzip 8.85 kB)
-workerVersionId staging: c6287fd4-348d-422f-afb6-d402e63d765b
+commit: cbfb328
+ciStaging: 47000114154 (quality + db-tests + db-migrate-staging + deploy-staging) SUCCESS
+db-tests: Files=21, Tests=631 (pgTAP) · Vitest 301
+bundle staging: index-DckR-aka.js (973.72 kB / gzip 275.03 kB)
+workerVersionId staging: 288a1159-4981-4172-aa6e-d2919f29d868
 workerSource: BERUBAH (route katalog + og /toko/*) — Version ID baru.
 migrasi: 0021_katalog_publik.sql ter-apply staging.
-smoke staging: PASSED 28,5 dtk — 21 baris CEK (termasuk CEK1b sidebar Smart Paste).
+smoke staging: PASSED 28,9 dtk — 21 baris CEK.
 rev-2 UX (2 Des): settings dipisah (Profil usaha / Identitas toko / Katalog publik);
   thumbnail foto daftar produk; galeri foto buyer.
 rev-3 UX (2 Des): QR katalog tampil otomatis + instruksi.
-rev-4 UX (3 Des): copy QR to-the-point (kalimat "Bagikan via WhatsApp memakai link
-  (bukan gambar QR)" dihapus); Smart Paste ditambahkan ke sidebar desktop
-  (permintaan founder — alur salin pesan WhatsApp Web/Desktop → /paste).
+rev-4 UX (3 Des): copy QR to-the-point; Smart Paste masuk sidebar desktop.
+rev-5 UX (3 Des): Smart Paste SATU tombol — pola dulu, AI otomatis hanya bila
+  hasil pola tidak cukup (tanpa item / akurasi RENDAH / produk tak dikenal);
+  tombol "Coba AI" dihapus; label "Smart Paste" konsisten mobile+desktop;
+  helper pure `perluBantuanAi` + 5 test (Vitest 296→301).
