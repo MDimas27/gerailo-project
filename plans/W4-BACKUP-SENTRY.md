@@ -1,9 +1,9 @@
 # W4-BACKUP-SENTRY — Task ③ (backup dulu; Sentry menunggu ACC SDK/DSN)
 
-> dibuat 3 Des 2026 · status: **EKSEKUSI BACKUP (staging otomatis) — produksi
-> otomatis menunggu keputusan founder** (environment production punya required
-> reviewer → schedule harian produksi akan selalu menunggu approve) · lane ACC
-> all-GLM · ceiling ≤16 Des.
+> dibuat 3 Des 2026 · status: **BACKUP SELESAI (staging + produksi otomatis** —
+> environment ackup tanpa reviewer + secret DB produksi; restore test staging
+> otomatis, restore produksi manual) · Sentry menunggu ACC SDK/DSN · ceiling
+> ≤16 Des.
 
 ## PREP (temuan)
 

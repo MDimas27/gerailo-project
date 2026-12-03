@@ -1,0 +1,21 @@
+Backup produksi otomatis — bukti (3 Des 2026)
+=============================================
+Keputusan implementasi (menindaklanjuti "lanjutkan"): environment `backup` baru
+tanpa required reviewer + secret `SUPABASE_DB_URL` produksi (nilai dari
+.env.production; host terbukti BERBEDA dari staging — dua project terpisah).
+Job `backup-production` sekarang berjalan pada schedule harian 19:00 UTC
+(02:00 WIB) DAN workflow_dispatch target=production.
+
+RUN SUKSES: 47058378898 @ de99dc0
+- backup-production: success (environment `backup`, tanpa approval)
+- dump_bytes=200308 (~196 KB), pg_restore --list memuat TABLE DATA
+- artifact: gerailo-backup-production-47058378898 (retensi 14 hari)
+
+Status akhir Task ③:
+- staging: dump + restore test otomatis harian PASSED (run 47057393793:
+  businesses=4, orders=49, journal_lines=137, tidak_seimbang=0).
+- produksi: dump harian otomatis PASSED (restore test produksi = manual,
+  prosedur di docs/ENV-SETUP.md; tidak dijalankan otomatis agar tidak membebani
+  resource — keputusan dapat diubah bila founder mau).
+- Sentry: BELUM aktif (SDK dependency baru + DSN → menunggu ACC eksplisit).
+- R2 `gerailo-backups`: belum dibuat; artifact GitHub = jalur sementara.

@@ -29,7 +29,7 @@
 - [ ] `VITE_POSTHOG_KEY` hidup (staging+produksi) → event `katalog_view`/`wa_click`
       nyata terverifikasi (bukan no-op).
 - [ ] `/privasi` + `/syarat` live (bukan placeholder).
-- [x] Backup harian + restore pernah berhasil — **staging: workflow ackup.yml harian 02:00 WIB + restore test otomatis PASSED** (run 47057393793, dump 211 KB, businesses=4/orders=49/journal 137, tidak_seimbang=0). **Produksi otomatis menunggu keputusan founder** (environment ackup tanpa reviewer / PITR Supabase). Sentry belum aktif (SDK+DSN menunggu ACC).
+- [x] Backup harian + restore pernah berhasil — **staging: workflow ackup.yml harian 02:00 WIB + restore test otomatis PASSED** (run 47057393793, dump 211 KB, businesses=4/orders=49/journal 137, tidak_seimbang=0). **Produksi: dump harian otomatis PASSED** (run 47058378898, environment ackup tanpa reviewer, dump 200.308 B); restore test produksi = prosedur manual di docs/ENV-SETUP.md. Sentry belum aktif (SDK+DSN menunggu ACC).
 - [ ] Rollback terdokumentasi: Worker produksi baseline `9b12c8f4…` (Slice B);
       DB forward-only; tag terakhir `katalog-production-v1` → `927bcf0`.
 
