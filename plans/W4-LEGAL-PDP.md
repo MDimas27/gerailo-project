@@ -1,6 +1,7 @@
 # W4-LEGAL-PDP — Task ① legal PDP (`/privasi` + `/syarat`)
 
-> dibuat 3 Des 2026 · status: **ACC FOUNDER 3 Des (GATE) — EKSEKUSI** · ceiling
+> dibuat 3 Des 2026 · status: **SELESAI — PRODUKSI 3 Des 2026 (tag
+> legal-pdp-production-v1 → e3f19cc)** · ceiling
 > ≤16 Des · lane serial ①→④ (ACC lane all-GLM 3 Des) · tag pola #75
 > **`legal-pdp-production-v1`**. ACC mencakup 4 penyempurnaan: (a) AI fallback =
 > "penyedia layanan AI pihak ketiga" (proses teks di pihak ketiga); (b) klausul

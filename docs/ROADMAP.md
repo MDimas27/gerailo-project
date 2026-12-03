@@ -22,6 +22,8 @@
 - W4: realita (2 Des): M8 produksi → G1 AppShell produksi → slice A (profil/identitas, sisa M1) → slice B (M9 Fase 1 katalog + foto + og:image) → hardening + iOS fisik + dry run (11–16 Des)
   - **Slice B produksi 3 Des 2026** (tag `katalog-production-v1` → `927bcf0`): katalog `/toko/{slug}` + foto 1–3 + galeri buyer + og:image Worker + QR/share + events + Smart Paste satu tombol.
   - **ACC 3 Des 2026:** micro-slice `pwa-update` (Opsi A: cek update berkala + toast "Muat ulang") — **SELESAI PRODUKSI 3 Des** (tag `pwa-update-production-v1` → `6b7b997`; regresi katalog 22 CEK hijau). `vite.config.ts` tetap utuh. Lihat `plans/W4-PWA-UPDATE.md`.
+  - **Task ① legal PDP produksi 3 Des 2026** (tag `legal-pdp-production-v1` → `e3f19cc`): `/privasi` + `/syarat` konten penuh (ACC founder + 4 penyempurnaan), link footer buyer + Pengaturan + cross-link; smoke 5/5 staging+produksi + regresi katalog 22/22. Lihat `plans/W4-LEGAL-PDP.md`; **gap DoD #8 tersisa**: tautan/consent PDP di form registrasi (perlu ACC).
+  - **Task ② G2 Beranda** (ACC 5/5 3 Des): branch `feat/g2-beranda` (PR #1) — hero sapaan, pulse jurnal WIB, aksi cepat, perlu ditangani, aktivitas; unit 16 hijau; merge pasca-tag ①. Lihat `plans/W4-G2-BERANDA.md`.
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
 
