@@ -1,0 +1,22 @@
+Slice B — Katalog M9 Fase 1 — provenance PRODUKSI (3 Des 2026)
+=====================================================================
+bundle: index-Db8KJNDW.js (973.53 kB / gzip 274.98 kB)
+bundle_staging_terakhir: index-DWSxGa2i.js
+ciProduksi: 47012153163 (quality + deploy-production, approval founder) @ 927bcf0
+migrasi: 0021_katalog_publik.sql ter-apply produksi (production.yml db push)
+workerVersionId: 9b12c8f4-8a76-4498-b098-a26e71674736
+workerVersionSebelumnya (rollback): ced509ab-a1e2-4ae1-bdb3-c5b6a7918698
+catatan Worker: SOURCE BERUBAH (route /api/public/catalog/:slug + og /toko/:slug +
+  run_worker_first + binding ASSETS + helper anon) — Version ID baru dicatat jujur;
+  rollback: `wrangler versions rollback` ke ced509ab.
+smoke produksi: PASSED 18,0 dtk (desktop 390x844 + sesi HP) — 22 baris CEK:
+  settings katalog, sidebar Smart Paste, form produk 2 foto, buyer header/grid/chip,
+  galeri foto (2/N), wa.me, anon tabel 401 / RPC 200 / tanpa HPP, 404 parity,
+  og normal + escape hostil, katalog mati 404, produk nonaktif tersembunyi,
+  QR otomatis, G7 payments 16→16, restore slug NULL + produk (foto [] tampil=false).
+catatan: label CEK5b masih menulis "staging" (teks statis di spec) meski run ini
+  PRODUKSI; nilainya no-op karena VITE_POSTHOG_KEY belum diset di produksi — dicatat,
+  bukan klaim event terkirim.
+mode HP fisik: belum (device/WAF) — item gate pra-pilot ≤10 Des (LESSONS #88/#89).
+tag: katalog-production-v1 -> 927bcf0
+rollback DB: forward-only (0021 additive; RPC droppable).
