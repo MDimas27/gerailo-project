@@ -81,12 +81,17 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gerailo-backup-staging-${{ github.run_id }}
-      - name: Siapkan role + extension
+      - name: Siapkan role + schema pendukung (auth/extensions) + public segar
         run: |
           set -euo pipefail
           psql "postgresql://restore:restore@localhost:5432/restore" -v ON_ERROR_STOP=1 <<'SQL'
+          drop schema if exists public cascade;
+          create schema public;
           create schema if not exists extensions;
           create extension if not exists pg_trgm with schema extensions;
+          create schema if not exists auth;
+          create table if not exists auth.users (id uuid primary key, email text);
+          create or replace function auth.uid() returns uuid language sql stable as 'select null::uuid';
           do $$
           begin
             if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
