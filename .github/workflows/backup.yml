@@ -81,12 +81,11 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gerailo-backup-staging-${{ github.run_id }}
-      - name: Siapkan role + schema pendukung (auth/extensions) + public segar
+      - name: Siapkan role + schema pendukung (auth/extensions) + public dihapus
         run: |
           set -euo pipefail
           psql "postgresql://restore:restore@localhost:5432/restore" -v ON_ERROR_STOP=1 <<'SQL'
           drop schema if exists public cascade;
-          create schema public;
           create schema if not exists extensions;
           create extension if not exists pg_trgm with schema extensions;
           create schema if not exists auth;
@@ -101,18 +100,24 @@ jobs:
           $$;
           SQL
       - name: Restore ke Postgres bersih
+        env:
+          PGOPTIONS: "-c session_replication_role=replica"
         run: |
           set -euo pipefail
-          pg_restore --no-owner --no-privileges \
+          pg_restore --single-transaction --no-owner --no-privileges \
             --dbname "postgresql://restore:restore@localhost:5432/restore" \
             gerailo-public.dump
-      - name: Sanity query (data + integritas jurnal)
+      - name: Lengkapi stub auth.users + sanity query (data + integritas)
         run: |
           set -euo pipefail
           DB="postgresql://restore:restore@localhost:5432/restore"
+          psql "$DB" -v ON_ERROR_STOP=1 -c "insert into auth.users (id) select distinct owner_id from businesses on conflict do nothing"
           psql "$DB" -t -A -c "select 'businesses=' || count(*) from businesses"
           psql "$DB" -t -A -c "select 'orders=' || count(*) from orders"
           psql "$DB" -t -A -c "select 'journal_lines=' || count(*) from journal_lines"
+          ORPHAN=$(psql "$DB" -t -A -c "select count(*) from businesses b left join auth.users u on u.id = b.owner_id where u.id is null")
+          echo "owner_orphan=$ORPHAN"
+          test "$ORPHAN" = "0"
           TIDAK_SEIMBANG=$(psql "$DB" -t -A -c "select count(*) from (select entry_id from journal_lines group by entry_id having sum(debit) <> sum(kredit)) x")
           echo "tidak_seimbang=$TIDAK_SEIMBANG"
           test "$TIDAK_SEIMBANG" = "0"
