@@ -29,7 +29,9 @@ import { TransactionPage } from "./routes/transaction.js";
 import { StockAdjustPage } from "./routes/stock-adjust.js";
 import { StockPage } from "./routes/stock.js";
 import { AppShell } from "./components/app-shell.js";
+import { PembaruanAplikasi } from "./components/pembaruan-aplikasi.js";
 import { AuthProvider, RequireAuth } from "./lib/auth.js";
+import { mulaiPemantauPembaruan } from "./lib/pwa-update.js";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -125,7 +127,11 @@ createRoot(rootElement).render(
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <RouterProvider router={router} />
+        <PembaruanAplikasi />
       </AuthProvider>
     </QueryClientProvider>
   </StrictMode>,
 );
+
+// Micro-slice pwa-update (ACC 3 Des): cek update berkala + toast "Muat ulang".
+mulaiPemantauPembaruan();

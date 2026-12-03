@@ -278,6 +278,12 @@ diperbarui.
 
 ## Backlog (ide yang datang, TIDAK dikerjakan di MVP)
 
+- **Perf bundle (review Slice B 3 Des)**: pisah chunk buyer vs seller (pembeli HP
+  tidak ikut mengunduh bundle seller) + `Cache-Control: immutable` untuk aset
+  ber-hash. Dicatat, bukan syarat launch.
+- **Auto-slug katalog** (jika langkah onboarding "isi slug" mengganjal di pilot):
+  migrasi forward-only dari nama toko — jangan buka kembali Slice B.
+
 - Buyer order portal multi-order per pembeli (P2 — satu link untuk banyak transaksi;
   MVP = satu halaman per order)
 - Pemesanan ulang (reorder) dari halaman transaksi + pembayaran online di halaman

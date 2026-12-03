@@ -1,0 +1,48 @@
+# RUNBOOK PILOT — gate malam 16 Des 2026 (pilot 17 Des, launch 19 Des)
+
+> Dokumen operasional founder/ops. Bukan kode. Setiap butir wajib hijau sebelum
+> pilot; gagal = tunda pilot via changelog, JANGAN geser launch diam-diam.
+
+## A. Onboarding seller pilot (WAJIB, per akun)
+
+1. **Isi slug katalog** — Pengaturan → **Katalog publik** → isi slug (huruf kecil,
+   angka, tanda hubung) → **Simpan slug**. *Baris `store_profiles` lama punya
+   `slug = NULL` (backfill 0020 hanya baris baru); tanpa langkah ini katalog 404.*
+2. **Aktifkan katalog** — tombol "Aktifkan katalog" di blok yang sama (status
+   "aktif"; jika "mati (404)" pembeli tidak bisa membuka).
+3. **Identitas toko** — nama toko tampil, kontak/nomor WhatsApp, alamat singkat,
+   deskripsi, logo (JPG/PNG/WebP ≤1 MB).
+4. **Produk** — centang **"Tampilkan di katalog"**, unggah 1–3 foto, isi
+   kategori/deskripsi/harga promo bila ada.
+5. **Uji tautan** — tombol **Preview** → halaman `/toko/{slug}` tampil; klik foto
+   (galeri), tombol "Pesan via WhatsApp" → teks terisi; coba tempel ke Smart Paste.
+6. **Bagikan** — Share WhatsApp / Salin link / unduh QR untuk kemasan/status WA.
+
+## B. Gate teknikal malam 16 Des
+
+- [ ] Smoke HP produksi hijau **pasca-WAF** (`tests/katalog-smoke.spec.ts` +
+      baseline G1/profil) — mode CDP HP asli.
+- [ ] Uji iOS fisik (Safari → Add to Home Screen → standalone → Smart Paste).
+- [ ] CEK10 onboarding akun baru (dev-lokal Mailpit / akun pilot).
+- [ ] `pwa-update` live: toast "Versi baru tersedia — Muat ulang" muncul saat ada
+      deploy baru; reload hanya via tombol.
+- [ ] `VITE_POSTHOG_KEY` hidup (staging+produksi) → event `katalog_view`/`wa_click`
+      nyata terverifikasi (bukan no-op).
+- [ ] `/privasi` + `/syarat` live (bukan placeholder).
+- [ ] Backup harian + restore pernah berhasil; Sentry minimum aktif.
+- [ ] Rollback terdokumentasi: Worker produksi baseline `9b12c8f4…` (Slice B);
+      DB forward-only; tag terakhir `katalog-production-v1` → `927bcf0`.
+
+## C. Runbook hari-H
+
+1. Seller baru: ikuti bagian A sebelum membagikan link ke pembeli.
+2. Kendala umum: katalog 404 → cek slug & toggle aktif; foto tidak tampil → cek
+   "Tampilkan di katalog" produk; update tidak muncul → tunggu toast / reload.
+3. Insiden: catat waktu + langkah + bukti (screenshot), eskalasi ke founder;
+   rollback Worker bila perlu (`wrangler versions rollback`).
+
+## D. Backlog terkait (jangan buka Slice B)
+
+- Auto-slug dari nama toko via migrasi forward-only **bila** langkah A1 terbukti
+  mengganjal di lapangan.
+- Pisah chunk buyer vs seller + aset ber-hash `immutable` (perf).

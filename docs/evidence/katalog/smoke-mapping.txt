@@ -1,0 +1,30 @@
+Mapping smoke — baseline rerun pra-pilot (diminta review 3 Des)
+================================================================
+Spec terpisah, TIDAK saling menggantikan:
+- tests/g1-smoke.spec.ts        = 18 CEK (navigasi AppShell; baseline G1, tetap)
+- tests/profil-smoke.spec.ts    = 13 CEK (Slice A profil/logo; tetap)
+- tests/katalog-smoke.spec.ts   = 22 baris CEK (Slice B; staging & produksi)
+
+Baris CEK katalog-smoke (semua BARU di Slice B — tidak ada yang dipakai ulang
+dari G1/profil karena fixture berbeda: katalog publik + og + seller katalog):
+  CEK0  bundle staging/produksi
+  CEK1  settings "Katalog publik" (slug/toggle/link)
+  CEK1b sidebar desktop "Smart Paste" → /paste satu tombol (rev-4/5)
+  CEK2  form produk: foto 2x + tampil_katalog tersimpan
+  CEK3  buyer /toko: header + produk + footer
+  CEK3b galeri foto buyer (2/N + panah) (rev-2)
+  CEK5  wa.me + teks "Pesanan dari katalog/Produk/Qty/Sumber"
+  CEK5b events PostHog (nyata/no-op jujur)
+  CEK6a anon products 401; CEK6b anon store_profiles 401;
+  CEK6c RPC anon 200; CEK6d tanpa HPP/stok_min/alias
+  CEK7a API 404; CEK7b shell 404 tanpa og
+  CEK8a og:title/url; CEK8b escape input hostil
+  CEK9  katalog_aktif=false → API+shell 404
+  CEK4  produk nonaktif tersembunyi
+  CEK10 QR otomatis + unduh + share/salin
+  CEK11a G7 payments tak berubah; CEK11b restore slug/produk
+  CEK12 label perangkat jujur (desktop / HP CDP)
+
+Koreksi angka: provenance staging rev-5 menyebut "21 CEK" — hasil aktual
+retest-results.json = **22 baris** (staging & produksi). Angka 22 yang dipakai
+sebagai baseline rerun; tidak ada test dihapus/dipaksa.
