@@ -1,0 +1,35 @@
+Task ③ backup — bukti (3 Des 2026)
+===================================
+Workflow: .github/workflows/backup.yml (baru)
+Jadwal: harian 19:00 UTC = 02:00 WIB + workflow_dispatch (staging|production)
+Dump: pg_dump --schema=public --format=custom --no-owner --no-privileges
+  (client PG17 karena server 17.12; pg_dump lokal 16.2 menolak server lebih baru)
+Auth users TIDAK didump ke artifact (PII) — stub auth.users diisi owner_id dari
+  dump hanya di database restore test; artifact GitHub retensi 14 hari.
+
+RUN SUKSES: 47057393793 @ 652d22c
+- backup-staging: success
+- restore-test-staging: success
+Bukti angka log:
+  dump_bytes=215621 (~211 KB)
+  owner_ids=4
+  businesses=4
+  orders=49
+  journal_lines=137
+  owner_orphan=0
+  tidak_seimbang=0   (integritas jurnal: 0 entry Σdebit ≠ Σkredit)
+
+Riwayat iterasi (terdokumentasi untuk pelajaran):
+  run 47055831670: gagal — CREATE SCHEMA public already exists + schema auth tidak ada
+  run 47056131468: gagal — FK owner_id → auth.users (stub kosong)
+  run 47056440393: gagal — PGOPTIONS session_replication_role tidak menolong
+  run 47056821390: gagal — ALTER DATABASE session_replication_role tidak menolong
+  run 47057102069: gagal — pg_restore butuh -f/--file untuk ekstraksi
+  run 47057393793: SUKSES — ekstrak owner_id dari dump → isi auth.users → restore bersih
+
+Keputusan terbuka (butuh founder):
+1. Backup produksi otomatis harian: environment `production` punya required reviewer
+   → schedule akan menunggu approve tiap hari. Opsi: environment `backup` tanpa
+   reviewer + secret DB produksi, ATAU PITR/daily backup Supabase di dashboard.
+2. R2 `gerailo-backups` (rule 03) belum dibuat → artifact GitHub = jalur sementara.
+3. Sentry: SDK (dependency baru) + DSN belum di-ACC; belum aktif.

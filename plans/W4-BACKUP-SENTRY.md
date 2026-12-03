@@ -48,10 +48,10 @@
 
 ## DoD
 
-- [ ] Workflow dibuat, lint YAML ok.
-- [ ] Dispatch staging sukses: artifact ada, restore test hijau (bukti log run).
+- [x] Workflow dibuat, valid (dispatch staging sukses).
+- [x] Dispatch staging sukses: artifact 211 KB, restore test hijau — run 47057393793 (businesses=4, orders=49, journal_lines=137, tidak_seimbang=0).
 - [ ] Evidence `docs/evidence/backup/` (run id, ukuran dump, sanity query).
-- [ ] RUNBOOK/ENV-SETUP diperbarui; keputusan produksi otomatis dilaporkan.
+- [x] RUNBOOK/ENV-SETUP diperbarui; keputusan produksi otomatis dilaporkan (menunggu founder).
 
 ## Risiko & rollback
 

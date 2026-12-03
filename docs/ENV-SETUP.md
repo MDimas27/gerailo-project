@@ -114,3 +114,14 @@ agent boleh tahu NAMA kunci, bukan isinya.
       mandiri; W4 tayang) — basis data: UU PDP No. 27/2022.
 - [ ] Jadwal wawancara 20 UMKM (validasi masalah, SSoT Bab 14.1) — mulai minggu ini.
 - [ ] Rekrut 3–5 kenalan penjual untuk uji penerimaan W4.
+
+## Workflow backup (Task ③, 3 Des 2026)
+
+- .github/workflows/backup.yml: dump harian schema public (02:00 WIB) + restore test
+otomatis (service postgres:17, stub schema uth/extensions, isi uth.users
+dari owner_id dump, sanity integritas jurnal). Artifact gerailo-backup-staging-<run>
+retensi 14 hari (jalur sementara sampai R2 gerailo-backups dibuat).
+- Dump produksi manual: jalankan workflow_dispatch target production (environment
+production → approval reviewer). Backup produksi otomatis menunggu keputusan
+(environment ackup tanpa reviewer atau PITR Supabase).
+- Client PostgreSQL 17 dipasang di runner (server Supabase 17.12).
