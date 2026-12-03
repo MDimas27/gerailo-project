@@ -115,6 +115,13 @@ describe("legal-konten — metadata", () => {
     expect(KONTAK_KONTROL_DATA).toContain(KONTAK_WA_NOMOR);
   });
 
+  it("guard founder: nomor WA TIDAK boleh placeholder (8xx / <9 digit)", () => {
+    expect(KONTAK_WA_NOMOR).not.toContain("8xx-xxxx");
+    const digit = KONTAK_WA_NOMOR.replace(/\D/g, "").slice(2);
+    expect(digit.length).toBeGreaterThanOrEqual(9);
+    expect(/^8[1-9]\d*$/.test(digit)).toBe(true);
+  });
+
   it("tanggal berlaku & perbaruan format Indonesia", () => {
     const pola = /^\d{1,2} (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) \d{4}$/;
     expect(TANGGAL_BERLAKU).toMatch(pola);

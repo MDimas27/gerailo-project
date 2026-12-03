@@ -6,8 +6,8 @@ export type BagianLegal = { judul: string; isi: string[] };
 export const TANGGAL_BERLAKU = "3 Desember 2026";
 export const TANGGAL_PERBARUAN = "3 Desember 2026";
 
-// TODO(founder, sebelum produksi): ganti dengan nomor WA bisnis asli.
-export const KONTAK_WA_NOMOR = "+62-8xx-xxxx-xxxx";
+// No. WA bisnis final (ACC founder 3 Des 2026). Guard test menolak placeholder.
+export const KONTAK_WA_NOMOR = "+62-812-9809-7861";
 export const KONTAK_KONTROL_DATA = `Kontak perlindungan data: WhatsApp ${KONTAK_WA_NOMOR} (tim Gerailo; respons ≤1×24 jam pada hari kerja).`;
 
 export const KONTEN_PRIVASI: BagianLegal[] = [
