@@ -1,0 +1,22 @@
+Micro-slice pwa-update (Opsi A) — provenance PRODUKSI (3 Des 2026)
+=====================================================================
+bundle: index-CCU7pcNq.js (975.10 kB / gzip 275.50 kB)
+ciProduksi: 47022081120 (quality + deploy-production, approval founder) @ 6b7b997
+migrasi: tidak ada (DB "Remote database is up to date" — nol perubahan skema)
+workerVersionId: 25e85f1d-9117-44da-8bd2-bd3a373f19f0
+workerVersionSebelumnya (rollback): 9b12c8f4-8a76-4498-b098-a26e71674736
+catatan Worker: source BERUBAH? — fitur pwa-update murni app web (main.tsx/lib/
+  komponen); `wrangler deploy` tetap membuat Version ID baru (pola #77) — dicatat,
+  bukan klaim unchanged. Rollback: `wrangler versions rollback` ke 9b12c8f4.
+verifikasi toast (end-to-end, vite preview lokal): SW v1 mengontrol → `sw.js`
+  diubah (simulasi deploy) → `registration.update()` → toast "Versi baru
+  tersedia." tampil → klik "Muat ulang" → halaman reload → toast tidak muncul
+  lagi. Bukti: `toast-verification.json` + `toast-muncul.png` + `setelah-reload.png`.
+verifikasi produksi: bundle memuat "Versi baru tersedia"; SW mengontrol halaman;
+  toast TIDAK muncul saat instalasi pertama (guard benar); nol pageerror.
+  Bukti: `verifikasi-produksi.json`.
+regresi produksi: `tests/katalog-smoke.spec.ts` PASSED 18,5 dtk — 22 CEK
+  (settings katalog, sidebar Smart Paste, galeri buyer, og, 404, G7 payments,
+  restore). Catatan: run pertama gagal karena sesi produksi kedaluwarsa (bukan
+  bug app); sesi di-refresh → hijau.
+tag: pwa-update-production-v1 -> 6b7b997

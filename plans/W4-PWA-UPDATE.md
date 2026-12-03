@@ -1,8 +1,8 @@
 # W4-PWA-UPDATE — Pembaruan aplikasi PWA (Opsi A: cek berkala + toast)
 
-> dibuat 3 Des 2026 · status: **EKSEKUSI SELESAI DI STAGING (3 Des) — menunggu
-> promosi produksi + tag `pwa-update-production-v1`** · ACC founder 3 Des ·
-> micro-slice terpisah, bukan koreksi Slice B.
+> dibuat 3 Des 2026 · status: **SELESAI — PRODUKSI 3 Des 2026 (tag
+> `pwa-update-production-v1` → `6b7b997`)** · ACC founder 3 Des · micro-slice
+> terpisah, bukan koreksi Slice B (~9 hari lebih awal dari batas ≤16 Des).
 
 ## Hasil eksekusi staging (3 Des)
 
@@ -56,14 +56,19 @@
 
 ## DoD
 
-- [ ] Toast muncul setelah deploy baru (F5 pertama → toast; klik → versi baru)
-      dan **tidak** muncul pada instalasi pertama.
-- [ ] Tidak ada auto-reload (kecuali jalur error versi campur sekali).
-- [ ] Unit test: predicate guard toast + guard reload-sekali.
-- [ ] Build/lint/typecheck/mojibake hijau; CI 4/4 staging → cek manual →
-      `production.yml` + smoke → **tag `pwa-update-production-v1`** sebelum docs.
-- [ ] Evidence `docs/evidence/pwa-update/` + provenance (bundle, Worker ID).
-- [ ] AGENTS + LESSONS diperbarui; ROADMAP ditandai selesai.
+- [x] Toast muncul setelah deploy baru (SW v1 → sw.js berubah → `update()` →
+      toast; klik → versi baru) dan **tidak** muncul pada instalasi pertama
+      (verifikasi lokal `toast-verification.json` + produksi `verifikasi-produksi.json`).
+- [x] Tidak ada auto-reload (registrasi manual; plugin autoUpdate tidak dipakai);
+      reload hanya dari tombol toast — kecuali jalur error versi campur sekali.
+- [x] Unit test: predicate guard toast + guard reload-sekali (**5 hijau**;
+      Vitest 301 → **306**).
+- [x] Build/lint/typecheck/mojibake hijau; CI staging **`47021201742`** 4/4 →
+      `production.yml` **`47022081120`** (approval) → smoke **PASSED 18,5 dtk
+      (22 CEK)** → **tag `pwa-update-production-v1` → `6b7b997`** sebelum docs.
+- [x] Evidence `docs/evidence/pwa-update/` + provenance (bundle
+      `index-CCU7pcNq.js`, Worker `25e85f1d-…`, rollback `9b12c8f4-…`).
+- [x] AGENTS + LESSONS #91 diperbarui; ROADMAP ditandai selesai (3 Des, ≤16 Des).
 
 ## Risiko & rollback
 
