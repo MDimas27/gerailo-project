@@ -1,0 +1,18 @@
+Bukti RED (test-first) — Task ① legal PDP — 3 Des 2026
+======================================================
+1) Vitest  apps/web/src/lib/legal-konten.test.ts
+   Hasil: FAIL — Error: Cannot find module './legal-konten.js' imported from
+   apps/web/src/lib/legal-konten.test.ts
+   (modul konten legal belum ada → test merah sebelum implementasi). 10
+   assertion terbawa di berkas test: privasi ≥12 bagian, pihak ketiga
+   (Supabase/Cloudflare/WhatsApp/PostHog), UU PDP No. 27/2022 + 4 hak subjek,
+   guard tanpa placeholder, syarat ≥12 bagian + guard tanpa SLA/garansi uptime,
+   dana tidak dipegang platform, kontak nyata, tanggal format Indonesia.
+
+2) Smoke  tests/legal-smoke.spec.ts (staging, desktop)
+   Hasil: 1 failed — Error: CEK1 privasi: heading + PDP + tanpa placeholder
+   (halaman /privasi masih placeholder "Dokumen lengkap akan tayang sebelum
+   peluncuran"; link footer/Pengaturan/cross-link belum ada).
+
+Kesimpulan: kedua golden test MERAH terbukti; implementasi menyusul setelah ACC
+konten + kontak founder. Tidak ada kode implementasi di commit ini.
