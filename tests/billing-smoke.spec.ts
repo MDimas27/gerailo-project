@@ -33,12 +33,19 @@ function ambilSub(jwt: string): string {
   }
 }
 
-async function rest(path: string, metode = "GET", body?: unknown, key = serviceRole) {
+async function rest(
+  path: string,
+  metode = "GET",
+  body?: unknown,
+  opts: { apikey?: string; bearer?: string } = {},
+) {
+  const apikey = opts.apikey ?? serviceRole;
+  const bearer = opts.bearer ?? serviceRole;
   const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
     method: metode,
     headers: {
-      apikey: key,
-      Authorization: `Bearer ${key}`,
+      apikey,
+      Authorization: `Bearer ${bearer}`,
       "Content-Type": "application/json",
       Prefer: "return=representation",
     },
@@ -85,8 +92,11 @@ test("Task ④ billing: guard admin + aktivasi manual + soft", async () => {
   const jwt = (sesi.currentSession ?? sesi)?.access_token ?? "";
   sub = ambilSub(jwt);
 
-  // Fixture: usaha milik sesi + seed admin (idempoten).
-  const bisnis = await rest("businesses?select=id,nama&limit=1", "GET", undefined, anonKey);
+  // Fixture: usaha milik sesi (JWT owner) + seed admin (idempoten).
+  const bisnis = await rest("businesses?select=id,nama&limit=1", "GET", undefined, {
+    apikey: anonKey,
+    bearer: jwt,
+  });
   const daftar = bisnis.data as Array<{ id: string; nama: string }>;
   businessId = daftar[0]?.id ?? "";
   namaUsaha = daftar[0]?.nama ?? "";
