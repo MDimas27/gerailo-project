@@ -176,8 +176,7 @@ export function PastePage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold text-ink">Smart Paste</h1>
         <p className="text-sm text-muted">
-          Tempel chat WhatsApp — pesanan dan produknya dibaca otomatis. Pesan
-          yang rumit dibantu AI.
+          Tempel chat WhatsApp, lalu periksa hasilnya sebelum disimpan.
         </p>
       </div>
 
@@ -204,10 +203,6 @@ export function PastePage() {
           <WandSparkles aria-hidden="true" className="size-4" />
           {smartPaste.isPending ? "Membaca pesanan..." : "Baca pesanan"}
         </Button>
-        <p className="text-xs text-muted">
-          Pesanan sederhana dibaca langsung. Bila pesanannya rumit, AI bekerja
-          otomatis — tidak perlu tombol terpisah.
-        </p>
         {pesan ? (
           <p role="alert" className="text-sm font-medium text-warning">
             {pesan}
