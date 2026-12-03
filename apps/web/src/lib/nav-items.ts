@@ -41,7 +41,7 @@ export type TujuanSidebar = {
 export const navMobile: readonly TujuanMobile[] = [
   { id: "beranda", label: "Beranda", path: "/", ikon: "home" },
   { id: "pesanan", label: "Pesanan", path: "/orders", ikon: "inbox" },
-  { id: "paste", label: "Paste", path: "/paste", ikon: "clipboard-paste", menonjol: true },
+  { id: "paste", label: "Smart Paste", path: "/paste", ikon: "clipboard-paste", menonjol: true },
   { id: "produk", label: "Produk", path: "/products", ikon: "package" },
   { id: "keuangan", label: "Keuangan", path: "/reports/daily", ikon: "wallet" },
 ];

@@ -180,6 +180,8 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   await tautanPaste.click();
   await page.waitForURL("**/paste", { timeout: 30_000 });
   await expect(page.getByRole("heading", { name: "Smart Paste" })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("button", { name: "Baca pesanan" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Coba AI" })).toHaveCount(0);
   await page.screenshot({ path: `${EVIDENCE}/CEK1b-smart-paste-desktop.png` });
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });

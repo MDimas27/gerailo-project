@@ -20,7 +20,7 @@ describe("G1 — daftar nav mobile 5 tujuan (UI-UX §3 + Stitch)", () => {
     expect(navMobile.map((t) => t.label)).toEqual([
       "Beranda",
       "Pesanan",
-      "Paste",
+      "Smart Paste",
       "Produk",
       "Keuangan",
     ]);

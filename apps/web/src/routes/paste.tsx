@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Sparkles, WandSparkles } from "lucide-react";
+import { WandSparkles } from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
 
 import { formatRupiah } from "@gerailo/shared";
@@ -16,6 +16,7 @@ import {
   type DraftSmartPaste,
 } from "@/hooks/use-smart-paste";
 import type { FieldSource, HasilEkstraksi } from "@/lib/api";
+import { perluBantuanAi } from "@/lib/smart-paste-fallback";
 
 function penandaSumber(source: FieldSource) {
   if (source === "katalog") {
@@ -65,9 +66,10 @@ export function PastePage() {
   const [teks, setTeks] = useState(() => teksDariNavigasi ?? "");
   const [hasil, setHasil] = useState<HasilEkstraksi | null>(null);
   const [pesan, setPesan] = useState<string | null>(null);
-  const [aiNonaktif, setAiNonaktif] = useState(false);
 
-  const jalankan = async (pakaiAi: boolean) => {
+  // Satu tombol: pola selalu dulu (cepat, tanpa kuota); AI otomatis hanya bila
+  // hasil pola tidak cukup (tanpa item / RENDAH / produk tak dikenal).
+  const jalankan = async () => {
     if (!teks.trim()) {
       setPesan("Tempel chat pembeli dulu ya.");
       return;
@@ -78,24 +80,40 @@ export function PastePage() {
     try {
       const respons = await smartPaste.mutateAsync({
         teks: teks.trim(),
-        pakaiAi,
+        pakaiAi: false,
       });
 
-      setHasil(respons);
+      let akhir = respons;
 
-      if (respons.pesan) {
-        setPesan(respons.pesan);
+      if (perluBantuanAi(respons.extraction)) {
+        try {
+          akhir = await smartPaste.mutateAsync({
+            teks: teks.trim(),
+            pakaiAi: true,
+          });
+        } catch (kesalahanAi) {
+          const pesanAi =
+            kesalahanAi instanceof Error ? kesalahanAi.message : "";
+          setPesan(
+            pesanAi === "AI tidak aktif, lanjut manual."
+              ? "Pesanan rumit — bantuan AI tidak aktif. Hasil otomatis tetap bisa diperiksa manual."
+              : "Bantuan AI gagal — hasil otomatis tetap bisa diperiksa manual.",
+          );
+        }
+      }
+
+      setHasil(akhir);
+
+      if (akhir.pesan) {
+        setPesan(akhir.pesan);
       }
     } catch (kesalahan) {
       setHasil(null);
-      const pesanGagal =
+      setPesan(
         kesalahan instanceof Error
           ? kesalahan.message
-          : "Gagal membaca pesanan. Coba lagi.";
-      if (pesanGagal === "AI tidak aktif, lanjut manual.") {
-        setAiNonaktif(true);
-      }
-      setPesan(pesanGagal);
+          : "Gagal membaca pesanan. Coba lagi.",
+      );
     }
   };
 
@@ -158,7 +176,8 @@ export function PastePage() {
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-semibold text-ink">Smart Paste</h1>
         <p className="text-sm text-muted">
-          Tempel chat WhatsApp, lalu periksa hasilnya sebelum disimpan.
+          Tempel chat WhatsApp — pesanan dan produknya dibaca otomatis. Pesan
+          yang rumit dibantu AI.
         </p>
       </div>
 
@@ -176,27 +195,19 @@ export function PastePage() {
             setPesan(null);
           }}
         />
-        <div className="flex flex-col gap-2 sm:flex-row">
-          <Button
-            className="flex-1"
-            disabled={smartPaste.isPending}
-            type="button"
-            onClick={() => void jalankan(false)}
-          >
-            <WandSparkles aria-hidden="true" className="size-4" />
-            {smartPaste.isPending ? "Membaca..." : "Baca pesanan"}
-          </Button>
-          <Button
-            className="flex-1"
-            disabled={smartPaste.isPending || aiNonaktif}
-            type="button"
-            variant="secondary"
-            onClick={() => void jalankan(true)}
-          >
-            <Sparkles aria-hidden="true" className="size-4" />
-            {aiNonaktif ? "AI tidak aktif" : "Coba AI"}
-          </Button>
-        </div>
+        <Button
+          className="w-full"
+          disabled={smartPaste.isPending}
+          type="button"
+          onClick={() => void jalankan()}
+        >
+          <WandSparkles aria-hidden="true" className="size-4" />
+          {smartPaste.isPending ? "Membaca pesanan..." : "Baca pesanan"}
+        </Button>
+        <p className="text-xs text-muted">
+          Pesanan sederhana dibaca langsung. Bila pesanannya rumit, AI bekerja
+          otomatis — tidak perlu tombol terpisah.
+        </p>
         {pesan ? (
           <p role="alert" className="text-sm font-medium text-warning">
             {pesan}
@@ -214,7 +225,8 @@ export function PastePage() {
               </Badge>
             </div>
             <p className="text-xs text-muted">
-              Sumber: {extraction.sumber} · Total sementara {formatRupiah(extraction.total)}
+              {extraction.sumber === "AI" ? "Dibantu AI" : "Dibaca otomatis"} ·
+              Total sementara {formatRupiah(extraction.total)}
             </p>
             {extraction.flags.map((flag) => (
               <p key={flag} className="text-sm text-warning">

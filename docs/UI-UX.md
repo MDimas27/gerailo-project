@@ -47,9 +47,9 @@
 ## 3. Navigasi
 
 - Mobile: bottom nav 5 tujuan mengikuti design Stitch (keputusan founder 20 Nov 2026 —
-  docs/STITCH-DESIGN.md) — **Beranda, Pesanan, aksi tengah "Paste" (teal menonjol),
-  Produk, Keuangan**; Pengaturan/Lainnya via ikon profil di header; tombol
-  "Tambah Pesanan" menonjol di Beranda & Pesanan.
+  docs/STITCH-DESIGN.md) — **Beranda, Pesanan, aksi tengah "Smart Paste" (teal
+  menonjol), Produk, Keuangan**; Pengaturan/Lainnya via ikon profil di header;
+  tombol "Tambah Pesanan" menonjol di Beranda & Pesanan.
 - Desktop: sidebar kiri collapsible (Beranda, Pesanan, **Smart Paste**, Produk &
   Stok, Pelanggan, Keuangan, Laporan, Pengaturan) + header halaman (judul,
   deskripsi singkat, filter, satu CTA). *Smart Paste ditambahkan 3 Des 2026 atas
