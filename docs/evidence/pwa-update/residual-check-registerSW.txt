@@ -1,0 +1,34 @@
+Residual check 5 menit — injeksi registerSW.js (instruksi founder #9, 3 Des 2026)
+=================================================================================
+Yang diperiksa: index.html PRODUKSI https://gerailo-production.mdimas-jobs.workers.dev/
+(bukan dist lokal — yang dilayani pembeli).
+
+Hasil:
+- Kemunculan "registerSW" di index.html produksi = 1 (lokal apps/web/index.html = 0;
+  ini injeksi plugin, bukan kode kita).
+- Konteks injeksi (offset 914):
+    <link rel="manifest" href="/manifest.webmanifest"><script
+    id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script></head>
+  → pola injectRegister "script" dari @vite-plugin-pwa (default "auto").
+- GET /registerSW.js produksi → HTTP 200, isi:
+    if('serviceWorker' in navigator) {window.addEventListener('load', () =>
+    {navigator.serviceWorker.register('/sw.js', { scope: '/' })})}
+  → mengandung "reload" = TIDAK; "immediate" = TIDAK (mode default, bukan autoUpdate).
+
+Kesimpulan (rujuk instruksi founder: "kalau ketemu injeksi yang berisi reload → STOP"):
+- Injeksi TIDAK berisi reload / autoUpdate → TIDAK memicu STOP; vite.config.ts
+  tidak disentuh (perubahan butuh ACC).
+- registerSW.js redundan dengan registrasi manual idempoten di main.tsx:
+  navigator.serviceWorker.register('/sw.js', {scope:'/'}) bersifat idempoten
+  (registrasi sama scriptURL+scope → resolve registrasi yang sama, tanpa
+  instalasi ganda / efek samping). Konsisten dengan verifikasi produksi
+  pwa-update 3 Des: SW mengontrol, toast TIDAK muncul saat instalasi pertama,
+  nol pageerror.
+- Status: AMAN / non-blocking. Catatan backlog (bukan syarat launch): bila ingin
+  satu jalur registrasi saja, set injectRegister: null di vite.config.ts — butuh
+  ACC founder karena menyentuh vite.config.ts.
+
+Perintah verifikasi (reprodusibel):
+  curl -s https://gerailo-production.mdimas-jobs.workers.dev/ | grep -c registerSW
+  curl -s https://gerailo-production.mdimas-jobs.workers.dev/registerSW.js
+Waktu cek: 3 Des 2026, pasca-deploy pwa-update-production-v1 (bundle index-CCU7pcNq.js).

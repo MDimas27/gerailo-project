@@ -21,6 +21,10 @@
    run, evidence `docs/evidence/<m>/`, update status AGENTS + LESSONS.
 
 - Slash command: `/ecc-prep`, `/ecc-plan`, `/ecc-review`, `/ecc-laporan` (`.opencode/command/`).
+- **Konvensi tanggal (ACC founder 3 Des 2026):** semua tanggal dalam rencana = batas
+  maksimal (ceiling), bukan tanggal mulai — selesai lebih awal selalu diutamakan.
+  Gerbang ECC (RED-first, smoke, evidence, tag-before-docs #75, ACC) tetap wajib;
+  kecepatan datang dari tanpa idle, bukan dari melompati gerbang.
 - Routing model per fase: PREP/PLAN/golden test + RED probe/review laporan = GLM 5.3 Flash; implementasi pasca-test beku/docs/smoke/evidence = DeepSeek 4.1 Flash (`sop/MODEL-ROUTING.md`); CI satu-satunya hakim implementasi.
 - Larangan: deploy manual; enum/status baru tanpa ADR; guard tanpa RED probe; menyalin logika `_post_payment`; menyatakan selesai tanpa CI hijau.
 - Deployment HANYA via CI dari `main`; produksi dari tag yang lolos CI + smoke HP.
