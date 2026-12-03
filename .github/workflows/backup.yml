@@ -98,10 +98,9 @@ jobs:
             if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
           end
           $$;
+          alter database restore set session_replication_role = replica;
           SQL
       - name: Restore ke Postgres bersih
-        env:
-          PGOPTIONS: "-c session_replication_role=replica"
         run: |
           set -euo pipefail
           pg_restore --single-transaction --no-owner --no-privileges \
@@ -111,6 +110,7 @@ jobs:
         run: |
           set -euo pipefail
           DB="postgresql://restore:restore@localhost:5432/restore"
+          psql "$DB" -v ON_ERROR_STOP=1 -c "alter database restore reset session_replication_role"
           psql "$DB" -v ON_ERROR_STOP=1 -c "insert into auth.users (id) select distinct owner_id from businesses on conflict do nothing"
           psql "$DB" -t -A -c "select 'businesses=' || count(*) from businesses"
           psql "$DB" -t -A -c "select 'orders=' || count(*) from orders"
