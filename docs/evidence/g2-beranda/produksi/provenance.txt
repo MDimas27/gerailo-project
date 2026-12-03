@@ -1,0 +1,12 @@
+Task ② G2 Beranda — provenance PRODUKSI (3 Des 2026)
+===================================================
+bundle: index-27yDAB2j.js (995,15 kB / gzip 281,62 kB)
+ciProduksi: 47058266042 (quality + deploy-production, approval founder) @ 556cccc
+migrasi: tidak ada ("Remote database is up to date")
+workerVersionId: 61c3d38a-9ff6-4060-ab2f-de8910439e73
+rollback: 0983d423-074c-4420-874d-6a6180967702 (legal-pdp-production-v1)
+catatan Worker: perubahan app web; wrangler membuat versi baru (pola #77).
+smoke produksi: Beranda 5/5 PASSED 8,1 dtk + G1 18/18 PASSED 23,1 dtk +
+  katalog 22/22 PASSED 20,5 dtk (bundle index-27yDAB2j.js).
+  Bukti: docs/evidence/g2-beranda/produksi/.
+tag: g2-beranda-production-v1 -> 556cccc
