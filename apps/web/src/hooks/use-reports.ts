@@ -7,6 +7,7 @@ import {
 } from "@gerailo/shared";
 
 import { supabase } from "@/lib/supabase";
+import { jumlahPendapatanHariIni, rentangHariWib } from "@/lib/beranda";
 
 export function bulanBerjalan(): string {
   const sekarang = new Date();
@@ -92,8 +93,7 @@ export function usePnlBulan(businessId: string | null | undefined) {
   });
 }
 
-export function useRekapHarian(businessId: string | null | undefined) {
-  return useQuery({
+export function useRekapHarian(businessId: string | null | undefined) {  return useQuery({
     queryKey: ["rekap-harian", businessId],
     enabled: Boolean(businessId),
     queryFn: async (): Promise<RekapHarianRow[]> => {
@@ -124,6 +124,67 @@ export function useRekapHarian(businessId: string | null | undefined) {
           uang_muka: parseRupiah(row.uang_muka ?? "0"),
           beban: parseRupiah(row.beban ?? "0"),
         }));
+    },
+  });
+}
+
+/**
+ * Pendapatan HARI INI menurut batas tanggal WIB (bukan UTC).
+ * Rumus akun identik `v_rekap_harian` (4-4010/4-4020, kredit − debit; reversi negatif).
+ * Catatan: view rekap mengelompokkan tanggal UTC; query ini memakai rentang WIB eksak
+ * tanpa migrasi (keputusan PLAN G2 §3; perbaikan view = backlog forward-only).
+ */
+export function usePendapatanHariIni(businessId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["pendapatan-hari-ini", businessId],
+    enabled: Boolean(businessId),
+    queryFn: async (): Promise<bigint> => {
+      if (!businessId) {
+        return 0n;
+      }
+
+      const { mulai, selesai } = rentangHariWib(new Date());
+
+      const akunRes = await supabase
+        .from("accounts")
+        .select("id,kode")
+        .eq("business_id", businessId)
+        .in("kode", ["4-4010", "4-4020"]);
+
+      if (akunRes.error) {
+        throw akunRes.error;
+      }
+
+      const akun = (akunRes.data ?? []) as { id: string; kode: string }[];
+      if (akun.length === 0) {
+        return 0n;
+      }
+
+      const kodeById = new Map(akun.map((satu) => [satu.id, satu.kode]));
+      const jlRes = await supabase
+        .from("journal_lines")
+        .select("account_id,debit,kredit")
+        .eq("business_id", businessId)
+        .in(
+          "account_id",
+          akun.map((satu) => satu.id),
+        )
+        .gte("tanggal", mulai.toISOString())
+        .lt("tanggal", selesai.toISOString());
+
+      if (jlRes.error) {
+        throw jlRes.error;
+      }
+
+      const baris = (
+        (jlRes.data ?? []) as { account_id: string; debit: string | number; kredit: string | number }[]
+      ).map((row) => ({
+        akun_kode: kodeById.get(row.account_id) ?? "",
+        debit: parseRupiah(row.debit ?? "0"),
+        kredit: parseRupiah(row.kredit ?? "0"),
+      }));
+
+      return jumlahPendapatanHariIni(baris);
     },
   });
 }

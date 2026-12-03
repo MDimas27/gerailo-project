@@ -1,0 +1,16 @@
+Bukti RED (test-first) — Task ② G2 Beranda — 3 Des 2026
+========================================================
+1) Vitest apps/web/src/lib/beranda.test.ts (16 test golden matriks §3)
+   Hasil: FAIL — Error: Cannot find module './beranda.js' imported from
+   apps/web/src/lib/beranda.test.ts (modul belum ada).
+   Mencakup: T1/T2/T15 batas hari WIB, T3/T4 pesanan masuk, T5–T7 tunggu bayar,
+   T8–T10 perlu kirim (==, >, negatif), T11 prioritas perlu ditangani,
+   T12 aktivitas 5 terbaru, T13/T14 pendapatan neto + reversi, T16 empty state.
+
+2) Smoke tests/beranda-smoke.spec.ts (staging baseline — Beranda lama)
+   Hasil: 1 failed (heading /^Halo,/ tidak muncul; `hasil` kosong).
+   Artinya hero sapaan, pulse, aksi cepat, perlu ditangani, dan aktivitas memang
+   belum ada di staging → 5 CEK yang direncanakan valid merah.
+
+Catatan implementasi: modul `beranda.ts` ditulis SETELAH bukti merah di atas;
+lalu unit HIJAU 16/16 (Vitest total 338) sebelum wiring UI selesai diverifikasi.
