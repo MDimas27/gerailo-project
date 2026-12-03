@@ -23,7 +23,7 @@ hijau (Beranda 5 CEK + G1 18 + katalog 22), Vitest 321 → 337.
 | ④ | Implement hook `usePendapatanHariIni` (query journal_lines WIB) | `apps/web/src/hooks/use-reports.ts` | [ ] |
 | ⑤ | Wiring UI `home.tsx` (hero/pulse/aksi/perlu ditangani/aktivitas + kompres ringkasan) | `apps/web/src/routes/home.tsx` | [ ] |
 | ⑥ | HIJAU unit + typecheck/lint/build/mojibake (Vitest 338, semua hijau) | — | [x] |
-| ⑦ | Commit di branch → CI branch (quality) | — | [ ] |
+| ⑦ | Commit di branch → CI branch/PR (quality+db-tests) | — | [x] |
 | ⑧ | Merge `feat/g2-beranda` → main (SETELAH tag ①) → CI staging → smoke staging 5+18+22 | — | [ ] |
 | ⑨ | ACC founder promosi → `production.yml` → smoke produksi → **tag `g2-beranda-production-v1`** sebelum docs | — | [ ] |
 | ⑩ | Evidence `docs/evidence/g2-beranda/` + AGENTS/LESSONS/ROADMAP + laporan | — | [ ] |
