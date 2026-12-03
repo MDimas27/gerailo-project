@@ -1,0 +1,67 @@
+# W4-PWA-UPDATE — Pembaruan aplikasi PWA (Opsi A: cek berkala + toast)
+
+> dibuat 3 Des 2026 · status: **ACC DIBERIKAN (keputusan founder 3 Des) — EKSEKUSI
+> PASCA-PROMOSI SLICE B, selesai ≤16 Des 2026** (wajib sebelum pilot 17 Des) ·
+> **bukan** koreksi Slice B; micro-slice terpisah (mini-PREP = diagnosis di bawah,
+> PLAN = 3 langkah, ACC ini = GATE) · tag pola #75 **`pwa-update-production-v1`**.
+
+## Diagnosis (fakta terukur 3 Des 2026, staging)
+
+- Header `/` dan `/sw.js`: `Cache-Control: public, max-age=0, must-revalidate`
+  → cache HTTP sudah benar (bukan sumber masalah).
+- `sw.js`: `skipWaiting` + `clientsClaim` aktif (mode `autoUpdate`); registrasi
+  injeksi plugin hanya `navigator.serviceWorker.register('/sw.js')` → **tidak ada**
+  cek update berkala maupun pemberitahuan versi baru.
+- Siklus PWA standar (koreksi founder): **F5 pertama** = SW baru terpasang &
+  aktif, tetapi halaman yang dirender masih dari precache lama; **F5 kedua** =
+  versi baru tampil; incognito selalu segar; user asli = tutup semua tab lalu
+  buka (tanpa skema update: satu kali buka di belakang setiap deploy).
+- Perilaku cache **bukan regresi Slice B**; verifikasi staging lanjut dengan
+  incognito sampai skema ini terpasang.
+
+## 3 langkah (urutan beku, PLAN dibekukan)
+
+| # | Langkah | File utama | Bukti |
+|---|---|---|---|
+| 1 | Registrasi manual `virtual:pwa-register` (plugin mendeteksi pemakaian → tidak dobel injeksi; **`vite.config.ts` TIDAK diubah**): `registerSW({ immediate: true, onRegisteredSW })` + `registration.update()` tiap 30–60 menit + pada `visibilitychange`/fokus. | `apps/web/src/lib/pwa-update.ts`, `apps/web/src/main.tsx` | unit test helper + build |
+| 2 | Toast global "Versi baru tersedia — Muat ulang" (non-blocking; tombol memanggil `updateSW(true)`). Pemicu = **`controllerchange`** dengan guard "bukan instalasi pertama" (BUKAN `onNeedRefresh` — callback itu hanya hidup di mode `prompt`). | `apps/web/src/components/pembaruan-aplikasi.tsx`, `main.tsx` | manual 2-deploy + smoke |
+| 3 | Penanganan versi campur: `vite:preloadError` / dynamic import gagal / chunk 404 di bundle lama → **reload paksa sekali** (guard `sessionStorage`, anti-loop). | `apps/web/src/lib/pwa-update.ts` | unit test guard + manual |
+
+## Detail teknis wajib (syarat ACC founder)
+
+- (a) Pemicu toast = `controllerchange` + guard instalasi pertama; **bukan**
+  `onNeedRefresh` (tidak akan pernah muncul di mode autoUpdate).
+- (b) Reload **hanya** saat tombol diklik — tidak ada auto-reload siluman
+  (risiko kehilangan isian Smart Paste/form produk).
+- (c) Versi campur: dynamic import gagal/chunk 404 → reload paksa **sekali**
+  (anti-loop via `sessionStorage`).
+- (d) `skipWaiting` + `clientsClaim` DIPERTAHANKAN.
+- (e) `vite.config.ts` tetap utuh (pembekuan Slice B tidak dilanggar).
+
+## DoD
+
+- [ ] Toast muncul setelah deploy baru (F5 pertama → toast; klik → versi baru)
+      dan **tidak** muncul pada instalasi pertama.
+- [ ] Tidak ada auto-reload (kecuali jalur error versi campur sekali).
+- [ ] Unit test: predicate guard toast + guard reload-sekali.
+- [ ] Build/lint/typecheck/mojibake hijau; CI 4/4 staging → cek manual →
+      `production.yml` + smoke → **tag `pwa-update-production-v1`** sebelum docs.
+- [ ] Evidence `docs/evidence/pwa-update/` + provenance (bundle, Worker ID).
+- [ ] AGENTS + LESSONS diperbarui; ROADMAP ditandai selesai.
+
+## Risiko & rollback
+
+| Risiko | Mitigasi |
+|---|---|
+| Dobel registrasi SW | Pakai `virtual:pwa-register` → plugin auto-detect, tidak injeksi ganda |
+| Toast berulang tiap reload | Guard `sessionStorage` per versi + hanya setelah kontrol berganti |
+| Reload loop pada chunk 404 | Flag sekali per sesi (`sessionStorage`) |
+| Mengganggu input seller | Toast non-blocking, reload hanya manual (syarat b) |
+
+Rollback: revert 1–3 commit micro-slice; Worker rollback baseline dicatat saat
+deploy (pola #75). Tidak menyentuh DB.
+
+## BACKLOG (di luar micro-slice)
+
+- Aset ber-hash `Cache-Control: immutable` (perf; butir 4).
+- Interval cek update dapat disetel ulang bila uji lapangan menunjukkan kebutuhan.
