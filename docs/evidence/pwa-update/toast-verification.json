@@ -1,0 +1,15 @@
+{
+  "stamp": "2026-12-03T02:40:46.954Z",
+  "lingkungan": "vite preview lokal (SW v1 → sw.js diubah)",
+  "langkah": [
+    "halaman dimuat",
+    "SW v1 mengontrol halaman",
+    "sw.js diubah (simulasi deploy baru)",
+    "registration.update() dipanggil",
+    "toast tampil",
+    "klik Muat ulang → halaman reload"
+  ],
+  "toastMuncul": true,
+  "reloadTerjadi": true,
+  "toastSetelahReload": 0
+}

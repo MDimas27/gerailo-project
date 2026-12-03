@@ -1,9 +1,25 @@
 # W4-PWA-UPDATE — Pembaruan aplikasi PWA (Opsi A: cek berkala + toast)
 
-> dibuat 3 Des 2026 · status: **ACC DIBERIKAN (keputusan founder 3 Des) — EKSEKUSI
-> PASCA-PROMOSI SLICE B, selesai ≤16 Des 2026** (wajib sebelum pilot 17 Des) ·
-> **bukan** koreksi Slice B; micro-slice terpisah (mini-PREP = diagnosis di bawah,
-> PLAN = 3 langkah, ACC ini = GATE) · tag pola #75 **`pwa-update-production-v1`**.
+> dibuat 3 Des 2026 · status: **EKSEKUSI SELESAI DI STAGING (3 Des) — menunggu
+> promosi produksi + tag `pwa-update-production-v1`** · ACC founder 3 Des ·
+> micro-slice terpisah, bukan koreksi Slice B.
+
+## Hasil eksekusi staging (3 Des)
+
+- Implementasi TANPA `virtual:pwa-register` (mode autoUpdate plugin memasang
+  auto-reload diam-diam — diverifikasi di `register.js:40-47`); registrasi manual
+  idempoten + `registration.update()` tiap 45 menit & saat tab kembali aktif;
+  pemicu toast = `controllerchange` + guard "bukan instalasi pertama";
+  `vite:preloadError` → reload paksa sekali (guard `sessionStorage`).
+- Toast global `PembaruanAplikasi` ("Versi baru tersedia. — Muat ulang"), reload
+  HANYA saat tombol diklik; tidak ada auto-reload.
+- Unit test guard **5 hijau** (Vitest total **306**), typecheck/lint/build/mojibake hijau.
+- **Verifikasi toast end-to-end (vite preview, deterministik)**:
+  SW v1 mengontrol halaman → `sw.js` diubah (simulasi deploy) →
+  `registration.update()` → **toast tampil** → klik "Muat ulang" → halaman reload
+  → **toast tidak muncul lagi** (bukti `docs/evidence/pwa-update/
+  toast-verification.json` + 2 screenshot).
+- CI staging `47021201742` 4/4 (deploy staging dengan fitur).
 
 ## Diagnosis (fakta terukur 3 Des 2026, staging)
 
