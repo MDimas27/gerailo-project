@@ -18,7 +18,7 @@ let page: Page;
 const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 let slugDipakai: string | null = null;
 let slugAsli: string | null = null;
-let profilId = "";
+let businessId = "";
 
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
@@ -65,8 +65,8 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   // Restore slug uji bila smoke mengisinya.
-  if (slugDipakai && slugAsli !== slugDipakai && profilId) {
-    await rest(`store_profiles?id=eq.${profilId}`, "PATCH", { slug: slugAsli });
+  if (slugDipakai && slugAsli !== slugDipakai && businessId) {
+    await rest(`store_profiles?business_id=eq.${businessId}`, "PATCH", { slug: slugAsli });
     hasil.push({ nama: "restore slug", lulus: true, detail: `${slugDipakai} → ${slugAsli}` });
   }
   writeFileSync(`${EVIDENCE}/hasil-smoke.json`, JSON.stringify({ stamp: new Date().toISOString(), baseURL, hasil }, null, 2));
@@ -87,17 +87,17 @@ test("Task ① legal PDP: halaman + link", async () => {
   catat("CEK2 syarat", isiSyarat.toLowerCase().includes("pilot"), "heading + pilot");
 
   // CEK3 — footer buyer /toko/{slug} link Privasi & Syarat (slug via sesi owner).
-  const daftar = (await rest("store_profiles?select=id,slug&limit=50")).data as Array<{ id: string; slug: string | null }>;
+  const daftar = (await rest("store_profiles?select=business_id,slug&limit=50")).data as Array<{ business_id: string; slug: string | null }>;
   let profil = daftar.find((p) => p.slug);
   if (!profil) {
     profil = daftar[0];
-    profilId = profil.id;
+    businessId = profil.business_id;
     slugAsli = profil.slug;
     slugDipakai = `ujilegal-${Date.now().toString(36)}`;
-    const simpan = await rest(`store_profiles?id=eq.${profilId}`, "PATCH", { slug: slugDipakai });
+    const simpan = await rest(`store_profiles?business_id=eq.${businessId}`, "PATCH", { slug: slugDipakai });
     catat("CEK3 prep slug", simpan.status === 200, `set slug uji ${slugDipakai}`);
   } else {
-    profilId = profil.id;
+    businessId = profil.business_id;
     slugAsli = profil.slug;
     slugDipakai = profil.slug;
   }

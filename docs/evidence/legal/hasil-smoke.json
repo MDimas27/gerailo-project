@@ -1,11 +1,31 @@
 {
-  "stamp": "2026-12-03T04:52:29.718Z",
+  "stamp": "2026-12-03T05:12:10.103Z",
   "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
   "hasil": [
     {
       "nama": "CEK1 privasi",
-      "lulus": false,
+      "lulus": true,
       "detail": "heading + PDP + tanpa placeholder"
+    },
+    {
+      "nama": "CEK2 syarat",
+      "lulus": true,
+      "detail": "heading + pilot"
+    },
+    {
+      "nama": "CEK3 footer buyer",
+      "lulus": true,
+      "detail": "slug=toko-bu-siti"
+    },
+    {
+      "nama": "CEK4 settings",
+      "lulus": true,
+      "detail": "tautan legal di Pengaturan"
+    },
+    {
+      "nama": "CEK5 cross-link",
+      "lulus": true,
+      "detail": "privasi→syarat=1, syarat→privasi=1"
     }
   ]
 }

@@ -180,12 +180,20 @@ Kontak pemilik data: **[DITENTUKAN FOUNDER — diisi ACC]**; berlaku: **3 Des 20
 
 ## 7. DoD
 
-- [ ] RED Vitest + RED smoke terbukti MERAH → implement → HIJAU.
-- [ ] Footer buyer + Pengaturan + cross-link terpasang.
-- [ ] Vitest 306 → ≥316; smoke legal 5 CEK PASSED; regresi katalog tetap hijau.
-- [ ] CI staging 4/4 → ACC produksi (konten sudah di-ACC) → `production.yml` →
-      smoke → **tag `legal-pdp-production-v1` sebelum docs penutup** (pola #75).
-- [ ] Evidence `docs/evidence/legal/` + provenance; AGENTS/LESSONS/ROADMAP.
+- [x] RED Vitest + RED smoke terbukti MERAH (commit `056704d`/`93ba66e`) →
+      implement → HIJAU: Vitest **321** (306→321; unit legal 15), smoke legal
+      **5/5 PASSED 11,1 dtk** + regresi katalog **22/22 PASSED 25,9 dtk**
+      (staging, bundle `index-BXuREcYX.js`, CI `47040325810` @ `a6fdc26`).
+- [x] Footer buyer + Pengaturan + cross-link terpasang.
+- [ ] CI staging 4/4 ✅ (run `47040325810` success) → ACC produksi (konten sudah
+      di-ACC) → `production.yml` → smoke produksi → **tag
+      `legal-pdp-production-v1` sebelum docs penutup** (pola #75) —
+      **MENUNGGU nomor WA bisnis founder** (kontak final; konstanta
+      `KONTAK_WA_NOMOR` siap diganti).
+- [x] Evidence `docs/evidence/legal/` (RED + staging); AGENTS/LESSONS/ROADMAP
+      setelah produksi.
+- Backlog launch (≤19 Des, putusan founder): bentuk hukum penyelenggara
+  (PT/CV/perseorangan + alamat) dicantum di kedua dokumen.
 
 ## 8. Risiko & rollback
 
