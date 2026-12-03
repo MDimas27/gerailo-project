@@ -4,6 +4,7 @@ import { createRoot } from "react-dom/client";
 import { Navigate, Outlet, RouterProvider, createBrowserRouter } from "react-router";
 
 import { AdminParserPage } from "./routes/admin-parser.js";
+import { AdminBillingPage } from "./routes/admin-billing.js";
 import { CustomerDetailPage } from "./routes/customers-detail.js";
 import { CustomersPage } from "./routes/customers.js";
 import { AuthPage } from "./routes/auth.js";
@@ -68,6 +69,7 @@ const router = createBrowserRouter([
     children: [
       { path: "/onboarding", element: <OnboardingPage /> },
       { path: "/admin/parser", element: <AdminParserPage /> },
+      { path: "/admin/billing", element: <AdminBillingPage /> },
       { path: "/share", element: <SharePage /> },
       { path: "/tes-smart-paste", element: <Navigate to="/paste" replace /> },
       { path: "/paste/confirm", element: <PasteConfirmPage /> },

@@ -63,6 +63,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"app_admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
                 },"app_settings": {
                   Row: {
                     "business_id": string,"created_at": string,"kuota_ai_periode": string,"kuota_ai_terpakai": number,"preferensi_export": NonNullable<Json>,"retensi_log_hari": number,"updated_at": string
@@ -595,6 +609,26 @@ isOneToOne: true
       referencedColumns: ["id"]
     }
                   ]
+                },"subscriptions": {
+                  Row: {
+                    "berakhir": string,"business_id": string,"catatan": string | null,"created_at": string,"dibuat_oleh": string | null,"id": string,"mulai": string,"paket": string,"status": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "berakhir": string,"business_id": string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"mulai"?: string,"paket"?: string,"status": string
+                  }
+                  Update: {
+                    "berakhir"?: string,"business_id"?: string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"mulai"?: string,"paket"?: string,"status"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "subscriptions_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -695,6 +729,29 @@ isOneToOne: false
 "add_payment_report":
 { Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
                            },
+"admin_aktifkan_langganan":
+{ Args: { "p_business_id": string,"p_catatan"?: string,"p_durasi_hari": number,"p_status": string }; Returns: {
+              "berakhir": string,
+"business_id": string,
+"catatan": string | null,
+"created_at": string,
+"dibuat_oleh": string | null,
+"id": string,
+"mulai": string,
+"paket": string,
+"status": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "subscriptions"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
+"admin_daftar_pelanggan":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "business_id": string,"jenis": string,"langganan_berakhir": string,"langganan_status": string,"nama": string
+            }[]
+                           },
 "apply_payment_event":
 { Args: { "p_event_id": string,"p_fraud_status"?: string,"p_gross_amount": number,"p_provider_order_id": string,"p_status_code": string,"p_transaction_status": string }; Returns: string
                            },
@@ -738,6 +795,9 @@ isOneToOne: false
                            },
 "hapus_customer":
 { Args: { "p_customer_id": string }; Returns: undefined
+                           },
+"is_app_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
                            },
 "log_parser_extraction":
 { Args: { "p_skor": number,"p_teks_asli"?: string }; Returns: string

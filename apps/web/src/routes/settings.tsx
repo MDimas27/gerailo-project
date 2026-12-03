@@ -27,6 +27,8 @@ import {
 } from "@/hooks/use-qris";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useBusinesses } from "@/hooks/use-businesses";
+import { useLanggananSaya } from "@/hooks/use-langganan";
+import { ringkasLangganan } from "@/lib/langganan";
 import {
   useHapusLogo,
   useSimpanDeskripsiToko,
@@ -80,6 +82,8 @@ export function SettingsPage() {
           <DaftarRekening rekening={profil.data.rekening} />
 
           <KartuQris />
+
+          <KartuLangganan businessId={business?.id} />
         </>
       )}
 
@@ -918,6 +922,27 @@ function KartuKatalogPublik({
         </p>
       ) : null}
       {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
+    </Card>
+  );
+}
+
+function KartuLangganan({ businessId }: { businessId: string | null | undefined }) {
+  const langganan = useLanggananSaya(businessId);
+  const ringkas = ringkasLangganan(langganan.data ?? null);
+
+  return (
+    <Card className="flex flex-col gap-2 p-5">
+      <div className="flex items-center justify-between gap-2">
+        <h2 className="text-base font-semibold text-ink">Langganan</h2>
+        <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-ink">
+          {ringkas.label}
+        </span>
+      </div>
+      <p className="text-sm text-muted">{ringkas.keterangan}</p>
+      <p className="text-xs text-muted">
+        Paket STARTER (fase pilot). Status saja — fitur tetap bisa dipakai selama
+        pilot; tagihan manual lewat tim Gerailo.
+      </p>
     </Card>
   );
 }

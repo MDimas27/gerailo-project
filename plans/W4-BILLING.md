@@ -1,59 +1,122 @@
-# W4-BILLING — PREP Task ④ (baseline aktivasi manual kohort launch)
+# W4-BILLING — Task ④ Billing langganan (slice launch: aktivasi manual)
 
-> dibuat 3 Des 2026 · status: **PREP — MENUNGGU ACC FOUNDER** (scope billing =
-> keputusan founder; baseline = aktivasi manual, otomatisasi belakangan) ·
-> ceiling ≤16 Des · lane serial ①→④.
+> dibuat 3 Des 2026 · status: **PREP ACC → PLAN (ACC founder 3 Des: 5/5 gate,
+> "lanjutkan acc") — EKSEKUSI** · ceiling ≤16 Des · lane serial ①→④ (all-GLM ACC).
+> Tag pola #75 **`billing-production-v1`**. Keputusan ACC: (1) scope tabel+RPC
+> admin+UI admin minimal, TANPA gateway/invoice; (2) trial 14 hari = opsi B
+> (admin mengaktifkan kohort); (3) tanpa pemblokiran fitur (soft); (4) daftar
+> admin = tabel `app_admins` (auditable; seed via runbook, bukan env);
+> (5) Midtrans/Xendit ditunda pasca-launch (ADR-6), pembayaran manual
+> terdokumentasi.
 
-## Ringkasan pemahaman (PREP)
+## 1. Tujuan sesi + kondisi staging setelah sesi
 
-- Blueprint §12: SaaS Free/Pro/Business (hipotesis); **paket eksekusi rilis
-  publik saat ini = STARTER** (MVP publik + kuota AI; "billing QRIS/link dengan
-  fallback transfer manual terdokumentasi"). ADR-6: gateway (Midtrans/Xendit)
-  hanya untuk tagihan langganan seller→Gerailo — bukan dana buyer.
-- Skema saat ini: `businesses.plan` ('FREE'|'STARTER', default FREE) +
-  `kuota_ai_terpakai`; komentar migrasi 0002: "plan hanya lewat
-  service_role/billing". **Belum ada** tabel langganan/trial/riwayat status.
-- DoD launch #5 (trial 14 hari dari landing tanpa kartu) & #6 (STARTER via
-  QRIS/link **atau fallback manual terdokumentasi**). Landing & gateway belum
-  ada; pilot 17 Des → baseline manual yang auditable adalah jalur realistis.
-- Instruksi founder (3 Des): "Baseline rekomendasi PREP: aktivasi manual kohort
-  launch (admin yang mengaktifkan seller), otomatisasi belakangan."
+Admin (founder) dapat mengaktifkan/memperpanjang langganan STARTER per usaha
+(trial 14 hari atau aktif) dari `/admin/billing`; pemilik usaha melihat status
+langganannya di Pengaturan; fitur TIDAK diblokir (soft). Setelah sesi: pgTAP
+0022 hijau, Vitest +N, smoke billing hijau, staging ter-deploy; produksi setelah
+ACC promosi.
 
-## Scope usulan (baseline launch, kecil & auditable)
+## 2. Task berurutan (urutan beku)
 
-1. **Migrasi forward-only** tabel `subscriptions`: `business_id` (FK),
-   `paket` (STARTER), `status` (TRIAL|AKTIF|SELESAI|DIBATALKAN), `mulai`,
-   `berakhir`, `dibuat_oleh` (uuid auth), catatan; RLS SELECT owner; **tanpa**
-   UPDATE/DELETE dari klien.
-2. **RPC admin** `admin_aktifkan_langganan(business_id, durasi_hari, catatan)`
-   — guard email admin (pola `ADMIN_EMAILS` secret yang sudah ada di Worker,
-   atau RPC cek `auth.jwt()->>'email'` dengan daftar admin di tabel
-   `app_admins`/settings). Satu writer, serial, tercatat `dibuat_oleh`.
-3. **UI admin minimal** `/admin/billing`: daftar usaha + status langganan +
-   form aktifkan/perpanjang (durasi hari) — tanpa gateway, tanpa invoice.
-4. **Trial 14 hari**: (opsi A) otomatis saat onboarding akun baru — RPC di
-   alur onboarding; (opsi B) admin yang mengaktifkan kohort pilot dengan
-   durasi 14 hari. Baseline = **B** (manual), sesuai instruksi founder.
-5. **Tanpa pemblokiran fitur** saat trial habis pada launch (soft status +
-   pengingat), penagihan manual; gate keras = pasca-launch.
-6. Dokumen `/syarat` menyebut status pilot konsisten (sudah ada; tambah
-   paragraf langganan bila ACC).
+| # | Task | File utama | Status |
+|---|---|---|---|
+| ① | PLAN lengkap + golden matrix (file ini) | `plans/W4-BILLING.md` | [x] |
+| ② | RED pgTAP 0022 (tabel/RPC belum ada) | `packages/supabase/tests/0022_billing_langganan_test.sql` | [ ] |
+| ③ | Migrasi `0022_billing_langganan.sql` (tabel app_admins + subscriptions, RLS, 3 RPC) | `packages/supabase/migrations/0022_billing_langganan.sql` | [ ] |
+| ④ | HIJAU pgTAP + `supabase gen types` | `packages/supabase/types/db.ts` | [ ] |
+| ⑤ | RED unit formatter langganan → implement | `apps/web/src/lib/langganan.ts` + `.test.ts` | [ ] |
+| ⑥ | Hook + UI admin `/admin/billing` + kartu status di Pengaturan | `apps/web/src/hooks/use-langganan.ts`, `routes/admin-billing.tsx`, `routes/settings.tsx`, `main.tsx` | [ ] |
+| ⑦ | Smoke billing (admin aktifkan → owner lihat; non-admin ditolak) | `tests/billing-smoke.spec.ts` | [ ] |
+| ⑧ | CI staging → smoke staging → ACC promosi → produksi → smoke → **tag** sebelum docs | — | [ ] |
+| ⑨ | Evidence `docs/evidence/billing/` + AGENTS/LESSONS/ROADMAP | — | [ ] |
 
-## Uji minimal yang direncanakan (dibekukan setelah ACC PREP)
+## 3. Golden test matrix (DIBEKUKAN)
 
-- pgTAP: RLS SELECT owner-only; RPC admin ditolak non-admin; satu baris aktif
-  per business (constraint/unique partial); riwayat tidak bisa UPDATE/DELETE.
-- Vitest: formatter status langganan (hari tersisa, label) + guard admin UI.
-- Smoke: admin aktifkan → owner melihat status; non-admin 403.
+Target: pgTAP **631 → 631+24 = 655** (24 assertion 0022) · Vitest **338 → 346**
+(+8 unit langganan) · smoke billing **+4 CEK**.
 
-## Pertanyaan gate (mohon ACC)
+### 3a. pgTAP `0022_billing_langganan_test.sql` (24)
 
-1. Scope 1–4 di atas (tabel+RPC admin+UI admin minimal, **tanpa** gateway &
-   invoice) — setuju untuk launch?
-2. Trial 14 hari = **opsi B** (admin mengaktifkan kohort pilot) — atau wajib
-   opsi A (otomatis saat onboarding)?
-3. Tanpa pemblokiran fitur saat trial habis (soft) — setuju?
-4. Sumber daftar admin: tabel `app_admins` (migrasi) **atau** env
-   `ADMIN_EMAILS` (pola Worker yang sudah ada) — pilih satu?
-5. Midtrans/Xendit tetap ditunda pasca-launch (ADR-6), pembayaran manual
-   terdokumentasi — setuju?
+| # | Assert | RED proof |
+|---|---|---|
+| 1 | Tabel `app_admins` ada | to_regclass('public.app_admins') not null |
+| 2 | Tabel `subscriptions` ada | to_regclass('public.subscriptions') not null |
+| 3 | anon/authenticated TIDAK bisa SELECT `app_admins` | throws 42501 |
+| 4 | `is_app_admin()` anon ditolak | throws 42501 |
+| 5 | `is_app_admin()` non-admin = false | select |
+| 6 | `is_app_admin()` admin = true | select |
+| 7 | `subscriptions` RLS: owner A hanya lihat miliknya | count=1 |
+| 8 | `subscriptions` RLS: owner A tidak lihat B | count baris B=0 |
+| 9 | admin melihat semua langganan | count=2 |
+| 10 | authenticated tidak bisa INSERT langsung | throws 42501 |
+| 11 | authenticated tidak bisa UPDATE langsung | throws 42501 |
+| 12 | authenticated tidak bisa DELETE langsung | throws 42501 |
+| 13 | RPC non-admin ditolak BUKAN_ADMIN | throws 42501 |
+| 14 | RPC durasi 0 / 367 ditolak | throws 22023 |
+| 15 | RPC business tidak ada ditolak | throws P0002/22023 |
+| 16 | admin aktivasi TRIAL 14: status TRIAL | select |
+| 17 | berakhir ≈ now()+14 hari (toleransi 5 menit) | between |
+| 18 | dibuat_oleh = admin | select |
+| 19 | perpanjang membuat status AKTIF + berakhir bertambah ≥ sebelumnya | select |
+| 20 | satu baris aktif per business (partial unique) | throws 23505 saat insert manual kedua |
+| 21 | riwayat: baris lama tetap ada setelah perpanjang (update, bukan duplikat) | count=1 |
+| 22 | `admin_daftar_pelanggan()` non-admin ditolak | throws 42501 |
+| 23 | `admin_daftar_pelanggan()` admin memuat nama + status berakhir | row |
+| 24 | grant execute RPC hanya authenticated (anon ditolak) | throws 42501 |
+
+### 3b. Vitest `langganan.test.ts` (8)
+
+- label status (TRIAL/AKTIF/SELESAI/DIBATALKAN) sesuai definisi kanonik;
+- hari tersisa (bulat ke atas, 0 bila lewat, negatif → 0);
+- format "berakhir s.d. d MMM yyyy" WIB;
+- `statusLangganan` null → "Belum aktif";
+- trial <=14 hari tampil "Trial";
+- guard: paket selain STARTER ditolak tipe (compile-time) / fallback label;
+- form validasi durasi 1–366;
+- soft: tidak ada fungsi yang mengembalikan `blokir` (guard test).
+
+### 3c. Smoke `billing-smoke.spec.ts` (+4 CEK)
+
+| CEK | Assert |
+|---|---|
+| CEK1 | non-admin buka `/admin/billing` → "Tidak berwenang" (tidak ada data pelanggan) |
+| CEK2 | admin buka `/admin/billing` → daftar usaha tampil + form aktifkan |
+| CEK3 | admin aktifkan TRIAL 14 untuk usaha uji → baris status TRIAL tampil; owner di `/settings` melihat "Trial" |
+| CEK4 | restore: batalkan/perpendek? — baris uji dihapus via SQL restore (superuser sesi) dan status owner kembali "Belum aktif"/semula |
+
+Fixture diturunkan dari Blueprint §12.2 (STARTER), DoD launch #5/#6, instruksi
+founder 3 Des (baseline manual), dan skema `businesses.plan` (0002).
+
+## 4. Lane & kepemilikan berkas
+
+| Lane | Agent | Boleh menulis | Serial/paralel | Gate |
+|---|---|---|---|---|
+| DB (migrasi+RLS+RPC) | 1 penulis | `packages/supabase/migrations/0022*`, `tests/0022*`, `types/db.ts` | **serial, satu-satunya** | pgTAP merah→hijau |
+| App | 1 penulis | `lib/langganan*`, `hooks/use-langganan.ts`, `routes/admin-billing.tsx`, `routes/settings.tsx`, `main.tsx`, `tests/billing-smoke.spec.ts` | serial setelah DB | golden beku |
+| Docs | sama | AGENTS/LESSONS/ROADMAP + evidence | serial | tag-before-docs |
+
+## 5. DoD
+
+- [ ] RED pgTAP + RED unit terbukti; HIJAU pgTAP 655 + Vitest 346.
+- [ ] `pnpm typecheck`/lint/build/mojibake hijau; gen types di-commit.
+- [ ] Smoke billing 4 CEK + regresi G1 18 + katalog 22 + beranda 5 hijau (staging).
+- [ ] CI staging 4/4 → ACC promosi → produksi → smoke → **tag
+      `billing-production-v1` sebelum docs** (pola #75).
+- [ ] Evidence `docs/evidence/billing/` + provenance; AGENTS/LESSONS/ROADMAP.
+
+## 6. Risiko + mitigasi + rollback
+
+| Risiko | Mitigasi |
+|---|---|
+| RLS bocor (langganan lintas usaha) | pgTAP #7–9 + REVOKE tulis; admin-only RPC guard |
+| Admin seed salah | `app_admins` diisi via runbook oleh superuser; RPC guard `auth.uid()` |
+| Gate keras tidak sengaja | Tidak ada kode pemblokiran; unit #8 mengunci "tanpa blokir" |
+| Unique partial bentrok | RPC memakai update jika ada baris aktif; pgTAP #20–21 |
+| Rollback | Tanpa perubahan app breaking; DB forward-only (0022 additive). Rollback Worker ke `61c3d38a…` |
+
+## 7. BACKLOG
+
+- Gateway Midtrans/Xendit + invoice (ADR-6) pasca-launch.
+- Landing trial otomatis + onboarding trial 14 hari (DoD #5) pasca-launch.
+- R2 backup penuh (rule 03) + Sentry SDK (menunggu ACC).
