@@ -1,6 +1,6 @@
 # W4-SLICE-B-KATALOG — Katalog M9 Fase 1 (`/toko/:slug` + foto produk + og:image + share)
 
-> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **DRAFT — menunggu ACC PLAN**
+> dibuat oleh /ecc-plan pada 2 Des 2026 · status: **SELESAI — produksi 3 Des 2026 (tag `katalog-production-v1` → `927bcf0`)**
 > ACC PREP: **DIBERIKAN** (founder, 2 Des — "kualitas PREP terbaik sejauh ini"),
 > 4 syarat Q2, 2 ACC + 1 tambahan wajib Q3, 4 tambahan bukti Q4, stop conditions
 > Q5, **ACC all-GLM untuk EXECUTE slice B** (pengecualian satu sesi, MODEL-ROUTING
@@ -97,8 +97,8 @@ katalog_produk_publik/code.html  [x] sop/SWARM-DISCIPLINE.md  [x] docs/ROADMAP.m
 | 8 | Implement seller settings: bagian "Katalog publik" (edit slug + error unik, toggle `katalog_aktif`, link + salin, Share WA, **QR dynamic import** `qrcode`, preview) + extend `use-profil-usaha` (PATCH slug/katalog_aktif) | UI | apps/web/src/routes/settings.tsx, apps/web/src/hooks/use-profil-usaha.ts | [x] `21e78fe` |
 | 9 | Implement form produk: komponen `DaftarFotoProduk` (1–3, kompres webp, hapus; reuse `KartuUploadGambar`+`kompresi-gambar`) + field deskripsi/kategori/harga promo/toggle tampil katalog + update hook produk | UI | apps/web/src/components/daftar-foto-produk.tsx, apps/web/src/routes/product-form.tsx, apps/web/src/hooks/use-product.ts | [x] `62bd778` |
 | 10 | lint 0 error + typecheck + `pnpm test` (angka kanonik baru) + build + `check:mojibake` → CI staging 4/4 → **smoke dua-mode** `tests/katalog-smoke.spec.ts` CEK0–CEK12 + evidence | ops | tests/katalog-smoke.spec.ts, docs/evidence/katalog/ | [x] CI `46830422157` · smoke **PASSED 25,0 dtk** · Vitest **296** · bundle `index-BVppcOaN.js` |
-| 11 | Review `/ecc-review` (assert diff allowlist; escape keras; tanpa HPP/stok di payload) → **cek manual founder** → ACC promosi → `production.yml` → smoke produksi → **tag `katalog-production-v1`** (sebelum docs, pola #75) → provenance (Worker ID baru + diff) | ops | docs/evidence/katalog/produksi/ | [ ] |
-| 12 | Penutup docs: AGENTS (status + kanonik) · LESSONS **#90** (termasuk qrcode ber-ACC + koreksi disiplin n≤10) · ROADMAP sinkron · plan status SELESAI · `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md | [ ] |
+| 11 | Review `/ecc-review` (assert diff allowlist; escape keras; tanpa HPP/stok di payload) → **cek manual founder** → ACC promosi → `production.yml` → smoke produksi → **tag `katalog-production-v1`** (sebelum docs, pola #75) → provenance (Worker ID baru + diff) | ops | docs/evidence/katalog/produksi/ | [x] ACC 3 Des → CI produksi **`47012153163`** → bundle **`index-Db8KJNDW.js`** / Worker **`9b12c8f4-…`** → smoke **PASSED 18,0 dtk (22 CEK)** → tag → `927bcf0` |
+| 12 | Penutup docs: AGENTS (status + kanonik) · LESSONS **#90** (termasuk qrcode ber-ACC + koreksi disiplin n≤10) · ROADMAP sinkron · plan status SELESAI · `/ecc-laporan` | docs | AGENTS.md, LESSONS-LEARNED.md, docs/ROADMAP.md | [x] |
 
 Commit: satu task satu commit (`M9: <task>` untuk kode; `Test:`/`Docs:` mengikuti
 pola repo). **Urutan beku** — Task 2 sebelum 3 (RED dulu), Task 4 sebelum 5–9.
@@ -195,25 +195,25 @@ dengan ACC tersendiri) · `vite.config.ts` (pembekuan #8) · `auth.tsx` ·
 
 ## Definition of Done
 
-- [ ] pgTAP **MERAH dulu** (artefak) → HIJAU: kanonik **598 → ≤632** (dicatat).
-- [ ] Vitest **MERAH dulu** (artefak) → HIJAU: kanonik **271 → ≤297** (dicatat).
-- [ ] RED probe worker tercatat (route 404 → wired; shell → og).
-- [ ] lint 0 error · typecheck · build · `check:mojibake` hijau.
-- [ ] Smoke dua-mode **CEK0–CEK12 PASSED** staging & produksi (HP fisik/WAF =
-      label jujur; rerun HP tetap gate pra-pilot ≤10 Des).
-- [ ] og:image terbukti: raw `<head>` slug nyata **+ case 404 tanpa meta**
-      (founder Q4a); escape hostil terbukti (Q4b); delta bundle `qrcode` gz
-      sebelum/sesudah + chunk (Q4c); event terkirim di staging (key terisi →
-      request nyata; tanpa key → label no-op) (Q4d).
-- [ ] Review `/ecc-review` **MERGE** (assert diff allowlist; Worker source berubah
-      = diff dirinci) → cek manual founder → ACC promosi.
-- [ ] CI staging 4/4 → CI produksi (`production.yml`, approval) + **migrasi 0021
-      applied** + **tag `katalog-production-v1`** sebelum docs (pola #75).
-- [ ] Provenance: bundle, Worker Version **ID baru + diff source** (bukan
-      "unchanged"), rollback Worker `ced509ab-…`, DB forward-only (RPC droppable).
-- [ ] Evidence `docs/evidence/katalog/` (+ `produksi/provenance.txt`).
-- [ ] AGENTS + LESSONS #90 (qrcode ber-ACC, koreksi disiplin n≤10) + ROADMAP;
-      hijau produksi **≤10 Des**.
+- [x] pgTAP **MERAH dulu** (artefak `red-pgtap.txt`, `42883`) → HIJAU: kanonik
+      **598 → 631** (target ≤632 tercapai).
+- [x] Vitest **MERAH dulu** (artefak `red-vitest.txt`, 5 file gagal) → HIJAU:
+      kanonik **271 → 301** (target ≤297 terlampaui +4; dicatat jujur di LESSONS).
+- [x] RED probe worker tercatat (`red-worker.txt`: API 404 & shell tanpa og → wired).
+- [x] lint 0 error · typecheck · build · `check:mojibake` hijau.
+- [x] Smoke dua-mode **CEK0–CEK12 (+CEK1b, 21-22 baris) PASSED** staging
+      (28,9 dtk rev-5) & produksi (**18,0 dtk**) — HP fisik/WAF label jujur.
+- [x] og:image terbukti: raw `<head>` slug nyata + case 404 tanpa meta (Q4a);
+      escape hostil (Q4b); delta bundle `qrcode` gz + chunk (Q4c); event no-op
+      label jujur karena key belum diset (Q4d, dicatat).
+- [x] Review `/ecc-review` **MERGE** (F1–F7; Worker source berubah = diff dirinci)
+      → cek manual founder 2–3 Des (4 putaran UX) → **ACC promosi 3 Des**.
+- [x] CI staging 4/4 → CI produksi **`47012153163`** (approval) + **migrasi 0021
+      applied** + **tag `katalog-production-v1` → `927bcf0`** sebelum docs (#75).
+- [x] Provenance: bundle **`index-Db8KJNDW.js`**, Worker **`9b12c8f4-…`**
+      (source berubah), rollback `ced509ab-…`, DB forward-only (RPC droppable).
+- [x] Evidence `docs/evidence/katalog/` (+ `produksi/provenance.txt`).
+- [x] AGENTS + LESSONS #90 + ROADMAP; hijau produksi **3 Des** (≤10 Des).
 
 ## Risiko & mitigasi + rollback
 

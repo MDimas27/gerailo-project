@@ -20,6 +20,7 @@
     urutan aktual W3 = M4 → M5 → M7 → M6. M6 tidak dibatalkan, tetap setelah
     M7; alasan: laporan memvalidasi angka M1–M5 + menutup utang `.env`/smoke.
 - W4: realita (2 Des): M8 produksi → G1 AppShell produksi → slice A (profil/identitas, sisa M1) → slice B (M9 Fase 1 katalog + foto + og:image) → hardening + iOS fisik + dry run (11–16 Des)
+  - **Slice B produksi 3 Des 2026** (tag `katalog-production-v1` → `927bcf0`): katalog `/toko/{slug}` + foto 1–3 + galeri buyer + og:image Worker + QR/share + events + Smart Paste satu tombol.
   - **ACC 3 Des 2026:** micro-slice `pwa-update` (Opsi A: cek update berkala + toast "Muat ulang") dieksekusi **pasca-promosi Slice B**, selesai **≤16 Des** (wajib sebelum pilot), terpisah dari lane Slice B; `vite.config.ts` tetap utuh. Lihat `plans/W4-PWA-UPDATE.md`.
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
