@@ -22,19 +22,19 @@ ACC promosi.
 | # | Task | File utama | Status |
 |---|---|---|---|
 | ① | PLAN lengkap + golden matrix (file ini) | `plans/W4-BILLING.md` | [x] |
-| ② | RED pgTAP 0022 (tabel/RPC belum ada) | `packages/supabase/tests/0022_billing_langganan_test.sql` | [ ] |
-| ③ | Migrasi `0022_billing_langganan.sql` (tabel app_admins + subscriptions, RLS, 3 RPC) | `packages/supabase/migrations/0022_billing_langganan.sql` | [ ] |
-| ④ | HIJAU pgTAP + `supabase gen types` | `packages/supabase/types/db.ts` | [ ] |
-| ⑤ | RED unit formatter langganan → implement | `apps/web/src/lib/langganan.ts` + `.test.ts` | [ ] |
-| ⑥ | Hook + UI admin `/admin/billing` + kartu status di Pengaturan | `apps/web/src/hooks/use-langganan.ts`, `routes/admin-billing.tsx`, `routes/settings.tsx`, `main.tsx` | [ ] |
-| ⑦ | Smoke billing (admin aktifkan → owner lihat; non-admin ditolak) | `tests/billing-smoke.spec.ts` | [ ] |
+| ② | RED pgTAP 0022 (tabel/RPC belum ada) | `packages/supabase/tests/0022_billing_langganan_test.sql` | [x] |
+| ③ | Migrasi `0022_billing_langganan.sql` (tabel app_admins + subscriptions, RLS, 3 RPC) | `packages/supabase/migrations/0022_billing_langganan.sql` | [x] |
+| ④ | HIJAU pgTAP 27/27 + `supabase gen types` | `packages/supabase/types/db.ts` | [x] |
+| ⑤ | RED unit formatter langganan → implement (8/8 hijau) | `apps/web/src/lib/langganan.ts` + `.test.ts` | [x] |
+| ⑥ | Hook + UI admin `/admin/billing` + kartu status di Pengaturan | `apps/web/src/hooks/use-langganan.ts`, `routes/admin-billing.tsx`, `routes/settings.tsx`, `main.tsx` | [x] |
+| ⑦ | Smoke billing (admin aktifkan → owner lihat; anon ditolak) | `tests/billing-smoke.spec.ts` | [~] menunggu deploy staging |
 | ⑧ | CI staging → smoke staging → ACC promosi → produksi → smoke → **tag** sebelum docs | — | [ ] |
 | ⑨ | Evidence `docs/evidence/billing/` + AGENTS/LESSONS/ROADMAP | — | [ ] |
 
 ## 3. Golden test matrix (DIBEKUKAN)
 
-Target: pgTAP **631 → 631+24 = 655** (24 assertion 0022) · Vitest **338 → 346**
-(+8 unit langganan) · smoke billing **+4 CEK**.
+Target: pgTAP **631 → 658** (27 assertion 0022) · Vitest **338 → 346** (+8 unit
+langganan) · smoke billing **+4 CEK**.
 
 ### 3a. pgTAP `0022_billing_langganan_test.sql` (24)
 
