@@ -97,21 +97,11 @@ const router = createBrowserRouter([
   },
   {
     path: "/privasi",
-    element: (
-      <LegalPage
-        title="Kebijakan Privasi"
-        description="Kami memakai data usahamu hanya untuk menjalankan layanan Gerailo, sesuai UU PDP No. 27/2022."
-      />
-    ),
+    element: <LegalPage route="privasi" />,
   },
   {
     path: "/syarat",
-    element: (
-      <LegalPage
-        title="Syarat Layanan"
-        description="Ketentuan penggunaan Gerailo untuk penjual UMKM, termasuk batas paket dan tanggung jawab data."
-      />
-    ),
+    element: <LegalPage route="syarat" />,
   },
   { path: "*", element: <NotFoundPage /> },
 ]);

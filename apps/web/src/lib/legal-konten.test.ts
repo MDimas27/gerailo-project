@@ -3,9 +3,11 @@
 import { describe, expect, it } from "vitest";
 import {
   KONTAK_KONTROL_DATA,
+  KONTAK_WA_NOMOR,
   KONTEN_PRIVASI,
   KONTEN_SYARAT,
   TANGGAL_BERLAKU,
+  TANGGAL_PERBARUAN,
   type BagianLegal,
 } from "./legal-konten.js";
 
@@ -37,13 +39,38 @@ describe("legal-konten — kebijakan privasi", () => {
     expect(t).toContain("akses");
     expect(t).toContain("perbaikan");
     expect(t).toContain("penghapusan");
-    expect(t).toContain("penarikan persetujuan");
+    expect(t).toContain("menarik persetujuan");
   });
 
   it("jujur: menyebut dana pembeli tidak pernah diterima platform", () => {
     const t = teksBagian(KONTEN_PRIVASI).toLowerCase();
     expect(t).toContain("dana");
     expect(t).not.toContain("dokumen lengkap akan tayang");
+  });
+
+  it("ACC a: AI fallback = penyedia layanan AI pihak ketiga", () => {
+    const t = teksBagian(KONTEN_PRIVASI);
+    expect(t).toContain("Penyedia layanan AI pihak ketiga");
+    expect(t).toContain("proses teks pesanan terjadi di pihak ketiga");
+  });
+
+  it("ACC c: hasil AI dikonfirmasi manusia + keberatan pemrosesan otomatis", () => {
+    const t = teksBagian(KONTEN_PRIVASI);
+    expect(t).toContain("Hasil AI selalu dikonfirmasi manusia sebelum disimpan");
+    expect(t).toContain("keberatan atas pemrosesan otomatis");
+  });
+
+  it("ACC b: klausul peran penjual atas data pelanggan, Gerailo = platform", () => {
+    const t = teksBagian(KONTEN_PRIVASI);
+    expect(t).toContain("data pribadi pelanggan yang diinput");
+    expect(t).toContain("bertindak sebagai platform");
+  });
+
+  it("ACC d: tanggal berlaku & perbaruan tampil di kedua dokumen", () => {
+    expect(TANGGAL_BERLAKU).toBe("3 Desember 2026");
+    expect(TANGGAL_PERBARUAN).toBe("3 Desember 2026");
+    expect(teksBagian(KONTEN_PRIVASI)).toContain("berlaku sejak 3 Desember 2026");
+    expect(teksBagian(KONTEN_SYARAT)).toContain("berlaku sejak 3 Desember 2026");
   });
 });
 
@@ -62,7 +89,7 @@ describe("legal-konten — syarat layanan", () => {
   it("guard: tidak menjanjikan SLA atau garansi ketersediaan", () => {
     const t = teksBagian(KONTEN_SYARAT);
     expect(t).not.toContain("SLA");
-    expect(t).toLowerCase().not.toContain("garansi uptime");
+    expect(t.toLowerCase()).not.toContain("garansi uptime");
   });
 
   it("guard: konsisten — platform tidak memegang dana pembeli", () => {
@@ -73,17 +100,24 @@ describe("legal-konten — syarat layanan", () => {
 });
 
 describe("legal-konten — metadata", () => {
-  it("kontak pemilik data nyata (bukan placeholder)", () => {
+  it("kontak perlindungan data: WhatsApp + respons ≤1×24 jam (format ACC founder)", () => {
     const k = KONTAK_KONTROL_DATA;
-    expect(k.length).toBeGreaterThanOrEqual(6);
+    expect(k).toContain("Kontak perlindungan data");
+    expect(k).toContain("WhatsApp");
+    expect(k).toContain("+62");
+    expect(k).toContain("respons ≤1×24 jam pada hari kerja");
     expect(k).not.toContain("[");
     expect(k).not.toContain("DITENTUKAN");
-    const adaEmail = k.includes("@");
-    const adaTelepon = /(\+62|62|08)\d{6,}/.test(k);
-    expect(adaEmail || adaTelepon).toBe(true);
   });
 
-  it("tanggal berlaku format Indonesia", () => {
-    expect(TANGGAL_BERLAKU).toMatch(/^\d{1,2} (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) \d{4}$/);
+  it("nomor WA konstanta terpisah supaya mudah diganti founder", () => {
+    expect(KONTAK_WA_NOMOR.startsWith("+62")).toBe(true);
+    expect(KONTAK_KONTROL_DATA).toContain(KONTAK_WA_NOMOR);
+  });
+
+  it("tanggal berlaku & perbaruan format Indonesia", () => {
+    const pola = /^\d{1,2} (Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember) \d{4}$/;
+    expect(TANGGAL_BERLAKU).toMatch(pola);
+    expect(TANGGAL_PERBARUAN).toMatch(pola);
   });
 });

@@ -339,6 +339,15 @@ export function KatalogTokoPage() {
           </Link>
           .
         </p>
+        <p className="text-xs text-muted">
+          <Link className="underline decoration-dotted" to="/privasi">
+            Kebijakan Privasi
+          </Link>{" "}
+          ·{" "}
+          <Link className="underline decoration-dotted" to="/syarat">
+            Syarat Layanan
+          </Link>
+        </p>
       </footer>
     </main>
   );

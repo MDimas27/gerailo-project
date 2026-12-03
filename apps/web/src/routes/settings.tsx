@@ -2,6 +2,7 @@
 // bank_accounts via RLS owner. Halaman pembeli /t/:token membaca data ini.
 // BUKAN pengaturan profil usaha (businesses) — backlog M1 tetap terpisah.
 import { useEffect, useState, type FormEvent } from "react";
+import { Link } from "react-router";
 
 import {
   identitasTokoFormSchema,
@@ -81,6 +82,16 @@ export function SettingsPage() {
           <KartuQris />
         </>
       )}
+
+      <p className="border-t border-border pt-4 text-xs text-muted">
+        <Link className="underline decoration-dotted" to="/privasi">
+          Kebijakan Privasi
+        </Link>{" "}
+        ·{" "}
+        <Link className="underline decoration-dotted" to="/syarat">
+          Syarat Layanan
+        </Link>
+      </p>
 
     </main>
   );

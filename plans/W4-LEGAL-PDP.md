@@ -1,8 +1,18 @@
 # W4-LEGAL-PDP — Task ① legal PDP (`/privasi` + `/syarat`)
 
-> dibuat 3 Des 2026 · status: **PLAN + DRAFT KONTEN — MENUNGGU ACC FOUNDER**
-> (konten legal = ACC founder wajib) · ceiling ≤16 Des · lane serial ①→④
-> (ACC lane all-GLM 3 Des) · tag pola #75 **`legal-pdp-production-v1`**.
+> dibuat 3 Des 2026 · status: **ACC FOUNDER 3 Des (GATE) — EKSEKUSI** · ceiling
+> ≤16 Des · lane serial ①→④ (ACC lane all-GLM 3 Des) · tag pola #75
+> **`legal-pdp-production-v1`**. ACC mencakup 4 penyempurnaan: (a) AI fallback =
+> "penyedia layanan AI pihak ketiga" (proses teks di pihak ketiga); (b) klausul
+> peran penjual atas data pribadi pelanggan yang diinput, Gerailo = platform;
+> (c) "Hasil AI selalu dikonfirmasi manusia sebelum disimpan" + hak keberatan
+> atas pemrosesan otomatis; (d) tampil "Berlaku sejak 3 Desember 2026" +
+> "Terakhir diperbarui: 3 Desember 2026". Kontak = "Kontak perlindungan data:
+> WhatsApp {NOMOR_WA_BISNIS} (tim Gerailo; respons ≤1×24 jam pada hari kerja)"
+> — nomor diisi founder (konstanta `KONTAK_WA_NOMOR`); produksi menunggu nomor.
+> Penyelenggara cukup "Gerailo" untuk pilot. **Backlog launch (≤19 Des, putusan
+> founder)**: bentuk hukum penyelenggara (PT/CV/perseorangan + alamat) dicantum
+> di kedua dokumen.
 
 ## 1. Ringkasan & scope
 
