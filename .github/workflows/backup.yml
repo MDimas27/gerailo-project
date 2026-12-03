@@ -129,10 +129,10 @@ jobs:
           test "$TIDAK_SEIMBANG" = "0"
 
   backup-production:
-    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    environment: production
+    environment: backup
     steps:
       - name: Install PostgreSQL client 17
         run: |
