@@ -1,0 +1,41 @@
+{
+  "stamp": "2026-12-03T06:56:42.243Z",
+  "baseURL": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "CEK1 privasi",
+      "lulus": true,
+      "detail": "heading + PDP + tanpa placeholder"
+    },
+    {
+      "nama": "CEK2 syarat",
+      "lulus": true,
+      "detail": "heading + pilot"
+    },
+    {
+      "nama": "CEK3 prep slug",
+      "lulus": true,
+      "detail": "set slug uji ujilegal-mx77bsmu"
+    },
+    {
+      "nama": "CEK3 footer buyer",
+      "lulus": true,
+      "detail": "slug=ujilegal-mx77bsmu"
+    },
+    {
+      "nama": "CEK4 settings",
+      "lulus": true,
+      "detail": "tautan legal di Pengaturan"
+    },
+    {
+      "nama": "CEK5 cross-link",
+      "lulus": true,
+      "detail": "privasi→syarat=1, syarat→privasi=1"
+    },
+    {
+      "nama": "restore slug",
+      "lulus": true,
+      "detail": "ujilegal-mx77bsmu → null"
+    }
+  ]
+}

@@ -1,0 +1,119 @@
+{
+  "stamp": "2026-12-03T06:57:15.010Z",
+  "shotDir": "docs/evidence/legal/produksi",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-2gcW3KrD.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-2gcW3KrD.js"
+    },
+    {
+      "nama": "CEK1 settings katalog",
+      "lulus": true,
+      "detail": "slug smoke-katalog-7cbo8 & tombol toggle tampil"
+    },
+    {
+      "nama": "CEK1b sidebar Smart Paste",
+      "lulus": true,
+      "detail": "desktop sidebar → /paste (textarea) terbuka"
+    },
+    {
+      "nama": "CEK2 form produk katalog",
+      "lulus": true,
+      "detail": "foto=2 tampil=true"
+    },
+    {
+      "nama": "CEK3 buyer tampil",
+      "lulus": true,
+      "detail": "header + produk \"Sosis Bakar Spesial\" + footer"
+    },
+    {
+      "nama": "CEK3b galeri buyer",
+      "lulus": true,
+      "detail": "foto 1-2 bisa dibuka (2/N) + panah/dot"
+    },
+    {
+      "nama": "CEK5 wa.me",
+      "lulus": true,
+      "detail": "https://wa.me/081299998888?text=Pesanan%20dari%20katalog%20W"
+    },
+    {
+      "nama": "CEK5b event katalog_view",
+      "lulus": true,
+      "detail": "no-op — VITE_POSTHOG_KEY belum diset di staging (label jujur)"
+    },
+    {
+      "nama": "CEK6a anon products",
+      "lulus": true,
+      "detail": "status 401"
+    },
+    {
+      "nama": "CEK6b anon store_profiles",
+      "lulus": true,
+      "detail": "status 401"
+    },
+    {
+      "nama": "CEK6c RPC anon",
+      "lulus": true,
+      "detail": "status 200"
+    },
+    {
+      "nama": "CEK6d tanpa HPP/stok_min/alias",
+      "lulus": true,
+      "detail": "payload RPC bersih"
+    },
+    {
+      "nama": "CEK7a API 404",
+      "lulus": true,
+      "detail": "status 404"
+    },
+    {
+      "nama": "CEK7b shell 404 tanpa meta",
+      "lulus": true,
+      "detail": "status 404"
+    },
+    {
+      "nama": "CEK8a og:title/url",
+      "lulus": true,
+      "detail": "status 200"
+    },
+    {
+      "nama": "CEK8b escape hostil",
+      "lulus": true,
+      "detail": "nama toko berbahaya ter-escape di og"
+    },
+    {
+      "nama": "CEK9 katalog mati",
+      "lulus": true,
+      "detail": "api 404 / shell 404"
+    },
+    {
+      "nama": "CEK4 produk nonaktif",
+      "lulus": true,
+      "detail": "0 produk tampil, tanpa \"Sosis Bakar Spesial\""
+    },
+    {
+      "nama": "CEK10 share/QR",
+      "lulus": true,
+      "detail": "QR otomatis tampil + instruksi + unduh + share/salin"
+    },
+    {
+      "nama": "CEK11a G7 payments",
+      "lulus": true,
+      "detail": "awal 16 → 16"
+    },
+    {
+      "nama": "CEK11b restore",
+      "lulus": true,
+      "detail": "kembali ke NULL (slug asli)"
+    },
+    {
+      "nama": "CEK12 perangkat",
+      "lulus": true,
+      "detail": "desktop chromium 390x844 + sesi HP"
+    }
+  ]
+}

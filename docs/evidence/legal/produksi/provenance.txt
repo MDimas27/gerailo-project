@@ -1,0 +1,20 @@
+Task ① legal PDP — provenance PRODUKSI (3 Des 2026)
+===================================================
+bundle: index-2gcW3KrD.js (986,10 kB / gzip 279,31 kB)
+ciProduksi: 47051810732 (quality + deploy-production, approval founder) @ e3f19cc
+migrasi: tidak ada ("Remote database is up to date" — nol perubahan skema)
+workerVersionId: 0983d423-074c-4420-874d-6a6180967702
+workerVersionSebelumnya (rollback): 25e85f1d-9117-44da-8bd2-bd3a373f19f0 (pwa-update)
+catatan Worker: fitur murni app web; `wrangler deploy` tetap membuat Version ID
+  baru (pola #77) — dicatat, bukan klaim source unchanged. Rollback:
+  `wrangler versions rollback` ke 25e85f1d.
+konten: ACC founder 3 Des dengan 4 penyempurnaan (a AI pihak ketiga, b klausul
+  peran, c konfirmasi manusia + keberatan, d tanggal berlaku/perbaruan).
+kontak: +62-812-9809-7861 (lolos guard founder: 11 digit, bukan placeholder 8xx;
+  satu konstanta KONTAK_WA_NOMOR bila perlu diganti).
+smoke produksi: legal 5 CEK PASSED 14,4 dtk (privasi/syarat/footer/settings/
+  cross-link; restore slug) + regresi katalog 22 CEK PASSED 20,0 dtk.
+  Bukti: docs/evidence/legal/produksi/hasil-smoke.json + retest-results.json.
+tag: legal-pdp-production-v1 -> e3f19cc
+backlog launch (≤19 Des, putusan founder): bentuk hukum penyelenggara (PT/CV/
+  perseorangan + alamat) dicantum di kedua dokumen.
