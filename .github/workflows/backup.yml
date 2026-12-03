@@ -103,7 +103,7 @@ jobs:
         run: |
           set -euo pipefail
           DB="postgresql://restore:restore@localhost:5432/restore"
-          pg_restore --data-only --table=businesses --schema=public gerailo-public.dump > businesses-data.sql
+          pg_restore --data-only --table=businesses --schema=public --file=- gerailo-public.dump > businesses-data.sql
           grep -E '^[0-9a-f]{8}-[0-9a-f]{4}-' businesses-data.sql | cut -f2 | sort -u > owner_ids.txt
           echo "owner_ids=$(wc -l < owner_ids.txt)"
           IDS=$(paste -sd, owner_ids.txt | sed "s/[^,]*/'&'/g")
