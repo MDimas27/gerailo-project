@@ -1,0 +1,20 @@
+Task ④ billing — provenance PRODUKSI (4 Des 2026)
+=================================================
+bundle: index-B9RHmMuo.js (1.001,84 kB / gzip 283,05 kB)
+ciProduksi: 47068008058 (quality + deploy-production, approval founder) @ e090617
+migrasi: 0022_billing_langganan.sql ter-apply produksi ("Applying migration
+  0022_billing_langganan.sql...")
+workerVersionId: 923fc8de-fcb5-4827-bc6d-8697e0ca171a
+rollback: 61c3d38a-9ff6-4060-ab2f-de8910439e73 (g2-beranda-production-v1)
+catatan Worker: perubahan app web; wrangler membuat versi baru (pola #77).
+smoke produksi:
+  - billing 5/5 PASSED 19,8 dtk (seed admin via service_role, anon ditolak,
+    aktivasi Trial 14 → owner "Trial" di Pengaturan, restore "Belum aktif")
+  - beranda 5/5 PASSED 6,0 dtk
+  - G1 PASSED 19,3 dtk
+  - katalog 22/22 PASSED 19,2 dtk
+  Bukti: docs/evidence/billing/produksi/ (hasil-smoke.json, retest-results.json, og).
+admin produksi: user owner produksi di-seed ke app_admins oleh smoke (service_role);
+  runbook: tambah/lain via SQL editor service_role
+  `insert into app_admins(user_id) values ('<auth uid>')`.
+tag: billing-production-v1 -> e090617
