@@ -4,7 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 
 import type { BuyerOrderStatus } from "@gerailo/shared";
 
-const workerUrl = import.meta.env.VITE_WORKER_URL?.replace(/\/$/, "") ?? "";
+import { workerBaseUrl } from "@/lib/worker-url.js";
+
+const workerUrl = workerBaseUrl;
 
 export type PublicOrderItem = {
   nama: string;

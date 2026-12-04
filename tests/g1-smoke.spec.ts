@@ -217,7 +217,7 @@ test("G1 AppShell: nav mobile + sidebar + pengecualian + print + F2", async () =
 
   // === CEK5: /t/:token TANPA nav (rules 00 §13 — FAIL KERAS bila bocor) ===
   const order = (await rest(
-    "orders?select=share_token&order=created_at.desc&limit=1",
+    "orders?select=share_token&status=neq.BATAL&order=created_at.desc&limit=1",
   )) as { data: { share_token: string }[] };
   expect(order.data.length).toBeGreaterThan(0);
   const token = order.data[0]?.share_token ?? "";

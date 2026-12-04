@@ -1,8 +1,9 @@
 import { snapTokenRequestSchema, type SnapTokenRequest } from "@gerailo/shared";
 
 import { supabase } from "@/lib/supabase";
+import { workerBaseUrl } from "@/lib/worker-url.js";
 
-const workerUrl = import.meta.env.VITE_WORKER_URL?.replace(/\/$/, "") ?? "";
+const workerUrl = workerBaseUrl;
 
 export type FieldSource = "katalog" | "teks" | "kosong";
 export type Confidence = "TINGGI" | "SEDANG" | "RENDAH";
@@ -120,9 +121,7 @@ async function tokenWorker(): Promise<string> {
 }
 
 function cekWorkerUrl(): void {
-  if (!workerUrl) {
-    throw new Error("VITE_WORKER_URL belum diisi di .env.local");
-  }
+  // Build produksi/staging memakai path relatif (same-origin) — tidak perlu URL.
 }
 
 async function kirimKeWorker(

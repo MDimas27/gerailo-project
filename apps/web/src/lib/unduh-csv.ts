@@ -1,14 +1,15 @@
 import type { JenisExport } from "@gerailo/shared";
 
 import { supabase } from "@/lib/supabase";
+import { workerBaseUrl } from "@/lib/worker-url.js";
 
-const workerUrl = import.meta.env.VITE_WORKER_URL as string | undefined;
+const workerUrl = workerBaseUrl;
 
 export async function unduhCsv(
   jenis: JenisExport,
   bulan: string | null,
 ): Promise<void> {
-  if (!workerUrl) {
+  if (!workerUrl && typeof window === "undefined") {
     throw new Error("WORKER_URL_BELUM_DISET");
   }
 
@@ -19,7 +20,7 @@ export async function unduhCsv(
     throw new Error("AUTH_REQUIRED");
   }
 
-  const url = new URL(`/api/export/${jenis}`, workerUrl);
+  const url = new URL(`/api/export/${jenis}`, workerUrl || window.location.origin);
 
   if (bulan) {
     url.searchParams.set("bulan", bulan);
