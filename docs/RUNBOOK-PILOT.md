@@ -17,6 +17,10 @@
 5. **Uji tautan** — tombol **Preview** → halaman `/toko/{slug}` tampil; klik foto
    (galeri), tombol "Pesan via WhatsApp" → teks terisi; coba tempel ke Smart Paste.
 6. **Bagikan** — Share WhatsApp / Salin link / unduh QR untuk kemasan/status WA.
+7. **Aktivasi langganan (admin)** — login admin → `/admin/billing` → pilih usaha →
+   status Trial/Aktif + durasi hari (kohort pilot: Trial 14) → **Aktifkan / perpanjang**.
+   Status tampil di Pengaturan seller; fitur tetap bisa dipakai (soft, tanpa blokir).
+   Admin ditambahkan lewat `app_admins` (lihat `docs/ENV-SETUP.md`).
 
 ## B. Gate teknikal malam 16 Des
 
@@ -29,7 +33,7 @@
 - [ ] `VITE_POSTHOG_KEY` hidup (staging+produksi) → event `katalog_view`/`wa_click`
       nyata terverifikasi (bukan no-op).
 - [ ] `/privasi` + `/syarat` live (bukan placeholder).
-- [x] Backup harian + restore pernah berhasil — **staging: workflow ackup.yml harian 02:00 WIB + restore test otomatis PASSED** (run 47057393793, dump 211 KB, businesses=4/orders=49/journal 137, tidak_seimbang=0). **Produksi: dump harian otomatis PASSED** (run 47058378898, environment ackup tanpa reviewer, dump 200.308 B); restore test produksi = prosedur manual di docs/ENV-SETUP.md. Sentry belum aktif (SDK+DSN menunggu ACC).
+- [x] Backup harian + restore pernah berhasil — **staging: workflow backup.yml harian 02:00 WIB + restore test otomatis PASSED** (run 47057393793, dump 211 KB, businesses=4/orders=49/journal 137, tidak_seimbang=0). **Produksi: dump harian otomatis PASSED** (run 47058378898, environment backup tanpa reviewer, dump 200.308 B); restore test produksi = prosedur manual di docs/ENV-SETUP.md. Sentry belum aktif (SDK+DSN menunggu ACC).
 - [ ] Rollback terdokumentasi: Worker produksi baseline `9b12c8f4…` (Slice B);
       DB forward-only; tag terakhir `katalog-production-v1` → `927bcf0`.
 

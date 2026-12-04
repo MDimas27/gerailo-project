@@ -1,7 +1,7 @@
 # W4-BACKUP-SENTRY — Task ③ (backup dulu; Sentry menunggu ACC SDK/DSN)
 
 > dibuat 3 Des 2026 · status: **BACKUP SELESAI (staging + produksi otomatis** —
-> environment ackup tanpa reviewer + secret DB produksi; restore test staging
+> environment backup tanpa reviewer + secret DB produksi; restore test staging
 > otomatis, restore produksi manual) · Sentry menunggu ACC SDK/DSN · ceiling
 > ≤16 Des.
 

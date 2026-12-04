@@ -98,12 +98,16 @@ founder 3 Des (baseline manual), dan skema `businesses.plan` (0002).
 
 ## 5. DoD
 
-- [ ] RED pgTAP + RED unit terbukti; HIJAU pgTAP 655 + Vitest 346.
-- [ ] `pnpm typecheck`/lint/build/mojibake hijau; gen types di-commit.
-- [ ] Smoke billing 4 CEK + regresi G1 18 + katalog 22 + beranda 5 hijau (staging).
-- [ ] CI staging 4/4 → ACC promosi → produksi → smoke → **tag
-      `billing-production-v1` sebelum docs** (pola #75).
-- [ ] Evidence `docs/evidence/billing/` + provenance; AGENTS/LESSONS/ROADMAP.
+- [x] RED pgTAP (relasi belum ada) + RED unit terbukti; HIJAU pgTAP **658** (27
+      assertion) + Vitest **346** (8 unit).
+- [x] `pnpm typecheck`/lint/build/mojibake hijau; gen types di-commit.
+- [x] Smoke billing staging **5/5 18,8 dtk** + regresi beranda 6,1 + G1 28,0 +
+      katalog 22/22.
+- [x] CI staging 4/4 (`47067598628`) → ACC promosi → produksi `47068008058` →
+      smoke produksi billing 5/5 19,8 + beranda 6,0 + G1 19,3 + katalog 22/22
+      19,2 → **tag `billing-production-v1` → `e090617`** sebelum docs (pola #75).
+- [x] Evidence `docs/evidence/billing/` + `produksi/provenance.txt`; AGENTS +
+      LESSONS #95 + ROADMAP.
 
 ## 6. Risiko + mitigasi + rollback
 

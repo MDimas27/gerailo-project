@@ -116,12 +116,20 @@ agent boleh tahu NAMA kunci, bukan isinya.
 - [ ] Rekrut 3–5 kenalan penjual untuk uji penerimaan W4.
 
 ## Workflow backup (Task ③, 3 Des 2026)
-
-- .github/workflows/backup.yml: dump harian schema public (02:00 WIB) + restore test
-otomatis (service postgres:17, stub schema uth/extensions, isi uth.users
-dari owner_id dump, sanity integritas jurnal). Artifact gerailo-backup-staging-<run>
-retensi 14 hari (jalur sementara sampai R2 gerailo-backups dibuat).
-- Dump produksi manual: jalankan workflow_dispatch target production (environment
-production → approval reviewer). Backup produksi otomatis menunggu keputusan
-(environment ackup tanpa reviewer atau PITR Supabase).
+- `.github/workflows/backup.yml`: dump harian schema public (02:00 WIB) + restore test
+  otomatis (service `postgres:17`, stub schema `auth`/`extensions`, isi `auth.users`
+  dari `owner_id` dump, sanity integritas jurnal). Artifact `gerailo-backup-staging-<run>`
+  retensi 14 hari (jalur sementara sampai R2 `gerailo-backups` dibuat).
+- Backup produksi otomatis: environment `backup` (tanpa required reviewer) + secret
+  `SUPABASE_DB_URL` produksi; run sukses `47058378898`. Restore produksi = prosedur
+  manual (tidak dijalankan otomatis).
 - Client PostgreSQL 17 dipasang di runner (server Supabase 17.12).
+
+## Admin billing (Task ④, 4 Des 2026)
+- Admin = baris di `app_admins` (REVOKE dari klien; hanya RPC SECURITY DEFINER yang
+  membaca). Tambah admin via SQL editor/service_role:
+  `insert into app_admins(user_id) values ('<auth uid>');` (uid = klaim `sub` JWT).
+- Aktivasi langganan: login admin → `/admin/billing` → pilih usaha, status
+  Trial/Aktif, durasi hari (1–366), catatan → **Aktifkan / perpanjang**.
+- Slice launch: tanpa gateway/invoice; fitur TIDAK diblokir saat trial habis (soft).
+- Migrasi `0022_billing_langganan.sql` additive (satu baris aktif per usaha).
