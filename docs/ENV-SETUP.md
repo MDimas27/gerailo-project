@@ -125,6 +125,16 @@ agent boleh tahu NAMA kunci, bukan isinya.
   manual (tidak dijalankan otomatis).
 - Client PostgreSQL 17 dipasang di runner (server Supabase 17.12).
 
+## Domain & Worker URL (4 Des 2026)
+
+- Produksi resmi: `https://app.gerailo.com` (custom domain Cloudflare, WAF aktif).
+  `https://gerailo-production.mdimas-jobs.workers.dev` tetap hidup (rollback).
+- Build produksi/staging memakai **same-origin** (`/api/*` relatif;
+  `apps/web/src/lib/worker-url.ts`). `VITE_WORKER_URL` hanya untuk Vite dev server
+  (default `http://localhost:8787`) — tidak dipakai di build CI.
+- Supabase Auth (manual, dashboard): Site URL + Redirect URLs harus memuat
+  `https://app.gerailo.com/**` agar tautan email tidak kembali ke workers.dev.
+
 ## Admin billing (Task ④, 4 Des 2026)
 - Admin = baris di `app_admins` (REVOKE dari klien; hanya RPC SECURITY DEFINER yang
   membaca). Tambah admin via SQL editor/service_role:

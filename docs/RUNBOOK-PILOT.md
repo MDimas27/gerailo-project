@@ -24,6 +24,14 @@
 
 ## B. Gate teknikal malam 16 Des
 
+> **Domain produksi resmi: `https://app.gerailo.com`** (custom domain Cloudflare,
+> WAF founder 4 Des). `workers.dev` tetap hidup = jalur rollback. Build produksi
+> **same-origin** (path `/api/*` relatif) — jangan set `VITE_WORKER_URL` untuk build.
+> **Manual founder (sekali)**: Supabase Dashboard → Authentication → URL
+> Configuration → Site URL `https://app.gerailo.com` + Redirect URLs
+> `https://app.gerailo.com/**` (agar tautan email/magic link tidak kembali ke
+> workers.dev).
+
 - [ ] Smoke HP produksi hijau **pasca-WAF** (`tests/katalog-smoke.spec.ts` +
       baseline G1/profil) — mode CDP HP asli.
 - [ ] Uji iOS fisik (Safari → Add to Home Screen → standalone → Smart Paste).
