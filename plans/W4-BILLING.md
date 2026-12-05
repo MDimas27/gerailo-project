@@ -124,3 +124,12 @@ founder 3 Des (baseline manual), dan skema `businesses.plan` (0002).
 - Gateway Midtrans/Xendit + invoice (ADR-6) pasca-launch.
 - Landing trial otomatis + onboarding trial 14 hari (DoD #5) pasca-launch.
 - R2 backup penuh (rule 03) + Sentry SDK (menunggu ACC).
+
+## Review penutup (5 Des 2026) — verdict MERGE
+
+- DoD terbukti: task `[x]`, golden test hijau, smoke staging+produksi, evidence.
+- Deviasi dicatat: tag/penutup docs dibuat setelah deploy pada fix domain (#75
+  dicatat di REVIEW F1); batas Cloudflare pada navigasi HP = lingkungan (ACC
+  founder 5 Des), bukan blocker.
+- Bukti: `docs/evidence/` terkait + `docs/evidence/domain-app-gerailo/retest-results.json`;
+  kanonik pgTAP **Files=22, Tests=658**, Vitest **349**.

@@ -127,3 +127,12 @@ dari query jurnal (tidak ada penulisan).
 - Kolom nama pemilik/usaha untuk sapaan personal (M1 backlog).
 - Layar "Catat Kas" (G8) — TOLAK di G2, tetap backlog.
 - G3 header konsisten pasca-launch.
+
+## Review penutup (5 Des 2026) — verdict MERGE
+
+- DoD terbukti: task `[x]`, golden test hijau, smoke staging+produksi, evidence.
+- Deviasi dicatat: tag/penutup docs dibuat setelah deploy pada fix domain (#75
+  dicatat di REVIEW F1); batas Cloudflare pada navigasi HP = lingkungan (ACC
+  founder 5 Des), bukan blocker.
+- Bukti: `docs/evidence/` terkait + `docs/evidence/domain-app-gerailo/retest-results.json`;
+  kanonik pgTAP **Files=22, Tests=658**, Vitest **349**.

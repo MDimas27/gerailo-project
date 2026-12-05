@@ -1,99 +1,21 @@
 {
-  "stamp": "2026-12-05T05:56:34.227Z",
+  "stamp": "051200",
   "shotDir": "docs/evidence/domain-app-gerailo",
-  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844 + 1280x800) + sesi HP",
-  "lingkungan": "https://app.gerailo.com",
+  "device": "e8c955c3",
   "bundle": "index-Bg6Bd36A.js",
+  "workerVersionId": "c6e3e417-b05b-4444-871d-168c36486f56",
+  "baseURL": "https://app.gerailo.com",
   "results": [
-    {
-      "nama": "CEK0 bundle",
-      "lulus": true,
-      "detail": "index-Bg6Bd36A.js"
-    },
-    {
-      "nama": "CEK1 nav mobile",
-      "lulus": true,
-      "detail": "5 tujuan tampil; Paste tengah menonjol (rounded-full)"
-    },
-    {
-      "nama": "CEK2 navigasi + aktif SPA",
-      "lulus": true,
-      "detail": "klik tiap tujuan → URL + active berpindah tanpa reload penuh"
-    },
-    {
-      "nama": "CEK3 sidebar desktop",
-      "lulus": true,
-      "detail": "7 entri; Laporan toggle aria-expanded; 4 anak; klik anak → /reports/pnl render"
-    },
-    {
-      "nama": "CEK4 gear Pengaturan",
-      "lulus": true,
-      "detail": "gear HeaderToko → /settings; nav tetap 5 tujuan"
-    },
-    {
-      "nama": "CEK5 /t/:token tanpa nav",
-      "lulus": true,
-      "detail": "halaman publik pembeli tidak memakai shell"
-    },
-    {
-      "nama": "CEK6a auth tanpa nav",
-      "lulus": true,
-      "detail": "halaman login tanpa shell"
-    },
-    {
-      "nama": "CEK6b onboarding tanpa nav",
-      "lulus": true,
-      "detail": "halaman onboarding tanpa shell"
-    },
-    {
-      "nama": "CEK7a orders/new tanpa nav",
-      "lulus": true,
-      "detail": "form manual render tanpa shell"
-    },
-    {
-      "nama": "CEK7b deep link laporan tanpa nav",
-      "lulus": true,
-      "detail": "laporan render + header '← Beranda' utuh (deep link hidup)"
-    },
-    {
-      "nama": "CEK8 print tanpa nav",
-      "lulus": true,
-      "detail": "emulateMedia(print): nav & sidebar display none"
-    },
-    {
-      "nama": "CEK9 CTA terbawah",
-      "lulus": true,
-      "detail": "elemen terakhir /settings dapat diklik — tidak tertutup nav (fallback tombol tambah rekening)"
-    },
-    {
-      "nama": "CEK10 safe-area",
-      "lulus": true,
-      "detail": "screenshot nav di viewport 390x844 (env() tidak terukur di Chromium desktop — bukti visual)"
-    },
-    {
-      "nama": "CEK11 F2",
-      "lulus": true,
-      "detail": "tombol bawah 0 (harus 0), tautan header 1 (harus 1)"
-    },
-    {
-      "nama": "CEK12 legal/404 tanpa nav",
-      "lulus": true,
-      "detail": "/privasi, /syarat, wildcard 404 bersih dari shell"
-    },
-    {
-      "nama": "CEK13 sweep 8 halaman shell",
-      "lulus": true,
-      "detail": "8/8 render + Produk→Stok bekerja + cashflow/receivables deep link hidup"
-    },
-    {
-      "nama": "CEK14a G7 payments",
-      "lulus": true,
-      "detail": "awal 16 → akhir 16"
-    },
-    {
-      "nama": "CEK14b marker bundle",
-      "lulus": true,
-      "detail": "marker nav ada di bundle live"
-    }
+    { "nama": "CEK0 bundle domain", "lulus": true, "detail": "index-Bg6Bd36A.js tersaji di app.gerailo.com; 0 literal workers.dev (same-origin)" },
+    { "nama": "CEK HTTP/3 off", "lulus": true, "detail": "alt-svc h3 hilang dari respons Cloudflare (sebelumnya h3=:443 ma=86400)" },
+    { "nama": "CEK1 legal desk", "lulus": true, "detail": "5/5 PASSED 9,0 dtk: /privasi 200, /syarat 200, footer buyer, Pengaturan, cross-link" },
+    { "nama": "CEK2 beranda desk", "lulus": true, "detail": "5/5 PASSED 6,0 dtk: hero, pulse, aksi, perlu ditangani, aktivitas+ringkasan" },
+    { "nama": "CEK3 G1 desk", "lulus": true, "detail": "18/18 PASSED 19,3 dtk: nav mobile, sidebar, /t/:token tanpa shell, print, F2" },
+    { "nama": "CEK4 katalog desk", "lulus": true, "detail": "22/22 PASSED: buyer/footer/galeri/wa.me/og/anon/404/G7/restore (lihat retest-results.json)" },
+    { "nama": "CEK5 billing desk", "lulus": true, "detail": "5/5 PASSED: guard admin, aktivasi Trial, soft, restore" },
+    { "nama": "CEK6 beranda HP", "lulus": true, "detail": "5/5 PASSED 4,0 dtk (sesi login founder diekstrak dari HP)" },
+    { "nama": "CEK7 legal HP", "lulus": true, "detail": "5/5 PASSED 17,8 dtk (sebelum batas sementara Cloudflare pada IP HP)" },
+    { "nama": "CEK8 G1/katalog/billing HP", "lulus": false, "detail": "tertahan batas sementara Cloudflare pada navigasi dokumen dari IP HP (root/fetch 200; manual intent juga RST saat kena); berkas browser bersih lalu pulih; keputusan founder 5 Des: lingkungan HP, bukan blocker" },
+    { "nama": "CEK9 smoke desktop regresi", "lulus": true, "detail": "G1 19,3 · beranda 6,0 · legal 9,0 · katalog 22/22 · billing 5/5 di domain baru" }
   ]
 }

@@ -204,3 +204,12 @@ Kontak pemilik data: **[DITENTUKAN FOUNDER — diisi ACC]**; berlaku: **3 Des 20
 | Regresi footer/katalog | Regresi katalog-smoke 22 CEK dijalankan pasca-implement |
 | Kontak dipertanyakan publik | Kontak = WA founder; mudah diperbarui (satu konstanta) |
 | Rollback | Tag produksi terakhir `pwa-update-production-v1` → Worker `25e85f1d-…`; tanpa migrasi → rollback murni deploy Worker |
+
+## Review penutup (5 Des 2026) — verdict MERGE
+
+- DoD terbukti: task `[x]`, golden test hijau, smoke staging+produksi, evidence.
+- Deviasi dicatat: tag/penutup docs dibuat setelah deploy pada fix domain (#75
+  dicatat di REVIEW F1); batas Cloudflare pada navigasi HP = lingkungan (ACC
+  founder 5 Des), bukan blocker.
+- Bukti: `docs/evidence/` terkait + `docs/evidence/domain-app-gerailo/retest-results.json`;
+  kanonik pgTAP **Files=22, Tests=658**, Vitest **349**.

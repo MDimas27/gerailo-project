@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-12-05T06:02:57.993Z",
+  "baseURL": "https://app.gerailo.com",
+  "hasil": [
+    {
+      "nama": "prep admin",
+      "lulus": true,
+      "detail": "seed sub=7b8d1d5a… status=409"
+    },
+    {
+      "nama": "CEK1 anon ditolak (RPC)",
+      "lulus": true,
+      "detail": "status=401"
+    }
+  ]
+}

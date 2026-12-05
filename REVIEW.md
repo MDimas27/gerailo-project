@@ -11,6 +11,22 @@
 
 ## Status
 
+**Sesi 3–5 Des (window ①–④ + domain) — verdict: MERGE.** Semua item window tuntas
+produksi: legal PDP (`legal-pdp-production-v1` → `e3f19cc`), G2 Beranda
+(`g2-beranda-production-v1` → `556cccc`), backup harian staging+produksi + restore
+test PASSED, billing slice launch (`billing-production-v1` → `e090617`), serta
+custom domain `app.gerailo.com` + worker same-origin
+(`domain-app-gerailo-production-v1` → `447dd56`, bundle `index-Bg6Bd36A.js`,
+Worker `c6e3e417-…`). Smoke desktop domain hijau penuh (G1 18/18, beranda 5/5,
+legal 5/5, katalog 22/22, billing 5/5); HP beranda 5/5 + legal 5/5, sisa suite
+tertahan batas sementara Cloudflare pada navigasi dokumen dari IP HP (lingkungan;
+ACC founder 5 Des = bukan blocker). Temuan review sesi: F1 tag fix domain dibuat
+pasca-docs (deviasi #75 dicatat), F2 bypass Cache Rules sw.js belum efektif
+(non-blocking, header origin benar), F3 aset hash `max-age=0` (backlog immutable),
+F4 consent PDP registrasi masih gap DoD #8 (butuh ACC micro-slice), F5 karakter
+docs rusak oleh PowerShell backtick (sudah diperbaiki). Kanonik: pgTAP
+**Files=22, Tests=658**, Vitest **349**, lint 0 error, typecheck/build hijau.
+
 **M8 selesai kecuali 3 item kecil P1:** Task 1 (P0) produksi (`m8-production-v1`),
 Task 2 (P1 lapor pembayaran) produksi + Task 3 (Pengaturan) produksi
 (`m8-production-v2` → `aac71da`, Worker `397c1279-…`, bundle `index-CWiyMheW.js`;

@@ -61,3 +61,12 @@
 | Restore gagal karena role/extensions | Buat role + extension sebelum pg_restore; sanity query |
 | DB URL salah/rotasi | Workflow gagal keras; tidak ada tulisan ke DB (dump read-only) |
 | Backup produksi belum otomatis | Keputusan founder: environment `backup` tanpa reviewer + secret, atau PITR Supabase dashboard |
+
+## Review penutup (5 Des 2026) — verdict MERGE
+
+- DoD terbukti: task `[x]`, golden test hijau, smoke staging+produksi, evidence.
+- Deviasi dicatat: tag/penutup docs dibuat setelah deploy pada fix domain (#75
+  dicatat di REVIEW F1); batas Cloudflare pada navigasi HP = lingkungan (ACC
+  founder 5 Des), bukan blocker.
+- Bukti: `docs/evidence/` terkait + `docs/evidence/domain-app-gerailo/retest-results.json`;
+  kanonik pgTAP **Files=22, Tests=658**, Vitest **349**.
