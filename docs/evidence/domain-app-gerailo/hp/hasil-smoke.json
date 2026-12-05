@@ -1,11 +1,5 @@
 {
-  "stamp": "2026-12-05T04:23:13.555Z",
+  "stamp": "2026-12-05T05:55:48.518Z",
   "baseURL": "https://app.gerailo.com",
-  "hasil": [
-    {
-      "nama": "prep admin",
-      "lulus": true,
-      "detail": "seed sub=7b8d1d5a… status=409"
-    }
-  ]
+  "hasil": []
 }

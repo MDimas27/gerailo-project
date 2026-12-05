@@ -1,119 +1,99 @@
 {
-  "stamp": "2026-12-04T03:58:09.879Z",
+  "stamp": "2026-12-05T05:56:34.227Z",
   "shotDir": "docs/evidence/domain-app-gerailo",
-  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
-  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
-  "bundle": "index-VRQXDzTX.js",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844 + 1280x800) + sesi HP",
+  "lingkungan": "https://app.gerailo.com",
+  "bundle": "index-Bg6Bd36A.js",
   "results": [
     {
       "nama": "CEK0 bundle",
       "lulus": true,
-      "detail": "index-VRQXDzTX.js"
+      "detail": "index-Bg6Bd36A.js"
     },
     {
-      "nama": "CEK1 settings katalog",
+      "nama": "CEK1 nav mobile",
       "lulus": true,
-      "detail": "slug toko-bu-siti & tombol toggle tampil"
+      "detail": "5 tujuan tampil; Paste tengah menonjol (rounded-full)"
     },
     {
-      "nama": "CEK1b sidebar Smart Paste",
+      "nama": "CEK2 navigasi + aktif SPA",
       "lulus": true,
-      "detail": "desktop sidebar → /paste (textarea) terbuka"
+      "detail": "klik tiap tujuan → URL + active berpindah tanpa reload penuh"
     },
     {
-      "nama": "CEK2 form produk katalog",
+      "nama": "CEK3 sidebar desktop",
       "lulus": true,
-      "detail": "foto=2 tampil=true"
+      "detail": "7 entri; Laporan toggle aria-expanded; 4 anak; klik anak → /reports/pnl render"
     },
     {
-      "nama": "CEK3 buyer tampil",
+      "nama": "CEK4 gear Pengaturan",
       "lulus": true,
-      "detail": "header + produk \"Sosis So Good\" + footer"
+      "detail": "gear HeaderToko → /settings; nav tetap 5 tujuan"
     },
     {
-      "nama": "CEK3b galeri buyer",
+      "nama": "CEK5 /t/:token tanpa nav",
       "lulus": true,
-      "detail": "foto 1-2 bisa dibuka (2/N) + panah/dot"
+      "detail": "halaman publik pembeli tidak memakai shell"
     },
     {
-      "nama": "CEK5 wa.me",
+      "nama": "CEK6a auth tanpa nav",
       "lulus": true,
-      "detail": "https://wa.me/081299998888?text=Pesanan%20dari%20katalog%20W"
+      "detail": "halaman login tanpa shell"
     },
     {
-      "nama": "CEK5b event katalog_view",
+      "nama": "CEK6b onboarding tanpa nav",
       "lulus": true,
-      "detail": "no-op — VITE_POSTHOG_KEY belum diset di staging (label jujur)"
+      "detail": "halaman onboarding tanpa shell"
     },
     {
-      "nama": "CEK6a anon products",
+      "nama": "CEK7a orders/new tanpa nav",
       "lulus": true,
-      "detail": "status 401"
+      "detail": "form manual render tanpa shell"
     },
     {
-      "nama": "CEK6b anon store_profiles",
+      "nama": "CEK7b deep link laporan tanpa nav",
       "lulus": true,
-      "detail": "status 401"
+      "detail": "laporan render + header '← Beranda' utuh (deep link hidup)"
     },
     {
-      "nama": "CEK6c RPC anon",
+      "nama": "CEK8 print tanpa nav",
       "lulus": true,
-      "detail": "status 200"
+      "detail": "emulateMedia(print): nav & sidebar display none"
     },
     {
-      "nama": "CEK6d tanpa HPP/stok_min/alias",
+      "nama": "CEK9 CTA terbawah",
       "lulus": true,
-      "detail": "payload RPC bersih"
+      "detail": "elemen terakhir /settings dapat diklik — tidak tertutup nav (fallback tombol tambah rekening)"
     },
     {
-      "nama": "CEK7a API 404",
+      "nama": "CEK10 safe-area",
       "lulus": true,
-      "detail": "status 404"
+      "detail": "screenshot nav di viewport 390x844 (env() tidak terukur di Chromium desktop — bukti visual)"
     },
     {
-      "nama": "CEK7b shell 404 tanpa meta",
+      "nama": "CEK11 F2",
       "lulus": true,
-      "detail": "status 404"
+      "detail": "tombol bawah 0 (harus 0), tautan header 1 (harus 1)"
     },
     {
-      "nama": "CEK8a og:title/url",
+      "nama": "CEK12 legal/404 tanpa nav",
       "lulus": true,
-      "detail": "status 200"
+      "detail": "/privasi, /syarat, wildcard 404 bersih dari shell"
     },
     {
-      "nama": "CEK8b escape hostil",
+      "nama": "CEK13 sweep 8 halaman shell",
       "lulus": true,
-      "detail": "nama toko berbahaya ter-escape di og"
+      "detail": "8/8 render + Produk→Stok bekerja + cashflow/receivables deep link hidup"
     },
     {
-      "nama": "CEK9 katalog mati",
+      "nama": "CEK14a G7 payments",
       "lulus": true,
-      "detail": "api 404 / shell 404"
+      "detail": "awal 16 → akhir 16"
     },
     {
-      "nama": "CEK4 produk nonaktif",
+      "nama": "CEK14b marker bundle",
       "lulus": true,
-      "detail": "1 produk tampil, tanpa \"Sosis So Good\""
-    },
-    {
-      "nama": "CEK10 share/QR",
-      "lulus": true,
-      "detail": "QR otomatis tampil + instruksi + unduh + share/salin"
-    },
-    {
-      "nama": "CEK11a G7 payments",
-      "lulus": true,
-      "detail": "awal 31 → 31"
-    },
-    {
-      "nama": "CEK11b restore",
-      "lulus": true,
-      "detail": "kembali ke toko-bu-siti"
-    },
-    {
-      "nama": "CEK12 perangkat",
-      "lulus": true,
-      "detail": "desktop chromium 390x844 + sesi HP"
+      "detail": "marker nav ada di bundle live"
     }
   ]
 }

@@ -1,0 +1,39 @@
+{
+  "stamp": "2026-12-05T04:58:07.516Z",
+  "shotDir": "docs/evidence/domain-app-gerailo/hp-workersdev",
+  "perangkat": "HP via CDP 9223 (viewport 390x844)",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-Bg6Bd36A.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-Bg6Bd36A.js"
+    },
+    {
+      "nama": "CEK1 nav mobile",
+      "lulus": true,
+      "detail": "5 tujuan tampil; Paste tengah menonjol (rounded-full)"
+    },
+    {
+      "nama": "CEK2 navigasi + aktif SPA",
+      "lulus": true,
+      "detail": "klik tiap tujuan → URL + active berpindah tanpa reload penuh"
+    },
+    {
+      "nama": "CEK3 sidebar di HP",
+      "lulus": true,
+      "detail": "HP asli <768px: sidebar display:none (sesuai desain); penuh diuji mode desktop"
+    },
+    {
+      "nama": "CEK4 gear Pengaturan",
+      "lulus": true,
+      "detail": "gear HeaderToko → /settings; nav tetap 5 tujuan"
+    },
+    {
+      "nama": "CEK5 /t/:token tanpa nav",
+      "lulus": true,
+      "detail": "halaman publik pembeli tidak memakai shell"
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "urlAwal": "about:blank",
+  "trace": {
+    "status": 200,
+    "loc": "ID",
+    "warp": "off",
+    "colo": "SIN"
+  },
+  "swAwal": false,
+  "/privasi": {
+    "err": "",
+    "doc": "DOC=200"
+  },
+  "/settings": {
+    "err": "",
+    "doc": "DOC=200"
+  },
+  "/orders": {
+    "err": "",
+    "doc": "DOC=200"
+  }
+}
