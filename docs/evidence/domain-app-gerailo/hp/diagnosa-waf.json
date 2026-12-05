@@ -1,0 +1,54 @@
+[
+  {
+    "jalur": "/",
+    "err": "",
+    "doc": [
+      "200 https://app.gerailo.com/assets/index-Bg6Bd36A.js",
+      "DOC=200"
+    ],
+    "gagal": []
+  },
+  {
+    "jalur": "/privasi",
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/privasi\nCall log:\n\u001b[2m  - navigating to \"https://app.gerailo.com/privasi\", waiting until \"domcontentloaded",
+    "doc": [
+      "204 https://app.gerailo.com/cdn-cgi/rum?"
+    ],
+    "gagal": [
+      "net::ERR_FAILED https://app.gerailo.com/privasi"
+    ]
+  },
+  {
+    "jalur": "/syarat",
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/syarat\nCall log:\n\u001b[2m  - navigating to \"https://app.gerailo.com/syarat\", waiting until \"domcontentloaded\"\u001b",
+    "doc": [],
+    "gagal": [
+      "net::ERR_ABORTED https://app.gerailo.com/manifest.webmanifest",
+      "net::ERR_FAILED https://app.gerailo.com/syarat"
+    ]
+  },
+  {
+    "jalur": "/settings",
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/settings\nCall log:\n\u001b[2m  - navigating to \"https://app.gerailo.com/settings\", waiting until \"domcontentload",
+    "doc": [],
+    "gagal": [
+      "net::ERR_FAILED https://app.gerailo.com/settings"
+    ]
+  },
+  {
+    "jalur": "/toko/toko-bu-siti",
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/toko/toko-bu-siti\nCall log:\n\u001b[2m  - navigating to \"https://app.gerailo.com/toko/toko-bu-siti\", waiting unt",
+    "doc": [],
+    "gagal": [
+      "net::ERR_FAILED https://app.gerailo.com/toko/toko-bu-siti"
+    ]
+  },
+  {
+    "jalur": "/admin/billing",
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/admin/billing\nCall log:\n\u001b[2m  - navigating to \"https://app.gerailo.com/admin/billing\", waiting until \"domc",
+    "doc": [],
+    "gagal": [
+      "net::ERR_FAILED https://app.gerailo.com/admin/billing"
+    ]
+  }
+]

@@ -103,14 +103,28 @@ test("Task ④ billing: guard admin + aktivasi manual + soft", async () => {
   const seed = await rest("app_admins", "POST", [{ user_id: sub }]);
   catat("prep admin", seed.status === 201 || seed.status === 409, `seed sub=${sub.slice(0, 8)}… status=${seed.status}`);
 
-  // CEK1 — anon ditolak (route auth-only → login).
-  const anon = await browser.newContext();
-  const anonPage = await anon.newPage();
-  await anonPage.goto(`${baseURL}/admin/billing`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await anonPage.waitForTimeout(1_500);
-  const anonUrl = anonPage.url();
-  catat("CEK1 anon ditolak", !anonUrl.includes("/admin/billing"), anonUrl.replace(baseURL, ""));
-  await anon.close();
+  // CEK1 — anon ditolak. Desktop: context anon → redirect login.
+  // Mode CDP HP: Android tidak mendukung context baru → uji RPC anon via REST.
+  if (process.env.SMOKE_DESKTOP || !process.env.SMOKE_CDP_URL) {
+    const anon = await browser.newContext();
+    const anonPage = await anon.newPage();
+    await anonPage.goto(`${baseURL}/admin/billing`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await anonPage.waitForTimeout(1_500);
+    const anonUrl = anonPage.url();
+    catat("CEK1 anon ditolak", !anonUrl.includes("/admin/billing"), anonUrl.replace(baseURL, ""));
+    await anon.close();
+  } else {
+    const anonRes = await fetch(`${supabaseUrl}/rest/v1/rpc/is_app_admin`, {
+      method: "POST",
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${anonKey}`,
+        "Content-Type": "application/json",
+      },
+      body: "{}",
+    });
+    catat("CEK1 anon ditolak (RPC)", anonRes.status >= 400, `status=${anonRes.status}`);
+  }
 
   // CEK2 — admin melihat daftar pelanggan.
   await page.goto(`${baseURL}/admin/billing`, { waitUntil: "domcontentloaded", timeout: 60_000 });

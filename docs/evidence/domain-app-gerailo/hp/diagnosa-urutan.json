@@ -1,0 +1,23 @@
+{
+  "unregister": 1,
+  "/settings": {
+    "err": "",
+    "status": "DOC=200",
+    "sw": false
+  },
+  "/privasi": {
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/privasi\nCall log:\n\u001b[2m  - navigating to \"https",
+    "status": "",
+    "sw": "?"
+  },
+  "/orders": {
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/orders\nCall log:\n\u001b[2m  - navigating to \"https:",
+    "status": "",
+    "sw": "?"
+  },
+  "/toko/toko-bu-siti": {
+    "err": "page.goto: net::ERR_FAILED at https://app.gerailo.com/toko/toko-bu-siti\nCall log:\n\u001b[2m  - navigating",
+    "status": "",
+    "sw": "?"
+  }
+}

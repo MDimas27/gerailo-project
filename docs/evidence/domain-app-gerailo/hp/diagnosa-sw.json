@@ -1,0 +1,13 @@
+{
+  "swAktifAwal": true,
+  "fetchPrivasi": {
+    "status": 200,
+    "tipe": "text/html"
+  },
+  "fetchHealth": {
+    "status": 200
+  },
+  "unregister": 1,
+  "gotoPrivasiSetelahUnregister": "DOC=200",
+  "teks": "Kembali\nKebijakan Privasi\n\nBerlaku sejak 3 Desember 2026 · Terakhir diperbarui: 3 Desember 2026\n\nTentang kebijakan ini\n\n"
+}
