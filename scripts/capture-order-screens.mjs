@@ -1,3 +1,5 @@
+#!/usr/bin/env node
+/* eslint-disable no-undef */
 // Capture BEFORE/AFTER layar aliran order (UI-STITCH-1 Modul 1).
 // Staging only, business uji wajib berprefix TEST-. Pola sesi: LESSONS #40/#77/#98.4
 // (magic link implicit flow → ekstrak token → inject localStorage).
@@ -8,7 +10,7 @@
 //   node scripts/capture-order-screens.mjs --cleanup docs/evidence/ui-stitch-order/before/state.json
 import { chromium } from "@playwright/test";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 
 const BASE = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const VIEWPORTS = [
@@ -27,7 +29,6 @@ function envFile(path) {
 
 const env = envFile(".env.staging");
 const supabaseUrl = env.VITE_SUPABASE_URL;
-const anonKey = env.VITE_SUPABASE_ANON_KEY;
 const serviceRole = env.SUPABASE_SERVICE_ROLE_KEY;
 const ref = new URL(supabaseUrl).hostname.split(".")[0];
 
@@ -222,7 +223,6 @@ async function main() {
     await page.waitForTimeout(1200);
     await capture(page, out, `paste-${vp.nama}`);
 
-    const area = page.getByRole("textbox").filter({ hasText: "" }).first();
     const textarea = page.locator("textarea").first();
     if (await textarea.count()) {
       await textarea.fill(
