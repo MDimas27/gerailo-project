@@ -27,7 +27,7 @@ function envFile(path) {
   return out;
 }
 
-const env = envFile(".env.staging");
+const env = envFile(process.env.ENV_FILE ?? ".env.staging");
 const supabaseUrl = env.VITE_SUPABASE_URL;
 const serviceRole = env.SUPABASE_SERVICE_ROLE_KEY;
 const ref = new URL(supabaseUrl).hostname.split(".")[0];
@@ -176,20 +176,21 @@ async function main() {
 
   if (argv.includes("--cleanup")) {
     state = JSON.parse(readFileSync(argv[argv.indexOf("--cleanup") + 1], "utf8"));
-    for (const path of [
-      `payments?order_id=eq.${state.orderId}`,
-      `orders?id=eq.${state.orderId}`,
-      `products?business_id=eq.${state.businessId}`,
-      `customers?business_id=eq.${state.businessId}`,
-      `businesses?id=eq.${state.businessId}`,
-    ]) {
-      const r = await fetch(`${supabaseUrl}/rest/v1/${path}`, { method: "DELETE", headers: srHeaders() });
-      console.log(`cleanup ${path.split("?")[0]}: ${r.status}`);
-    }
-    if (state.userId) {
-      const r = await fetch(`${supabaseUrl}/auth/v1/admin/users/${state.userId}`, { method: "DELETE", headers: srHeaders() });
-      console.log(`cleanup auth user: ${r.status}`);
-    }
+    // Pola smoke resmi (launch-gate L6): hapus langganan; hapus auth user TEST
+    // bila memungkinkan. Jurnal TIDAK PERNAH dihapus (HARD-RULES #1) — bila
+    // business sudah punya jurnal, FK RESTRICT menahan penghapusan business/user
+    // (perlindungan by design). Catat hasilnya; business TEST berprefix tanpa PII.
+    const r1 = await fetch(`${supabaseUrl}/rest/v1/subscriptions?business_id=eq.${state.businessId}`, {
+      method: "DELETE",
+      headers: srHeaders(),
+    });
+    console.log(`cleanup subscriptions: ${r1.status}`);
+    const r2 = await fetch(`${supabaseUrl}/auth/v1/admin/users/${state.userId}`, {
+      method: "DELETE",
+      headers: srHeaders(),
+    });
+    const alasan = r2.ok ? "auth user TEST dihapus (cascade)" : `ditolak by design: ${(await r2.text()).slice(0, 160)}`;
+    console.log(`cleanup auth user: ${r2.status} — ${alasan}`);
     await browser.close();
     return;
   }

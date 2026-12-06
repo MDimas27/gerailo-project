@@ -1,0 +1,47 @@
+{
+  "email": "test-ui-stitch-mxc37sy8@test.local",
+  "userId": "75f24e22-5a7f-4228-862e-983a2e582cd3",
+  "user": {
+    "id": "75f24e22-5a7f-4228-862e-983a2e582cd3",
+    "aud": "authenticated",
+    "role": "authenticated",
+    "email": "test-ui-stitch-mxc37sy8@test.local",
+    "email_confirmed_at": "2026-12-06T17:00:25.731992Z",
+    "phone": "",
+    "confirmed_at": "2026-12-06T17:00:25.731992Z",
+    "recovery_sent_at": "2026-12-06T17:00:25.93741Z",
+    "last_sign_in_at": "2026-12-06T17:00:26.08477Z",
+    "app_metadata": {
+      "provider": "email",
+      "providers": [
+        "email"
+      ]
+    },
+    "user_metadata": {
+      "email_verified": true
+    },
+    "identities": [
+      {
+        "identity_id": "e08fa585-ccc2-4824-8c73-5918e8165534",
+        "id": "75f24e22-5a7f-4228-862e-983a2e582cd3",
+        "user_id": "75f24e22-5a7f-4228-862e-983a2e582cd3",
+        "identity_data": {
+          "email": "test-ui-stitch-mxc37sy8@test.local",
+          "email_verified": false,
+          "phone_verified": false,
+          "sub": "75f24e22-5a7f-4228-862e-983a2e582cd3"
+        },
+        "provider": "email",
+        "last_sign_in_at": "2026-12-06T17:00:25.714164Z",
+        "created_at": "2026-12-06T17:00:25.714218Z",
+        "updated_at": "2026-12-06T17:00:25.714218Z",
+        "email": "test-ui-stitch-mxc37sy8@test.local"
+      }
+    ],
+    "created_at": "2026-12-06T17:00:25.683208Z",
+    "updated_at": "2026-12-06T17:00:26.114264Z",
+    "is_anonymous": false
+  },
+  "orderId": "bef925a3-670a-49fa-b0b5-b24eac9bc86e",
+  "businessId": "ef5c44a1-bb6e-4956-afdf-357e8b2ac896"
+}

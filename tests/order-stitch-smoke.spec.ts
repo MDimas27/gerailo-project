@@ -149,6 +149,8 @@ test("UI-STITCH-1 order flow", async () => {
   catat("O2c simpan draft", true, "draft tersimpan via confirm_draft_order");
   await page.getByRole("link", { name: "Buka detail pesanan" }).click();
   await expect(page).toHaveURL(/\/orders\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+  // Tunggu konten detail siap (hindari race innerText sebelum render).
+  await expect(page.getByRole("button", { name: "Periksa & konfirmasi" })).toBeVisible({ timeout: 30_000 });
 
   // O7 — stepper detail (DRAFT → pesan alur; konfirmasi → 5 label).
   const detailTeks = await page.locator("main").innerText();

@@ -1,0 +1,4 @@
+﻿PRODUKSI:
+cleanup subscriptions: 204 cleanup auth user: 500 ΓÇö ditolak by design: {"code":"23503","message":"update or delete on table \"businesses\" violates foreign key constraint \"journal_entries_business_id_fkey\" on table \"journal_entr
+STAGING:
+cleanup subscriptions: 204 cleanup auth user: 500 ΓÇö ditolak by design: {"code":"23503","message":"update or delete on table \"businesses\" violates foreign key constraint \"journal_entries_business_id_fkey\" on table \"journal_entr
