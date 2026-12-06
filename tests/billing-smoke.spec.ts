@@ -101,7 +101,11 @@ test("Task ④ billing: guard admin + aktivasi manual + soft", async () => {
   businessId = daftar[0]?.id ?? "";
   namaUsaha = daftar[0]?.nama ?? "";
   const seed = await rest("app_admins", "POST", [{ user_id: sub }]);
-  catat("prep admin", seed.status === 201 || seed.status === 409, `seed sub=${sub.slice(0, 8)}… status=${seed.status}`);
+  let seedBody = "";
+  if (seed.status !== 201 && seed.status !== 409) {
+    seedBody = JSON.stringify(seed.data).slice(0, 140);
+  }
+  catat("prep admin", seed.status === 201 || seed.status === 409, `seed sub=${sub.slice(0, 8)}… status=${seed.status} ${seedBody}`);
 
   // CEK1 — anon ditolak. Desktop: context anon → redirect login.
   // Mode CDP HP: Android tidak mendukung context baru → uji RPC anon via REST.
