@@ -1,0 +1,26 @@
+Task ⑤–⑩ launch-gate — provenance PRODUKSI (6 Des 2026)
+=========================================================
+bundle: index-CH890bxv.js (1.097,76 kB / gzip 316,03 kB — +92 kB Sentry SDK, backlog chunk)
+ciProduksi: 47632620798 (quality + deploy-production, approval founder) @ f851ead
+migrasi: 0023_trial_start.sql applied ("Applying migration 0023_trial_start.sql...")
+workerVersionId: 26bb0888-05fd-4131-bdc5-2a370aa5f891
+rollback: c6e3e417-b05b-4444-871d-168c36486f56 (domain-app-gerailo-production-v1)
+catatan Worker: perubahan app web + migrasi 0023; wrangler versi baru (pola #77).
+integrasi (dibukti di bundle produksi):
+  - PostHog key + host (fetch murni, TANPA SDK posthog-js)
+  - Sentry DSN (@sentry/react ACC; init no-op bila DSN kosong; tanpa PII/tracing)
+  - literal workers.dev tersisa di bundle (tidak dipakai runtime — same-origin)
+smoke produksi:
+  - launch-gate 12/12 PASSED 19,3 dtk (landing, consent gate HTML5, magic-link
+    token inject, onboarding TEST-…, kartu TRIAL, pdpr, restore, fallback docs)
+  - regresi: katalog 22/22 18,4 · billing 5/5 13,0 · beranda 5/5 3,4 · legal 5/5 9,0
+    · G1 18/18 21,2
+  Bukti: docs/evidence/launch-gate/produksi/ (retest-results.json + hasil-smoke.json)
+tag: launch-gate-production-v1 -> f851ead
+kanonik: pgTAP Files=23, Tests=678 (CI 47630788967) · Vitest 358 (=355 target
+  ACC +3 unit sentry; dicatat REVIEW)
+stop condition: (a) VITE_SENTRY_DSN TERSAMBUNG — ④ tuntas; (b) teks hukum Track B
+  belum final — DoD #8 partial (halaman+consent live; bentuk hukum menyusul);
+  (c) DoD #5 tuntas (landing+trial live) — launch tidak mundur.
+terbuka: CEK iOS fisik + CEK10 founder-manual (checklist terkirim, sebelum tag);
+  UptimeRobot (founder); UptimeRobot = DoD #10 status page.

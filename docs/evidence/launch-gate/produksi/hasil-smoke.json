@@ -1,0 +1,31 @@
+{
+  "stamp": "2026-12-06T09:46:07.961Z",
+  "baseURL": "https://app.gerailo.com",
+  "hasil": [
+    {
+      "nama": "prep admin",
+      "lulus": true,
+      "detail": "seed sub=7b8d1d5a… status=409 "
+    },
+    {
+      "nama": "CEK1 anon ditolak",
+      "lulus": true,
+      "detail": "/auth/login"
+    },
+    {
+      "nama": "CEK2 admin daftar",
+      "lulus": true,
+      "detail": "usaha tampil: Dapur Bu Siti Smoke"
+    },
+    {
+      "nama": "CEK3 aktivasi+soft",
+      "lulus": true,
+      "detail": "status Trial tampil di Pengaturan"
+    },
+    {
+      "nama": "CEK4 restore",
+      "lulus": true,
+      "detail": "status kembali Belum aktif"
+    }
+  ]
+}

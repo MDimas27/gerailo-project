@@ -1,0 +1,37 @@
+{
+  "stamp": "061000",
+  "shotDir": "docs/evidence/launch-gate/produksi",
+  "device": "e8c955c3 (HP uji; smoke via desktop CDP-ready)",
+  "bundle": "index-CH890bxv.js",
+  "workerVersionId": "26bb0888-05fd-4131-bdc5-2a370aa5f891",
+  "baseURL": "https://app.gerailo.com",
+  "pemetaan_cek_dod": {
+    "L1-L2 landing": "DoD #5 (landing publik minimal)",
+    "L3a-L3b consent gate": "DoD #8 (privasi/syarat/consent saat registrasi)",
+    "L3c-L4 trial otomatis": "DoD #5 (trial 14 hari; RPC trial_start 0023)",
+    "L5 pdpr+subscriptions": "DoD #8 + #5",
+    "L6 restore + fallback billing": "DoD #6 (fallback manual terdokumentasi)"
+  },
+  "results": [
+    { "nama": "CEK0 produksi live", "lulus": true, "detail": "bundle index-CH890bxv.js; /mulai 200; health ok; migrasi 0023 applied (log CI 47632620798)" },
+    { "nama": "CEK bundle integrasi", "lulus": true, "detail": "posthog key + sentry DSN di bundle; literal workers.dev tersisa (tidak dipakai runtime, same-origin)" },
+    { "nama": "L1 landing 3 blok + footer legal", "lulus": true, "detail": "/mulai 200; hero+3 kartu+kejujuran; footer /privasi+/syarat" },
+    { "nama": "L2 CTA ke /auth/register", "lulus": true, "detail": "perilaku login existing tak berubah; checkbox consent + tautan tampil" },
+    { "nama": "L3a tanpa consent ditolak", "lulus": true, "detail": "validasi HTML5 native (checkbox required) memblokir kirim" },
+    { "nama": "L3b dengan consent", "lulus": true, "detail": "OTP 6 digit dikirim (email TEST-)" },
+    { "nama": "L3c auth user terbentuk", "lulus": true, "detail": "admin API service-role: user TEST- ada" },
+    { "nama": "L4 magic-link token + inject sesi + onboarding TEST-", "lulus": true, "detail": "implicit flow token diinjeksi; Langkah1(consent onboarding)→2(produk)→Identitas lewati→3" },
+    { "nama": "L4 kartu Langganan TRIAL", "lulus": true, "detail": "RPC trial_start (0023) → TRIAL s.d. +14; UI cabang TRIAL" },
+    { "nama": "L5a pdpr_consent_at terisi", "lulus": true, "detail": "businesses.pdpr_consent_at not null (service-role, nilai difilter)" },
+    { "nama": "L5b subscriptions TRIAL", "lulus": true, "detail": "status=TRIAL, berakhir > now (service-role)" },
+    { "nama": "L6 restore user TEST-", "lulus": true, "detail": "subscriptions dihapus; auth user TEST dihapus (cascade)" },
+    { "nama": "L6 fallback billing docs", "lulus": true, "detail": "docs/RUNBOOK-PILOT.md B2 (transfer manual + aktivasi admin)" },
+    { "nama": "Regresi katalog prod", "lulus": true, "detail": "22/22 PASSED 18,4 dtk" },
+    { "nama": "Regresi billing prod", "lulus": true, "detail": "5/5 PASSED 13,0 dtk" },
+    { "nama": "Regresi beranda prod", "lulus": true, "detail": "5/5 PASSED 3,4 dtk" },
+    { "nama": "Regresi legal prod", "lulus": true, "detail": "5/5 PASSED 9,0 dtk" },
+    { "nama": "Regresi G1 prod", "lulus": true, "detail": "18/18 PASSED 21,2 dtk" },
+    { "nama": "CEK iOS fisik", "lulus": false, "detail": "Menunggu founder manual (checklist docs/evidence/launch-gate/ios-cek10.md) — bukan blocker tag; dicatat gate pra-pilot" },
+    { "nama": "CEK10 akun baru", "lulus": false, "detail": "Menunggu founder manual (checklist B/C10-1..8) — bukan blocker tag; dicatat gate pra-pilot" }
+  ]
+}
