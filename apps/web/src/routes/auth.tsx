@@ -103,14 +103,17 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
       return;
     }
 
-    // Consent PDP (Task ③): timestamp saja ke auth user_metadata — best effort
-    // (kegagalan jangan menghalangi login; DoD #8 terpenuhi di UI + gate kirim).
+    // Consent PDP (Task ③): kolom sudah ter-grant update (0003:17); timestamp saja.
     try {
-      await supabase.auth.updateUser({
-        data: { pdpr_consent_at: timestampSekarang() },
-      });
+      await supabase
+        .from("businesses")
+        .update({ pdpr_consent_at: timestampSekarang() })
+        .in(
+          "id",
+          (await supabase.from("businesses").select("id")).data?.map((b) => b.id) ?? [],
+        );
     } catch {
-      // abaikan: best effort
+      // best effort — jangan halangi login
     }
 
     navigate("/", { replace: true });

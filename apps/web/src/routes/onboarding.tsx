@@ -7,6 +7,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 
 import { useBusinesses } from "@/hooks/use-businesses";
 import { supabase } from "@/lib/supabase";
+import { timestampSekarang } from "@/lib/consent-pdp.js";
 
 const fieldClass =
   "min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
@@ -47,7 +48,24 @@ export function OnboardingPage() {
 
       return data;
     },
-    onSuccess: async () => {
+    onSuccess: async (data) => {
+      // Consent PDP (Task ③): kolom sudah ter-grant update (0003:17); timestamp saja.
+      try {
+        await supabase
+          .from("businesses")
+          .update({ pdpr_consent_at: timestampSekarang() })
+          .eq("id", data);
+      } catch {
+        // best effort — jangan halangi onboarding
+      }
+
+      // Trial 14 hari otomatis (Task ⑤ wiring; RPC 0023 tanpa parameter).
+      try {
+        await supabase.rpc("trial_start");
+      } catch {
+        // SUDAH_PUNYA_LANGGANAN dibiarkan (idempoten untuk re-onboarding).
+      }
+
       await queryClient.invalidateQueries({ queryKey: ["businesses"] });
       await queryClient.invalidateQueries({ queryKey: ["products"] });
       setStep(2);
