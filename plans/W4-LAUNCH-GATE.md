@@ -8,6 +8,23 @@
 
 ## 0. Keputusan ACC yang mengikat (6 Des)
 
+> **Syarat pengikat tambahan (ACC founder 6 Des, catat di API-CONTRACTS + AGENTS):**
+> 1. **Kontrak RPC**: `trial_start()` **TANPA parameter** — business selalu dari
+>    `auth.uid()` (IDOR tertutup by construction); bila butuh parameter → berhenti,
+>    minta ACC ulang. (pgTAP #3/#9/#18/#19 membuktikannya.)
+> 2. **Task ⑪ iOS + CEK10 founder-manual** wajib sebelum tag (script/langkah dikirim
+>    dulu; hasil pass/fail ke evidence + tabel gate pra-pilot; tanpa kode baru).
+> 3. **PostHog** hanya "set key + deploy + verifikasi event" bila kode pengirim
+>    event (fetch murni) sudah ada; bila perlu kode/SDK baru → berhenti, ACC terpisah.
+> 4. **Kartu Langganan**: bila UI belum mengenal TRIAL, tambah cabang tampilan
+>    (bukan enum baru); smoke L4 = bukti.
+> Catatan disetujui: CTA langsung `/auth/register` + `/daftar` alias publik
+> (deviasi kecil §0.2, perilaku user identik); L3 Mailpit bila email tak tertangkap
+> → assert alternatif (auth user terbentuk/sesi aktif) + catat metode; root `/`
+> anonim tidak diubah cycle ini (backlog: `/` anonim → `/mulai`, minta ACC nanti);
+> label "9 task" dirapikan menjadi 10 baris + ⑪; saat teks hukum difinalkan (Track
+> B), `/privasi` wajib menyebut analitik penggunaan (PostHog) pada halaman publik.
+
 1. **Scope = tepat 7 butir** ①–⑦; potongan post-launch disetujui: catat uang
    keluar (G8), layar Keuangan tunggal (G6), M9 Fase 2 `order_leads`, gateway
    otomatis, laporan formal. **Poles UI = cycle berikutnya.**
@@ -71,6 +88,7 @@ event nyata, docs sinkron.
 | ⑧ | Sentry: install `@sentry/react` (ACC), init `VITE_SENTRY_DSN` **no-op kosong**, tanpa PII; health `200` tetap | `apps/web/src/lib/sentry-init.ts(+test)`, `main.tsx`, `package.json` | [ ] |
 | ⑨ | CI staging → ACC promosi → produksi → smoke produksi → **tag `launch-gate-production-v1` SEBELUM docs** (#75) | — | [ ] |
 | ⑩ | Bukti: `docs/evidence/launch-gate/` + pemetaan CEK↔DoD + tabel 13 DoD + AGENTS/LESSONS/ROADMAP + laporan | — | [ ] |
+| ⑪ | **iOS + CEK10 validasi founder-manual** (syarat baru 6 Des): agent kirim script/langkah CEK **sebelum tag ⑨**; founder jalankan di iPhone; hasil pass/fail masuk evidence + tabel gate pra-pilot. Fail fungsional berat = tunda tag + triage; fail kosmetik = catat, tag jalan. **Tidak ada kode baru** untuk butir ini | `docs/evidence/launch-gate/ios-cek10.md` | [ ] |
 
 ## 3. Golden test matrix (DIBEKUKAN)
 
