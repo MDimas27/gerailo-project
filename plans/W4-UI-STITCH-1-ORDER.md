@@ -177,7 +177,10 @@ sebelum poles layar; O2/O3/O4/G1 regressi wajib tetap HIJAU di bundle lama.
 
 ## 9. Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **6 Des — pairing commit test+implementasi**: task 2+3 (dan analog 4+5, 6+7)
+  digabung dalam satu commit per pasangan agar `main` tetap hijau (HARD-RULES:
+  suite hijau = syarat commit). Bukti RED tetap direkam sebagai artefak
+  `docs/evidence/ui-stitch-order/red-*.txt` sebelum implementasi.
 
 ## 10. BACKLOG (temuan sesi ini di luar scope — TIDAK dikerjakan di cycle ini)
 
