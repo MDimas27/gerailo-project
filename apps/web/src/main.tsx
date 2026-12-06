@@ -5,6 +5,7 @@ import { Navigate, Outlet, RouterProvider, createBrowserRouter } from "react-rou
 
 import { AdminParserPage } from "./routes/admin-parser.js";
 import { AdminBillingPage } from "./routes/admin-billing.js";
+import { MulaiPage } from "./routes/mulai.js";
 import { CustomerDetailPage } from "./routes/customers-detail.js";
 import { CustomersPage } from "./routes/customers.js";
 import { AuthPage } from "./routes/auth.js";
@@ -87,6 +88,12 @@ const router = createBrowserRouter([
   { path: "/auth/login", element: <AuthPage mode="login" /> },
   { path: "/auth/register", element: <AuthPage mode="register" /> },
   { path: "/auth/callback", element: <AuthCallbackPage /> },
+  {
+    // Landing minimal (Task ④; statis, publik, tanpa query) + alias /daftar.
+    path: "/mulai",
+    element: <MulaiPage />,
+  },
+  { path: "/daftar", element: <Navigate to="/auth/register" replace /> },
   {
     // M8: halaman pembeli publik ber-token — TANPA RequireAuth (rules/00 §13).
     path: "/t/:token",
