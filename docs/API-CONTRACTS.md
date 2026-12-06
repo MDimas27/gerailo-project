@@ -76,6 +76,15 @@ hanya diizinkan untuk `service_role` di Worker; tabel `payment_intents`,
 `payment_events`, `payment_event_verifications`, dan `payment_event_outcomes`
 ditutup dari akses langsung (termasuk `service_role`).
 
+### Billing — langganan (migrasi 0022 + 0023; ACC founder 4–6 Des 2026)
+
+| RPC | Menjamin | Menggantikan |
+|---|---|---|
+| `is_app_admin()` | True hanya bila pemanggil ada di `app_admins` (SECURITY DEFINER, pin `search_path`); `app_admins` REVOKE dari klien | guard UI/API billing |
+| `admin_aktifkan_langganan(p_business_id, p_status 'TRIAL'\|'AKTIF', p_durasi_hari 1–366, p_catatan?)` | Guard admin `42501`; durasi `22023`; business `P0002`; perpanjang = `greatest(berakhir, now())+durasi` (satu baris aktif — partial unique 0022); `dibuat_oleh` = admin | aktivasi manual kohort (soft, tanpa blokir) |
+| `admin_daftar_pelanggan()` | Guard admin; daftar usaha + langganan aktif (tanpa PII owner) | daftar pelanggan `/admin/billing` |
+| `trial_start()` — **TANPA parameter** (syarat pengikat ACC 6 Des) | Business **selalu** dari `auth.uid()` (IDOR tertutup by construction); hanya bila business **belum punya baris `subscriptions` apa pun**; insert STARTER/**TRIAL** 14 hari server-side (`now()`), `dibuat_oleh`=pemanggil; exception: `AUTH_DIBUTUHKAN 42501`, `BISNIS_TIDAK_ADA P0002`, `SUDAH_PUNYA_LANGGANAN P0002`; SECURITY DEFINER pin `search_path`; grant `authenticated`; **tidak menyentuh jurnal/core posting**; TRIAL→PAID = Track B (RPC 0022 utuh) | trial otomatis onboarding (DoD #5) |
+
 ## C. Akses tabel langsung dari browser (supabase-js, RLS)
 
 - READ: products, product_variants, product_aliases, customers, orders, order_items,

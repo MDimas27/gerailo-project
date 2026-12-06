@@ -844,6 +844,24 @@ isOneToOne: false
 "ship_order":
 { Args: { "p_biaya_kurir"?: number,"p_kurir_nama"?: string,"p_nomor_resi"?: string,"p_order_id": string }; Returns: undefined
                            },
+"trial_start":
+{ Args: Record<PropertyKey, never>; Returns: {
+              "berakhir": string,
+"business_id": string,
+"catatan": string | null,
+"created_at": string,
+"dibuat_oleh": string | null,
+"id": string,
+"mulai": string,
+"paket": string,
+"status": string
+            }
+                          SetofOptions: {
+        from: "*"
+        to: "subscriptions"
+        isOneToOne: true
+        isSetofReturn: false
+      } },
 "update_customer":
 { Args: { "p_alamat"?: string,"p_catatan"?: string,"p_customer_id": string,"p_nama": string,"p_telepon": string }; Returns: undefined
                            },

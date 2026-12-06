@@ -32,11 +32,16 @@
 | journal_lines | Baris debit-kredit (immutable) | id, entry_id → journal_entries, business_id, account_id, tanggal, debit BIGINT, kredit BIGINT |
 | expenses | Beban operasional manual | id, business_id, akun beban, jumlah BIGINT, tanggal |
 | ai_usage_logs | Log ekstraksi Smart Paste | id, business_id, sumber (PARSER/AI), skor, token, model?, simpan_teks (consent), teks_asli (NULL tanpa consent), dikoreksi, created_at |
-| subscriptions | Paket & masa berlaku | id, business_id, plan, status, periode, ref_pembayaran |
+| subscriptions | Paket & masa berlaku | id, business_id, paket ('STARTER'), status (TRIAL/AKTIF/SELESAI/DIBATALKAN; partial-unique: satu baris aktif per usaha), mulai, berakhir, catatan, dibuat_oleh → auth.users |
+| app_admins | Admin platform (guard RPC billing) | user_id → auth.users (PK), created_at; REVOKE dari klien — hanya RPC SECURITY DEFINER yang membaca |
 | app_settings | Pengaturan usaha | kuota_ai_terpakai, kuota_ai_periode (reset bulanan lazy), preferensi export, retensi log |
 | v_rekap_harian | View ringkasan harian minimal (M7) | turunan `journal_lines` per business_id+tanggal: pendapatan, HPP, laba kotor, kas masuk, piutang, UMP, beban; `security_invoker = on` |
 
 ## Relasi & aturan integritas
+
+> **Aturan permanen (ACC founder 6 Des): MIGRASI = SSoT.** `DATA-MODEL.md`
+> disinkronkan di akhir setiap cycle yang menyentuh DB (bukan sebaliknya;
+> LESSONS #98). `subscriptions` diatur migrasi `0022` + `0023` (`trial_start`).
 
 - `orders.status` enum: `DRAFT, DIKONFIRMASI, DP_DITERIMA, SIAP_DIKIRIM, DIKIRIM,
   SELESAI, BATAL` — SIAP_DIKIRIM opsional (M8): `mark_ready`, TANPA jurnal/stok.
