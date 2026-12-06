@@ -48,6 +48,20 @@
 - [ ] Rollback terdokumentasi: Worker produksi baseline `9b12c8f4…` (Slice B);
       DB forward-only; tag terakhir `katalog-production-v1` → `927bcf0`.
 
+## B2. Pembayaran STARTER — fallback manual (DoD #6; slice launch)
+
+> Jalur resmi saat launch: **transfer manual** ke rekening/QRIS milik Gerailo
+> (bukan QRIS seller — itu untuk pembeli). Gateway otomatis (ADR-6) pasca-launch.
+> Fitur TIDAK diblokir saat trial habis (soft).
+
+1. Admin & seller pilot sepakati paket STARTER (trial 14 hari → AKTIF).
+2. Seller transfer → kirim bukti (screenshot) ke kanal WA admin.
+3. Admin buka `https://app.gerailo.com/admin/billing` → cari usaha seller →
+   status **AKTIF** + durasi (30/90/365) + catatan (tanggal transfer) → **Aktifkan /
+   perpanjang**.
+4. Status seller berubah di `/settings` (kartu Langganan) — soft, tanpa blokir.
+5. Arsipkan bukti di catatan admin (bukan di evidence repo).
+
 ## C. Runbook hari-H
 
 1. Seller baru: ikuti bagian A sebelum membagikan link ke pembeli.
