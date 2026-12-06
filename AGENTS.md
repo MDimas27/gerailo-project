@@ -21,6 +21,21 @@
    run, evidence `docs/evidence/<m>/`, update status AGENTS + LESSONS.
 
 - Slash command: `/ecc-prep`, `/ecc-plan`, `/ecc-review`, `/ecc-laporan` (`.opencode/command/`).
+- **Ruling cycle UI-STITCH (ACC founder 6 Des 2026, mengikat):**
+  1. **MCP Stitch = backlog** — poles memakai aset lokal `design/stitch/*/code.html` +
+     `screen.png` (SSoT VISUAL); instalasi MCP hanya bila butuh generate desain baru
+     (mis. pasca-launch G6/G8); token Stitch disimpan founder, tidak lewat chat.
+  2. **GAP vs FITUR-BARU**: elemen desain yang fungsinya sudah dispec-kan blueprint
+     tapi belum tuntas di implementasi = **GAP** (bug kebutuhan) → boleh UI+backend,
+     ikut triage A/B/C; A = fix cycle berjalan (RED-first). Fungsi yang TIDAK ada di
+     blueprint = **FITUR-BARU** → freeze → backlog C. Ragu kategori = tanya di PREP.
+  3. **Aturan backlog**: temuan TIDAK dikerjakan di cycle penemunya; A = cycle
+     berjalan; B/C = catat ROADMAP/backlog + triage mingguan; naik B→A = ACC. Pilot
+     17 Des tidak menunggu poles; yang belum selesai 16 Des = B.
+  4. **Logo/splash/favicon/icon**: ACC prinsip sebagai asset swap presentasi (butuh
+     pilot: icon homescreen); penempatan & detail di-ACC saat PLAN; tanpa ubah
+     `vite.config.ts`. Urutan modul poles: order → katalog+pelacakan → beranda →
+     produk_stok → pengaturan; cycle = 1 modul ECC penuh.
 - **Konvensi tanggal (ACC founder 3 Des 2026):** semua tanggal dalam rencana = batas
   maksimal (ceiling), bukan tanggal mulai — selesai lebih awal selalu diutamakan.
   Gerbang ECC (RED-first, smoke, evidence, tag-before-docs #75, ACC) tetap wajib;
