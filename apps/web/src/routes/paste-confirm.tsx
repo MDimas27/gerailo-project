@@ -131,6 +131,14 @@ function pesanRpc(pesan: string): string {
     return "Periksa lagi produk dan jumlah item.";
   }
 
+  if (pesan.includes("DP_MELEBIHI_TOTAL")) {
+    return "DP tidak boleh melebihi total pesanan.";
+  }
+
+  if (pesan.includes("DP_TIDAK_VALID")) {
+    return "Nominal DP tidak valid.";
+  }
+
   return "Gagal menyimpan pesanan. Coba lagi sebentar.";
 }
 
@@ -230,6 +238,11 @@ export function PasteConfirmPage() {
 
     if (form.metode_bayar.length === 0) {
       setError("Pilih minimal satu metode bayar.");
+      return;
+    }
+
+    if (dp > total) {
+      setError("DP tidak boleh melebihi total pesanan.");
       return;
     }
 
@@ -546,6 +559,11 @@ export function PasteConfirmPage() {
           <span>Sisa tagihan</span>
           <span className="tabular-nums">{formatRupiah(sisa)}</span>
         </div>
+        {dp > total ? (
+          <p className="text-xs font-semibold text-danger">
+            DP melebihi total — kurangi nominal DP dulu.
+          </p>
+        ) : null}
       </Card>
 
       <div className="flex flex-col gap-2">

@@ -1,0 +1,34 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Pesanan tersimpan')
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Pesanan tersimpan') with timeout 60000ms
+      - waiting for getByText('Pesanan tersimpan')
+
+
+      138 |
+      139 |   await page.getByRole("button", { name: /Konfirmasi & simpan pesanan/ }).click();
+    > 140 |   await expect(page.getByText("Pesanan tersimpan")).toBeVisible({ timeout: 60_000 });
+          |                                                     ^
+      141 |   catat("O2c simpan draft", true, "draft tersimpan via confirm_draft_order");
+      142 |   await page.getByRole("link", { name: "Buka detail pesanan" }).click();
+      143 |   await expect(page).toHaveURL(/\/orders\/[0-9a-f-]{36}$/, { timeout: 30_000 });
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:140:53
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ

@@ -136,6 +136,14 @@ test("UI-STITCH-1 order flow", async () => {
   const sesudah = await page.locator("main").innerText();
   catat("O3 stepper qty", sebelum !== sesudah, "teks ringkasan berubah setelah +");
 
+  // O3b — edge negatif: DP > total ditolak dengan pesan spesifik (bukan generik).
+  await page.getByLabel("DP yang disebut pembeli").fill("50000");
+  await page.getByRole("button", { name: /Konfirmasi & simpan pesanan/ }).click();
+  await expect(page.getByText("DP tidak boleh melebihi total pesanan.")).toBeVisible({ timeout: 15_000 });
+  catat("O3b guard DP berlebih", true, "pesan spesifik tampil, tanpa panggil RPC tersimpan");
+
+  // Kembalikan DP wajar lalu simpan.
+  await page.getByLabel("DP yang disebut pembeli").fill("10000");
   await page.getByRole("button", { name: /Konfirmasi & simpan pesanan/ }).click();
   await expect(page.getByText("Pesanan tersimpan")).toBeVisible({ timeout: 60_000 });
   catat("O2c simpan draft", true, "draft tersimpan via confirm_draft_order");
