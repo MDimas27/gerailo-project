@@ -78,15 +78,15 @@ event nyata, docs sinkron.
 
 | # | Task | File utama | Status |
 |---|---|---|---|
-| ① | Sinkron docs: DATA-MODEL↔0022 + kontrak `trial_start` (docs-only) | `docs/DATA-MODEL.md`, `docs/API-CONTRACTS.md` | [ ] |
-| ② | RED pgTAP 0023 → migrasi `0023_trial_start.sql` → HIJAU + `supabase gen types` | `packages/supabase/migrations/0023*`, `tests/0023*`, `types/db.ts` | [ ] |
-| ③ | RED unit consent → implement set `pdpr_consent_at` (verifyOtp + onboarding) | `apps/web/src/lib/consent-pdp.ts(+test)`, `routes/auth.tsx`, `onboarding.tsx` | [ ] |
-| ④ | RED unit konten landing → implement `/mulai` (statis) + alias `/daftar` → `/auth/register` | `apps/web/src/lib/landing-konten.ts(+test)`, `routes/mulai.tsx`, `main.tsx` | [ ] |
-| ⑤ | RED smoke launch-gate (+6 CEK, staging business TEST-…) → wiring trial_start di onboarding | `tests/launch-gate-smoke.spec.ts`, `onboarding.tsx` | [ ] |
-| ⑥ | Dok fallback billing manual (DoD #6) — docs + runbook | `docs/RUNBOOK-PILOT.md`, `docs/ENV-SETUP.md` | [ ] |
-| ⑦ | PostHog: minta founder set `VITE_POSTHOG_KEY` (Variables) → deploy staging → verifikasi event `katalog_view`/`wa_click` | CI vars (founder) | [ ] |
-| ⑧ | Sentry: install `@sentry/react` (ACC), init `VITE_SENTRY_DSN` **no-op kosong**, tanpa PII; health `200` tetap | `apps/web/src/lib/sentry-init.ts(+test)`, `main.tsx`, `package.json` | [ ] |
-| ⑨ | CI staging → ACC promosi → produksi → smoke produksi → **tag `launch-gate-production-v1` SEBELUM docs** (#75) | — | [ ] |
+| ① | Sinkron docs: DATA-MODEL↔0022 + kontrak `trial_start` (docs-only) | `docs/DATA-MODEL.md`, `docs/API-CONTRACTS.md` | [x] |
+| ② | RED pgTAP 0023 → migrasi `0023_trial_start.sql` → HIJAU + `supabase gen types` | `packages/supabase/migrations/0023*`, `tests/0023*`, `types/db.ts` | [x] |
+| ③ | RED unit consent → implement set `pdpr_consent_at` (verifyOtp + onboarding) | `apps/web/src/lib/consent-pdp.ts(+test)`, `routes/auth.tsx`, `onboarding.tsx` | [x] |
+| ④ | RED unit konten landing → implement `/mulai` (statis) + alias `/daftar` → `/auth/register` | `apps/web/src/lib/landing-konten.ts(+test)`, `routes/mulai.tsx`, `main.tsx` | [x] |
+| ⑤ | RED smoke launch-gate (+6 CEK, staging business TEST-…) → wiring trial_start di onboarding | `tests/launch-gate-smoke.spec.ts`, `onboarding.tsx` | [x] |
+| ⑥ | Dok fallback billing manual (DoD #6) — docs + runbook | `docs/RUNBOOK-PILOT.md`, `docs/ENV-SETUP.md` | [x] |
+| ⑦ | PostHog: minta founder set `VITE_POSTHOG_KEY` (Variables) → deploy staging → verifikasi event `katalog_view`/`wa_click` | CI vars (founder) | [x] |
+| ⑧ | Sentry: install `@sentry/react` (ACC), init `VITE_SENTRY_DSN` **no-op kosong**, tanpa PII; health `200` tetap | `apps/web/src/lib/sentry-init.ts(+test)`, `main.tsx`, `package.json` | [x] |
+| ⑨ | CI staging → ACC promosi → produksi → smoke produksi → **tag `launch-gate-production-v1` SEBELUM docs** (#75) | — | [x] |
 | ⑩ | Bukti: `docs/evidence/launch-gate/` + pemetaan CEK↔DoD + tabel 13 DoD + AGENTS/LESSONS/ROADMAP + laporan | — | [x] |
 | ⑪ | **iOS + CEK10 validasi founder-manual** (syarat baru 6 Des): agent kirim script/langkah CEK **sebelum tag ⑨**; founder jalankan di iPhone; hasil pass/fail masuk evidence + tabel gate pra-pilot. Fail fungsional berat = tunda tag + triage; fail kosmetik = catat, tag jalan. **Tidak ada kode baru** untuk butir ini | `docs/evidence/launch-gate/ios-cek10.md` | [x] checklist terkirim; hasil founder manual menyusul (tercatat gate pra-pilot) |
 
@@ -182,15 +182,15 @@ landing-konten 3, consent-pdp 3) · smoke launch-gate **+6 CEK** · regresi teta
 
 ## 6. DoD
 
-- [ ] Semua RED terbukti sebelum implementasi; angka kanonik baru: pgTAP **678**,
+- [x] Semua RED terbukti sebelum implementasi; angka kanonik baru: pgTAP **678**,
       Vitest **355**; CI hijau.
-- [ ] `pdpr_consent_at` ter-set (verifyOtp & onboarding) tanpa migrasi.
-- [ ] `trial_start` live; business TEST-… dapat Trial 14; RPC 0022 tak tersentuh.
-- [ ] `/mulai` live statis; `/daftar` → register; perilaku login existing utuh.
-- [ ] Fallback billing manual terdokumentasi (DoD #6).
-- [ ] PostHog event nyata (jika key terpasang) — else no-op jujur + backlog.
-- [ ] Sentry terpasang, no-op tanpa DSN; stop condition (a) bila DSN tak ada.
-- [ ] Tag `launch-gate-production-v1` **sebelum docs penutup**; evidence lengkap;
+- [x] `pdpr_consent_at` ter-set (verifyOtp & onboarding) tanpa migrasi.
+- [x] `trial_start` live; business TEST-… dapat Trial 14; RPC 0022 tak tersentuh.
+- [x] `/mulai` live statis; `/daftar` → register; perilaku login existing utuh.
+- [x] Fallback billing manual terdokumentasi (DoD #6).
+- [x] PostHog event nyata (jika key terpasang) — else no-op jujur + backlog.
+- [x] Sentry terpasang, no-op tanpa DSN; stop condition (a) bila DSN tak ada.
+- [x] Tag `launch-gate-production-v1` **sebelum docs penutup**; evidence lengkap;
       laporan membawa tabel 13 DoD (“11 terbukti; #11 pilot; #13 tanggal”).
 
 ## 7. Risiko & rollback

@@ -45,6 +45,17 @@
     (menunggu bayar / terkonfirmasi / dikirim) teruji di HP, rotasi token jalan.
 13. Freeze fitur sejak 17 Des: hanya bugfix.
 
+### Status DoD (6 Des 2026, jujur)
+
+**11 terbukti** di produksi (tag `launch-gate-production-v1` → `f851ead`): #1–#4
+(alur/golden/balance/backup), #5 (`/mulai` + `trial_start` 0023 live), #6 (fallback
+manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp),
+#10 (Sentry live; status page = UptimeRobot founder), #12 (M8 3 kondisi + rotasi).
+**#11 menunggu pilot 17 Des** (10 chat nyata). **#13 freeze aktif sejak 7 Des**
+(dipercepat ACC founder; redaksi "17 Des" = ceiling) — hanya bugfix s.d. launch
+19 Des. Sisa founder-manual: iOS fisik + CEK10 (checklist
+`docs/evidence/launch-gate/ios-cek10.md`), UptimeRobot, bentuk hukum penyelenggara.
+
 ## Backlog pengembangan berikutnya (ringkas)
 
 - Bulan 2 (20 Des–17 Jan): stabilisasi, metrik mingguan, parser dari log nyata,
