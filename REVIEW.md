@@ -11,6 +11,37 @@
 
 ## Status
 
+**Sesi 6–7 Des (cycle UI-STITCH-1 · Modul 1 aliran order) — verdict: MERGE.**
+Poles presentasi 3 layar Stitch (`smart_paste_whatsapp`, `kelola_pesanan`,
+`detail_order_pembayaran`) → 4 route existing (`paste`, `paste-confirm`, `orders`,
+`orders-detail`); produksi **`ui-stitch-order-production-v1` → `4c166b0`** (CI
+`47672211390`, bundle `index-i4rKqzIH.js`, Worker `299f2e3d-6d55-44b6-a90c-746fd0d1248d`,
+rollback `26bb0888-…`; migrasi "up to date" — nol DB). Kanonik: pgTAP **678**,
+Vitest **358 → 372** (+14 unit RED-first: uang-ringkas 6, order-stitch-mapping 5,
+qty-stepper 3). Smoke `order-stitch-smoke` **15/15 staging 15,9 dtk + 15/15
+produksi 16,7 dtk**; BEFORE/AFTER 10 PNG × desktop+HP di
+`docs/evidence/ui-stitch-order/`. Temuan/review sesi: F1 **bug nyata** DP > total
+menghasilkan pesan generik → fix pesan `DP_MELEBIHI_TOTAL` + guard submit + CEK
+negatif O3b (RED probe = run smoke gagal tersimpan, `red-dp-melebihi-total.txt`);
+F2 **recurrence LESSONS #84** (PowerShell `Set-Content -Encoding utf8` menulis BOM
++ mojibake pada plan → di-restore `git checkout` + edit tool; terdeteksi oleh
+pemeriksaan BOM/mojibake sendiri sebelum commit); F3 race smoke produksi O7a
+(innerText sebelum render) → tunggu tombol NBE; F4 **v_stock_balance = view
+existing M5** (bukan view baru; SELECT-only; dipakai `use-stock.ts`; RLS owner
+teruji suite pgTAP 678 — bukti: `docs/MODULES/M5-STOCK.md` + migrasi 0002
+`create view public.v_stock_balance` + 0 DDL cycle ini); F5 **klarifikasi §9**:
+sticky yang ditolak = **bottom NAV ala Stitch** (LESSONS #88 — AppShell G1 tetap);
+sticky CTA per layar **tidak diadopsi** karena bertabrakan `pb-24` bottom-nav —
+aksi utama tetap Next Best Action (O6 menguji CTA "Order baru"; O10 menguji aksi
+Tagih WA/Cetak nota); F6 **smoke 10 → 15 assert** (additif; O1–O10 beku utuh):
+O2c pemisahan assert simpan, O3b edge negatif DP, O7a DRAFT tanpa stepper
+(matrix #11), O7c viewport HP (bukti DoD HP), O6 CTA Order baru — pemetaan di
+`docs/evidence/ui-stitch-order/retest-results.json`; F7 pairing commit
+test+implementasi + RED proof terarsip = disetujui ACC; F8 cleanup: subscriptions
+TEST dihapus (204), auth user/business TEST **ditahan FK `journal_entries`
+RESTRICT by design** (HARD-RULES #1 — jurnal tidak pernah dihapus; tanpa PII),
+tercatat `cleanup.txt`.
+
 **Sesi 3–6 Des (window ①–④ + domain + launch-gate) — verdict: MERGE (2 tahap).**
 Semua item window tuntas produksi: legal PDP (`legal-pdp-production-v1` →
 `e3f19cc`), G2 Beranda (`g2-beranda-production-v1` → `556cccc`), backup harian

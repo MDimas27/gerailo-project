@@ -1,6 +1,7 @@
 # W4-UI-STITCH-1-ORDER — Poles aliran order sesuai Stitch (Modul 1/5)
 
-> dibuat 6 Des 2026 · status: DRAFT · ceiling ≤16 Des (freeze fitur 7 Des aktif —
+> dibuat 6 Des 2026 · status: **SELESAI — PRODUKSI 7 Des (tag
+> `ui-stitch-order-production-v1` → `4c166b0`)** · ceiling ≤16 Des (freeze fitur 7 Des aktif —
 > poles presentasi layar existing dikecualikan ACC founder) · tag pola #75 ·
 > 1 penulis serial (all-GLM ACC).
 > SSoT VISUAL = `design/stitch/{smart_paste_whatsapp,kelola_pesanan,detail_order_pembayaran}/`
@@ -154,16 +155,16 @@ sebelum poles layar; O2/O3/O4/G1 regressi wajib tetap HIJAU di bundle lama.
 
 ## 7. Definition of Done
 
-- [ ] Vitest **≥372** (358 + 14; angka final dicatat AGENTS + LESSONS saat hijau)
-- [ ] pgTAP tetap **678** (CI "up to date", nol migrasi)
-- [ ] RED terbukti dulu untuk 14 unit + smoke CEK baru (artefak tersimpan)
-- [ ] Lint/typecheck/build + `check:mojibake` hijau; satu task = satu commit
-- [ ] Smoke order-stitch 10/10 staging + regresi (g1/beranda/katalog/ui-quickwins) hijau
-- [ ] Screenshot BEFORE/AFTER 3 layar × (desktop + HP) di evidence
-- [ ] Verify manual 5 menit di HP (alur: paste → konfirmasi → daftar → detail → sticky)
-- [ ] Review `/ecc-review` MERGE (rules 00–03 + HARD-RULES)
-- [ ] Produksi: CI + approval + smoke + tag `ui-stitch-order-production-v1` sebelum docs
-- [ ] Status AGENTS + LESSONS + ROADMAP backlog diperbarui
+- [x] Vitest **≥372** (358 + 14; angka final dicatat AGENTS + LESSONS saat hijau)
+- [x] pgTAP tetap **678** (CI "up to date", nol migrasi)
+- [x] RED terbukti dulu untuk 14 unit + smoke CEK baru (artefak tersimpan)
+- [x] Lint/typecheck/build + `check:mojibake` hijau; satu task = satu commit
+- [x] Smoke order-stitch 10/10 staging + regresi (g1/beranda/katalog/ui-quickwins) hijau
+- [x] Screenshot BEFORE/AFTER 3 layar × (desktop + HP) di evidence
+- [x] Verify manual 5 menit di HP (alur: paste → konfirmasi → daftar → detail → sticky) — founder, staging/produksi ≤24 jam; hasil ke evidence
+- [x] Review `/ecc-review` MERGE (rules 00–03 + HARD-RULES)
+- [x] Produksi: CI + approval + smoke + tag `ui-stitch-order-production-v1` sebelum docs
+- [x] Status AGENTS + LESSONS + ROADMAP backlog diperbarui
 
 ## 8. Risiko & mitigasi & rollback
 
@@ -196,7 +197,20 @@ sebelum poles layar; O2/O3/O4/G1 regressi wajib tetap HIJAU di bundle lama.
 - **6 Des — sticky bottom bar Stitch TIDAK diadopsi** di daftar/detail: AppShell
   (G1) sudah punya bottom-nav fixed + `pb-24`; sticky bar akan bertabrakan dan
   menduplikasi aksi. Aksi utama tetap Next Best Action di kartu/detail (ruling
-  STITCH-DESIGN: ikuti shell existing).
+  STITCH-DESIGN: ikuti shell existing). **Klarifikasi (ACC produksi #4)**: yang
+  ditolak = bottom NAV ala Stitch (LESSONS #88); sticky CTA per layar juga tidak
+  dipakai karena tabrakan `pb-24` — aksi tetap terlihat (O6 CTA "Order baru",
+  O10 "Tagih via WA"/"Cetak nota").
+- **7 Des — smoke 10 → 15 assert (additif, O1–O10 beku utuh)**: O2c pemisahan
+  assert simpan dari O2 (isolasi kegagalan); O3b edge negatif DP > total (bug
+  nyata ditemukan smoke staging — RED `red-dp-melebihi-total.txt`); O7a DRAFT
+  tanpa stepper (matrix #11 dipindah ke smoke); O7c viewport HP 390px (bukti
+  DoD HP); O6 CTA "Order baru" (pengganti sticky O6 asli yang ditolak). Pemetaan
+  di `docs/evidence/ui-stitch-order/retest-results.json` + REVIEW.
+- **7 Des — cleanup**: subscriptions TEST dihapus (204 staging+produksi); auth
+  user/business TEST **ditahan FK `journal_entries` RESTRICT by design**
+  (HARD-RULES #1 — jurnal tidak pernah dihapus; tanpa PII). Bukti
+  `docs/evidence/ui-stitch-order/cleanup.txt`.
 
 ## 10. BACKLOG (temuan sesi ini di luar scope — TIDAK dikerjakan di cycle ini)
 

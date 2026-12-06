@@ -27,6 +27,7 @@
   - **Task ③ backup selesai 3 Des**: workflow `.github/workflows/backup.yml` harian 02:00 WIB staging+produksi (environment `backup`, tanpa reviewer) + restore test staging PASSED (run `47057393793`; integritas jurnal 0 selisih); produksi dump `47058378898`. Sentry menunggu ACC SDK/DSN. Lihat `plans/W4-BACKUP-SENTRY.md`.
   - **Task ④ billing produksi 4 Des**: slice launch aktivasi manual — migrasi `0022` (`app_admins`+`subscriptions`+3 RPC guard), `/admin/billing`, kartu Langganan di Pengaturan, soft tanpa blokir; pgTAP **658**, Vitest **346**; smoke produksi billing 5/5 19,8 dtk + regresi hijau; tag `billing-production-v1` → `e090617`. Gateway ditunda (ADR-6). Lihat `plans/W4-BILLING.md`.
   - **Sesi launch-gate selesai produksi 6 Des** (tag `launch-gate-production-v1` → `f851ead`): landing minimal `/mulai`+`/daftar` (DoD #5), consent PDP registrasi (DoD #8), `trial_start` 0023 (DoD #5), Sentry live (DoD #10; status page = UptimeRobot founder), fallback billing manual (DoD #6), PostHog event live, DATA-MODEL sinkron (**MIGRASI=SSoT**); pgTAP **678**, Vitest **358**; smoke produksi 12/12 + regresi 5 suite. Lihat `plans/W4-LAUNCH-GATE.md`.
+  - **Cycle UI-STITCH-1 Modul 1 (aliran order) produksi 7 Des** (tag `ui-stitch-order-production-v1` → `4c166b0`): poles 3 layar Stitch → 4 route (`paste`, `paste-confirm`, `orders`, `orders-detail`); 14 unit RED-first → Vitest **372**; smoke order-stitch 15/15 staging+produksi; bundle `index-i4rKqzIH.js`, Worker `299f2e3d-…`. Lihat `plans/W4-UI-STITCH-1-ORDER.md`. Urutan modul poles berikutnya (ACC): **katalog+pelacakan → beranda → produk_stok → pengaturan**; micro-slice aset brand (logo/splash/icon) setelah Modul 1 sebelum Modul 2.
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
 
@@ -58,6 +59,17 @@ manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp)
 
 ## Backlog pengembangan berikutnya (ringkas)
 
+- **Backlog C cycle UI-STITCH-1 (desain SSoT tersimpan)**: layar "Pesanan Sukses &
+  Delivered" (timer auto-selesai 24 jam, POD geotagged, komplain, voucher); layar
+  "Konfirmasi Selesai & Update Keuangan" (target omzet, minta ulasan; kartu dampak
+  kas/piutang kandidat G6); "Pustaka Template WhatsApp" (template kustom/voucher/
+  mitra; template per-status sudah ada di `wa-update.ts`); "Rating & Ulasan"
+  (tanpa sumber data). `payments.dibuat_oleh` untuk "Divalidasi oleh" (gabung
+  Track B enforcement 0022). Printer termal struk 80 mm.
+- **Backlog B**: `orders-new` jomplang check pasca poles (putusan founder dari
+  before/after); badge notif bell (butuh sumber data notifikasi).
+- **Micro-slice aset brand**: logo/splash/favicon/icon PWA (ACC prinsip; butuh
+  pilot: icon homescreen) — PLAN kecil + ACC placement, tanpa `vite.config.ts`.
 - Bulan 2 (20 Des–17 Jan): stabilisasi, metrik mingguan, parser dari log nyata,
   neraca + wizard saldo awal + CaLK, multi-user, billing langganan penuh (BUSINESS),
   M9 Fase 2 (form pemesanan dari katalog → order_leads), validasi praktisi akuntansi.
