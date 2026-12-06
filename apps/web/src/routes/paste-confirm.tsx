@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, Navigate } from "react-router";
-import { Plus, Trash2 } from "lucide-react";
+import { ImageIcon, Minus, Plus, Trash2 } from "lucide-react";
 
 import { formatRupiah, moneyMultiply, moneySubtract, parseRupiah } from "@gerailo/shared";
 
@@ -18,6 +18,8 @@ import {
   type DraftSmartPaste,
 } from "@/hooks/use-smart-paste";
 import type { FieldSource, MetodeBayar } from "@/lib/api";
+import { urlGambarPublik } from "@/lib/katalog-media";
+import { naikQty, turunQty } from "@/lib/qty-stepper";
 import { supabase } from "@/lib/supabase";
 
 const METODE_BAYAR_OPSI: Array<{ label: string; value: MetodeBayar }> = [
@@ -149,6 +151,35 @@ export function PasteConfirmPage() {
   const hargaProduk = (productId: string): string =>
     products.data?.find((product) => product.id === productId)?.harga_jual ?? "0";
 
+  const produkFoto = (productId: string): string | null => {
+    const produk = products.data?.find((product) => product.id === productId);
+    const path = produk?.foto_paths?.[0];
+
+    return path ? urlGambarPublik(path) : null;
+  };
+
+  const produkNama = (productId: string): string =>
+    products.data?.find((product) => product.id === productId)?.nama ?? "";
+
+  /** Banner verifikasi ala Stitch — hitung dari draft, TANPA persentase karangan. */
+  const verifikasi = (() => {
+    const bidang = [
+      draft.extraction.pelanggan.nama,
+      draft.extraction.pelanggan.telepon,
+      draft.extraction.pelanggan.alamat,
+      draft.extraction.metode_bayar,
+    ];
+    const bidangCocok = bidang.filter((satu) => satu.source !== "kosong").length;
+    const itemCocok = form.items.filter((item) => item.product_id).length;
+
+    return {
+      cocok: bidangCocok + itemCocok,
+      perlu: bidang.length - bidangCocok + (form.items.length - itemCocok),
+      itemCocok,
+      itemTotal: form.items.length,
+    };
+  })();
+
   const subtotal = form.items.reduce(
     (jumlah, item) =>
       jumlah + moneyMultiply(hargaProduk(item.product_id), qtyAman(item.qty)),
@@ -248,13 +279,19 @@ export function PasteConfirmPage() {
           <h1 className="text-2xl font-semibold text-ink">Pesanan tersimpan</h1>
           <p className="text-sm text-muted">
             Draft pesanan <span className="font-semibold text-ink">{orderId}</span>{" "}
-            berhasil dibuat. Lanjutkan ke alur pesanan setelah modul M4 tersedia.
+            berhasil dibuat. Periksa lalu konfirmasi di halaman pesanan.
           </p>
           <Link
             className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white"
-            to="/"
+            to={`/orders/${orderId}`}
           >
-            Kembali ke beranda
+            Buka detail pesanan
+          </Link>
+          <Link
+            className="inline-flex min-h-11 items-center justify-center rounded-control border border-border px-4 text-sm font-semibold text-ink hover:bg-background"
+            to="/orders"
+          >
+            Ke daftar pesanan
           </Link>
         </Card>
       </main>
@@ -272,6 +309,17 @@ export function PasteConfirmPage() {
           Koreksi data yang belum tepat. Harga tetap diambil dari katalog.
         </p>
       </div>
+
+      <Card className="flex flex-col gap-1 border-primary/30 bg-primary-soft/40">
+        <p className="text-sm font-semibold text-ink">
+          {verifikasi.cocok} informasi cocok otomatis, {verifikasi.perlu} butir
+          perlu diperiksa.
+        </p>
+        <p className="text-xs text-muted">
+          Item terpetakan {verifikasi.itemCocok}/{verifikasi.itemTotal} — total
+          dihitung server saat disimpan.
+        </p>
+      </Card>
 
       <Card className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-ink">Data pembeli</h2>
@@ -355,49 +403,87 @@ export function PasteConfirmPage() {
               className="flex flex-col gap-2 rounded-control border border-border p-3"
               key={`${item.product_id || "baru"}-${indeks}`}
             >
-              <label className="flex flex-col gap-1 text-xs text-muted">
-                Produk
-                <select
-                  className="min-h-11 rounded-control border border-border bg-surface px-3 text-sm text-ink"
-                  value={item.product_id}
-                  onChange={(event) => ubahItem(indeks, { product_id: event.target.value })}
-                >
-                  <option value="">Pilih produk</option>
-                  {(products.data ?? []).map((product) => (
-                    <option key={product.id} value={product.id}>
-                      {product.nama} · {formatRupiah(product.harga_jual)}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <div className="flex items-end gap-2">
-                <label className="flex flex-1 flex-col gap-1 text-xs text-muted">
-                  Jumlah
+              <div className="flex items-start gap-3">
+                {produkFoto(item.product_id) ? (
+                  <img
+                    alt={produkNama(item.product_id) || "Foto produk"}
+                    className="size-14 shrink-0 rounded-control border border-border object-cover"
+                    src={produkFoto(item.product_id) ?? ""}
+                  />
+                ) : (
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-control border border-border bg-background text-muted">
+                    <ImageIcon aria-hidden="true" className="size-5" />
+                  </span>
+                )}
+                <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted">
+                  Produk
+                  <select
+                    className="min-h-11 rounded-control border border-border bg-surface px-3 text-sm text-ink"
+                    value={item.product_id}
+                    onChange={(event) => ubahItem(indeks, { product_id: event.target.value })}
+                  >
+                    <option value="">Pilih produk</option>
+                    {(products.data ?? []).map((product) => (
+                      <option key={product.id} value={product.id}>
+                        {product.nama} · {formatRupiah(product.harga_jual)}
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-xs text-muted">
+                    Harga {formatRupiah(hargaProduk(item.product_id))} / item
+                  </span>
+                </label>
+              </div>
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2">
+                  <Button
+                    aria-label={`Kurangi jumlah item ${indeks + 1}`}
+                    size="icon"
+                    type="button"
+                    variant="secondary"
+                    onClick={() => ubahItem(indeks, { qty: turunQty(item.qty) })}
+                  >
+                    <Minus aria-hidden="true" className="size-4" />
+                  </Button>
                   <Input
-                    min={1}
-                    type="number"
+                    aria-label={`Jumlah item ${indeks + 1}`}
+                    className="w-16 text-center"
+                    inputMode="numeric"
                     value={item.qty}
                     onChange={(event) => ubahItem(indeks, { qty: event.target.value })}
                   />
-                </label>
-                <Button
-                  aria-label={`Hapus item ${indeks + 1}`}
-                  size="icon"
-                  type="button"
-                  variant="secondary"
-                  onClick={() =>
-                    ubah(
-                      "items",
-                      form.items.filter((_, posisi) => posisi !== indeks),
-                    )
-                  }
-                >
-                  <Trash2 aria-hidden="true" className="size-4" />
-                </Button>
+                  <Button
+                    aria-label={`Tambah jumlah item ${indeks + 1}`}
+                    size="icon"
+                    type="button"
+                    variant="secondary"
+                    onClick={() => ubahItem(indeks, { qty: naikQty(item.qty) })}
+                  >
+                    <Plus aria-hidden="true" className="size-4" />
+                  </Button>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-sm font-semibold tabular-nums text-ink">
+                    {formatRupiah(
+                      moneyMultiply(hargaProduk(item.product_id), qtyAman(item.qty)),
+                    )}
+                  </span>
+                  <Button
+                    aria-label={`Hapus item ${indeks + 1}`}
+                    size="icon"
+                    type="button"
+                    variant="secondary"
+                    onClick={() =>
+                      ubah(
+                        "items",
+                        form.items.filter((_, posisi) => posisi !== indeks),
+                      )
+                    }
+                  >
+                    <Trash2 aria-hidden="true" className="size-4" />
+                  </Button>
+                </div>
               </div>
-              <p className="text-xs text-muted">
-                Harga: {formatRupiah(hargaProduk(item.product_id))} / item
-              </p>
             </div>
           ))
         )}
@@ -405,9 +491,15 @@ export function PasteConfirmPage() {
 
       <Card className="flex flex-col gap-3">
         <h2 className="text-base font-semibold text-ink">Ringkasan</h2>
-        <div className="flex flex-col gap-1">
-          <Label htmlFor="ongkir">Ongkos kirim</Label>
+        <div className="flex flex-col gap-1 rounded-control bg-warning/10 p-3">
+          <p className="text-sm font-semibold text-warning">
+            Butuh konfirmasi ongkos kirim
+          </p>
+          <p className="text-xs text-muted">
+            Ongkir dari chat sering belum final — pastikan nominalnya.
+          </p>
           <Input
+            aria-label="Ongkos kirim"
             id="ongkir"
             inputMode="numeric"
             value={form.ongkir}
@@ -440,25 +532,37 @@ export function PasteConfirmPage() {
           <span>Ongkos kirim</span>
           <span className="tabular-nums">{formatRupiah(ongkir)}</span>
         </div>
-        <div className="flex justify-between text-base font-semibold text-ink">
+        <div className="flex justify-between border-t border-border pt-2 text-base font-semibold text-ink">
           <span>Total</span>
           <span className="tabular-nums">{formatRupiah(total)}</span>
         </div>
-        <div className="flex justify-between text-sm font-medium text-warning">
+        {dp > 0n ? (
+          <div className="flex justify-between text-sm font-medium text-success">
+            <span>DP diterima</span>
+            <span className="tabular-nums">− {formatRupiah(dp)}</span>
+          </div>
+        ) : null}
+        <div className="flex justify-between rounded-control bg-warning/10 p-2 text-sm font-semibold text-warning">
           <span>Sisa tagihan</span>
           <span className="tabular-nums">{formatRupiah(sisa)}</span>
         </div>
       </Card>
 
-      {error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {error}
-        </p>
-      ) : null}
-
-      <Button disabled={busy} type="button" onClick={() => void konfirmasi()}>
-        {busy ? "Menyimpan..." : "Konfirmasi & simpan pesanan"}
-      </Button>
+      <div className="flex flex-col gap-2">
+        {error ? (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {error}
+          </p>
+        ) : null}
+        <Button
+          className="w-full"
+          disabled={busy}
+          type="button"
+          onClick={() => void konfirmasi()}
+        >
+          {busy ? "Menyimpan..." : "Konfirmasi & simpan pesanan"}
+        </Button>
+      </div>
     </main>
   );
 }

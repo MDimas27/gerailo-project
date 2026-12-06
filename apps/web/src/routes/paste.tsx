@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { WandSparkles } from "lucide-react";
+import { Eraser, WandSparkles } from "lucide-react";
 import { useLocation, useNavigate } from "react-router";
 
 import { formatRupiah } from "@gerailo/shared";
@@ -34,6 +34,26 @@ function Penanda({ source }: { source: FieldSource }) {
   const penanda = penandaSumber(source);
 
   return <Badge variant={penanda.variant}>{penanda.label}</Badge>;
+}
+
+/**
+ * Ringkasan verifikasi untuk banner ala Stitch — HITUNG dari data extraction
+ * (tanpa persentase karangan; aturan parser: tidak mengarang).
+ */
+function ringkasVerifikasi(extraction: HasilEkstraksi["extraction"]) {
+  const bidang = [
+    extraction.pelanggan.nama,
+    extraction.pelanggan.telepon,
+    extraction.pelanggan.alamat,
+    extraction.metode_bayar,
+  ];
+  const bidangCocok = bidang.filter((satu) => satu.source !== "kosong").length;
+  const itemCocok = extraction.items.filter((item) => item.product_id).length;
+  const cocok = bidangCocok + itemCocok;
+  const perlu =
+    bidang.length - bidangCocok + (extraction.items.length - itemCocok);
+
+  return { cocok, perlu };
 }
 
 function BarisNilai({
@@ -174,16 +194,36 @@ export function PastePage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-ink">Smart Paste</h1>
+        <div className="flex items-center gap-2">
+          <span className="flex size-9 items-center justify-center rounded-control bg-primary-soft text-primary">
+            <WandSparkles aria-hidden="true" className="size-5" />
+          </span>
+          <h1 className="text-2xl font-semibold text-ink">Smart Paste</h1>
+        </div>
         <p className="text-sm text-muted">
-          Tempel chat WhatsApp, lalu periksa hasilnya sebelum disimpan.
+          Tempel chat WhatsApp, lalu periksa hasilnya sebelum disimpan. Pola
+          dibaca dulu — bantuan AI hanya bila perlu.
         </p>
       </div>
 
       <Card className="flex flex-col gap-3">
-        <label className="text-sm font-semibold text-ink" htmlFor="teks-pesanan">
-          Teks pesanan WhatsApp
-        </label>
+        <div className="flex items-center justify-between gap-2">
+          <label className="text-sm font-semibold text-ink" htmlFor="teks-pesanan">
+            Teks pesanan WhatsApp
+          </label>
+          <button
+            className="inline-flex items-center gap-1 text-xs font-semibold text-muted hover:text-danger"
+            type="button"
+            onClick={() => {
+              setTeks("");
+              setHasil(null);
+              setPesan(null);
+            }}
+          >
+            <Eraser aria-hidden="true" className="size-3.5" />
+            Bersihkan
+          </button>
+        </div>
         <Textarea
           className="min-h-36"
           id="teks-pesanan"
@@ -194,6 +234,9 @@ export function PastePage() {
             setPesan(null);
           }}
         />
+        <p className="text-right text-[11px] tabular-nums text-muted">
+          {teks.length} karakter
+        </p>
         <Button
           className="w-full"
           disabled={smartPaste.isPending}
@@ -212,13 +255,17 @@ export function PastePage() {
 
       {extraction ? (
         <>
-          <Card className="flex flex-col gap-2">
+          <Card className="flex flex-col gap-2 border-primary/30 bg-primary-soft/40">
             <div className="flex items-center justify-between gap-2">
               <h2 className="text-base font-semibold text-ink">Hasil deteksi</h2>
               <Badge variant={akurasi}>
                 Akurasi {extraction.confidence.toLowerCase()}
               </Badge>
             </div>
+            <p className="text-sm text-ink">
+              {ringkasVerifikasi(extraction).cocok} informasi cocok otomatis,{" "}
+              {ringkasVerifikasi(extraction).perlu} butir perlu diperiksa.
+            </p>
             <p className="text-xs text-muted">
               {extraction.sumber === "AI" ? "Dibantu AI" : "Dibaca otomatis"} ·
               Total sementara {formatRupiah(extraction.total)}
