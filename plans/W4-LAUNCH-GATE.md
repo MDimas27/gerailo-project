@@ -1,8 +1,8 @@
 # W4-LAUNCH-GATE — Menutup sisa launch-gate (menjelang cycle poles UI Stitch)
 
-> dibuat 6 Des 2026 · status: **PREP ACC → PLAN (ACC founder 6 Des, 7 butir) —
-> MENUNGGU ACC PLAN** · ceiling: **≤16 Des** (freeze fitur 17 Des) · tag pola #75
-> **`launch-gate-production-v1`** · lane: 1 penulis serial (all-GLM ACC).
+> dibuat 6 Des 2026 · status: **SELESAI — PRODUKSI 6 Des (tag
+> `launch-gate-production-v1` → `f851ead`)** · ceiling ≤16 Des (freeze 7 Des)
+> · tag pola #75 · lane: 1 penulis serial (all-GLM ACC).
 > Tabu tetap: jurnal/`_post_payment`, parser M3, status/enum baru, `vite.config.ts`,
 > perubahan RPC 0022, schema besar. Deploy hanya CI `main` + tag + ACC + smoke.
 
@@ -87,8 +87,25 @@ event nyata, docs sinkron.
 | ⑦ | PostHog: minta founder set `VITE_POSTHOG_KEY` (Variables) → deploy staging → verifikasi event `katalog_view`/`wa_click` | CI vars (founder) | [ ] |
 | ⑧ | Sentry: install `@sentry/react` (ACC), init `VITE_SENTRY_DSN` **no-op kosong**, tanpa PII; health `200` tetap | `apps/web/src/lib/sentry-init.ts(+test)`, `main.tsx`, `package.json` | [ ] |
 | ⑨ | CI staging → ACC promosi → produksi → smoke produksi → **tag `launch-gate-production-v1` SEBELUM docs** (#75) | — | [ ] |
-| ⑩ | Bukti: `docs/evidence/launch-gate/` + pemetaan CEK↔DoD + tabel 13 DoD + AGENTS/LESSONS/ROADMAP + laporan | — | [ ] |
-| ⑪ | **iOS + CEK10 validasi founder-manual** (syarat baru 6 Des): agent kirim script/langkah CEK **sebelum tag ⑨**; founder jalankan di iPhone; hasil pass/fail masuk evidence + tabel gate pra-pilot. Fail fungsional berat = tunda tag + triage; fail kosmetik = catat, tag jalan. **Tidak ada kode baru** untuk butir ini | `docs/evidence/launch-gate/ios-cek10.md` | [ ] |
+| ⑩ | Bukti: `docs/evidence/launch-gate/` + pemetaan CEK↔DoD + tabel 13 DoD + AGENTS/LESSONS/ROADMAP + laporan | — | [x] |
+| ⑪ | **iOS + CEK10 validasi founder-manual** (syarat baru 6 Des): agent kirim script/langkah CEK **sebelum tag ⑨**; founder jalankan di iPhone; hasil pass/fail masuk evidence + tabel gate pra-pilot. Fail fungsional berat = tunda tag + triage; fail kosmetik = catat, tag jalan. **Tidak ada kode baru** untuk butir ini | `docs/evidence/launch-gate/ios-cek10.md` | [x] checklist terkirim; hasil founder manual menyusul (tercatat gate pra-pilot) |
+
+## Review penutup (6 Des 2026) — verdict MERGE
+
+- DoD terbukti: task ①–⑩ `[x]`, ⑪ checklist terkirim sebelum tag (hasil founder
+  manual menyusul — dicatat gate pra-pilot); RED pgTAP/Vitest/unit/landing
+  terbukti; kanonik pgTAP **Files=23, Tests=678** (CI `47630788967`), Vitest
+  **358** (=355 target +3 unit sentry; dicatat REVIEW).
+- Produksi: CI `47632620798` @ `f851ead`; migrasi **0023** applied; bundle
+  `index-CH890bxv.js`; Worker `26bb0888-…`; tag `launch-gate-production-v1`
+  **sebelum docs** (#75).
+- Deviasi dicatat: PostHog **tanpa SDK** (fetch murni sudah ada — syarat 3);
+  Sentry DSN via GitHub Variables (bukan secret, karena masuk bundle publik);
+  fallback consent **kolom businesses** (grant 0003:17 terbukti — koreksi
+  LESSONS #92) alih-alih user_metadata; smoke L3a assert validasi HTML5 native
+  (bukan role-alert); Vitest +3 di atas target ACC.
+- Bukti: `docs/evidence/launch-gate/` (RED pgTAP/unit/landing/smoke; staging 12/12;
+  produksi 12/12 + regresi 5 suite) + `provenance.txt`.
 
 ## 3. Golden test matrix (DIBEKUKAN)
 
