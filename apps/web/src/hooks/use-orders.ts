@@ -19,6 +19,11 @@ export type OrderItem = {
   qty: number;
   harga_satuan: bigint;
   subtotal: bigint;
+  /** Task 11 UI-STITCH-1: kolom dari join order_items→products (SELECT-only). */
+  nama_produk: string | null;
+  foto_paths: string[];
+  /** Saldo stok dari view v_stock_balance (SELECT-only, ACC founder 6 Des). */
+  saldo_stok: bigint | null;
 };
 
 export type OrderPayment = {
@@ -40,6 +45,8 @@ export type OrderRecord = {
   customer_id: string;
   nama_pelanggan: string;
   telepon_pelanggan: string;
+  /** Task 11 UI-STITCH-1: dari kolom customers.alamat (tabel sudah di-query). */
+  alamat_pelanggan: string | null;
   ongkir: bigint;
   dp: bigint;
   kurir_nama: string | null;
@@ -74,6 +81,7 @@ type RawCustomer = {
   id: string;
   nama: string;
   telepon: string;
+  alamat?: string | null;
 };
 
 type RawItem = {
@@ -82,6 +90,12 @@ type RawItem = {
   product_id: string;
   qty: number;
   harga_satuan: string | number;
+  products?: { nama?: string | null; foto_paths?: string[] | null } | null;
+};
+
+type RawSaldo = {
+  product_id: string;
+  saldo: string | number;
 };
 
 type RawPayment = {
@@ -117,8 +131,12 @@ function assemble(
   items: RawItem[],
   payments: RawPayment[],
   laporan: RawLaporan[] = [],
+  saldo: RawSaldo[] = [],
 ): OrderRecord[] {
   const customerMap = new Map(customers.map((customer) => [customer.id, customer]));
+  const saldoMap = new Map(
+    saldo.map((baris) => [baris.product_id, parseRupiah(baris.saldo)]),
+  );
 
   return orders.map((order) => {
     const orderItems = items
@@ -131,6 +149,9 @@ function assemble(
           qty: item.qty,
           harga_satuan,
           subtotal: harga_satuan * BigInt(item.qty),
+          nama_produk: item.products?.nama ?? null,
+          foto_paths: item.products?.foto_paths ?? [],
+          saldo_stok: saldoMap.get(item.product_id) ?? null,
         };
       });
     const orderPayments = payments
@@ -165,6 +186,7 @@ function assemble(
       customer_id: order.customer_id,
       nama_pelanggan: customer?.nama ?? "Pelanggan",
       telepon_pelanggan: customer?.telepon ?? "-",
+      alamat_pelanggan: customer?.alamat ?? null,
       ongkir,
       dp: parseRupiah(order.dp),
       kurir_nama: order.kurir_nama,
@@ -238,27 +260,39 @@ export function useOrders(
         orderQuery = orderQuery.eq("id", orderId);
       }
 
-      const [ordersResult, customersResult, itemsResult, paymentsResult, laporanResult] =
-        await Promise.all([
-          orderQuery,
-          supabase
-            .from("customers")
-            .select("id,nama,telepon")
-            .eq("business_id", businessId),
-          supabase
-            .from("order_items")
-            .select("id,order_id,product_id,qty,harga_satuan")
-            .eq("business_id", businessId),
-          supabase
-            .from("payments")
-            .select("id,order_id,jenis,jumlah,kanal,bukti_path,created_at")
-            .eq("business_id", businessId),
-          supabase
-            .from("payment_reports")
-            .select("id,order_id,jumlah,catatan,tanggal,status")
-            .eq("business_id", businessId)
-            .order("created_at", { ascending: false }),
-        ]);
+      const [
+        ordersResult,
+        customersResult,
+        itemsResult,
+        paymentsResult,
+        laporanResult,
+        saldoResult,
+      ] = await Promise.all([
+        orderQuery,
+        supabase
+          .from("customers")
+          .select("id,nama,telepon,alamat")
+          .eq("business_id", businessId),
+        supabase
+          .from("order_items")
+          .select("id,order_id,product_id,qty,harga_satuan,products(nama,foto_paths)")
+          .eq("business_id", businessId),
+        supabase
+          .from("payments")
+          .select("id,order_id,jenis,jumlah,kanal,bukti_path,created_at")
+          .eq("business_id", businessId),
+        supabase
+          .from("payment_reports")
+          .select("id,order_id,jumlah,catatan,tanggal,status")
+          .eq("business_id", businessId)
+          .order("created_at", { ascending: false }),
+        // Task 11 UI-STITCH-1: saldo stok seller-side (view existing M5,
+        // SELECT-only, ACC founder 6 Des — untuk "Sisa stok" di detail order).
+        supabase
+          .from("v_stock_balance")
+          .select("product_id,saldo")
+          .eq("business_id", businessId),
+      ]);
 
       if (ordersResult.error) {
         throw ordersResult.error;
@@ -275,6 +309,9 @@ export function useOrders(
       if (laporanResult.error) {
         throw laporanResult.error;
       }
+      if (saldoResult.error) {
+        throw saldoResult.error;
+      }
 
       return assemble(
         (ordersResult.data ?? []) as unknown as RawOrder[],
@@ -282,6 +319,7 @@ export function useOrders(
         (itemsResult.data ?? []) as unknown as RawItem[],
         (paymentsResult.data ?? []) as unknown as RawPayment[],
         (laporanResult.data ?? []) as unknown as RawLaporan[],
+        (saldoResult.data ?? []) as unknown as RawSaldo[],
       );
     },
   });
