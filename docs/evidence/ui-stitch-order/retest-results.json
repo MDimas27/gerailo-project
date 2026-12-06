@@ -7,6 +7,17 @@
     "ciStaging": "47670768828",
     "commit": "b3b0dc2"
   },
+  "produksi": {
+    "baseURL": "https://gerailo-production.mdimas-jobs.workers.dev",
+    "bundle": "index-i4rKqzIH.js",
+    "workerVersionId": "299f2e3d-6d55-44b6-a90c-746fd0d1248d",
+    "ciProduksi": "47672211390",
+    "commit": "4c166b0",
+    "tag": "ui-stitch-order-production-v1",
+    "migrasi": "up to date (nol DB)",
+    "smoke": "15/15 PASSED 16,7 dtk",
+    "catatan": "5 PNG di after/ (orders, orders-detail, paste-konfirmasi) ditimpa screenshot smoke produksi — bukti UI live produksi; sisa = capture staging"
+  },
   "smoke": {
     "suite": "tests/order-stitch-smoke.spec.ts",
     "hasil": "1 passed (15.9s)",
