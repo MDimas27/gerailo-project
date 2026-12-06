@@ -34,6 +34,8 @@ import { AppShell } from "./components/app-shell.js";
 import { PembaruanAplikasi } from "./components/pembaruan-aplikasi.js";
 import { AuthProvider, RequireAuth } from "./lib/auth.js";
 import { mulaiPemantauPembaruan } from "./lib/pwa-update.js";
+import { initSentry } from "./lib/sentry-init.js";
+import * as Sentry from "@sentry/react";
 import "./index.css";
 
 const queryClient = new QueryClient();
@@ -120,6 +122,17 @@ const rootElement = document.getElementById("root");
 if (!rootElement) {
   throw new Error("Elemen #root tidak ditemukan");
 }
+
+// Sentry (Task ⑧): no-op bila VITE_SENTRY_DSN kosong — tanpa PII, tanpa tracing.
+initSentry(
+  import.meta.env.VITE_SENTRY_DSN,
+  (dsn) =>
+    void Sentry.init({
+      dsn,
+      environment: import.meta.env.MODE,
+      tracesSampleRate: 0,
+    }),
+);
 
 createRoot(rootElement).render(
   <StrictMode>
