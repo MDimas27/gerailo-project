@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-12-06T08:59:21.756Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "L1 landing",
+      "lulus": true,
+      "detail": "mulai=200, blok+footer tampil"
+    },
+    {
+      "nama": "L2 CTA ke register",
+      "lulus": true,
+      "detail": "checkbox consent + tautan legal tampil"
+    }
+  ]
+}

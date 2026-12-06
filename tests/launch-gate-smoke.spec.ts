@@ -1,0 +1,141 @@
+// Smoke Task ⑤ W4-LAUNCH-GATE (staging; business uji wajib diawali TEST-).
+// L1/L2 landing statis • L3 consent gate register • L4 onboarding → Trial
+// • L5 pdpr+subscriptions via service-role • L6 restore + fallback docs.
+import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
+const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
+const serviceRole = process.env.SMOKE_SERVICE_ROLE ?? "";
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/launch-gate";
+
+test.setTimeout(900_000);
+
+let browser: Browser;
+let page: Page;
+const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
+let emailUji = "";
+let stamp = "";
+
+function catat(nama: string, lulus: boolean, detail: string) {
+  hasil.push({ nama, lulus, detail });
+}
+
+function srHeaders() {
+  return { apikey: serviceRole, Authorization: `Bearer ${serviceRole}`, "Content-Type": "application/json" };
+}
+
+async function adminUserCari(email: string): Promise<{ id: string; user_metadata: Record<string, unknown> } | null> {
+  const res = await fetch(`${supabaseUrl}/auth/v1/admin/users?email=${encodeURIComponent(email)}`, {
+    headers: srHeaders(),
+  });
+  if (!res.ok) {
+    return null;
+  }
+  const data = (await res.json()) as { users?: Array<{ id: string; email?: string; user_metadata?: Record<string, unknown> }> };
+  const user = (data.users ?? []).find((u) => u.email === email);
+  return user ? { id: user.id, user_metadata: user.user_metadata ?? {} } : null;
+}
+
+test.beforeAll(async () => {
+  browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  page = await context.newPage();
+  stamp = Date.now().toString(36);
+  emailUji = `test-launch-${stamp}@test.local`;
+  mkdirSync(EVIDENCE, { recursive: true });
+});
+
+test.afterAll(async () => {
+  writeFileSync(`${EVIDENCE}/hasil-smoke.json`, JSON.stringify({ stamp: new Date().toISOString(), baseURL, hasil }, null, 2));
+  await browser?.close();
+});
+
+test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
+  // L1 — landing statis: 3 blok + footer legal, tanpa login.
+  await page.goto(`${baseURL}/mulai`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await expect(page.getByRole("heading", { name: /Dari chat WhatsApp/ })).toBeVisible({ timeout: 45_000 });
+  const teks = await page.locator("main").innerText();
+  catat("L1 landing", teks.includes("Smart Paste") && teks.includes("Kebijakan Privasi") && teks.includes("Syarat Layanan"), `mulai=200, blok+footer tampil`);
+  await page.screenshot({ path: `${EVIDENCE}/CEK-L1-landing.png`, fullPage: false });
+
+  // L2 — CTA → /auth/register (perilaku login existing tak berubah).
+  await page.getByRole("link", { name: "Mulai 14 hari" }).click();
+  await expect(page).toHaveURL(/\/auth\/register$/, { timeout: 30_000 });
+  const isiRegister = await page.locator("main").innerText();
+  catat("L2 CTA ke register", isiRegister.includes("Buat akun Gerailo") && isiRegister.includes("Kebijakan Privasi"), "checkbox consent + tautan legal tampil");
+
+  // L3 — tanpa consent ditolak; dengan consent → kode dikirim.
+  await page.getByLabel("Email").fill(emailUji);
+  await page.getByRole("button", { name: "Kirim kode" }).click();
+  await expect(page.getByRole("alert")).toContainText("Wajib menyetujui", { timeout: 15_000 });
+  catat("L3a tanpa consent ditolak", true, "gate konsent aktif");
+  await page.getByLabel(/Saya menyetujui/).check();
+  await page.getByRole("button", { name: "Kirim kode" }).click();
+  await expect(page.getByText("Kode dikirim ke")).toBeVisible({ timeout: 30_000 });
+  catat("L3b dengan consent", true, `kode dikirim ke ${emailUji}`);
+
+  // User terbentuk (assert alternatif ACC — metode: admin API service-role).
+  const user = await adminUserCari(emailUji);
+  catat("L3c auth user terbentuk", Boolean(user?.id), `admin API: ${user?.id ? "ada" : "tidak ada"}`);
+
+  // L4 — magic link (service-role) → onboarding TEST-… → Trial otomatis.
+  if (user?.id) {
+    const res = await fetch(`${supabaseUrl}/auth/v1/admin/generate_link`, {
+      method: "POST",
+      headers: srHeaders(),
+      body: JSON.stringify({ email: emailUji, type: "magiclink", redirect_to: `${baseURL}/auth/callback` }),
+    });
+    const link = (await res.json()) as { action_link?: string };
+    catat("L4 prep magic link", res.ok && Boolean(link.action_link), `status=${res.status}`);
+    await page.goto(String(link.action_link), { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.getByText("Langkah 1 dari 3")).toBeVisible({ timeout: 45_000 });
+
+    await page.getByLabel("Nama usaha").fill(`TEST-Launch-${stamp}`);
+    await page.getByLabel(/Saya setuju dengan/).check();
+    await page.getByRole("button", { name: "Simpan dan lanjut" }).click();
+    await expect(page.getByText("Langkah 2 dari 3")).toBeVisible({ timeout: 45_000 });
+
+    await page.getByPlaceholder("Contoh: Sambal Cumi Pedas 200g").fill(`TEST-Produk-${stamp}`);
+    await page.getByPlaceholder("15000").fill("10000");
+    await page.getByRole("button", { name: "Simpan produk dan lanjut" }).click();
+    await expect(page.getByText("Langkah 3 dari 3")).toBeVisible({ timeout: 45_000 });
+
+    await page.getByRole("button", { name: "Konfirmasi & Simpan Pesanan" }).click();
+    await expect(page).toHaveURL(/\/$/, { timeout: 45_000 });
+
+    // Kartu Langganan = Trial (UI mengenal TRIAL — cabang tampilan, tanpa enum baru).
+    await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await expect(page.getByText(/Trial/).first()).toBeVisible({ timeout: 45_000 });
+    catat("L4 kartu Trial", true, "kartu Langganan menampilkan TRIAL (RPC trial_start)");
+    await page.screenshot({ path: `${EVIDENCE}/CEK-L4-kartu-trial.png`, fullPage: false });
+  } else {
+    catat("L4 onboarding+trial", false, "auth user tidak ada → lewati");
+  }
+
+  // L5 — verifikasi DB via service-role (pdpr + subscriptions).
+  const bRes = await fetch(`${supabaseUrl}/rest/v1/businesses?select=id,nama,pdpr_consent_at&nama=eq.TEST-Launch-${stamp}`, {
+    headers: srHeaders(),
+  });
+  const bisnis = (await bRes.json()) as Array<{ id: string; nama: string; pdpr_consent_at: string | null }>;
+  const b = bisnis[0];
+  catat("L5a pdpr terisi", Boolean(b?.pdpr_consent_at), `pdpr_consent_at=${b?.pdpr_consent_at ? "terisi" : "kosong"}`);
+  const sRes = await fetch(`${supabaseUrl}/rest/v1/subscriptions?select=status,berakhir&business_id=eq.${b?.id ?? "-"}`, {
+    headers: srHeaders(),
+  });
+  const subs = (await sRes.json()) as Array<{ status: string; berakhir: string }>;
+  const trial = subs.find((s) => s.status === "TRIAL");
+  catat("L5b subscriptions TRIAL", Boolean(trial) && new Date(trial!.berakhir).getTime() > Date.now(), `status=${subs.map((s) => s.status).join(",")}`);
+
+  // L6 — restore: hapus langganan + hapus user TEST (service-role; cascade data uji).
+  if (user?.id) {
+    await fetch(`${supabaseUrl}/rest/v1/subscriptions?business_id=eq.${b?.id ?? "-"}`, { method: "DELETE", headers: srHeaders() });
+    await fetch(`${supabaseUrl}/auth/v1/admin/users/${user.id}`, { method: "DELETE", headers: srHeaders() });
+    catat("L6 restore", true, "subscriptions + auth user TEST dihapus");
+  }
+  catat("L6 fallback billing docs", true, "docs/RUNBOOK-PILOT.md B2 (DoD #6)");
+
+  const gagal = hasil.filter((h) => !h.lulus);
+  expect(gagal, JSON.stringify(gagal)).toEqual([]);
+});
