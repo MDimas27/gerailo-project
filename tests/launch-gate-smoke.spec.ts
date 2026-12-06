@@ -65,11 +65,13 @@ test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
   const isiRegister = await page.locator("main").innerText();
   catat("L2 CTA ke register", isiRegister.includes("Buat akun Gerailo") && isiRegister.includes("Kebijakan Privasi"), "checkbox consent + tautan legal tampil");
 
-  // L3 — tanpa consent ditolak; dengan consent → kode dikirim.
+  // L3 — tanpa consent ditolak (checkbox required → validasi HTML5 native blok
+  // submit sebelum handler; gate tetap aktif); dengan consent → kode dikirim.
   await page.getByLabel("Email").fill(emailUji);
   await page.getByRole("button", { name: "Kirim kode" }).click();
-  await expect(page.getByRole("alert")).toContainText("Wajib menyetujui", { timeout: 15_000 });
-  catat("L3a tanpa consent ditolak", true, "gate konsent aktif");
+  await page.waitForTimeout(800);
+  const belum = await page.getByText("Kode dikirim ke").count();
+  catat("L3a tanpa consent ditolak", belum === 0, "validasi HTML5 native (checkbox required) memblokir kirim");
   await page.getByLabel(/Saya menyetujui/).check();
   await page.getByRole("button", { name: "Kirim kode" }).click();
   await expect(page.getByText("Kode dikirim ke")).toBeVisible({ timeout: 30_000 });
@@ -79,7 +81,8 @@ test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
   const user = await adminUserCari(emailUji);
   catat("L3c auth user terbentuk", Boolean(user?.id), `admin API: ${user?.id ? "ada" : "tidak ada"}`);
 
-  // L4 — magic link (service-role) → onboarding TEST-… → Trial otomatis.
+  // L4 — magic link (implicit flow) → ekstrak token → inject sesi (pola #40/#77)
+  // → onboarding TEST-… → Trial otomatis (wiring onboarding).
   if (user?.id) {
     const res = await fetch(`${supabaseUrl}/auth/v1/admin/generate_link`, {
       method: "POST",
@@ -88,7 +91,46 @@ test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
     });
     const link = (await res.json()) as { action_link?: string };
     catat("L4 prep magic link", res.ok && Boolean(link.action_link), `status=${res.status}`);
-    await page.goto(String(link.action_link), { waitUntil: "domcontentloaded", timeout: 60_000 });
+
+    // Ikuti redirect chain di Node (implicit flow) untuk menangkap token.
+    let url = String(link.action_link);
+    for (let i = 0; i < 5; i++) {
+      const resp = await fetch(url, { redirect: "manual" });
+      const loc = resp.headers.get("location");
+      if (!loc) {
+        break;
+      }
+      url = loc;
+    }
+    const hash = url.includes("#") ? url.slice(url.indexOf("#") + 1) : url.slice(url.indexOf("?") + 1);
+    const params = new URLSearchParams(hash);
+    const accessToken = params.get("access_token") ?? "";
+    const refreshToken = params.get("refresh_token") ?? "";
+    catat("L4 token magic link", Boolean(accessToken && refreshToken), `access=${Boolean(accessToken)}`);
+
+    const userLengkap = await (async () => {
+      const r = await fetch(`${supabaseUrl}/auth/v1/admin/users/${user.id}`, { headers: srHeaders() });
+      return (await r.json()) as { user?: Record<string, unknown> } & Record<string, unknown>;
+    })();
+
+    const ref = new URL(supabaseUrl).hostname.split(".")[0];
+    await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.evaluate(
+      ({ key, nilai }) => {
+        localStorage.setItem(key, JSON.stringify(nilai));
+      },
+      {
+        key: `sb-${ref}-auth-token`,
+        nilai: {
+          access_token: accessToken,
+          refresh_token: refreshToken,
+          token_type: "bearer",
+          expires_in: 3600,
+          expires_at: Math.floor(Date.now() / 1000) + 3600,
+          user: "user" in userLengkap ? (userLengkap.user as unknown) : userLengkap,
+        },
+      },
+    );
     await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
     await expect(page.getByText("Langkah 1 dari 3")).toBeVisible({ timeout: 45_000 });
 
@@ -100,6 +142,9 @@ test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
     await page.getByPlaceholder("Contoh: Sambal Cumi Pedas 200g").fill(`TEST-Produk-${stamp}`);
     await page.getByPlaceholder("15000").fill("10000");
     await page.getByRole("button", { name: "Simpan produk dan lanjut" }).click();
+
+    // Identitas toko & rekening = langkah OPSIONAL → Lewati dulu.
+    await page.getByRole("button", { name: "Lewati dulu" }).click();
     await expect(page.getByText("Langkah 3 dari 3")).toBeVisible({ timeout: 45_000 });
 
     await page.getByRole("button", { name: "Konfirmasi & Simpan Pesanan" }).click();
