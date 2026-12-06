@@ -181,6 +181,11 @@ sebelum poles layar; O2/O3/O4/G1 regressi wajib tetap HIJAU di bundle lama.
   digabung dalam satu commit per pasangan agar `main` tetap hijau (HARD-RULES:
   suite hijau = syarat commit). Bukti RED tetap direkam sebagai artefak
   `docs/evidence/ui-stitch-order/red-*.txt` sebelum implementasi.
+- **6 Des — stepper detail = reuse `tahapanBuyer` kanonik** (5 tahap sudah
+  dipakai daftar order sejak LESSONS #81). Langkah Stitch "DP Masuk/Pelunasan/
+  Kemas" TIDAK dijadikan langkah baru (ruling: tanpa label/status baru); semuanya
+  sudah termodelkan sebagai detail tahap "Pembayaran" (Sisa/Lunas) + "Siap
+  dikirim". Fixture test dikoreksi ke label kanonik; jumlah test tetap 5.
 
 ## 10. BACKLOG (temuan sesi ini di luar scope — TIDAK dikerjakan di cycle ini)
 
