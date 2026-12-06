@@ -39,6 +39,10 @@ hanya menyentuh lapisan presentasi.
 | pengaturan_usaha | Pengaturan + profil usaha (M1) | — |
 | pelacakan_pesanan_pembeli | M8 halaman pembeli (§8) | Timeline subset sesuai status; masking PII (0813-****-9988); salin rekening; CTA WA |
 | katalog_produk_publik | M9 Fase 1 katalog (§9) | Header toko, kategori chips, harga promo dicoret, share/salin link |
+| pesanan_sukses_delivered | **BACKLOG C (freeze)** — detail varian SELESAI/Delivered | Timer auto-selesai 24 jam, POD geotagged, komplain, voucher = TIDAK di blueprint |
+| konfirmasi_selesai_pembukuan | **BACKLOG C (freeze)** — interstitial dampak pembukuan | Target omzet + minta ulasan = FITUR-BARU; kartu dampak (kas/piutang) = baca view existing, nanti di G6 |
+| template_pesan_wa | **BACKLOG C (freeze)** — pustaka template WhatsApp | Template per-status SUDAH ada (`wa-update.ts`, dipakai tombol share); layar pustaka + template kustom + voucher = TIDAK di blueprint |
+| rating_ulasan_pembeli | **BACKLOG C (freeze)** — hanya di project Stitch remote, belum di `design/stitch/` | Rating/ulasan TIDAK ada sumber data (pola keputusan 20 Nov) |
 
 ## Divergensi & keputusan (mengikat)
 

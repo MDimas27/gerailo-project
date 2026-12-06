@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+
+<html lang="id"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><title>Ringkas UMKM</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100%;margin:0;padding:0;background-color:#F7F8FA;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-fixed-variant": "#00504a", "on-surface-variant": "#3e4947", "on-surface": "#121c26", "surface-tint": "#006a63", "primary-container": "#0f766e", "secondary": "#3b665f", "on-error": "#ffffff", "on-primary-container": "#a3faef", "surface-container-low": "#edf4ff", "inverse-surface": "#27313c", "surface-bright": "#f7f9ff", "border": "#E6E9ED", "on-secondary-fixed-variant": "#224e47", "tertiary-container": "#9c573a", "primary-fixed-dim": "#80d5cb", "on-primary": "#ffffff", "error": "#ba1a1a", "secondary-fixed": "#bdece2", "on-secondary-container": "#416c65", "status-danger": "#DC2626", "error-container": "#ffdad6", "surface-dim": "#d1dbe9", "surface-container": "#e4effd", "on-tertiary-fixed": "#370e00", "surface-container-high": "#dfe9f7", "surface-container-lowest": "#ffffff", "status-warning": "#D97706", "on-tertiary-fixed-variant": "#72361b", "inverse-primary": "#80d5cb", "outline": "#6e7977", "text-secondary": "#667085", "background": "#F7F8FA", "on-secondary": "#ffffff", "on-background": "#121c26", "primary-fixed": "#9cf2e8", "status-info": "#2563EB", "tertiary": "#7f4025", "surface": "#FFFFFF", "secondary-container": "#bdece2", "secondary-fixed-dim": "#a2d0c6", "on-tertiary-container": "#ffe5db", "on-secondary-fixed": "#00201c", "status-success": "#15803D", "tertiary-fixed": "#ffdbce", "outline-variant": "#bdc9c6", "primary": "#005c55", "surface-container-highest": "#d9e3f1", "surface-variant": "#d9e3f1", "on-tertiary": "#ffffff", "tertiary-fixed-dim": "#ffb598", "inverse-on-surface": "#e8f2ff", "on-error-container": "#93000a", "on-primary-fixed": "#00201d" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "margin-desktop": "2rem", "space-md": "0.75rem", "space-sm": "0.5rem", "space-lg": "1rem", "gutter": "1rem", "margin": "1rem", "space-xs": "0.25rem", "space-xl": "1.5rem" }, "fontFamily": { "label-md": ["Inter"], "currency-body": ["Inter"], "headline-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "label-sm": ["Inter"], "body-sm": ["Inter"], "label-lg": ["Inter"], "headline-sm": ["Inter"], "currency-display": ["Inter"], "body-lg": ["Inter"] }, "fontSize": { "label-md": ["13px", { "lineHeight": "18px", "fontWeight": "500" }], "currency-body": ["14px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-lg": ["30px", { "lineHeight": "38px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["22px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "body-md": ["14px", { "lineHeight": "20px", "fontWeight": "400" }], "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "600" }], "body-sm": ["12px", { "lineHeight": "16px", "fontWeight": "400" }], "label-lg": ["15px", { "lineHeight": "20px", "fontWeight": "600" }], "headline-sm": ["18px", { "lineHeight": "24px", "fontWeight": "600" }], "currency-display": ["24px", { "lineHeight": "32px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["16px", { "lineHeight": "24px", "fontWeight": "400" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-background font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-space-md flex items-center justify-between"><div class="flex items-center gap-space-sm"><button aria-label="Kembali" class="w-11 h-11 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container-low transition-colors" onclick="history.back()"><span class="material-symbols-outlined text-[22px]">arrow_back</span></button><h1 class="font-headline-sm text-headline-sm text-on-surface">Template Pesan</h1></div><div class="flex items-center"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 pb-safe bg-background"><div class="flex flex-col w-full pb-10">
+<!-- Toast Notification -->
+<div class="fixed top-20 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 transform -translate-y-6 opacity-0 pointer-events-none bg-inverse-surface text-inverse-on-surface px-space-lg py-space-sm rounded-full shadow-lg flex items-center gap-space-sm font-label-md text-label-md" id="toast">
+<span class="material-symbols-outlined text-[18px] text-secondary-fixed">check_circle</span>
+<span id="toast-text">Teks berhasil disalin!</span>
+</div>
+<!-- Ambient Business Banner / Greeting -->
+<div class="px-gutter pt-space-md">
+<div class="relative overflow-hidden rounded-xl bg-gradient-to-r from-primary to-secondary p-space-lg text-on-primary shadow-sm">
+<div class="relative z-10 flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="inline-flex items-center gap-1 font-label-sm text-label-sm bg-on-primary/15 px-2.5 py-0.5 rounded-full backdrop-blur-sm">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary-fixed animate-pulse"></span>
+            Dapur &amp; Sambal Bu Rena
+          </span>
+<span class="material-symbols-outlined text-primary-fixed text-[20px]">chat_spark</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-primary mt-1">Pustaka Template WhatsApp</h2>
+<p class="font-body-sm text-body-sm text-on-primary/80">Kirim tagihan, resi pengiriman, hingga follow-up ulasan hanya dalam satu sentuhan.</p>
+</div>
+<!-- Decorative vector glow -->
+<div class="absolute -right-6 -bottom-8 w-28 h-28 rounded-full bg-primary-fixed/20 blur-xl pointer-events-none"></div>
+</div>
+</div>
+<!-- Microcopy Operational Tip Card -->
+<div class="px-gutter mt-space-md">
+<div class="bg-surface-container-low rounded-xl p-space-md flex items-start gap-space-sm shadow-sm">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center shrink-0 text-primary">
+<span class="material-symbols-outlined text-[20px]">lightbulb</span>
+</div>
+<div class="flex-1">
+<p class="font-label-md text-label-md text-on-surface">Tips Operasional Bu Rena</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">
+          Gunakan template resmi untuk meningkatkan tingkat pelunasan tagihan hingga <span class="font-semibold text-primary">40% lebih cepat</span> dan kurangi komplain salah kirim.
+        </p>
+</div>
+</div>
+</div>
+<!-- Search & Filter Controls -->
+<div class="px-gutter mt-space-lg">
+<div class="relative w-full">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+<input class="w-full h-12 pl-10 pr-4 bg-surface rounded-xl font-body-md text-body-md text-on-surface placeholder:text-outline shadow-sm focus:outline-none focus:ring-2 focus:ring-primary" id="template-search" oninput="filterTemplates()" placeholder="Cari pesan 'pelunasan', 'resi', 'ulasan'..." type="text"/>
+</div>
+</div>
+<!-- Category Pills / Horizontal Scroll Tabs -->
+<div class="mt-space-md overflow-x-auto scrollbar-none px-gutter flex gap-space-sm pb-1">
+<button class="category-pill active whitespace-nowrap px-3.5 py-2 rounded-full font-label-md text-label-md transition-all bg-primary text-on-primary shadow-sm flex items-center gap-1.5" onclick="selectCategory('all', this)">
+<span>Semua</span>
+<span class="bg-white/20 text-white text-[11px] px-1.5 py-0.2 rounded-full">8</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-2 rounded-full font-label-md text-label-md transition-all bg-surface text-on-surface-variant shadow-sm hover:bg-surface-container-low flex items-center gap-1.5" onclick="selectCategory('tagihan', this)">
+<span>Pembayaran &amp; Tagihan</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[11px] px-1.5 py-0.2 rounded-full">3</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-2 rounded-full font-label-md text-label-md transition-all bg-surface text-on-surface-variant shadow-sm hover:bg-surface-container-low flex items-center gap-1.5" onclick="selectCategory('pengiriman', this)">
+<span>Pengiriman &amp; Resi</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[11px] px-1.5 py-0.2 rounded-full">2</span>
+</button>
+<button class="category-pill whitespace-nowrap px-3.5 py-2 rounded-full font-label-md text-label-md transition-all bg-surface text-on-surface-variant shadow-sm hover:bg-surface-container-low flex items-center gap-1.5" onclick="selectCategory('ulasan', this)">
+<span>Setelah Terima / Review</span>
+<span class="bg-surface-container-high text-on-surface-variant text-[11px] px-1.5 py-0.2 rounded-full">3</span>
+</button>
+</div>
+<!-- Primary Floating/Top Quick CTA: Tambah Template Kustom -->
+<div class="px-gutter mt-space-md">
+<button class="w-full h-11 bg-surface-container-lowest hover:bg-surface-container-low text-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-colors active:scale-[0.99]" onclick="openModal('modal-custom-template')">
+<span class="material-symbols-outlined text-[20px]">add_circle</span>
+      + Tambah Template Kustom
+    </button>
+</div>
+<!-- Template Cards Container -->
+<div class="px-gutter mt-space-md flex flex-col gap-space-md" id="templates-container">
+<!-- TEMPLATE 1: Tagihan Pelunasan DP (Urgent) -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="tagihan" data-keywords="tagihan pelunasan dp sisa bayar bank transfer urgent rekening">
+<!-- Card Header -->
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-error-container text-error font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">notification_important</span> PENTING
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#TAGIHAN-DP</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Tagihan Pelunasan DP Sambal</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Tagihan Pelunasan DP Sambal', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<!-- Bubble Chat WhatsApp Mockup -->
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2 relative">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>10:42</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Halo Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>, pesanan sambal Kakak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#{{no_pesanan}}</span> sudah siap dikemas fresh dari dapur Bu Rena! 🌶️✨
+
+Mohon segera melunasi sisa tagihan:
+*Sisa Tagihan:* <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">Rp {{sisa_bayar}}</span>
+*Transfer:* BCA 827-091-2291 a/n Rena Marlina
+
+*Batas Pembayaran:* Hari ini maks. pukul <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{batas_waktu}}</span> WIB agar paket sambal dapat diserahkan ke kurir sore ini. Kirim bukti transfer di sini ya Kak! Terima kasih banyak. 🙏
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>10:42</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<!-- Card Action Buttons -->
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)" title="Salin Teks">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 2: Konfirmasi Pesanan & Resi Pengiriman -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="pengiriman" data-keywords="resi pengiriman j&amp;t jne jnt lacak kurir kirim operasional status">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-secondary-container text-primary font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">local_shipping</span> OPERASIONAL
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#RESI-JNT</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Konfirmasi Kirim &amp; Resi Pengiriman</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Konfirmasi Kirim &amp; Resi Pengiriman', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>16:15</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Kabar gembira Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>! 📦✨
+
+Paket sambal pesanan Kakak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#{{no_pesanan}}</span> sudah diserahkan ke kurir dan dalam perjalanan.
+
+*Ekspedisi:* J&amp;T Express
+*Nomor Resi:* <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nomor_resi}}</span>
+*Estimasi Tiba:* <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{estimasi_hari}}</span>
+*Lacak Paket Live:* https://ringkas.link/lacak/{{nomor_resi}}
+
+Simpan paket di tempat sejuk begitu tiba ya Kak. Selamat menanti hidangan sedap! 🌶️
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>16:15</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 3: Notifikasi Pesanan Telah Sampai (Delivered) -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="pengiriman" data-keywords="paket sampai tiba delivered kurir unboxing cek kondisi bocor sambal">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">inventory_2</span> OPERASIONAL
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#DELIVERED</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Paket Telah Diterima &amp; Cek Kondisi</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Paket Telah Diterima &amp; Cek Kondisi', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>11:20</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Halo Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>, menurut status ekspedisi, paket pesanan <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#{{no_pesanan}}</span> sudah tiba di lokasi tujuan! 🏠🎉
+
+Mohon pastikan segel toples sambal rapat ya. Jika ada kendala (segel rusak/bocor di jalan), sertakan video unboxing dan infokan langsung ke Bu Rena lewat nomor ini. Kami ganti baru 100% tanpa biaya.
+
+Selamat menikmati sambalnya bersama keluarga tercinta! 🌶️🍚
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>11:20</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 4: Permintaan Rating & Ulasan / Testimoni Pembeli -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="ulasan" data-keywords="rating ulasan review voucher diskon testimoni bintang 5 follow-up">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">grade</span> FOLLOW-UP
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#REVIEW-VOUCHER</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Ulasan &amp; Reward Voucher Diskon</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Ulasan &amp; Reward Voucher Diskon', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>19:40</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Salam hangat Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>! 🌶️❤️
+
+Gimana rasa sambal cumi &amp; sambal bawang Bu Rena kemarin? Semoga cocok dan bikin nafsu makan nambah!
+
+Bantu kami dengan ulasan 1 menit di sini yuk Kak:
+👉 https://g.page/r/dapurburena/review
+
+Sebagai tanda terima kasih, dapatkan *VOUCHER DISKON 15%* untuk pemesanan berikutnya dengan kode: <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">SAMBALRENA15</span>. Ditunggu repeat ordernya ya Kak! 🙏✨
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>19:40</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 5: Pengingat Pembayaran Jatuh Tempo (COD / Reseller Konsinyasi) -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="tagihan" data-keywords="tempo reseller konsinyasi cod pengingat hutang mitra invoice">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-status-warning/15 text-status-warning font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">alarm</span> JATUH TEMPO
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#MITRA-RESELLER</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Jatuh Tempo Pembayaran Reseller / Konsinyasi</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Jatuh Tempo Pembayaran Reseller', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>09:10</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Selamat pagi Rekan Mitra <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama_toko}}</span>,
+
+Sekadar mengingatkan rekonsiliasi stok konsinyasi &amp; invoice nomor <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#INV-{{no_invoice}}</span> akan jatuh tempo pada <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{tanggal_tempo}}</span>.
+
+*Total Tagihan:* <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">Rp {{total_tagihan}}</span>
+*Rekening:* BCA 827-091-2291 an Rena Marlina
+
+Mohon konfirmasi jika ada retur stok atau bila transfer sudah diselesaikan agar jadwal pengiriman stok baru minggu ini berjalan lancar. Terima kasih banyak atas kerja samanya! 🤝
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>09:10</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 6: Tanya Minat Beli Ulang / Cek Stok Habis -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="ulasan" data-keywords="repeat order stok habis sambal cumi promo beli lagi tanya kabar">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">replay</span> FOLLOW-UP
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#RESTOCK-REMINDER</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pengecekan Stok Sambal Pelanggan (14 Hari)</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Pengecekan Stok Sambal Pelanggan', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>14:05</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Halo Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>, sambal favoritnya di rumah masih aman atau sudah mulai tiris nih? 😄
+
+Hari ini dapur Bu Rena baru masak batch terbaru Sambal Cumi Juara &amp; Sambal Roa Asap yang masih hangat. Kalau Kakak mau restock sekarang, ada free ongkir Jabodetabek khusus langganan setia.
+
+Balas pesan ini "MAU SAMBAL" untuk amankan slot ya Kak! 🔥
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>14:05</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 7: Konfirmasi DP Diterima & Masuk Antrean Masak -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="tagihan" data-keywords="konfirmasi pembayaran masuk uang dp lunas dapur masak jadwal">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-status-success/15 text-status-success font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> OPERASIONAL
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#DP-MASUK</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Konfirmasi Uang Muka (DP) Diterima</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Konfirmasi DP Diterima', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>11:00</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Terima kasih Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>! 🙌
+
+Pembayaran DP sebesar <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">Rp {{nominal_dp}}</span> untuk pesanan <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#{{no_pesanan}}</span> telah Bu Rena terima dengan baik.
+
+Pesanan Kakak masuk jadwal produksi batch hari ini. Bu Rena kabari lagi begitu paket siap kirim ya! 🌶️👩‍🍳
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>11:00</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- TEMPLATE 8: Kendala Kurir / Penundaan Pengiriman Cuaca -->
+<div class="template-card bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md transition-all" data-category="pengiriman" data-keywords="kendala kurir hujan cuaca pick up tunda besok ekspedisi">
+<div class="flex items-start justify-between gap-space-sm">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2 flex-wrap">
+<span class="font-label-sm text-label-sm px-2 py-0.5 rounded-full bg-status-warning/15 text-status-warning font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">warning</span> OPERASIONAL
+            </span>
+<span class="font-label-sm text-label-sm text-text-secondary bg-surface-container px-2 py-0.5 rounded-full">#INFO-KENDALA</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Pemberitahuan Penundaan Ekspedisi</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" onclick="editTemplate('Pemberitahuan Penundaan Ekspedisi', this)" title="Edit Template">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+</button>
+</div>
+<div class="rounded-xl p-space-md bg-[#DCF8C6]/50 shadow-inner flex flex-col gap-2">
+<div class="flex items-center justify-between text-[11px] text-on-surface-variant/80 font-label-sm border-b border-black/5 pb-1">
+<span class="flex items-center gap-1 font-semibold text-primary">
+<span class="material-symbols-outlined text-[14px]">smartphone</span> Pratinjau WhatsApp
+          </span>
+<span>17:50</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-content whitespace-pre-line select-all font-sans">
+Mohon maaf yang sebesar-besarnya Kak <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">{{nama}}</span>, 🙏
+
+Sehubungan dengan kendala cuaca ekstrem dan keterlambatan pick-up kurir wilayah dapur sore ini, pengiriman pesanan <span class="bg-primary/10 text-primary px-1.5 py-0.2 rounded font-semibold">#{{no_pesanan}}</span> diprioritaskan berangkat kloter paling pagi besok pukul 08:30 WIB.
+
+Kualitas sambal tetap terjaga aman dan fresh. Kami lampirkan nomor resi segera besok pagi. Terima kasih atas pengertiannya Kak! 🌶️
+        </p>
+<div class="flex justify-end items-center gap-1 text-[10px] text-text-secondary">
+<span>17:50</span>
+<span class="material-symbols-outlined text-[14px] text-status-info">done_all</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-1">
+<button class="flex-1 h-12 bg-primary hover:bg-primary-container text-on-primary rounded-xl font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-sm transition-all active:scale-[0.98]" onclick="sendToWhatsApp(this)">
+<span class="material-symbols-outlined text-[20px]">send</span>
+          Kirim Langsung ke WA
+        </button>
+<button class="h-12 px-4 bg-secondary-container hover:bg-secondary-fixed text-on-secondary-container rounded-xl font-label-md text-label-md flex items-center justify-center gap-1.5 transition-colors" onclick="copyCardText(this)">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span class="hidden sm:inline">Salin</span>
+</button>
+</div>
+</div>
+<!-- Empty Search State -->
+<div class="hidden flex-col items-center justify-center py-12 px-space-lg text-center bg-surface rounded-xl shadow-sm" id="empty-state">
+<div class="w-16 h-16 rounded-full bg-surface-container flex items-center justify-center text-outline mb-3">
+<span class="material-symbols-outlined text-[32px]">manage_search</span>
+</div>
+<p class="font-headline-sm text-headline-sm text-on-surface">Template Tidak Ditemukan</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs mt-1">Coba kata kunci lain atau buat template baru khusus operasional tokomu.</p>
+<button class="mt-4 px-4 h-10 bg-primary text-on-primary rounded-xl font-label-md text-label-md flex items-center gap-1.5 shadow-sm" onclick="openModal('modal-custom-template')">
+<span class="material-symbols-outlined text-[18px]">add</span> Tambah Template
+      </button>
+</div>
+</div>
+<!-- MODAL: Tambah / Edit Template Kustom -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-200" id="modal-custom-template">
+<div class="w-full max-w-lg bg-surface rounded-t-2xl sm:rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md max-h-[795px] overflow-y-auto transform translate-y-6 transition-transform duration-200">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-primary-container/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">edit_note</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" id="modal-title">Template Pesan Baru</h3>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:bg-surface-container" onclick="closeModal('modal-custom-template')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface">Nama / Judul Template</label>
+<input class="w-full h-11 px-3 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="input-template-title" placeholder="Contoh: Konfirmasi Pre-Order Sambal Bawang" type="text"/>
+</div>
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface">Kategori Template</label>
+<select class="w-full h-11 px-3 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="input-template-category">
+<option value="tagihan">Pembayaran &amp; Tagihan</option>
+<option value="pengiriman">Pengiriman &amp; Resi</option>
+<option value="ulasan">Setelah Terima / Review</option>
+</select>
+</div>
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-on-surface">Isi Teks Pesan WhatsApp</label>
+<span class="font-label-sm text-label-sm text-text-secondary">Variabel: {{nama}}, {{no_pesanan}}</span>
+</div>
+<textarea class="w-full p-3 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="input-template-body" placeholder="Ketik pesan di sini... Sisipkan variabel otomatis seperti {{nama}}, {{sisa_bayar}}, atau {{nomor_resi}}." rows="6"></textarea>
+</div>
+<!-- Quick Chips for Variable Insertion -->
+<div class="flex flex-col gap-1.5">
+<span class="font-label-sm text-label-sm text-on-surface-variant font-medium">Sisipkan Variabel Instan:</span>
+<div class="flex flex-wrap gap-1.5">
+<button class="px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors" onclick="insertVariable('{{nama}}')" type="button">+ {{nama}}</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors" onclick="insertVariable('{{no_pesanan}}')" type="button">+ {{no_pesanan}}</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors" onclick="insertVariable('{{sisa_bayar}}')" type="button">+ {{sisa_bayar}}</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors" onclick="insertVariable('{{nomor_resi}}')" type="button">+ {{nomor_resi}}</button>
+<button class="px-2.5 py-1 rounded-lg bg-surface-container font-label-sm text-label-sm text-primary hover:bg-primary hover:text-on-primary transition-colors" onclick="insertVariable('{{batas_waktu}}')" type="button">+ {{batas_waktu}}</button>
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-2">
+<button class="flex-1 h-11 bg-surface-container hover:bg-surface-container-high text-on-surface rounded-xl font-label-md text-label-md" onclick="closeModal('modal-custom-template')" type="button">Batal</button>
+<button class="flex-1 h-11 bg-primary text-on-primary rounded-xl font-label-md text-label-md shadow-sm hover:bg-primary-container" onclick="saveCustomTemplate()" type="button">Simpan Template</button>
+</div>
+</div>
+</div>
+<!-- MODAL: Kirim Cepat / Isi Nilai Variabel -->
+<div class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-200" id="modal-send-wa">
+<div class="w-full max-w-lg bg-surface rounded-t-2xl sm:rounded-2xl p-space-lg shadow-2xl flex flex-col gap-space-md max-h-[795px] overflow-y-auto transform translate-y-6 transition-transform duration-200">
+<div class="flex items-center justify-between pb-2 border-b border-surface-container">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-lg bg-[#25D366]/20 text-[#128C7E] flex items-center justify-center">
+<span class="material-symbols-outlined text-[20px]">send</span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Kirim via WhatsApp</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Lengkapi data agar pesan otomatis terisi</p>
+</div>
+</div>
+<button class="w-8 h-8 rounded-full flex items-center justify-center text-outline hover:bg-surface-container" onclick="closeModal('modal-send-wa')">
+<span class="material-symbols-outlined text-[20px]">close</span>
+</button>
+</div>
+<!-- Customer Destination Form -->
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface">Nomor WhatsApp Tujuan</label>
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 font-label-md text-label-md text-outline">+62</span>
+<input class="w-full h-11 pl-12 pr-3 bg-surface-container-low rounded-xl font-body-md text-body-md text-on-surface focus:outline-none focus:ring-2 focus:ring-primary" id="wa-target-number" placeholder="81234567890" type="tel" value="81298765432"/>
+</div>
+</div>
+<div class="flex flex-col gap-space-xs">
+<span class="font-label-md text-label-md text-on-surface">Pratinjau Teks Akhir</span>
+<div class="p-3 bg-[#DCF8C6]/50 rounded-xl text-on-surface font-sans text-body-sm whitespace-pre-wrap max-h-48 overflow-y-auto border border-black/5" id="wa-final-preview">
+<!-- Populated by JS -->
+</div>
+</div>
+<div class="flex items-center gap-space-sm pt-2">
+<button class="flex-1 h-11 bg-surface-container text-on-surface rounded-xl font-label-md text-label-md" onclick="closeModal('modal-send-wa')" type="button">Tutup</button>
+<button class="flex-1 h-11 bg-[#25D366] hover:bg-[#1EBE5D] text-white rounded-xl font-label-md text-label-md font-semibold shadow-sm flex items-center justify-center gap-1.5 active:scale-95 transition-all" onclick="executeWhatsAppSend()" type="button">
+<span class="material-symbols-outlined text-[18px]">launch</span> Buka WhatsApp
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let activeCategory = 'all';
+  let currentRawText = '';
+
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    toastText.textContent = message;
+    toast.classList.remove('opacity-0', '-translate-y-6', 'pointer-events-none');
+    toast.classList.add('opacity-100', 'translate-y-0');
+    setTimeout(() => {
+      toast.classList.add('opacity-0', '-translate-y-6', 'pointer-events-none');
+      toast.classList.remove('opacity-100', 'translate-y-0');
+    }, 2400);
+  }
+
+  function selectCategory(category, buttonEl) {
+    activeCategory = category;
+    document.querySelectorAll('.category-pill').forEach(btn => {
+      btn.classList.remove('bg-primary', 'text-on-primary');
+      btn.classList.add('bg-surface', 'text-on-surface-variant');
+      const counter = btn.querySelector('span:last-child');
+      if (counter) {
+        counter.classList.remove('bg-white/20', 'text-white');
+        counter.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      }
+    });
+
+    buttonEl.classList.remove('bg-surface', 'text-on-surface-variant');
+    buttonEl.classList.add('bg-primary', 'text-on-primary');
+    const counter = buttonEl.querySelector('span:last-child');
+    if (counter) {
+      counter.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+      counter.classList.add('bg-white/20', 'text-white');
+    }
+
+    filterTemplates();
+  }
+
+  function filterTemplates() {
+    const query = document.getElementById('template-search').value.toLowerCase().trim();
+    const cards = document.querySelectorAll('.template-card');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const cardCategory = card.getAttribute('data-category');
+      const cardKeywords = (card.getAttribute('data-keywords') || '') + ' ' + card.innerText.toLowerCase();
+      
+      const matchesCategory = (activeCategory === 'all') || (cardCategory === activeCategory);
+      const matchesQuery = !query || cardKeywords.includes(query);
+
+      if (matchesCategory && matchesQuery) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const emptyState = document.getElementById('empty-state');
+    if (visibleCount === 0) {
+      emptyState.classList.remove('hidden');
+      emptyState.classList.add('flex');
+    } else {
+      emptyState.classList.add('hidden');
+      emptyState.classList.remove('flex');
+    }
+  }
+
+  function copyCardText(buttonEl) {
+    const card = buttonEl.closest('.template-card');
+    const textElement = card.querySelector('.text-content');
+    const textToCopy = textElement.innerText;
+
+    navigator.clipboard.writeText(textToCopy).then(() => {
+      showToast('Template disalin ke papan klip!');
+    }).catch(() => {
+      showToast('Teks berhasil disalin');
+    });
+  }
+
+  function sendToWhatsApp(buttonEl) {
+    const card = buttonEl.closest('.template-card');
+    const textElement = card.querySelector('.text-content');
+    let messageText = textElement.innerText;
+
+    // Prefill sample dummy customer values for demonstration
+    messageText = messageText
+      .replace(/{{nama}}/g, 'Ibu Maya')
+      .replace(/{{nama_toko}}/g, 'Warung Berkah Bu Maya')
+      .replace(/{{no_pesanan}}/g, 'SBL-882')
+      .replace(/{{no_invoice}}/g, 'INV-2024-09')
+      .replace(/{{sisa_bayar}}/g, '85.000')
+      .replace(/{{nominal_dp}}/g, '50.000')
+      .replace(/{{total_tagihan}}/g, '420.000')
+      .replace(/{{batas_waktu}}/g, '15:00')
+      .replace(/{{nomor_resi}}/g, 'JT9928172635')
+      .replace(/{{estimasi_hari}}/g, 'Besok Sore (1 Hari)')
+      .replace(/{{tanggal_tempo}}/g, 'Jumat, 28 Okt 2024');
+
+    currentRawText = messageText;
+    document.getElementById('wa-final-preview').innerText = messageText;
+    openModal('modal-send-wa');
+  }
+
+  function executeWhatsAppSend() {
+    let phone = document.getElementById('wa-target-number').value.replace(/[^0-9]/g, '');
+    if (phone.startsWith('0')) {
+      phone = '62' + phone.substring(1);
+    } else if (!phone.startsWith('62')) {
+      phone = '62' + phone;
+    }
+
+    const encoded = encodeURIComponent(currentRawText);
+    const waUrl = `https://wa.me/${phone}?text=${encoded}`;
+    window.open(waUrl, '_blank');
+    closeModal('modal-send-wa');
+    showToast('Membuka aplikasi WhatsApp...');
+  }
+
+  function editTemplate(templateTitle, btn) {
+    const card = btn.closest('.template-card');
+    const textElement = card.querySelector('.text-content');
+    const rawText = textElement.innerText;
+    const cat = card.getAttribute('data-category');
+
+    document.getElementById('modal-title').innerText = 'Edit Template: ' + templateTitle;
+    document.getElementById('input-template-title').value = templateTitle;
+    document.getElementById('input-template-category').value = cat || 'tagihan';
+    document.getElementById('input-template-body').value = rawText;
+    openModal('modal-custom-template');
+  }
+
+  function insertVariable(varName) {
+    const textarea = document.getElementById('input-template-body');
+    const start = textarea.selectionStart;
+    const end = textarea.selectionEnd;
+    const val = textarea.value;
+    textarea.value = val.substring(0, start) + varName + val.substring(end);
+    textarea.focus();
+    textarea.selectionStart = textarea.selectionEnd = start + varName.length;
+  }
+
+  function openModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    modal.classList.remove('opacity-0', 'pointer-events-none');
+    modal.classList.add('opacity-100');
+    const dialog = modal.querySelector('div');
+    if (dialog) {
+      dialog.classList.remove('translate-y-6');
+      dialog.classList.add('translate-y-0');
+    }
+  }
+
+  function closeModal(modalId) {
+    const modal = document.getElementById(modalId);
+    if (!modal) return;
+    const dialog = modal.querySelector('div');
+    if (dialog) {
+      dialog.classList.add('translate-y-6');
+      dialog.classList.remove('translate-y-0');
+    }
+    modal.classList.add('opacity-0', 'pointer-events-none');
+    modal.classList.remove('opacity-100');
+  }
+
+  function saveCustomTemplate() {
+    const title = document.getElementById('input-template-title').value.trim();
+    const body = document.getElementById('input-template-body').value.trim();
+    if (!title || !body) {
+      alert('Harap isi judul dan konten template.');
+      return;
+    }
+    closeModal('modal-custom-template');
+    showToast('Template berhasil disimpan!');
+    // Reset inputs
+    document.getElementById('input-template-title').value = '';
+    document.getElementById('input-template-body').value = '';
+  }
+</script></main></body></html>

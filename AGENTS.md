@@ -36,6 +36,15 @@
      pilot: icon homescreen); penempatan & detail di-ACC saat PLAN; tanpa ubah
      `vite.config.ts`. Urutan modul poles: order → katalog+pelacakan → beranda →
      produk_stok → pengaturan; cycle = 1 modul ECC penuh.
+  5. **Verifikasi MCP Stitch 6 Des 2026**: config global `opencode.jsonc` terpasang
+     (key milik founder, tidak masuk repo); **1 panggilan uji `get_project` BERHASIL**
+     — project `8938791381969893546` "WhatsApp Business Ops Platform" (20 instance:
+     14 DESIGN, 3 IMAGE logo/icon, 2 DOCUMENT). 3 layar order remote **identik**
+     dengan aset lokal (byte-level modulo EOL) → desain beku tanpa edit MCP. 4 layar
+     berdekatan baru ("Pesanan Sukses & Delivered", "Konfirmasi Selesai & Update
+     Keuangan", "Template Pesan WhatsApp", "Rating & Ulasan") **bukan scope cycle**
+     — mayoritas FITUR-BARU → disimpan sebagai aset SSoT backlog di
+     `design/stitch/` (code.html, tanpa PNG — regenerasi via browser).
 - **Konvensi tanggal (ACC founder 3 Des 2026):** semua tanggal dalam rencana = batas
   maksimal (ceiling), bukan tanggal mulai — selesai lebih awal selalu diutamakan.
   Gerbang ECC (RED-first, smoke, evidence, tag-before-docs #75, ACC) tetap wajib;
