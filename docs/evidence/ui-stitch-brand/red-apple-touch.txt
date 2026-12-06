@@ -1,0 +1,5 @@
+BEFORE apple-touch-icon.png
+dimensi: 180x180
+colorType: 6 (RGBA/alpha)
+syarat Apple: ikon apple-touch HARUS opaque tanpa alpha
+=> RED: file saat ini melanggar (alpha). Guard/derive wajib membuat colorType=2.
