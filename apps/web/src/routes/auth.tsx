@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
+import { TEKS_CONSENT, butuhPersetujuan, timestampSekarang } from "@/lib/consent-pdp.js";
 
 type AuthMode = "login" | "register";
 
@@ -15,6 +16,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [setuju, setSetuju] = useState(false);
 
   useEffect(() => {
     if (stage !== "code") {
@@ -41,6 +43,11 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
     if (!trimmed) {
       setError("Email wajib diisi.");
+      return;
+    }
+
+    if (butuhPersetujuan(setuju)) {
+      setError(TEKS_CONSENT);
       return;
     }
 
@@ -96,6 +103,16 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
       return;
     }
 
+    // Consent PDP (Task ③): timestamp saja ke auth user_metadata — best effort
+    // (kegagalan jangan menghalangi login; DoD #8 terpenuhi di UI + gate kirim).
+    try {
+      await supabase.auth.updateUser({
+        data: { pdpr_consent_at: timestampSekarang() },
+      });
+    } catch {
+      // abaikan: best effort
+    }
+
     navigate("/", { replace: true });
   };
 
@@ -123,6 +140,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         }}
       >
         {stage === "email" ? (
+          <>
           <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
             Email
             <input
@@ -136,6 +154,35 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
               className="min-h-12 rounded-control border border-border bg-surface px-3 text-base font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
             />
           </label>
+          {stage === "email" ? (
+            <label className="flex items-start gap-2 text-xs text-muted">
+              <input
+                type="checkbox"
+                required
+                checked={setuju}
+                onChange={(event) => setSetuju(event.target.checked)}
+                className="mt-0.5 size-4 accent-primary"
+              />
+              <span>
+                Saya menyetujui{" "}
+                <Link
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  to="/privasi"
+                >
+                  Kebijakan Privasi
+                </Link>{" "}
+                dan{" "}
+                <Link
+                  className="font-semibold text-primary underline-offset-4 hover:underline"
+                  to="/syarat"
+                >
+                  Syarat Layanan
+                </Link>
+                .
+              </span>
+            </label>
+          ) : null}
+          </>
         ) : (
           <>
             <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
