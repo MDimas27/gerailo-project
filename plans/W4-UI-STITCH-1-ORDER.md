@@ -31,9 +31,12 @@
    RPC baca-only di PLAN dengan justifikasi + pgTAP RED-first + ACC GATE PLAN;
    dilarang RPC diam-diam/hack klien. → **Usulan cycle ini: TANPA RPC baru**;
    kebutuhan "sisa stok" + "thumbnail produk" dipenuhi dengan **menambah kolom ke
-   SELECT existing** TanStack Query (`products.stok…`, `products.foto_paths` pada
-   query `orders/:id` dan list yang sudah join `order_items→products`) — baca
-   murni, tanpa fungsi baru, tanpa write path. Butir ini minta ACC spesifik (D).
+   SELECT existing** TanStack Query (`products.foto_paths` pada join
+   order_items→products; `customers.alamat` pada tabel yang sudah di-query) —
+   baca murni, tanpa fungsi baru, tanpa write path. **ACC tambahan founder
+   6 Des (saat EXECUTE)**: "Sisa stok" memakai SELECT kedua ke **view
+   `v_stock_balance`** (view existing M5 `use-stock.ts`, RLS owner, read-only,
+   nol DDL/RPC) karena saldo stok bukan kolom `products`.
 4. **Golden test**: unit RED dulu — pemetaan stepper, badge pembayaran, formatter
    ringkas; fixture UI-UX §4 + kanonik order-presentation. **Koreksi founder**:
    formatter ringkas = **wrapper `money.ts`** (bukan format ad-hoc); Vitest PENUH
@@ -186,6 +189,14 @@ sebelum poles layar; O2/O3/O4/G1 regressi wajib tetap HIJAU di bundle lama.
   Kemas" TIDAK dijadikan langkah baru (ruling: tanpa label/status baru); semuanya
   sudah termodelkan sebagai detail tahap "Pembayaran" (Sisa/Lunas) + "Siap
   dikirim". Fixture test dikoreksi ke label kanonik; jumlah test tetap 5.
+- **6 Des — sisa stok via `v_stock_balance`** (ACC founder saat EXECUTE): saldo
+  bukan kolom `products`; memakai view existing M5 (SELECT-only, RLS owner).
+  Thumbnail via embedded `products(foto_paths)`; alamat pelanggan via kolom
+  `customers.alamat` (tabel sudah di-query). Nol RPC/DDL/write path.
+- **6 Des — sticky bottom bar Stitch TIDAK diadopsi** di daftar/detail: AppShell
+  (G1) sudah punya bottom-nav fixed + `pb-24`; sticky bar akan bertabrakan dan
+  menduplikasi aksi. Aksi utama tetap Next Best Action di kartu/detail (ruling
+  STITCH-DESIGN: ikuti shell existing).
 
 ## 10. BACKLOG (temuan sesi ini di luar scope — TIDAK dikerjakan di cycle ini)
 
