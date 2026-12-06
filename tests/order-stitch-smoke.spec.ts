@@ -190,7 +190,7 @@ test("UI-STITCH-1 order flow", async () => {
   await page.goto(`${baseURL}/orders`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.waitForTimeout(1200);
   const daftar = await page.locator("main").innerText();
-  const adaCari = daftar.includes("Cari nomor pesanan, nama, atau telepon");
+  const adaCari = (await page.locator('input[placeholder*="Cari nomor pesanan"]').count()) > 0;
   const adaTab = daftar.includes("Semua") && daftar.includes("Pesanan Baru") && daftar.includes("Selesai");
   catat("O4 regresi daftar", adaCari && adaTab, `cari=${adaCari} tab=${adaTab}`);
 

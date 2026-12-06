@@ -1,0 +1,46 @@
+{
+  "cycle": "UI-STITCH-1 Modul 1 (aliran order)",
+  "tanggal": "2026-12-06",
+  "staging": {
+    "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+    "bundle": "index-BI18qzAP.js",
+    "ciStaging": "47670768828",
+    "commit": "b3b0dc2"
+  },
+  "smoke": {
+    "suite": "tests/order-stitch-smoke.spec.ts",
+    "hasil": "1 passed (15.9s)",
+    "cek": {
+      "O1": "paste hero + counter karakter + bersihkan",
+      "O2a": "ringkasan verifikasi dari data draft (tanpa persen karangan)",
+      "O2b": "banner konfirmasi tanpa persen",
+      "O2c": "simpan draft via confirm_draft_order",
+      "O3": "stepper qty mengubah subtotal",
+      "O3b": "edge negatif: DP > total ditolak pesan spesifik (tanpa tulis)",
+      "O4": "regresi daftar: pencarian + tab lane + jumlah (LESSONS #81)",
+      "O5": "kartu: micro-card DP/sisa + aksi utama + Ingatkan WA",
+      "O6": "CTA Order baru (AppShell, tanpa sticky duplikat)",
+      "O7a": "DRAFT tanpa stepper (pesan alur)",
+      "O7b": "stepper detail 5 tahap kanonik (tahapanBuyer)",
+      "O7c": "viewport HP 390px: stepper tampil",
+      "O8": "kartu pelanggan: Chat WA + Telepon + salin; tanpa 'order ke-N'",
+      "O9": "item berfoto/fallback + Sisa stok dari v_stock_balance",
+      "O10": "guard anti-FITUR-BARU (tanpa Divalidasi oleh/#TRX/Promo/Pickup) + Tagih WA + Cetak nota"
+    }
+  },
+  "unit": {
+    "vitest": 372,
+    "baru": 14,
+    "redProof": [
+      "docs/evidence/ui-stitch-order/red-uang-ringkas.txt",
+      "docs/evidence/ui-stitch-order/red-order-stitch-mapping.txt",
+      "docs/evidence/ui-stitch-order/red-qty-stepper.txt",
+      "docs/evidence/ui-stitch-order/red-order-stitch-smoke.txt",
+      "docs/evidence/ui-stitch-order/red-dp-melebihi-total.txt"
+    ]
+  },
+  "screenshot": {
+    "before": "docs/evidence/ui-stitch-order/before/ (10 PNG, desktop+HP)",
+    "after": "docs/evidence/ui-stitch-order/after/ (10 PNG, desktop+HP)"
+  }
+}

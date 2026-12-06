@@ -152,6 +152,7 @@ async function majukanOrder(page) {
 }
 
 async function capture(page, out, nama) {
+  await page.evaluate(() => window.scrollTo(0, 0));
   await page.waitForTimeout(400);
   await page.screenshot({ path: join(out, `${nama}.png`), fullPage: false });
   console.log(`OK ${nama}.png`);

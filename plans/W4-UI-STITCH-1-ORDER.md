@@ -74,22 +74,22 @@ hijau; smoke order-stitch + regresi hijau di staging; evidence BEFORE/AFTER.
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
 | 0 | Verifikasi MCP + aset backlog + AGENTS/STITCH-DESIGN sync | docs | `AGENTS.md`, `docs/STITCH-DESIGN.md`, `design/stitch/{3 layar baru}/code.html` | [x] `d39d38d` |
-| 1 | Screenshot BEFORE 3 layar (bundle staging sekarang; desktop + viewport HP) | evidence | `docs/evidence/ui-stitch-order/before/` | [ ] |
-| 2 | RED unit `uang-ringkas` (6 test) — wrapper `money.ts` | test | `apps/web/src/lib/uang-ringkas.test.ts` | [ ] |
-| 3 | Implement `uang-ringkas.ts` → HIJAU | kode | `apps/web/src/lib/uang-ringkas.ts` | [ ] |
-| 4 | RED unit `order-stitch-mapping` (5 test) — stepper 5 langkah dari `LANGKAH_UI` + (status, sisa) | test | `apps/web/src/lib/order-stitch-mapping.test.ts` | [ ] |
-| 5 | Implement `order-stitch-mapping.ts` → HIJAU | kode | `apps/web/src/lib/order-stitch-mapping.ts` | [ ] |
-| 6 | RED unit `qty-stepper` (3 test) — naik/turun qty tanpa ≤0 | test | `apps/web/src/lib/qty-stepper.test.ts` | [ ] |
-| 7 | Implement `qty-stepper.ts` → HIJAU | kode | `apps/web/src/lib/qty-stepper.ts` | [ ] |
-| 8 | Poles layar Smart Paste: `paste.tsx` (hero, kartu textarea + counter + Bersihkan, CTA) dan `paste-confirm.tsx` (banner verifikasi dari data draft — TANPA % karangan, kartu item + thumbnail + stepper, kartu ongkir "Butuh konfirmasi", rincian subtotal/ongkir/total + DP diterima + sisa, CTA "Konfirmasi & Simpan Pesanan" + sekunder) | UI | `paste.tsx`, `paste-confirm.tsx` | [ ] |
-| 9 | Poles layar Kelola Pesanan: kartu Stitch (no. order + waktu, nama+telepon, badge status, box item pertama + thumbnail + total, micro-card DP masuk/sisa, aksi cepat = nextAction existing + tombol sekunder "Ingatkan WA" reuse `wa-update`, sticky bottom "Pesanan manual"+"Smart Paste"). **Tanpa**: banner Pickup Kurir, badge notif, "Est. 1–2 Hari" | UI | `orders.tsx` | [ ] |
-| 10 | Poles layar Detail Order: header ringkas (no. order + salin + badge + waktu), stepper visual 5 langkah (mapping task 5), kartu pelanggan (Chat WA + Telepon + salin alamat; tanpa "order ke-N"), daftar item (thumbnail + varian + qty + sisa stok dari SELECT yang ditambah), rincian finansial, audit pembayaran (riwayat `payments`; TANPA "Divalidasi oleh"), callout sisa, sub-aksi "Kirim link resi" (reuse `kurir.ts`) + "Cetak nota" (`window.print` reuse kuitansi; angka `money.ts`), sticky bottom "Tagih WA" + "Catat pelunasan Rp…" (modal bottom-sheet memanggil form `record_payment` existing, validasi zod sama) | UI | `orders-detail.tsx` | [ ] |
-| 11 | Query read-only: tambah kolom stok + foto pada SELECT existing (lihat §0.3; ACC khusus) — TANPA RPC | UI-data | `orders.tsx`, `orders-detail.tsx` (query di route) | [ ] |
-| 12 | `pnpm lint` + `typecheck` + `test` + `build` hijau; guard `check:mojibake` hijau | ops | — | [ ] |
-| 13 | Smoke `tests/order-stitch-smoke.spec.ts` (10 CEK, §5) RED dulu terhadap bundle lama → HIJAU di staging; regresi: g1, beranda, katalog, ui-quickwins | test | `tests/order-stitch-smoke.spec.ts` | [ ] |
-| 14 | Screenshot AFTER + evidence + `retest-results.json` (pemetaan CEK↔audit) | evidence | `docs/evidence/ui-stitch-order/` | [ ] |
-| 15 | CI staging → ACC promosi → produksi → smoke produksi → **tag `ui-stitch-order-production-v1` SEBELUM docs** (#75) | ops | — | [ ] |
-| 16 | LAPORAN: AGENTS status + LESSONS #99 + REVIEW + ROADMAP backlog + provenance | docs | AGENTS/LESSONS/REVIEW/ROADMAP | [ ] |
+| 1 | Screenshot BEFORE 3 layar (bundle staging sekarang; desktop + viewport HP) | evidence | `docs/evidence/ui-stitch-order/before/` | [x] |
+| 2 | RED unit `uang-ringkas` (6 test) — wrapper `money.ts` | test | `apps/web/src/lib/uang-ringkas.test.ts` | [x] |
+| 3 | Implement `uang-ringkas.ts` → HIJAU | kode | `apps/web/src/lib/uang-ringkas.ts` | [x] |
+| 4 | RED unit `order-stitch-mapping` (5 test) — stepper 5 langkah dari `LANGKAH_UI` + (status, sisa) | test | `apps/web/src/lib/order-stitch-mapping.test.ts` | [x] |
+| 5 | Implement `order-stitch-mapping.ts` → HIJAU | kode | `apps/web/src/lib/order-stitch-mapping.ts` | [x] |
+| 6 | RED unit `qty-stepper` (3 test) — naik/turun qty tanpa ≤0 | test | `apps/web/src/lib/qty-stepper.test.ts` | [x] |
+| 7 | Implement `qty-stepper.ts` → HIJAU | kode | `apps/web/src/lib/qty-stepper.ts` | [x] |
+| 8 | Poles layar Smart Paste: `paste.tsx` (hero, kartu textarea + counter + Bersihkan, CTA) dan `paste-confirm.tsx` (banner verifikasi dari data draft — TANPA % karangan, kartu item + thumbnail + stepper, kartu ongkir "Butuh konfirmasi", rincian subtotal/ongkir/total + DP diterima + sisa, CTA "Konfirmasi & Simpan Pesanan" + sekunder) | UI | `paste.tsx`, `paste-confirm.tsx` | [x] |
+| 9 | Poles layar Kelola Pesanan: kartu Stitch (no. order + waktu, nama+telepon, badge status, box item pertama + thumbnail + total, micro-card DP masuk/sisa, aksi cepat = nextAction existing + tombol sekunder "Ingatkan WA" reuse `wa-update`, sticky bottom "Pesanan manual"+"Smart Paste"). **Tanpa**: banner Pickup Kurir, badge notif, "Est. 1–2 Hari" | UI | `orders.tsx` | [x] |
+| 10 | Poles layar Detail Order: header ringkas (no. order + salin + badge + waktu), stepper visual 5 langkah (mapping task 5), kartu pelanggan (Chat WA + Telepon + salin alamat; tanpa "order ke-N"), daftar item (thumbnail + varian + qty + sisa stok dari SELECT yang ditambah), rincian finansial, audit pembayaran (riwayat `payments`; TANPA "Divalidasi oleh"), callout sisa, sub-aksi "Kirim link resi" (reuse `kurir.ts`) + "Cetak nota" (`window.print` reuse kuitansi; angka `money.ts`), sticky bottom "Tagih WA" + "Catat pelunasan Rp…" (modal bottom-sheet memanggil form `record_payment` existing, validasi zod sama) | UI | `orders-detail.tsx` | [x] |
+| 11 | Query read-only: tambah kolom stok + foto pada SELECT existing (lihat §0.3; ACC khusus) — TANPA RPC | UI-data | `orders.tsx`, `orders-detail.tsx` (query di route) | [x] |
+| 12 | `pnpm lint` + `typecheck` + `test` + `build` hijau; guard `check:mojibake` hijau | ops | — | [x] |
+| 13 | Smoke `tests/order-stitch-smoke.spec.ts` (10 CEK, §5) RED dulu terhadap bundle lama → HIJAU di staging; regresi: g1, beranda, katalog, ui-quickwins | test | `tests/order-stitch-smoke.spec.ts` | [x] |
+| 14 | Screenshot AFTER + evidence + `retest-results.json` (pemetaan CEK↔audit) | evidence | `docs/evidence/ui-stitch-order/` | [x] |
+| 15 | CI staging → ACC promosi → produksi → smoke produksi → **tag `ui-stitch-order-production-v1` SEBELUM docs** (#75) | ops | — | [x] |
+| 16 | LAPORAN: AGENTS status + LESSONS #99 + REVIEW + ROADMAP backlog + provenance | docs | AGENTS/LESSONS/REVIEW/ROADMAP | [x] |
 
 ## 4. Golden test matrix (WAJIB — dibekukan di fase PLAN)
 
