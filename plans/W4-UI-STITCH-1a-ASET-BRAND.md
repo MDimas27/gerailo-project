@@ -1,0 +1,131 @@
+# W4-UI-STITCH-1a-ASET-BRAND — Micro-slice aset brand (logo/splash/icon/favicon)
+
+> dibuat 7 Des 2026 · status: DRAFT · micro-slice di antara Modul 1 dan Modul 2
+> (ACC founder: icon homescreen dibutuhkan pilot 17 Des) · tag pola #75 ·
+> freeze: **tanpa `vite.config.ts`, tanpa dependensi baru, tanpa logic baru,
+> file statis saja** · `design/stitch/` = sumber visual; **TIDAK regenerate via
+> MCP** (MCP Stitch = backlog pasca-launch).
+
+## 0. Temuan audit (fakta, sebelum rencana)
+
+Audit 7 Des menemukan placement **sudah ada dan live sejak commit `8252df5`
+(23 Nov, "Brand: pasang logo, favicon, dan splash final")**:
+
+| Aset Stitch (`design/stitch/…`) | Dimensi file Stitch | Placement existing (`apps/web/public/…`) | Dimensi | Status |
+|---|---|---|---|---|
+| `logo_splash_screen_gerailo/screen.png` | 1200×1024 | `branding/splash.png` | 1200×1024 | **byte-identik** (sha256 `8dee1137…`) — sudah diadopsi |
+| `icon_pwa_homescreen_gerailo_512x512/screen.png` | **200×200 (preview)** | `icons/icon-192.png`, `icons/icon-512.png` | 192/512 | desain identik; resolusi public LEBIH TINGGI dari file Stitch (preview) → **jangan diganti** (upscale = kualitas turun) |
+| idem | 200×200 | `icons/icon-maskable-192.png`, `icon-maskable-512.png` | 192/512 | identik + safe-zone maskable OK |
+| `favicon_address_bar_gerailo_64x64/screen.png` | **200×200 (preview)** | `favicon.png` (64), `favicon-32.png` (32), `icons/apple-touch-icon.png` (180) | 32/64/180 | identik, resolusi target sudah ada |
+
+Referensi `apps/web/index.html` (sudah benar, **tidak diubah**):
+`favicon.png` 64 · `favicon-32.png` 32 · `icons/apple-touch-icon.png` ·
+`branding/splash.png` (apple-touch-startup-image).
+Manifest PWA di `vite.config.ts` **sudah** menunjuk `/icons/icon-{192,512}.png`
+(`any`) + `/icons/icon-maskable-{192,512}.png` (`maskable`) — **file yang sama
+dengan yang dipoles; config TIDAK disentuh** (freeze).
+
+**Gap nyata yang tersisa (satu-satunya delta kode):**
+1. **`icons/apple-touch-icon.png` = RGBA (alpha)** dengan sudut transparan.
+   Apple mensyaratkan ikon **opaque** — iOS dapat mengomposit alpha dengan latar
+   gelap/aneh di homescreen. Perbaikan = turunkan ulang 180×180 **opaque
+   full-bleed** dari master `icon-512.png` (tanpa desain baru, tanpa MCP).
+2. `apple-touch-startup-image` menunjuk splash 1200×1024 yang **tidak cocok
+   dimensi iPhone mana pun** → referensi inert di iOS modern. **Matrix splash
+   iOS = item B** (per ruling founder) — tidak dipaksa masuk scope; link
+   dibiarkan (harmless) dan dicatat di §Deviasi.
+
+> Catatan ekspektasi: tidak ada penggantian file ikon/favicon/manifest —
+> placement sudah sesuai Stitch. Cycle ini = verifikasi + 1 polish (apple-touch
+> opaque) + **bukti homescreen** (DoD founder).
+
+## 1. Tujuan sesi & kondisi akhir staging
+
+Setelah sesi: 4 aset brand terverifikasi placement-nya per-file (tabel §2),
+`apple-touch-icon.png` opaque 180×180 (iOS bersih, tanpa latar gelap), manifest
+PWA + index.html terbukti menunjuk aset yang ada dan dilayani 200 di staging &
+produksi, dan **homescreen Android + iOS menampilkan ikon Gerailo** dengan bukti
+screenshot before/after. Vitest **tetap 372**, pgTAP **tetap 678**, lint/
+typecheck/build hijau; tag `brand-assets-production-v1` sebelum docs (#75).
+
+## 2. Tabel placement per-file (DIBEKUKAN untuk ACC founder)
+
+| # | File target | Aksi | Sumber | Catatan |
+|---|---|---|---|---|
+| 1 | `apps/web/public/icons/apple-touch-icon.png` | **GANTI** (derive 180×180 opaque, squircle di atas warna tepi teal yang di-sample dari `icon-512.png`; tanpa desain baru) | `icon-512.png` (master existing) | satu-satunya file yang berubah; PNG menjadi RGB (tanpa alpha) |
+| 2 | `apps/web/public/icons/icon-192.png` | verifikasi saja (tidak diubah) | existing (identik Stitch) | DoD: dimensi 192×192, RGB/RGBA sah, dilayani 200 |
+| 3 | `apps/web/public/icons/icon-512.png` | verifikasi saja | existing | idem 512 |
+| 4 | `apps/web/public/icons/icon-maskable-192.png` | verifikasi saja | existing | safe-zone ada |
+| 5 | `apps/web/public/icons/icon-maskable-512.png` | verifikasi saja | existing | idem |
+| 6 | `apps/web/public/favicon.png` (64) | verifikasi saja | existing | dipakai tab browser |
+| 7 | `apps/web/public/favicon-32.png` (32) | verifikasi saja | existing | idem |
+| 8 | `apps/web/public/branding/splash.png` | verifikasi saja (byte-identik Stitch) | existing | startup link inert → §Deviasi (matrix = B) |
+| 9 | `apps/web/index.html` | **TIDAK diubah** (sudah benar) | — | verifikasi 4 referensi |
+| 10 | `apps/web/vite.config.ts` | **TIDAK disentuh** (freeze) | — | manifest icons sudah lengkap + maskable |
+
+## 3. Task berurutan (urutan beku)
+
+| # | Task | Jenis | File utama | Selesai |
+|---|---|---|---|---|
+| 1 | Audit + screenshot BEFORE homescreen (Android terpasang bundle produksi sekarang; iOS founder-manual bila tak ada perangkat) | evidence | `docs/evidence/ui-stitch-brand/before/` | [ ] |
+| 2 | RED probe: buktikan `apple-touch-icon.png` saat ini RGBA/alpha (`colorType=6`) + render iOS-mock gelap | probe | `docs/evidence/ui-stitch-brand/red-apple-touch.txt` | [ ] |
+| 3 | Script derive `scripts/derive-brand-icon.mjs` (Playwright render 180×180 opaque dari `icon-512.png`; tanpa dependensi baru, tanpa MCP) | tooling | `scripts/derive-brand-icon.mjs` | [ ] |
+| 4 | Jalankan derive → `apps/web/public/icons/apple-touch-icon.png` opaque (RGB) → verifikasi `colorType=2`, 180×180 | aset | `apps/web/public/icons/apple-touch-icon.png` | [ ] |
+| 5 | `pnpm lint` + `typecheck` + `test` (372) + `build` hijau; cek `dist/` memuat ikon; `check:mojibake` | ops | — | [ ] |
+| 6 | Deploy staging (CI push) → capture AFTER di staging (asset 200 + manifest + homescreen) | ops/evidence | `docs/evidence/ui-stitch-brand/after/` | [ ] |
+| 7 | ACC promosi → production deploy → **smoke pasca-deploy produksi**: `/icons/apple-touch-icon.png` 200 `image/png` opaque, manifest (192/512 any+maskable), favicon, splash; homescreen produksi | ops | — | [ ] |
+| 8 | Tag **`brand-assets-production-v1` SEBELUM docs** (#75) → laporan/AGENTS/LESSONS/REVIEW/ROADMAP | docs | — | [ ] |
+
+## 4. Golden test matrix (tanpa unit test baru — DoD founder: Vitest 372 tetap)
+
+| # | Bukti | Fixture/sumber | Assert | RED proof | File |
+|---|---|---|---|---|---|
+| B1 | apple-touch opaque | syarat Apple (ikon opaque, tanpa alpha) + master `icon-512.png` | PNG `colorType=2` (RGB), 180×180, tidak ada piksel alpha | probe `colorType=6` (RGBA) sebelum derive tersimpan | `docs/evidence/ui-stitch-brand/red-apple-touch.txt` |
+| B2 | placement lengkap | tabel §2 | semua 8 file ada; dimensi header PNG sesuai (32/64/180/192/512); splash sha256 = Stitch | n/a (audit) | `retest-results.json` |
+| B3 | served di staging & produksi | `index.html` + manifest `vite.config.ts` | HTTP 200 + `content-type: image/png` untuk apple-touch/icon-192/512/maskable/favicon/splash; manifest memuat 4 entri ikon | — | output smoke |
+| B4 | homescreen | DoD founder | screenshot ikon Gerailo di homescreen Android (sebelum/sesudah) + iOS (founder-manual ≤24 jam) | — | `before/`, `after/` |
+| B5 | regresi | kanonik | Vitest **372** tetap, pgTAP **678** tetap (nol DB), lint/typecheck/build hijau | — | CI |
+
+## 5. Lane & kepemilikan berkas
+
+| Lane | Agent | Boleh menulis | Serial/paralel | Gate |
+|---|---|---|---|---|
+| Aset (suci) | 1 penulis | `apps/web/public/icons/apple-touch-icon.png`, `scripts/derive-brand-icon.mjs` | serial | RED probe B1 → opak |
+| Evidence/docs | 1 penulis (setelah aset) | `docs/evidence/ui-stitch-brand/**`, AGENTS/LESSONS/REVIEW/ROADMAP/plan | serial-setelah-commit | tag #75 |
+| DILARANG | — | `apps/web/vite.config.ts`, `apps/web/index.html` (hanya verifikasi), `packages/supabase/**`, `apps/worker/**`, `package.json` (tanpa dependensi baru), file ikon lain (no-op) | — | stop condition |
+
+## 6. Definition of Done
+
+- [ ] Placement per-file §2 terbukti (8 file, dimensi, sha256 splash = Stitch)
+- [ ] `apple-touch-icon.png` opaque RGB 180×180; RED probe alpha tersimpan
+- [ ] Vitest **372** tetap (tanpa test baru) · pgTAP **678** tetap · lint/typecheck/build/mojibake hijau
+- [ ] Screenshot **homescreen before/after Android** + iOS (founder ≤24 jam, hasil ke evidence)
+- [ ] Smoke pasca-deploy produksi: 6 URL aset 200 `image/png` + manifest 4 ikon
+- [ ] Tag `brand-assets-production-v1` SEBELUM docs; REVIEW MERGE; AGENTS/LESSONS/ROADMAP
+- [ ] Nol perubahan `vite.config.ts`/`index.html`/dependensi/logic; evidence tanpa PII
+
+## 7. Risiko & mitigasi & rollback
+
+| Risiko | Mitigasi |
+|---|---|
+| Derive mengubah tampilan ikon iOS (warna latar beda) | latar = warna tepi teal yang di-sample dari `icon-512.png`; screenshot before/after founder |
+| Playwright render menghasilkan alpha | assert `colorType=2` + cek piksel sudut; bila alpha → set `body{background}` + `omitBackground:false` |
+| Cache ikon homescreen (PWA lama) | uji dengan uninstall/reinstall di perangkat uji; catat di evidence |
+| Founder mengharapkan penggantian ikon | tabel §0/§2 jujur: placement sudah ada sejak `8252df5`, resolusi publik > preview Stitch |
+| Splash iOS matrix | item B (ruling); link inert dibiarkan + dicatat §Deviasi |
+| Rollback | revert 1 file (`apple-touch-icon.png`) ke commit sebelumnya; DB nol perubahan |
+
+## 8. Deviasi dari plan (diisi saat berjalan, dengan alasan)
+
+- **Splash iOS matrix = item B** (ruling founder): file splash 1200×1024
+  byte-identik Stitch; `apple-touch-startup-image` tanpa media query tidak
+  cocok dimensi iPhone → inert, dibiarkan (harmless). Penanganan matrix
+  (multi-resolusi + media queries) = backlog beta.
+- **Tidak ada penggantian icon/favicon/manifest**: resolusi target sudah benar
+  dan desain identik; file Stitch = preview 200×200 (upscale dilarang).
+
+## 9. BACKLOG (di luar scope)
+
+- **B**: splash iOS matrix (multi-resolusi 1179×2556/1290×2796 dll + media queries).
+- **C**: `apple-touch-icon` varian dark/tinted (iOS 18) bila diminta pilot.
+- **C**: MCP Stitch generate aset vektor/export beresolusi tinggi pasca-launch.
