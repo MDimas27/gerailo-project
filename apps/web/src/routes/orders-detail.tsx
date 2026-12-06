@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
+import {
+  ImageIcon,
+  MessageCircle,
+  Phone,
+  Printer,
+  Send,
+} from "lucide-react";
 
 import {
   completeOrderSchema,
@@ -9,6 +16,7 @@ import {
   parseRupiah,
   recordPaymentSchema,
   setShippingSchema,
+  tautanLacak,
   templateUpdateWa,
   type PaymentKanal,
   type PaymentJenis,
@@ -23,23 +31,36 @@ import {
   useOrders,
   usePaymentProofUrl,
   type OrderRecord,
-  type OrderStatus,
 } from "@/hooks/use-orders";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useProducts } from "@/hooks/use-products";
 import { fieldErrorsFrom, pesanAksi } from "@/lib/form-error";
+import { urlGambarPublik } from "@/lib/katalog-media";
+import { stepperSellerDetail } from "@/lib/order-stitch-mapping";
 import { pembayaranEfektif, ringkasOrder } from "@/lib/order-presentation";
 import { rpcAmount } from "@/lib/rpc-amount";
 import { supabase } from "@/lib/supabase";
 
-const LANGKAH_UI: Array<{ label: string; status: OrderStatus[] }> = [
-  { label: "Dikonfirmasi", status: ["DIKONFIRMASI", "DP_DITERIMA"] },
-  { label: "Siap dikirim", status: ["SIAP_DIKIRIM"] },
-  { label: "Dalam pengiriman", status: ["DIKIRIM"] },
-  { label: "Selesai", status: ["SELESAI"] },
-];
-
 const JENIS_OPSI: PaymentJenis[] = ["DP", "PELUNASAN", "COD"];
+
+/** Nomor wa.me dari telepon bebas format (pola sama dengan halaman transaksi). */
+function nomorWhatsApp(kontak: string): string | null {
+  const digit = kontak.replace(/\D/g, "");
+
+  if (digit.length < 8 || digit.length > 15) {
+    return null;
+  }
+
+  return digit.startsWith("0") ? `62${digit.slice(1)}` : digit;
+}
+
+function inisial(nama: string): string {
+  const bagian = nama.trim().split(/\s+/).filter(Boolean);
+  const depan = bagian[0]?.[0] ?? "?";
+  const belakang = bagian.length > 1 ? bagian[bagian.length - 1]?.[0] ?? "" : "";
+
+  return (depan + belakang).toUpperCase();
+}
 const KANAL_OPSI: PaymentKanal[] = [
   "MANUAL",
   "COD",
@@ -342,6 +363,7 @@ export function OrderDetailPage() {
   const [info, setInfo] = useState("");
   const [galat, setGalat] = useState("");
   const [galatField, setGalatField] = useState<GalatField>({});
+  const [tersalinAlamat, setTersalinAlamat] = useState(false);
 
   if (isPending) {
     return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
@@ -394,10 +416,29 @@ export function OrderDetailPage() {
     metode_bayar: order.metode_bayar,
   });
   const aksi = ringkasan.aksi;
-  const statusIndex =
-    order.status === "DRAFT" || order.status === "BATAL"
-      ? -1
-      : LANGKAH_UI.findIndex((langkah) => langkah.status.includes(order.status));
+  const stepper = stepperSellerDetail({
+    status: order.status,
+    sudah_dibayar: order.sudah_dibayar,
+    sisa,
+  });
+  const nomorWa = nomorWhatsApp(order.telepon_pelanggan);
+  const lacak = tautanLacak(order.kurir_nama, order.nomor_resi);
+
+  async function salinAlamat() {
+    const alamat = order.alamat_pelanggan ?? "";
+
+    if (!alamat) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(alamat);
+      setTersalinAlamat(true);
+      setTimeout(() => setTersalinAlamat(false), 2000);
+    } catch {
+      setGalat("Alamat belum bisa disalin — salin manual.");
+    }
+  }
   const bisaBayar = aksi.kind === "BAYAR";
   const bisaKirim = ["DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM"].includes(order.status);
   const bisaSiap = ["DIKONFIRMASI", "DP_DITERIMA"].includes(order.status);
@@ -592,7 +633,15 @@ export function OrderDetailPage() {
           ← Daftar pesanan
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <h1 className="text-2xl font-semibold tabular-nums text-ink">{order.nomor}</h1>
+          <div className="flex min-w-0 flex-col gap-1">
+            <h1 className="text-2xl font-semibold tabular-nums text-ink">{order.nomor}</h1>
+            <p className="text-xs text-muted">
+              {new Date(order.created_at).toLocaleString("id-ID")}
+              {Array.isArray(order.metode_bayar)
+                ? ` · ${order.metode_bayar.join(", ")}`
+                : ` · ${order.metode_bayar}`}
+            </p>
+          </div>
           <div className="flex flex-wrap gap-1.5">
             <Badge
               variant={
@@ -615,20 +664,122 @@ export function OrderDetailPage() {
         </p>
       </div>
 
-      <Card className="flex flex-col gap-2 p-4">
-        <p className="text-xs font-semibold text-muted">Alur pesanan</p>
-        <div className="flex flex-wrap gap-1.5">
-          {LANGKAH_UI.map((langkah, index) => (
-            <Badge key={langkah.label} variant={index <= statusIndex ? "success" : "neutral"}>
-              {langkah.label}
-            </Badge>
-          ))}
+      <Card className="flex flex-col gap-3 p-4">
+        <div className="flex items-center justify-between gap-2">
+          <p className="text-sm font-semibold text-ink">Alur pesanan</p>
+          {stepper ? (
+            <span className="text-[11px] font-medium text-muted">
+              {stepper.filter((tahap) => tahap.status === "selesai").length}/
+              {stepper.length} selesai
+            </span>
+          ) : null}
         </div>
-        {order.status === "DIKIRIM" ? (
+        {stepper ? (
+          <ol className="flex items-start justify-between gap-1">
+            {stepper.map((tahap) => {
+              const selesai = tahap.status === "selesai";
+              const aktif = tahap.status === "aktif";
+
+              return (
+                <li
+                  className="flex min-w-0 flex-1 flex-col items-center gap-1"
+                  key={tahap.kunci}
+                >
+                  <span
+                    className={
+                      "flex size-6 items-center justify-center rounded-full text-[11px] font-bold " +
+                      (selesai
+                        ? "bg-primary text-white"
+                        : aktif
+                          ? "bg-warning text-white"
+                          : "bg-border text-muted")
+                    }
+                  >
+                    {selesai ? "✓" : <span className="size-1.5 rounded-full bg-current" />}
+                  </span>
+                  <span
+                    className={
+                      "text-center text-[10px] leading-tight " +
+                      (aktif
+                        ? "font-semibold text-warning"
+                        : selesai
+                          ? "font-medium text-ink"
+                          : "text-muted")
+                    }
+                  >
+                    {tahap.label}
+                  </span>
+                  {tahap.detail ? (
+                    <span className="text-center text-[10px] leading-tight text-muted">
+                      {tahap.detail}
+                    </span>
+                  ) : null}
+                </li>
+              );
+            })}
+          </ol>
+        ) : (
+          <p className="text-xs text-muted">
+            {order.status === "BATAL"
+              ? "Pesanan dibatalkan — alur kerja tidak berjalan."
+              : "Konfirmasi pesanan untuk memulai alur kerja."}
+          </p>
+        )}
+        {order.status === "DIKIRIM" || order.status === "SELESAI" ? (
           <p className="text-xs text-muted">
             Kurir: {order.kurir_nama ?? "-"} · Resi: {order.nomor_resi ?? "-"}
           </p>
         ) : null}
+      </Card>
+
+      <Card className="flex flex-col gap-3 p-4">
+        <div className="flex items-center gap-2">
+          <span className="flex size-10 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
+            {inisial(order.nama_pelanggan)}
+          </span>
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-ink">
+              {order.nama_pelanggan}
+            </p>
+            <p className="text-xs tabular-nums text-muted">
+              {order.telepon_pelanggan}
+            </p>
+          </div>
+        </div>
+        {order.alamat_pelanggan ? (
+          <div className="flex items-start justify-between gap-2 rounded-control bg-background p-2">
+            <p className="min-w-0 flex-1 text-xs text-ink">{order.alamat_pelanggan}</p>
+            <button
+              className="no-print shrink-0 text-[11px] font-semibold text-primary"
+              type="button"
+              onClick={() => void salinAlamat()}
+            >
+              {tersalinAlamat ? "Tersalin ✓" : "Salin"}
+            </button>
+          </div>
+        ) : null}
+        <div className="no-print grid grid-cols-2 gap-2">
+          {nomorWa ? (
+            <a
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control bg-primary-soft px-3 text-xs font-semibold text-primary"
+              href={`https://wa.me/${nomorWa}`}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <MessageCircle aria-hidden="true" className="size-3.5" />
+              Chat WA
+            </a>
+          ) : null}
+          {order.telepon_pelanggan.trim() ? (
+            <a
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+              href={`tel:${order.telepon_pelanggan.replace(/[^\d+]/g, "")}`}
+            >
+              <Phone aria-hidden="true" className="size-3.5" />
+              Telepon
+            </a>
+          ) : null}
+        </div>
       </Card>
 
       {order.share_token ? <KartuBagikanBuyer order={order} /> : null}
@@ -637,16 +788,37 @@ export function OrderDetailPage() {
         <KartuLaporanBayar order={order} />
       ) : null}
 
-      <Card className="flex flex-col gap-2 p-4">
+      <Card className="flex flex-col gap-3 p-4">
         <p className="text-sm font-semibold text-ink">Item pesanan</p>
         {order.items.map((item) => {
           const produk = products.data?.find((product) => product.id === item.product_id);
+          const nama = item.nama_produk ?? produk?.nama ?? "Produk";
+
           return (
-            <div key={item.id} className="flex justify-between gap-3 text-sm">
-              <span className="min-w-0 flex-1 truncate text-ink">
-                {produk?.nama ?? "Produk"} × {item.qty}
-              </span>
-              <span className="shrink-0 tabular-nums text-ink">
+            <div key={item.id} className="flex items-start gap-3">
+              {item.foto_paths[0] ? (
+                <img
+                  alt={nama}
+                  className="size-14 shrink-0 rounded-control border border-border object-cover"
+                  src={urlGambarPublik(item.foto_paths[0])}
+                />
+              ) : (
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-control border border-border bg-background text-muted">
+                  <ImageIcon aria-hidden="true" className="size-5" />
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <p className="truncate text-sm font-medium text-ink">
+                  {nama} × {item.qty}
+                </p>
+                <p className="text-xs tabular-nums text-muted">
+                  {formatRupiah(item.harga_satuan)} / item
+                  {item.saldo_stok !== null
+                    ? ` · Sisa stok: ${item.saldo_stok.toString()}`
+                    : ""}
+                </p>
+              </div>
+              <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
                 {formatRupiah(item.subtotal)}
               </span>
             </div>
@@ -670,7 +842,44 @@ export function OrderDetailPage() {
             <span className="tabular-nums">{formatRupiah(sisa)}</span>
           </div>
         </div>
+        <div className="no-print flex flex-wrap gap-2">
+          {lacak ? (
+            <a
+              className="inline-flex min-h-10 items-center justify-center rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+              href={lacak}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              Lacak paket
+            </a>
+          ) : null}
+          <Button
+            size="sm"
+            type="button"
+            variant="secondary"
+            onClick={() => window.print()}
+          >
+            <Printer aria-hidden="true" className="size-3.5" />
+            Cetak nota
+          </Button>
+        </div>
       </Card>
+
+      {sisa > 0n && order.status !== "BATAL" ? (
+        <Card className="flex flex-col gap-1 border-warning/40 bg-warning/10 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-sm font-semibold text-warning">
+              Sisa tagihan (piutang)
+            </p>
+            <p className="text-lg font-bold tabular-nums text-warning">
+              {formatRupiah(sisa)}
+            </p>
+          </div>
+          <p className="text-xs text-muted">
+            Tagih via WhatsApp atau catat pelunasan setelah dana masuk.
+          </p>
+        </Card>
+      ) : null}
 
       <Card className="flex flex-col gap-2 p-4">
         <p className="text-sm font-semibold text-ink">Riwayat pembayaran</p>
@@ -699,8 +908,33 @@ export function OrderDetailPage() {
         <p className="text-xs text-muted">{aksi.bantuan}</p>
         {order.status === "DIKIRIM" && sisa > 0n ? (
           <p className="text-xs font-semibold text-danger">
-            Masih ada sisa {formatRupiah(sisa)} — catat pelunasan dulu.
+            Masih ada sisa {formatRupiah(sisa)} - catat pelunasan dulu.
           </p>
+        ) : null}
+        {sisa > 0n && nomorWa && order.status !== "BATAL" ? (
+          <a
+            className="no-print inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control bg-primary-soft px-3 text-xs font-semibold text-primary"
+            href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(
+              templateUpdateWa(
+                {
+                  status: order.status,
+                  nomor: order.nomor,
+                  shareToken: order.share_token,
+                  total: order.total,
+                  sudahDibayar: order.sudah_dibayar,
+                  kurirNama: order.kurir_nama,
+                  nomorResi: order.nomor_resi,
+                  adaLaporanPending: order.adaLaporanPending,
+                },
+                window.location.origin,
+              ),
+            )}`}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Send aria-hidden="true" className="size-3.5" />
+            Tagih via WA
+          </a>
         ) : null}
       </Card>
 
