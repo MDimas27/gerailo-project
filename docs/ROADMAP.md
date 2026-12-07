@@ -31,6 +31,7 @@
   - **Micro-slice aset brand (UI-STITCH-1a) produksi 7 Des** (tag `brand-assets-production-v1` → `4f1d914`): audit placement (sudah live sejak `8252df5`; file Stitch = preview 200×200); delta `apple-touch-icon.png` opaque 180 `colorType=2`; smoke produksi 8/8 aset + manifest 4 ikon; ikon homescreen Android terbukti. Lihat `plans/W4-UI-STITCH-1a-ASET-BRAND.md`.
   - **Cycle UI-STITCH-2 Modul 2 (katalog+pelacakan) produksi 7 Des** (tag `ui-stitch-katalog-pelacakan-production-v1` → `3d09ea2`): poles 2 layar publik + smoke S1–S20 + regresi 5 suite; evidence `docs/evidence/ui-stitch-katalog-pelacakan/`. Lihat `plans/W4-UI-STITCH-2-KATALOG-PELACAKAN.md`.
   - **Cycle UI-STITCH-3 (poles gabungan) produksi 7 Des** (tag `ui-stitch-3-production-v1` → `eb8044e`): delta re-baseline dipoles — Beranda/Produk/Pengaturan/Keuangan + sisa delta publik; smoke produksi S1–S20 + katalog + beranda + order-stitch 15/15; elemen Work Mode/Catat Kas/badge notifikasi/mode operasional = backlog (stop condition). Lihat `plans/W4-UI-STITCH-3-POLES-GABUNGAN.md`.
+  - **Cycle UI-STITCH-4 (poles Pengaturan lanjutan) produksi 8 Des** (tag `ui-stitch-4-production-v1` → `5d42ec1`): kartu WA usaha (wa.me + salin + empty-state jujur) + restyle kartu profil; kuota AI DIBUANG; elemen desain terlarang (Mode Operasional/Pustaka/Jam Operasional/verified/kuota) = backlog C. Smoke pengaturan 7/7 + regresi m8-t10 + katalog; evidence `docs/evidence/ui-stitch-4/`. Lihat `plans/W4-UI-STITCH-4-PENGATURAN-LANJUTAN.md`.
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
 

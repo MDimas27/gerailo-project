@@ -1,0 +1,31 @@
+{
+  "stamp": "080145",
+  "shotDir": "docs/evidence/ui-stitch-4/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 8 Des",
+  "bundle": "index-DClLyHVq.js (produksi @ 5d42ec1; staging index-5s0YLjTG.js @ cf9f74e)",
+  "ciRun": "47947661034",
+  "versionId": "6e7246c5-da51-4ffc-a284-37106f7f2313",
+  "ruang_lingkup": "diff sesi 9f0d711..9808666 — 6 commit: T1 audit+paritas C1+BEFORE, T2 spec MERAH, T3 poles settings, T2-fix lint, T5/T6 smoke+evidence, T7 produksi+tag",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "6 commit berlabel ui-stitch-4: T<n> (C3) — T1/T2/T3/T5-T6/T7 (+ 1 fix commit kecil T2 lint terdokumentasi); tidak ada bundling impl+test+evidence dalam satu commit" },
+    { "nama": "CEK2 locked-area", "lulus": true, "detail": "git diff --name-only = NOL berkas migrations/apps/worker/money.ts/src/lib/vite.config/wrangler/.env/supabase client/auth.tsx/main.tsx/index.html; kode hanya apps/web/src/routes/settings.tsx + tests/pengaturan-smoke.spec.ts + flag capture script TEST-only" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "dari log CI hijau: 47947661034 (docs push, 4/4) Vitest 372 passed + pgTAP Files=23 Tests=678; 47880047898 (staging, 4/4) pgTAP 678; 47945254941 (produksi, approval) 4/4; nol deviasi angka" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "settings.tsx diff tanpa Number()/parseInt/parseFloat; money.ts tidak disentuh; kartu WA = string kontak, bukan uang; nol logika uang baru" },
+    { "nama": "CEK5 jurnal-RLS-enum", "lulus": true, "detail": "nol SQL/RPC/jurnal/RLS/status/enum di diff (presentasi murni); migrasi produksi 'up to date'" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "grep diff: nol sk-/SERVICE_ROLE/eyJ/service_role; fixture kontak = nomor uji (0812-9999-8888 staging / 6281200000001 produksi); evidence tanpa token" },
+    { "nama": "CEK7 scope", "lulus": true, "detail": "hanya 2 POLES disetujui (kartu WA + restyle profil) + flag capture; kuota AI DIBUANG (limit konstanta SQL claim_ai_quota tak terekspos — dibuktikan 0003:~418); elemen terlarang absen (CEK4 suite: Mode Operasional/Pustaka/Jam Operasional/Toko Resmi/Kuota)" },
+    { "nama": "CEK8 guard-RED", "lulus": true, "detail": "RED run T2 tersimpan (red-run-t2.txt): CEK2 kartu WA + CEK2b empty-state + CEK5 HP GAGAL sebelum poles; RED probe desain = arsip kutipan code.html di audit T1 (pola Q3); guard absensi CEK4 lulus pra & pasca" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag ui-stitch-4-production-v1 -> 5d42ec1 (SHA yang di-deploy) dibuat SEBELUM commit docs T7 9808666 (pola #75); provenance: CI 47945254941, bundle DClLyHVq, Worker 6e7246c5, rollback 9403355a" },
+    { "nama": "CEK10 flake-encoding", "lulus": true, "detail": "CI flake infra Docker registry rate-limit/port x2 (bukan kode) -> rerun --failed hijau (pola #79); red-run-t2 awalnya UTF-16 (Tee PowerShell) dikonversi UTF-8 via node sebelum commit; mojibake baris tambahan diff = nol" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "infra", "blokir": false, "detail": "db-tests gagal 2x karena Docker registry rate-limit + port 54324 bentrok — bukan kode; rerun hijau; dicatat LESSONS #107" },
+    { "id": "F2", "jenis": "test", "blokir": false, "detail": "CEK2b assertion exact:true gagal walau empty-state tampil (paragraf lebih panjang) -> regex; ditemukan saat T5, diperbaiki sebelum commit T6" },
+    { "id": "F3", "jenis": "test", "blokir": false, "detail": "spec awalnya hardcode fixture staging -> diparametrisasi dua-lingkungan (SMOKE_NAMA_TOKO/SMOKE_KONTAK) di T7 agar smoke produksi valid" },
+    { "id": "F4", "jenis": "lint", "blokir": false, "detail": "let ber-initializer memicu no-useless-assignment -> helper cekKontakKosong (commit T2-fix)" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "8 Des 2026",
+  "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari sebelum launch 19 Des",
+  "tanpa_pii": true
+}

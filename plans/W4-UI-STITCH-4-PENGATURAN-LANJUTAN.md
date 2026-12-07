@@ -1,7 +1,7 @@
 # W4-UI-STITCH-4-PENGATURAN-LANJUTAN — Poles layar Pengaturan Usaha (delta desain aktif)
 
-> dibuat 7 Des 2026 · status: **DRAFT — menunggu GATE PLAN (revisi 8 Des: catatan C1–C4
-> arsitek diterapkan)** · SSoT visual =
+> dibuat 7 Des 2026 · status: **SELESAI — PRODUKSI 8 Des (tag
+> `ui-stitch-4-production-v1` → `5d42ec1`, review MERGE)** · SSoT visual =
 > project aktif `9722280792257201400` (terverifikasi via `get_project` di PREP,
 > updateTime `2026-12-07T02:28:47Z` = identik re-baseline → **delta desain baru =
 > nol**; layar `pengaturan_usaha` hash `d5a1848a` unchanged) · SSoT fungsional =
@@ -84,7 +84,7 @@ duplikasi map presentasi sudah ada di `stock-history-drawer.tsx:14`).
 | 5 | **Smoke staging**: `pengaturan-smoke` HIJAU + regresi `m8-t10` + katalog 22 CEK (sekuenrial `--workers=1`, #103/#105) | test | `tests/*` | - | [x] |
 | 6 | Evidence **menutup** kanonik (append hasil smoke + AFTER): `retest-results.json`, BEFORE/AFTER PNG desktop+HP, `verify-manual-founder.md` | docs | `docs/evidence/ui-stitch-4/` | `ui-stitch-4: T6` | [x] |
 | 7 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval founder → smoke produksi (pengaturan + m8-t10 + katalog ringkas) → **tag `ui-stitch-4-production-v1` SEBELUM docs (#75)** | ops | — | `ui-stitch-4: T7` | [x] |
-| 8 | Laporan penutup: `/ecc-review` + `/ecc-laporan` — AGENTS status, LESSONS **#107**, ROADMAP backlog, plan SELESAI, tree bersih HEAD=origin/main | docs | AGENTS, LESSONS, ROADMAP, plans | `ui-stitch-4: T8` | [ ] |
+| 8 | Laporan penutup: `/ecc-review` + `/ecc-laporan` — AGENTS status, LESSONS **#107**, ROADMAP backlog, plan SELESAI, tree bersih HEAD=origin/main | docs | AGENTS, LESSONS, ROADMAP, plans | `ui-stitch-4: T8` | [x] |
 
 ## 4. Golden test matrix (ditetapkan di fase PLAN)
 
@@ -202,7 +202,29 @@ presisi di `docs/evidence/ui-stitch-4/retest-results.json` (T1b/T1c).
   staging berbeda dari produksi; assertion tidak lagi hardcode nilai staging.
 - Open item: verify manual HP founder ≤24 jam (checklist `verify-manual-founder.md`).
 
-## 9. BACKLOG (temuan sesi ini yang di luar scope)
+## 10. Review (/ecc-review, 8 Des 2026) — verdict: **MERGE**
+
+Bukti: `docs/evidence/ui-stitch-4/review.json` (CEK1–CEK10, 10 pass, 4 temuan
+non-blokir). Ruang lingkup = diff sesi `9f0d711..9808666` (6 commit, label
+`ui-stitch-4: T<n>` per C3). Angka kanonik dari log CI `47947661034` (4/4):
+pgTAP `Files=23, Tests=678` · Vitest **372 passed** · lint/typecheck/build hijau.
+
+- **Locked-area nol** (grep `git diff --name-only`: tidak ada
+  migrations/worker/money.ts/src/lib/vite.config/wrangler/.env/auth/main/index.html);
+  kode = `settings.tsx` + spec baru + flag capture TEST-only. **Nol DB** → rollback
+  penuh aman ke Worker `9403355a-…`.
+- Money/jurnal/RLS: nol `Number()`/parse pada uang; nol SQL/RPC/status baru;
+  secret-scan diff bersih; PII: hanya nomor uji.
+- **RED terbukti**: `red-run-t2.txt` — CEK2/CEK2b/CEK5 gagal sebelum poles →
+  hijau 7/7 setelah T3. Guard absensi CEK4 (5 pola terlarang) lulus pra & pasca.
+- **Tag sebelum docs (#75)**: tag `ui-stitch-4-production-v1` → `5d42ec1`
+  (SHA yang di-deploy) dibuat sebelum commit docs `9808666`.
+
+Temuan (non-blokir): F1 flake infra Docker registry ×2 → rerun hijau (pola #79);
+F2 assertion `exact:true` → regex (T5); F3 spec diparametrisasi dua-lingkungan
+(T7); F4 lint let-initializer → helper (commit T2-fix).
+
+## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - Badge "verified" + chip "Toko Resmi Aktif" (klaim tanpa dasar; status katalog sudah tampil sebagai chip existing)
 - Elemen kuota Smart Paste AI (butuh RPC/endpoint baca limit; angka desain "38/100" = karangan; limit riil STARTER = 300 di SQL)
