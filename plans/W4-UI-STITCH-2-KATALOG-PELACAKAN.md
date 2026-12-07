@@ -80,6 +80,50 @@ tetap dijalankan sebagai regresi. Edge yang dijaga: produk nonaktif tak tampil
 (CEK4), sisa DP/jatuh tempo tampil hanya bila ada (P3 kondisional), kartu "Lacak
 paket" hanya bila kurir+resi terisi (#80).
 
+### 4b. Enumerasi suite baru S1–S20 (kondisi ACC PREP: tabel CEK eksplisit per layar)
+
+Berkas baru `tests/katalog-pelacakan-smoke.spec.ts` — **terpisah, tidak fork/timpa
+22 CEK katalog existing**; keduanya dijalankan. Data uji = business/order TEST saja.
+
+**Layar katalog `/toko/:slug` (S1–S10):**
+
+| CEK | Assert | Jenis |
+|---|---|---|
+| S1 | bundle staging = hash CI (`SMOKE_EXPECT_BUNDLE`) | regresi |
+| S2 | header toko: logo/fallback inisial + nama + deskripsi | poles |
+| S3 | grid 2 kolom HP + foto lazy (screenshot) | poles |
+| S4 | harga promo: harga lama dicoret + nominal tabular benar (format `money.ts`) | poles |
+| S5 | grid TANPA angka stok (`/\d+\s*(pcs|unit|buah)/` ditolak) | guard |
+| S6 | TANPA rating / "terjual N" | guard |
+| S7 | TANPA keranjang ("Item dipilih") — putusan B | guard |
+| S8 | tombol "Pesan via WhatsApp" + teks WA single-item tidak berubah (regex kanonik) | regresi jalur beli |
+| S9 | footer "Katalog diterbitkan melalui Gerailo." + kontak | regresi |
+| S10 | header no-store + og:image 200 (preview WA tidak rusak) | regresi |
+
+**Layar pelacakan `/t/:token` (S11–S20):**
+
+| CEK | Assert | Jenis |
+|---|---|---|
+| S11 | stepper 5 tahap `tahapanBuyer` sesuai status order uji | regresi #80 |
+| S12 | kartu rekening + tombol salin + toast | poles |
+| S13 | panel DP (total/DP dibayar/sisa/jatuh tempo) hanya bila ada sisa | kondisional |
+| S14 | kartu pengiriman kurir+resi (link tracking) bila terisi; "Lacak paket" hanya bila resi | regresi #80 |
+| S15 | masking PII: tanpa telepon penuh/alamat penuh (regex) | guard |
+| S16 | TANPA "Estimasi"/tanggal karangan — putusan C | guard |
+| S17 | CTA WA "Konfirmasi via WhatsApp" + teks template tidak berubah | regresi |
+| S18 | footer + badge "aman · tanpa login" | poles |
+| S19 | tombol cetak/PDF masih ada | regresi P1 sisa |
+| S20 | no-store `/t/*` (token = capability, tidak boleh cache) | regresi rules/00 §13 |
+
+Catatan eksekusi (klarifikasi ACC PLAN): RED probe desain = **arsip kutipan bukti**
+dari `code.html` Stitch (nomor baris "Estimasi Tiba", angka stok, rating, bottom bar
+keranjang) di `docs/evidence/ui-stitch-katalog-pelacakan/red-desain-probe.txt` —
+bukan test yang gagal (Q3: Vitest 372 tetap). SW cache = prosedur verifikasi
+(hard refresh/incognito), **bukan perubahan kode SW** (logika baru = stop condition).
+Tag Task 8 = `ui-stitch-katalog-pelacakan-production-v1`; bila poles pelacakan
+ter-cut → menyusut `ui-stitch-katalog-production-v1`. Checklist verify manual HP
+founder 2 layar masuk evidence (pola `verify-manual-founder.md` Modul 1).
+
 ## 5. Lane & kepemilikan berkas
 
 > Sesi single-agent; lane tetap dideklarasikan (SWARM-DISCIPLINE). Migrasi/RPC/
