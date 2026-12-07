@@ -37,15 +37,15 @@ n/a (nol DB/RPC).
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 1 | **Audit delta per layar (read-only)**: `code.html` desain baru vs impl per layar (home, products, product-form, settings, reports-daily, orders/orders-detail/keuangan bila relevan, katalog-toko, transaction); klasifikasi POLES/GAP/FITUR-BARU/TOLAK; tabel delta ke plan §8 + evidence; BEFORE capture desktop+HP (skrip `capture-katalog-pelacakan.mjs` diperluas jadi `capture-stitch-screens.mjs` parametris) | riset/evidence | `plans/...` §8, `docs/evidence/ui-stitch-3/before/` | [ ] |
-| 2 | **Poles Beranda** (`home.tsx`): layout sesuai `beranda_operasional/code.html` baru (header app baru: nama usaha + chip "Buka" boleh — data dari businesses/pengaturan; **tanpa** badge notifikasi berangka); kartu hero gradasi (pengecualian §2); Perlu Ditangani/Aktivitas tetap (logika `beranda.ts` tidak berubah) | UI | `apps/web/src/routes/home.tsx` | [ ] |
-| 3 | **Poles Produk & Stok** (`products.tsx` + `product-form.tsx`): layout daftar + form sesuai `produk_stok/code.html`; tanpa perubahan RPC | UI | `apps/web/src/routes/products.tsx`, `product-form.tsx` | [ ] |
-| 4 | **Poles Pengaturan** (`settings.tsx`): sesi/menyusun ulang seksi tanpa memindahkan data; label tidak berubah (smoke m8-t10/katalog CEK1 tergantung) | UI | `apps/web/src/routes/settings.tsx` | [ ] |
-| 5 | **Poles Keuangan** (`reports-daily.tsx`): komposisi kartu sesuai `keuangan_sederhana/code.html`; angka dari view existing (nol query baru) | UI | `apps/web/src/routes/reports-daily.tsx` | [ ] |
-| 6 | **Poles sisa delta katalog+pelacakan** (dari tabel §8; guard S5/S6/S7/S16 makna tetap) | UI | `katalog-toko.tsx`, `transaction.tsx` | [ ] |
-| 7 | `pnpm lint` + typecheck + `test` (**372 tetap**) + `build` + `check:mojibake`; commit → CI staging hijau | ops | — | [ ] |
-| 8 | **Smoke regresi lengkap vs staging**: order-stitch 15 CEK + G2 beranda smoke + katalog 22 CEK + S1–S20 + 4 suite m8 (sekuenrial `--workers=1` bila menulis fixture) + smoke baru bila layar keuangan/beranda butuh (opsional, guard absensi) | test | `tests/*` | [ ] |
-| 9 | Evidence + docs: `retest-results.json` kanonik (#101) + BEFORE/AFTER + verify-manual-founder checklist | docs | `docs/evidence/ui-stitch-3/` | [ ] |
+| 1 | **Audit delta per layar (read-only)**: `code.html` desain baru vs impl per layar (home, products, product-form, settings, reports-daily, orders/orders-detail/keuangan bila relevan, katalog-toko, transaction); klasifikasi POLES/GAP/FITUR-BARU/TOLAK; tabel delta ke plan §8 + evidence; BEFORE capture desktop+HP (skrip `capture-katalog-pelacakan.mjs` diperluas jadi `capture-stitch-screens.mjs` parametris) | riset/evidence | `plans/...` §8, `docs/evidence/ui-stitch-3/before/` | [x] |
+| 2 | **Poles Beranda** (`home.tsx`): layout sesuai `beranda_operasional/code.html` baru (header app baru: nama usaha + chip "Buka" boleh — data dari businesses/pengaturan; **tanpa** badge notifikasi berangka); kartu hero gradasi (pengecualian §2); Perlu Ditangani/Aktivitas tetap (logika `beranda.ts` tidak berubah) | UI | `apps/web/src/routes/home.tsx` | [x] |
+| 3 | **Poles Produk & Stok** (`products.tsx` + `product-form.tsx`): layout daftar + form sesuai `produk_stok/code.html`; tanpa perubahan RPC | UI | `apps/web/src/routes/products.tsx`, `product-form.tsx` | [x] |
+| 4 | **Poles Pengaturan** (`settings.tsx`): sesi/menyusun ulang seksi tanpa memindahkan data; label tidak berubah (smoke m8-t10/katalog CEK1 tergantung) | UI | `apps/web/src/routes/settings.tsx` | [x] |
+| 5 | **Poles Keuangan** (`reports-daily.tsx`): komposisi kartu sesuai `keuangan_sederhana/code.html`; angka dari view existing (nol query baru) | UI | `apps/web/src/routes/reports-daily.tsx` | [x] |
+| 6 | **Poles sisa delta katalog+pelacakan** (dari tabel §8; guard S5/S6/S7/S16 makna tetap) | UI | `katalog-toko.tsx`, `transaction.tsx` | [x] |
+| 7 | `pnpm lint` + typecheck + `test` (**372 tetap**) + `build` + `check:mojibake`; commit → CI staging hijau | ops | — | [x] |
+| 8 | **Smoke regresi lengkap vs staging**: order-stitch 15 CEK + G2 beranda smoke + katalog 22 CEK + S1–S20 + 4 suite m8 (sekuenrial `--workers=1` bila menulis fixture) + smoke baru bila layar keuangan/beranda butuh (opsional, guard absensi) | test | `tests/*` | [x] |
+| 9 | Evidence + docs: `retest-results.json` kanonik (#101) + BEFORE/AFTER + verify-manual-founder checklist | docs | `docs/evidence/ui-stitch-3/` | [x] |
 | 10 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval → smoke produksi regresi ringkas → **tag SEBELUM docs (#75)** → laporan/AGENTS/LESSONS | ops/docs | — | [ ] |
 
 **Cut order**: kalau waktu kurang → drop Poles Keuangan (5) → Poles Pengaturan (4)
@@ -107,7 +107,18 @@ RPC/endpoint/UI pengeluaran → catat ROADMAP pascalaunch per syarat founder).
 
 ## 8. Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- — (pra-isi: akan mencatat hasil audit Task 1 + putusan cut order)
+- (runtime Task 1, 7 Des) **Audit delta**: delta tiap layar KECIL (header/pulse/kartu/
+  tab) — layar sudah dekat desain dari cycle sebelumnya. Elemen desain baru yang
+  TIDAK diimplementasi (di luar scope/karangan): chip "Jadwal Jasa" + order kerja
+  (Work Mode §5.2 backlog), "Catat Kas" (G8 paska-launch), badge notifikasi berangka
+  (tanpa sumber data), menu mode operasional di Pengaturan (Work Mode = backlog),
+  quick +/- stok di kartu produk (butuh alur stok baru = GAP-logic backlog).
+- (runtime Task 5) Tab laporan = navigasi link ke 4 route existing (nol query baru;
+  saldo/ringkasan laba di desain butuh query baru → tidak diambil).
+- (runtime Task 6) Katalog+pelacakan: impl sudah selaras desain baru (nol perubahan);
+  guard S5/S6/S7/S16 dipertahankan.
+- (runtime) Test label smoke aman: "Identitas toko", "Rekening pembayaran", CTA WA,
+  4 lane, "Penjualan Hari Ini" tidak diubah.
 
 ## 9. BACKLOG (di luar scope)
 

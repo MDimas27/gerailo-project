@@ -1,0 +1,81 @@
+{
+  "stamp": "2026-12-07T04:30:18.577Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "O1 paste hero+counter",
+      "lulus": true,
+      "detail": "counter=true"
+    },
+    {
+      "nama": "O2a ringkasan verifikasi (tanpa %)",
+      "lulus": true,
+      "detail": "sentence cocok/perlu tampil"
+    },
+    {
+      "nama": "O2b banner konfirmasi tanpa persen",
+      "lulus": true,
+      "detail": "tanpa persen=true"
+    },
+    {
+      "nama": "O3 stepper qty",
+      "lulus": true,
+      "detail": "teks ringkasan berubah setelah +"
+    },
+    {
+      "nama": "O3b guard DP berlebih",
+      "lulus": true,
+      "detail": "pesan spesifik tampil, tanpa panggil RPC tersimpan"
+    },
+    {
+      "nama": "O2c simpan draft",
+      "lulus": true,
+      "detail": "draft tersimpan via confirm_draft_order"
+    },
+    {
+      "nama": "O7a DRAFT tanpa stepper",
+      "lulus": true,
+      "detail": "pesan alur DRAFT"
+    },
+    {
+      "nama": "O7b stepper 5 tahap",
+      "lulus": true,
+      "detail": "label kanonik tampil"
+    },
+    {
+      "nama": "O8 kartu pelanggan",
+      "lulus": true,
+      "detail": "wa=2 tel=1 tanpaOrderKe=true"
+    },
+    {
+      "nama": "O9 item + sisa stok",
+      "lulus": true,
+      "detail": "gambar=false sisaStok=true"
+    },
+    {
+      "nama": "O10 guard FITUR-BARU + aksi",
+      "lulus": true,
+      "detail": "tanpa=true tagih=true cetak=true"
+    },
+    {
+      "nama": "O4 regresi daftar",
+      "lulus": true,
+      "detail": "cari=true tab=true"
+    },
+    {
+      "nama": "O5 kartu micro + WA",
+      "lulus": true,
+      "detail": "micro=true sisa=true wa=true"
+    },
+    {
+      "nama": "O6 CTA Order baru",
+      "lulus": true,
+      "detail": "link=true"
+    },
+    {
+      "nama": "O7c stepper viewport HP",
+      "lulus": true,
+      "detail": "label stepper tampil di 390px"
+    }
+  ]
+}

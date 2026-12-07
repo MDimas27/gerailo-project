@@ -1,0 +1,26 @@
+{
+  "stamp": "071125",
+  "shotDir": "docs/evidence/ui-stitch-3",
+  "device": "desktop Chromium (smoke, viewport HP 390x844) — HP fisik: checklist founder",
+  "bundle": "index-AMEW6bbu.js (staging)",
+  "ciRun": "47749275012",
+  "versionId": "(staging — Worker Version ID produksi menyusul Task 10)",
+  "results": [
+    { "nama": "T1 audit delta per layar", "lulus": true, "detail": "beranda/produk/pengaturan/keuangan vs desain baru: delta kecil (header/pulse/kartu/tab); elemen Work Mode/Jadwal Jasa/catat kas/badge notifikasi berangka TIDAK diimplementasi (backlog/karangan) — tabel di plan §8" },
+    { "nama": "T2 poles Beranda", "lulus": true, "detail": "chip 'Buka · {jenis}' + kartu Penjualan Hari Ini bergaya (badge 'dari jurnal · WIB'); CTA/label smoke tidak berubah" },
+    { "nama": "T3 poles Produk", "lulus": true, "detail": "chip stok berwarna (hijau/amber/merah) sesuai saldo vs stok_min; ringkasan SKU existing tetap" },
+    { "nama": "T4 poles Pengaturan", "lulus": true, "detail": "kartu profil (inisial + nama toko + status katalog dari data) di atas seksi; label 'Identitas toko'/'Rekening pembayaran' TIDAK berubah (smoke aman)" },
+    { "nama": "T5 poles Keuangan", "lulus": true, "detail": "tab navigasi Arus Kas/Laba Rugi/Piutang & UMP + chip aktif 'Rekap Harian'; nol query baru" },
+    { "nama": "T6 sisa delta katalog+pelacakan", "lulus": true, "detail": "impl sudah selaras desain baru (tanpa keranjang/angka stok/rating/ETA); nol perubahan tambahan; guard S5/S6/S7/S16 tetap" },
+    { "nama": "T7 lint/typecheck/test/build", "lulus": true, "detail": "lint 0 error (1 warning lama); typecheck hijau; Vitest 372 tetap; build hijau (delta +1,79 kB = 0,16%)" },
+    { "nama": "T8a order-stitch 15 CEK", "lulus": true, "detail": "PASS 17,6 dtk (sekuenrial)" },
+    { "nama": "T8b beranda G2", "lulus": true, "detail": "PASS 6,1 dtk" },
+    { "nama": "T8c katalog 22 CEK", "lulus": true, "detail": "PASS 20,8 dtk" },
+    { "nama": "T8d S1-S20", "lulus": true, "detail": "PASS 12,8 dtk (guard S5/S6/S7/S16 terbukti makna tetap)" },
+    { "nama": "T8e m8 x4", "lulus": true, "detail": "PASS 53,7 dtk sekuenrial --workers=1 (m8/p1/sisa/t10)" }
+  ],
+  "regresi_dir": "docs/evidence/ui-stitch-3/{regresi-order,regresi-beranda,regresi-katalog,regresi-katalog-pelacakan,regresi-m8}",
+  "catatan": "BEFORE/AFTER 8 PNG desktop+HP; data uji TEST-UI-* tanpa PII; logika beranda.ts/logika uang tidak disentuh",
+  "vitest": 372,
+  "pgtap": 678
+}
