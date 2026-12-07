@@ -56,6 +56,25 @@ export function SettingsPage() {
         kembali={{ to: "/", label: "← Beranda" }}
       />
 
+      {profil.data?.profil ? (
+        <section className="flex items-center gap-3 rounded-card border border-border bg-surface-container-low/60 p-4">
+          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary">
+            {(profil.data.profil.nama_toko ?? business?.nama ?? "T").slice(0, 1).toUpperCase()}
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-bold text-ink">
+              {profil.data.profil.nama_toko}
+            </p>
+            <p className="truncate text-xs text-muted">
+              {business?.nama ?? ""} ·{" "}
+              {profil.data.profil.katalog_aktif
+                ? "Katalog publik aktif"
+                : "Katalog publik nonaktif"}
+            </p>
+          </div>
+        </section>
+      ) : null}
+
       <FormProfilUsaha />
 
       {profil.isPending ? (

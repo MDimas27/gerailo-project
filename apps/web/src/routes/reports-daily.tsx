@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Navigate } from "react-router";
+import { Link, Navigate } from "react-router";
 
 import { formatRupiah } from "@gerailo/shared";
 
@@ -35,6 +35,29 @@ export function ReportsDailyPage() {
       judul="Rekap harian"
       padaBulanChange={setBulan}
     >
+      <nav className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
+        <Link
+          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
+          to="/reports/cashflow"
+        >
+          Arus Kas
+        </Link>
+        <Link
+          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
+          to="/reports/pnl"
+        >
+          Laba Rugi
+        </Link>
+        <Link
+          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
+          to="/reports/receivables"
+        >
+          Piutang &amp; UMP
+        </Link>
+        <span className="rounded-full bg-primary px-3 py-1.5 text-white">
+          Rekap Harian
+        </span>
+      </nav>
       {rekap.isPending ? (
         <p className="text-sm text-muted">Memuat laporan...</p>
       ) : rekap.error ? (

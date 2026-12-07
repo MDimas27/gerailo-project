@@ -70,7 +70,16 @@ function ProductCard({ product }: { product: ProductListItem }) {
         {formatRupiah(product.harga_jual)}
       </p>
 
-      <p className="text-xs tabular-nums text-muted">
+      <p
+        className={
+          "w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums " +
+          (product.saldo <= 0n
+            ? "bg-red-50 text-red-700"
+            : product.saldo <= BigInt(product.stok_min)
+              ? "bg-amber-50 text-amber-700"
+              : "bg-emerald-50 text-emerald-700")
+        }
+      >
         Stok: {product.saldo.toString()}
         {product.aktif ? "" : " · Diarsipkan"}
       </p>

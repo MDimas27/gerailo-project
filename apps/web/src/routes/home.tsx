@@ -122,6 +122,10 @@ export function HomePage() {
 
       {/* 1. Hero sapaan */}
       <section className="flex flex-col gap-1.5">
+        <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-1 text-[11px] font-semibold text-on-secondary-container">
+          <span className="size-1.5 rounded-full bg-success" aria-hidden />
+          Buka · {jenisLabel[business.jenis] ?? business.jenis}
+        </span>
         <h1 className="text-2xl font-semibold tracking-tight text-ink">
           Halo, {business.nama}! 👋
         </h1>
@@ -132,8 +136,13 @@ export function HomePage() {
 
       {/* 2. Pulse hari ini */}
       <section className="flex flex-col gap-2">
-        <div className="rounded-card border border-border bg-surface p-4">
-          <p className="text-xs text-muted">Penjualan Hari Ini</p>
+        <div className="rounded-card border border-border bg-surface-container-low/70 p-4">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs text-muted">Penjualan Hari Ini</p>
+            <span className="rounded-full bg-surface px-2 py-0.5 text-[10px] font-semibold text-primary">
+              dari jurnal · WIB
+            </span>
+          </div>
           <p className="mt-0.5 text-2xl font-semibold tabular-nums text-ink">
             {pendapatanHariIni.isPending ? "…" : formatRupiah(pendapatanHariIni.data ?? 0n)}
           </p>
