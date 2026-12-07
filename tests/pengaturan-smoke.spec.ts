@@ -14,8 +14,11 @@ const anonKey = process.env.SMOKE_ANON_KEY ?? "";
 const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
 const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/ui-stitch-4";
 
-const KONTAK_FIXTURE = "0812-9999-8888";
-const DIGIT_FIXTURE = "081299998888"; // digit kontak apa adanya (perilaku katalog)
+const KONTAK_FIXTURE = process.env.SMOKE_KONTAK ?? "0812-9999-8888";
+// Digit kontak apa adanya (perilaku helper WA katalog — tanpa normalisasi 0→62).
+const DIGIT_FIXTURE = KONTAK_FIXTURE.replace(/\D/g, "");
+// Nama toko fixture (staging: "Warung Smoke M8"; produksi: dari state.json ENV).
+const NAMA_TOKO = process.env.SMOKE_NAMA_TOKO ?? "Warung Smoke M8";
 
 test.setTimeout(600_000);
 
@@ -186,7 +189,7 @@ test("UI-STITCH-4: Pengaturan — kartu WA + profil + absensi elemen terlarang",
 
   // CEK3 — kartu profil (nama toko + status katalog existing tetap).
   const teks = await page.locator("main").innerText();
-  const adaNama = teks.includes("Warung Smoke M8");
+  const adaNama = teks.includes(NAMA_TOKO);
   const adaStatus = /Katalog publik (aktif|nonaktif)/.test(teks);
   catat("CEK3 kartu profil", adaNama && adaStatus, `nama=${adaNama} status katalog=${adaStatus}`);
 
@@ -205,7 +208,7 @@ test("UI-STITCH-4: Pengaturan — kartu WA + profil + absensi elemen terlarang",
   await page.waitForTimeout(1500);
   const hpWa = await page.getByText("Nomor WhatsApp Usaha", { exact: true }).isVisible().catch(() => false);
   const hpTeks = await page.locator("main").innerText();
-  const hpProfil = hpTeks.includes("Warung Smoke M8");
+  const hpProfil = hpTeks.includes(NAMA_TOKO);
   await page.screenshot({ path: `${EVIDENCE}/after/pengaturan-smoke-hp.png`, fullPage: true });
   catat("CEK5 viewport HP", hpWa && hpProfil, `kartu WA=${hpWa} profil=${hpProfil}`);
 

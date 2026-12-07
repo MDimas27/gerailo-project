@@ -57,5 +57,16 @@
     }
   ],
   "catatan": "Format kanonik docs/evidence/README.md (#101) dibuat sejak Task 1 (C2); angka dari pengukuran langsung dengan unit dinyatakan eksplisit; data uji TEST-UI tanpa PII nyata",
+  "produksi": {
+    "tag": "ui-stitch-4-production-v1",
+    "commit": "5d42ec1",
+    "ci": "47945254941",
+    "bundle": "index-DClLyHVq.js",
+    "workerVersionId": "6e7246c5-da51-4ffc-a284-37106f7f2313",
+    "rollback": "9403355a-fd09-45de-9957-126e8fa4cc66",
+    "migrasi": "up to date (nol DB)",
+    "smoke": "produksi/ — pengaturan 7/7 PASS 15,6 dtk; m8-t10 PASS 22,2 dtk; katalog 22 CEK PASS 14,1 dtk (fixture produksi TEST-UI-mxcohejx; nama/kontak via env SMOKE_NAMA_TOKO/SMOKE_KONTAK — dua-lingkungan)",
+    "verify_manual": "founder-manual <=24 jam (checklist docs/evidence/ui-stitch-4/verify-manual-founder.md)"
+  },
   "tanpa_pii": true
 }

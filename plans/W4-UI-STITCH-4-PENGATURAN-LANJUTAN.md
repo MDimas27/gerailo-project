@@ -83,7 +83,7 @@ duplikasi map presentasi sudah ada di `stock-history-drawer.tsx:14`).
 | 4 | CI staging hijau (push → CI 4/4) → catat bundle | ops | — | (T3) | [ ] |
 | 5 | **Smoke staging**: `pengaturan-smoke` HIJAU + regresi `m8-t10` + katalog 22 CEK (sekuenrial `--workers=1`, #103/#105) | test | `tests/*` | - | [x] |
 | 6 | Evidence **menutup** kanonik (append hasil smoke + AFTER): `retest-results.json`, BEFORE/AFTER PNG desktop+HP, `verify-manual-founder.md` | docs | `docs/evidence/ui-stitch-4/` | `ui-stitch-4: T6` | [x] |
-| 7 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval founder → smoke produksi (pengaturan + m8-t10 + katalog ringkas) → **tag `ui-stitch-4-production-v1` SEBELUM docs (#75)** | ops | — | `ui-stitch-4: T7` | [ ] |
+| 7 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval founder → smoke produksi (pengaturan + m8-t10 + katalog ringkas) → **tag `ui-stitch-4-production-v1` SEBELUM docs (#75)** | ops | — | `ui-stitch-4: T7` | [x] |
 | 8 | Laporan penutup: `/ecc-review` + `/ecc-laporan` — AGENTS status, LESSONS **#107**, ROADMAP backlog, plan SELESAI, tree bersih HEAD=origin/main | docs | AGENTS, LESSONS, ROADMAP, plans | `ui-stitch-4: T8` | [ ] |
 
 ## 4. Golden test matrix (ditetapkan di fase PLAN)
@@ -189,6 +189,18 @@ presisi di `docs/evidence/ui-stitch-4/retest-results.json` (T1b/T1c).
   registry rate-limit + port 54324 bentrok di db-tests) dan lint membaca spec
   pra-fix — rerun `--failed` setelah commit fix spec = hijau (pola LESSONS #79).
 - (runtime) — (menyusul T7–T8)
+
+## 9. Hasil produksi (Task 7, 8 Des)
+
+- Tag `ui-stitch-4-production-v1` → `5d42ec1` (SEBELUM docs, #75).
+- CI `47945254941` (quality + deploy-production + approval founder); bundle
+  `index-DClLyHVq.js`; Worker `6e7246c5-da51-4ffc-a284-37106f7f2313`; rollback
+  `9403355a-fd09-45de-9957-126e8fa4cc66`; migrasi "up to date" (nol DB).
+- Smoke produksi (fixture `TEST-UI-mxcohejx`, nama/kontak via env): pengaturan
+  **7/7 PASS 15,6 dtk** · m8-t10 PASS 22,2 dtk · katalog 22 CEK PASS 14,1 dtk.
+- Spec dibuat dua-lingkungan (`SMOKE_NAMA_TOKO`/`SMOKE_KONTAK`) — nilai fixture
+  staging berbeda dari produksi; assertion tidak lagi hardcode nilai staging.
+- Open item: verify manual HP founder ≤24 jam (checklist `verify-manual-founder.md`).
 
 ## 9. BACKLOG (temuan sesi ini yang di luar scope)
 
