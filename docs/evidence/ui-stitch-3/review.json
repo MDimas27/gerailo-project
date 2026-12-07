@@ -1,0 +1,33 @@
+{
+  "stamp": "071205",
+  "shotDir": "docs/evidence/ui-stitch-3/",
+  "device": "audit statis (diff/log/bukti) + smoke produksi 7 Des",
+  "bundle": "index-s7Yt-j16.js (produksi @ eb8044e; staging index-AMEW6bbu.js @ bcf7f2e)",
+  "ciRun": "47752077768",
+  "versionId": "9403355a-fd09-45de-9957-126e8fa4cc66",
+  "ruang_lingkup": "diff sesi 9dc7c6d..5d28063 — 19 commit: UI-STITCH-2 penuh (a12cc0e..c2faf55) + Rule Refresh/re-baseline (613c101,0f79bbb,e272a55) + UI-STITCH-3 penuh (021513c..5d28063)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "19 commit sesi; UI-STITCH-2: T0/T1/T2/T3,T6,T8 terpisah; re-baseline 3 docs commit; UI-STITCH-3: plan/T9/T10 terpisah — TEMUAN F1 (non-blokir): T1-T7 impl ter-bundel bcf7f2e (dan T4+T5 UI-STITCH-2 di 8060f9d); isi lengkap & CI hijau; pola sama dengan UI-STITCH-1a d10634f" },
+    { "nama": "CEK2 locked-area", "lulus": true, "detail": "git diff --name-only sesi: NOL berkas packages/supabase/migrations, apps/worker/**, packages/shared/src/money.ts, apps/web/src/lib/**, vite.config.ts, wrangler*, .env*, supabase client (grep terbukti nol)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "dibaca dari log CI 47752077768: pgTAP Files=23, Tests=678 (db-tests) + Vitest 57 files/372 tests passed (quality) + lint/typecheck/build hijau; nol deviasi angka (nol DB) — sama dengan LESSONS #105" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; 6 route diff hanya formatRupiah + stok bigint (0n, BigInt(stok_min) = kuantitas bukan uang); NOL Number() pada uang; beranda pulse tetap pendapatanHariIni existing" },
+    { "nama": "CEK5 jurnal-RLS-enum", "lulus": true, "detail": "nol perubahan SQL/RPC/RLS/status/enum di diff (presentasi murni); tidak ada INSERT jurnal manual; core posting _post_payment tidak disentuh" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "3 skrip baru membaca secret HANYA dari ENV_FILE (nol secret hardcoded, nol eyJ/sk-); grep evidence JSON = nol access_token/refresh_token/service_role/password; CI quality secret-grep hijau" },
+    { "nama": "CEK7 scope-FITUR-BARU", "lulus": true, "detail": "grep baris '+' diff apps/web/src: hanya komentar eksplisit 'TANPA keranjang (putusan gate B)'; NOL implementasi Work Mode/Jadwal Jasa/Catat Kas/Estimasi/badge notifikasi/rating; m8-t10 spec = drift label ke label UI aktual 'Identitas toko' (invarian CEK utuh, spec-only)" },
+    { "nama": "CEK8 guard-RED", "lulus": true, "detail": "S5/S6/S7/S16 assertion negatif ada (tanpa angka stok/rating/keranjang/Estimasi) + RED probe desain arsip kutipan code.html (red-desain-probe.txt, terikat putusan gate Q3); UI-STITCH-3 nol guard baru (matrix #5 opsional tidak diambil — TEMUAN F2)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "#75 dua-duanya: ui-stitch-katalog-pelacakan-production-v1 -> 3d09ea2 SEBELUM docs c2faf55; ui-stitch-3-production-v1 -> eb8044e (creatordate 11:49:15) SEBELUM docs 5d28063 (11:50:37)" },
+    { "nama": "CEK10 provenance-deploy", "lulus": true, "detail": "CI staging impl 47749275012 (bundle index-AMEW6bbu.js); CI produksi 47750960667 (index-s7Yt-j16.js, Worker 9403355a-…, rollback b204f5e5-…, approval founder, migrasi 'up to date'); CI penutup docs 47752077768 @ 5d28063; 2 tag produksi terpush" },
+    { "nama": "CEK11 fixture-PII", "lulus": true, "detail": "data uji TEST-UI-* (email @test.local, telepon karangan) tanpa PII nyata; fixture produksi dimajukan via RPC EXISTING (confirm_order + record_payment DP kanal MANUAL; TRANSFER = 22023 terbukti) — TEMUAN F3 sudah ditangani (LESSONS #105); order uji dipertahankan (pola #99)" },
+    { "nama": "CEK12 mojibake", "lulus": true, "detail": "baris '+' diff AGENTS/LESSONS = nol hit regex; pnpm check:mojibake OK; hit regex naif hanya baris historis pra-ada (AGENTS L198 quote pola guard F3; LESSONS #84-#88 mengutip pola) — bukan konten baru" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "proses", "blokir": false, "detail": "T1-T7 UI-STITCH-3 (dan T4+T5 UI-STITCH-2) ter-bundel satu commit; isi lengkap & CI hijau; catatan: cycle berikutnya kembali satu-task-satu-commit" },
+    { "id": "F2", "jenis": "scope-tes", "blokir": false, "detail": "guard absensi badge notifikasi (matrix #5, status opsional di plan §4) tidak diambil; smoke beranda existing + bukti BEFORE/AFTER cukup" },
+    { "id": "F3", "jenis": "operasional", "blokir": false, "detail": "fixture produksi DRAFT membuat O7c gagal 2x di smoke produksi; ditangani via RPC existing -> PASS; dicatat LESSONS #105; bukan regresi kode" },
+    { "id": "F4", "jenis": "dok", "blokir": false, "detail": "heading '## 9' dobel di plan UI-STITCH-3 diperbaiki -> '## 10. BACKLOG' (commit review ini)" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "7 Des 2026",
+  "soak": "merge produksi 7 Des — sebelum 14 Des, lolos soak >=2 hari sebelum launch 19 Des",
+  "tanpa_pii": true
+}

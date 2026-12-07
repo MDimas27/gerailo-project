@@ -221,3 +221,13 @@ DB forward-only n/a.
 - Carry-over: splash iOS matrix; ikon dark/tinted iOS 18; export vektor MCP;
   iOS homescreen 1a founder-manual (open item terpisah, tidak memblokir Modul 2);
   F2/F3 quickwins; perf bundle chunking.
+
+## Review (/ecc-review, 7 Des 2026) — verdict: **MERGE** (direview bersama sesi)
+
+Audit penuh sesi (UI-STITCH-2 + re-baseline + UI-STITCH-3) ada di
+`plans/W4-UI-STITCH-3-POLES-GABUNGAN.md` § Review + `docs/evidence/ui-stitch-3/review.json`
+(CEK1–CEK12). Relevan Modul 2: guard S5/S6/S7/S16 terbukti makna tetap di kedua
+cycle (S-suite PASS staging + produksi); fix m8-t10 = spec-only (drift label ke
+label UI aktual "Identitas toko", invarian utuh); produksi `3d09ea2` sah
+(tag SEBELUM docs #75); temuan non-blokir F1 (T4+T5 bundel satu commit `8060f9d`).
+

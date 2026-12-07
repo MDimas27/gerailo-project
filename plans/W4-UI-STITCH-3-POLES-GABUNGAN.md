@@ -136,7 +136,7 @@ RPC/endpoint/UI pengeluaran → catat ROADMAP pascalaunch per syarat founder).
   status order wajib diberi fixture status yang sesuai (catat LESSONS #105).
 - Open item: verify manual HP founder ≤24 jam (checklist `docs/evidence/ui-stitch-3/verify-manual-founder.md`).
 
-## 9. BACKLOG (di luar scope)
+## 10. BACKLOG (di luar scope)
 
 - **G8 Catat uang keluar (+G6 dampak)**: verifikasi 7 Des = engine `post_journal`
   mendukung T9 + COA BEBAN live, tetapi BELUM ada RPC/endpoint/UI → **paska-launch**,
@@ -151,3 +151,26 @@ RPC/endpoint/UI pengeluaran → catat ROADMAP pascalaunch per syarat founder).
 
 Tanpa tanggal (Rule Refresh) — eksekusi penuh setelah ACC; merge ke `main`
 sebelum 14 Des agar lolos soak ≥2 hari sebelum launch 19 Des.
+
+## Review (/ecc-review, 7 Des 2026) — verdict: **MERGE**
+
+Bukti lengkap: `docs/evidence/ui-stitch-3/review.json` (CEK1–CEK12, 12 pass, 4
+temuan non-blokir). Ruang lingkup = diff sesi `9dc7c6d..5d28063` (19 commit:
+UI-STITCH-2 penuh + Rule Refresh/re-baseline + UI-STITCH-3 penuh) — audit
+HARD-RULES + rules/00 + domain. Angka kanonik dari log CI `47752077768`:
+pgTAP `Files=23, Tests=678` · Vitest 57 files/**372 passed** · lint/typecheck/build
+hijau; nol DB → nol deviasi angka.
+
+Temuan (semua non-blokir): **F1** proses — T1–T7 impl ter-bundel satu commit
+`bcf7f2e` (dan T4+T5 UI-STITCH-2 di `8060f9d`); isi lengkap (audit §8 + BEFORE)
+& CI hijau; catatan: cycle berikutnya kembali satu-task-satu-commit. **F2** —
+guard absensi badge (matrix #5, opsional) tidak diambil; smoke beranda existing
++ BEFORE/AFTER cukup. **F3** operasional — fixture produksi DRAFT membuat O7c
+gagal 2×, ditangani via RPC existing (confirm_order + record_payment DP kanal
+MANUAL) → PASS (LESSONS #105); bukan regresi kode. **F4** dok — heading "## 9"
+dobel diperbaiki (§10. BACKLOG).
+
+Locked-area: nol berkas migrations/worker/money.ts/lib/vite.config/wrangler/.env
+(grep terbukti); secret-scan skrip + evidence = bersih; tag SEBELUM docs dua-duanya
+(#75); produksi `ui-stitch-3-production-v1` → `eb8044e` sah; merge produksi 7 Des
+= sebelum 14 Des, lolos soak ≥2 hari sebelum launch 19 Des.
