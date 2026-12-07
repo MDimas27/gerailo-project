@@ -152,30 +152,32 @@ test("UI-STITCH-4: Pengaturan — kartu WA + profil + absensi elemen terlarang",
   expect(jwt.length).toBeGreaterThan(50);
   const usaha = (await rest("GET", "businesses?select=id&limit=1", jwt)) as { id: string }[];
   const businessId = usaha[0]!.id;
-  let emptyState = false;
-  let tanpaTautan = false;
-  try {
-    await rest("PATCH", `store_profiles?business_id=eq.${businessId}`, jwt, { kontak: null });
-    await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForTimeout(1500);
-    // Tunggu kartu WA render (heading) sebelum menilai empty-state.
-    await page
-      .getByText("Nomor WhatsApp Usaha", { exact: true })
-      .waitFor({ timeout: 10_000 })
-      .catch(() => {});
-    emptyState = (await page.getByText("Belum diisi", { exact: true }).count()) > 0;
-    tanpaTautan =
-      (await page
-        .locator("section", { hasText: "Nomor WhatsApp Usaha" })
-        .locator('a[href^="https://wa.me/"]')
-        .count()) === 0;
-  } finally {
-    await rest("PATCH", `store_profiles?business_id=eq.${businessId}`, jwt, {
-      kontak: KONTAK_FIXTURE,
-    });
-    await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-    await page.waitForTimeout(1500);
-  }
+  const cekKontakKosong = async () => {
+    try {
+      await rest("PATCH", `store_profiles?business_id=eq.${businessId}`, jwt, { kontak: null });
+      await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.waitForTimeout(1500);
+      // Tunggu kartu WA render (heading) sebelum menilai empty-state.
+      await page
+        .getByText("Nomor WhatsApp Usaha", { exact: true })
+        .waitFor({ timeout: 10_000 })
+        .catch(() => {});
+      const emptyState = (await page.getByText("Belum diisi", { exact: true }).count()) > 0;
+      const tanpaTautan =
+        (await page
+          .locator("section", { hasText: "Nomor WhatsApp Usaha" })
+          .locator('a[href^="https://wa.me/"]')
+          .count()) === 0;
+      return { emptyState, tanpaTautan };
+    } finally {
+      await rest("PATCH", `store_profiles?business_id=eq.${businessId}`, jwt, {
+        kontak: KONTAK_FIXTURE,
+      });
+      await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      await page.waitForTimeout(1500);
+    }
+  };
+  const { emptyState, tanpaTautan } = await cekKontakKosong();
   catat(
     "CEK2b kontak kosong",
     emptyState && tanpaTautan,
