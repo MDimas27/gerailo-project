@@ -78,7 +78,7 @@ duplikasi map presentasi sudah ada di `stock-history-drawer.tsx:14`).
 | # | Task | Jenis | File utama | Commit | Selesai |
 |---|---|---|---|---|---|
 | 1 | **Audit delta read-only** (`code.html` vs `settings.tsx` + hooks): tabel klasifikasi per elemen ke §8; arsip hash `d5a1848a` + bukti re-paritas C1 ke evidence; verifikasi fixture `kontak`/`logo_path` bisnis TEST (staging state.json UI-STITCH-2; isi `kontak` via JWT owner bila kosong — dilarang service_role ke `store_profiles`, #103); **BEFORE capture** desktop+HP (`scripts/capture-stitch3-screens.mjs` + flag `--hanya=pengaturan`) **+ `retest-results.json` kanonik sejak task ini (C2)** | riset/evidence | `plans/...` §8, `docs/evidence/ui-stitch-4/`, `scripts/capture-stitch3-screens.mjs` | `ui-stitch-4: T1` | [x] |
-| 2 | **Spec smoke baru MERAH dulu** `tests/pengaturan-smoke.spec.ts` (CEK1–CEK5, pola env m8-t10) — dijalankan vs staging SEBELUM poles: CEK2 kartu WA **MERAH** (elemen belum ada); absensi CEK4 PASS trivial | test | `tests/pengaturan-smoke.spec.ts`, evidence RED run | `ui-stitch-4: T2` | [ ] |
+| 2 | **Spec smoke baru MERAH dulu** `tests/pengaturan-smoke.spec.ts` (CEK1–CEK5, pola env m8-t10) — dijalankan vs staging SEBELUM poles: CEK2 kartu WA **MERAH** (elemen belum ada); absensi CEK4 PASS trivial | test | `tests/pengaturan-smoke.spec.ts`, evidence RED run | `ui-stitch-4: T2` | [x] |
 | 3 | **Poles implement**: kartu WA usaha (label "Nomor WhatsApp Usaha", tautan `wa.me` + salin, empty-state "Belum diisi" + caption "Digunakan untuk tombol pesan katalog & kirim link pelacakan pelanggan."); restyle kartu profil (logo/inisial 64, label jenis via map lokal — tanpa helper/shared baru); **tanpa mengubah label seksi yang diuji smoke**; tanpa kuota; `pnpm lint` + typecheck + `test` (**372 tetap**) + `build` + `check:mojibake` | kode | `apps/web/src/routes/settings.tsx` (+ elemen inline, tanpa file lib baru) | `ui-stitch-4: T3` | [ ] |
 | 4 | CI staging hijau (push → CI 4/4) → catat bundle | ops | — | (T3) | [ ] |
 | 5 | **Smoke staging**: `pengaturan-smoke` HIJAU + regresi `m8-t10` + katalog 22 CEK (sekuenrial `--workers=1`, #103/#105) | test | `tests/*` | — | [ ] |
@@ -175,7 +175,12 @@ Ringkas: **2 POLES** (kartu WA, restyle profil) · **4 EXISTS** · **1 DIBUANG**
 `{nama_toko "Warung Smoke M8", kontak "0812-9999-8888", logo_path null,
 katalog_aktif true}` (JWT owner; tanpa mutasi). Paritas C1 diarsip dengan redaksi
 presisi di `docs/evidence/ui-stitch-4/retest-results.json` (T1b/T1c).
-- (runtime) — (menyusul T2–T8)
+- (runtime T2) Spec `pengaturan-smoke` dibuat & dijalankan MERAH dulu: CEK1 awalnya
+  gagal karena `isVisible()` instant setelah SW-cleanup (query profil masih pending)
+  → assertion kini menunggu render; CEK2b "tanpa tautan" di-scope ke kartu WA
+  (halaman punya link share WA katalog). RED final: **CEK2/CEK2b/CEK5 gagal**;
+  CEK1/CEK3/CEK4 lulus (bukti `docs/evidence/ui-stitch-4/red-run-t2.txt`).
+- (runtime) — (menyusul T3–T8)
 
 ## 9. BACKLOG (temuan sesi ini yang di luar scope)
 

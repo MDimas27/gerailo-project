@@ -1,0 +1,44 @@
+{
+  "stamp": "1719",
+  "shotDir": "docs/evidence/ui-stitch-4/",
+  "bundle": "index-AMEW6bbu.js",
+  "env": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-AMEW6bbu.js"
+    },
+    {
+      "nama": "CEK1 label seksi tetap",
+      "lulus": true,
+      "detail": "Identitas toko=true · Rekening pembayaran=true"
+    },
+    {
+      "nama": "CEK2 kartu WA usaha",
+      "lulus": false,
+      "detail": "judul=false tautan wa.me/081299998888=false salin=false"
+    },
+    {
+      "nama": "CEK2b kontak kosong",
+      "lulus": false,
+      "detail": "empty-state \"Belum diisi\"=false · tanpa tautan wa.me=true; kontak fixture di-restore"
+    },
+    {
+      "nama": "CEK3 kartu profil",
+      "lulus": true,
+      "detail": "nama=true status katalog=true"
+    },
+    {
+      "nama": "CEK4 absensi elemen terlarang",
+      "lulus": true,
+      "detail": "nol dari 5 pola"
+    },
+    {
+      "nama": "CEK5 viewport HP",
+      "lulus": false,
+      "detail": "kartu WA=false profil=true"
+    }
+  ],
+  "tanpa_pii": true
+}

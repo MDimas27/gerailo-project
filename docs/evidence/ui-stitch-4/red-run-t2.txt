@@ -1,0 +1,30 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\pengaturan-smoke.spec.ts:77:1 ΓÇ║ UI-STITCH-4: Pengaturan ΓÇö kartu WA + profil + absensi elemen terlarang
+  1) tests\pengaturan-smoke.spec.ts:77:1 ΓÇ║ UI-STITCH-4: Pengaturan ΓÇö kartu WA + profil + absensi elemen terlarang 
+
+    Error: [{"nama":"CEK2 kartu WA usaha","lulus":false,"detail":"judul=false tautan wa.me/081299998888=false salin=false"},{"nama":"CEK2b kontak kosong","lulus":false,"detail":"empty-state \"Belum diisi\"=false ┬╖ tanpa tautan wa.me=true; kontak fixture di-restore"},{"nama":"CEK5 viewport HP","lulus":false,"detail":"kartu WA=false profil=true"}]
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 3
+    Received array:  [{"detail": "judul=false tautan wa.me/081299998888=false salin=false", "lulus": false, "nama": "CEK2 kartu WA usaha"}, {"detail": "empty-state \"Belum diisi\"=false ┬╖ tanpa tautan wa.me=true; kontak fixture di-restore", "lulus": false, "nama": "CEK2b kontak kosong"}, {"detail": "kartu WA=false profil=true", "lulus": false, "nama": "CEK5 viewport HP"}]
+
+      225 |
+      226 |   const gagal = hasil.filter((row) => !row.lulus);
+    > 227 |   expect(gagal, JSON.stringify(gagal)).toHaveLength(0);
+          |                                        ^
+      228 | });
+      229 |
+      230 | test.afterAll(async () => {
+        at D:\myproject\gerailo-project\tests\pengaturan-smoke.spec.ts:227:40
+
+    Error Context: test-results\tests-pengaturan-smoke-UI--745e3-il-absensi-elemen-terlarang\error-context.md
+
+    Error Context: test-results\tests-pengaturan-smoke-UI--745e3-il-absensi-elemen-terlarang\error-context.md
+
+
+  1 failed
+    tests\pengaturan-smoke.spec.ts:77:1 ΓÇ║ UI-STITCH-4: Pengaturan ΓÇö kartu WA + profil + absensi elemen terlarang 
