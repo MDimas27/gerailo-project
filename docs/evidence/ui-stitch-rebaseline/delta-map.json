@@ -1,15 +1,15 @@
 {
   "project": "9722280792257201400",
-  "waktu": "2026-12-07T03:09:17.374Z",
+  "waktu": "2026-12-07T03:16:53.440Z",
   "hasil": [
     {
       "slug": "beranda_operasional",
       "lama": {
-        "lenTeks": 1268,
-        "hash": "1d9d0b46",
+        "lenTeks": 1739,
+        "hash": "22f0702c",
         "keranjang": false,
         "estimasi": false,
-        "rating": false,
+        "rating": true,
         "angkaStok": true
       },
       "baru": {
@@ -21,15 +21,15 @@
         "angkaStok": true,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "kelola_pesanan",
       "lama": {
-        "lenTeks": 1164,
-        "hash": "88ef194e",
+        "lenTeks": 1815,
+        "hash": "8f5305e4",
         "keranjang": false,
-        "estimasi": false,
+        "estimasi": true,
         "rating": false,
         "angkaStok": false
       },
@@ -42,13 +42,13 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "smart_paste_whatsapp",
       "lama": {
-        "lenTeks": 1792,
-        "hash": "f7c28f32",
+        "lenTeks": 1842,
+        "hash": "7a1178b6",
         "keranjang": false,
         "estimasi": true,
         "rating": false,
@@ -63,13 +63,13 @@
         "angkaStok": true,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "detail_order_pembayaran",
       "lama": {
-        "lenTeks": 1544,
-        "hash": "168725fc",
+        "lenTeks": 2085,
+        "hash": "37953d97",
         "keranjang": false,
         "estimasi": false,
         "rating": false,
@@ -84,13 +84,13 @@
         "angkaStok": true,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "keuangan_sederhana",
       "lama": {
-        "lenTeks": 1723,
-        "hash": "6d2456fd",
+        "lenTeks": 2068,
+        "hash": "480866a1",
         "keranjang": false,
         "estimasi": false,
         "rating": true,
@@ -105,7 +105,7 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "catat_uang_keluar",
@@ -131,8 +131,8 @@
     {
       "slug": "produk_stok",
       "lama": {
-        "lenTeks": 1151,
-        "hash": "9842a7e2",
+        "lenTeks": 1342,
+        "hash": "7a902f21",
         "keranjang": false,
         "estimasi": false,
         "rating": false,
@@ -147,13 +147,13 @@
         "angkaStok": true,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "pengaturan_usaha",
       "lama": {
-        "lenTeks": 2633,
-        "hash": "66fefae0",
+        "lenTeks": 3365,
+        "hash": "d5a1848a",
         "keranjang": false,
         "estimasi": false,
         "rating": true,
@@ -168,13 +168,13 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "pelacakan_pesanan_pembeli",
       "lama": {
-        "lenTeks": 1706,
-        "hash": "e73fc3dc",
+        "lenTeks": 1864,
+        "hash": "974d1f9d",
         "keranjang": false,
         "estimasi": true,
         "rating": false,
@@ -189,17 +189,17 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "katalog_produk_publik",
       "lama": {
-        "lenTeks": 1637,
-        "hash": "0fa74e53",
-        "keranjang": true,
+        "lenTeks": 1582,
+        "hash": "b1326c83",
+        "keranjang": false,
         "estimasi": false,
         "rating": true,
-        "angkaStok": true
+        "angkaStok": false
       },
       "baru": {
         "lenTeks": 1582,
@@ -210,13 +210,13 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "template_pesan_wa",
       "lama": {
-        "lenTeks": 5468,
-        "hash": "e1d897b9",
+        "lenTeks": 6668,
+        "hash": "d0b85fc0",
         "keranjang": false,
         "estimasi": true,
         "rating": false,
@@ -231,7 +231,7 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "pesanan_sukses_delivered",
@@ -257,8 +257,8 @@
     {
       "slug": "konfirmasi_selesai_pembukuan",
       "lama": {
-        "lenTeks": 1132,
-        "hash": "ee8c53b4",
+        "lenTeks": 1140,
+        "hash": "13180bc4",
         "keranjang": false,
         "estimasi": false,
         "rating": false,
@@ -273,7 +273,7 @@
         "angkaStok": false,
         "status": "exists"
       },
-      "status": "changed"
+      "status": "unchanged"
     },
     {
       "slug": "rating_ulasan_pembeli",

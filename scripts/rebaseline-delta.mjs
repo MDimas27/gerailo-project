@@ -3,7 +3,7 @@
 // pre-export version (git HEAD) with the freshly exported design/stitch assets.
 // Usage: node scripts/rebaseline-delta.mjs
 import { execSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 
 const PETA = {
   beranda_operasional: "beranda_operasional",

@@ -1,4 +1,3 @@
-/* eslint-disable no-undef */
 // Smoke UI-STITCH-2 Modul 2 — poles 2 layar publik buyer (katalog /toko/:slug +
 // pelacakan /t/:token). TERPISAH dari tests/katalog-smoke.spec.ts (22 CEK) dan
 // 4 suite m8 — keduanya tetap dijalankan sebagai regresi.
