@@ -40,5 +40,18 @@
   "audit": "docs/evidence/ui-stitch-katalog-pelacakan/audit-delta.md",
   "catatan_fixture": "business TEST-UI-*; kontak/rekening ditambahkan SETELAH capture BEFORE (dokumentasi di audit + §8 plan); data tanpa PII",
   "vitest": 372,
-  "pgtap": 678
+  "pgtap": 678,
+  "produksi": {
+    "tag": "ui-stitch-katalog-pelacakan-production-v1",
+    "commit": "3d09ea2",
+    "ci": "47738367076",
+    "bundle": "index-CjgeRekk.js",
+    "workerVersionId": "b204f5e5-9d0e-4133-9c9f-8b3e45b5f578",
+    "rollback": "b346d007-9637-43aa-acfd-56ecc273aa82",
+    "migrasi": "up to date (nol DB)",
+    "smoke": "docs/evidence/ui-stitch-katalog-pelacakan/produksi/ — S1-S20 PASS 10,2 dtk (S1b bundle = CI index-CjgeRekk.js); katalog-smoke 22 CEK PASS 17,9 dtk; m8 PASS 10,7 dtk + p1/sisa/t10 PASS (paralel)",
+    "temuan": "4 suite m8 dijalankan paralel (default workers) -> race fixture: t10 mengubah store_profiles.nama_toko saat m8-smoke assert nama bisnis; bukan bug app (drift fixture antar-suite) -> m8-smoke re-run sekuenzial --workers=1 PASS; nama toko TEST dipulihkan (PATCH owner)",
+    "data_uji": "bisnis TEST-UI-mxcohejx + order uji dipertahankan sebagai bukti (pola #99: tanpa menyentuh data dogfooding); tanpa PII",
+    "verify_manual": "founder-manual <=24 jam (checklist docs/evidence/ui-stitch-katalog-pelacakan/verify-manual-founder.md)"
+  }
 }

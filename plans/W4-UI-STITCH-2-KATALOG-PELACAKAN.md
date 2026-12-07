@@ -1,6 +1,7 @@
 # W4-UI-STITCH-2-KATALOG-PELACAKAN — Cycle poles Modul 2 (katalog publik + pelacakan pembeli)
 
-> dibuat 7 Des 2026 · status: **DRAFT — menunggu GATE PLAN** · cycle UI-STITCH Modul 2
+> dibuat 7 Des 2026 · status: **SELESAI — PRODUKSI 7 Des (tag
+> `ui-stitch-katalog-pelacakan-production-v1` → `3d09ea2`)** · cycle UI-STITCH Modul 2
 > (urutan ACC founder: katalog+pelacakan → beranda → produk_stok → pengaturan) ·
 > freeze fitur aktif sampai launch 19 Des — **poles presentasi saja, nol logika baru**.
 > 3 putusan gate PREP (7 Des, mengikat): ① keranjang ringan = **B backlog**;
@@ -47,8 +48,8 @@ tercakup di docs/MODULES M8/M9 + smoke existing yang dijadikan regresi.
 | 4 | `pnpm lint` + `typecheck` + `test` (**372 tetap**) + `build` (catat delta KB, nol dependensi baru) + `check:mojibake`; commit → push → **CI staging hijau** | ops | — | [x] |
 | 5 | **Smoke baru** `tests/katalog-pelacakan-smoke.spec.ts` S1–S20 (tabel §4) HIJAU vs staging (data uji TEST saja) + **regresi**: katalog 22 CEK + 4 suite m8 + format teks WA single-item tidak berubah; flake → re-run 1×, catat, jangan rombak selector | test/ops | `tests/katalog-pelacakan-smoke.spec.ts` | [x] |
 | 6 | **Evidence + docs**: `retest-results.json` format kanonik README (`stamp`/`shotDir`/`results[]` — LESSONS #101) sejak task pertama; AFTER capture; **ROADMAP**: entri backlog keranjang (B) + rancangan golden test lengkap (tambah/hapus, total BIGINT via money.ts tanpa `Number()`, format 1 teks WA kompatibel M3, boundary chip Habis) agar implementasi paska-launch RED-first | docs | `docs/evidence/ui-stitch-katalog-pelacakan/`, `docs/ROADMAP.md` | [x] |
-| 7 | **ACC promosi produksi** → `gh workflow run production.yml --ref main` + approval founder → smoke produksi (suite baru + regresi ringkas) — bila WAF menahan HP: dua-mode desktop + bukti lintas jalur + cek manual founder incognito | ops | — | [ ] |
-| 8 | **Tag `ui-stitch-katalog-pelacakan-production-v1` SEBELUM docs** (#75) → `/ecc-review` → `/ecc-laporan` (AGENTS/LESSONS/REVIEW/ROADMAP, plan SELESAI) | docs | `plans/...`, AGENTS, REVIEW | [ ] |
+| 7 | **ACC promosi produksi** → `gh workflow run production.yml --ref main` + approval founder → smoke produksi (suite baru + regresi ringkas) — bila WAF menahan HP: dua-mode desktop + bukti lintas jalur + cek manual founder incognito | ops | — | [x] |
+| 8 | **Tag `ui-stitch-katalog-pelacakan-production-v1` SEBELUM docs** (#75) → `/ecc-review` → `/ecc-laporan` (AGENTS/LESSONS/REVIEW/ROADMAP, plan SELESAI) | docs | `plans/...`, AGENTS, REVIEW | [x] |
 
 **Cut order (putusan gate)**: kalau waktu kurang → **drop Task 3 (poles pelacakan)
 duluan**; katalog = layar pendaratan pembeli pilot, prioritas. Timeline: eksekusi
@@ -193,6 +194,23 @@ DB forward-only n/a.
 - (runtime) S13/S14 = asersi **kondisional** (DRAFT tanpa DP/pengiriman: panel DP &
   kartu pengiriman TIDAK tampil — tidak ada data karangan); jalur positif DP+resi
   tetap diuji regresi m8 (m8-smoke/m8-p1/m8-sisa).
+- (produksi, Task 7) 4 suite m8 dijalankan **paralel** (default workers) → race
+  fixture antar-suite (t10 mengubah `store_profiles.nama_toko` saat m8-smoke
+  assert) — **bukan bug app**; m8-smoke re-run sekuenzial `--workers=1` PASS.
+  Pelajaran: suite yang menulis fixture = jalan sekuenrial. Nama toko TEST
+  dipulihkan via PATCH owner.
+
+## 10. Hasil produksi (Task 7–8, 7 Des)
+
+- Tag `ui-stitch-katalog-pelacakan-production-v1` → `3d09ea2` (SEBELUM docs, #75).
+- CI `47738367076` (quality + deploy-production + approval founder); bundle
+  `index-CjgeRekk.js`; Worker `b204f5e5-9d0e-4133-9c9f-8b3e45b5f578`; rollback
+  `b346d007-…`; migrasi "up to date" (nol DB).
+- Smoke produksi (`docs/evidence/ui-stitch-katalog-pelacakan/produksi/`):
+  **S1–S20 PASS 10,2 dtk** (S1b bundle = CI) · katalog 22 CEK PASS 17,9 dtk ·
+  m8 PASS 10,7 dtk · m8-p1/m8-sisa/m8-t10 PASS (paralel). Guard S5/S6/S7/S16
+  terbukti di domain produksi.
+- Open item: verify manual HP founder ≤24 jam (checklist tersedia).
 
 ## 9. BACKLOG (di luar scope)
 
