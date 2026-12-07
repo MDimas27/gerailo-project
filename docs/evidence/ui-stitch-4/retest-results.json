@@ -2,8 +2,8 @@
   "stamp": "080014",
   "shotDir": "docs/evidence/ui-stitch-4/",
   "device": "desktop Chromium 1280x800 + viewport HP 390x844 (capture script TEST-only)",
-  "bundle": "(staging pra-poles — bundle baru dicatat di T4/T3)",
-  "ciRun": "(menyusul T4)",
+  "bundle": "index-5s0YLjTG.js (staging @ cf9f74e)",
+  "ciRun": "47880047898",
   "results": [
     {
       "nama": "T1a audit delta per seksi desain",
@@ -29,6 +29,31 @@
       "nama": "T1e BEFORE capture desktop+HP",
       "lulus": true,
       "detail": "before/pengaturan-desktop.png (193171 B) + before/pengaturan-hp.png (163061 B) — sesi seller TEST via magic-link, scripts/capture-stitch3-screens.mjs --hanya pengaturan (flag baru TEST-only)"
+    },
+    {
+      "nama": "T5a pengaturan-smoke 7/7",
+      "lulus": true,
+      "detail": "PASS 16,3 dtk — CEK0 bundle · CEK1 label seksi tetap · CEK2 kartu WA (judul+wa.me+salin) · CEK2b kontak kosong (empty-state tanpa tautan; fixture di-restore) · CEK3 kartu profil · CEK4 absensi 5 elemen terlarang · CEK5 viewport HP; hasil: smoke-results.json"
+    },
+    {
+      "nama": "T5b regresi m8-t10",
+      "lulus": true,
+      "detail": "PASS 20,1 dtk — rename nama toko via UI + rekening nonaktif/aktif tetap hijau; label 'Identitas toko'/'Rekening pembayaran' tidak berubah (regresi-m8-t10/)"
+    },
+    {
+      "nama": "T5c regresi katalog 22 CEK",
+      "lulus": true,
+      "detail": "PASS 22,4 dtk — katalog buyer + og + negatif tetap hijau termasuk CTA WA dari kontak (regresi-katalog/)"
+    },
+    {
+      "nama": "T5d angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "CI 47880047898 (quality+db-tests+db-migrate-staging+deploy-staging 4/4): pgTAP Files=23 Tests=678; Vitest 372 passed (57 files); lint 0 error (1 warning lama); build index-5s0YLjTG.js 1.115,84 kB"
+    },
+    {
+      "nama": "T5e AFTER capture desktop+HP",
+      "lulus": true,
+      "detail": "after/pengaturan-desktop.png (205511 B) + after/pengaturan-hp.png (176827 B) — bundle staging index-5s0YLjTG.js"
     }
   ],
   "catatan": "Format kanonik docs/evidence/README.md (#101) dibuat sejak Task 1 (C2); angka dari pengukuran langsung dengan unit dinyatakan eksplisit; data uji TEST-UI tanpa PII nyata",

@@ -81,8 +81,8 @@ duplikasi map presentasi sudah ada di `stock-history-drawer.tsx:14`).
 | 2 | **Spec smoke baru MERAH dulu** `tests/pengaturan-smoke.spec.ts` (CEK1–CEK5, pola env m8-t10) — dijalankan vs staging SEBELUM poles: CEK2 kartu WA **MERAH** (elemen belum ada); absensi CEK4 PASS trivial | test | `tests/pengaturan-smoke.spec.ts`, evidence RED run | `ui-stitch-4: T2` | [x] |
 | 3 | **Poles implement**: kartu WA usaha (label "Nomor WhatsApp Usaha", tautan `wa.me` + salin, empty-state "Belum diisi" + caption "Digunakan untuk tombol pesan katalog & kirim link pelacakan pelanggan."); restyle kartu profil (logo/inisial 64, label jenis via map lokal — tanpa helper/shared baru); **tanpa mengubah label seksi yang diuji smoke**; tanpa kuota; `pnpm lint` + typecheck + `test` (**372 tetap**) + `build` + `check:mojibake` | kode | `apps/web/src/routes/settings.tsx` (+ elemen inline, tanpa file lib baru) | `ui-stitch-4: T3` | [ ] |
 | 4 | CI staging hijau (push → CI 4/4) → catat bundle | ops | — | (T3) | [ ] |
-| 5 | **Smoke staging**: `pengaturan-smoke` HIJAU + regresi `m8-t10` + katalog 22 CEK (sekuenrial `--workers=1`, #103/#105) | test | `tests/*` | — | [ ] |
-| 6 | Evidence **menutup** kanonik (append hasil smoke + AFTER): `retest-results.json`, BEFORE/AFTER PNG desktop+HP, `verify-manual-founder.md` | docs | `docs/evidence/ui-stitch-4/` | `ui-stitch-4: T6` | [ ] |
+| 5 | **Smoke staging**: `pengaturan-smoke` HIJAU + regresi `m8-t10` + katalog 22 CEK (sekuenrial `--workers=1`, #103/#105) | test | `tests/*` | - | [x] |
+| 6 | Evidence **menutup** kanonik (append hasil smoke + AFTER): `retest-results.json`, BEFORE/AFTER PNG desktop+HP, `verify-manual-founder.md` | docs | `docs/evidence/ui-stitch-4/` | `ui-stitch-4: T6` | [x] |
 | 7 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval founder → smoke produksi (pengaturan + m8-t10 + katalog ringkas) → **tag `ui-stitch-4-production-v1` SEBELUM docs (#75)** | ops | — | `ui-stitch-4: T7` | [ ] |
 | 8 | Laporan penutup: `/ecc-review` + `/ecc-laporan` — AGENTS status, LESSONS **#107**, ROADMAP backlog, plan SELESAI, tree bersih HEAD=origin/main | docs | AGENTS, LESSONS, ROADMAP, plans | `ui-stitch-4: T8` | [ ] |
 
@@ -180,7 +180,15 @@ presisi di `docs/evidence/ui-stitch-4/retest-results.json` (T1b/T1c).
   → assertion kini menunggu render; CEK2b "tanpa tautan" di-scope ke kartu WA
   (halaman punya link share WA katalog). RED final: **CEK2/CEK2b/CEK5 gagal**;
   CEK1/CEK3/CEK4 lulus (bukti `docs/evidence/ui-stitch-4/red-run-t2.txt`).
-- (runtime) — (menyusul T3–T8)
+- (runtime T5/T6) Smoke staging **HIJAU**: pengaturan-smoke **7/7** 16,3 dtk
+  (CEK2b awalnya gagal karena assertion `exact:true` pada paragraf empty-state
+  yang lebih panjang → diperbaiki ke regex; PATCH kontak null + restore terbukti
+  bekerja), m8-t10 20,1 dtk, katalog 22 CEK 22,4 dtk (sekuenrial `--workers=1`).
+  Bundle staging `index-5s0YLjTG.js` (CI `47880047898` 4/4 @ `cf9f74e`).
+  Catatan operasional: CI pertama (`47878981915`) gagal **flake infra** (Docker
+  registry rate-limit + port 54324 bentrok di db-tests) dan lint membaca spec
+  pra-fix — rerun `--failed` setelah commit fix spec = hijau (pola LESSONS #79).
+- (runtime) — (menyusul T7–T8)
 
 ## 9. BACKLOG (temuan sesi ini yang di luar scope)
 

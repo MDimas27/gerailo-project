@@ -162,7 +162,7 @@ test("UI-STITCH-4: Pengaturan — kartu WA + profil + absensi elemen terlarang",
         .getByText("Nomor WhatsApp Usaha", { exact: true })
         .waitFor({ timeout: 10_000 })
         .catch(() => {});
-      const emptyState = (await page.getByText("Belum diisi", { exact: true }).count()) > 0;
+      const emptyState = (await page.getByText(/Belum diisi/).count()) > 0;
       const tanpaTautan =
         (await page
           .locator("section", { hasText: "Nomor WhatsApp Usaha" })
