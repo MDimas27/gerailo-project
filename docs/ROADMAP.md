@@ -99,6 +99,11 @@ manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp)
   (input manual seller vs API kurir) + kemungkinan migrasi (gabung Track B).
   ④ Update spec `m8-t10-smoke` sudah diperbaiki label (drift Slice A) — jadikan
   cek berkala saat UI settings berubah.
+  ⑤ **G8 Catat uang keluar (+G6)** = **paska-launch** (Rule Refresh item 5, 7 Des):
+  verifikasi backend — `post_journal` mendukung template T9 + COA BEBAN
+  (6-6010..6-6050, migrasi 0001) live, tetapi BELUM ada RPC/endpoint/UI pengeluaran
+  → cycle ber-DB butuh ACC terpisah; desain `catat_uang_keluar/code.html`
+  (unchanged) tersedia sebagai SSoT visual.
 - **Micro-slice aset brand**: logo/splash/favicon/icon PWA (ACC prinsip; butuh
   pilot: icon homescreen) — PLAN kecil + ACC placement, tanpa `vite.config.ts`.
 - Bulan 2 (20 Des–17 Jan): stabilisasi, metrik mingguan, parser dari log nyata,
