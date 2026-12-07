@@ -1,6 +1,7 @@
 # W4-UI-STITCH-1a-ASET-BRAND — Micro-slice aset brand (logo/splash/icon/favicon)
 
-> dibuat 7 Des 2026 · status: DRAFT · micro-slice di antara Modul 1 dan Modul 2
+> dibuat 7 Des 2026 · status: **SELESAI — PRODUKSI 7 Des (tag
+> `brand-assets-production-v1` → `4f1d914`)** · micro-slice di antara Modul 1 dan Modul 2
 > (ACC founder: icon homescreen dibutuhkan pilot 17 Des) · tag pola #75 ·
 > freeze: **tanpa `vite.config.ts`, tanpa dependensi baru, tanpa logic baru,
 > file statis saja** · `design/stitch/` = sumber visual; **TIDAK regenerate via
@@ -73,8 +74,8 @@ typecheck/build hijau; tag `brand-assets-production-v1` sebelum docs (#75).
 | 4 | Jalankan derive → `apps/web/public/icons/apple-touch-icon.png` opaque (RGB) → verifikasi `colorType=2`, 180×180 | aset | `apps/web/public/icons/apple-touch-icon.png` | [x] |
 | 5 | `pnpm lint` + `typecheck` + `test` (372) + `build` hijau; cek `dist/` memuat ikon; `check:mojibake` | ops | — | [x] |
 | 6 | Deploy staging (CI push) → capture AFTER di staging (asset 200 + manifest + homescreen) | ops/evidence | `docs/evidence/ui-stitch-brand/after/` | [x] |
-| 7 | ACC promosi → production deploy → **smoke pasca-deploy produksi**: `/icons/apple-touch-icon.png` 200 `image/png` opaque, manifest (192/512 any+maskable), favicon, splash; homescreen produksi | ops | — | [ ] |
-| 8 | Tag **`brand-assets-production-v1` SEBELUM docs** (#75) → laporan/AGENTS/LESSONS/REVIEW/ROADMAP | docs | — | [ ] |
+| 7 | ACC promosi → production deploy → **smoke pasca-deploy produksi**: `/icons/apple-touch-icon.png` 200 `image/png` opaque, manifest (192/512 any+maskable), favicon, splash; homescreen produksi | ops | — | [x] |
+| 8 | Tag **`brand-assets-production-v1` SEBELUM docs** (#75) → laporan/AGENTS/LESSONS/REVIEW/ROADMAP | docs | — | [x] |
 
 ## 4. Golden test matrix (tanpa unit test baru — DoD founder: Vitest 372 tetap)
 
@@ -96,13 +97,13 @@ typecheck/build hijau; tag `brand-assets-production-v1` sebelum docs (#75).
 
 ## 6. Definition of Done
 
-- [ ] Placement per-file §2 terbukti (8 file, dimensi, sha256 splash = Stitch)
-- [ ] `apple-touch-icon.png` opaque RGB 180×180; RED probe alpha tersimpan
-- [ ] Vitest **372** tetap (tanpa test baru) · pgTAP **678** tetap · lint/typecheck/build/mojibake hijau
-- [ ] Screenshot **homescreen before/after Android** + iOS (founder ≤24 jam, hasil ke evidence)
-- [ ] Smoke pasca-deploy produksi: 6 URL aset 200 `image/png` + manifest 4 ikon
-- [ ] Tag `brand-assets-production-v1` SEBELUM docs; REVIEW MERGE; AGENTS/LESSONS/ROADMAP
-- [ ] Nol perubahan `vite.config.ts`/`index.html`/dependensi/logic; evidence tanpa PII
+- [x] Placement per-file §2 terbukti (8 file, dimensi, sha256 splash = Stitch)
+- [x] `apple-touch-icon.png` opaque RGB 180×180; RED probe alpha tersimpan
+- [x] Vitest **372** tetap (tanpa test baru) · pgTAP **678** tetap · lint/typecheck/build/mojibake hijau
+- [x] Screenshot **homescreen before/after Android** + iOS (founder ≤24 jam, hasil ke evidence) — Android terbukti (after); before = belum terpasang; iOS founder-manual
+- [x] Smoke pasca-deploy produksi: 8 URL aset 200 `image/png` + manifest 4 ikon
+- [x] Tag `brand-assets-production-v1` SEBELUM docs; REVIEW MERGE; AGENTS/LESSONS/ROADMAP
+- [x] Nol perubahan `vite.config.ts`/`index.html`/dependensi/logic; evidence tanpa PII
 
 ## 7. Risiko & mitigasi & rollback
 

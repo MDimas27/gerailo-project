@@ -11,7 +11,21 @@
 
 ## Status
 
-**Sesi 6–7 Des (cycle UI-STITCH-1 · Modul 1 aliran order) — verdict: MERGE.**
+**Sesi 7 Des (micro-slice UI-STITCH-1a aset brand) — verdict: MERGE.**
+Audit: placement aset brand **already live sejak `8252df5`** — manifest PWA
+(192/512 any+maskable) + index.html (favicon 32/64, apple-touch, splash) benar;
+file Stitch icon/favicon = preview 200×200 (public lebih tinggi → tidak diganti).
+Delta tunggal: `apple-touch-icon.png` **opaque 180×180 `colorType=2`** (sebelumnya
+RGBA/alpha — melanggar syarat Apple; RED probe + derive full-bleed dari
+`icon-512.png`; tanpa dep/MCP). Produksi **`brand-assets-production-v1` →
+`4f1d914`** (CI `47721383181`, bundle `index-i4rKqzIH.js`, Worker `b346d007-…`,
+rollback `299f2e3d-…`, migrasi up to date). Bukti: 8/8 aset 200 + manifest 4 ikon
+(staging+produksi), homescreen Android "Gerailo" (WebAPK founder-install;
+screencap launcher tanpa `adb input`), mock iOS dark before/after; Vitest **372
+tetap**, pgTAP **678 tetap**, lint/typecheck/build hijau. Deviasi tercatat: splash
+iOS matrix = item B; iOS homescreen = founder-manual ≤24 jam. Nol perubahan
+`vite.config.ts`/`index.html`/dependensi/logic. Evidence:
+`docs/evidence/ui-stitch-brand/`.
 Poles presentasi 3 layar Stitch (`smart_paste_whatsapp`, `kelola_pesanan`,
 `detail_order_pembayaran`) → 4 route existing (`paste`, `paste-confirm`, `orders`,
 `orders-detail`); produksi **`ui-stitch-order-production-v1` → `4c166b0`** (CI

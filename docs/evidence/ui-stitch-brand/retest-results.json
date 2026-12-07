@@ -39,5 +39,16 @@
     "typecheck": "hijau",
     "build": "hijau (dist apple-touch colorType=2)",
     "catatan": "tanpa test baru (DoD founder: Vitest 372 tetap); tanpa dependensi baru"
+  },
+  "produksi": {
+    "tag": "brand-assets-production-v1",
+    "commit": "4f1d914",
+    "ci": "47721383181",
+    "bundle": "index-i4rKqzIH.js",
+    "workerVersionId": "b346d007-9637-43aa-acfd-56ecc273aa82",
+    "rollback": "299f2e3d-6d55-44b6-a90c-746fd0d1248d",
+    "migrasi": "up to date (nol DB)",
+    "smoke": "docs/evidence/ui-stitch-brand/produksi/verify-production.json (8/8 aset HTTP 200 image/png; apple-touch 180 colorType=2; manifest 192/512 any+maskable); app.gerailo.com apple-touch 200 image/png",
+    "homescreenProduksi": "founder-manual ≤24 jam (install dari produksi; screenshot ke evidence)"
   }
 }
