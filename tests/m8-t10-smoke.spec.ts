@@ -174,7 +174,7 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
 
   // --- CEK1: buka /settings → form profil + rekening ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+  await expect(page.getByText("Identitas toko", { exact: true })).toBeVisible({
     timeout: 20_000,
   });
   await expect(page.getByText("Rekening pembayaran", { exact: true })).toBeVisible();
@@ -184,8 +184,8 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
   // --- CEK2: ubah nama toko → simpan → halaman pembeli menampilkan nama baru ---
   const inputNama = page.locator('input[autocomplete="organization"]').first();
   await inputNama.fill(namaBaru);
-  await page.getByText("Simpan profil toko").click();
-  await expect(page.getByText("Profil toko tersimpan")).toBeVisible({
+  await page.getByText("Simpan identitas toko").click();
+  await expect(page.getByText("Identitas toko tersimpan")).toBeVisible({
     timeout: 20_000,
   });
 
@@ -198,7 +198,7 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
 
   // --- CEK3: nonaktifkan rekening → instruksi bayar hilang di halaman pembeli ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+  await expect(page.getByText("Identitas toko", { exact: true })).toBeVisible({
     timeout: 30_000,
   });
 
@@ -226,7 +226,7 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
 
   // --- CEK4: aktifkan kembali + kembalikan nama toko ---
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+  await expect(page.getByText("Identitas toko", { exact: true })).toBeVisible({
     timeout: 30_000,
   });
   await page
@@ -234,8 +234,8 @@ test("M8 T10 smoke: Pengaturan → nama toko & rekening berubah di halaman pembe
     .click();
   await expect(page.getByText("(aktif)").first()).toBeVisible({ timeout: 30_000 });
   await page.locator('input[autocomplete="organization"]').first().fill(namaAsli);
-  await page.getByText("Simpan profil toko").click();
-  await expect(page.getByText("Profil toko tersimpan")).toBeVisible({
+  await page.getByText("Simpan identitas toko").click();
+  await expect(page.getByText("Identitas toko tersimpan")).toBeVisible({
     timeout: 30_000,
   });
 
