@@ -1,6 +1,7 @@
 # W4-UI-STITCH-3-POLES-GABUNGAN — Poles delta katalog+pelacakan (sisa) + poles gabungan beranda/produk_stok/pengaturan
 
-> dibuat 7 Des 2026 · status: **DRAFT — menunggu GATE PLAN** · cycle gabungan
+> dibuat 7 Des 2026 · status: **SELESAI — PRODUKSI 7 Des (tag
+> `ui-stitch-3-production-v1` → `eb8044e`)** · cycle gabungan
 > (putusan Rule Refresh: "kalau delta kecil, gabungkan ke satu cycle") · SSoT visual =
 > project aktif `9722280792257201400` (re-baseline in-place 7 Des, delta-map
 > `docs/evidence/ui-stitch-rebaseline/`) · SSoT fungsional = blueprint v2.2 ·
@@ -46,7 +47,7 @@ n/a (nol DB/RPC).
 | 7 | `pnpm lint` + typecheck + `test` (**372 tetap**) + `build` + `check:mojibake`; commit → CI staging hijau | ops | — | [x] |
 | 8 | **Smoke regresi lengkap vs staging**: order-stitch 15 CEK + G2 beranda smoke + katalog 22 CEK + S1–S20 + 4 suite m8 (sekuenrial `--workers=1` bila menulis fixture) + smoke baru bila layar keuangan/beranda butuh (opsional, guard absensi) | test | `tests/*` | [x] |
 | 9 | Evidence + docs: `retest-results.json` kanonik (#101) + BEFORE/AFTER + verify-manual-founder checklist | docs | `docs/evidence/ui-stitch-3/` | [x] |
-| 10 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval → smoke produksi regresi ringkas → **tag SEBELUM docs (#75)** → laporan/AGENTS/LESSONS | ops/docs | — | [ ] |
+| 10 | **ACC promosi produksi** (lapor ringkas dulu) → `production.yml` + approval → smoke produksi regresi ringkas → **tag SEBELUM docs (#75)** → laporan/AGENTS/LESSONS | ops/docs | — | [x] |
 
 **Cut order**: kalau waktu kurang → drop Poles Keuangan (5) → Poles Pengaturan (4)
 duluan; layar publik katalog+pelacakan sisa (6) diprioritaskan di atas semua karena
@@ -119,6 +120,21 @@ RPC/endpoint/UI pengeluaran → catat ROADMAP pascalaunch per syarat founder).
   guard S5/S6/S7/S16 dipertahankan.
 - (runtime) Test label smoke aman: "Identitas toko", "Rekening pembayaran", CTA WA,
   4 lane, "Penjualan Hari Ini" tidak diubah.
+
+## 9. Hasil produksi (Task 10, 7 Des)
+
+- Tag `ui-stitch-3-production-v1` → `eb8044e` (SEBELUM docs, #75).
+- CI `47750960667` (quality + deploy-production + approval); bundle
+  `index-s7Yt-j16.js`; Worker `9403355a-fd09-45de-9957-126e8fa4cc66`; rollback
+  `b204f5e5-…`; migrasi "up to date" (nol DB).
+- Smoke produksi: **S1–S20 PASS 15,4 dtk** · katalog 22 CEK PASS 17,4 dtk ·
+  beranda PASS 5,9 dtk · order-stitch **15/15 PASS 15,2 dtk**.
+- Temuan produksi: order-stitch O7c gagal 2× karena **fixture produksi DRAFT**
+  (seller detail menampilkan CTA konfirmasi, bukan stepper) — bukan regresi kode;
+  fixture dimajukan via RPC `confirm_order` + `record_payment` DP (kanal
+  `MANUAL` — `TRANSFER` tidak valid, 22023) → PASS. Pelajaran: suite yang bergantung
+  status order wajib diberi fixture status yang sesuai (catat LESSONS #105).
+- Open item: verify manual HP founder ≤24 jam (checklist `docs/evidence/ui-stitch-3/verify-manual-founder.md`).
 
 ## 9. BACKLOG (di luar scope)
 

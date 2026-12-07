@@ -1,0 +1,115 @@
+{
+  "stamp": "070740",
+  "hasil": [
+    {
+      "nama": "S1 bundle staging",
+      "lulus": true,
+      "detail": "index-s7Yt-j16.js"
+    },
+    {
+      "nama": "S1b bundle = CI",
+      "lulus": true,
+      "detail": "index-s7Yt-j16.js vs index-s7Yt-j16.js"
+    },
+    {
+      "nama": "S2 header toko",
+      "lulus": true,
+      "detail": "nama toko + tombol Chat Toko (kontak) tampil"
+    },
+    {
+      "nama": "S3 grid 2 kolom HP",
+      "lulus": true,
+      "detail": "lebar kartu 173px"
+    },
+    {
+      "nama": "S4 harga promo dicoret",
+      "lulus": true,
+      "detail": "Rp8.000 + harga lama dicoret"
+    },
+    {
+      "nama": "S5 tanpa angka stok",
+      "lulus": true,
+      "detail": "regex angka stok tidak muncul"
+    },
+    {
+      "nama": "S6 tanpa rating",
+      "lulus": true,
+      "detail": "regex rating tidak muncul"
+    },
+    {
+      "nama": "S7 tanpa keranjang",
+      "lulus": true,
+      "detail": "bottom bar keranjang tidak ada"
+    },
+    {
+      "nama": "S8 teks WA single-item",
+      "lulus": true,
+      "detail": "Pesanan dari katalog TEST-UI-mxcohejx | Produk: Sambal Uji | Qty: 1 | Sumber: https://gerailo-production.mdimas-jobs.wor"
+    },
+    {
+      "nama": "S9 footer",
+      "lulus": true,
+      "detail": "footer + legal tampil"
+    },
+    {
+      "nama": "S10a API katalog no-store",
+      "lulus": true,
+      "detail": "cache-control: no-store"
+    },
+    {
+      "nama": "S10b og preview WA",
+      "lulus": true,
+      "detail": "og:title + og:url ada (og:image kondisional: fixture tanpa logo/foto)"
+    },
+    {
+      "nama": "S11 stepper 5 tahap",
+      "lulus": true,
+      "detail": "Status terkini + 5 label"
+    },
+    {
+      "nama": "S12 rekening + salin",
+      "lulus": true,
+      "detail": "kartu BCA (uji) + tombol Salin → Tersalin"
+    },
+    {
+      "nama": "S13 panel DP kondisional",
+      "lulus": true,
+      "detail": "tanpa DP: instruksi tampil, panel DP tidak"
+    },
+    {
+      "nama": "S14 pengiriman kondisional",
+      "lulus": true,
+      "detail": "tanpa kurir/resi karangan"
+    },
+    {
+      "nama": "S15 masking PII",
+      "lulus": true,
+      "detail": "telepon/alamat pembeli tidak tampil"
+    },
+    {
+      "nama": "S16 tanpa Estimasi",
+      "lulus": true,
+      "detail": "tidak ada ETA karangan"
+    },
+    {
+      "nama": "S17 CTA WA",
+      "lulus": true,
+      "detail": "CTA template tetap"
+    },
+    {
+      "nama": "S18 badge aman",
+      "lulus": true,
+      "detail": "badge + footer"
+    },
+    {
+      "nama": "S19 tombol cetak",
+      "lulus": true,
+      "detail": "tombol cetak ada"
+    },
+    {
+      "nama": "S20 API order no-store",
+      "lulus": true,
+      "detail": "cache-control: no-store"
+    }
+  ]
+}

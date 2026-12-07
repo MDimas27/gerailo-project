@@ -22,5 +22,17 @@
   "regresi_dir": "docs/evidence/ui-stitch-3/{regresi-order,regresi-beranda,regresi-katalog,regresi-katalog-pelacakan,regresi-m8}",
   "catatan": "BEFORE/AFTER 8 PNG desktop+HP; data uji TEST-UI-* tanpa PII; logika beranda.ts/logika uang tidak disentuh",
   "vitest": 372,
-  "pgtap": 678
+  "pgtap": 678,
+  "produksi": {
+    "tag": "ui-stitch-3-production-v1",
+    "commit": "eb8044e",
+    "ci": "47750960667",
+    "bundle": "index-s7Yt-j16.js",
+    "workerVersionId": "9403355a-fd09-45de-9957-126e8fa4cc66",
+    "rollback": "b204f5e5-9d0e-4133-9c9f-8b3e45b5f578",
+    "migrasi": "up to date (nol DB)",
+    "smoke": "docs/evidence/ui-stitch-3/produksi/ — S1-S20 PASS 15,4 dtk; katalog 22 CEK PASS 17,4 dtk; beranda PASS 5,9 dtk; order-stitch 15/15 PASS 15,2 dtk",
+    "temuan": "order-stitch O7c gagal 2x karena fixture produksi DRAFT (seller detail menampilkan CTA konfirmasi, bukan stepper) — bukan regresi kode; fixture dimajukan via confirm_order + record_payment DP kanal MANUAL (TRANSFER tidak valid 22023) -> PASS",
+    "verify_manual": "founder-manual <=24 jam (checklist docs/evidence/ui-stitch-3/verify-manual-founder.md)"
+  }
 }
