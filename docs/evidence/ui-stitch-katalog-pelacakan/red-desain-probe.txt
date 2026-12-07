@@ -1,0 +1,33 @@
+RED PROBE DESAIN — UI-STITCH-2 (7 Des 2026)
+
+Aturan (putusan gate Q3, ACC PLAN klarifikasi #1): Vitest 372 tetap — guard absensi
+TIDAK punya RED unit test. Bukti bahaya = KUTIPAN elemen terlarang dari code.html
+Stitch (elemen yang ada di desain tetapi DILARANG diimplementasi ke halaman live).
+Tiap guard terikat ke putusan gate + sumber desainnya.
+
+1) design/stitch/pelacakan_pesanan_pembeli/code.html:72  <!-- Estimasi Pengiriman Banner -->
+   design/stitch/pelacakan_pesanan_pembeli/code.html:78  "Estimasi Tiba di Alamat"
+   -> Putusan C: FITUR-BARU (tidak ada sumber data ETA di order) -> DIHILANGKAN dari poles.
+   -> Guard smoke S16: halaman /t/:token TIDAK mengandung "Estimasi"/tanggal karangan.
+
+2) design/stitch/katalog_produk_publik/code.html:116  "4.9" + :117 "(120+ terjual)"
+   design/stitch/katalog_produk_publik/code.html:225  "4.9" + :226 "(98 terjual)"
+   -> STITCH-DESIGN.md divergensi: Rating TOLAK (tidak ada sumber data ulasan).
+   -> Guard smoke S6: halaman /toko/:slug TIDAK mengandung rating/"terjual N".
+
+3) design/stitch/katalog_produk_publik/code.html:130  "Ready Stock: <strong>48 pcs</strong>"
+   design/stitch/katalog_produk_publik/code.html:146  "Tersisa 8"
+   design/stitch/katalog_produk_publik/code.html:167  "Segera Habis (Sisa 8)"
+   design/stitch/katalog_produk_publik/code.html:239  "Ready Stock: <strong>26 pcs</strong>"
+   -> rules/00 §14 + docs/MODULES/M9: TANPA angka stok (hanya chip Tersedia/Menipis/Habis).
+   -> Guard smoke S5: grid TIDAK mengandung /\d+\s*(pcs|unit|buah)/.
+
+4) design/stitch/katalog_produk_publik/code.html:285  id="cartItemSummary" "0 Item dipilih"
+   design/stitch/katalog_produk_publik/code.html:292  "Pesan via WA" (bottom bar keranjang)
+   -> Putusan gate B: keranjang ringan = BACKLOG (logika baru; freeze fitur).
+   -> Guard smoke S7: halaman /toko/:slug TIDAK mengandung "Item dipilih".
+
+Kondisi implementasi saat audit (grep 7 Des 2026):
+- apps/web/src/routes/katalog-toko.tsx:4  "// (chip Tersedia/Menipis/Habis), varian = LABEL,
+  tanpa rating/keranjang;" -> sudah bersih; poles WAJIB mempertahankan absensi ini
+  (jangan menyalin elemen desain yang ditolak).
