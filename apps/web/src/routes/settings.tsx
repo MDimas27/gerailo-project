@@ -7,6 +7,7 @@ import { Link } from "react-router";
 import {
   identitasTokoFormSchema,
   rekeningFormSchema,
+  tautanWaKatalog,
 } from "@gerailo/shared";
 
 import { Button } from "@/components/ui/button";
@@ -38,11 +39,19 @@ import {
 } from "@/hooks/use-profil-usaha";
 import { Copy, ExternalLink, QrCode, Share2 } from "lucide-react";
 import { KartuUploadGambar } from "@/components/kartu-upload-gambar";
-import { BUCKET_GAMBAR } from "@/lib/katalog-media";
+import { BUCKET_GAMBAR, urlGambarPublik } from "@/lib/katalog-media";
 import { batasDeskripsi, profilUsahaSchema } from "@/lib/profil-usaha";
 
 const fieldClass =
   "min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
+
+// Label jenis usaha (presentasi; pola map lokal sama dengan home.tsx).
+const jenisLabel: Record<string, string> = {
+  makanan: "Makanan / minuman",
+  fashion: "Fashion",
+  kerajinan: "Kerajinan",
+  lainnya: "Lainnya",
+};
 
 export function SettingsPage() {
   const { business } = usePrimaryBusiness();
@@ -57,22 +66,34 @@ export function SettingsPage() {
       />
 
       {profil.data?.profil ? (
-        <section className="flex items-center gap-3 rounded-card border border-border bg-surface-container-low/60 p-4">
-          <span className="flex size-12 shrink-0 items-center justify-center rounded-full bg-primary-soft text-base font-bold text-primary">
-            {(profil.data.profil.nama_toko ?? business?.nama ?? "T").slice(0, 1).toUpperCase()}
-          </span>
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-bold text-ink">
-              {profil.data.profil.nama_toko}
-            </p>
-            <p className="truncate text-xs text-muted">
-              {business?.nama ?? ""} ·{" "}
-              {profil.data.profil.katalog_aktif
-                ? "Katalog publik aktif"
-                : "Katalog publik nonaktif"}
-            </p>
-          </div>
-        </section>
+        <>
+          <section className="flex items-center gap-3 rounded-card border border-border bg-surface p-4">
+            {profil.data.profil.logo_path ? (
+              <img
+                alt={`Logo ${profil.data.profil.nama_toko}`}
+                className="size-16 shrink-0 rounded-full border border-border object-cover"
+                src={urlGambarPublik(profil.data.profil.logo_path)}
+              />
+            ) : (
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-primary">
+                {(profil.data.profil.nama_toko ?? business?.nama ?? "T").slice(0, 1).toUpperCase()}
+              </span>
+            )}
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-sm font-bold text-ink">
+                {profil.data.profil.nama_toko}
+              </p>
+              <p className="truncate text-xs text-muted">
+                {business ? (jenisLabel[business.jenis] ?? business.jenis) : ""} ·{" "}
+                {profil.data.profil.katalog_aktif
+                  ? "Katalog publik aktif"
+                  : "Katalog publik nonaktif"}
+              </p>
+            </div>
+          </section>
+
+          <KartuWaUsaha kontak={profil.data.profil.kontak} />
+        </>
       ) : null}
 
       <FormProfilUsaha />
@@ -117,6 +138,64 @@ export function SettingsPage() {
       </p>
 
     </main>
+  );
+}
+
+// Kartu ringkas nomor WhatsApp usaha (wa.me) — membaca `store_profiles.kontak`
+// yang SUDAH dimuat useProfilToko (nol query baru). Tanpa fabrikasi: kosong =
+// empty-state jujur + arahkan ke form Identitas toko di bawah.
+function KartuWaUsaha({ kontak }: { kontak: string | null }) {
+  const [tersalin, setTersalin] = useState(false);
+  const wa = kontak ? tautanWaKatalog(kontak, "") : null;
+
+  const salin = async () => {
+    if (!kontak) {
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(kontak);
+      setTersalin(true);
+      window.setTimeout(() => setTersalin(false), 2000);
+    } catch {
+      setTersalin(false);
+    }
+  };
+
+  return (
+    <section className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4">
+      <h2 className="text-base font-semibold text-ink">Nomor WhatsApp Usaha</h2>
+      {kontak ? (
+        <div className="flex items-center justify-between gap-3">
+          <div className="min-w-0">
+            <p className="truncate text-sm font-semibold text-ink">{kontak}</p>
+            {wa ? (
+              <a
+                className="text-xs font-medium text-primary underline decoration-dotted"
+                href={wa}
+                rel="noreferrer"
+                target="_blank"
+              >
+                Buka WhatsApp
+              </a>
+            ) : null}
+          </div>
+          <button
+            className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-primary hover:bg-secondary-container"
+            onClick={() => void salin()}
+            type="button"
+          >
+            {tersalin ? "Tersalin" : "Salin"}
+          </button>
+        </div>
+      ) : (
+        <p className="text-sm text-muted">
+          Belum diisi — lengkapi nomor WA di bagian <strong>Identitas toko</strong> di bawah.
+        </p>
+      )}
+      <p className="text-xs text-muted">
+        Digunakan untuk tombol pesan katalog &amp; kirim link pelacakan pelanggan.
+      </p>
+    </section>
   );
 }
 
