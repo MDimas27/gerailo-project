@@ -63,6 +63,9 @@ async function main() {
   const out = flag("--out") || "docs/evidence/ui-stitch-3/before";
   mkdirSync(out, { recursive: true });
   const state = JSON.parse(readFileSync(flag("--state") || "docs/evidence/ui-stitch-katalog-pelacakan/before/state.json", "utf8"));
+  // --hanya=pengaturan (koma) membatasi layar yang di-capture (TEST-only, UI-STITCH-4).
+  const hanya = (flag("--hanya") || "").split(",").filter(Boolean);
+  const halaman = hanya.length > 0 ? HALAMAN.filter((h) => hanya.includes(h.nama)) : HALAMAN;
   const token = await tokenMagicLink(state.email);
 
   const browser = await chromium.launch();
@@ -86,7 +89,7 @@ async function main() {
 
   for (const vp of VIEWPORTS) {
     await page.setViewportSize({ width: vp.width, height: vp.height });
-    for (const h of HALAMAN) {
+    for (const h of halaman) {
       await page.goto(`${BASE}${h.path}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
       await page.waitForTimeout(1800);
       await page.screenshot({ path: join(out, `${h.nama}-${vp.nama}.png`), fullPage: true });

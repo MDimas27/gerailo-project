@@ -1,0 +1,36 @@
+{
+  "stamp": "080014",
+  "shotDir": "docs/evidence/ui-stitch-4/",
+  "device": "desktop Chromium 1280x800 + viewport HP 390x844 (capture script TEST-only)",
+  "bundle": "(staging pra-poles — bundle baru dicatat di T4/T3)",
+  "ciRun": "(menyusul T4)",
+  "results": [
+    {
+      "nama": "T1a audit delta per seksi desain",
+      "lulus": true,
+      "detail": "14 seksi pengaturan_usaha/code.html diaudit vs settings.tsx + hooks: 2 POLES (kartu WA usaha, restyle kartu profil), 4 EXISTS (KartuKatalogPublik, DaftarRekening+Rekening pembayaran, KartuQris, KartuLangganan), 1 DIBUANG (kuota AI — limit = konstanta SQL claim_ai_quota 0003:~418, tak terekspos API/state; angka desain 38/100 karangan), 8+ TOLAK/backlog (verified badge, Toko Resmi Aktif, Mode Operasional, otomasi WA/template/jam operasional, pengiriman+kurir, otomasi stok, multi-user Business, help/versi karangan) — tabel lengkap plan §8"
+    },
+    {
+      "nama": "T1b arsip hash aset lokal vs delta-map",
+      "lulus": true,
+      "detail": "design/stitch/pengaturan_usaha/code.html = frozen re-baseline: hash d5a1848a = d5a1848a, lenTeks 3365 = 3365 (delta-map.json entry pengaturan_usaha, status unchanged)"
+    },
+    {
+      "nama": "T1c paritas konten remote-lokal (C1, redaksi presisi)",
+      "lulus": true,
+      "detail": "Metode eksplisit (BUKAN klaim 'byte-identik'): FNV-1a 32-bit atas UTF-16 code units TANPA zero-padding + normalisasi EOL; remote live 8 Des = lokal: UTF-16 len 329878 / fnv16 cbaeaf8; setara UTF-8 = 329895 byte / fnv8 f4c2f28e (verifikasi independen arsitek = angka identik; selisih 17 byte = 11 char non-ASCII: 4x em-dash + 5x section sign + 2x bullet). Jalur: get_screen hanya mimeType+name (tanpa konten); download_file(name) BERFUNGSI = jalur re-paritas resmi. Anomali project updateTime 02:28:47Z -> 06:58:21Z TIDAK menyentuh layar Pengaturan (konten remote pasca-edit = angka di atas)."
+    },
+    {
+      "nama": "T1d verifikasi fixture staging",
+      "lulus": true,
+      "detail": "bisnis TEST-UI-mxckjjl0 (business f60de7f8-4ccf-4d3c-9abf-ef7262c881eb): store_profiles {nama_toko 'Warung Smoke M8', kontak '0812-9999-8888', logo_path null, katalog_aktif true} dibaca via JWT owner (service_role di-REVOKE dari store_profiles, LESSONS #103); kontak SUDAH ADA — tanpa mutasi; target format kartu WA = https://wa.me/6281299998888"
+    },
+    {
+      "nama": "T1e BEFORE capture desktop+HP",
+      "lulus": true,
+      "detail": "before/pengaturan-desktop.png (193171 B) + before/pengaturan-hp.png (163061 B) — sesi seller TEST via magic-link, scripts/capture-stitch3-screens.mjs --hanya pengaturan (flag baru TEST-only)"
+    }
+  ],
+  "catatan": "Format kanonik docs/evidence/README.md (#101) dibuat sejak Task 1 (C2); angka dari pengukuran langsung dengan unit dinyatakan eksplisit; data uji TEST-UI tanpa PII nyata",
+  "tanpa_pii": true
+}
