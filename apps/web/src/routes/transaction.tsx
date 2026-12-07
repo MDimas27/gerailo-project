@@ -130,6 +130,10 @@ function KontenHalamanBuyer({
   const tanggal = formatTanggalBuyer(order.created_at);
   const dalamPengiriman = status === "DIKIRIM" || status === "SELESAI";
   const lacak = tautanLacak(order.kurir_nama, order.nomor_resi);
+  const tahapAktif =
+    tahap.find((t) => t.status === "aktif")?.label ??
+    tahap[tahap.length - 1]?.label ??
+    "Pesanan";
 
   return (
     <div className="flex flex-col gap-3">
@@ -151,7 +155,10 @@ function KontenHalamanBuyer({
       </Card>
 
       <Card>
-        <div className="flex items-start justify-between gap-2">
+        <p className="text-sm text-muted">
+          Terima kasih telah berbelanja. Pantau setiap tahap pesanan di sini.
+        </p>
+        <div className="mt-2 flex items-start justify-between gap-2">
           <div>
             <p className="text-xs font-medium text-muted">Nomor pesanan</p>
             <p className="font-mono text-base font-bold text-ink tabular-nums">
@@ -191,9 +198,21 @@ function KontenHalamanBuyer({
       </Card>
 
       <Card>
-        <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted">
-          Status pesanan
-        </p>
+        <div className="mb-3 flex items-start justify-between gap-2">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+              Status terkini
+            </p>
+            <p className="mt-0.5 truncate text-base font-bold text-ink">
+              {tahapAktif}
+            </p>
+          </div>
+          {dalamPengiriman && order.kurir_nama ? (
+            <span className="shrink-0 rounded-md bg-surface-container px-2.5 py-1 text-xs font-medium text-primary">
+              {order.kurir_nama}
+            </span>
+          ) : null}
+        </div>
         <ol className="flex flex-col">
           {tahap.map((t, index) => {
             const terakhir = index === tahap.length - 1;
