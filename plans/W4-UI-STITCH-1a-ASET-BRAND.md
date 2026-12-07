@@ -130,3 +130,69 @@ typecheck/build hijau; tag `brand-assets-production-v1` sebelum docs (#75).
 - **B**: splash iOS matrix (multi-resolusi 1179×2556/1290×2796 dll + media queries).
 - **C**: `apple-touch-icon` varian dark/tinted (iOS 18) bila diminta pilot.
 - **C**: MCP Stitch generate aset vektor/export beresolusi tinggi pasca-launch.
+
+## 10. Review (/ecc-review — 7 Des 2026)
+
+### Bukti dikumpulkan
+
+- **Commit sesi** (`689f23f..0cf0c26`, 4 commit, satu task satu commit):
+  `b4fb51a` Docs plan (fase PLAN) → `d10634f` task 2–5 (aset + RED + derive +
+  regresi) → `4f1d914` task 6 (bukti staging + homescreen Android) → `0cf0c26`
+  task 8 (laporan penutup). Task 7 = **ops murni** (ACC produksi + deploy CI +
+  smoke) tanpa commit kode — buktinya di `retest-results.json`.
+- **Diffstat 16 berkas**: 1 aset (`apple-touch-icon.png`), 2 script baru
+  (`derive-brand-icon.mjs`, `verify-brand-assets.mjs`), 4 evidence PNG, 3 JSON
+  evidence, plan, AGENTS/LESSONS/REVIEW/ROADMAP. **Nol** berkas di
+  `apps/web/src`, `packages/`, `packages/supabase`, `vite.config.ts`,
+  `index.html`, `wrangler`, `.github` (verifikasi `git diff --name-only`).
+- **Angka test** (diproduksi ulang saat review): pgTAP **`Files=23, Tests=678`**
+  dibaca langsung dari log CI hijau final `47722397055` (conclusion `success`) —
+  kanonik tetap, **nol deviasi** (nol perubahan DB). Vitest **372 tetap**
+  (tanpa test baru — DoD ACC founder). Lint 0 error (1 warning lama),
+  typecheck hijau, build hijau (dist apple-touch 180×180 `colorType=2`).
+- **Provenance deploy**: tag `brand-assets-production-v1` → `4f1d914`
+  (dibuat SEBELUM docs, pola #75, pushed); CI produksi `47721383181`
+  (approval founder); bundle `index-i4rKqzIH.js` (JS tak berubah); Worker
+  `b346d007-9637-43aa-acfd-56ecc273aa82`; rollback `299f2e3d-…`; migrasi
+  "up to date"; smoke produksi 8/8 aset 200 `image/png` + manifest 4 ikon +
+  `app.gerailo.com` apple-touch 200 (`produksi/verify-production.json`).
+
+### Audit HARD-RULES
+
+- [x] **Core posting tunggal** — n/a: nol RPC, nol DB; tidak ada INSERT manual.
+- [x] **Tanpa enum/status baru** — nol perubahan DB/migrasi.
+- [x] **Guard punya bukti MERAH** — `red-apple-touch.txt`: file lama
+      `colorType=6` (alpha, melanggar syarat Apple) terbukti SEBELUM derive;
+      sesudah = `colorType=2` opaque (IHDR 180×180 diverifikasi lokal + staging
+      + produksi).
+- [x] **Retur HPP snapshot** — n/a (tidak menyentuh stok/jurnal).
+- [x] **pgTAP kanonik = CI hijau terakhir** — `Files=23, Tests=678` cocok,
+      selisih 0.
+- [x] **Provenance deploy lengkap** — CI run, bundle hash, Worker Version ID,
+      tag, rollback semua tercatat di `retest-results.json` + AGENTS.
+
+### Audit rules/00 + domain
+
+- [x] Jurnal immutable — tidak tersentuh (nol berkas DB).
+- [x] Tidak ada query lintas usaha — nol kode aplikasi berubah (aset statis saja).
+- [x] Uang BIGINT — n/a (tidak ada logika uang).
+- [x] Secret-scan 2 script baru: tanpa `service_role` / `LLM_API_KEY` / `sk-` /
+      `Bearer` / token (grep bersih); script hanya fetch URL publik.
+- [x] Scope: hanya delta brand yang di-ACC; nol fitur baru; deviasi (splash iOS
+      matrix) diklasifikasi item B sesuai ruling — tidak dikerjakan.
+- [x] `rules/03` (git/deploy): commit kecil, deploy produksi HANYA via
+      `production.yml` + approval founder + smoke pasca-deploy; rollback
+      terdokumentasi.
+
+### Temuan
+
+- **Nol temuan blokir.**
+- Catatan non-blokir: (1) iOS homescreen = founder-manual ≤24 jam (checklist di
+  `retest-results.json`; hasil screenshot menyusul ke evidence); (2) evidence
+  homescreen Android = screencap launcher penuh (≈3 MB PNG) — diterima sebagai
+  bukti visual, metode capture patuh (tanpa `adb shell input`/uiautomator).
+
+### Verdict: **MERGE** — 7 Des 2026
+
+Semua checklist lolos; test hijau (pgTAP 678 / Vitest 372 tetap); bukti lengkap
+dengan provenance. Sesi ditutup; REVIEW.md sudah memuat verdict yang sama.
