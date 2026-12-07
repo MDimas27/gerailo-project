@@ -1,0 +1,125 @@
+{
+  "base": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "waktu": "2026-12-07T00:00:13.525Z",
+  "aset": [
+    {
+      "path": "/favicon.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 64,
+        "height": 64,
+        "colorType": 6,
+        "byte": 4897
+      }
+    },
+    {
+      "path": "/favicon-32.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 32,
+        "height": 32,
+        "colorType": 6,
+        "byte": 2119
+      }
+    },
+    {
+      "path": "/icons/apple-touch-icon.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 180,
+        "height": 180,
+        "colorType": 2,
+        "byte": 29999
+      }
+    },
+    {
+      "path": "/icons/icon-192.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 192,
+        "height": 192,
+        "colorType": 6,
+        "byte": 44236
+      }
+    },
+    {
+      "path": "/icons/icon-512.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6,
+        "byte": 184124
+      }
+    },
+    {
+      "path": "/icons/icon-maskable-192.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 192,
+        "height": 192,
+        "colorType": 6,
+        "byte": 32875
+      }
+    },
+    {
+      "path": "/icons/icon-maskable-512.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 512,
+        "height": 512,
+        "colorType": 6,
+        "byte": 143450
+      }
+    },
+    {
+      "path": "/branding/splash.png",
+      "status": 200,
+      "contentType": "image/png",
+      "png": {
+        "width": 1200,
+        "height": 1024,
+        "colorType": 6,
+        "byte": 103267
+      }
+    }
+  ],
+  "manifest": {
+    "status": 200,
+    "contentType": "application/manifest+json",
+    "name": "Gerailo",
+    "icons": [
+      {
+        "src": "/icons/icon-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icons/icon-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "any"
+      },
+      {
+        "src": "/icons/icon-maskable-192.png",
+        "sizes": "192x192",
+        "type": "image/png",
+        "purpose": "maskable"
+      },
+      {
+        "src": "/icons/icon-maskable-512.png",
+        "sizes": "512x512",
+        "type": "image/png",
+        "purpose": "maskable"
+      }
+    ]
+  }
+}

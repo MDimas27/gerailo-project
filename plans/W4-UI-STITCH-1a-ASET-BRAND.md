@@ -67,12 +67,12 @@ typecheck/build hijau; tag `brand-assets-production-v1` sebelum docs (#75).
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 1 | Audit + screenshot BEFORE homescreen (Android terpasang bundle produksi sekarang; iOS founder-manual bila tak ada perangkat) | evidence | `docs/evidence/ui-stitch-brand/before/` | [ ] |
-| 2 | RED probe: buktikan `apple-touch-icon.png` saat ini RGBA/alpha (`colorType=6`) + render iOS-mock gelap | probe | `docs/evidence/ui-stitch-brand/red-apple-touch.txt` | [ ] |
-| 3 | Script derive `scripts/derive-brand-icon.mjs` (Playwright render 180×180 opaque dari `icon-512.png`; tanpa dependensi baru, tanpa MCP) | tooling | `scripts/derive-brand-icon.mjs` | [ ] |
-| 4 | Jalankan derive → `apps/web/public/icons/apple-touch-icon.png` opaque (RGB) → verifikasi `colorType=2`, 180×180 | aset | `apps/web/public/icons/apple-touch-icon.png` | [ ] |
-| 5 | `pnpm lint` + `typecheck` + `test` (372) + `build` hijau; cek `dist/` memuat ikon; `check:mojibake` | ops | — | [ ] |
-| 6 | Deploy staging (CI push) → capture AFTER di staging (asset 200 + manifest + homescreen) | ops/evidence | `docs/evidence/ui-stitch-brand/after/` | [ ] |
+| 1 | Audit + screenshot BEFORE homescreen (Android terpasang bundle produksi sekarang; iOS founder-manual bila tak ada perangkat) | evidence | `docs/evidence/ui-stitch-brand/before/` | [x] |
+| 2 | RED probe: buktikan `apple-touch-icon.png` saat ini RGBA/alpha (`colorType=6`) + render iOS-mock gelap | probe | `docs/evidence/ui-stitch-brand/red-apple-touch.txt` | [x] |
+| 3 | Script derive `scripts/derive-brand-icon.mjs` (Playwright render 180×180 opaque dari `icon-512.png`; tanpa dependensi baru, tanpa MCP) | tooling | `scripts/derive-brand-icon.mjs` | [x] |
+| 4 | Jalankan derive → `apps/web/public/icons/apple-touch-icon.png` opaque (RGB) → verifikasi `colorType=2`, 180×180 | aset | `apps/web/public/icons/apple-touch-icon.png` | [x] |
+| 5 | `pnpm lint` + `typecheck` + `test` (372) + `build` hijau; cek `dist/` memuat ikon; `check:mojibake` | ops | — | [x] |
+| 6 | Deploy staging (CI push) → capture AFTER di staging (asset 200 + manifest + homescreen) | ops/evidence | `docs/evidence/ui-stitch-brand/after/` | [x] |
 | 7 | ACC promosi → production deploy → **smoke pasca-deploy produksi**: `/icons/apple-touch-icon.png` 200 `image/png` opaque, manifest (192/512 any+maskable), favicon, splash; homescreen produksi | ops | — | [ ] |
 | 8 | Tag **`brand-assets-production-v1` SEBELUM docs** (#75) → laporan/AGENTS/LESSONS/REVIEW/ROADMAP | docs | — | [ ] |
 

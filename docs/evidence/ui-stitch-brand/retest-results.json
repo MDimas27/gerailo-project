@@ -1,0 +1,43 @@
+{
+  "cycle": "UI-STITCH-1a micro-slice aset brand",
+  "tanggal": "2026-12-07",
+  "audit": {
+    "placementAlreadyLiveSince": "8252df5 (23 Nov 2026)",
+    "fileBerubah": ["apps/web/public/icons/apple-touch-icon.png"],
+    "fileTidakBerubah": [
+      "icon-192.png", "icon-512.png", "icon-maskable-192.png", "icon-maskable-512.png",
+      "favicon.png", "favicon-32.png", "branding/splash.png", "index.html", "vite.config.ts"
+    ]
+  },
+  "B1_appleTouchOpaque": {
+    "before": "colorType=6 RGBA (alpha) 180x180 — melanggar syarat Apple",
+    "after": "colorType=2 RGB opaque 180x180 29999 B (bbox master 1,2..510,510; latar edge teal 47,125,119; crop full-bleed 14%)",
+    "redProof": "docs/evidence/ui-stitch-brand/red-apple-touch.txt",
+    "mockIos": "docs/evidence/ui-stitch-brand/{before,after}/apple-touch-on-dark.png"
+  },
+  "B2_placement": {
+    "splashSha256Stitch": "8dee113778… (byte-identik dengan design/stitch/logo_splash_screen_gerailo/screen.png)",
+    "dimensi": { "favicon": "64x64", "favicon32": "32x32", "appleTouch": "180x180", "icon": "192/512", "maskable": "192/512", "splash": "1200x1024" }
+  },
+  "B3_served": {
+    "staging": "docs/evidence/ui-stitch-brand/after/verify-staging.json (8 aset HTTP 200 image/png; manifest 4 ikon 192/512 any+maskable)",
+    "ciStaging": "47719294688"
+  },
+  "B4_homescreen": {
+    "android": {
+      "before": "WebAPK belum terpasang (pm list packages kosong)",
+      "after": "docs/evidence/ui-stitch-brand/after/android-homescreen.png (ikon Gerailo) + android-app-standalone.png (aplikasi terbuka standalone)",
+      "package": "org.chromium.webapk.a973f550729172107_v2",
+      "metode": "install manual founder (menu Chrome native); capture via am start HOME + screencap (tanpa adb input/uiautomator)"
+    },
+    "ios": "founder-manual ≤24 jam — checklist: Safari → Add to Home Screen → ikon Gerailo tampil di homescreen; screenshot ke evidence"
+  },
+  "B5_regresi": {
+    "vitest": 372,
+    "pgtap": 678,
+    "lint": "0 error",
+    "typecheck": "hijau",
+    "build": "hijau (dist apple-touch colorType=2)",
+    "catatan": "tanpa test baru (DoD founder: Vitest 372 tetap); tanpa dependensi baru"
+  }
+}
