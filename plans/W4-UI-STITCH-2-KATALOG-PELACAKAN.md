@@ -40,13 +40,13 @@ tercakup di docs/MODULES M8/M9 + smoke existing yang dijadikan regresi.
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| 0 | **Restorasi LESSONS #99** (8 sub-pelajaran cycle order — sumber: REVIEW.md sesi Modul 1 + status AGENTS + teks lama tertangkap di sesi) + **LESSONS #102** ("entri LESSONS append-only — sebelum commit, grep nomor entri sebelumnya masih utuh") + verifikasi: grep `#99` & `#100` keduanya ada, referensi AGENTS resolve. Commit docs-only, tanpa tag, CI main hijau | docs | `LESSONS-LEARNED.md` | [ ] |
-| 1 | **Audit delta (read-only)**: bedah `code.html` Stitch vs 2 route impl; klasifikasi tiap delta = POLES / GAP / FITUR-BARU; catat di plan §9 + evidence; **BEFORE capture** desktop+HP; **RED probe desain**: regex "Estimasi"/rating/angka stok/keranjang terhadap `code.html` Stitch → match terbukti (elemen ada di desain, dilarang di impl) | riset/evidence | `plans/...` §9, `docs/evidence/ui-stitch-katalog-pelacakan/before/`, `red-estimasi-probe.txt` | [ ] |
-| 2 | **Poles katalog** (`katalog-toko.tsx`): layout header toko (logo/fallback inisial, nama, deskripsi), grid 2 kolom HP, chip status TANPA angka, harga promo dicoret (tabular via `money.ts` — format saja), galeri/footer/spacing/typography §2; **tanpa** keranjang/rating/logika baru; CTA WA + teks existing TIDAK diubah (jalur beli = jalur pilot) | UI | `apps/web/src/routes/katalog-toko.tsx` | [ ] |
-| 3 | **Poles pelacakan** (`transaction.tsx`): stepper 5 tahap `tahapanBuyer`, kartu rekening + salin/toast, panel DP, kartu pengiriman (kurir/resi), masking, CTA WA, footer/badge; **tanpa "Estimasi Tiba"**; tanpa logika baru | UI | `apps/web/src/routes/transaction.tsx` | [ ] |
-| 4 | `pnpm lint` + `typecheck` + `test` (**372 tetap**) + `build` (catat delta KB, nol dependensi baru) + `check:mojibake`; commit → push → **CI staging hijau** | ops | — | [ ] |
-| 5 | **Smoke baru** `tests/katalog-pelacakan-smoke.spec.ts` S1–S20 (tabel §4) HIJAU vs staging (data uji TEST saja) + **regresi**: katalog 22 CEK + 4 suite m8 + format teks WA single-item tidak berubah; flake → re-run 1×, catat, jangan rombak selector | test/ops | `tests/katalog-pelacakan-smoke.spec.ts` | [ ] |
-| 6 | **Evidence + docs**: `retest-results.json` format kanonik README (`stamp`/`shotDir`/`results[]` — LESSONS #101) sejak task pertama; AFTER capture; **ROADMAP**: entri backlog keranjang (B) + rancangan golden test lengkap (tambah/hapus, total BIGINT via money.ts tanpa `Number()`, format 1 teks WA kompatibel M3, boundary chip Habis) agar implementasi paska-launch RED-first | docs | `docs/evidence/ui-stitch-katalog-pelacakan/`, `docs/ROADMAP.md` | [ ] |
+| 0 | **Restorasi LESSONS #99** (8 sub-pelajaran cycle order — sumber: REVIEW.md sesi Modul 1 + status AGENTS + teks lama tertangkap di sesi) + **LESSONS #102** ("entri LESSONS append-only — sebelum commit, grep nomor entri sebelumnya masih utuh") + verifikasi: grep `#99` & `#100` keduanya ada, referensi AGENTS resolve. Commit docs-only, tanpa tag, CI main hijau | docs | `LESSONS-LEARNED.md` | [x] |
+| 1 | **Audit delta (read-only)**: bedah `code.html` Stitch vs 2 route impl; klasifikasi tiap delta = POLES / GAP / FITUR-BARU; catat di plan §9 + evidence; **BEFORE capture** desktop+HP; **RED probe desain**: regex "Estimasi"/rating/angka stok/keranjang terhadap `code.html` Stitch → match terbukti (elemen ada di desain, dilarang di impl) | riset/evidence | `plans/...` §9, `docs/evidence/ui-stitch-katalog-pelacakan/before/`, `red-estimasi-probe.txt` | [x] |
+| 2 | **Poles katalog** (`katalog-toko.tsx`): layout header toko (logo/fallback inisial, nama, deskripsi), grid 2 kolom HP, chip status TANPA angka, harga promo dicoret (tabular via `money.ts` — format saja), galeri/footer/spacing/typography §2; **tanpa** keranjang/rating/logika baru; CTA WA + teks existing TIDAK diubah (jalur beli = jalur pilot) | UI | `apps/web/src/routes/katalog-toko.tsx` | [x] |
+| 3 | **Poles pelacakan** (`transaction.tsx`): stepper 5 tahap `tahapanBuyer`, kartu rekening + salin/toast, panel DP, kartu pengiriman (kurir/resi), masking, CTA WA, footer/badge; **tanpa "Estimasi Tiba"**; tanpa logika baru | UI | `apps/web/src/routes/transaction.tsx` | [x] |
+| 4 | `pnpm lint` + `typecheck` + `test` (**372 tetap**) + `build` (catat delta KB, nol dependensi baru) + `check:mojibake`; commit → push → **CI staging hijau** | ops | — | [x] |
+| 5 | **Smoke baru** `tests/katalog-pelacakan-smoke.spec.ts` S1–S20 (tabel §4) HIJAU vs staging (data uji TEST saja) + **regresi**: katalog 22 CEK + 4 suite m8 + format teks WA single-item tidak berubah; flake → re-run 1×, catat, jangan rombak selector | test/ops | `tests/katalog-pelacakan-smoke.spec.ts` | [x] |
+| 6 | **Evidence + docs**: `retest-results.json` format kanonik README (`stamp`/`shotDir`/`results[]` — LESSONS #101) sejak task pertama; AFTER capture; **ROADMAP**: entri backlog keranjang (B) + rancangan golden test lengkap (tambah/hapus, total BIGINT via money.ts tanpa `Number()`, format 1 teks WA kompatibel M3, boundary chip Habis) agar implementasi paska-launch RED-first | docs | `docs/evidence/ui-stitch-katalog-pelacakan/`, `docs/ROADMAP.md` | [x] |
 | 7 | **ACC promosi produksi** → `gh workflow run production.yml --ref main` + approval founder → smoke produksi (suite baru + regresi ringkas) — bila WAF menahan HP: dua-mode desktop + bukti lintas jalur + cek manual founder incognito | ops | — | [ ] |
 | 8 | **Tag `ui-stitch-katalog-pelacakan-production-v1` SEBELUM docs** (#75) → `/ecc-review` → `/ecc-laporan` (AGENTS/LESSONS/REVIEW/ROADMAP, plan SELESAI) | docs | `plans/...`, AGENTS, REVIEW | [ ] |
 
@@ -177,6 +177,22 @@ DB forward-only n/a.
   = pelanggaran prinsip yang sama dgn larangan % karangan); dihilangkan dari poles;
   guard smoke S-P6; backlog butuh keputusan sumber data.
 - (pra-isi) Task 0 restorasi #99 docs-only + LESSONS #102 (append-only).
+- (runtime) **Grid 2 kolom dipertahankan** (UI-UX §9.2) meski Stitch katalog memakai
+  list 1 kolom — docs fungsional menang; komposisi kartu (strip chip+CTA) diadopsi.
+- (runtime) **og:image kondisional**: fixture tanpa logo/foto → lingkup hanya
+  og:type/title/description/url. S10b menguji preview WA (title+url); og:image
+  otomatis ada bila store punya logo/foto (perilaku Slice B, tidak diubah).
+- (runtime) Fixture staging diperkaya **setelah** capture BEFORE (kontak + rekening +
+  deskripsi) agar S2/S8/S12 bisa diuji; BEFORE tetap jujur menampilkan fallback
+  "Hubungi toko". Dicatat di `retest-results.json` (`catatan_fixture`).
+- (runtime) **m8-t10-smoke drift** (pre-existing): spec memakai label lama
+  "Profil toko"/"Simpan profil toko" yang diganti Slice A (`9b4c92e`, 2 Des) menjadi
+  "Identitas toko"/"Simpan identitas toko". settings.tsx TIDAK disentuh cycle ini
+  (diff kosong) — **spec-only fix** 5+2 label; suite m8-t10 kembali hijau 16,6 dtk.
+  Rekening fixture dikonsolidasi satu baris `777888999` (strict-mode dua tombol).
+- (runtime) S13/S14 = asersi **kondisional** (DRAFT tanpa DP/pengiriman: panel DP &
+  kartu pengiriman TIDAK tampil — tidak ada data karangan); jalur positif DP+resi
+  tetap diuji regresi m8 (m8-smoke/m8-p1/m8-sisa).
 
 ## 9. BACKLOG (di luar scope)
 

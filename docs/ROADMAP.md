@@ -69,6 +69,21 @@ manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp)
   Track B enforcement 0022). Printer termal struk 80 mm.
 - **Backlog B**: `orders-new` jomplang check pasca poles (putusan founder dari
   before/after); badge notif bell (butuh sumber data notifikasi).
+- **Backlog B cycle UI-STITCH-2 (katalog+pelacakan, putusan gate 7 Des)**:
+  ① **Keranjang ringan katalog** — sengaja B (logika baru; freeze). Rancangan
+  golden test WAJIB dipakai saat implementasi paska-launch (RED-first): tambah/
+  hapus item (qty min 1, produk Habis tidak bisa masuk); total = Σ(harga efektif
+  promo×qty) memakai BIGINT `money.ts` tanpa `Number()`; format SATU teks WA
+  multi-item kompatibel parser M3 (fixture: nama toko, daftar "- produk (varian)
+  ×qty", total, link katalog — turunan `katalog-wa.ts` + `teksPesanKatalog`);
+  boundary: chip Habis disabled, keranjang kosong → tombol "Pesan via WA" tersembunyi;
+  rate/UX: indicator "N item dipilih" persisten saat scroll. Sumber desain:
+  `design/stitch/katalog_produk_publik/code.html:132-176,285-391`.
+  ② **Search + category filter chips katalog** — GAP-logic (state/filter) → B.
+  ③ **"Estimasi Tiba" pelacakan** — FITUR-BARU C; butuh keputusan sumber data
+  (input manual seller vs API kurir) + kemungkinan migrasi (gabung Track B).
+  ④ Update spec `m8-t10-smoke` sudah diperbaiki label (drift Slice A) — jadikan
+  cek berkala saat UI settings berubah.
 - **Micro-slice aset brand**: logo/splash/favicon/icon PWA (ACC prinsip; butuh
   pilot: icon homescreen) — PLAN kecil + ACC placement, tanpa `vite.config.ts`.
 - Bulan 2 (20 Des–17 Jan): stabilisasi, metrik mingguan, parser dari log nyata,
