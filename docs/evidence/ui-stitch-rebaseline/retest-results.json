@@ -1,0 +1,18 @@
+{
+  "stamp": "070830",
+  "shotDir": "docs/evidence/ui-stitch-rebaseline",
+  "device": "MCP Stitch (project aktif) + Chromium export pipeline",
+  "bundle": "index-CjgeRekk.js (produksi — nol kode)",
+  "ciRun": "47738367076",
+  "versionId": "b204f5e5-9d0e-4133-9c9f-8b3e45b5f578",
+  "results": [
+    { "nama": "R1 project aktif terverifikasi", "lulus": true, "detail": "get_project 9722280792257201400 'GERAILO WhatsApp Business Ops Platform' — DESIGN_V2, REMIX, 23 layar + DS, update 7 Des 02:28Z; lama 8938791381969893546 (20 instance, 2 dokumen) = RETIRED" },
+    { "nama": "R2 ekspor in-place 22 layar", "lulus": true, "detail": "code.html tertulis di 22 folder design/stitch/ (13 lama di-update + 7 folder baru + 2 brand subfolder); Design System instance = tidak terekspor (htmlCode n/a) — dicatat deviasi" },
+    { "nama": "R3 delta map (hash teks + guard)", "lulus": true, "detail": "delta-map.json: 11 changed, 2 unchanged (catat_uang_keluar, pesanan_sukses_delivered), 7 baru; katalog baru keranjang=false angkaStok=false (selaras B + §14); rating masih ada (TOLAK); pelacakan masih 'Estimasi' (putusan C tetap)" },
+    { "nama": "R4 klasifikasi putusan founder", "lulus": true, "detail": "Work Mode x4 = backlog (blueprint §5.2); Onboarding Cepat = backlog; Landing v4 = backlog pascalaunch; Rating = non-kanonik §7.4.10 DITOLAK; Estimasi Tiba = tetap keluar (C); STITCH-DESIGN project aktif + lama RETIRED; ROADMAP sinkron" },
+    { "nama": "R5 Rule Refresh di AGENTS", "lulus": true, "detail": "jadwal dihapus; urutan siklus berurutan; soak rule (main setelah 14 Des tanpa soak >=2 hari = paska-launch); trace-to-blueprint v2.2 + project aktif; supersedes konvensi tanggal 3 Des" },
+    { "nama": "R6 tanpa kode/DB", "lulus": true, "detail": "nol berkas apps/web/src|packages|supabase|.github; Vitest 372 & pgTAP 678 tetap (nol DB, dari log CI)" }
+  ],
+  "red_probe": "docs/evidence/ui-stitch-rebaseline/delta-map.json (hash lama vs baru per layar)",
+  "readme": { "catatan": "PNG screen tidak terekspor (MCP screenshot kosong) — regenerasi via browser bila dibutuhkan; file besar berisi data-URI gambar embedded dari Stitch" }
+}

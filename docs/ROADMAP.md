@@ -67,18 +67,33 @@ manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp)
   mitra; template per-status sudah ada di `wa-update.ts`); "Rating & Ulasan"
   (tanpa sumber data). `payments.dibuat_oleh` untuk "Divalidasi oleh" (gabung
   Track B enforcement 0022). Printer termal struk 80 mm.
+- **Backlog C — Rule Refresh re-baseline (project Stitch aktif `9722280792257201400`,
+  ekspor in-place 7 Des)**: **Work Mode ×4** (Pelacakan Pekerjaan, Katalog Layanan,
+  Detail & Update Progres, Pekerjaan Selesai & Serah Terima) = **blueprint §5.2
+  "backlog pengembangan berikutnya"** — bulan ke-2+; **Onboarding Cepat 30 Detik**
+  (1 layar + pilihan mode Produk/Jasa/Keduanya) = kandidat poles M1 pasca-launch
+  (M1 3-langkah produksi tetap); **Landing Page v4** (desktop: hero/sebelum-sesudah/
+  3 pilar/harga Starter-Gratis & Pro-Rp49rb) = pascalaunch — konten harga wajib
+  review legal/billing; **Rating & Ulasan** = non-kanonik §7.4.10 (DITOLAK, aset
+  disimpan); **Design System instance** = tokens tidak terekspor via MCP (dibaca
+  dari code.html layar). Desain baru katalog sudah TANPA keranjang/angka stok
+  (selaras putusan B + §14); "Estimasi Tiba" tetap ada di desain pelacakan → tetap
+  dilarang tampil (putusan C) sampai sumber data diputuskan.
 - **Backlog B**: `orders-new` jomplang check pasca poles (putusan founder dari
   before/after); badge notif bell (butuh sumber data notifikasi).
 - **Backlog B cycle UI-STITCH-2 (katalog+pelacakan, putusan gate 7 Des)**:
-  ① **Keranjang ringan katalog** — sengaja B (logika baru; freeze). Rancangan
-  golden test WAJIB dipakai saat implementasi paska-launch (RED-first): tambah/
-  hapus item (qty min 1, produk Habis tidak bisa masuk); total = Σ(harga efektif
-  promo×qty) memakai BIGINT `money.ts` tanpa `Number()`; format SATU teks WA
-  multi-item kompatibel parser M3 (fixture: nama toko, daftar "- produk (varian)
-  ×qty", total, link katalog — turunan `katalog-wa.ts` + `teksPesanKatalog`);
-  boundary: chip Habis disabled, keranjang kosong → tombol "Pesan via WA" tersembunyi;
-  rate/UX: indicator "N item dipilih" persisten saat scroll. Sumber desain:
-  `design/stitch/katalog_produk_publik/code.html:132-176,285-391`.
+  ① **Keranjang ringan katalog — TERKUNCI keluar dari launch; kandidat AMENDEMEN
+  BLUEPRINT v2.3 pasca-pilot**. Konsep founder (7 Des, disimpan UTUH): **daftar
+  pilihan → satu pesan WA → draft Smart Paste divalidasi seller**. Rancangan
+  golden test WAJIB dipakai saat implementasi (RED-first): tambah/hapus item
+  (qty min 1, produk Habis tidak bisa masuk); total = Σ(harga efektif promo×qty)
+  BIGINT `money.ts` tanpa `Number()`; format SATU teks WA multi-item kompatibel
+  parser M3 (fixture: nama toko, daftar "- produk (varian) ×qty", total, link
+  katalog — turunan `katalog-wa.ts` + `teksPesanKatalog`); boundary: chip Habis
+  disabled, keranjang kosong → tombol "Pesan via WA" tersembunyi; "N item
+  dipilih" persisten saat scroll. Tanpa amendemen blueprint tertulis = tidak
+  diimplementasi. Sumber desain (jika diaktifkan):
+  `design/stitch/katalog_produk_publik/code.html` (versi lama ada keranjang).
   ② **Search + category filter chips katalog** — GAP-logic (state/filter) → B.
   ③ **"Estimasi Tiba" pelacakan** — FITUR-BARU C; butuh keputusan sumber data
   (input manual seller vs API kurir) + kemungkinan migrasi (gabung Track B).

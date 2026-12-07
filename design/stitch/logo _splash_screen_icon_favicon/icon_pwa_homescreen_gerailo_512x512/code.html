@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Icon PWA Homescreen Gerailo 512x512</title>
+</head>
+<body style="margin:0">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient: Deep Teal to Vibrant Emerald -->
+    <linearGradient id="pwaBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f766e"></stop>
+      <stop offset="50%" stop-color="#115e59"></stop>
+      <stop offset="100%" stop-color="#042f2e"></stop>
+    </linearGradient>
+
+    <!-- Canopy Accent Gradient (Golden Amber) -->
+    <linearGradient id="goldAwning" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fbbf24"></stop>
+      <stop offset="100%" stop-color="#f59e0b"></stop>
+    </linearGradient>
+
+    <!-- Glow & Shadow for App Icon Depth -->
+    <filter id="pwaShadow" x="-10%" y="-10%" width="125%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="20" flood-color="#000000" flood-opacity="0.3"></feDropShadow>
+    </filter>
+
+    <radialGradient id="innerLight" cx="30%" cy="20%" r="65%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.22"></stop>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"></stop>
+    </radialGradient>
+  </defs>
+
+  <!-- PWA Squircle / Rounded Mask -->
+  <rect width="512" height="512" rx="112" fill="url(#pwaBg)"></rect>
+  <rect width="512" height="512" rx="112" fill="url(#innerLight)"></rect>
+
+  <!-- Subtle Border Stroke for Contrast on dark/light OS homescreens -->
+  <rect x="2" y="2" width="508" height="508" rx="110" fill="none" stroke="#ffffff" stroke-opacity="0.15" stroke-width="4"></rect>
+
+  <!-- Main Symbol Group -->
+  <g transform="translate(106, 92)" filter="url(#pwaShadow)">
+    
+    <!-- Gerai Awning / Store Roof -->
+    <path d="M 18,100 L 282,100 L 258,40 C 252,24 238,12 220,12 L 80,12 C 62,12 48,24 42,40 Z" fill="#ffffff"></path>
+    
+    <!-- Canopy Scallops (Striped Awning Effect) -->
+    <path d="M 18,100 C 18,118 40,132 62,132 C 84,132 106,118 106,100 C 106,118 128,132 150,132 C 172,132 194,118 194,100 C 194,118 216,132 238,132 C 260,132 282,118 282,100" fill="url(#goldAwning)"></path>
+
+    <!-- Store Body / Smart Order Hub with integrated Chat Bubble Shape -->
+    <rect x="42" y="142" width="216" height="136" rx="28" fill="#ffffff"></rect>
+
+    <!-- WhatsApp Speech Tail emerging at bottom right -->
+    <path d="M 218,272 L 268,310 L 254,264 Z" fill="#ffffff"></path>
+
+    <!-- Dynamic Checkmark & Speed Arc inside Gerai -->
+    <path d="M 94,208 L 134,244 L 208,174" fill="none" stroke="#0f766e" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"></path>
+  </g>
+
+  <!-- High-Tech / Smart Sparkle (AI-powered WhatsApp Order detection) -->
+  <g transform="translate(372, 74)">
+    <path d="M 32,0 Q 32,32 64,32 Q 32,32 32,64 Q 32,32 0,32 Q 32,32 32,0 Z" fill="#34d399"></path>
+  </g>
+
+  <!-- Bottom Accent Dot for active status -->
+  <circle cx="256" cy="452" r="8" fill="#34d399"></circle>
+</svg>
+
+</body></html>

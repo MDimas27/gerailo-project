@@ -45,10 +45,27 @@
      Keuangan", "Template Pesan WhatsApp", "Rating & Ulasan") **bukan scope cycle**
      — mayoritas FITUR-BARU → disimpan sebagai aset SSoT backlog di
      `design/stitch/` (code.html, tanpa PNG — regenerasi via browser).
-- **Konvensi tanggal (ACC founder 3 Des 2026):** semua tanggal dalam rencana = batas
-  maksimal (ceiling), bukan tanggal mulai — selesai lebih awal selalu diutamakan.
-  Gerbang ECC (RED-first, smoke, evidence, tag-before-docs #75, ACC) tetap wajib;
-  kecepatan datang dari tanpa idle, bukan dari melompati gerbang.
+- **Ruling RULE-REFRESH (ACC founder 7 Des 2026, mengikat):**
+  1. **Jadwal harian DIHAPUS** — urutan siklus dieksekusi berurutan tanpa
+     menunggu tanggal; satu-satunya jeda = ACC founder di gate yang ditentukan
+     (staging selesai, PREP/PLAN baru, sebelum produksi). Titik tetap: pilot
+     **17 Des**, launch **19 Des**. **Aturan soak**: apa pun yang masuk `main`
+     setelah **14 Des** tanpa soak ≥2 hari → otomatis paska-launch.
+  2. **Trace-to-blueprint**: semua kerja baru wajib menelusuri blueprint **v2.2**
+     (SSoT fungsional) atau `design/stitch/` **project aktif
+     `9722280792257201400`** "GERAILO WhatsApp Business Ops Platform" (SSoT
+     visual, pasangan blueprint v2.2; project lama `8938791381969893546` =
+     RETIRED), atau amendemen blueprint tertulis. Entri keputusan SSoT eksternal
+     = LESSONS #103/#104; verifikasi project ID dicatat di AGENTS + STITCH-DESIGN
+     di awal sesi.
+  3. Rails tetap: penulis tunggal serial · RED-first · CI juri tunggal · tag
+     sebelum docs (#75) · evidence kanonik (#101, angka dari log CI) · larangan
+     roundtrip PowerShell (#84/#87/#90) · DB forward-only · no-fabrication + mask
+     PII (rules/00 §13–§14) · stop condition: elemen butuh backend/enum/
+     FITUR-BARU = berhenti, tanya founder.
+  4. Supersedes: **konvensi tanggal (3 Des 2026)** — rencana tidak lagi memakai
+     tanggal-mulai/batas; gate ACC yang mengatur kecepatan. Ruling UI-STITCH
+     (urutan modul poles) tetap berlaku sebagai URUTAN EKSEKUSI, bukan jadwal.
 - Routing model per fase: PREP/PLAN/golden test + RED probe/review laporan = GLM 5.3 Flash; implementasi pasca-test beku/docs/smoke/evidence = DeepSeek 4.1 Flash (`sop/MODEL-ROUTING.md`); CI satu-satunya hakim implementasi.
 - Larangan: deploy manual; enum/status baru tanpa ADR; guard tanpa RED probe; menyalin logika `_post_payment`; menyatakan selesai tanpa CI hijau.
 - Deployment HANYA via CI dari `main`; produksi dari tag yang lolos CI + smoke HP.

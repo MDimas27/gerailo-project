@@ -1,0 +1,405 @@
+{
+  "project": "9722280792257201400",
+  "waktu": "2026-12-07T03:09:17.374Z",
+  "hasil": [
+    {
+      "slug": "beranda_operasional",
+      "lama": {
+        "lenTeks": 1268,
+        "hash": "1d9d0b46",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": true
+      },
+      "baru": {
+        "lenTeks": 1739,
+        "hash": "22f0702c",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": true,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "kelola_pesanan",
+      "lama": {
+        "lenTeks": 1164,
+        "hash": "88ef194e",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 1815,
+        "hash": "8f5305e4",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "smart_paste_whatsapp",
+      "lama": {
+        "lenTeks": 1792,
+        "hash": "f7c28f32",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": true
+      },
+      "baru": {
+        "lenTeks": 1842,
+        "hash": "7a1178b6",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": true,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "detail_order_pembayaran",
+      "lama": {
+        "lenTeks": 1544,
+        "hash": "168725fc",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": true
+      },
+      "baru": {
+        "lenTeks": 2085,
+        "hash": "37953d97",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": true,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "keuangan_sederhana",
+      "lama": {
+        "lenTeks": 1723,
+        "hash": "6d2456fd",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 2068,
+        "hash": "480866a1",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "catat_uang_keluar",
+      "lama": {
+        "lenTeks": 1116,
+        "hash": "2faa69f1",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 1116,
+        "hash": "2faa69f1",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "unchanged"
+    },
+    {
+      "slug": "produk_stok",
+      "lama": {
+        "lenTeks": 1151,
+        "hash": "9842a7e2",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": true
+      },
+      "baru": {
+        "lenTeks": 1342,
+        "hash": "7a902f21",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": true,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "pengaturan_usaha",
+      "lama": {
+        "lenTeks": 2633,
+        "hash": "66fefae0",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 3365,
+        "hash": "d5a1848a",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "pelacakan_pesanan_pembeli",
+      "lama": {
+        "lenTeks": 1706,
+        "hash": "e73fc3dc",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 1864,
+        "hash": "974d1f9d",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "katalog_produk_publik",
+      "lama": {
+        "lenTeks": 1637,
+        "hash": "0fa74e53",
+        "keranjang": true,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": true
+      },
+      "baru": {
+        "lenTeks": 1582,
+        "hash": "b1326c83",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "template_pesan_wa",
+      "lama": {
+        "lenTeks": 5468,
+        "hash": "e1d897b9",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 6668,
+        "hash": "d0b85fc0",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "pesanan_sukses_delivered",
+      "lama": {
+        "lenTeks": 1772,
+        "hash": "9a469687",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 1772,
+        "hash": "9a469687",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "unchanged"
+    },
+    {
+      "slug": "konfirmasi_selesai_pembukuan",
+      "lama": {
+        "lenTeks": 1132,
+        "hash": "ee8c53b4",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false
+      },
+      "baru": {
+        "lenTeks": 1140,
+        "hash": "13180bc4",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "changed"
+    },
+    {
+      "slug": "rating_ulasan_pembeli",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 1360,
+        "hash": "be2459b3",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": true,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "pelacakan_pekerjaan_work_mode",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 1794,
+        "hash": "72e43f7e",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "katalog_layanan_work_mode",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 1546,
+        "hash": "c1605338",
+        "keranjang": false,
+        "estimasi": true,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "detail_progres_pekerjaan",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 1692,
+        "hash": "06623ec8",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "pekerjaan_selesai_serah_terima",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 1260,
+        "hash": "2fe5259d",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "onboarding_cepat_30_detik",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 956,
+        "hash": "8e90f2ba",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    },
+    {
+      "slug": "landing_page_v4",
+      "lama": {
+        "hash": null,
+        "lenTeks": null,
+        "status": "gone (belum ada lokal)"
+      },
+      "baru": {
+        "lenTeks": 6905,
+        "hash": "5b51f657",
+        "keranjang": false,
+        "estimasi": false,
+        "rating": false,
+        "angkaStok": false,
+        "status": "exists"
+      },
+      "status": "baru"
+    }
+  ]
+}
