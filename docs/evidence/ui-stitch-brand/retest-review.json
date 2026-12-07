@@ -1,0 +1,30 @@
+{
+  "stamp": "070740",
+  "shotDir": "docs/evidence/ui-stitch-brand/",
+  "device": "e8c955c3 (Android; WebAPK org.chromium.webapk.a973f550729172107_v2)",
+  "bundle": "index-i4rKqzIH.js (produksi; staging index-BI18qzAP.js — JS tak berubah)",
+  "ciRun": "47723021213",
+  "versionId": "b346d007-9637-43aa-acfd-56ecc273aa82",
+  "results": [
+    { "nama": "CEK1 aset-staging", "lulus": true, "detail": "8/8 aset HTTP 200 image/png — favicon 64, favicon-32, apple-touch 180x180, icon 192/512, maskable 192/512, splash 1200x1024 (after/verify-staging.json)" },
+    { "nama": "CEK2 manifest-staging", "lulus": true, "detail": "manifest 200 application/manifest+json; 4 ikon: 192/512 any + 192/512 maskable" },
+    { "nama": "CEK3 apple-touch-opaque", "lulus": true, "detail": "180x180 colorType=2 (RGB opaque) 29999 B di lokal + staging + produksi; RED probe lama colorType=6 (alpha) tersimpan red-apple-touch.txt" },
+    { "nama": "CEK4 homescreen-android", "lulus": true, "detail": "ikon 'Gerailo' tampil di launcher + aplikasi terbuka standalone (android-homescreen.png + android-app-standalone.png); install manual founder; capture am start HOME + screencap, tanpa adb input/uiautomator" },
+    { "nama": "CEK5 deploy-produksi", "lulus": true, "detail": "CI 47721383181 (quality + deploy-production, approval founder); migrasi 'up to date' (nol DB); Worker b346d007-9637-43aa-acfd-56ecc273aa82; rollback 299f2e3d-6d55-44b6-a90c-746fd0d1248d" },
+    { "nama": "CEK6 aset-produksi", "lulus": true, "detail": "8/8 aset HTTP 200 + manifest 4 ikon di gerailo-production.mdimas-jobs.workers.dev (produksi/verify-production.json); app.gerailo.com apple-touch 200 image/png" },
+    { "nama": "CEK7 regresi-kanonik", "lulus": true, "detail": "pgTAP Files=23 Tests=678 + Vitest 57 files / 372 tests passed — dibaca langsung dari log CI 47723021213 (quality + db-tests); nol deviasi (nol perubahan DB)" },
+    { "nama": "CEK8 tag-before-docs", "lulus": true, "detail": "tag brand-assets-production-v1 -> 4f1d914 dibuat SEBELUM docs penutup 0cf0c26 (pola #75); tag terpush (b41099f tag object)" },
+    { "nama": "CEK9 review-merge", "lulus": true, "detail": "/ecc-review verdict MERGE 7 Des: nol temuan blokir; secret-scan 2 script baru bersih; git diff --name-only = nol berkas apps/web/src|packages|supabase|vite.config|index.html|wrangler|.github; 4 commit satu-task-satu-commit" },
+    { "nama": "CEK10 ios-homescreen", "lulus": false, "detail": "founder-manual <=24 jam (bukan blocker): Safari -> Add to Home Screen -> ikon Gerailo; screenshot ke evidence menyusul" }
+  ],
+  "readme": {
+    "catatan_evidence_lama": "retest-results.json (format B1-B5 + provenance) tetap utuh — aturan README #3: jangan mengubah evidence lama; file ini = retest baru format kanonik pasca-review",
+    "peta_screenshot": {
+      "CEK4": "after/android-homescreen.png + after/android-app-standalone.png (nama tidak di-CEK-kan ulang — evidence lama dibiarkan utuh)",
+      "CEK3": "before/after/apple-touch-on-dark.png (mock iOS dark)",
+      "CEK1": "after/verify-staging.json",
+      "CEK6": "produksi/verify-production.json"
+    },
+    "tanpa_pii": true
+  }
+}
