@@ -54,13 +54,16 @@ export type BarisRiwayatKas = {
   kejadian: string;
   orderNomor?: string | null;
   reversiDariId?: string | null;
+  /** 0025: catatan pengeluaran dari `journal_entries.keterangan`. */
+  keterangan?: string | null;
 };
 
 /**
- * Label riwayat kas — HANYA dari data nyata (N1, ACC GATE PLAN 8 Des):
- * entri reversi → "Reversi pengeluaran"; ber-order → "Pesanan <nomor>";
- * pengeluaran T9 polos → "Pengeluaran"; fallback netral non-T9 → "Jurnal kas".
- * Tanpa teks karangan (mis. nama pelanggan / "Lunas QRIS" yang tak bersumber).
+ * Label riwayat kas — HANYA dari data nyata (N1 G8b + N2 0025):
+ * **prioritas: reversi → Pesanan (nomor) → keterangan → fallback**
+ * ("Pengeluaran" untuk T9 / "Jurnal kas" untuk lainnya). Reversi tetap
+ * prioritas tertinggi walau entri asli punya keterangan (keterangan asli
+ * terbawa di data entri reversi). Tanpa teks karangan.
  */
 export function labelRiwayatKas(baris: BarisRiwayatKas): string {
   if (baris.reversiDariId) {
@@ -68,6 +71,10 @@ export function labelRiwayatKas(baris: BarisRiwayatKas): string {
   }
   if (baris.orderNomor) {
     return `Pesanan ${baris.orderNomor}`;
+  }
+  const keterangan = baris.keterangan?.trim();
+  if (keterangan && keterangan.length > 0) {
+    return keterangan;
   }
   if (baris.kejadian === "T9") {
     return "Pengeluaran";
@@ -85,13 +92,20 @@ const KODE_SUMBER = SUMBER_PENGELUARAN.map((s) => s.kode) as [
   ...KodeSumberPengeluaran[],
 ];
 
-/** Validasi form klien — cermin whitelist RPC `catat_pengeluaran` (0024).
- *  `jumlah` sudah bigint (parse Rupiah HANYA via money.ts di UI). */
+/** Validasi form klien — cermin whitelist RPC `catat_pengeluaran` (0024/0025).
+ *  `jumlah` sudah bigint (parse Rupiah HANYA via money.ts di UI).
+ *  `keterangan` (0025): opsional, trim, ≤200; kosong → undefined (= NULL di DB). */
 export const pengeluaranFormSchema = z.object({
   beban_kode: z.enum(KODE_KATEGORI, { message: "Kategori pengeluaran tidak dikenal." }),
   sumber: z.enum(KODE_SUMBER, { message: "Sumber dana tidak dikenal." }),
   jumlah: z.bigint().positive("Nominal pengeluaran harus lebih dari 0."),
   tanggal: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, "Tanggal tidak valid."),
+  keterangan: z
+    .string()
+    .trim()
+    .max(200, "Catatan maksimal 200 karakter.")
+    .optional()
+    .transform((nilai) => (nilai && nilai.length > 0 ? nilai : undefined)),
 });
 
 export type PengeluaranForm = z.infer<typeof pengeluaranFormSchema>;

@@ -1,0 +1,36 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mKATEGORI_PENGELUARAN[2m > [22mmapping 1:1 ke 5 akun BEBAN existing (C1) tanpa akun baru[32m 2[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mSUMBER_PENGELUARAN[2m > [22mKAS -> 1-1010 dan BANK -> 1-1020 (COA kas/bank)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenerima input valid[32m 3[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak jumlah 0 atau negatif (BIGINT > 0)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak kategori di luar 5 akun[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak sumber dana di luar KAS/BANK[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak format tanggal selain YYYY-MM-DD[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22m7 chip; setiap akun ∈ whitelist 5 akun; kelima akun terwakili (COA 0001:179–183)[32m 2[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22mmapping desain: Ongkir→6-6010, Bahan Baku & Kemasan→6-6020, Promosi→6-6030, Listrik & Lain-lain→6-6040, Platform/Fee→6-6050[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22msetiap chip punya label + emoji (mikrocopy desain)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_QUICK (quick chips modal +Rp50/100/250/500rb)[2m > [22m4 nilai bigint sesuai desain — tanpa Number()[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri hasil reversi → 'Reversi pengeluaran' (bukan Pengeluaran / kode T9)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri ber-order → 'Pesanan <orders.nomor>'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mpengeluaran polos (T9 tanpa order/reversi) → 'Pengeluaran'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri kas non-T9 tanpa order → 'Jurnal kas' (fallback netral)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema — keterangan (0025)[2m > [22mketerangan opsional (tanpa keterangan valid)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema — keterangan (0025)[2m > [22mketerangan di-trim[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema — keterangan (0025)[2m > [22mketerangan hanya-spasi -> undefined (NULL di DB)[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema — keterangan (0025)[2m > [22mbatas 200 karakter: 200 diterima, 201 ditolak[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas — prioritas keterangan (N2 0025)[2m > [22mreversi > keterangan: entri reversi tetap 'Reversi pengeluaran'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas — prioritas keterangan (N2 0025)[2m > [22mPesanan > keterangan: entri ber-order tetap 'Pesanan <nomor>'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas — prioritas keterangan (N2 0025)[2m > [22mketerangan menimpa fallback: T9 'Beli cabai rawit 5kg'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas — prioritas keterangan (N2 0025)[2m > [22mtanpa keterangan: T9 tetap 'Pengeluaran'[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas — prioritas keterangan (N2 0025)[2m > [22mketerangan kosong/spasi -> fallback[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mhari ini (WIB) -> now() apa adanya[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mtanggal lampau -> 12:00 WIB (05:00 UTC) agar ::date tetap tanggal terpilih[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mperbandingan hari memakai WIB (bukan UTC)[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m27 passed[39m[22m[90m (27)[39m
+[2m   Start at [22m 16:34:16
+[2m   Duration [22m 915ms[2m (transform 66ms, setup 0ms, collect 244ms, tests 15ms, environment 0ms, prepare 223ms)[22m
+

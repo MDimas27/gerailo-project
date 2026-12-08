@@ -19,6 +19,11 @@
       "nama": "T2 migrasi + regresi pgTAP penuh",
       "lulus": true,
       "detail": "migrasi 0025 applied (kolom+CHECK ≤200; post_journal 7-arg drop 6-arg; catat_pengeluaran 5-arg drop 4-arg; _post_payment guard DRAFT); 2 test existing menunjuk signature lama diperbarui (0010 #7, 0024 #1/grant) — HIJAU penuh Files=25, Tests=738 (708 lama + 30 baru); gen types (p_keterangan/keterangan) + API-CONTRACTS + DATA-MODEL + SSoT v2.3-r2 commit sama"
+    },
+    {
+      "nama": "T3 Vitest RED → hijau",
+      "lulus": true,
+      "detail": "RED 3 gagal (trim, batas 200/201, label keterangan) → schema keterangan opsional/trim/≤200/kosong→undefined + labelRiwayatKas prioritas N2 (reversi→Pesanan→keterangan→fallback); 27/27 hijau (18 lama + 9 baru)"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",

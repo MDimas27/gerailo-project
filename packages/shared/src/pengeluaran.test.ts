@@ -151,6 +151,90 @@ describe("labelRiwayatKas (N1 — label jujur, tanpa karangan)", () => {
   });
 });
 
+describe("pengeluaranFormSchema — keterangan (0025)", () => {
+  const valid = {
+    beban_kode: "6-6040",
+    sumber: "KAS",
+    jumlah: 25000n,
+    tanggal: "2026-12-08",
+  } as const;
+
+  it("keterangan opsional (tanpa keterangan valid)", () => {
+    const hasil = pengeluaranFormSchema.safeParse(valid);
+    expect(hasil.success).toBe(true);
+    expect(hasil.success ? hasil.data.keterangan : null).toBeUndefined();
+  });
+
+  it("keterangan di-trim", () => {
+    const hasil = pengeluaranFormSchema.safeParse({
+      ...valid,
+      keterangan: "  Beli cabai rawit 5kg  ",
+    });
+    expect(hasil.success).toBe(true);
+    expect(hasil.success ? hasil.data.keterangan : null).toBe("Beli cabai rawit 5kg");
+  });
+
+  it("keterangan hanya-spasi -> undefined (NULL di DB)", () => {
+    const hasil = pengeluaranFormSchema.safeParse({ ...valid, keterangan: "   " });
+    expect(hasil.success).toBe(true);
+    expect(hasil.success ? hasil.data.keterangan : null).toBeUndefined();
+  });
+
+  it("batas 200 karakter: 200 diterima, 201 ditolak", () => {
+    const pas = pengeluaranFormSchema.safeParse({
+      ...valid,
+      keterangan: "a".repeat(200),
+    });
+    const lebih = pengeluaranFormSchema.safeParse({
+      ...valid,
+      keterangan: "a".repeat(201),
+    });
+    expect(pas.success).toBe(true);
+    expect(lebih.success).toBe(false);
+  });
+});
+
+describe("labelRiwayatKas — prioritas keterangan (N2 0025)", () => {
+  const dasar = { arah: "keluar" as const, akunNama: "Kas Tunai", kejadian: "T9" };
+
+  it("reversi > keterangan: entri reversi tetap 'Reversi pengeluaran'", () => {
+    expect(
+      labelRiwayatKas({
+        ...dasar,
+        arah: "masuk",
+        reversiDariId: "0f0f0f0f-0000-0000-0000-000000000000",
+        keterangan: "Beli cabai rawit 5kg",
+      }),
+    ).toBe("Reversi pengeluaran");
+  });
+
+  it("Pesanan > keterangan: entri ber-order tetap 'Pesanan <nomor>'", () => {
+    expect(
+      labelRiwayatKas({
+        ...dasar,
+        arah: "masuk",
+        kejadian: "T1",
+        orderNomor: "ORD-20261208-001",
+        keterangan: "DP pelanggan",
+      }),
+    ).toBe("Pesanan ORD-20261208-001");
+  });
+
+  it("keterangan menimpa fallback: T9 'Beli cabai rawit 5kg'", () => {
+    expect(
+      labelRiwayatKas({ ...dasar, keterangan: "Beli cabai rawit 5kg" }),
+    ).toBe("Beli cabai rawit 5kg");
+  });
+
+  it("tanpa keterangan: T9 tetap 'Pengeluaran'", () => {
+    expect(labelRiwayatKas(dasar)).toBe("Pengeluaran");
+  });
+
+  it("keterangan kosong/spasi -> fallback", () => {
+    expect(labelRiwayatKas({ ...dasar, keterangan: "   " })).toBe("Pengeluaran");
+  });
+});
+
 describe("tanggalPengeluaranIso (C3: UTC vs rekap harian)", () => {
   it("hari ini (WIB) -> now() apa adanya", () => {
     const sekarang = new Date("2026-12-08T03:30:00.000Z"); // 10:30 WIB
