@@ -9,6 +9,16 @@
       "nama": "T0 re-paritas + arsip baseline 0026",
       "lulus": true,
       "detail": "keuangan_sederhana 2068/480866a1 & catat_uang_keluar 1116/2faa69f1 UNCHANGED; catat_uang_masuk 230399/f6f855fa/226 baris diarsip (0026, tidak dibangun); detail di re-paritas.json"
+    },
+    {
+      "nama": "T1 klasifikasi + N2 audit",
+      "lulus": true,
+      "detail": "16 elemen halaman + 2 modal diklasifikasi: BUILDABLE 8 (chips, split, P&L, Piutang subset, Jatuh Tempo via orders.due_date, Catat Lunas, Ubah Kategori, riwayat+chips), EXISTING 5, DROPPED 3 (hero saldo→0027, Catat Masuk→0026, Tagih via WA); N2 terbukti derivable dari kolom existing tanpa logika baru"
+    },
+    {
+      "nama": "T1 BEFORE capture",
+      "lulus": true,
+      "detail": "2 PNG keuangan desktop 85.474 B + HP 67.781 B (baseline bundle staging DWoCj0F3, kondisi G8b)"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
