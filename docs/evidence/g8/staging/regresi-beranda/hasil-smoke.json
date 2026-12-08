@@ -1,0 +1,31 @@
+{
+  "stamp": "2026-12-08T02:44:41.340Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "CEK1 hero",
+      "lulus": true,
+      "detail": "\"Halo, TEST-UI-mxckjjl0! 👋\" / usaha=\"TEST-UI-mxckjjl0\""
+    },
+    {
+      "nama": "CEK2 pulse",
+      "lulus": true,
+      "detail": "Penjualan Hari Ini, Pesanan Masuk, Tunggu Bayar, Perlu Kirim"
+    },
+    {
+      "nama": "CEK3 aksi cepat",
+      "lulus": true,
+      "detail": "paste=3 manual=1 stok=1 catatKas=false"
+    },
+    {
+      "nama": "CEK4 perlu ditangani",
+      "lulus": true,
+      "detail": "seksi=true empty=true lihatSemua=3"
+    },
+    {
+      "nama": "CEK5 aktivitas+ringkasan",
+      "lulus": true,
+      "detail": "aktivitas=true ringkasan=true laporan=1,1,1,4"
+    }
+  ]
+}

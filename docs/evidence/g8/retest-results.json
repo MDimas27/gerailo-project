@@ -1,0 +1,51 @@
+{
+  "stamp": "080945",
+  "shotDir": "docs/evidence/g8/",
+  "device": "desktop Chromium (smoke staging, viewport HP 390x844) — HP fisik: checklist founder",
+  "bundle": "index-ChQl3RKK.js (staging @ 1006b4e)",
+  "ciRun": "47972804429",
+  "results": [
+    {
+      "nama": "T1 pgTAP RED dulu",
+      "lulus": true,
+      "detail": "packages/supabase/tests/0024_g8_uang_keluar_test.sql plan(30) — RED tersimpan red-pgtap.txt: not ok 1/2 + 42883 (fungsi belum ada); fixture via create_business + JWT claims"
+    },
+    {
+      "nama": "T2 migrasi 0024 + types + kontrak",
+      "lulus": true,
+      "detail": "RPC catat_pengeluaran(p_beban_kode,p_jumlah,p_sumber,p_tanggal) K1 tanpa catatan + reversi_pengeluaran(p_entry_id); T9 lines via post_journal (engine disentuh = nol); REVOKE PUBLIC/anon/service_role + GRANT authenticated (K2); gen types --local --workdir packages commit sama (#98); API-CONTRACTS + ROADMAP B->A + SSoT 2.2-r1 (C4)"
+    },
+    {
+      "nama": "T3 pgTAP HIJAU (lokal + CI)",
+      "lulus": true,
+      "detail": "lokal 30/30 HIJAU; CI 47972023385 + 47972804429: pgTAP Files=24, Tests=708 (678+30 — angka kanonik baru)" 
+    },
+    {
+      "nama": "T4 Vitest RED dulu (shared)",
+      "lulus": true,
+      "detail": "red-vitest.txt (module missing) -> pengeluaran.ts (5 kategori 1:1 C1, KAS->1-1010/BANK->1-1020, zod schema cermin whitelist RPC, tanggalPengeluaranIso C3 12:00 WIB) -> Vitest 375->385 (10 test baru)"
+    },
+    {
+      "nama": "T5 UI panel Catat Uang Keluar",
+      "lulus": true,
+      "detail": "panel collapsible /reports/daily (K3): nominal parseRupiah money.ts (nol Number()), kategori 5, sumber Kas/Bank, tanggal (default hari ini WIB; lampau -> 05:00 UTC), BIGINT cast pola #76, invalidate rekap/arus-kas/pnl/pendapatan; tanpa catatan/saldo/bukti foto; label seksi existing tidak berubah"
+    },
+    {
+      "nama": "T6 lint/typecheck/test/build + CI staging",
+      "lulus": true,
+      "detail": "lint 0 error (1 warning lama); typecheck 0; Vitest 385; build staging index-ChQl3RKK.js (1.121,36 kB); check:mojibake OK; CI 47972804429 4/4"
+    },
+    {
+      "nama": "T7 smoke staging g8",
+      "lulus": true,
+      "detail": "PASS 11,6 dtk — CEK0 bundle · CEK1 form 5 kategori+2 sumber · CEK2 catat via UI -> jurnal T9 2 baris debit=kredit 25.000 (6-6040/1-1010) · CEK3 negatif RPC JUMLAH_TIDAK_VALID+BEBAN_TIDAK_VALID · CEK4 reversi + double SUDAH_DIREVERSI · CEK5 tanggal lampau (D-3) ::date tetap · CEK6 viewport HP"
+    },
+    {
+      "nama": "T7 regresi staging",
+      "lulus": true,
+      "detail": "beranda-smoke PASS 6,4 dtk + m8-t10 PASS 15,4 dtk (sekuenrial) — jurnal pengeluaran tidak mengganggu laporan/beranda"
+    }
+  ],
+  "catatan": "Jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; data uji bisnis TEST tanpa PII nyata; angka dari log CI (unit eksplisit #107)",
+  "tanpa_pii": true
+}

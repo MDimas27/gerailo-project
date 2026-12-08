@@ -1,0 +1,45 @@
+{
+  "stamp": "0244",
+  "shotDir": "docs/evidence/g8/staging/",
+  "bundle": "index-ChQl3RKK.js",
+  "env": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-ChQl3RKK.js"
+    },
+    {
+      "nama": "CEK1 form panel",
+      "lulus": true,
+      "detail": "kategori=5 sumber=2 tanggal=true simpan=true"
+    },
+    {
+      "nama": "CEK2 catat via UI → jurnal T9",
+      "lulus": true,
+      "detail": "entry=5b2342d5 baris=2 debit=25000 kredit=25000 beban=6-6040 kas=1-1010"
+    },
+    {
+      "nama": "CEK3 negatif RPC",
+      "lulus": true,
+      "detail": "nol=JUMLAH_TIDAK_VALID asing=BEBAN_TIDAK_VALID"
+    },
+    {
+      "nama": "CEK4 reversi + double",
+      "lulus": true,
+      "detail": "reversi=200 rev2=400 SUDAH_DIREVERSI"
+    },
+    {
+      "nama": "CEK5 tanggal lampau C3",
+      "lulus": true,
+      "detail": "2026-12-05 tersimpan 2026-12-05 (akun 6-6040)"
+    },
+    {
+      "nama": "CEK6 viewport HP",
+      "lulus": true,
+      "detail": "panel terbuka=true"
+    }
+  ],
+  "catatan": "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99",
+  "tanpa_pii": true
+}
