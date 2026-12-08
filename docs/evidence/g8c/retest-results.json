@@ -59,6 +59,11 @@
       "nama": "T8 regresi staging",
       "lulus": true,
       "detail": "beranda-smoke PASS 7,0 dtk + m8-t10 PASS 16,5 dtk (sekuenrial --workers=1)"
+    },
+    {
+      "nama": "T9 evidence tutup + AFTER",
+      "lulus": true,
+      "detail": "AFTER keuangan desktop 184.914 B + HP 160.290 B (chips+P&L+piutang vs BEFORE 85.474/67.781); checklist V1–V8 termasuk Catat Lunas end-to-end di HP + W3 tautan WA; hazard DRAFT + referensi 0013 tercatat"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",

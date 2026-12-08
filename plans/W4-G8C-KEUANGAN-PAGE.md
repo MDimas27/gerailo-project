@@ -144,7 +144,7 @@ riwayat)
 | 6 | **Affordance "Ubah Kategori"** (pure UI): modal G8b — default **ringkas** (chip aktif + link "Ubah Kategori") → klik → daftar penuh **7 chip** → pilih → tutup (kembali ringkas); tanpa perubahan data/mutation | UI | `apps/web/src/routes/reports-daily.tsx` | `g8c: T6` | [x] |
 | 7 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle) | ops | — | (T6) | [x] |
 | 8 | **Smoke staging**: `g8-smoke` (updated) PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** (#103); fixture-write suite sekuenrial | ops | — | (T8) | [x] |
-| 9 | **Evidence tutup + AFTER**: `retest-results.json` kanonik + AFTER capture desktop+HP + `verify-manual-founder.md` (checklist **termasuk alur Catat Lunas end-to-end di HP** + W3 tautan WA) | docs | `docs/evidence/g8c/` | `g8c: T9` | [ ] |
+| 9 | **Evidence tutup + AFTER**: `retest-results.json` kanonik + AFTER capture desktop+HP + `verify-manual-founder.md` (checklist **termasuk alur Catat Lunas end-to-end di HP** + W3 tautan WA) | docs | `docs/evidence/g8c/` | `g8c: T9` | [x] |
 | 10 | **ACC produksi** → `production.yml` + approval → smoke produksi **dua-mode** (#96/#97) → **tag `g8c-production-v1` SEBELUM docs (#75)** → rollback = `wrangler versions rollback` ke `f6f30d9e-…` | ops | — | `g8c: T10` | [ ] |
 | 11 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; locked-area grep = kosong) + `review.json` + **LESSONS #111** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `g8c: T11` | [ ] |
 
