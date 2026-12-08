@@ -35,7 +35,9 @@ export function teksPesanKatalog(input: InputPesanKatalog): string {
 }
 
 /** Tautan wa.me dari kontak toko bebas format ("+62 812-3456-7890").
- *  Mengembalikan null bila tidak ada digit yang bisa dipakai (tombol nonaktif). */
+ *  Mengembalikan null bila tidak ada digit yang bisa dipakai (tombol nonaktif).
+ *  Normalisasi ke format internasional (wa.me butuh kode negara):
+ *  "0812…" → "62812…", "812…" → "62812…", "62…" tetap. */
 export function tautanWaKatalog(nomor: string, teks: string): string | null {
   const digit = nomor.replace(/\D/g, "");
 
@@ -43,5 +45,11 @@ export function tautanWaKatalog(nomor: string, teks: string): string | null {
     return null;
   }
 
-  return `https://wa.me/${digit}?text=${encodeURIComponent(teks)}`;
+  const internasional = digit.startsWith("0")
+    ? `62${digit.slice(1)}`
+    : digit.startsWith("8")
+      ? `62${digit}`
+      : digit;
+
+  return `https://wa.me/${internasional}?text=${encodeURIComponent(teks)}`;
 }

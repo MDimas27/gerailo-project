@@ -68,6 +68,24 @@ describe("tautanWaKatalog", () => {
     expect(link).toBe("https://wa.me/6281234567890?text=Halo%20Toko");
   });
 
+  it("nomor format lokal 08… dinormalisasi ke 62 (bug device 8 Des)", () => {
+    const link = tautanWaKatalog("0812-9999-8888", "Halo Toko");
+
+    expect(link).toBe("https://wa.me/6281299998888?text=Halo%20Toko");
+  });
+
+  it("nomor tanpa awalan (812…) diberi prefiks 62", () => {
+    const link = tautanWaKatalog("812-9999-8888", "Halo");
+
+    expect(link).toBe("https://wa.me/6281299998888?text=Halo");
+  });
+
+  it("nomor 62… tidak diubah", () => {
+    expect(tautanWaKatalog("6281200000001", "Halo")).toBe(
+      "https://wa.me/6281200000001?text=Halo",
+    );
+  });
+
   it("nomor tanpa digit → null (tombol nonaktif)", () => {
     expect(tautanWaKatalog("", "Halo")).toBeNull();
     expect(tautanWaKatalog("abc", "Halo")).toBeNull();

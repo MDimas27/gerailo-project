@@ -15,8 +15,14 @@ const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
 const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/ui-stitch-4";
 
 const KONTAK_FIXTURE = process.env.SMOKE_KONTAK ?? "0812-9999-8888";
-// Digit kontak apa adanya (perilaku helper WA katalog — tanpa normalisasi 0→62).
-const DIGIT_FIXTURE = KONTAK_FIXTURE.replace(/\D/g, "");
+// Kontrak wa.me = format internasional: "08…"→"62 8…", "8…"→"62 8…", "62…" tetap
+// (bug device 8 Des: link lokal 0812→WA salah interpretasi; LESSONS #108).
+const DIGIT_LOKAL = KONTAK_FIXTURE.replace(/\D/g, "");
+const DIGIT_FIXTURE = DIGIT_LOKAL.startsWith("0")
+  ? `62${DIGIT_LOKAL.slice(1)}`
+  : DIGIT_LOKAL.startsWith("8")
+    ? `62${DIGIT_LOKAL}`
+    : DIGIT_LOKAL;
 // Nama toko fixture (staging: "Warung Smoke M8"; produksi: dari state.json ENV).
 const NAMA_TOKO = process.env.SMOKE_NAMA_TOKO ?? "Warung Smoke M8";
 
