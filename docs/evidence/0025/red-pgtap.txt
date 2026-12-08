@@ -1,0 +1,104 @@
+BEGIN
+CREATE EXTENSION
+ plan  
+-------
+ 1..30
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 2
+SET
+SET
+           create_business            
+--------------------------------------
+ bea7d7ee-9b64-41ad-b3c9-d7fa01d310f7
+(1 row)
+
+INSERT 0 1
+SET
+           create_business            
+--------------------------------------
+ 915a1c2e-52c0-4762-b1e6-c70c5ad3173d
+(1 row)
+
+INSERT 0 1
+RESET
+                            has_column                             
+-------------------------------------------------------------------
+ not ok 1 - journal_entries.keterangan ada (additive 0025)        +
+ # Failed test 1: "journal_entries.keterangan ada (additive 0025)"
+(1 row)
+
+                       is                       
+------------------------------------------------
+ not ok 2 - CHECK keterangan (≤200) ada        +
+ # Failed test 2: "CHECK keterangan (≤200) ada"+
+ #         have: 0                             +
+ #         want: 1
+(1 row)
+
+                           has_function                            
+-------------------------------------------------------------------
+ not ok 3 - post_journal 7-arg ada (p_keterangan trailing)        +
+ # Failed test 3: "post_journal 7-arg ada (p_keterangan trailing)"
+(1 row)
+
+                          hasnt_function                           
+-------------------------------------------------------------------
+ not ok 4 - overload post_journal 6-arg SUDAH di-drop (N1)        +
+ # Failed test 4: "overload post_journal 6-arg SUDAH di-drop (N1)"
+(1 row)
+
+ERROR:  function "public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)" does not exist
+LINE 3:      'public.post_journal(uuid,text,timestamptz,uuid,uuid,js...
+             ^
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
