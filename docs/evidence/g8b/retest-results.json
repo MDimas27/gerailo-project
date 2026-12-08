@@ -59,6 +59,11 @@
       "nama": "T7 regresi staging",
       "lulus": true,
       "detail": "beranda-smoke PASS 6,6 dtk + m8-t10 PASS 16,8 dtk (sekuenrial --workers=1)"
+    },
+    {
+      "nama": "T8 evidence tutup + AFTER",
+      "lulus": true,
+      "detail": "AFTER desktop 85.474 B + HP 67.781 B (halaman baru: CTA + kartu + riwayat); modal HP di staging/g8/g8b-modal-hp.png; checklist founder M1–M7 (verify-manual-founder.md) termasuk guard absensi 6 pola manual"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
