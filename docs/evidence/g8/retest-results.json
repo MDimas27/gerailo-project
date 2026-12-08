@@ -47,5 +47,16 @@
     }
   ],
   "catatan": "Jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; data uji bisnis TEST tanpa PII nyata; angka dari log CI (unit eksplisit #107)",
-  "tanpa_pii": true
+  "tanpa_pii": true,
+  "produksi": {
+    "tag": "g8-production-v1",
+    "commit": "75cc76a",
+    "ci": "47974396877",
+    "bundle": "index-BVpMZDqv.js",
+    "workerVersionId": "71a9a81e-37bd-41d4-836d-9ae5a5a2657e",
+    "rollback": "30909055-8cc1-40bd-a38c-53db4b13441c",
+    "migrasi": "0024_g8_uang_keluar.sql ter-apply produksi (additive; 2 RPC + grants)",
+    "smoke": "produksi/ — g8 PASS 13,3 dtk; beranda PASS 6,3 dtk; m8-t10 PASS 14,0 dtk (fixture TEST-UI-mxcohejx)",
+    "verify_manual": "founder-manual <=24 jam (checklist docs/evidence/g8/verify-manual-founder.md)"
+  }
 }

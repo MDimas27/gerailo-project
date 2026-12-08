@@ -1,6 +1,7 @@
 # W4-G8-UANG-KELUAR — Catat Pengeluaran (G8) + reversi koreksi
 
-> dibuat 8 Des 2026 · status: **DRAFT — menunggu GATE PLAN** · cycle **ber-DB**
+> dibuat 8 Des 2026 · status: **SELESAI — PRODUKSI 8 Des (tag
+> `g8-production-v1` → `75cc76a`, review MERGE)** · cycle **ber-DB**
 > (migrasi `0024` additive + 2 RPC) · dibuka via **ACC founder eksplisit 8 Des**
 > (amendemen freeze: naik B→A dari backlog — catat ROADMAP + changelog ringkas,
 > C4) · SSoT visual = `design/stitch/catat_uang_keluar/code.html` (unchanged,
@@ -74,7 +75,7 @@ beban `6-%` & kas 1-1010/1-1020, `0003:373-…` pola business-dari-auth.uid.
 | 6 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle) | ops | — | (T5) | [x] |
 | 7 | **Smoke baru `tests/g8-smoke.spec.ts`** (bisnis TEST, desktop): CEK0 bundle · CEK1 form ada (5 kategori + Kas/Bank) · CEK2 catat via UI → sukses + jurnal terverifikasi REST (T9, 2 baris seimbang, akun benar) · CEK3 negatif RPC (jumlah 0 → 22023; beban asing → ditolak) · CEK4 reversi via REST (mirror + `reversi_dari_id` + panggil 2× → `SUDAH_DIREVERSI`) · CEK5 tanggal lampau → `::date` tanggal terpilih (REST `jl.tanggal`) · **regresi: beranda-smoke + m8-t10** (jurnal berubah; `--workers=1`) | test | `tests/g8-smoke.spec.ts` | `g8: T7` | [x] |
 | 8 | Evidence kanonik `docs/evidence/g8/` sejak task pertama (#101; unit angka eksplisit #107): retest-results.json, hasil pgTAP/Vitest dari log CI, screenshot form+laporan, checklist founder | docs | `docs/evidence/g8/` | `g8: T8` | [x] |
-| 9 | **ACC promosi produksi** → `production.yml` + approval → smoke produksi (g8 + regresi ringkas) → **tag `g8-production-v1` SEBELUM docs (#75)** | ops | — | `g8: T9` | [ ] |
+| 9 | **ACC promosi produksi** → `production.yml` + approval → smoke produksi (g8 + regresi ringkas) → **tag `g8-production-v1` SEBELUM docs (#75)** | ops | — | `g8: T9` | [x] |
 | 10 | Laporan penutup: `/ecc-review` + `/ecc-laporan` — AGENTS status, **LESSONS #109** (angka kanonik baru + pelajaran), ROADMAP, plan SELESAI, review.json | docs | AGENTS, LESSONS, ROADMAP, plans | `g8: T10` | [ ] |
 
 ## 4. Golden test matrix (ditetapkan di fase PLAN)
@@ -164,7 +165,30 @@ hari sebelum launch 19 Des); pilot 17 Des.
   `index-ChQl3RKK.js` (CI `47972804429` 4/4; pgTAP **Files=24, Tests=708** —
   angka kanonik baru, dicatat LESSONS #109).
 
-## 9. BACKLOG (di luar scope — stop condition, butuh ACC terpisah)
+## 9. Hasil produksi (Task 9, 8 Des)
+
+- Tag `g8-production-v1` → `75cc76a` (SEBELUM docs, #75).
+- CI `47974396877` (quality + deploy-production + approval founder); migrasi
+  **`0024_g8_uang_keluar.sql` ter-apply produksi** (additive); bundle
+  `index-BVpMZDqv.js`; Worker `71a9a81e-37bd-41d4-836d-9ae5a5a2657e`; rollback
+  `30909055-8cc1-40bd-a38c-53db4b13441c`.
+- Smoke produksi (fixture `TEST-UI-mxcohejx`): **g8 PASS 13,3 dtk** · beranda
+  6,3 dtk · m8-t10 14,0 dtk.
+- Angka kanonik BARU: pgTAP `Files=24, Tests=708` · Vitest `385` (LESSONS #109).
+- Open item: verify manual HP founder ≤24 jam (`verify-manual-founder.md`).
+
+## 10. Review (/ecc-review, 8 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/g8/review.json` (CEK1–CEK10, 10 pass, 3 temuan non-blokir).
+Locked-area **nol** (money.ts/_post_payment/parser/vite.config/auth/main/worker);
+`post_journal` **tidak diubah** — hanya dipanggil (grep diff); jurnal/RLS utuh;
+secret-scan bersih; RED terbukti (pgTAP 42883 + Vitest module-missing + hazard
+reversi-ganda terverifikasi); tag sebelum docs (#75); merge 8 Des ≤ 14 Des.
+Temuan: F1 `LIKE 'cat[_]%'` bukan PostgreSQL → `cat\_%`; F2 assert neto arus kas
+= masuk−keluar; F3 roundtrip PowerShell pada plan (kambuh #84) → dipulihkan,
+LESSONS #109.
+
+## 11. BACKLOG (di luar scope - stop condition, butuh ACC terpisah)
 
 - **Catatan/keterangan pengeluaran tersimpan**: butuh `journal_entries.keterangan`
   (kolom baru di tabel jurnal) + `post_journal` param opsional — kolom baru di

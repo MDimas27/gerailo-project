@@ -1,0 +1,30 @@
+{
+  "stamp": "081005",
+  "shotDir": "docs/evidence/g8/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 8 Des",
+  "bundle": "index-BVpMZDqv.js (produksi @ 75cc76a; staging index-ChQl3RKK.js @ 1006b4e)",
+  "ciRun": "47974396877",
+  "versionId": "71a9a81e-37bd-41d4-836d-9ae5a5a2657e",
+  "ruang_lingkup": "diff sesi G8: 89a6513 (T1) .. 75cc76a (T7/T8) — 5 commit label g8: T<n>; migrasi 0024 additive, 2 RPC, UI panel, smoke baru, evidence",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "5 commit: T1 (test+plan+RED artefak), T2 (migrasi+types+kontrak+ROADMAP/SSoT), T4 (shared+test), T5 (UI), T7/T8 (smoke+evidence) — label g8: T<n>; T6/T9 ops tanpa commit kode (provenance di evidence)" },
+    { "nama": "CEK2 locked-area", "lulus": true, "detail": "git diff --name-only: NOL money.ts/_post_payment/parser/vite.config/auth.tsx/main.tsx/worker; post_journal hanya DIPANGGIL (baris kode baru), file 0010/0011 TIDAK diubah — grep diff terbukti" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "dari log CI: 47972804429 + 47972023385 (staging) dan 47974396877 (produksi) — pgTAP Files=24 Tests=708 (678+30) + Vitest 385 (375+10); angka baru dicatat LESSONS #109 (#5)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "UI parseRupiah money.ts (nol Number() pada uang; angka stok/debit === 25000 hanya di test), BIGINT cast pola #76; money.ts tidak disentuh" },
+    { "nama": "CEK5 jurnal-RLS-enum", "lulus": true, "detail": "jurnal immutable: tidak ada UPDATE/DELETE; posting HANYA via post_journal (2 RPC baru memanggil, bukan menyalin); nol kolom/tabel/enum baru; REVOKE PUBLIC/anon/service_role + GRANT authenticated teruji pgTAP (#5–#9)" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "grep diff: nol sk-/SERVICE_ROLE/eyJ; smoke produksi hanya bisnis TEST-UI (fixture state.json); jurnal uji tanpa PII" },
+    { "nama": "CEK7 scope", "lulus": true, "detail": "v1 sesuai ACC: tanpa catatan (K1 — jurnal tanpa kolom keterangan), tanpa saldo chips & bukti foto (bucket/view baru = stop condition); 5 kategori = COA existing 1:1 (C1)" },
+    { "nama": "CEK8 guard RED", "lulus": true, "detail": "pgTAP RED 42883 (red-pgtap.txt) + Vitest RED module-missing (red-vitest.txt); HAZARD terverifikasi nyata: post_journal menerima reversi ganda (assert #30) → guard SUDAH_DIREVERSI di RPC + RED (assert #22)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag g8-production-v1 -> 75cc76a (SHA di-deploy, migrasi 0024 ter-apply) dibuat SEBELUM commit docs T10; provenance CI 47974396877, bundle BVpMZDqv, Worker 71a9a81e-…, rollback 30909055-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "RED log PowerShell Tee UTF-16 -> dikonversi UTF-8; insiden roundtrip PowerShell mengorupsi plan (BOM+mojibake, kambuh #84) dipulihkan via peta balik cp1252 + verifikasi node; added-lines mojibake nol; nol flake CI siklus ini" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "test", "blokir": false, "detail": "LIKE bracket T-SQL tidak valid di PostgreSQL -> cat\\_% (ditemukan saat lokal, sebelum push)" },
+    { "id": "F2", "jenis": "test", "blokir": false, "detail": "assert neto arus kas harus masuk-keluar (reversi menambah 'masuk', bukan mengurangi 'keluar')" },
+    { "id": "F3", "jenis": "proses", "blokir": false, "detail": "roundtrip PowerShell pada plan (kambuh #84) — dipulihkan, dicatat LESSONS #109; edit dokumen hanya via edit tool" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "8 Des 2026",
+  "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari sebelum launch 19 Des",
+  "tanpa_pii": true
+}
