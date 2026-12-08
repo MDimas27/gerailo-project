@@ -273,7 +273,7 @@ export function useKasRentangWib(
 
       const { data, error } = await supabase
         .from("journal_lines")
-        .select("debit,kredit,accounts!inner(kode)")
+        .select("debit,kredit,accounts(kode)")
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])
         .gte("tanggal", rentang.mulai)
@@ -328,7 +328,7 @@ export function useRiwayatKas(
       const { data, error } = await supabase
         .from("journal_lines")
         .select(
-          "id,tanggal,debit,kredit,accounts!inner(kode,nama),journal_entries(kejadian,reversi_dari_id,orders(nomor))",
+          "id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,orders(nomor))",
         )
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])

@@ -106,14 +106,18 @@ async function metrikKas(
 ): Promise<{ masuk: bigint; keluar: bigint; nMasuk: number; nKeluar: number }> {
   const res = (await rest(
     "GET",
-    `journal_lines?select=debit,kredit&accounts!inner(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentang.mulai}&tanggal=lt.${rentang.selesai}`,
+    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentang.mulai}&tanggal=lt.${rentang.selesai}`,
     jwt,
   )) as { data: BarisJurnal[] };
   let masuk = 0n;
   let keluar = 0n;
   let nMasuk = 0;
   let nKeluar = 0;
-  for (const row of res.data) {
+  for (const row of Array.isArray(res.data) ? res.data : []) {
+    const kode = row.accounts?.kode ?? "";
+    if (kode !== "1-1010" && kode !== "1-1020") {
+      continue;
+    }
     const debit = BigInt(row.debit);
     const kredit = BigInt(row.kredit);
     if (debit > kredit) {
@@ -193,7 +197,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   catat("CEK0 bundle", true, bundleHarap);
 
   // CEK1 — modal G8b + "Ubah Kategori" (ringkas ↔ 7 chip) + absensi 7 pola.
-  await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
   const dialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
   await expect(dialog).toBeVisible({ timeout: 15_000 });
   const chipRingkas = await dialog.locator("[data-chip-kategori]").count();
@@ -201,7 +205,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const chipPenuh = await dialog.locator("[data-chip-kategori]").count();
   await dialog.locator("[data-chip-kategori='6-6010']").click({ timeout: 15_000 });
   const chipKembali = await dialog.locator("[data-chip-kategori]").count();
-  await dialog.getByRole("button", { name: "Ubah" }).click({ timeout: 15_000 });
+  await dialog.getByRole("button", { name: "Ubah", exact: true }).click({ timeout: 15_000 });
   const inputTanggal = await dialog.getByLabel("Tanggal").isVisible();
   const tombolSimpan = await dialog
     .getByRole("button", { name: "Simpan Pengeluaran" })
@@ -309,13 +313,13 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   // CEK6 — viewport HP modal.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
   const hpDialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
   await expect(hpDialog).toBeVisible({ timeout: 15_000 });
   const hpForm = await hpDialog.getByLabel("Nominal Pengeluaran").isVisible();
   await page.screenshot({ path: `${EVIDENCE}/g8c-modal-hp.png`, fullPage: true });
   catat("CEK6 viewport HP", hpForm, `modal terbuka=${hpForm}`);
-  await hpDialog.getByRole("button", { name: "Tutup" }).click({ timeout: 15_000 });
+  await hpDialog.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
 
   // CEK7 — chips periode: kartu = Σ journal_lines rentang WIB eksak.
   const chipDefault = await page
@@ -490,8 +494,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const jatuhTempo = await itemLunas.locator("[data-jatuh-tempo='HARI_INI']").count();
   const itemUmp = page.locator("[data-piutang-item]", { hasText: nomorUmp });
   await expect(itemUmp).toBeVisible({ timeout: 15_000 });
-  const ctaPadaUmp = await itemUmp.getByRole("button", { name: "Catat Lunas" }).count();
-  const ctaPadaPiutang = await itemLunas.getByRole("button", { name: "Catat Lunas" }).count();
+  const ctaPadaUmp = await itemUmp
+    .getByRole("button", { name: "Catat Lunas", exact: true })
+    .count();
+  const ctaPadaPiutang = await itemLunas
+    .getByRole("button", { name: "Catat Lunas", exact: true })
+    .count();
   // Chips tidak mempengaruhi angka piutang (saldo live).
   await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
   const piutangSetelahChip = Number(
@@ -509,8 +517,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
 
   // CEK9 — Catat Lunas end-to-end (T4 + piutang 0 + sisa 0 + status kode).
   await expect(itemLunas).toBeVisible({ timeout: 15_000 });
-  await itemLunas.getByRole("button", { name: "Catat Lunas" }).click({ timeout: 15_000 });
-  await itemLunas.getByRole("button", { name: "Ya, catat lunas" }).click({ timeout: 15_000 });
+  await itemLunas
+    .getByRole("button", { name: "Catat Lunas", exact: true })
+    .click({ timeout: 15_000 });
+  await itemLunas
+    .getByRole("button", { name: "Ya, catat lunas", exact: true })
+    .click({ timeout: 15_000 });
   await expect(page.getByRole("status")).toContainText("Pembayaran tercatat", {
     timeout: 20_000,
   });
@@ -586,7 +598,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     "CEK10 guard negatif",
     overpay.status >= 400 && /PEMBAYARAN_MELEBIHI_TOTAL/.test(overpay.data.message ?? "") &&
       kanalSalah.status >= 400 && /KANAL_PEMBAYARAN_TIDAK_VALID/.test(kanalSalah.data.message ?? "") &&
-      !(await page.locator("[data-piutang-item]").filter({ hasText: nomorUmp }).getByRole("button", { name: "Catat Lunas" }).count()),
+      !(await page
+        .locator("[data-piutang-item]")
+        .filter({ hasText: nomorUmp })
+        .getByRole("button", { name: "Catat Lunas", exact: true })
+        .count()),
     `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK" : "DITERIMA-HAZARD"} (guard DRAFT tidak ada di 0011 → BACKLOG)`,
   );
 
