@@ -476,6 +476,7 @@ export function ReportsDailyPage() {
                       kejadian: row.kejadian,
                       orderNomor: row.orderNomor,
                       reversiDariId: row.reversiDariId,
+                      keterangan: row.keterangan,
                     })}
                   </p>
                   <p className="text-[11px] text-muted">
@@ -605,6 +606,7 @@ function ModalCatatKeluar({
 }) {
   const qc = useQueryClient();
   const [nominal, setNominal] = useState("");
+  const [keterangan, setKeterangan] = useState("");
   const [chipAktif, setChipAktif] = useState<
     (typeof CHIP_KATEGORI_PENGELUARAN)[number]["chip"]
   >("Bahan Baku");
@@ -639,6 +641,7 @@ function ModalCatatKeluar({
       sumber: string;
       jumlah: bigint;
       tanggal: string;
+      keterangan?: string;
     }) => {
       const { data, error } = await supabase.rpc("catat_pengeluaran", {
         p_beban_kode: input.beban_kode,
@@ -646,6 +649,7 @@ function ModalCatatKeluar({
         p_jumlah: input.jumlah as unknown as number,
         p_sumber: input.sumber,
         p_tanggal: tanggalPengeluaranIso(input.tanggal),
+        p_keterangan: input.keterangan,
       });
 
       if (error) {
@@ -659,6 +663,10 @@ function ModalCatatKeluar({
       void qc.invalidateQueries({ queryKey: ["arus-kas", businessId] });
       void qc.invalidateQueries({ queryKey: ["pnl-bulan", businessId] });
       void qc.invalidateQueries({ queryKey: ["pendapatan-hari-ini", businessId] });
+      void qc.invalidateQueries({ queryKey: ["kas-rentang", businessId] });
+      void qc.invalidateQueries({ queryKey: ["riwayat-kas", businessId] });
+      setNominal("");
+      setKeterangan("");
       onSukses("Pengeluaran tersimpan — laporan di bawah ikut diperbarui.");
     },
     onError: (error) => {
@@ -685,6 +693,7 @@ function ModalCatatKeluar({
       sumber,
       jumlah,
       tanggal,
+      keterangan,
     });
 
     if (!hasil.success) {
@@ -819,6 +828,31 @@ function ModalCatatKeluar({
                 </button>
               );
             })}
+          </div>
+
+          <div className="flex flex-col gap-1">
+            <label
+              className="text-[11px] font-semibold uppercase tracking-wider text-muted"
+              htmlFor="catatan-pengeluaran"
+            >
+              Catatan Pembelian / Keterangan
+            </label>
+            <div className="rounded-xl border border-border bg-background p-3">
+              <textarea
+                className="w-full resize-none bg-transparent text-sm text-ink outline-none placeholder:text-muted/60"
+                id="catatan-pengeluaran"
+                maxLength={200}
+                onChange={(event) => setKeterangan(event.target.value)}
+                placeholder="Contoh: Beli cabai rawit 5kg, bawang merah 3kg, dan minyak goreng di Pasar Induk"
+                rows={2}
+                value={keterangan}
+              />
+              <div className="flex justify-end pt-1">
+                <span className="text-[11px] text-muted">
+                  {keterangan.length} karakter
+                </span>
+              </div>
+            </div>
           </div>
 
           <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">

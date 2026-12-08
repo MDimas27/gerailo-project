@@ -24,6 +24,11 @@
       "nama": "T3 Vitest RED → hijau",
       "lulus": true,
       "detail": "RED 3 gagal (trim, batas 200/201, label keterangan) → schema keterangan opsional/trim/≤200/kosong→undefined + labelRiwayatKas prioritas N2 (reversi→Pesanan→keterangan→fallback); 27/27 hijau (18 lama + 9 baru)"
+    },
+    {
+      "nama": "T4 wiring UI catatan",
+      "lulus": true,
+      "detail": "modal: seksi Catatan Pembelian / Keterangan di posisi persis (setelah kategori, sebelum Sumber Dana) + textarea rows=2 maxLength 200 + counter 'n karakter'; mutation p_keterangan; useRiwayatKas select keterangan + label prioritas N2; detail order tidak disentuh (Lurusan 2); typecheck 0, lint 0 error, mojibake OK"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",

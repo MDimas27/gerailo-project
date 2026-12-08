@@ -230,6 +230,8 @@ export type RiwayatKasRow = {
   kejadian: string;
   orderNomor: string | null;
   reversiDariId: string | null;
+  /** 0025: catatan pengeluaran (journal_entries.keterangan). */
+  keterangan: string | null;
 };
 
 export type KasRentang = { mulai: string; selesai: string };
@@ -250,6 +252,7 @@ type RawRiwayatKas = {
   journal_entries?: {
     kejadian: string;
     reversi_dari_id: string | null;
+    keterangan: string | null;
     orders?: { nomor: string } | null;
   } | null;
 };
@@ -328,7 +331,7 @@ export function useRiwayatKas(
       const { data, error } = await supabase
         .from("journal_lines")
         .select(
-          "id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,orders(nomor))",
+          "id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,keterangan,orders(nomor))",
         )
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])
@@ -359,6 +362,7 @@ export function useRiwayatKas(
             kejadian: row.journal_entries?.kejadian ?? "",
             orderNomor: row.journal_entries?.orders?.nomor ?? null,
             reversiDariId: row.journal_entries?.reversi_dari_id ?? null,
+            keterangan: row.journal_entries?.keterangan ?? null,
           };
         });
     },
