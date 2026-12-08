@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:174:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:174:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ─
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Catat Uang Keluar' }).locator('[data-ubah-kategori]')
+
+
+      198 |   await expect(dialog).toBeVisible({ timeout: 15_000 });
+      199 |   const chipRingkas = await dialog.locator("[data-chip-kategori]").count();
+    > 200 |   await dialog.locator("[data-ubah-kategori]").click({ timeout: 15_000 });
+          |                                                ^
+      201 |   const chipPenuh = await dialog.locator("[data-chip-kategori]").count();
+      202 |   await dialog.locator("[data-chip-kategori='6-6010']").click({ timeout: 15_000 });
+      203 |   const chipKembali = await dialog.locator("[data-chip-kategori]").count();
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:200:48
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:174:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ──

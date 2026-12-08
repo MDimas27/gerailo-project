@@ -1,12 +1,16 @@
-// Smoke G8b — Keuangan ala Stitch (/reports/daily).
-// CEK0 bundle · CEK1 modal bottom-sheet (7 chip kategori, 4 quick chip, 2
-// sumber dana, tanggal native "Ubah", simpan) + guard absensi 6 pola DROPPED ·
-// CEK2 catat via UI (chip 🛵 Ongkir → 6-6010) → jurnal T9 REST seimbang ·
-// CEK3 negatif RPC (jumlah 0, beban asing) · CEK4 reversi + double-reversi
-// (C2/N1) · CEK5 tanggal lampau = 05:00 UTC → ::date tetap (C3) · CEK6 viewport
-// HP · CEK7 kartu Inflow/Outflow = Σ v_arus_kas bulan berjalan · CEK8 Riwayat
-// Kas Terbaru (label jujur N1: Pesanan/Pengeluaran/Beban/Reversi pengeluaran).
-// Fixture: bisnis TEST (state.json) — jurnal uji PERMANEN (immutable; pola #99).
+// Smoke G8c — Keuangan ala Stitch lanjutan (/reports/daily).
+// CEK0 bundle · CEK1 modal G8b + "Ubah Kategori" (ringkas↔7 chip) + absensi
+// 6 pola G8b & 4 pola G8c · CEK2 catat pengeluaran via modal · CEK3 negatif RPC
+// · CEK4 reversi+double · CEK5 tanggal lampau C3 · CEK6 HP modal ·
+// CEK7 chips periode (Bulan Ini/7 Hari/Hari Ini/Pilih Tanggal) — kartu masuk/
+// keluar = Σ journal_lines kas/bank RENTANG WIB EKSAK (formula dideklarasikan,
+// bukan v_arus_kas) + count · CEK7b kartu Ringkasan Laba Rugi = v_pnl_bulan ·
+// CEK7c Riwayat Kas dalam rentang (label N1) · CEK8 Piutang & UMP (saldo live;
+// N1: CTA hanya baris piutang sisa>0; N2: label jatuh tempo dari orders.due_date)
+// · CEK9 Catat Lunas end-to-end (fixture create_manual_order → confirm →
+// mark_ready → ship_order(T2) → CTA → T4 + piutang 0 + sisa 0 + status SELESAI
+// menurut kode 0011:406 — K1) · CEK10 guard negatif (overpay, kanal TRANSFER,
+// probe DRAFT = hazard tercatat). Fixture: bisnis TEST; jurnal uji PERMANEN (#99).
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -15,7 +19,7 @@ const cdpURL = process.env.CDP_URL ?? "http://127.0.0.1:9223";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
 const anonKey = process.env.SMOKE_ANON_KEY ?? "";
 const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
-const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8b";
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8c";
 
 test.setTimeout(600_000);
 
@@ -23,8 +27,42 @@ let browser: Browser;
 let page: Page;
 const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 
+const TZ_MS = 7 * 60 * 60 * 1000;
+
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
+}
+
+function hariIniWib(): string {
+  return new Date(Date.now() + TZ_MS).toISOString().slice(0, 10);
+}
+
+/** Rentang [mulai, selesai) WIB eksak — pola beranda G2 (Date.UTC −7 jam). */
+function rentangWib(
+  jenis: "BULAN_INI" | "7_HARI" | "HARI_INI" | "TANGGAL",
+  tanggal?: string,
+): { mulai: string; selesai: string } {
+  const [tahun, bulan, hari] = hariIniWib().split("-").map(Number);
+  const y = tahun ?? 2026;
+  const m = bulan ?? 12;
+  const d = hari ?? 8;
+  let mulaiMs: number;
+  let selesaiMs: number;
+  if (jenis === "BULAN_INI") {
+    mulaiMs = Date.UTC(y, m - 1, 1) - TZ_MS;
+    selesaiMs = Date.UTC(y, m, 1) - TZ_MS;
+  } else if (jenis === "7_HARI") {
+    mulaiMs = Date.UTC(y, m - 1, d - 6) - TZ_MS;
+    selesaiMs = Date.UTC(y, m - 1, d + 1) - TZ_MS;
+  } else if (jenis === "HARI_INI") {
+    mulaiMs = Date.UTC(y, m - 1, d) - TZ_MS;
+    selesaiMs = Date.UTC(y, m - 1, d + 1) - TZ_MS;
+  } else {
+    const [ty, tm, td] = (tanggal ?? hariIniWib()).split("-").map(Number);
+    mulaiMs = Date.UTC(ty ?? y, (tm ?? m) - 1, td ?? d) - TZ_MS;
+    selesaiMs = Date.UTC(ty ?? y, (tm ?? m) - 1, (td ?? d) + 1) - TZ_MS;
+  }
+  return { mulai: new Date(mulaiMs).toISOString(), selesai: new Date(selesaiMs).toISOString() };
 }
 
 async function rest(
@@ -59,12 +97,50 @@ async function ambilJwt(): Promise<string> {
   });
 }
 
-// Guard absensi 6 pola DROPPED (ACC 8 Des) — RED proof = arsip kutipan
-// code.html di docs/evidence/g8b/klasifikasi-elemen.md §C (pola #103).
+type BarisJurnal = { debit: string; kredit: string; accounts: { kode: string } };
+
+/** Metrik kas/bank RENTANG WIB — formula dideklarasikan (dipakai UI & spec sama). */
+async function metrikKas(
+  jwt: string,
+  rentang: { mulai: string; selesai: string },
+): Promise<{ masuk: bigint; keluar: bigint; nMasuk: number; nKeluar: number }> {
+  const res = (await rest(
+    "GET",
+    `journal_lines?select=debit,kredit&accounts!inner(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentang.mulai}&tanggal=lt.${rentang.selesai}`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  let masuk = 0n;
+  let keluar = 0n;
+  let nMasuk = 0;
+  let nKeluar = 0;
+  for (const row of res.data) {
+    const debit = BigInt(row.debit);
+    const kredit = BigInt(row.kredit);
+    if (debit > kredit) {
+      masuk += debit - kredit;
+      nMasuk += 1;
+    } else if (kredit > debit) {
+      keluar += kredit - debit;
+      nKeluar += 1;
+    }
+  }
+  return { masuk, keluar, nMasuk, nKeluar };
+}
+
+async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): Promise<number> {
+  const nilai = await page
+    .locator(`[data-kartu='${kunci}'] [${atribut}]`)
+    .first()
+    .getAttribute(atribut, { timeout: 15_000 });
+  return Number(nilai ?? "-1");
+}
+
+// Guard absensi 6 pola G8b + 4 pola G8c (ACC 8 Des).
 const POLA_TERLARANG: [string, RegExp][] = [
   ["saldo-kartu-sumber", /Saldo\s*:\s*Rp/i],
   ["hero-total-saldo", /Total Saldo Operasional Tercatat/i],
-  ["catat-masuk", /Catat Masuk/i],
+  ["catat-masuk", /^Catat Masuk$/],
+  ["catat-uang-masuk", /Catat Uang Masuk/i],
   ["bukti-struk", /Bukti Struk/i],
   ["catatan-textarea", /Catatan Pembelian|Beli cabai rawit/i],
   ["kalimat-dampak", /memotong Kas|Dampak Saldo/i],
@@ -95,9 +171,8 @@ test.beforeAll(async () => {
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
-test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas", async () => {
+test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async () => {
   await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  // #40/#96: SW lama — unregister + clear cache dulu.
   await page.evaluate(async () => {
     if ("serviceWorker" in navigator) {
       for (const r of await navigator.serviceWorker.getRegistrations()) {
@@ -117,13 +192,15 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     .toBe(`/assets/${bundleHarap}`);
   catat("CEK0 bundle", true, bundleHarap);
 
-  // CEK1 — modal bottom-sheet + 7 chip + 4 quick + 2 sumber + tanggal native + absensi 6 pola.
+  // CEK1 — modal G8b + "Ubah Kategori" (ringkas ↔ 7 chip) + absensi 7 pola.
   await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
   const dialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
   await expect(dialog).toBeVisible({ timeout: 15_000 });
-  const chipKategori = await dialog.locator("[data-chip-kategori]").count();
-  const chipQuick = await dialog.locator("[data-chip-quick]").count();
-  const kartuSumber = await dialog.locator("[data-sumber]").count();
+  const chipRingkas = await dialog.locator("[data-chip-kategori]").count();
+  await dialog.locator("[data-ubah-kategori]").click({ timeout: 15_000 });
+  const chipPenuh = await dialog.locator("[data-chip-kategori]").count();
+  await dialog.locator("[data-chip-kategori='6-6010']").click({ timeout: 15_000 });
+  const chipKembali = await dialog.locator("[data-chip-kategori]").count();
   await dialog.getByRole("button", { name: "Ubah" }).click({ timeout: 15_000 });
   const inputTanggal = await dialog.getByLabel("Tanggal").isVisible();
   const tombolSimpan = await dialog
@@ -136,17 +213,15 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     }
   }
   catat(
-    "CEK1 modal + 7 chip + absensi 6 pola",
-    chipKategori === 7 && chipQuick === 4 && kartuSumber === 2 && inputTanggal &&
+    "CEK1 modal + Ubah Kategori + absensi 7 pola",
+    chipRingkas === 1 && chipPenuh === 7 && chipKembali === 1 && inputTanggal &&
       tombolSimpan && bocor.length === 0,
-    `chips=${chipKategori} quick=${chipQuick} sumber=${kartuSumber} tanggal=${inputTanggal} simpan=${tombolSimpan} bocor=${bocor.join(",") || "0"}`,
+    `ringkas=${chipRingkas} penuh=${chipPenuh} kembali=${chipKembali} tanggal=${inputTanggal} simpan=${tombolSimpan} bocor=${bocor.join(",") || "0"}`,
   );
 
-  // CEK2 — catat 25.000 Ongkir (chip → 6-6010) Kas via modal → jurnal T9 seimbang.
-  const hariIni = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  // CEK2 — catat 25.000 Ongkir (6-6010) Kas via modal → jurnal T9 seimbang.
+  const hariIni = hariIniWib();
   await dialog.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
-  await dialog.locator("[data-chip-kategori='6-6010']").click({ timeout: 15_000 });
-  await dialog.locator("[data-sumber='KAS']").click({ timeout: 15_000 });
   await dialog.getByLabel("Tanggal").fill(hariIni, { timeout: 15_000 });
   await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click({ timeout: 15_000 });
   await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
@@ -165,9 +240,7 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     "GET",
     `journal_lines?entry_id=eq.${entryId}&select=debit,kredit,accounts(kode)`,
     jwt,
-  )) as {
-    data: { debit: string; kredit: string; accounts: { kode: string } }[];
-  };
+  )) as { data: BarisJurnal[] };
   const debit = baris.data.reduce((n, r) => n + Number(r.debit), 0);
   const kredit = baris.data.reduce((n, r) => n + Number(r.kredit), 0);
   const kodeBeban = baris.data.find((r) => Number(r.debit) > 0)?.accounts.kode;
@@ -179,7 +252,7 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     `entry=${entryId.slice(0, 8)} baris=${baris.data.length} debit=${debit} kredit=${kredit} beban=${kodeBeban} kas=${kodeKas}`,
   );
 
-  // CEK3 — negatif RPC: jumlah 0 & beban asing (whitelist server-side).
+  // CEK3 — negatif RPC (jumlah 0, beban asing).
   const nol = (await rest("POST", "rpc/catat_pengeluaran", jwt, {
     p_beban_kode: "6-6040",
     p_jumlah: 0,
@@ -199,7 +272,7 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     `nol=${nol.data.message} asing=${asing.data.message}`,
   );
 
-  // CEK4 — reversi via REST + double-reversi ditolak (C2).
+  // CEK4 — reversi + double.
   const rev = (await rest("POST", "rpc/reversi_pengeluaran", jwt, {
     p_entry_id: entryId,
   })) as { status: number; data: string | { message?: string } };
@@ -213,97 +286,321 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
     `reversi=${rev.status} rev2=${rev2.status} ${rev2.data.message ?? ""}`,
   );
 
-  // CEK5 — tanggal lampau (D-3) disimpan 05:00 UTC → ::date tetap tanggal terpilih.
-  const lampau = new Date(Date.now() + 7 * 60 * 60 * 1000 - 3 * 24 * 60 * 60 * 1000)
-    .toISOString()
-    .slice(0, 10);
+  // CEK5 — tanggal lampau C3.
+  const lampau = new Date(Date.now() + TZ_MS - 3 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   const lampauRes = (await rest("POST", "rpc/catat_pengeluaran", jwt, {
     p_beban_kode: "6-6040",
     p_jumlah: 5000,
     p_sumber: "BANK",
     p_tanggal: `${lampau}T05:00:00.000Z`,
   })) as { status: number; data: string };
-  const lampauId = lampauRes.data;
   const lampauBaris = (await rest(
     "GET",
-    `journal_lines?entry_id=eq.${lampauId}&select=tanggal,debit,kredit,accounts(kode)&limit=1`,
+    `journal_lines?entry_id=eq.${lampauRes.data}&select=tanggal,debit,kredit,accounts(kode)&limit=1`,
     jwt,
-  )) as {
-    data: { tanggal: string; accounts: { kode: string } }[];
-  };
+  )) as { data: { tanggal: string }[] };
   const tanggalTersimpan = (lampauBaris.data[0]?.tanggal ?? "").slice(0, 10);
-  const kodeBank = lampauBaris.data[0]?.accounts.kode;
   catat(
     "CEK5 tanggal lampau C3",
     lampauRes.status === 200 && tanggalTersimpan === lampau,
-    `${lampau} tersimpan ${tanggalTersimpan} (akun ${kodeBank})`,
+    `${lampau} tersimpan ${tanggalTersimpan}`,
   );
 
-  // CEK6 — viewport HP: modal tetap bisa dibuka & form terbaca.
+  // CEK6 — viewport HP modal.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
   const hpDialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
   await expect(hpDialog).toBeVisible({ timeout: 15_000 });
   const hpForm = await hpDialog.getByLabel("Nominal Pengeluaran").isVisible();
-  await page.screenshot({ path: `${EVIDENCE}/g8b-modal-hp.png`, fullPage: true });
+  await page.screenshot({ path: `${EVIDENCE}/g8c-modal-hp.png`, fullPage: true });
   catat("CEK6 viewport HP", hpForm, `modal terbuka=${hpForm}`);
+  await hpDialog.getByRole("button", { name: "Tutup" }).click({ timeout: 15_000 });
 
-  // CEK7 — kartu Inflow/Outflow = Σ v_arus_kas bulan berjalan (read-only).
-  const bulanWib = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 7);
-  const arus = (await rest(
-    "GET",
-    `v_arus_kas?select=masuk,keluar&tanggal=gte.${bulanWib}-01&tanggal=lte.${bulanWib}-31`,
-    jwt,
-  )) as { status: number; data: { masuk: string; keluar: string }[] };
-  const totalMasuk = arus.data.reduce((n, r) => n + Number(r.masuk), 0);
-  const totalKeluar = arus.data.reduce((n, r) => n + Number(r.keluar), 0);
-  const kartuMasuk = Number(
-    (await page
-      .locator("[data-kartu='inflow'] [data-nilai]")
-      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
-  );
-  const kartuKeluar = Number(
-    (await page
-      .locator("[data-kartu='outflow'] [data-nilai]")
-      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
-  );
+  // CEK7 — chips periode: kartu = Σ journal_lines rentang WIB eksak.
+  const chipDefault = await page
+    .locator("[data-chip-periode='BULAN_INI']")
+    .getAttribute("aria-pressed", { timeout: 15_000 });
+  const metrikBulan = await metrikKas(jwt, rentangWib("BULAN_INI"));
+  const masukBulan = await angkaKartu("inflow");
+  const keluarBulan = await angkaKartu("outflow");
+  const countMasukBulan = await angkaKartu("inflow", "data-nilai-count");
+  const countKeluarBulan = await angkaKartu("outflow", "data-nilai-count");
+
+  await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
+  const metrikHari = await metrikKas(jwt, rentangWib("HARI_INI"));
+  const masukHari = await angkaKartu("inflow");
+  const keluarHari = await angkaKartu("outflow");
+
+  await page.locator("[data-chip-periode='7_HARI']").click({ timeout: 15_000 });
+  const metrik7 = await metrikKas(jwt, rentangWib("7_HARI"));
+  const masuk7 = await angkaKartu("inflow");
+
+  const tanggalLampau = new Date(Date.now() + TZ_MS - 3 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .slice(0, 10);
+  await page.locator("[data-chip-periode='PILIH_TANGGAL']").click({ timeout: 15_000 });
+  await page.getByLabel("Pilih tanggal periode").fill(tanggalLampau, { timeout: 15_000 });
+  const metrikTanggal = await metrikKas(jwt, rentangWib("TANGGAL", tanggalLampau));
+  const keluarTanggal = await angkaKartu("outflow");
+
   catat(
-    "CEK7 inflow/outflow = v_arus_kas",
-    kartuMasuk === totalMasuk && kartuKeluar === totalKeluar,
-    `ui=${kartuMasuk}/${kartuKeluar} rest=${totalMasuk}/${totalKeluar} (bulan ${bulanWib})`,
+    "CEK7 chips = journal_lines WIB eksak",
+    chipDefault === "true" && masukBulan === Number(metrikBulan.masuk) &&
+      keluarBulan === Number(metrikBulan.keluar) &&
+      countMasukBulan === metrikBulan.nMasuk && countKeluarBulan === metrikBulan.nKeluar &&
+      masukHari === Number(metrikHari.masuk) && keluarHari === Number(metrikHari.keluar) &&
+      masuk7 === Number(metrik7.masuk) && keluarTanggal === Number(metrikTanggal.keluar),
+    `bulan=${masukBulan}/${keluarBulan} (rest ${metrikBulan.masuk}/${metrikBulan.keluar}, count ${countMasukBulan}/${countKeluarBulan}) hari=${masukHari}/${keluarHari} 7hari=${masuk7} tgl${tanggalLampau}=${keluarTanggal}/${metrikTanggal.keluar}`,
   );
 
-  // CEK8 — Riwayat Kas Terbaru: item ada, label jujur (N1), 3 chip filter.
-  const item = page.locator("[data-riwayat-item]");
-  await expect(item.first()).toBeVisible({ timeout: 15_000 });
-  const jumlahItem = await item.count();
+  // CEK7b — kartu Ringkasan Laba Rugi = v_pnl_bulan bulan WIB berjalan.
+  const bulanWib = hariIniWib().slice(0, 7);
+  const pnl = (await rest(
+    "GET",
+    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWib}-01`,
+    jwt,
+  )) as { data: { pendapatan: string; hpp: string; beban: string; laba_kotor: string }[] };
+  const pnlRow = pnl.data[0];
+  const nilaiPnl: Record<string, number> = {};
+  for (const kunci of ["pendapatan", "hpp", "beban", "laba_kotor", "laba_bersih"]) {
+    nilaiPnl[kunci] = Number(
+      (await page
+        .locator(`[data-kartu='pnl'] [data-nilai='${kunci}']`)
+        .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+    );
+  }
+  const harapanLabaBersih =
+    Number(pnlRow?.laba_kotor ?? "0") - Number(pnlRow?.beban ?? "0");
+  const labelSak = await page.getByText(/mengacu SAK EMKM/i).count();
+  const labelMematuhi = await page.getByText(/mematuhi/i).count();
+  catat(
+    "CEK7b P&L = v_pnl_bulan",
+    nilaiPnl.pendapatan === Number(pnlRow?.pendapatan ?? "-1") &&
+      nilaiPnl.hpp === Number(pnlRow?.hpp ?? "-1") &&
+      nilaiPnl.beban === Number(pnlRow?.beban ?? "-1") &&
+      nilaiPnl.laba_kotor === Number(pnlRow?.laba_kotor ?? "-1") &&
+      nilaiPnl.laba_bersih === harapanLabaBersih && labelSak > 0 && labelMematuhi === 0,
+    `ui=${JSON.stringify(nilaiPnl)} rest pendapatan=${pnlRow?.pendapatan} hpp=${pnlRow?.hpp} beban=${pnlRow?.beban} laba_kotor=${pnlRow?.laba_kotor} sak=${labelSak} mematuhi=${labelMematuhi}`,
+  );
+
+  // CEK7c — Riwayat Kas dalam rentang chip (kembali ke Bulan Ini) + label N1.
+  await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
+  const itemRiwayat = page.locator("[data-riwayat-item]");
+  await expect(itemRiwayat.first()).toBeVisible({ timeout: 15_000 });
+  const jumlahRiwayat = await itemRiwayat.count();
   const labelJujur: boolean[] = [];
-  for (let i = 0; i < jumlahItem; i += 1) {
+  for (let i = 0; i < jumlahRiwayat; i += 1) {
     const label = (
-      await item.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
+      await itemRiwayat.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
     ).trim();
     labelJujur.push(
       /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label),
     );
   }
-  const filterChips = await page.locator("[data-filter-riwayat]").count();
+  const filterRiwayat = await page.locator("[data-filter-riwayat]").count();
   catat(
-    "CEK8 riwayat kas (N1)",
-    jumlahItem >= 1 && labelJujur.every(Boolean) && filterChips === 3,
-    `items=${jumlahItem} labelJujur=${labelJujur.join(",")} filter=${filterChips}`,
+    "CEK7c riwayat dalam rentang + N1",
+    jumlahRiwayat >= 1 && jumlahRiwayat <= 5 && labelJujur.every(Boolean) && filterRiwayat === 3,
+    `items=${jumlahRiwayat} labelJujur=${labelJujur.join(",")} filter=${filterRiwayat}`,
+  );
+
+  // ==== FIXTURE order untuk Piutang/Catat Lunas (bisnis TEST; jurnal permanen #99) ====
+  const stamp = new Date().toISOString().slice(11, 16).replace(":", "") + String(Date.now() % 1000);
+  const produk = (await rest("GET", "products?select=id,harga_jual&limit=1", jwt)) as {
+    data: { id: string; harga_jual: string }[];
+  };
+  const produkId = produk.data[0]?.id ?? "";
+  expect(produkId.length).toBeGreaterThan(10);
+  await rest("POST", "rpc/record_stock_move", jwt, {
+    p_product_id: produkId,
+    p_jenis: "MASUK",
+    p_qty: 10,
+    p_harga: 10000,
+    p_alasan: "smoke g8c",
+    p_order_id: null,
+  });
+
+  const dueHariIni = `${hariIniWib()}T05:00:00.000Z`;
+  async function buatOrder(nama: string, dp = 0): Promise<string> {
+    const buat = (await rest("POST", "rpc/create_manual_order", jwt, {
+      p_items: [{ product_id: produkId, qty: 1, harga_satuan: 50000 }],
+      p_ongkir: 0,
+      p_dp: dp,
+      p_nama: nama,
+      p_telepon: "081200000001",
+      p_metode_bayar: ["TRANSFER"],
+      p_due_date: dueHariIni,
+    })) as { status: number; data: string };
+    expect(buat.status).toBeLessThan(400);
+    return buat.data;
+  }
+
+  const orderLunasId = await buatOrder(`SMOKE G8C LUNAS ${stamp}`);
+  await rest("POST", "rpc/confirm_order", jwt, { p_order_id: orderLunasId });
+  await rest("POST", "rpc/mark_ready", jwt, { p_order_id: orderLunasId });
+  await rest("POST", "rpc/ship_order", jwt, {
+    p_order_id: orderLunasId,
+    p_kurir_nama: "JNE",
+    p_nomor_resi: `SMOKE-G8C-${stamp}`,
+  });
+  const nomorOrder = ((await rest(
+    "GET",
+    `orders?id=eq.${orderLunasId}&select=nomor`,
+    jwt,
+  )) as { data: { nomor: string }[] }).data[0]?.nomor ?? "";
+
+  const orderUmpId = await buatOrder(`SMOKE G8C UMP ${stamp}`);
+  await rest("POST", "rpc/confirm_order", jwt, { p_order_id: orderUmpId });
+  await rest("POST", "rpc/record_payment", jwt, {
+    p_order_id: orderUmpId,
+    p_jenis: "DP",
+    p_jumlah: 10000,
+    p_kanal: "MANUAL",
+  });
+  const nomorUmp = ((await rest(
+    "GET",
+    `orders?id=eq.${orderUmpId}&select=nomor`,
+    jwt,
+  )) as { data: { nomor: string }[] }).data[0]?.nomor ?? "";
+
+  const orderDraftId = await buatOrder(`SMOKE G8C DRAFT ${stamp}`);
+
+  // CEK8 — Piutang & UMP (saldo live; TIDAK ikut chips) + N1 + N2.
+  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  const viutang = (await rest(
+    "GET",
+    "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=200",
+    jwt,
+  )) as { data: { order_id: string; nomor: string; status: string; piutang: string; uang_muka: string }[] };
+  const totalPiutang = viutang.data.reduce((n, r) => n + Number(r.piutang), 0);
+  const totalUmp = viutang.data.reduce((n, r) => n + Number(r.uang_muka), 0);
+  const angkaPiutang = Number(
+    (await page
+      .locator("[data-kartu='piutang'] [data-nilai='piutang']")
+      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+  );
+  const angkaUmp = Number(
+    (await page
+      .locator("[data-kartu='piutang'] [data-nilai='ump']")
+      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+  );
+  const itemLunas = page.locator("[data-piutang-item]", { hasText: nomorOrder });
+  await expect(itemLunas).toBeVisible({ timeout: 15_000 });
+  const jatuhTempo = await itemLunas.locator("[data-jatuh-tempo='HARI_INI']").count();
+  const itemUmp = page.locator("[data-piutang-item]", { hasText: nomorUmp });
+  await expect(itemUmp).toBeVisible({ timeout: 15_000 });
+  const ctaPadaUmp = await itemUmp.getByRole("button", { name: "Catat Lunas" }).count();
+  const ctaPadaPiutang = await itemLunas.getByRole("button", { name: "Catat Lunas" }).count();
+  // Chips tidak mempengaruhi angka piutang (saldo live).
+  await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
+  const piutangSetelahChip = Number(
+    (await page
+      .locator("[data-kartu='piutang'] [data-nilai='piutang']")
+      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+  );
+  await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
+  catat(
+    "CEK8 piutang & UMP (N1/N2)",
+    angkaPiutang === totalPiutang && angkaUmp === totalUmp && ctaPadaUmp === 0 &&
+      ctaPadaPiutang === 1 && jatuhTempo === 1 && piutangSetelahChip === totalPiutang,
+    `piutang=${angkaPiutang}/${totalPiutang} ump=${angkaUmp}/${totalUmp} ctaPiutang=${ctaPadaPiutang} ctaUmp=${ctaPadaUmp} jatuhTempo=${jatuhTempo} chipTidakUbah=${piutangSetelahChip}`,
+  );
+
+  // CEK9 — Catat Lunas end-to-end (T4 + piutang 0 + sisa 0 + status kode).
+  await expect(itemLunas).toBeVisible({ timeout: 15_000 });
+  await itemLunas.getByRole("button", { name: "Catat Lunas" }).click({ timeout: 15_000 });
+  await itemLunas.getByRole("button", { name: "Ya, catat lunas" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("status")).toContainText("Pembayaran tercatat", {
+    timeout: 20_000,
+  });
+
+  const t4 = (await rest(
+    "GET",
+    `journal_entries?order_id=eq.${orderLunasId}&kejadian=eq.T4&select=id`,
+    jwt,
+  )) as { data: { id: string }[] };
+  const t4Id = t4.data[0]?.id ?? "";
+  const t4Lines = (await rest(
+    "GET",
+    `journal_lines?entry_id=eq.${t4Id}&select=debit,kredit,accounts(kode)`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  const t4Debit = t4Lines.data.reduce((n, r) => n + Number(r.debit), 0);
+  const t4Kredit = t4Lines.data.reduce((n, r) => n + Number(r.kredit), 0);
+  const t4Piutang = t4Lines.data.find((r) => r.accounts.kode === "1-1030")?.kredit;
+  const rowLunas = ((await rest(
+    "GET",
+    `v_piutang_ump?order_id=eq.${orderLunasId}&select=piutang,uang_muka,status`,
+    jwt,
+  )) as { data: { piutang: string; uang_muka: string; status: string }[] }).data[0];
+  const pembayaran = (await rest(
+    "GET",
+    `payments?order_id=eq.${orderLunasId}&select=jumlah`,
+    jwt,
+  )) as { data: { jumlah: string }[] };
+  const totalBayar = pembayaran.data.reduce((n, r) => n + Number(r.jumlah), 0);
+  const statusOrder = ((await rest(
+    "GET",
+    `orders?id=eq.${orderLunasId}&select=status`,
+    jwt,
+  )) as { data: { status: string }[] }).data[0]?.status;
+  catat(
+    "CEK9 Catat Lunas → T4 + piutang 0 (K1)",
+    t4Id.length > 10 && t4Lines.data.length === 2 && t4Debit === 50000 &&
+      t4Kredit === 50000 && Number(t4Piutang ?? "0") === 50000 &&
+      Number(rowLunas?.piutang ?? "-1") === 0 && totalBayar === 50000 &&
+      statusOrder === "SELESAI",
+    `t4=${t4Id.slice(0, 8)} bars=${t4Lines.data.length} debit=${t4Debit} kredit=${t4Kredit} piutangLine=${t4Piutang} piutangAkhir=${rowLunas?.piutang} totalBayar=${totalBayar} status=${statusOrder}`,
+  );
+
+  // CEK10 — guard negatif: overpay, kanal TRANSFER, probe DRAFT (hazard tercatat).
+  const orderOverId = await buatOrder(`SMOKE G8C OVER ${stamp}`);
+  await rest("POST", "rpc/confirm_order", jwt, { p_order_id: orderOverId });
+  await rest("POST", "rpc/mark_ready", jwt, { p_order_id: orderOverId });
+  await rest("POST", "rpc/ship_order", jwt, {
+    p_order_id: orderOverId,
+    p_kurir_nama: "JNE",
+    p_nomor_resi: `SMOKE-G8C-OV-${stamp}`,
+  });
+  const overpay = (await rest("POST", "rpc/record_payment", jwt, {
+    p_order_id: orderOverId,
+    p_jenis: "PELUNASAN",
+    p_jumlah: 50001,
+    p_kanal: "MANUAL",
+  })) as { status: number; data: { message?: string } };
+  const kanalSalah = (await rest("POST", "rpc/record_payment", jwt, {
+    p_order_id: orderOverId,
+    p_jenis: "PELUNASAN",
+    p_jumlah: 1000,
+    p_kanal: "TRANSFER",
+  })) as { status: number; data: { message?: string } };
+  const probeDraft = (await rest("POST", "rpc/record_payment", jwt, {
+    p_order_id: orderDraftId,
+    p_jenis: "PELUNASAN",
+    p_jumlah: 1000,
+    p_kanal: "MANUAL",
+  })) as { status: number; data: { message?: string } | string };
+  const draftDitolak = probeDraft.status >= 400;
+  catat(
+    "CEK10 guard negatif",
+    overpay.status >= 400 && /PEMBAYARAN_MELEBIHI_TOTAL/.test(overpay.data.message ?? "") &&
+      kanalSalah.status >= 400 && /KANAL_PEMBAYARAN_TIDAK_VALID/.test(kanalSalah.data.message ?? "") &&
+      !(await page.locator("[data-piutang-item]").filter({ hasText: nomorUmp }).getByRole("button", { name: "Catat Lunas" }).count()),
+    `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK" : "DITERIMA-HAZARD"} (guard DRAFT tidak ada di 0011 → BACKLOG)`,
   );
 
   writeFileSync(
     `${EVIDENCE}/smoke-results.json`,
     JSON.stringify(
       {
-        stamp: new Date().toISOString().slice(11, 16).replace(":", ""),
+        stamp,
         shotDir: `${EVIDENCE}/`,
         bundle: bundleHarap,
         env: baseURL,
         results: hasil,
-        catatan: "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99",
+        catatan:
+          "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; K1: status SELESAI saat DIKIRIM pelunasan penuh menurut kode 0011:406",
         tanpa_pii: true,
       },
       null,
