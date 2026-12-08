@@ -1,0 +1,41 @@
+{
+  "stamp": "081300",
+  "shotDir": "docs/evidence/g8b/",
+  "device": "MCP Stitch remote (project 9722280792257201400) vs aset lokal design/stitch/",
+  "metode": {
+    "reparitas": "get_project + get_screen (htmlCode = file ref) + download_file(name) -> string html",
+    "metrik_raw": "lenTeks = jumlah code unit UTF-16 html mentah; FNV-1a 32-bit atas UTF-16 code units TANPA zero-padding",
+    "metrik_delta_map": "teks(html) = strip <script>/<style> -> ganti tag dengan spasi -> collapse whitespace -> trim; FNV-1a UTF-16 atas hasil; identik scripts/rebaseline-delta.mjs",
+    "unit": "semua angka di bawah = UNIT eksplisit (code unit UTF-16); metode ditulis agar reprodusibel (#107/#109)"
+  },
+  "project": {
+    "id": "9722280792257201400",
+    "title": "GERAILO WhatsApp Business Ops Platform",
+    "catatan": "project updateTime bergerak sejak re-baseline 7 Des; kedua layar target TIDAK berubah"
+  },
+  "hasil": [
+    {
+      "slug": "keuangan_sederhana",
+      "screen": "node_5b8784471c434b53bfb1954fe06c35b4",
+      "remote": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1", "baris": 409 },
+      "lokal": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "deltaMap7Des": { "lenTeks": 2068, "hash": "480866a1" },
+      "verdict": "unchanged",
+      "tindakan": "tanpa refresh — aset lokal = SSoT visual (identik remote)"
+    },
+    {
+      "slug": "catat_uang_keluar",
+      "screen": "node_a8663333c2b7461fb585fefd95acbc47",
+      "remote": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1", "baris": 251 },
+      "lokal": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "deltaMap7Des": { "lenTeks": 1116, "hash": "2faa69f1" },
+      "verdict": "unchanged",
+      "tindakan": "tanpa refresh — aset lokal = SSoT visual (identik remote; raw 486.938 char / FNV16 222aae5f / 251 baris = angka founder)"
+    }
+  ],
+  "results": [
+    { "nama": "T0 re-paritas keuangan_sederhana", "lulus": true, "detail": "remote 2068/480866a1 == lokal == delta-map 7 Des (unchanged)" },
+    { "nama": "T0 re-paritas catat_uang_keluar", "lulus": true, "detail": "remote 1116/2faa69f1 == lokal == delta-map 7 Des; raw 486938/222aae5f/251 baris (unchanged)" }
+  ],
+  "tanpa_pii": true
+}

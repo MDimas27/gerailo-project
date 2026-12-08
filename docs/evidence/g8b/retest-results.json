@@ -1,0 +1,16 @@
+{
+  "stamp": "081300",
+  "shotDir": "docs/evidence/g8b/",
+  "device": "belum ada uji device pada T0 (re-paritas statis)",
+  "bundle": "-",
+  "ciRun": "-",
+  "results": [
+    {
+      "nama": "T0 re-paritas remote Stitch vs aset lokal",
+      "lulus": true,
+      "detail": "kedua layar UNCHANGED (keuangan_sederhana 2068/480866a1; catat_uang_keluar 1116/2faa69f1) — detail + metode di re-paritas.json; tanpa refresh in-place"
+    }
+  ],
+  "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
+  "tanpa_pii": true
+}
