@@ -1,9 +1,11 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { MinusCircle, X } from "lucide-react";
 
 import {
-  KATEGORI_PENGELUARAN,
+  CHIP_KATEGORI_PENGELUARAN,
+  CHIP_QUICK,
   SUMBER_PENGELUARAN,
   formatRupiah,
   parseRupiah,
@@ -12,17 +14,17 @@ import {
 } from "@gerailo/shared";
 
 import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
+import { tanggalWib } from "@/lib/beranda";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
-import {
-  bulanBerjalan,
-  useRekapHarian,
-} from "@/hooks/use-reports";
+import { bulanBerjalan, useRekapHarian } from "@/hooks/use-reports";
 
 export function ReportsDailyPage() {
   const { business, isPending: businessPending } = usePrimaryBusiness();
   const rekap = useRekapHarian(business?.id);
   const [bulan, setBulan] = useState(bulanBerjalan());
+  const [modalBuka, setModalBuka] = useState(false);
+  const [status, setStatus] = useState<string | null>(null);
 
   if (businessPending) {
     return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
@@ -67,7 +69,40 @@ export function ReportsDailyPage() {
           Rekap Harian
         </span>
       </nav>
-      <PanelCatatPengeluaran businessId={business.id} />
+
+      <button
+        className="mb-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-card border border-danger/40 bg-surface px-4 text-sm font-bold text-danger hover:bg-danger/10"
+        data-cta="catat-keluar"
+        onClick={() => {
+          setStatus(null);
+          setModalBuka(true);
+        }}
+        type="button"
+      >
+        <MinusCircle aria-hidden="true" className="h-5 w-5" />
+        Catat Keluar
+      </button>
+
+      {status ? (
+        <p
+          className="mb-3 rounded-control bg-success/10 px-3 py-2 text-sm font-medium text-success"
+          role="status"
+        >
+          {status}
+        </p>
+      ) : null}
+
+      {modalBuka ? (
+        <ModalCatatKeluar
+          businessId={business.id}
+          onSukses={(teks) => {
+            setStatus(teks);
+            setModalBuka(false);
+          }}
+          onTutup={() => setModalBuka(false)}
+        />
+      ) : null}
+
       {rekap.isPending ? (
         <p className="text-sm text-muted">Memuat laporan...</p>
       ) : rekap.error ? (
@@ -112,24 +147,72 @@ export function ReportsDailyPage() {
 }
 
 const inputPengeluaran =
-  "min-h-11 rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
+  "min-h-11 w-full rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
 
-function hariIniWib(): string {
-  return new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
+/** Label tanggal (N2): formatter WIB pola beranda — "Hari Ini, 8 Des 2026 · Pukul 10:30 WIB". */
+function labelTanggalWib(tanggal: string, sekarang: Date = new Date()): string {
+  const namaTanggal = new Intl.DateTimeFormat("id-ID", {
+    day: "numeric",
+    month: "short",
+    timeZone: "UTC",
+    year: "numeric",
+  }).format(new Date(`${tanggal}T00:00:00.000Z`));
+
+  if (tanggal !== tanggalWib(sekarang)) {
+    return namaTanggal;
+  }
+
+  const jam = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    hour12: false,
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).format(sekarang);
+
+  return `Hari Ini, ${namaTanggal} · Pukul ${jam} WIB`;
 }
 
-// G8 (migrasi 0024): catat pengeluaran -> jurnal T9 via RPC `catat_pengeluaran`.
-// Panel collapsible (K3 — bukan layar penuh); tanpa catatan/saldo/bukti foto
-// (kolom/bucket baru = backlog). Koreksi salah catat = `reversi_pengeluaran`.
-function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
+// G8b — modal bottom-sheet ala Stitch (menggantikan panel collapsible G8).
+// RPC/angka jurnal TIDAK berubah (0024): hanya presentasi. DROPPED (ACC 8 Des):
+// catatan/textarea, bukti struk, "Saldo: Rp…", hero Total Saldo, CTA "Catat
+// Masuk", kalimat dampak saldo — guard absensi di smoke (6 pola).
+function ModalCatatKeluar({
+  businessId,
+  onTutup,
+  onSukses,
+}: {
+  businessId: string;
+  onTutup: () => void;
+  onSukses: (teks: string) => void;
+}) {
   const qc = useQueryClient();
-  const [buka, setBuka] = useState(false);
   const [nominal, setNominal] = useState("");
-  const [kategori, setKategori] = useState<string>(KATEGORI_PENGELUARAN[3].kode);
+  const [chipAktif, setChipAktif] = useState<
+    (typeof CHIP_KATEGORI_PENGELUARAN)[number]["chip"]
+  >("Bahan Baku");
   const [sumber, setSumber] = useState<string>(SUMBER_PENGELUARAN[0].kode);
-  const [tanggal, setTanggal] = useState<string>(hariIniWib());
+  const [tanggal, setTanggal] = useState<string>(tanggalWib(new Date()));
+  const [ubahTanggal, setUbahTanggal] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
-  const [info, setInfo] = useState<string | null>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    inputRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const padaTombol = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onTutup();
+      }
+    };
+    window.addEventListener("keydown", padaTombol);
+    return () => window.removeEventListener("keydown", padaTombol);
+  }, [onTutup]);
+
+  const kategori =
+    CHIP_KATEGORI_PENGELUARAN.find((c) => c.chip === chipAktif) ??
+    CHIP_KATEGORI_PENGELUARAN[0];
 
   const simpan = useMutation({
     mutationFn: async (input: {
@@ -153,16 +236,13 @@ function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
       return data as string;
     },
     onSuccess: () => {
-      setInfo("Pengeluaran tersimpan — laporan di bawah ikut diperbarui.");
-      setGalat(null);
-      setNominal("");
       void qc.invalidateQueries({ queryKey: ["rekap-harian", businessId] });
       void qc.invalidateQueries({ queryKey: ["arus-kas", businessId] });
       void qc.invalidateQueries({ queryKey: ["pnl-bulan", businessId] });
       void qc.invalidateQueries({ queryKey: ["pendapatan-hari-ini", businessId] });
+      onSukses("Pengeluaran tersimpan — laporan di bawah ikut diperbarui.");
     },
     onError: (error) => {
-      setInfo(null);
       setGalat(
         error instanceof Error ? error.message : "Gagal menyimpan pengeluaran.",
       );
@@ -172,7 +252,6 @@ function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
   const kirim = (event: FormEvent) => {
     event.preventDefault();
     setGalat(null);
-    setInfo(null);
 
     let jumlah: bigint;
     try {
@@ -183,7 +262,7 @@ function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
     }
 
     const hasil = pengeluaranFormSchema.safeParse({
-      beban_kode: kategori,
+      beban_kode: kategori.akun,
       sumber,
       jumlah,
       tanggal,
@@ -197,40 +276,86 @@ function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
     simpan.mutate(hasil.data);
   };
 
-  const cepat = [50000n, 100000n, 250000n, 500000n];
+  // Quick chip = aritmetika BIGINT (tanpa Number()); parse/format tetap money.ts.
+  const tambahCepat = (nilai: bigint) => {
+    let dasar = 0n;
+    if (nominal.trim().length > 0) {
+      try {
+        dasar = parseRupiah(nominal);
+      } catch {
+        dasar = 0n;
+      }
+    }
+    setNominal((dasar + nilai).toString());
+  };
 
   return (
-    <section className="mb-3 rounded-card border border-border bg-surface p-4">
-      <button
-        className="flex w-full items-center justify-between gap-2 text-left"
-        onClick={() => setBuka((nilai) => !nilai)}
-        type="button"
+    <div
+      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4"
+      onClick={onTutup}
+      role="presentation"
+    >
+      <div
+        aria-label="Catat Uang Keluar"
+        aria-modal="true"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] border border-border bg-surface p-5 shadow-xl sm:max-w-lg sm:rounded-card"
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
       >
-        <span className="text-sm font-semibold text-ink">Catat Uang Keluar</span>
-        <span className="text-xs font-semibold text-primary">
-          {buka ? "Tutup" : "Buka"}
-        </span>
-      </button>
+        <div aria-hidden="true" className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-border" />
 
-      {buka ? (
-        <form className="mt-3 flex flex-col gap-3" onSubmit={(event) => kirim(event)}>
-          <label className="flex flex-col gap-1 text-sm font-medium text-ink">
-            Nominal Pengeluaran
-            <input
-              className={inputPengeluaran}
-              inputMode="numeric"
-              onChange={(event) => setNominal(event.target.value)}
-              placeholder="25000"
-              value={nominal}
-            />
-          </label>
+        <div className="mb-4 flex items-start justify-between gap-3">
+          <div>
+            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-danger">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-danger" />
+              Uang Keluar
+            </p>
+            <h2 className="text-lg font-bold text-ink">Catat Uang Keluar</h2>
+            <p className="text-xs text-muted">
+              Pengeluaran belanja operasional &amp; bahan baku
+            </p>
+          </div>
+          <button
+            aria-label="Tutup"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted hover:bg-background"
+            onClick={onTutup}
+            type="button"
+          >
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+
+        <form className="flex flex-col gap-3" onSubmit={(event) => kirim(event)}>
+          <div className="rounded-card border border-danger/30 bg-danger/5 p-4">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                Nominal Pengeluaran
+              </span>
+              <span className="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger">
+                Uang Keluar (-)
+              </span>
+            </div>
+            <div className="mt-2 flex items-baseline gap-1">
+              <span className="text-lg font-semibold text-muted">Rp</span>
+              <input
+                aria-label="Nominal Pengeluaran"
+                className="min-w-0 flex-1 bg-transparent text-3xl font-bold text-ink outline-none placeholder:text-muted/50"
+                inputMode="numeric"
+                onChange={(event) => setNominal(event.target.value)}
+                placeholder="0"
+                ref={inputRef}
+                value={nominal}
+              />
+            </div>
+          </div>
 
           <div className="flex flex-wrap gap-2">
-            {cepat.map((nilai) => (
+            {CHIP_QUICK.map((nilai) => (
               <button
-                className="rounded-full border border-border px-3 py-1 text-xs font-semibold text-primary hover:bg-secondary-container"
+                className="min-h-9 rounded-full border border-border px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
+                data-chip-quick={nilai.toString()}
                 key={nilai.toString()}
-                onClick={() => setNominal(nilai.toString())}
+                onClick={() => tambahCepat(nilai)}
                 type="button"
               >
                 +{formatRupiah(nilai)}
@@ -238,66 +363,112 @@ function PanelCatatPengeluaran({ businessId }: { businessId: string }) {
             ))}
           </div>
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-ink">
-            Kategori
-            <select
-              className={inputPengeluaran}
-              onChange={(event) => setKategori(event.target.value)}
-              value={kategori}
-            >
-              {KATEGORI_PENGELUARAN.map((k) => (
-                <option key={k.kode} value={k.kode}>
-                  {k.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            Kategori Pengeluaran
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {CHIP_KATEGORI_PENGELUARAN.map((chip) => {
+              const aktif = chip.chip === chipAktif;
+              return (
+                <button
+                  aria-pressed={aktif}
+                  className={
+                    aktif
+                      ? "flex min-h-9 items-center gap-1 rounded-full border border-primary bg-primary px-3 text-xs font-semibold text-white"
+                      : "flex min-h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+                  }
+                  data-chip-kategori={chip.akun}
+                  key={chip.chip}
+                  onClick={() => setChipAktif(chip.chip)}
+                  type="button"
+                >
+                  <span aria-hidden="true">{chip.emoji}</span>
+                  {chip.chip}
+                </button>
+              );
+            })}
+          </div>
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
             Sumber Dana
-            <select
-              className={inputPengeluaran}
-              onChange={(event) => setSumber(event.target.value)}
-              value={sumber}
-            >
-              {SUMBER_PENGELUARAN.map((s) => (
-                <option key={s.kode} value={s.kode}>
-                  {s.label}
-                </option>
-              ))}
-            </select>
-          </label>
+          </p>
+          <div className="grid grid-cols-2 gap-2">
+            {SUMBER_PENGELUARAN.map((opsi) => {
+              const aktif = sumber === opsi.kode;
+              return (
+                <button
+                  aria-pressed={aktif}
+                  className={
+                    aktif
+                      ? "flex min-h-14 flex-col items-start justify-center rounded-card border border-primary bg-primary/5 px-3 text-left"
+                      : "flex min-h-14 flex-col items-start justify-center rounded-card border border-border px-3 text-left hover:bg-background"
+                  }
+                  data-sumber={opsi.kode}
+                  key={opsi.kode}
+                  onClick={() => setSumber(opsi.kode)}
+                  type="button"
+                >
+                  <span className="text-sm font-bold text-ink">{opsi.label}</span>
+                </button>
+              );
+            })}
+          </div>
 
-          <label className="flex flex-col gap-1 text-sm font-medium text-ink">
-            Tanggal
-            <input
-              className={inputPengeluaran}
-              onChange={(event) => setTanggal(event.target.value)}
-              type="date"
-              value={tanggal}
-            />
-          </label>
+          <div className="rounded-card border border-border p-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              Tanggal &amp; Waktu Transaksi
+            </p>
+            {ubahTanggal ? (
+              <input
+                aria-label="Tanggal"
+                className={`${inputPengeluaran} mt-2`}
+                onChange={(event) => setTanggal(event.target.value)}
+                type="date"
+                value={tanggal}
+              />
+            ) : (
+              <div className="mt-1 flex items-center justify-between gap-2">
+                <span className="text-sm font-semibold text-ink">
+                  {labelTanggalWib(tanggal)}
+                </span>
+                <button
+                  className="min-h-9 px-1 text-xs font-semibold text-primary"
+                  onClick={() => setUbahTanggal(true)}
+                  type="button"
+                >
+                  Ubah
+                </button>
+              </div>
+            )}
+          </div>
 
           {galat ? (
-            <p className="text-sm font-medium text-danger" role="alert">
+            <p
+              className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+              role="alert"
+            >
               {galat}
             </p>
           ) : null}
-          {info ? (
-            <p className="text-sm font-medium text-success" role="status">
-              {info}
-            </p>
-          ) : null}
 
-          <button
-            className="min-h-11 rounded-control bg-primary px-3 text-sm font-semibold text-white disabled:opacity-60"
-            disabled={simpan.isPending}
-            type="submit"
-          >
-            {simpan.isPending ? "Menyimpan..." : "Simpan Pengeluaran"}
-          </button>
+          <div className="mt-1 flex gap-2">
+            <button
+              className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+              onClick={onTutup}
+              type="button"
+            >
+              Batal &amp; Kembali
+            </button>
+            <button
+              className="min-h-11 flex-[2] rounded-control bg-primary px-3 text-sm font-semibold text-white disabled:opacity-60"
+              disabled={simpan.isPending}
+              type="submit"
+            >
+              {simpan.isPending ? "Menyimpan..." : "Simpan Pengeluaran"}
+            </button>
+          </div>
         </form>
-      ) : null}
-    </section>
+      </div>
+    </div>
   );
 }
