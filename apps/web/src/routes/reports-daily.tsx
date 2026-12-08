@@ -267,31 +267,51 @@ export function ReportsDailyPage() {
         <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-muted">Pendapatan</dt>
-            <dd className="font-semibold text-ink" data-nilai="pendapatan">
+            <dd
+              className="font-semibold text-ink"
+              data-angka={(pnlBulan?.pendapatan ?? 0n).toString()}
+              data-nilai="pendapatan"
+            >
               {formatRupiah(pnlBulan?.pendapatan ?? 0n)}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-muted">HPP (Modal)</dt>
-            <dd className="font-semibold text-ink" data-nilai="hpp">
+            <dd
+              className="font-semibold text-ink"
+              data-angka={(pnlBulan?.hpp ?? 0n).toString()}
+              data-nilai="hpp"
+            >
               {formatRupiah(pnlBulan?.hpp ?? 0n)}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-muted">Laba Kotor</dt>
-            <dd className="font-semibold text-ink" data-nilai="laba_kotor">
+            <dd
+              className="font-semibold text-ink"
+              data-angka={(pnlBulan?.laba_kotor ?? 0n).toString()}
+              data-nilai="laba_kotor"
+            >
               {formatRupiah(pnlBulan?.laba_kotor ?? 0n)}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
             <dt className="text-muted">Biaya operasional</dt>
-            <dd className="font-semibold text-ink" data-nilai="beban">
+            <dd
+              className="font-semibold text-ink"
+              data-angka={(pnlBulan?.beban ?? 0n).toString()}
+              data-nilai="beban"
+            >
               {formatRupiah(pnlBulan?.beban ?? 0n)}
             </dd>
           </div>
           <div className="col-span-2 flex items-baseline justify-between gap-2 border-t border-border/60 pt-1.5">
             <dt className="font-semibold text-ink">Laba bersih</dt>
-            <dd className="text-base font-bold text-ink" data-nilai="laba_bersih">
+            <dd
+              className="text-base font-bold text-ink"
+              data-angka={labaBersih.toString()}
+              data-nilai="laba_bersih"
+            >
               {formatRupiah(labaBersih)}
             </dd>
           </div>
@@ -306,13 +326,21 @@ export function ReportsDailyPage() {
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-control border border-border p-2">
             <p className="text-[11px] text-muted">Piutang (Sisa Tagihan)</p>
-            <p className="text-sm font-bold text-ink" data-nilai="piutang">
+            <p
+              className="text-sm font-bold text-ink"
+              data-angka={totalPiutang.toString()}
+              data-nilai="piutang"
+            >
               {formatRupiah(totalPiutang)}
             </p>
           </div>
           <div className="rounded-control border border-border p-2">
             <p className="text-[11px] text-muted">UMP (DP Diterima)</p>
-            <p className="text-sm font-bold text-ink" data-nilai="ump">
+            <p
+              className="text-sm font-bold text-ink"
+              data-angka={totalUmp.toString()}
+              data-nilai="ump"
+            >
               {formatRupiah(totalUmp)}
             </p>
           </div>

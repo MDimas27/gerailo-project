@@ -326,6 +326,18 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     .locator("[data-chip-periode='BULAN_INI']")
     .getAttribute("aria-pressed", { timeout: 15_000 });
   const metrikBulan = await metrikKas(jwt, rentangWib("BULAN_INI"));
+  await expect
+    .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
+    .toBe(Number(metrikBulan.masuk));
+  await expect
+    .poll(() => angkaKartu("outflow"), { timeout: 15_000 })
+    .toBe(Number(metrikBulan.keluar));
+  await expect
+    .poll(() => angkaKartu("inflow", "data-nilai-count"), { timeout: 15_000 })
+    .toBe(metrikBulan.nMasuk);
+  await expect
+    .poll(() => angkaKartu("outflow", "data-nilai-count"), { timeout: 15_000 })
+    .toBe(metrikBulan.nKeluar);
   const masukBulan = await angkaKartu("inflow");
   const keluarBulan = await angkaKartu("outflow");
   const countMasukBulan = await angkaKartu("inflow", "data-nilai-count");
@@ -333,11 +345,20 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
 
   await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
   const metrikHari = await metrikKas(jwt, rentangWib("HARI_INI"));
+  await expect
+    .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
+    .toBe(Number(metrikHari.masuk));
+  await expect
+    .poll(() => angkaKartu("outflow"), { timeout: 15_000 })
+    .toBe(Number(metrikHari.keluar));
   const masukHari = await angkaKartu("inflow");
   const keluarHari = await angkaKartu("outflow");
 
   await page.locator("[data-chip-periode='7_HARI']").click({ timeout: 15_000 });
   const metrik7 = await metrikKas(jwt, rentangWib("7_HARI"));
+  await expect
+    .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
+    .toBe(Number(metrik7.masuk));
   const masuk7 = await angkaKartu("inflow");
 
   const tanggalLampau = new Date(Date.now() + TZ_MS - 3 * 24 * 60 * 60 * 1000)
@@ -346,6 +367,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   await page.locator("[data-chip-periode='PILIH_TANGGAL']").click({ timeout: 15_000 });
   await page.getByLabel("Pilih tanggal periode").fill(tanggalLampau, { timeout: 15_000 });
   const metrikTanggal = await metrikKas(jwt, rentangWib("TANGGAL", tanggalLampau));
+  await expect
+    .poll(() => angkaKartu("outflow"), { timeout: 15_000 })
+    .toBe(Number(metrikTanggal.keluar));
   const keluarTanggal = await angkaKartu("outflow");
 
   catat(
@@ -371,7 +395,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     nilaiPnl[kunci] = Number(
       (await page
         .locator(`[data-kartu='pnl'] [data-nilai='${kunci}']`)
-        .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+        .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
     );
   }
   const harapanLabaBersih =
@@ -418,10 +442,10 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   expect(produkId.length).toBeGreaterThan(10);
   await rest("POST", "rpc/record_stock_move", jwt, {
     p_product_id: produkId,
-    p_jenis: "MASUK",
+    p_type: "MASUK",
     p_qty: 10,
-    p_harga: 10000,
-    p_alasan: "smoke g8c",
+    p_unit_price: 10000,
+    p_reason: "smoke g8c",
     p_order_id: null,
   });
 
@@ -443,11 +467,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const orderLunasId = await buatOrder(`SMOKE G8C LUNAS ${stamp}`);
   await rest("POST", "rpc/confirm_order", jwt, { p_order_id: orderLunasId });
   await rest("POST", "rpc/mark_ready", jwt, { p_order_id: orderLunasId });
-  await rest("POST", "rpc/ship_order", jwt, {
+  const ship = (await rest("POST", "rpc/ship_order", jwt, {
     p_order_id: orderLunasId,
     p_kurir_nama: "JNE",
     p_nomor_resi: `SMOKE-G8C-${stamp}`,
-  });
+  })) as { status: number; data: { message?: string } };
+  expect(ship.status, `ship_order: ${ship.data?.message ?? ""}`).toBeLessThan(400);
   const nomorOrder = ((await rest(
     "GET",
     `orders?id=eq.${orderLunasId}&select=nomor`,
@@ -482,15 +507,18 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const angkaPiutang = Number(
     (await page
       .locator("[data-kartu='piutang'] [data-nilai='piutang']")
-      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+      .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
   );
   const angkaUmp = Number(
     (await page
       .locator("[data-kartu='piutang'] [data-nilai='ump']")
-      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+      .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
   );
   const itemLunas = page.locator("[data-piutang-item]", { hasText: nomorOrder });
   await expect(itemLunas).toBeVisible({ timeout: 15_000 });
+  await expect(itemLunas.locator("[data-jatuh-tempo='HARI_INI']")).toHaveCount(1, {
+    timeout: 15_000,
+  });
   const jatuhTempo = await itemLunas.locator("[data-jatuh-tempo='HARI_INI']").count();
   const itemUmp = page.locator("[data-piutang-item]", { hasText: nomorUmp });
   await expect(itemUmp).toBeVisible({ timeout: 15_000 });
@@ -505,7 +533,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const piutangSetelahChip = Number(
     (await page
       .locator("[data-kartu='piutang'] [data-nilai='piutang']")
-      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+      .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
   );
   await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
   catat(
@@ -558,11 +586,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     jwt,
   )) as { data: { status: string }[] }).data[0]?.status;
   catat(
-    "CEK9 Catat Lunas → T4 + piutang 0 (K1)",
+    "CEK9 Catat Lunas → T4 + piutang 0 (0013: non-COD tetap DIKIRIM)",
     t4Id.length > 10 && t4Lines.data.length === 2 && t4Debit === 50000 &&
       t4Kredit === 50000 && Number(t4Piutang ?? "0") === 50000 &&
       Number(rowLunas?.piutang ?? "-1") === 0 && totalBayar === 50000 &&
-      statusOrder === "SELESAI",
+      statusOrder === "DIKIRIM",
     `t4=${t4Id.slice(0, 8)} bars=${t4Lines.data.length} debit=${t4Debit} kredit=${t4Kredit} piutangLine=${t4Piutang} piutangAkhir=${rowLunas?.piutang} totalBayar=${totalBayar} status=${statusOrder}`,
   );
 

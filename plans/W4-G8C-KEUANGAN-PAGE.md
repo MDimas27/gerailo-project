@@ -71,12 +71,13 @@
   kolom existing `orders.due_date` **tanpa kolom/logika baru** → boleh sebagai
   label/sort sederhana; bila butuh logika pengelompokan baru → **stop condition,
   tunda ke G8d**. Jangan mengarang jatuh tempo.
-- **K1 (keputusan konflik dokumen-vs-kode, ACC 8 Des)** — kode berlaku:
-  `_post_payment` `0011:405–410` → pelunasan penuh saat **DIKIRIM** membuat status
-  **SELESAI** (non-COD juga); `ship_order` terakhir `0012:1` memposting T2/T3.
-  **Ikuti kode**: assert CEK8 = jurnal T4 seimbang + piutang 1-1030 → 0 + sisa 0 +
-  status aktual **SELESAI** (dicatat sebagai perilaku mesin, bukan klaim auto);
-  **koreksi `docs/API-CONTRACTS.md` di T11** (dokumen salah, bukan migrasi).
+- **K1 (koreksi, ACC 8 Des — sumber aktual terverifikasi)** — `_post_payment`
+  terakhir = **`0013_m4_cod_only_completion.sql`** (menimpa 0011): auto-SELESAI
+  **hanya jenis COD**; pelunasan penuh non-COD saat DIKIRIM/SIAP_DIKIRIM →
+  status **TETAP DIKIRIM** (tidak jadi DP_DITERIMA, tidak SELESAI). Jadi klaim
+  API-CONTRACTS BENAR; assert CEK9 = jurnal **T4** seimbang + piutang 1-1030 →
+  0 + sisa 0 + status **DIKIRIM** (empiris staging); koreksi yang diperlukan =
+  **referensi HARD-RULES §1** (`0011:303` → 0013) dicatat T11 + LESSONS #111.
 - **Catatan transisi DRAFT (fakta kode, bukan asumsi)** — `_post_payment`
   0011:350 menolak hanya `SELESAI`/`BATAL`; **DRAFT tidak ditolak** (hazard).
   Karena G8c nol migrasi: UI tidak menampilkan CTA untuk order tanpa piutang
@@ -161,7 +162,7 @@ riwayat)
 | 6 | CEK Riwayat ikut chips | G8b N1 + Q1b | item = 5 terbaru **dalam rentang chip**; label N1 regex (Pesanan/Pengeluaran/Reversi pengeluaran/Jurnal kas); filter chips 3; "Lihat Semua"→cashflow | bersama #1 | `tests/g8-smoke.spec.ts` |
 | 7 | CEK Piutang & UMP (saldo live) | `0015:57–95` (v_piutang_ump: 1-1030 vs 2-2010) + **TIDAK ikut chips** (Q1b) | total piutang + total UMP UI = REST Σ eksak; item: nomor, badge status, sisa; **N1: CTA Catat Lunas HANYA baris piutang sisa > 0 — baris UMP tidak punya tombol pelunasan**; angka tidak berubah saat chip berganti | bersama #1 | `tests/g8-smoke.spec.ts` |
 | 7b | CEK "Jatuh Tempo Hari Ini" (N2, kondisional) | `orders.due_date` (0003) — label/sort saja, TANPA pengelompokan baru | JIKA T1 menyatakan derivable: label tampil hanya bila `due_date` hari ini (WIB) dan nilainya dari kolom nyata (tanpa karangan); JIKA tidak: elemen TIDAK dibuat dan tercatat di klasifikasi T1 (tunda G8d) — smoke tidak menuntut elemen | bersama #1; bila stop → tidak ada assert elemen | `tests/g8-smoke.spec.ts` |
-| 8 | CEK Catat Lunas end-to-end (TULIS) | `0006` (`create_manual_order` items {product_id,qty,harga_satuan}) + `0005:214` (`confirm_order`) + `0009` (`mark_ready`) + `0012:1` (`ship_order` → DIKIRIM + **T2 piutang**) + `0011:421` (`record_payment`; **K1: pelunasan saat DIKIRIM → T4 + status SELESAI menurut kode**) + #105 (kanal **MANUAL**) | fixture: `record_stock_move` MASUK → `create_manual_order` (dp 0) → `confirm_order` → `mark_ready` → `ship_order` → **CTA Catat Lunas** (nominal = sisa) → konfirmasi → sukses → REST: jurnal **T4** 2 baris seimbang (kas 1-1010 debit / piutang 1-1030 kredit) jumlah = sisa; **piutang 1-1030 → 0**; **sisa 0**; status = **SELESAI** (kode 0011:406 — K1; dicatat); UI item hilang | CEK8 gagal sebelum wiring (CTA belum ada — bersama #1) | `tests/g8-smoke.spec.ts` |
+| 8 | CEK Catat Lunas end-to-end (TULIS) | `0006` (`create_manual_order` items {product_id,qty,harga_satuan}) + `0005:214` (`confirm_order`) + `0009` (`mark_ready`) + `0012:1` (`ship_order` → DIKIRIM + **T2 piutang**) + `0013` (`_post_payment`: pelunasan DIKIRIM → **T4**, non-COD status **TETAP DIKIRIM**) + #105 (kanal **MANUAL**) | fixture: `record_stock_move` MASUK → `create_manual_order` (dp 0) → `confirm_order` → `mark_ready` → `ship_order` → **CTA Catat Lunas** (nominal = sisa) → konfirmasi → sukses → REST: jurnal **T4** 2 baris seimbang (kas 1-1010 debit / piutang 1-1030 kredit) jumlah = sisa; **piutang 1-1030 → 0**; **sisa 0**; status **DIKIRIM** (0013 — COD-only completion; SELESAI hanya COD/`receive_order`); UI item hilang | CEK8 gagal sebelum wiring (CTA belum ada — bersama #1) | `tests/g8-smoke.spec.ts` |
 | 9 | Guard negatif Catat Lunas (RED) | `0011:317–370` (kanal/jumlah/transisi guard 22023) + #105 + fakta DRAFT | overpay (sisa>0) → `PEMBAYARAN_MELEBIHI_TOTAL`; kanal `TRANSFER` → `KANAL_PEMBAYARAN_TIDAK_VALID`; **DRAFT**: UI CTA tidak muncul (piutang 0) + probe REST dicatat = hazard (0011 tidak menolak DRAFT) → BACKLOG, tanpa assert palsu; galat UI eksplisit untuk kegagalan yang mungkin (overpay) | **probe tersimpan**: REST call payload ilegal SEBELUM guard UI ada (red run) | `tests/g8-smoke.spec.ts` |
 | 10 | CEK Ubah Kategori (modal) | desain `catat_uang_keluar` (chips + link) + keputusan G8b (7 chip) | default ringkas: chip aktif + link "Ubah Kategori" → klik → **7 chip** `[data-chip-kategori]` → pilih Ongkir (6-6010) → collapse + label berubah; absensi 6 pola modal tetap; CEK2 jurnal T9 chip → tetap seimbang | bersama #1 (link belum ada) | `tests/g8-smoke.spec.ts` |
 | 11 | Regresi | bundle staging/produksi; bisnis TEST fixture | `beranda-smoke` + `m8-t10` PASS (sekuenrial `--workers=1`); jurnal pengeluaran/pelunasan tidak mengganggu beranda/settings | suite existing hijau; gagal = blokir | `tests/beranda-smoke.spec.ts`, `tests/m8-t10-smoke.spec.ts` |
@@ -243,9 +244,10 @@ hari); 19 Des = checkpoint stabilisasi.
 - (pra-isi, **N2**) "Jatuh Tempo Hari Ini" **hanya** bila derivable dari
   `orders.due_date` (label/sort sederhana); bila butuh logika pengelompokan
   baru → TIDAK dibuat, tercatat di klasifikasi T1 + tunda **G8d**.
-- (pra-isi, **K1**) assert status pelunasan mengikuti **kode** (`SELESAI` saat
-  DIKIRIM) — `docs/API-CONTRACTS.md` dikoreksi di T11; klaim "SELESAI hanya
-  COD/receive_order" tidak dipakai.
+- (pra-isi, **K1 — terverifikasi empiris**) `_post_payment` terakhir = `0013`
+  (COD-only completion): pelunasan penuh non-COD saat DIKIRIM → status **tetap
+  DIKIRIM**; assert CEK9 mengikuti (T4 + piutang 0 + sisa 0 + DIKIRIM);
+  API-CONTRACTS benar; koreksi referensi HARD-RULES §1 (0011→0013) di T11.
 - (pra-isi, **fakta DRAFT**) `_post_payment` tidak menolak DRAFT → hazard
   dicatat + probe di smoke; guard UI = CTA hanya saat piutang > 0; perbaikan
   guard DB = BACKLOG migrasi terpisah.
@@ -270,6 +272,6 @@ hari); 19 Des = checkpoint stabilisasi.
 - **Hazard guard transisi `_post_payment`** (temuan T2 G8c): DRAFT tidak
   ditolak (hanya SELESAI/BATAL) → `record_payment` bisa memposting T1 pada order
   DRAFT; perbaikan = migrasi guard (cycle terpisah), **bukan G8c**.
-- **Koreksi docs** (T11): `docs/API-CONTRACTS.md` record_payment — klaim
-  "auto-SELESAI hanya COD" tidak sesuai kode `0011:405–410` (SELESAI saat
-  DIKIRIM juga).
+- **Koreksi docs** (T11): referensi `sop/HARD-RULES.md` §1 "`_post_payment` terakhir
+  di 0011:303" **usang** — sumber aktual `0013_m4_cod_only_completion.sql`
+  (COD-only completion). `docs/API-CONTRACTS.md` sudah benar (tidak diubah).
