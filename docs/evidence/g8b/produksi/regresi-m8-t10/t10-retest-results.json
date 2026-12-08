@@ -1,0 +1,33 @@
+{
+  "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-DlGpRoIj.js",
+  "tanggal": "2026-12-08T05:12:37.533Z",
+  "catatan": "Pengaturan identitas = UI-only (RLS owner, tanpa RPC baru); halaman pembeli mengikuti perubahan di LINK SAMA. Data uji dikembalikan ke kondisi awal.",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "bundle index-DlGpRoIj.js"
+    },
+    {
+      "cek": "CEK1",
+      "hasil": "halaman Pengaturan tampil (profil + rekening)"
+    },
+    {
+      "cek": "CEK2",
+      "hasil": "nama toko \"Warung Smoke M8 Edit\" tampil di halaman pembeli"
+    },
+    {
+      "cek": "CEK3",
+      "hasil": "rekening nonaktif → instruksi bayar hilang (fallback)"
+    },
+    {
+      "cek": "CEK4",
+      "hasil": "rekening aktif kembali + nama toko dikembalikan"
+    },
+    {
+      "cek": "CEK5",
+      "hasil": "order uji di-cancel (BATAL) — lingkungan bersih"
+    }
+  ]
+}

@@ -2,6 +2,32 @@
 
 > Sumber: SSoT Bab 11. Tanggal = komitmen. Terlambat → pangkas scope modul,
 > JANGAN geser tanggal. Perbarui status di AGENTS.md tiap akhir sesi.
+> **Status 8 Des 2026: arsip sprint W1–W4 di bawah tetap sebagai sejarah; urutan
+> kerja aktif = ROADMAP L2 (Ruling L1/L2) di bagian berikut.**
+
+## ROADMAP L2 — Ruling L1/L2 (ACC founder 8 Des 2026, mengikat)
+
+> **L1** = go-live produksi (sudah terjadi) → MVP blueprint kanonik + design
+> Stitch aktif **wajib tuntas**; backlog = **pekerjaan sekarang**. **L2** = launch
+> promosi; gate = **Track D bisnis + security**. **19 Des = checkpoint
+> stabilisasi**, bukan tenggat L2. Soak ≥2 hari tetap praktik wajib. Konsep
+> "paska-launch" **DIHAPUS**; konsep "pilot" **DIHAPUS** (DoD #11 diamendemen).
+> Freeze diamendemen: **"scope = blueprint kanonik + desain aktif"**. Tanpa
+> tanggal-batas (Rule Refresh tetap); estimasi = ukuran S/M/L, bukan janji tanggal.
+
+| Track | Definisi | Isi prioritas (verifikasi 8 Des) | Estimasi |
+|---|---|---|---|
+| **A — MVP kanonik + desain aktif tuntas** | Elemen blueprint/desain yang datanya SUDAH ada (nol DB) | **G8c Keuangan lanjutan** (Ringkasan Laba Rugi bulan ini, quick period chips, seksi Piutang & UMP + CTA "Catat Lunas" wiring `record_payment`, tombol "Batalkan pengeluaran" — RPC reversi sudah ada); delta desain layar lain yang buildable | S–M / item |
+| **B — Backend/DB/security/utang teknis** | Butuh migrasi/kolom/bucket/view atau enforcement | Catatan/keterangan pengeluaran (`journal_entries.keterangan` + param `post_journal`); bukti struk (bucket privat); view saldo (hero Total Saldo + "Saldo: Rp…"); perbaikan `v_rekap_harian` ke WIB; REVOKE `bank_accounts` (celah #89); kuota AI display (RPC); gateway langganan (ADR-6); template OTP custom produksi; R2 backup | M–L |
+| **C — FITUR-BARU / backlog non-kanonik** | Tidak ada di blueprint v2.2 → **butuh amendemen tertulis** sebelum kode | Catat Masuk (butuh RPC pasangan); keranjang ringan katalog (kandidat amendemen v2.3 — rancangan golden test tersimpan); Work Mode ×4; Landing v4; Onboarding 30 detik; search+filter chips katalog; "Estimasi Tiba" (butuh sumber data); Rating/Ulasan = **DITOLAK** (tetap) | L |
+| **D — Bisnis/ops (gate L2)** | Founder-owned; bukan sprint engineering | Bentuk hukum penyelenggara + alamat legal; UptimeRobot; iOS homescreen + cek iOS fisik; CEK10 akun baru; verify HP per cycle; materi promosi/landing marketing; kanal dukungan WA; **Uji Penerimaan** (pengganti konsep "pilot") | founder |
+
+**Urutan eksekusi L2**: A (G8c Keuangan) → B prioritas security/utang
+(`bank_accounts` REVOKE, view WIB) → C hanya setelah amendemen blueprint
+tertulis → D paralel founder. Setiap merge tetap soak ≥2 hari; **19 Des =
+checkpoint stabilisasi** + keputusan go/no-go promosi.
+
+## Sprint W1–W4 (arsip sejarah — bukan urutan aktif)
 
 | Periode | Fokus | Deliverable | Kriteria selesai |
 |---|---|---|---|
@@ -33,6 +59,7 @@
   - **Cycle UI-STITCH-3 (poles gabungan) produksi 7 Des** (tag `ui-stitch-3-production-v1` → `eb8044e`): delta re-baseline dipoles — Beranda/Produk/Pengaturan/Keuangan + sisa delta publik; smoke produksi S1–S20 + katalog + beranda + order-stitch 15/15; elemen Work Mode/Catat Kas/badge notifikasi/mode operasional = backlog (stop condition). Lihat `plans/W4-UI-STITCH-3-POLES-GABUNGAN.md`.
   - **Cycle UI-STITCH-4 (poles Pengaturan lanjutan) produksi 8 Des** (tag `ui-stitch-4-production-v1` → `5d42ec1`): kartu WA usaha (wa.me + salin + empty-state jujur) + restyle kartu profil; kuota AI DIBUANG; elemen desain terlarang (Mode Operasional/Pustaka/Jam Operasional/verified/kuota) = backlog C. Smoke pengaturan 7/7 + regresi m8-t10 + katalog; evidence `docs/evidence/ui-stitch-4/`. Lihat `plans/W4-UI-STITCH-4-PENGATURAN-LANJUTAN.md`.
   - **Cycle G8 Catat Uang Keluar produksi 8 Des** (tag `g8-production-v1` → `75cc76a`): migrasi `0024` (RPC `catat_pengeluaran` T9 via `post_journal` + `reversi_pengeluaran` koreksi; REVOKE K2) + panel Keuangan; pgTAP **708** + Vitest **385**; smoke staging g8 11,6 + produksi 13,3 + regresi; evidence `docs/evidence/g8/`. Lihat `plans/W4-G8-UANG-KELUAR.md`.
+  - **Cycle G8b "Keuangan ala Stitch" produksi 8 Des** (tag `g8b-production-v1` → `d1df93a`): modal bottom-sheet Catat Uang Keluar (7 chip kategori c, quick chips BIGINT, sumber tanpa saldo, tanggal native N2) + CTA (panel G8 dihapus) + kartu inflow/outflow `v_arus_kas` + Riwayat Kas Terbaru label N1; **murni UI nol DB**; Vitest **393**; smoke staging 12,6 + produksi 14,3 + fix z-index modal; evidence `docs/evidence/g8b/`. Lihat `plans/W4-G8B-KEUANGAN-ALASTITCH.md`.
 
 ## DoD Launch (13 item — semua wajib; gagal = launch mundur via changelog SSoT)
 
@@ -46,7 +73,7 @@
 8. Privasi, syarat layanan, consent PDP tayang & tertaut saat registrasi.
 9. Onboarding 3 langkah mengantarkan pengguna baru ke order pertama (uji dengan orang awam).
 10. Sentry + alert aktif; halaman status sederhana tersedia.
-11. 10 chat nyata pilot → draft order layak konfirmasi.
+11. **(AMENDEMEN 8 Des — Ruling L1/L2)** Kriteria uji penerimaan **Track D** (bisnis + security) ditetapkan founder; konsep "pilot" DIHAPUS — lihat **ROADMAP L2** di atas.
 12. Halaman transaksi pembeli (M8) tayang: link dibagikan via WhatsApp, ketiga kondisi
     (menunggu bayar / terkonfirmasi / dikirim) teruji di HP, rotasi token jalan.
 13. Freeze fitur sejak 17 Des: hanya bugfix.
@@ -57,9 +84,10 @@
 (alur/golden/balance/backup), #5 (`/mulai` + `trial_start` 0023 live), #6 (fallback
 manual — RUNBOOK B2), #7 (PWA+Share Target), #8 (consent PDP gate + timestamp),
 #10 (Sentry live; status page = UptimeRobot founder), #12 (M8 3 kondisi + rotasi).
-**#11 menunggu pilot 17 Des** (10 chat nyata). **#13 freeze aktif sejak 7 Des**
-(dipercepat ACC founder; redaksi "17 Des" = ceiling) — hanya bugfix s.d. launch
-19 Des. Sisa founder-manual: iOS fisik + CEK10 (checklist
+**#11 diamendemen 8 Des (Ruling L1/L2)**: konsep "pilot" dihapus; gate L2 =
+Track D (bisnis + security) + Uji Penerimaan — lihat ROADMAP L2. **#13 freeze**
+= "scope = blueprint kanonik + desain aktif" (diamendemen 8 Des), bukan
+"hanya bugfix s.d. 19 Des". Sisa founder-manual: iOS fisik + CEK10 (checklist
 `docs/evidence/launch-gate/ios-cek10.md`), UptimeRobot, bentuk hukum penyelenggara.
 
 ## Backlog pengembangan berikutnya (ringkas)

@@ -1,9 +1,10 @@
 # W4-G8B-KEUANGAN-ALASTITCH — Poles Keuangan ala Stitch (modal Catat Uang Keluar + kartu kas)
 
-> dibuat 8 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **MURNI UI**
+> dibuat 8 Des 2026 · status: **SELESAI — PRODUKSI 8 Des (tag
+> `g8b-production-v1` → `d1df93a`, review MERGE)** · cycle **MURNI UI**
 > (nol migrasi/RPC/RLS/enum/view/bucket; G8 = 0024 produksi tag `g8-production-v1`
-> → `75cc76a` tetap satu-satunya jalur tulis jurnal) · GATE PREP **ACC founder 8 Des**
-> · merge ≤ 14 Des (soak ≥2 hari; 19 Des = checkpoint stabilisasi).
+> → `75cc76a` tetap satu-satunya jalur tulis jurnal) · GATE PREP+PLAN **ACC founder
+> 8 Des** · merge ≤ 14 Des (soak ≥2 hari; 19 Des = checkpoint stabilisasi).
 >
 > **Dijalankan di bawah Ruling L1/L2 (ACC founder 8 Des):** L1 = go-live produksi
 > (sudah terjadi) → MVP blueprint kanonik + design Stitch aktif wajib tuntas,
@@ -119,7 +120,7 @@ use-reports.ts` (queryKey `arus-kas` existing)  [x] mikrocopy desain
 | 7 | **Smoke staging**: `g8-smoke` (updated) PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** (#103) | ops | — | (T7) | [x] |
 | 8 | **Evidence tutup + AFTER**: `retest-results.json` format kanonik + AFTER capture desktop+HP + `verify-manual-founder.md` (checklist modal M1–M7) | docs | `docs/evidence/g8b/` | `g8b: T8` | [x] |
 | 9 | **ACC produksi** → `production.yml` + approval founder → smoke produksi **dua-mode** (desktop; HP best-effort #96/#97) → **tag `g8b-production-v1` SEBELUM docs (#75)** → rollback = `wrangler versions rollback` ke `71a9a81e-…` | ops | — | `g8b: T9` | [ ] |
-| 10 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; locked-area grep `post_journal/_post_payment/money.ts/parser/worker/vite.config/auth.tsx/main.tsx/migrations` = kosong) + `review.json` + **LESSONS #110** + **ROADMAP restrukturisasi "ROADMAP L2"** (tabel triage Track A/B/C/D + urutan + estimasi) + **SSoT changelog v2.3** (ruling L1/L2 + amendemen DoD #11 + freeze diamendemen "scope = blueprint kanonik + desain aktif") + AGENTS status + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, SSoT, plans | `g8b: T10` | [ ] |
+| 10 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; locked-area grep `post_journal/_post_payment/money.ts/parser/worker/vite.config/auth.tsx/main.tsx/migrations` = kosong) + `review.json` + **LESSONS #110** + **ROADMAP restrukturisasi "ROADMAP L2"** (tabel triage Track A/B/C/D + urutan + estimasi) + **SSoT changelog v2.3** (ruling L1/L2 + amendemen DoD #11 + freeze diamendemen "scope = blueprint kanonik + desain aktif") + AGENTS status + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, SSoT, plans | `g8b: T10` | [x] |
 
 > Plan file ini dikommit bersama T0 (satu task satu commit) SETELAH GATE PLAN ACC.
 
@@ -204,7 +205,39 @@ hari); 19 Des = checkpoint stabilisasi.
   dikerjakan** — daftar di §9; bukan DROPPED stop-condition (semuanya
   buildable nanti), hanya di luar ACC scope G8b.
 
-## 9. BACKLOG (temuan sesi ini yang di luar scope)
+## 9. Hasil produksi (T9, 8 Des)
+
+- Tag **`g8b-production-v1` → `d1df93a`** (SEBELUM docs, #75).
+- CI `47991604521` (quality + deploy-production + approval founder) — **nol
+  migrasi** (DB "up to date"; 0024 G8 tidak disentuh); bundle
+  `index-DlGpRoIj.js`; Worker `f6f30d9e-e05d-4c7e-a6b0-179560716e9a`; rollback
+  `71a9a81e-37bd-41d4-836d-9ae5a5a2657e`.
+- Smoke produksi (fixture `TEST-UI-mxcohejx`): **g8b PASS 14,3 dtk** CEK0–CEK8
+  (modal 7 chip, absensi 6 pola bocor=0, jurnal T9 25.000 6-6010/1-1010,
+  reversi+double 400, tanggal lampau ::date, inflow/outflow UI=REST
+  530.000/225.000, riwayat 5 item label jujur) · beranda 6,4 dtk · m8-t10 14,3 dtk.
+- Staging: g8b PASS 12,6 dtk (UI=REST 910.000/390.000) + regresi 6,6/16,8;
+  bundle `index-DWoCj0F3.js` (CI `47988254078` + `47990427898` + `47991106225`).
+- Angka kanonik: **pgTAP `Files=24, Tests=708` TETAP** · **Vitest `385→393`**
+  (+8; dicatat LESSONS #110).
+- Temuan smoke → fix: bottom-nav AppShell z-50 menutupi tombol Simpan →
+  overlay modal `z-[60]` + `pb-8` (`ce15af4`).
+
+## 10. Review (/ecc-review, 8 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/g8b/review.json` (CEK1–CEK10, 10 pass, 3 temuan
+non-blokir). Locked-area **nol** (`git diff --name-only` 2b63355..HEAD: hanya
+reports-daily/use-reports/pengeluaran/test/plan/evidence); `money.ts`,
+`post_journal`, RPC 0024, worker, migrasi TIDAK disentuh; jurnal/RLS utuh;
+secret-scan bersih; RED terbukti (smoke CTA + Vitest export); guard absensi
+6 pola 0 bocor di staging+produksi; N1 reversi label teruji unit + smoke;
+tag sebelum docs (#75); merge 8 Des ≤ 14 Des.
+
+Temuan: F1 bottom-nav z-50 vs modal (fixed `z-[60]`); F2 action Playwright
+tanpa timeout → semua action smoke diberi timeout 15s; F3 patch node one-liner
+via PowerShell kena quoting → edit tool; label T9 direkonsiliasi N1.
+
+## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - **G8c kandidat** (data existing, nol migrasi): Ringkasan Laba Rugi (bulan ini)
   di Keuangan; quick period chips (Bulan Ini/7 Hari/Hari Ini/Pilih Tanggal);

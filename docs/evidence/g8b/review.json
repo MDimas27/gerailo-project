@@ -1,0 +1,30 @@
+{
+  "stamp": "081800",
+  "shotDir": "docs/evidence/g8b/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 8 Des",
+  "bundle": "index-DlGpRoIj.js (produksi @ d1df93a; staging index-DWoCj0F3.js @ 6b851af)",
+  "ciRun": "47991604521",
+  "versionId": "f6f30d9e-e05d-4c7e-a6b0-179560716e9a",
+  "ruang_lingkup": "diff sesi G8b: 7cf68a6 (T0) .. d1df93a (T8) — 10 commit label g8b: T<n>; MURNI UI (nol migrasi/RPC/RLS/enum)", 
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "10 commit: T0 (re-paritas+plan), T1 (klasifikasi+BEFORE), T2 (smoke RED), T3 (shared+test RED→hijau), T4 (modal+CTA), T5 (kartu+riwayat), T6 (CI), ce15af4 (fix z-index dari temuan smoke, label T7), T7 (smoke PASS), T8 (evidence+checklist) — label g8b: T<n>" },
+    { "nama": "CEK2 locked-area", "lulus": true, "detail": "git diff --name-only 2b63355..HEAD: hanya apps/web (reports-daily, use-reports), packages/shared (pengeluaran + test), tests/g8-smoke.spec.ts, plans/, docs/evidence/ — NOL money.ts/_post_payment/parser/worker/vite.config/auth.tsx/main.tsx/migrations/types; post_journal/RPC 0024 TIDAK disentuh (dipanggil via klien seperti sebelumnya)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "dari log CI: staging 47988254078 + 47990427898 + 47991106225 dan produksi 47991604521 — pgTAP Files=24, Tests=708 (TETAP, nol DB) + Vitest 393 passed (385+8; N=8 = 3 describe baru: chips/quick/label)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "UI: parseRupiah/formatRupiah money.ts (nol Number() pada uang); quick chip = aritmetika bigint (50_000n..500_000n) + test typeof bigint; data-nilai CEK7 = bigint.toString() vs REST Number — angka terbukti sama (910.000/390.000 staging; 530.000/225.000 produksi); money.ts tidak disentuh" },
+    { "nama": "CEK5 jurnal-RLS-enum", "lulus": true, "detail": "jurnal immutable (nol UPDATE/DELETE); tidak ada posting baru — catat_pengeluaran 0024 tetap; nol kolom/tabel/enum/view baru; query baru read-only security_invoker (v_arus_kas + journal_lines RLS) — CEK7/CEK8 membandingkan UI vs REST JWT bisnis TEST (RLS utuh)" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "grep diff: nol service_role/sk-/eyJ; smoke produksi hanya bisnis TEST-UI-mxcohejx; jurnal uji tanpa PII" },
+    { "nama": "CEK7 scope + guard absensi 6 pola", "lulus": true, "detail": "DROPPED terbukti absen di staging & produksi (CEK1 bocor=0): Saldo: Rp / Total Saldo / Catat Masuk / Bukti Struk / catatan textarea / kalimat dampak; link 'Ubah Kategori' & label 'BCA Bisnis' diganti label shared; CTA 'Catat Masuk' & hero saldo TIDAK dibuat; di luar scope (Ringkasan P&L, quick period chips, Piutang+Catat Lunas) tidak dikerjakan" },
+    { "nama": "CEK8 guard RED + N1", "lulus": true, "detail": "RED tersimpan: smoke gagal CEK1 'Catat Keluar' (red-smoke.txt) + Vitest 8 gagal export missing (red-vitest.txt); temuan nyata smoke: bottom-nav z-50 menutupi tombol Simpan (retry-click log) → fix z-[60]+pb-8 (ce15af4); N1 label reversi diuji unit + CEK8 labelJujur 5/5 (Pesanan/Pengeluaran/Reversi/Jurnal kas)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag g8b-production-v1 -> d1df93a (SHA ter-deploy, nol migrasi) dibuat SEBELUM commit docs T10; provenance CI 47991604521, bundle DlGpRoIj, Worker f6f30d9e-…, rollback 71a9a81e-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol (berkas ber-emoji chips bersih; guard check:mojibake hijau); insiden: patch node one-liner via PowerShell gagal (quoting) → dikerjakan ulang via edit tool (aturan #84/#109 ditegakkan); nol flake CI siklus ini; smoke produksi dua-mode (desktop; HP best-effort #96/#97)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "ui/z-index", "blokir": false, "detail": "bottom-nav AppShell fixed z-50 menutupi Simpan modal (z-50 seri) di viewport HP — ditemukan smoke, fixed z-[60]+pb-8 (ce15af4)" },
+    { "id": "F2", "jenis": "test", "blokir": false, "detail": "action Playwright tanpa timeout = menunggu sampai test timeout 600s tanpa lokasi; semua action smoke kini timeout eksplisit 15s" },
+    { "id": "F3", "jenis": "proses", "blokir": false, "detail": "patch file via node one-liner di PowerShell kembali kena quoting → edit tool; label T9 direkonsiliasi N1 ('Pengeluaran' menggantikan 'Beban <akun>'; fallback 'Jurnal kas')" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "8 Des 2026",
+  "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

@@ -6,8 +6,8 @@
 
 | Meta | Nilai |
 | --- | --- |
-| Versi | 2.2 |
-| Tanggal | 2 Desember 2026 |
+| Versi | 2.3 |
+| Tanggal | 8 Desember 2026 |
 | Status | Baseline arah produk, bisnis, dan pengembangan (pra-rilis publik) |
 | Platform utama | Progressive Web App (PWA) |
 | Target pasar awal | Indonesia |
@@ -22,7 +22,8 @@
 | 2.0 | 30 November 2026 | Pemantapan konsep: katalog digital (Shareable Business Catalog) disatukan sebagai bagian organik ekosistem produk — tahap pra-pesanan pada rantai nilai, halaman publik kedua, entitas data, target milestone, strategi akuisisi, metrik, dan keputusan final | Baseline baru |
 | 2.1 | 30 November 2026 | Pemantapan dengan realita build: M1–M8 produksi; stack ADR-10 (Cloudflare Workers + Hono) menggantikan asumsi Edge Functions; URL publik `/t/{token}` dan `/toko/{slug}`; tulis publik staging-only; rules/00 §13–§14 naik ke §7.4; katalog = tampilan produk master M2 (ADR-12); Smart Paste = modul inti; jurnal double-entry immutable; narasi bisnis §1–4 dimatangkan; terminologi rilis (MVP publik vs backlog pengembangan berikutnya) | Baseline baru |
 | 2.2 | 2 Desember 2026 | Keputusan post-audit UI: navigasi global G1 produksi (tag `g1-production-v1`); foto produk 1–3 + logo/deskripsi toko **adalah isi M9 Fase 1** (slice A "profil & identitas toko" + slice B katalog `/toko/{slug}`), termasuk `og:image` server-side untuk preview share WhatsApp; re-open gap audit G7 (foto kartu seller) ke window M9; upload dokumen/quotation **ditolak di MVP** (backlog pascalaunch — citra saja, bukan dokumen); laporan cetak formal **pascalaunch** (print CSS murni, nomor dokumen deterministik `{slug}-{periode}`, disclaimer bukan-audit) | Baseline baru |
-| 2.2-r1 | 8 Desember 2026 | **Amendemen freeze (ACC founder 8 Des):** G8 "Catat Uang Keluar" diaktifkan sebagai cycle ber-DB `0024` (RPC `catat_pengeluaran` T9 lines via `post_journal` + `reversi_pengeluaran` koreksi; UI panel Keuangan) — pindah dari backlog paska-launch menjadi A. Tidak mengubah narasi normatif lain; digabung ke changelog v2.3 bersama amendemen keranjang saat disetujui. | Catatan amendemen |
+| 2.2-r1 | 8 Desember 2026 | **Amendemen freeze (ACC founder 8 Des):** G8 "Catat Uang Keluar" diaktifkan sebagai cycle ber-DB `0024` (RPC `catat_pengeluaran` T9 lines via `post_journal` + `reversi_pengeluaran` koreksi; UI panel Keuangan) — pindah dari backlog paska-launch menjadi A. Tidak mengubah narasi normatif lain; digabung ke changelog v2.3 bersama amendemen keranjang saat disetujui. | Digabung ke 2.3 |
+| 2.3 | 8 Desember 2026 | **Ruling L1/L2 (ACC founder 8 Des, mengikat):** L1 = go-live produksi (sudah terjadi) → MVP blueprint kanonik + design Stitch aktif **wajib tuntas**, backlog = **pekerjaan sekarang**; L2 = **launch promosi**, gate = Track D (bisnis + security); **19 Des = checkpoint stabilisasi**, bukan tenggat L2; soak ≥2 hari tetap praktik wajib. **Konsep "paska-launch" DIHAPUS; konsep "pilot" DIHAPUS** — DoD Launch #11 diamendemen (digantikan Uji Penerimaan Track D). **Freeze diamendemen**: "scope = blueprint kanonik + desain aktif". Urutan kerja aktif = `docs/ROADMAP.md` → **ROADMAP L2** (triage Track A/B/C/D). Realita: G8b "Keuangan ala Stitch" produksi (murni UI; RPC 0024 tetap) — panel pengeluaran diganti modal bottom-sheet + kartu kas/riwayat dari `v_arus_kas`/journal_lines. | Baseline baru |
 
 > Dokumen ini adalah acuan bersama setiap kali mengambil keputusan produk, mendesain database, menulis kode, menentukan prioritas fitur, maupun menyusun strategi bisnis. Dokumen ini tidak berarti semua hipotesis bisnis sudah terbukti; aspek harga, segmentasi, diferensiasi, dan product-market fit harus terus divalidasi.
 
