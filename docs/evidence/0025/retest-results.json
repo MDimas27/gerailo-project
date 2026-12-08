@@ -29,6 +29,11 @@
       "nama": "T4 wiring UI catatan",
       "lulus": true,
       "detail": "modal: seksi Catatan Pembelian / Keterangan di posisi persis (setelah kategori, sebelum Sumber Dana) + textarea rows=2 maxLength 200 + counter 'n karakter'; mutation p_keterangan; useRiwayatKas select keterangan + label prioritas N2; detail order tidak disentuh (Lurusan 2); typecheck 0, lint 0 error, mojibake OK"
+    },
+    {
+      "nama": "T5 smoke spec RED dulu",
+      "lulus": true,
+      "detail": "spec: guard `catatan-textarea` dilepas (seksi sah), assert catatan+counter+keterangan REST+label riwayat; probe DRAFT kini diharap DITOLAK (guard 0025). RED exit=1: getByLabel('Catatan Pembelian / Keterangan') timeout di bundle G8c (log red-smoke.txt)"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",

@@ -139,16 +139,18 @@ async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): 
   return Number(nilai ?? "-1");
 }
 
-// Guard absensi 6 pola G8b + 4 pola G8c (ACC 8 Des).
+// Guard absensi 6 pola G8b + 4 pola G8c (ACC 8 Des). 0025: seksi catatan
+// pengeluaran KINI SAH -> pola `catatan-textarea` DILEPAS (dinyatakan plan §8).
 const POLA_TERLARANG: [string, RegExp][] = [
   ["saldo-kartu-sumber", /Saldo\s*:\s*Rp/i],
   ["hero-total-saldo", /Total Saldo Operasional Tercatat/i],
   ["catat-masuk", /^Catat Masuk$/],
   ["catat-uang-masuk", /Catat Uang Masuk/i],
   ["bukti-struk", /Bukti Struk/i],
-  ["catatan-textarea", /Catatan Pembelian|Beli cabai rawit/i],
   ["kalimat-dampak", /memotong Kas|Dampak Saldo/i],
 ];
+
+const KETERANGAN_UJI = "Beli cabai rawit 5kg";
 
 test.beforeAll(async () => {
   if (process.env.SMOKE_DESKTOP) {
@@ -207,6 +209,10 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const chipKembali = await dialog.locator("[data-chip-kategori]").count();
   await dialog.getByRole("button", { name: "Ubah", exact: true }).click({ timeout: 15_000 });
   const inputTanggal = await dialog.getByLabel("Tanggal").isVisible();
+  const catatanTerlihat = await dialog
+    .getByLabel("Catatan Pembelian / Keterangan")
+    .isVisible();
+  const counterKarakter = await dialog.getByText(/\d+ karakter/).count();
   const tombolSimpan = await dialog
     .getByRole("button", { name: "Simpan Pengeluaran" })
     .isVisible();
@@ -217,15 +223,18 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     }
   }
   catat(
-    "CEK1 modal + Ubah Kategori + absensi 7 pola",
+    "CEK1 modal + Ubah Kategori + catatan + absensi",
     chipRingkas === 1 && chipPenuh === 7 && chipKembali === 1 && inputTanggal &&
-      tombolSimpan && bocor.length === 0,
-    `ringkas=${chipRingkas} penuh=${chipPenuh} kembali=${chipKembali} tanggal=${inputTanggal} simpan=${tombolSimpan} bocor=${bocor.join(",") || "0"}`,
+      catatanTerlihat && counterKarakter >= 1 && tombolSimpan && bocor.length === 0,
+    `ringkas=${chipRingkas} penuh=${chipPenuh} kembali=${chipKembali} tanggal=${inputTanggal} catatan=${catatanTerlihat} counter=${counterKarakter} simpan=${tombolSimpan} bocor=${bocor.join(",") || "0"}`,
   );
 
   // CEK2 — catat 25.000 Ongkir (6-6010) Kas via modal → jurnal T9 seimbang.
   const hariIni = hariIniWib();
   await dialog.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
+  await dialog
+    .getByLabel("Catatan Pembelian / Keterangan")
+    .fill(KETERANGAN_UJI, { timeout: 15_000 });
   await dialog.getByLabel("Tanggal").fill(hariIni, { timeout: 15_000 });
   await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click({ timeout: 15_000 });
   await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
@@ -236,10 +245,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   expect(jwt.length).toBeGreaterThan(50);
   const entri = (await rest(
     "GET",
-    "journal_entries?select=id,kejadian&kejadian=eq.T9&order=created_at.desc&limit=1",
+    "journal_entries?select=id,kejadian,keterangan&kejadian=eq.T9&order=created_at.desc&limit=1",
     jwt,
-  )) as { status: number; data: { id: string }[] };
+  )) as { status: number; data: { id: string; keterangan: string | null }[] };
   const entryId = entri.data[0]?.id ?? "";
+  const keteranganTersimpan = entri.data[0]?.keterangan ?? null;
   const baris = (await rest(
     "GET",
     `journal_lines?entry_id=eq.${entryId}&select=debit,kredit,accounts(kode)`,
@@ -250,10 +260,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const kodeBeban = baris.data.find((r) => Number(r.debit) > 0)?.accounts.kode;
   const kodeKas = baris.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
   catat(
-    "CEK2 catat via modal → jurnal T9",
+    "CEK2 catat via modal → jurnal T9 + keterangan",
     baris.data.length === 2 && debit === 25000 && kredit === 25000 &&
-      kodeBeban === "6-6010" && kodeKas === "1-1010",
-    `entry=${entryId.slice(0, 8)} baris=${baris.data.length} debit=${debit} kredit=${kredit} beban=${kodeBeban} kas=${kodeKas}`,
+      kodeBeban === "6-6010" && kodeKas === "1-1010" &&
+      keteranganTersimpan === KETERANGAN_UJI,
+    `entry=${entryId.slice(0, 8)} baris=${baris.data.length} debit=${debit} kredit=${kredit} beban=${kodeBeban} kas=${kodeKas} keterangan=${keteranganTersimpan}`,
   );
 
   // CEK3 — negatif RPC (jumlah 0, beban asing).
@@ -423,7 +434,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       await itemRiwayat.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
     ).trim();
     labelJujur.push(
-      /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label),
+      /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label) ||
+        label === KETERANGAN_UJI,
     );
   }
   const filterRiwayat = await page.locator("[data-filter-riwayat]").count();
@@ -648,12 +660,13 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     "CEK10 guard negatif",
     overpay.status >= 400 && /PEMBAYARAN_MELEBIHI_TOTAL/.test(overpay.data.message ?? "") &&
       kanalSalah.status >= 400 && /KANAL_PEMBAYARAN_TIDAK_VALID/.test(kanalSalah.data.message ?? "") &&
+      draftDitolak &&
       !(await page
         .locator("[data-piutang-item]")
         .filter({ hasText: nomorUmp })
         .getByRole("button", { name: "Catat Lunas", exact: true })
         .count()),
-    `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK" : "DITERIMA-HAZARD"} (guard DRAFT tidak ada di _post_payment 0013 → BACKLOG)`,
+    `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK (guard 0025)" : "LOLOS (BUG)"}`,
   );
 
   writeFileSync(

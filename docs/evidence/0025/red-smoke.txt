@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ─
+
+    TimeoutError: locator.fill: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Catat Uang Keluar' }).getByLabel('Catatan Pembelian / Keterangan')
+
+
+      235 |   await dialog
+      236 |     .getByLabel("Catatan Pembelian / Keterangan")
+    > 237 |     .fill(KETERANGAN_UJI, { timeout: 15_000 });
+          |      ^
+      238 |   await dialog.getByLabel("Tanggal").fill(hariIni, { timeout: 15_000 });
+      239 |   await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click({ timeout: 15_000 });
+      240 |   await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:237:6
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ──
