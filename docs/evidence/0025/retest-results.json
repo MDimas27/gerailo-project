@@ -44,6 +44,11 @@
       "nama": "T7 smoke staging + regresi",
       "lulus": true,
       "detail": "g8-smoke PASS 13,7 dtk CEK0–CEK10: catatan+counter tampil (bocor=0), keterangan 'Beli cabai rawit 5kg' tersimpan di T9 (REST), chips/P&L/piutang/Catat Lunas tetap, **draftProbe=DITOLAK (guard 0025)**; regresi beranda 3,5 + m8-t10 13,1 (sekuenrial)"
+    },
+    {
+      "nama": "T8 evidence tutup + AFTER",
+      "lulus": true,
+      "detail": "AFTER keuangan desktop 195.964 B + HP 170.168 B; modal+catatan HP (g8c-modal-hp.png 62.587 B); checklist C1–C6 (C5 jujur: guard DRAFT = pgTAP; tak ada tombol bayar DRAFT)"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",

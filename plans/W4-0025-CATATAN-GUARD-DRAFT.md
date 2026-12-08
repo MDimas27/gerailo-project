@@ -134,7 +134,7 @@ prep-visual/` (STEP 0)
 | 5 | **Smoke spec update (RED dulu)**: guard absensi direvisi — hapus pola `catatan-textarea` (seksi kini sah), **tambah assert keterangan**: textarea + counter ala desain (posisi persis) → simpan dengan catatan → REST `journal_entries.keterangan` tersimpan; label riwayat memakai keterangan; CEK G8b/G8c lain tetap (Catat Lunas end-to-end dll.); **guard DRAFT: kini DITOLAK → assert probe REST** | test | `tests/g8-smoke.spec.ts`, `docs/evidence/0025/red-smoke.txt` | `0025: T5` | [x] |
 | 6 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle + **pgTAP `Files=25` dari log**) | ops | — | (T4) | [x] |
 | 7 | **Smoke staging**: g8-smoke PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** | ops | — | (T7) | [x] |
-| 8 | **Evidence tutup + AFTER**: retest kanonik + AFTER capture + `verify-manual-founder.md` (catatan tersimpan & tampil di riwayat; **guard DRAFT via pgTAP — dinyatakan jujur**) | docs | `docs/evidence/0025/` | `0025: T8` | [ ] |
+| 8 | **Evidence tutup + AFTER**: retest kanonik + AFTER capture + `verify-manual-founder.md` (catatan tersimpan & tampil di riwayat; **guard DRAFT via pgTAP — dinyatakan jujur**) | docs | `docs/evidence/0025/` | `0025: T8` | [x] |
 | 9 | **ACC produksi** → `production.yml` + approval → smoke produksi dua-mode (#96/#97) → **tag `0025-production-v1` SEBELUM docs (#75)** → rollback per Q2 | ops | — | `0025: T9` | [ ] |
 | 10 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; area suci diubah DENGAN test hijau — grep terverifikasi) + `review.json` + **LESSONS #112** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `0025: T10` | [ ] |
 
