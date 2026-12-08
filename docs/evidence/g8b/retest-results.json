@@ -39,6 +39,11 @@
       "nama": "T5 inflow/outflow + riwayat kas",
       "lulus": true,
       "detail": "kartu Uang Masuk/Keluar = Σ v_arus_kas bulan berjalan (data-nilai bigint) + count journal_lines kas/bank; Riwayat Kas Terbaru 5 baris (data-riwayat-item, label N1 via labelRiwayatKas, 3 chip filter); read-only security_invoker; typecheck 0, lint 0 error, mojibake OK"
+    },
+    {
+      "nama": "T6 CI staging",
+      "lulus": true,
+      "detail": "CI 47988254078 4/4 sukses (quality+db-tests+db-migrate-staging+deploy-staging); log CI: pgTAP Files=24, Tests=708 (tetap — nol DB) + Vitest 393 passed; bundle staging index-CNYU37S9.js (1.130,68 kB)"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
