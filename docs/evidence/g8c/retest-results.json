@@ -64,6 +64,16 @@
       "nama": "T9 evidence tutup + AFTER",
       "lulus": true,
       "detail": "AFTER keuangan desktop 184.914 B + HP 160.290 B (chips+P&L+piutang vs BEFORE 85.474/67.781); checklist V1–V8 termasuk Catat Lunas end-to-end di HP + W3 tautan WA; hazard DRAFT + referensi 0013 tercatat"
+    },
+    {
+      "nama": "T10 produksi",
+      "lulus": true,
+      "detail": "tag g8c-production-v1 -> ad42920 SEBELUM docs; CI 48006515079 + approval; nol migrasi; bundle index-BaIUwJFI.js; Worker af062d05-c9a1-4f57-b9f4-760fe11f863b; smoke produksi g8c 16,8 + beranda 6,5 + m8-t10 14,4 (13/13 CEK; T4 50.000 piutang 0 status DIKIRIM); rollback f6f30d9e-…"
+    },
+    {
+      "nama": "T11 review + laporan penutup",
+      "lulus": true,
+      "detail": "/ecc-review MERGE CEK1–CEK10 (locked-area nol, mojibake/secret nol); LESSONS #111; HARD-RULES §1 referensi dikoreksi ke 0013; ROADMAP L2 status; AGENTS; plan SELESAI"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",

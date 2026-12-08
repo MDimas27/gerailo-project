@@ -1,0 +1,75 @@
+{
+  "stamp": "0713701",
+  "shotDir": "docs/evidence/g8c/produksi/g8/",
+  "bundle": "index-BaIUwJFI.js",
+  "env": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-BaIUwJFI.js"
+    },
+    {
+      "nama": "CEK1 modal + Ubah Kategori + absensi 7 pola",
+      "lulus": true,
+      "detail": "ringkas=1 penuh=7 kembali=1 tanggal=true simpan=true bocor=0"
+    },
+    {
+      "nama": "CEK2 catat via modal → jurnal T9",
+      "lulus": true,
+      "detail": "entry=47988095 baris=2 debit=25000 kredit=25000 beban=6-6010 kas=1-1010"
+    },
+    {
+      "nama": "CEK3 negatif RPC",
+      "lulus": true,
+      "detail": "nol=JUMLAH_TIDAK_VALID asing=BEBAN_TIDAK_VALID"
+    },
+    {
+      "nama": "CEK4 reversi + double",
+      "lulus": true,
+      "detail": "reversi=200 rev2=400 SUDAH_DIREVERSI"
+    },
+    {
+      "nama": "CEK5 tanggal lampau C3",
+      "lulus": true,
+      "detail": "2026-12-05 tersimpan 2026-12-05"
+    },
+    {
+      "nama": "CEK6 viewport HP",
+      "lulus": true,
+      "detail": "modal terbuka=true"
+    },
+    {
+      "nama": "CEK7 chips = journal_lines WIB eksak",
+      "lulus": true,
+      "detail": "bulan=555000/255000 (rest 555000/255000, count 8/7) hari=75000/75000 7hari=555000 tgl2026-12-05=15000/15000"
+    },
+    {
+      "nama": "CEK7b P&L = v_pnl_bulan",
+      "lulus": true,
+      "detail": "ui={\"pendapatan\":330000,\"hpp\":0,\"beban\":15000,\"laba_kotor\":330000,\"laba_bersih\":315000} rest pendapatan=330000 hpp=0 beban=15000 laba_kotor=330000 sak=2 mematuhi=0"
+    },
+    {
+      "nama": "CEK7c riwayat dalam rentang + N1",
+      "lulus": true,
+      "detail": "items=5 labelJujur=true,true,true,true,true filter=3"
+    },
+    {
+      "nama": "CEK8 piutang & UMP (N1/N2)",
+      "lulus": true,
+      "detail": "piutang=115000/115000 ump=60000/60000 ctaPiutang=1 ctaUmp=0 jatuhTempo=1 chipTidakUbah=115000"
+    },
+    {
+      "nama": "CEK9 Catat Lunas → T4 + piutang 0 (0013: non-COD tetap DIKIRIM)",
+      "lulus": true,
+      "detail": "t4=d70672fa bars=2 debit=50000 kredit=50000 piutangLine=50000 piutangAkhir=0 totalBayar=50000 status=DIKIRIM"
+    },
+    {
+      "nama": "CEK10 guard negatif",
+      "lulus": true,
+      "detail": "overpay=PEMBAYARAN_MELEBIHI_TOTAL kanal=KANAL_PEMBAYARAN_TIDAK_VALID draftProbe=DITERIMA-HAZARD (guard DRAFT tidak ada di _post_payment 0013 → BACKLOG)"
+    }
+  ],
+  "catatan": "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; K1: status SELESAI saat DIKIRIM pelunasan penuh menurut kode 0011:406",
+  "tanpa_pii": true
+}

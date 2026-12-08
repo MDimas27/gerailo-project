@@ -1,9 +1,10 @@
 # W4-G8C-KEUANGAN-PAGE — Poles Halaman Keuangan ala Stitch (chips + Ringkasan Laba Rugi + Piutang/Catat Lunas + Ubah Kategori)
 
-> dibuat 8 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **MURNI UI**
-> (nol migrasi/RPC/RLS/enum/view/bucket; **satu-satunya tulis = `record_payment`
-> existing** — jurnal tetap via `_post_payment`) · GATE PREP **ACC founder 8 Des**
-> · merge ≤ 14 Des (soak ≥2 hari; 19 Des = checkpoint stabilisasi).
+> dibuat 8 Des 2026 · status: **SELESAI — PRODUKSI 8 Des (tag
+> `g8c-production-v1` → `ad42920`, review MERGE)** · cycle **MURNI UI**
+> (nol migrasi/RPC baru; satu-satunya tulis = `record_payment` existing) · GATE
+> PREP+PLAN **ACC founder 8 Des** · merge ≤ 14 Des (soak ≥2 hari; 19 Des =
+> checkpoint stabilisasi).
 >
 > **Dijalankan di bawah Ruling L1/L2 (ACC founder 8 Des):** L1 = go-live produksi
 > (sudah terjadi) → MVP blueprint kanonik + design Stitch aktif wajib tuntas,
@@ -145,8 +146,8 @@ riwayat)
 | 7 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle) | ops | — | (T6) | [x] |
 | 8 | **Smoke staging**: `g8-smoke` (updated) PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** (#103); fixture-write suite sekuenrial | ops | — | (T8) | [x] |
 | 9 | **Evidence tutup + AFTER**: `retest-results.json` kanonik + AFTER capture desktop+HP + `verify-manual-founder.md` (checklist **termasuk alur Catat Lunas end-to-end di HP** + W3 tautan WA) | docs | `docs/evidence/g8c/` | `g8c: T9` | [x] |
-| 10 | **ACC produksi** → `production.yml` + approval → smoke produksi **dua-mode** (#96/#97) → **tag `g8c-production-v1` SEBELUM docs (#75)** → rollback = `wrangler versions rollback` ke `f6f30d9e-…` | ops | — | `g8c: T10` | [ ] |
-| 11 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; locked-area grep = kosong) + `review.json` + **LESSONS #111** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `g8c: T11` | [ ] |
+| 10 | **ACC produksi** → `production.yml` + approval → smoke produksi **dua-mode** (#96/#97) → **tag `g8c-production-v1` SEBELUM docs (#75)** → rollback = `wrangler versions rollback` ke `f6f30d9e-…` | ops | — | `g8c: T10` | [x] |
+| 11 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; locked-area grep = kosong) + `review.json` + **LESSONS #111** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `g8c: T11` | [x] |
 
 > Plan file ini dikommit bersama T0 (satu task satu commit) SETELAH GATE PLAN ACC.
 
@@ -252,7 +253,35 @@ hari); 19 Des = checkpoint stabilisasi.
   dicatat + probe di smoke; guard UI = CTA hanya saat piutang > 0; perbaikan
   guard DB = BACKLOG migrasi terpisah.
 
-## 9. BACKLOG (temuan sesi ini yang di luar scope)
+## 9. Hasil produksi (T10, 8 Des)
+
+- Tag **`g8c-production-v1` → `ad42920`** (SEBELUM docs, #75).
+- CI `48006515079` (quality + deploy-production + approval) — **nol migrasi**;
+  bundle `index-BaIUwJFI.js`; Worker `af062d05-c9a1-4f57-b9f4-760fe11f863b`;
+  rollback `f6f30d9e-e05d-4c7e-a6b0-179560716e9a`.
+- Smoke produksi (bisnis TEST): **g8c PASS 16,8 dtk** CEK0–CEK10 — chips
+  555.000/255.000 (count 8/7), hari 75.000/75.000, tgl 15.000; P&L
+  330.000/0/15.000/330.000 + laba bersih 315.000; piutang/UMP 115.000/60.000;
+  Catat Lunas T4 50.000 + piutang 0 + status DIKIRIM; guard overpay/kanal;
+  DRAFT hazard tercatat · beranda 6,5 dtk · m8-t10 14,4 dtk.
+- Staging: PASS 24,2 dtk (bulan 1.167.000/540.000; P&L 860.000/…/371.666) +
+  regresi 7,0/16,5; bundle `index-PzZMVymB.js`.
+- Angka kanonik: **pgTAP `Files=24, Tests=708` TETAP** · **Vitest `393→400`**
+  (+7; LESSONS #111).
+
+## 10. Review (/ecc-review, 8 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/g8c/review.json` (CEK1–CEK10, 10 pass, 4 temuan
+non-blokir). Locked-area **nol**; `record_payment` DIPANGGIL (bukan disalin);
+jurnal/RLS utuh; secret-scan bersih; RED terbukti (smoke + Vitest); N1/N2
+teruji; guard absensi 4 pola 0 bocor staging+produksi; tag sebelum docs (#75).
+
+Temuan: F1 HARD-RULES §1 menunjuk 0011 (usang) → **0013** (dikoreksi T11);
+F2 PGRST108 `!inner` di select → `accounts(kode)` + filter klien;
+F3 strict-mode `exact` + settle async (`expect.poll`); F4 **hazard** DRAFT
+diterima `_post_payment` 0013 → guard = migrasi cycle terpisah (BACKLOG).
+
+## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - **0026 (cycle berikutnya)**: layar "Catat Uang Masuk" (`f6f855fa`/230.399 —
   arsip re-paritas T0) + putusan founder yang TERCATAT (eksekusi di 0026):

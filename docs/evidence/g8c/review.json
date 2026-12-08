@@ -1,0 +1,31 @@
+{
+  "stamp": "083000",
+  "shotDir": "docs/evidence/g8c/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 8 Des",
+  "bundle": "index-BaIUwJFI.js (produksi @ ad42920; staging index-PzZMVymB.js @ 676a4ee)",
+  "ciRun": "48006515079",
+  "versionId": "af062d05-c9a1-4f57-b9f4-760fe11f863b",
+  "ruang_lingkup": "diff sesi G8c: 3b5a60f (T0) .. ad42920 (T9) — 11 commit label g8c: T<n>; MURNI UI (nol migrasi/RPC baru; satu-satunya tulis = record_payment existing)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "11 commit: T0 re-paritas+plan, T1 klasifikasi+BEFORE, T2 smoke RED, T3 lib RED→hijau, T4 chips+basis, T5 P&L+Piutang/Catat Lunas, T6 Ubah Kategori, T8 3 commit fix smoke (PGRST108, data-angka/settle, strict-mode) lalu PASS, T9 evidence — label g8c: T<n>" },
+    { "nama": "CEK2 locked-area", "lulus": true, "detail": "git diff --name-only: hanya apps/web (reports-daily, use-reports, lib/beranda + test), tests/g8-smoke.spec.ts, plan, evidence — NOL migrasi/post_journal/_post_payment/money.ts/parser/worker/vite.config/auth/main; record_payment DIPANGGIL (bukan disalin/dimodifikasi)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI: 48004077499 + 48004854161 + 48005686074 + produksi 48006515079 — pgTAP Files=24, Tests=708 TETAP (nol DB) + Vitest 400 passed (393+7); angka dikutip dari log (koreksi sitasi PREP 47992909463 dipertahankan)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "chips/P&L/piutang UI = REST eksak bigint via data-angka (bulan 1.167.000/540.000 & 555.000/255.000 produksi; P&L 860.000/453.334/35.000/406.666 + laba bersih 371.666); parse/format money.ts; BigInt comparison di hook; nol Number() pada uang" },
+    { "nama": "CEK5 jurnal-RLS-enum", "lulus": true, "detail": "jurnal immutable (nol UPDATE/DELETE); posting pelunasan HANYA record_payment → _post_payment (T4); nol kolom/tabel/status baru; query baru read-only security_invoker (journal_lines/orders/v_piutang_ump/v_pnl_bulan) — RLS via JWT bisnis TEST" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "grep diff: nol service_role/sk-/eyJ; smoke hanya bisnis TEST-UI; jurnal uji permanen tanpa PII nyata" },
+    { "nama": "CEK7 scope + guard absensi 4 pola", "lulus": true, "detail": "CEK1 staging+produksi bocor=0 (Saldo: Rp / Total Saldo / Catat Masuk / Catat Uang Masuk / Bukti Struk / catatan / kalimat dampak); hero saldo & Catat Masuk tidak dibuat (0027/0026); Tagih via WA tidak dibuat (di luar scope)" },
+    { "nama": "CEK8 guard RED + N1/N2 + hazard", "lulus": true, "detail": "RED tersimpan: smoke gagal di [data-ubah-kategori] + Vitest 7 gagal export; N1 baris UMP tanpa CTA (ctaUmp=0 di staging+produksi) dan CTA piutang=1; N2 label jatuh tempo hanya dari orders.due_date (jatuhTempo=1); guard overpay PEMBAYARAN_MELEBIHI_TOTAL + kanal KANAL_PEMBAYARAN_TIDAK_VALID; HAZARD DRAFT diterima (0013 tidak menolak) dicatat BACKLOG — tanpa assert palsu" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag g8c-production-v1 -> ad42920 (SHA ter-deploy, nol migrasi) dibuat SEBELUM docs T11; provenance CI 48006515079, bundle BaIUwJFI, Worker af062d05-…, rollback f6f30d9e-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol + check:mojibake hijau; temuan metodik: PGRST108 (!inner di select), strict-mode 'Ubah' vs 'Ubah Kategori', data-nilai vs data-angka, settle async (expect.poll); referensi _post_payment dikoreksi ke 0013 (0011 usang di HARD-RULES); nol flake CI" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "docs/kode", "blokir": false, "detail": "HARD-RULES §1 menunjuk _post_payment 0011:303 (usang); sumber aktual 0013_m4_cod_only_completion.sql — koreksi referensi di T11; API-CONTRACTS sudah benar" },
+    { "id": "F2", "jenis": "test/postgrest", "blokir": false, "detail": "PGRST108: accounts!inner(kode) di select tidak valid → accounts(kode) + filter klien; embedded filter hanya menyaring embedded" },
+    { "id": "F3", "jenis": "test/playwright", "blokir": false, "detail": "strict-mode name substring ('Ubah' cocok 'Ubah Kategori') → exact:true (#83); angka UI setelah ganti chip belum settle → expect.poll" },
+    { "id": "F4", "jenis": "hazard/db", "blokir": false, "detail": "_post_payment 0013 tidak menolak order DRAFT untuk record_payment (probe DITERIMA-HAZARD); guard = migrasi cycle terpisah (BACKLOG), bukan G8c" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "8 Des 2026",
+  "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

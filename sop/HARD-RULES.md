@@ -6,9 +6,10 @@
 
 ## 1. Core posting tunggal: `_post_payment` satu-satunya
 
-- Semua posting pembayaran masuk HANYA lewat `public._post_payment(order, jenis,
-  jumlah, kanal, bukti, biaya_gateway)` — `create or replace` terakhir di
-  `packages/supabase/migrations/0011_m4_journal_integration.sql:303`.
+- **Semua posting pembayaran masuk HANYA lewat `public._post_payment(order, jenis,
+  jumlah, kanal, bukti, biaya_gateway)` — `create or replace` **TERAKHIR**
+  `packages/supabase/migrations/0013_m4_cod_only_completion.sql:1` (COD-only
+  completion; `0011:303` = versi historis — jangan dikutip sebagai sumber aktual).
 - RPC publik (`record_payment`, `record_cod_payment`, dst.) memanggil helper itu;
   dilarang menyalin logika posting, jurnal, atau kalkulasi sisa bayar ke RPC baru.
 - RPC baru di masa depan: panggil `_post_payment`, jangan tulis ulang INSERT
