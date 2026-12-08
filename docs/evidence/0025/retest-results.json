@@ -34,6 +34,16 @@
       "nama": "T5 smoke spec RED dulu",
       "lulus": true,
       "detail": "spec: guard `catatan-textarea` dilepas (seksi sah), assert catatan+counter+keterangan REST+label riwayat; probe DRAFT kini diharap DITOLAK (guard 0025). RED exit=1: getByLabel('Catatan Pembelian / Keterangan') timeout di bundle G8c (log red-smoke.txt)"
+    },
+    {
+      "nama": "T6 CI staging",
+      "lulus": true,
+      "detail": "CI 48031448955 4/4 (db-migrate-staging apply 0025 + deploy): log CI pgTAP **Files=25, Tests=738** + Vitest **409 passed** (400+9); bundle staging index-pAKsqopv.js"
+    },
+    {
+      "nama": "T7 smoke staging + regresi",
+      "lulus": true,
+      "detail": "g8-smoke PASS 13,7 dtk CEK0–CEK10: catatan+counter tampil (bocor=0), keterangan 'Beli cabai rawit 5kg' tersimpan di T9 (REST), chips/P&L/piutang/Catat Lunas tetap, **draftProbe=DITOLAK (guard 0025)**; regresi beranda 3,5 + m8-t10 13,1 (sekuenrial)"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",
