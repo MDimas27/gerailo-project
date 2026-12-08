@@ -220,7 +220,7 @@ export function useArusKas(businessId: string | null | undefined) {
   });
 }
 
-/** Baris Riwayat Kas Terbaru (G8b) — read-only journal_lines kas/bank (1-1010/1-1020). */
+/** Baris Riwayat Kas Terbaru (G8b/G8c) — read-only journal_lines kas/bank (1-1010/1-1020). */
 export type RiwayatKasRow = {
   id: string;
   tanggal: string;
@@ -230,6 +230,15 @@ export type RiwayatKasRow = {
   kejadian: string;
   orderNomor: string | null;
   reversiDariId: string | null;
+};
+
+export type KasRentang = { mulai: string; selesai: string };
+
+export type KasRentangRingkas = {
+  masuk: bigint;
+  keluar: bigint;
+  nMasuk: number;
+  nKeluar: number;
 };
 
 type RawRiwayatKas = {
@@ -246,14 +255,71 @@ type RawRiwayatKas = {
 };
 
 /**
- * 5 transaksi kas/bank terbaru (read-only). Filter `accounts!inner` + `in`
- * menyaring baris kas/bank di server; fallback filter klien menjaga bila
- * embedded filter tidak diterapkan PostgREST.
+ * G8c — kartu Uang Masuk/Keluar: Σ `journal_lines` kas/bank dalam RENTANG WIB
+ * EKSAK (dihitung klien; bukan `v_arus_kas` yang berbasis tanggal UTC —
+ * jebakan #92/#94). Formula yang SAMA dideklarasikan di smoke (CEK7).
  */
-export function useRiwayatKas(businessId: string | null | undefined) {
+export function useKasRentangWib(
+  businessId: string | null | undefined,
+  rentang: KasRentang,
+) {
   return useQuery({
-    queryKey: ["riwayat-kas", businessId],
-    enabled: Boolean(businessId),
+    queryKey: ["kas-rentang", businessId, rentang.mulai, rentang.selesai],
+    enabled: Boolean(businessId && rentang.mulai && rentang.selesai),
+    queryFn: async (): Promise<KasRentangRingkas> => {
+      if (!businessId) {
+        return { masuk: 0n, keluar: 0n, nMasuk: 0, nKeluar: 0 };
+      }
+
+      const { data, error } = await supabase
+        .from("journal_lines")
+        .select("debit,kredit,accounts!inner(kode)")
+        .eq("business_id", businessId)
+        .in("accounts.kode", ["1-1010", "1-1020"])
+        .gte("tanggal", rentang.mulai)
+        .lt("tanggal", rentang.selesai);
+
+      if (error) {
+        throw error;
+      }
+
+      let masuk = 0n;
+      let keluar = 0n;
+      let nMasuk = 0;
+      let nKeluar = 0;
+      for (const row of (data ?? []) as unknown as RawRiwayatKas[]) {
+        const kode = row.accounts?.kode ?? "";
+        if (kode !== "1-1010" && kode !== "1-1020") {
+          continue;
+        }
+        const debit = parseRupiah(row.debit ?? "0");
+        const kredit = parseRupiah(row.kredit ?? "0");
+        if (debit > kredit) {
+          masuk += debit - kredit;
+          nMasuk += 1;
+        } else if (kredit > debit) {
+          keluar += kredit - debit;
+          nKeluar += 1;
+        }
+      }
+
+      return { masuk, keluar, nMasuk, nKeluar };
+    },
+  });
+}
+
+/**
+ * 5 transaksi kas/bank terbaru DALAM RENTANG WIB (G8c — ikut chips periode).
+ * Filter `accounts!inner` + `in` menyaring baris kas/bank di server; fallback
+ * filter klien menjaga bila embedded filter tidak diterapkan PostgREST.
+ */
+export function useRiwayatKas(
+  businessId: string | null | undefined,
+  rentang: KasRentang,
+) {
+  return useQuery({
+    queryKey: ["riwayat-kas", businessId, rentang.mulai, rentang.selesai],
+    enabled: Boolean(businessId && rentang.mulai && rentang.selesai),
     queryFn: async (): Promise<RiwayatKasRow[]> => {
       if (!businessId) {
         return [];
@@ -266,6 +332,8 @@ export function useRiwayatKas(businessId: string | null | undefined) {
         )
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])
+        .gte("tanggal", rentang.mulai)
+        .lt("tanggal", rentang.selesai)
         .order("tanggal", { ascending: false })
         .limit(20);
 
@@ -298,57 +366,6 @@ export function useRiwayatKas(businessId: string | null | undefined) {
 }
 
 /** Jumlah transaksi kas/bank bulan berjalan (sub-label kartu Inflow/Outflow). */
-export function useHitungKasBulan(
-  businessId: string | null | undefined,
-  bulan: string,
-) {
-  return useQuery({
-    queryKey: ["hitung-kas-bulan", businessId, bulan],
-    enabled: Boolean(businessId && bulan),
-    queryFn: async (): Promise<{ masuk: number; keluar: number }> => {
-      if (!businessId || !bulan) {
-        return { masuk: 0, keluar: 0 };
-      }
-
-      const [tahun, bulanAngka] = bulan.split("-").map(Number);
-      const awal = `${bulan}-01`;
-      const berikut = new Date(Date.UTC(tahun ?? 2026, bulanAngka ?? 1, 1))
-        .toISOString()
-        .slice(0, 10);
-
-      const { data, error } = await supabase
-        .from("journal_lines")
-        .select("debit,kredit,accounts!inner(kode)")
-        .eq("business_id", businessId)
-        .in("accounts.kode", ["1-1010", "1-1020"])
-        .gte("tanggal", awal)
-        .lt("tanggal", berikut);
-
-      if (error) {
-        throw error;
-      }
-
-      let masuk = 0;
-      let keluar = 0;
-      for (const row of (data ?? []) as unknown as RawRiwayatKas[]) {
-        const kode = row.accounts?.kode ?? "";
-        if (kode !== "1-1010" && kode !== "1-1020") {
-          continue;
-        }
-        const debit = parseRupiah(row.debit ?? "0");
-        const kredit = parseRupiah(row.kredit ?? "0");
-        if (debit > kredit) {
-          masuk += 1;
-        } else if (kredit > debit) {
-          keluar += 1;
-        }
-      }
-
-      return { masuk, keluar };
-    },
-  });
-}
-
 export function usePiutangUmp(businessId: string | null | undefined) {
   return useQuery({
     queryKey: ["piutang-ump", businessId],

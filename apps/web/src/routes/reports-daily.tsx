@@ -15,13 +15,12 @@ import {
 } from "@gerailo/shared";
 
 import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
-import { tanggalWib } from "@/lib/beranda";
+import { rentangChipsWib, tanggalWib, type JenisRentangChips } from "@/lib/beranda";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
 import {
   bulanBerjalan,
-  useArusKas,
-  useHitungKasBulan,
+  useKasRentangWib,
   useRekapHarian,
   useRiwayatKas,
 } from "@/hooks/use-reports";
@@ -29,10 +28,13 @@ import {
 export function ReportsDailyPage() {
   const { business, isPending: businessPending } = usePrimaryBusiness();
   const rekap = useRekapHarian(business?.id);
-  const arus = useArusKas(business?.id);
-  const riwayat = useRiwayatKas(business?.id);
   const [bulan, setBulan] = useState(bulanBerjalan());
-  const hitungKas = useHitungKasBulan(business?.id, bulan);
+  const [periode, setPeriode] = useState<JenisRentangChips>("BULAN_INI");
+  const [tanggalPilih, setTanggalPilih] = useState<string>(tanggalWib(new Date()));
+  const rentang = rentangChipsWib(periode, new Date(), tanggalPilih);
+  const rentangIso = { mulai: rentang.mulai.toISOString(), selesai: rentang.selesai.toISOString() };
+  const kas = useKasRentangWib(business?.id, rentangIso);
+  const riwayat = useRiwayatKas(business?.id, rentangIso);
   const [modalBuka, setModalBuka] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
   const [filterRiwayat, setFilterRiwayat] = useState<"SEMUA" | "MASUK" | "KELUAR">(
@@ -50,11 +52,8 @@ export function ReportsDailyPage() {
   const baris = (rekap.data ?? []).filter((row) =>
     row.tanggal.startsWith(`${bulan}-`),
   );
-  const arusBulan = (arus.data ?? []).filter((row) =>
-    row.tanggal.startsWith(`${bulan}-`),
-  );
-  const totalMasuk = arusBulan.reduce((total, row) => total + row.masuk, 0n);
-  const totalKeluar = arusBulan.reduce((total, row) => total + row.keluar, 0n);
+  const totalMasuk = kas.data?.masuk ?? 0n;
+  const totalKeluar = kas.data?.keluar ?? 0n;
   const riwayatTampil = (riwayat.data ?? []).filter((row) => {
     if (filterRiwayat === "SEMUA") {
       return true;
@@ -116,6 +115,41 @@ export function ReportsDailyPage() {
         </p>
       ) : null}
 
+      <div className="mb-2 flex flex-wrap gap-1.5" role="group" aria-label="Periode keuangan">
+        {(
+          [
+            ["BULAN_INI", `Bulan Ini (${new Intl.DateTimeFormat("id-ID", { month: "short" }).format(new Date())})`],
+            ["7_HARI", "7 Hari Terakhir"],
+            ["HARI_INI", "Hari Ini"],
+            ["PILIH_TANGGAL", "Pilih Tanggal"],
+          ] as const
+        ).map(([nilai, label]) => (
+          <button
+            aria-pressed={periode === nilai}
+            className={
+              periode === nilai
+                ? "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white"
+                : "rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted hover:bg-background"
+            }
+            data-chip-periode={nilai}
+            key={nilai}
+            onClick={() => setPeriode(nilai)}
+            type="button"
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {periode === "PILIH_TANGGAL" ? (
+        <input
+          aria-label="Pilih tanggal periode"
+          className="mb-2 min-h-11 rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          onChange={(event) => setTanggalPilih(event.target.value)}
+          type="date"
+          value={tanggalPilih}
+        />
+      ) : null}
+
       <div className="mb-3 grid grid-cols-2 gap-2">
         <div
           className="rounded-card border border-border bg-surface p-3"
@@ -131,7 +165,10 @@ export function ReportsDailyPage() {
             {formatRupiah(totalMasuk)}
           </p>
           <p className="text-[11px] text-muted">
-            {hitungKas.data?.masuk ?? 0} transaksi masuk
+            <span data-nilai-count={(kas.data?.nMasuk ?? 0).toString()}>
+              {kas.data?.nMasuk ?? 0}
+            </span>{" "}
+            transaksi masuk
           </p>
         </div>
         <div
@@ -148,7 +185,10 @@ export function ReportsDailyPage() {
             {formatRupiah(totalKeluar)}
           </p>
           <p className="text-[11px] text-muted">
-            {hitungKas.data?.keluar ?? 0} transaksi keluar
+            <span data-nilai-count={(kas.data?.nKeluar ?? 0).toString()}>
+              {kas.data?.nKeluar ?? 0}
+            </span>{" "}
+            transaksi keluar
           </p>
         </div>
       </div>

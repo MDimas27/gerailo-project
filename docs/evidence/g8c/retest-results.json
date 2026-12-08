@@ -29,6 +29,11 @@
       "nama": "T3 Vitest RED → hijau (rentangChipsWib)",
       "lulus": true,
       "detail": "RED 7 test gagal '(0, rentangChipsWib) is not a function' → implementasi BULAN_INI/7_HARI/HARI_INI/PILIH_TANGGAL (WIB eksak, Date.UTC −7 jam) → 23/23 hijau (16 lama + 7 baru), termasuk lintas tahun & 20:00Z=03:00 WIB; log red-vitest.txt + green-vitest.txt"
+    },
+    {
+      "nama": "T4 chips + refactor basis kartu/riwayat",
+      "lulus": true,
+      "detail": "chips 4 state (data-chip-periode, Pilih Tanggal = input date native); useKasRentangWib (journal_lines WIB eksak: masuk/keluar/count) menggantikan Σ v_arus_kas untuk kartu; useRiwayatKas ikut rentang; useHitungKasBulan dihapus; v_arus_kas tidak disentuh (cashflow tetap); typecheck 0, lint 0 error"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
