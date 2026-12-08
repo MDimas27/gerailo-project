@@ -1,0 +1,26 @@
+{
+  "stamp": "084200",
+  "shotDir": "docs/evidence/0025/",
+  "device": "lokal Supabase (reset + supabase test db) + CI (nanti)",
+  "bundle": "-",
+  "ciRun": "-",
+  "results": [
+    {
+      "nama": "T0 prep-visual",
+      "lulus": true,
+      "detail": "paritas 3 layar UNCHANGED (keluar 486938/222aae5f/1116-2faa69f1; keuangan 241070/c4ff77e1/2068-480866a1; masuk arsip 230399/f6f855fa) + render 390/desktop + analisis FORM keterangan (posisi/gaya code.html:101-112)"
+    },
+    {
+      "nama": "T1 pgTAP RED dulu",
+      "lulus": true,
+      "detail": "plan(30); RED not ok #1-2 (kolom/CHECK), #3 (post_journal 7-arg), #4 (6-arg belum drop) + ERROR 42883 — log red-pgtap.txt; hazard DRAFT dikonversi assertion #25/#26 (bukti G8c CEK10)"
+    },
+    {
+      "nama": "T2 migrasi + regresi pgTAP penuh",
+      "lulus": true,
+      "detail": "migrasi 0025 applied (kolom+CHECK ≤200; post_journal 7-arg drop 6-arg; catat_pengeluaran 5-arg drop 4-arg; _post_payment guard DRAFT); 2 test existing menunjuk signature lama diperbarui (0010 #7, 0024 #1/grant) — HIJAU penuh Files=25, Tests=738 (708 lama + 30 baru); gen types (p_keterangan/keterangan) + API-CONTRACTS + DATA-MODEL + SSoT v2.3-r2 commit sama"
+    }
+  ],
+  "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",
+  "tanpa_pii": true
+}

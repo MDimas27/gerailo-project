@@ -42,8 +42,8 @@ select has_column('public', 'journal_lines', 'tanggal', 'journal_lines punya tan
 select has_function(
   'public',
   'post_journal',
-  array['uuid', 'text', 'timestamptz', 'uuid', 'uuid', 'jsonb'],
-  'post_journal internal tersedia'
+  array['uuid', 'text', 'timestamptz', 'uuid', 'uuid', 'jsonb', 'text'],
+  'post_journal internal tersedia (7-arg p_keterangan — 0025)'
 );
 
 set local role postgres;

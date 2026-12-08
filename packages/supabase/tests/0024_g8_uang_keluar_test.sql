@@ -39,8 +39,8 @@ reset role;
 -- ============ #1–#4: fungsi ada + search_path ter-pin ============
 select has_function(
   'public', 'catat_pengeluaran',
-  array['text', 'bigint', 'text', 'timestamp with time zone'],
-  'catat_pengeluaran ada (K1: tanpa p_catatan)'
+  array['text', 'bigint', 'text', 'timestamp with time zone', 'text'],
+  'catat_pengeluaran ada (K1: tanpa p_catatan; 0025 + p_keterangan)'
 );
 select has_function(
   'public', 'reversi_pengeluaran', array['uuid'],
@@ -48,7 +48,7 @@ select has_function(
 );
 select is(
   (select pg_get_functiondef(
-     'public.catat_pengeluaran(text,bigint,text,timestamptz)'::regprocedure)
+     'public.catat_pengeluaran(text,bigint,text,timestamptz,text)'::regprocedure)
      like '%SET search_path TO ''public''%'),
   true, 'search_path catat_pengeluaran ter-pin'
 );
@@ -62,21 +62,21 @@ select is(
 select is(
   has_function_privilege(
     'anon',
-    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone)',
+    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone,text)',
     'EXECUTE'),
   false, 'anon TIDAK punya EXECUTE catat_pengeluaran'
 );
 select is(
   has_function_privilege(
     'service_role',
-    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone)',
+    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone,text)',
     'EXECUTE'),
   false, 'service_role TIDAK punya EXECUTE catat_pengeluaran'
 );
 select is(
   has_function_privilege(
     'authenticated',
-    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone)',
+    'public.catat_pengeluaran(text,bigint,text,timestamp with time zone,text)',
     'EXECUTE'),
   true, 'authenticated punya EXECUTE catat_pengeluaran'
 );

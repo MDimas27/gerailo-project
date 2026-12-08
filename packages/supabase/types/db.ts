@@ -153,14 +153,14 @@ isOneToOne: false
                   ]
                 },"journal_entries": {
                   Row: {
-                    "business_id": string,"created_at": string,"id": string,"kejadian": string,"order_id": string | null,"reversi_dari_id": string | null,"tanggal": string
+                    "business_id": string,"created_at": string,"id": string,"kejadian": string,"keterangan": string | null,"order_id": string | null,"reversi_dari_id": string | null,"tanggal": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"id"?: string,"kejadian": string,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
+                    "business_id": string,"created_at"?: string,"id"?: string,"kejadian": string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"id"?: string,"kejadian"?: string,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"kejadian"?: string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
                   }
                   Relationships: [
                     {
@@ -759,7 +759,7 @@ isOneToOne: false
 { Args: { "p_order_id": string }; Returns: undefined
                            },
 "catat_pengeluaran":
-{ Args: { "p_beban_kode": string,"p_jumlah": number,"p_sumber": string,"p_tanggal": string }; Returns: string
+{ Args: { "p_beban_kode": string,"p_jumlah": number,"p_keterangan"?: string,"p_sumber": string,"p_tanggal": string }; Returns: string
                            },
 "claim_ai_quota":
 { Args: { "p_model": string,"p_skor": number,"p_teks_asli"?: string,"p_tokens": number }; Returns: string
@@ -821,7 +821,7 @@ isOneToOne: false
 { Args: { "p_telepon": string }; Returns: string
                            },
 "post_journal":
-{ Args: { "p_business_id": string,"p_kejadian": string,"p_lines": Json,"p_order_id": string,"p_reversi_dari_id": string,"p_tanggal": string }; Returns: string
+{ Args: { "p_business_id": string,"p_kejadian": string,"p_keterangan"?: string,"p_lines": Json,"p_order_id": string,"p_reversi_dari_id": string,"p_tanggal": string }; Returns: string
                            },
 "receive_order":
 { Args: { "p_order_id": string }; Returns: undefined

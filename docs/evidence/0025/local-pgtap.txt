@@ -1,0 +1,56 @@
+Connecting to local database...
+psql:/myproject/gerailo-project/packages/supabase/tests/0001_create_business_test.sql:5: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0001_create_business_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql .. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql ........... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql ..... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql ..... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql ................... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql:7: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql ................. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql ............... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql ................ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql ............... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql:11: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql .......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql ................ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql ........ ok
+All tests successful.
+Files=25, Tests=738,  7 wallclock secs ( 0.35 usr  0.10 sys +  0.64 cusr  0.43 csys =  1.52 CPU)
+Result: PASS
+A new version of Supabase CLI is available: v3.5.0 (currently installed v2.120.0)
+We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli

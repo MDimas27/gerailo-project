@@ -28,7 +28,7 @@
 | order_leads | Pesanan masuk dari katalog publik (M9 Fase 2) | id, business_id, slug, items jsonb, nama, telepon, alamat?, catatan?, status (BARU/DIKONVERSI/DITOLAK); insert HANYA via RPC by slug; TIDAK pernah otomatis jadi orders |
 | stock_movements | Pergerakan stok | id, business_id, product_id, jenis (MASUK/KELUAR/PENYESUAIAN), qty, harga_beli BIGINT?, alasan, order_id? → orders (NOT VALID); UNIQUE order_id+product_id untuk KELUAR; MASUK pengembalian dari `gagal_kirim` boleh berdampingan dengan KELUAR |
 | accounts | COA per usaha | id, business_id, kode, nama, tipe (seed 19 akun) |
-| journal_entries | Header jurnal (immutable) | id, business_id, kejadian (T1..T12 + T0 hanya konsep), tanggal, order_id?, expense_id?, reversi_dari_id? → journal_entries |
+| journal_entries | Header jurnal (immutable) | id, business_id, kejadian (T1..T12 + T0 hanya konsep), tanggal, order_id?, expense_id?, reversi_dari_id?, keterangan? (text ≤200, 0025) → journal_entries |
 | journal_lines | Baris debit-kredit (immutable) | id, entry_id → journal_entries, business_id, account_id, tanggal, debit BIGINT, kredit BIGINT |
 | expenses | Beban operasional manual | id, business_id, akun beban, jumlah BIGINT, tanggal |
 | ai_usage_logs | Log ekstraksi Smart Paste | id, business_id, sumber (PARSER/AI), skor, token, model?, simpan_teks (consent), teks_asli (NULL tanpa consent), dikoreksi, created_at |
