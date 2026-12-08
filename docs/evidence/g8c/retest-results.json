@@ -39,6 +39,26 @@
       "nama": "T5 P&L + Piutang/Catat Lunas (N1/N2)",
       "lulus": true,
       "detail": "kartu P&L data-kartu=pnl (pendapatan/hpp/laba_kotor/beban/laba_bersih, label bulan dinamis, 'mengacu SAK EMKM'); seksi piutang/ump saldo live (tidak ikut chips) + item nomor/status/sisa; N1 CTA hanya piutang>0; CTA → record_payment PELUNASAN MANUAL + konfirmasi inline + galat guard eksplisit; N2 label jatuh tempo dari orders.due_date (useDueDateOrders); tanpa Tagih via WA; typecheck 0, lint 0 error"
+    },
+    {
+      "nama": "T6 Ubah Kategori (pure UI)",
+      "lulus": true,
+      "detail": "modal default ringkas (1 chip aktif) + link Ubah Kategori → daftar 7 chip → pilih → tutup; tanpa mutation; typecheck 0, lint 0 error, mojibake OK"
+    },
+    {
+      "nama": "T7 CI staging",
+      "lulus": true,
+      "detail": "CI 48004077499 + 48004854161 + 48005686074 4/4 sukses; log CI pgTAP Files=24, Tests=708 tetap + Vitest 400 passed (393+7); bundle staging akhir index-PzZMVymB.js (1.139,06 kB)"
+    },
+    {
+      "nama": "T8 smoke staging g8c",
+      "lulus": true,
+      "detail": "PASS 24,2 dtk CEK0–CEK10: chips bulan 1167000/540000 = rest (count 22/16), hari 307000/175000, 7hari, tgl5 Des 35000/35000; P&L = v_pnl_bulan eksak (860000/453334/35000/406666/371666) sak=2 mematuhi=0; riwayat 5 label jujur; piutang/UMP 280000/42000 = rest, CTA piutang 1 / UMP 0, jatuh tempo 1; Catat Lunas T4 2 baris 50000 seimbang + piutang 0 + status DIKIRIM (0013); guard overpay/kanal benar, DRAFT=DITERIMA-HAZARD (backlog)"
+    },
+    {
+      "nama": "T8 regresi staging",
+      "lulus": true,
+      "detail": "beranda-smoke PASS 7,0 dtk + m8-t10 PASS 16,5 dtk (sekuenrial --workers=1)"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",

@@ -504,6 +504,28 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   )) as { data: { order_id: string; nomor: string; status: string; piutang: string; uang_muka: string }[] };
   const totalPiutang = viutang.data.reduce((n, r) => n + Number(r.piutang), 0);
   const totalUmp = viutang.data.reduce((n, r) => n + Number(r.uang_muka), 0);
+  await expect
+    .poll(
+      async () =>
+        Number(
+          (await page
+            .locator("[data-kartu='piutang'] [data-nilai='piutang']")
+            .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
+        ),
+      { timeout: 15_000 },
+    )
+    .toBe(totalPiutang);
+  await expect
+    .poll(
+      async () =>
+        Number(
+          (await page
+            .locator("[data-kartu='piutang'] [data-nilai='ump']")
+            .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
+        ),
+      { timeout: 15_000 },
+    )
+    .toBe(totalUmp);
   const angkaPiutang = Number(
     (await page
       .locator("[data-kartu='piutang'] [data-nilai='piutang']")
@@ -631,7 +653,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
         .filter({ hasText: nomorUmp })
         .getByRole("button", { name: "Catat Lunas", exact: true })
         .count()),
-    `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK" : "DITERIMA-HAZARD"} (guard DRAFT tidak ada di 0011 → BACKLOG)`,
+    `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK" : "DITERIMA-HAZARD"} (guard DRAFT tidak ada di _post_payment 0013 → BACKLOG)`,
   );
 
   writeFileSync(
