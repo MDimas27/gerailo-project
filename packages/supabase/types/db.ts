@@ -758,6 +758,9 @@ isOneToOne: false
 "cancel_order":
 { Args: { "p_order_id": string }; Returns: undefined
                            },
+"catat_pengeluaran":
+{ Args: { "p_beban_kode": string,"p_jumlah": number,"p_sumber": string,"p_tanggal": string }; Returns: string
+                           },
 "claim_ai_quota":
 { Args: { "p_model": string,"p_skor": number,"p_teks_asli"?: string,"p_tokens": number }; Returns: string
                            },
@@ -831,6 +834,9 @@ isOneToOne: false
                            },
 "resolve_payment_report":
 { Args: { "p_report_id": string,"p_status": string }; Returns: undefined
+                           },
+"reversi_pengeluaran":
+{ Args: { "p_entry_id": string }; Returns: string
                            },
 "rotate_share_token":
 { Args: { "p_order_id": string }; Returns: string

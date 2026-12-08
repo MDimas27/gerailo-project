@@ -64,6 +64,13 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 | `convert_order_lead(p_lead_id)` | Dedup/buat customer + order DRAFT + items — satu transaksi, tanpa jurnal; lead → DIKONVERSI | inbox lead Fase 2 |
 | `post_journal(p_business_id, p_kejadian, p_tanggal, p_order_id, p_reversi_dari_id, p_lines)` | **INTERNAL** — REVOKE dari anon/authenticated; dipanggil RPC lain; assertion debit=kredit + constraint trigger DEFERRED + jurnal immutable | mesin jurnal |
 
+### Pengeluaran — G8 (migrasi 0024; ACC founder 8 Des 2026, amendemen freeze)
+
+| RPC | Menjamin | Menggantikan |
+|---|---|---|
+| `catat_pengeluaran(p_beban_kode, p_jumlah, p_sumber, p_tanggal)` | SECURITY DEFINER pin `search_path`; business **selalu** dari `auth.uid()` (IDOR by construction); whitelist beban `6-6010..6-6050` (`BEBAN_TIDAK_VALID` 22023 — C1 mapping 1:1 tanpa akun/enum baru) + sumber `KAS`→1-1010 / `BANK`→1-1020 (`SUMBER_TIDAK_VALID`), jumlah > 0 (`JUMLAH_TIDAK_VALID`); posting HANYA via `post_journal` lines eksplisit **T9** (debit BEBAN, kredit Kas/Bank); grant `authenticated`, REVOKE public/anon/service_role. **Tanpa** catatan/bukti foto/saldo (kolom/bucket baru = backlog) | catat uang keluar G8 |
+| `reversi_pengeluaran(p_entry_id)` | Koreksi jurnal immutable: guard owner + `kejadian='T9'` + **belum pernah direversi** (`SUDAH_DIREVERSI` 22023 — `post_journal` TIDAK mencegah reversi ganda); mirror debit↔kredit via `post_journal` + `p_reversi_dari_id`; grant/revoke sama | koreksi salah catat G8 |
+
 Catatan Gate #3: T8 tetap template manual internal `_journal_event('T8')` — UI jurnal
 manual kelak mem-prefill qty/harga dari `stock_movements` MASUK terakhir dan wajib
 menampilkan risiko divergensi ledger-vs-stok; `record_stock_move` tidak memposting T8
