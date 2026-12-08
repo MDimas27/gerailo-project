@@ -68,5 +68,17 @@
     "smoke": "produksi/ — pengaturan 7/7 PASS 15,6 dtk; m8-t10 PASS 22,2 dtk; katalog 22 CEK PASS 14,1 dtk (fixture produksi TEST-UI-mxcohejx; nama/kontak via env SMOKE_NAMA_TOKO/SMOKE_KONTAK — dua-lingkungan)",
     "verify_manual": "founder-manual <=24 jam (checklist docs/evidence/ui-stitch-4/verify-manual-founder.md)"
   },
+  "produksi_v2_fix_wa": {
+    "tag": "ui-stitch-4-production-v2",
+    "commit": "f9c426c",
+    "ci": "47962288540",
+    "bundle": "index-CIUeD_kP.js",
+    "workerVersionId": "30909055-8cc1-40bd-a38c-53db4b13441c",
+    "rollback": "6e7246c5-da51-4ffc-a284-37106f7f2313",
+    "migrasi": "up to date (nol DB)",
+    "temuan_founder": "device 8 Des: wa.me dari kontak 08... salah interpretasi (+81) — helper katalog memakai digit apa adanya",
+    "fix": "tautanWaKatalog normalisasi 0->62, 8->62, 62 tetap; RED 2 assertion gagal -> hijau + 3 guard baru (Vitest 372->375); katalog CTA ikut benar (helper shared)",
+    "smoke": "staging pengaturan 7/7 17,7 dtk + katalog 22 CEK 21,4 + S1-S20 12,1 (CI 47961597001); produksi pengaturan 7/7 14,9 dtk + katalog 22 CEK 15,1 dtk (produksi-v2/)"
+  },
   "tanpa_pii": true
 }

@@ -202,6 +202,14 @@ presisi di `docs/evidence/ui-stitch-4/retest-results.json` (T1b/T1c).
   staging berbeda dari produksi; assertion tidak lagi hardcode nilai staging.
 - Open item: verify manual HP founder ≤24 jam (checklist `verify-manual-founder.md`).
 
+**Produksi v2 — fix device (8 Des)**: founder menemukan `wa.me/0812…` salah
+interpretasi (+81) → `tautanWaKatalog` normalisasi `0/8→62` (kontrak
+internasional; katalog CTA ikut benar — helper shared); RED-first 3 guard
+(Vitest **372→375**); tag `ui-stitch-4-production-v2` → `f9c426c`, CI
+`47962288540`, bundle `index-CIUeD_kP.js`, Worker `30909055-…`, rollback
+`6e7246c5-…`; smoke staging pengaturan 7/7 17,7 + katalog 21,4 + S1–S20 12,1;
+produksi pengaturan 7/7 14,9 + katalog 15,1; LESSONS #108.
+
 ## 10. Review (/ecc-review, 8 Des 2026) — verdict: **MERGE**
 
 Bukti: `docs/evidence/ui-stitch-4/review.json` (CEK1–CEK10, 10 pass, 4 temuan
