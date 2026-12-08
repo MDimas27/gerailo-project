@@ -1,0 +1,31 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:98:1 › G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas
+  1) tests\g8-smoke.spec.ts:98:1 › G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas 
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for getByRole('button', { name: 'Catat Keluar' })
+
+
+      119 |
+      120 |   // CEK1 — modal bottom-sheet + 7 chip + 4 quick + 2 sumber + tanggal native + absensi 6 pola.
+    > 121 |   await page.getByRole("button", { name: "Catat Keluar" }).click();
+          |                                                            ^
+      122 |   const dialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+      123 |   await expect(dialog).toBeVisible({ timeout: 15_000 });
+      124 |   const chipKategori = await dialog.locator("[data-chip-kategori]").count();
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:121:60
+
+    Error Context: test-results\tests-g8-smoke-G8b-modal-c-1452a-nflow-outflow-→-riwayat-kas\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8b-modal-c-1452a-nflow-outflow-→-riwayat-kas\error-context.md
+
+
+  Slow test file: tests\g8-smoke.spec.ts (10.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\g8-smoke.spec.ts:98:1 › G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas 

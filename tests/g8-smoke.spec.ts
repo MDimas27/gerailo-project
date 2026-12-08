@@ -1,9 +1,12 @@
-// Smoke G8 — Catat Uang Keluar (/reports/daily → panel).
-// CEK0 bundle · CEK1 form (5 kategori, Kas/Bank, label) · CEK2 catat via UI →
-// jurnal T9 REST seimbang · CEK3 negatif RPC (jumlah 0, beban asing) · CEK4
-// reversi + double-reversi via REST · CEK5 tanggal lampau = 12:00 WIB (C3, ::date
-// tetap) · CEK6 viewport HP. Fixture: bisnis TEST (state.json) — jurnal uji
-// PERMANEN sebagai bukti (immutable; pola #99).
+// Smoke G8b — Keuangan ala Stitch (/reports/daily).
+// CEK0 bundle · CEK1 modal bottom-sheet (7 chip kategori, 4 quick chip, 2
+// sumber dana, tanggal native "Ubah", simpan) + guard absensi 6 pola DROPPED ·
+// CEK2 catat via UI (chip 🛵 Ongkir → 6-6010) → jurnal T9 REST seimbang ·
+// CEK3 negatif RPC (jumlah 0, beban asing) · CEK4 reversi + double-reversi
+// (C2/N1) · CEK5 tanggal lampau = 05:00 UTC → ::date tetap (C3) · CEK6 viewport
+// HP · CEK7 kartu Inflow/Outflow = Σ v_arus_kas bulan berjalan · CEK8 Riwayat
+// Kas Terbaru (label jujur N1: Pesanan/Pengeluaran/Beban/Reversi pengeluaran).
+// Fixture: bisnis TEST (state.json) — jurnal uji PERMANEN (immutable; pola #99).
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -12,7 +15,7 @@ const cdpURL = process.env.CDP_URL ?? "http://127.0.0.1:9223";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
 const anonKey = process.env.SMOKE_ANON_KEY ?? "";
 const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
-const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8";
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8b";
 
 test.setTimeout(600_000);
 
@@ -56,6 +59,17 @@ async function ambilJwt(): Promise<string> {
   });
 }
 
+// Guard absensi 6 pola DROPPED (ACC 8 Des) — RED proof = arsip kutipan
+// code.html di docs/evidence/g8b/klasifikasi-elemen.md §C (pola #103).
+const POLA_TERLARANG: [string, RegExp][] = [
+  ["saldo-kartu-sumber", /Saldo\s*:\s*Rp/i],
+  ["hero-total-saldo", /Total Saldo Operasional Tercatat/i],
+  ["catat-masuk", /Catat Masuk/i],
+  ["bukti-struk", /Bukti Struk/i],
+  ["catatan-textarea", /Catatan Pembelian|Beli cabai rawit/i],
+  ["kalimat-dampak", /memotong Kas|Dampak Saldo/i],
+];
+
 test.beforeAll(async () => {
   if (process.env.SMOKE_DESKTOP) {
     browser = await chromium.launch();
@@ -81,7 +95,7 @@ test.beforeAll(async () => {
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
-test("G8: catat uang keluar → jurnal T9 → reversi + tanggal C3", async () => {
+test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas", async () => {
   await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   // #40/#96: SW lama — unregister + clear cache dulu.
   await page.evaluate(async () => {
@@ -103,28 +117,38 @@ test("G8: catat uang keluar → jurnal T9 → reversi + tanggal C3", async () =>
     .toBe(`/assets/${bundleHarap}`);
   catat("CEK0 bundle", true, bundleHarap);
 
-  // CEK1 — form panel + 5 kategori + 2 sumber.
-  await page.getByRole("button", { name: "Catat Uang Keluar" }).click();
-  await expect(page.getByLabel("Nominal Pengeluaran")).toBeVisible({ timeout: 15_000 });
-  const opsiKategori = await page.getByLabel("Kategori").locator("option").count();
-  const opsiSumber = await page.getByLabel("Sumber Dana").locator("option").count();
-  const labelTanggal = await page.getByLabel("Tanggal").isVisible();
-  const tombolSimpan = await page
+  // CEK1 — modal bottom-sheet + 7 chip + 4 quick + 2 sumber + tanggal native + absensi 6 pola.
+  await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
+  const dialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(dialog).toBeVisible({ timeout: 15_000 });
+  const chipKategori = await dialog.locator("[data-chip-kategori]").count();
+  const chipQuick = await dialog.locator("[data-chip-quick]").count();
+  const kartuSumber = await dialog.locator("[data-sumber]").count();
+  await dialog.getByRole("button", { name: "Ubah" }).click();
+  const inputTanggal = await dialog.getByLabel("Tanggal").isVisible();
+  const tombolSimpan = await dialog
     .getByRole("button", { name: "Simpan Pengeluaran" })
     .isVisible();
+  const bocor: string[] = [];
+  for (const [nama, pola] of POLA_TERLARANG) {
+    if ((await page.getByText(pola).count()) > 0) {
+      bocor.push(nama);
+    }
+  }
   catat(
-    "CEK1 form panel",
-    opsiKategori === 5 && opsiSumber === 2 && labelTanggal && tombolSimpan,
-    `kategori=${opsiKategori} sumber=${opsiSumber} tanggal=${labelTanggal} simpan=${tombolSimpan}`,
+    "CEK1 modal + 7 chip + absensi 6 pola",
+    chipKategori === 7 && chipQuick === 4 && kartuSumber === 2 && inputTanggal &&
+      tombolSimpan && bocor.length === 0,
+    `chips=${chipKategori} quick=${chipQuick} sumber=${kartuSumber} tanggal=${inputTanggal} simpan=${tombolSimpan} bocor=${bocor.join(",") || "0"}`,
   );
 
-  // CEK2 — catat 25.000 Operasional (6-6040) Kas via UI → jurnal T9 seimbang.
+  // CEK2 — catat 25.000 Ongkir (chip → 6-6010) Kas via modal → jurnal T9 seimbang.
   const hariIni = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  await page.getByLabel("Nominal Pengeluaran").fill("25000");
-  await page.getByLabel("Kategori").selectOption("6-6040");
-  await page.getByLabel("Sumber Dana").selectOption("KAS");
-  await page.getByLabel("Tanggal").fill(hariIni);
-  await page.getByRole("button", { name: "Simpan Pengeluaran" }).click();
+  await dialog.getByLabel("Nominal Pengeluaran").fill("25000");
+  await dialog.locator("[data-chip-kategori='6-6010']").click();
+  await dialog.locator("[data-sumber='KAS']").click();
+  await dialog.getByLabel("Tanggal").fill(hariIni);
+  await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click();
   await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
     timeout: 20_000,
   });
@@ -149,9 +173,9 @@ test("G8: catat uang keluar → jurnal T9 → reversi + tanggal C3", async () =>
   const kodeBeban = baris.data.find((r) => Number(r.debit) > 0)?.accounts.kode;
   const kodeKas = baris.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
   catat(
-    "CEK2 catat via UI → jurnal T9",
+    "CEK2 catat via modal → jurnal T9",
     baris.data.length === 2 && debit === 25000 && kredit === 25000 &&
-      kodeBeban === "6-6040" && kodeKas === "1-1010",
+      kodeBeban === "6-6010" && kodeKas === "1-1010",
     `entry=${entryId.slice(0, 8)} baris=${baris.data.length} debit=${debit} kredit=${kredit} beban=${kodeBeban} kas=${kodeKas}`,
   );
 
@@ -215,13 +239,52 @@ test("G8: catat uang keluar → jurnal T9 → reversi + tanggal C3", async () =>
     `${lampau} tersimpan ${tanggalTersimpan} (akun ${kodeBank})`,
   );
 
-  // CEK6 — viewport HP: panel tetap bisa dibuka.
+  // CEK6 — viewport HP: modal tetap bisa dibuka & form terbaca.
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByRole("button", { name: "Catat Uang Keluar" }).click();
-  const hpForm = await page.getByLabel("Nominal Pengeluaran").isVisible();
-  await page.screenshot({ path: `${EVIDENCE}/g8-panel-hp.png`, fullPage: true });
-  catat("CEK6 viewport HP", hpForm, `panel terbuka=${hpForm}`);
+  await page.getByRole("button", { name: "Catat Keluar" }).click({ timeout: 15_000 });
+  const hpDialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(hpDialog).toBeVisible({ timeout: 15_000 });
+  const hpForm = await hpDialog.getByLabel("Nominal Pengeluaran").isVisible();
+  await page.screenshot({ path: `${EVIDENCE}/g8b-modal-hp.png`, fullPage: true });
+  catat("CEK6 viewport HP", hpForm, `modal terbuka=${hpForm}`);
+
+  // CEK7 — kartu Inflow/Outflow = Σ v_arus_kas bulan berjalan (read-only).
+  const bulanWib = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 7);
+  const arus = (await rest(
+    "GET",
+    `v_arus_kas?select=masuk,keluar&tanggal=gte.${bulanWib}-01&tanggal=lte.${bulanWib}-31`,
+    jwt,
+  )) as { status: number; data: { masuk: string; keluar: string }[] };
+  const totalMasuk = arus.data.reduce((n, r) => n + Number(r.masuk), 0);
+  const totalKeluar = arus.data.reduce((n, r) => n + Number(r.keluar), 0);
+  const kartuMasuk = Number(
+    (await page.locator("[data-kartu='inflow'] [data-nilai]").getAttribute("data-nilai")) ?? "-1",
+  );
+  const kartuKeluar = Number(
+    (await page.locator("[data-kartu='outflow'] [data-nilai]").getAttribute("data-nilai")) ?? "-1",
+  );
+  catat(
+    "CEK7 inflow/outflow = v_arus_kas",
+    kartuMasuk === totalMasuk && kartuKeluar === totalKeluar,
+    `ui=${kartuMasuk}/${kartuKeluar} rest=${totalMasuk}/${totalKeluar} (bulan ${bulanWib})`,
+  );
+
+  // CEK8 — Riwayat Kas Terbaru: item ada, label jujur (N1), 3 chip filter.
+  const item = page.locator("[data-riwayat-item]");
+  await expect(item.first()).toBeVisible({ timeout: 15_000 });
+  const jumlahItem = await item.count();
+  const labelJujur: boolean[] = [];
+  for (let i = 0; i < jumlahItem; i += 1) {
+    const label = (await item.nth(i).locator("[data-label]").innerText()).trim();
+    labelJujur.push(/^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran)/.test(label));
+  }
+  const filterChips = await page.locator("[data-filter-riwayat]").count();
+  catat(
+    "CEK8 riwayat kas (N1)",
+    jumlahItem >= 1 && labelJujur.every(Boolean) && filterChips === 3,
+    `items=${jumlahItem} labelJujur=${labelJujur.join(",")} filter=${filterChips}`,
+  );
 
   writeFileSync(
     `${EVIDENCE}/smoke-results.json`,

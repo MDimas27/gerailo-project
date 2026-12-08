@@ -19,6 +19,11 @@
       "nama": "T1 BEFORE capture",
       "lulus": true,
       "detail": "8 PNG desktop+HP (beranda/produk/pengaturan/keuangan) di before/ — baseline bundle staging SEBELUM T4/T5"
+    },
+    {
+      "nama": "T2 smoke RED dulu",
+      "lulus": true,
+      "detail": "tests/g8-smoke.spec.ts ditulis ulang (modal+7 chip+absensi 6 pola+CEK7/8); run RED exit=1 gagal di CEK1 getByRole('button',{name:'Catat Keluar'}) — CTA/modal belum ada; log docs/evidence/g8b/red-smoke.txt (tanpa BOM); bundle staging index-ChQl3RKK.js"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
