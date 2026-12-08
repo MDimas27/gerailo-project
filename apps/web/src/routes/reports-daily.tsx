@@ -439,14 +439,14 @@ function ModalCatatKeluar({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 sm:items-center sm:p-4"
+      className="fixed inset-0 z-[60] flex items-end justify-center bg-black/40 sm:items-center sm:p-4"
       onClick={onTutup}
       role="presentation"
     >
       <div
         aria-label="Catat Uang Keluar"
         aria-modal="true"
-        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] border border-border bg-surface p-5 shadow-xl sm:max-w-lg sm:rounded-card"
+        className="max-h-[92vh] w-full overflow-y-auto rounded-t-[28px] border border-border bg-surface p-5 pb-8 shadow-xl sm:max-w-lg sm:rounded-card"
         onClick={(event) => event.stopPropagation()}
         role="dialog"
       >
