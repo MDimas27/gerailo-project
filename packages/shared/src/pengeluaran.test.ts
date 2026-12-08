@@ -4,8 +4,11 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  CHIP_KATEGORI_PENGELUARAN,
+  CHIP_QUICK,
   KATEGORI_PENGELUARAN,
   SUMBER_PENGELUARAN,
+  labelRiwayatKas,
   pengeluaranFormSchema,
   tanggalPengeluaranIso,
 } from "./pengeluaran.js";
@@ -65,6 +68,86 @@ describe("pengeluaranFormSchema", () => {
     expect(pengeluaranFormSchema.safeParse({ ...valid, tanggal: "08/12/2026" }).success).toBe(
       false,
     );
+  });
+});
+
+describe("CHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))", () => {
+  it("7 chip; setiap akun ∈ whitelist 5 akun; kelima akun terwakili (COA 0001:179–183)", () => {
+    expect(CHIP_KATEGORI_PENGELUARAN).toHaveLength(7);
+    const whitelist = new Set(KATEGORI_PENGELUARAN.map((k) => k.kode));
+    for (const chip of CHIP_KATEGORI_PENGELUARAN) {
+      expect(whitelist.has(chip.akun)).toBe(true);
+    }
+    const dipakai = [...new Set(CHIP_KATEGORI_PENGELUARAN.map((c) => c.akun))].sort();
+    expect(dipakai).toEqual(["6-6010", "6-6020", "6-6030", "6-6040", "6-6050"]);
+  });
+
+  it("mapping desain: Ongkir→6-6010, Bahan Baku & Kemasan→6-6020, Promosi→6-6030, Listrik & Lain-lain→6-6040, Platform/Fee→6-6050", () => {
+    const akun = Object.fromEntries(
+      CHIP_KATEGORI_PENGELUARAN.map((c) => [c.chip, c.akun]),
+    );
+    expect(akun).toMatchObject({
+      "Bahan Baku": "6-6020",
+      "Kemasan & Kardus": "6-6020",
+      "Ongkir & Kurir": "6-6010",
+      "Listrik & Gas": "6-6040",
+      "Lain-lain": "6-6040",
+      "Promosi/Iklan": "6-6030",
+      "Platform/Fee": "6-6050",
+    });
+  });
+
+  it("setiap chip punya label + emoji (mikrocopy desain)", () => {
+    for (const chip of CHIP_KATEGORI_PENGELUARAN) {
+      expect(chip.chip.length).toBeGreaterThan(0);
+      expect(chip.emoji.length).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("CHIP_QUICK (quick chips modal +Rp50/100/250/500rb)", () => {
+  it("4 nilai bigint sesuai desain — tanpa Number()", () => {
+    expect(CHIP_QUICK).toHaveLength(4);
+    expect(CHIP_QUICK).toEqual([50000n, 100000n, 250000n, 500000n]);
+    const hasil = 25000n + CHIP_QUICK[1]!;
+    expect(typeof hasil).toBe("bigint");
+    expect(hasil).toBe(125000n);
+  });
+});
+
+describe("labelRiwayatKas (N1 — label jujur, tanpa karangan)", () => {
+  it("entri hasil reversi → 'Reversi pengeluaran' (bukan Pengeluaran / kode T9)", () => {
+    expect(
+      labelRiwayatKas({
+        arah: "masuk",
+        akunNama: "Kas Tunai",
+        kejadian: "T9",
+        reversiDariId: "0f0f0f0f-0000-0000-0000-000000000000",
+      }),
+    ).toBe("Reversi pengeluaran");
+  });
+
+  it("entri ber-order → 'Pesanan <orders.nomor>'", () => {
+    expect(
+      labelRiwayatKas({
+        arah: "masuk",
+        akunNama: "Kas Tunai",
+        kejadian: "T1",
+        orderNomor: "ORD-20261208-001",
+      }),
+    ).toBe("Pesanan ORD-20261208-001");
+  });
+
+  it("pengeluaran polos (T9 tanpa order/reversi) → 'Pengeluaran'", () => {
+    expect(
+      labelRiwayatKas({ arah: "keluar", akunNama: "Kas Tunai", kejadian: "T9" }),
+    ).toBe("Pengeluaran");
+  });
+
+  it("entri kas non-T9 tanpa order → 'Jurnal kas' (fallback netral)", () => {
+    expect(
+      labelRiwayatKas({ arah: "keluar", akunNama: "Kas Tunai", kejadian: "T11" }),
+    ).toBe("Jurnal kas");
   });
 });
 

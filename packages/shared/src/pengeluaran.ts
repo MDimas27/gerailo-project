@@ -22,6 +22,59 @@ export const SUMBER_PENGELUARAN = [
 export type KodeKategoriPengeluaran = (typeof KATEGORI_PENGELUARAN)[number]["kode"];
 export type KodeSumberPengeluaran = (typeof SUMBER_PENGELUARAN)[number]["kode"];
 
+/**
+ * 7 chip kategori desain Stitch (G8b, ACC 8 Des — keputusan (c)): 5 chip desain
+ * + Promosi/Iklan + Platform/Fee. Mapping banyak-ke-satu ke 5 akun BEBAN
+ * existing (tanpa akun/enum baru); form tetap mengirim `beban_kode` (kode akun)
+ * sehingga kontrak RPC `catat_pengeluaran` 0024 utuh.
+ */
+export const CHIP_KATEGORI_PENGELUARAN = [
+  { chip: "Bahan Baku", emoji: "🌶️", akun: "6-6020" },
+  { chip: "Kemasan & Kardus", emoji: "📦", akun: "6-6020" },
+  { chip: "Ongkir & Kurir", emoji: "🛵", akun: "6-6010" },
+  { chip: "Listrik & Gas", emoji: "⚡", akun: "6-6040" },
+  { chip: "Lain-lain", emoji: "🛠️", akun: "6-6040" },
+  { chip: "Promosi/Iklan", emoji: "📣", akun: "6-6030" },
+  { chip: "Platform/Fee", emoji: "🧾", akun: "6-6050" },
+] as const;
+
+export type ChipKategoriPengeluaran = (typeof CHIP_KATEGORI_PENGELUARAN)[number];
+
+/**
+ * Quick chips modal "+Rp50/100/250/500rb" (desain). Nilai bigint — penambahan
+ * ke nominal adalah aritmetika BIGINT murni (tanpa `Number()`); parse/format
+ * tetap HANYA via `money.ts`.
+ */
+export const CHIP_QUICK = [50_000n, 100_000n, 250_000n, 500_000n] as const;
+
+/** Baris kas/bank untuk "Riwayat Kas Terbaru" (read-only; jurnal immutable). */
+export type BarisRiwayatKas = {
+  arah: "masuk" | "keluar";
+  akunNama: string;
+  kejadian: string;
+  orderNomor?: string | null;
+  reversiDariId?: string | null;
+};
+
+/**
+ * Label riwayat kas — HANYA dari data nyata (N1, ACC GATE PLAN 8 Des):
+ * entri reversi → "Reversi pengeluaran"; ber-order → "Pesanan <nomor>";
+ * pengeluaran T9 polos → "Pengeluaran"; fallback netral non-T9 → "Jurnal kas".
+ * Tanpa teks karangan (mis. nama pelanggan / "Lunas QRIS" yang tak bersumber).
+ */
+export function labelRiwayatKas(baris: BarisRiwayatKas): string {
+  if (baris.reversiDariId) {
+    return "Reversi pengeluaran";
+  }
+  if (baris.orderNomor) {
+    return `Pesanan ${baris.orderNomor}`;
+  }
+  if (baris.kejadian === "T9") {
+    return "Pengeluaran";
+  }
+  return "Jurnal kas";
+}
+
 const KODE_KATEGORI = KATEGORI_PENGELUARAN.map((k) => k.kode) as [
   KodeKategoriPengeluaran,
   ...KodeKategoriPengeluaran[],

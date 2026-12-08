@@ -24,6 +24,11 @@
       "nama": "T2 smoke RED dulu",
       "lulus": true,
       "detail": "tests/g8-smoke.spec.ts ditulis ulang (modal+7 chip+absensi 6 pola+CEK7/8); run RED exit=1 gagal di CEK1 getByRole('button',{name:'Catat Keluar'}) — CTA/modal belum ada; log docs/evidence/g8b/red-smoke.txt (tanpa BOM); bundle staging index-ChQl3RKK.js"
+    },
+    {
+      "nama": "T3 Vitest RED → hijau (3 helper)",
+      "lulus": true,
+      "detail": "RED exit=1 8 test gagal (CHIP_KATEGORI_PENGELUARAN not iterable) → implementasi 7 chip→5 akun + CHIP_QUICK bigint + labelRiwayatKas N1 (reversi/order/T9/fallback) → 18/18 hijau (10 lama + 8 baru); log red-vitest.txt + green-vitest.txt"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",

@@ -1,0 +1,134 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mKATEGORI_PENGELUARAN[2m > [22mmapping 1:1 ke 5 akun BEBAN existing (C1) tanpa akun baru[32m 6[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mSUMBER_PENGELUARAN[2m > [22mKAS -> 1-1010 dan BANK -> 1-1020 (COA kas/bank)[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenerima input valid[32m 7[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak jumlah 0 atau negatif (BIGINT > 0)[32m 3[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak kategori di luar 5 akun[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak sumber dana di luar KAS/BANK[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mpengeluaranFormSchema[2m > [22mmenolak format tanggal selain YYYY-MM-DD[32m 1[2mms[22m[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22m7 chip; setiap akun ∈ whitelist 5 akun; kelima akun terwakili (COA 0001:179–183)[32m 23[2mms[22m[39m
+[31m   → Target cannot be null or undefined.[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22mmapping desain: Ongkir→6-6010, Bahan Baku & Kemasan→6-6020, Promosi→6-6030, Listrik & Lain-lain→6-6040, Platform/Fee→6-6050[32m 2[2mms[22m[39m
+[31m   → Cannot read properties of undefined (reading 'map')[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22msetiap chip punya label + emoji (mikrocopy desain)[32m 1[2mms[22m[39m
+[31m   → CHIP_KATEGORI_PENGELUARAN is not iterable[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_QUICK (quick chips modal +Rp50/100/250/500rb)[2m > [22m4 nilai bigint sesuai desain — tanpa Number()[32m 1[2mms[22m[39m
+[31m   → Target cannot be null or undefined.[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri hasil reversi → 'Reversi pengeluaran' (bukan Pengeluaran / kode T9)[32m 1[2mms[22m[39m
+[31m   → (0 , labelRiwayatKas) is not a function[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri ber-order → 'Pesanan <orders.nomor>'[32m 1[2mms[22m[39m
+[31m   → (0 , labelRiwayatKas) is not a function[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mpengeluaran polos (T9 tanpa order/reversi) → 'Pengeluaran'[32m 1[2mms[22m[39m
+[31m   → (0 , labelRiwayatKas) is not a function[39m
+ [31m×[39m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri kas non-T9 tanpa order → 'Jurnal kas' (fallback netral)[32m 4[2mms[22m[39m
+[31m   → (0 , labelRiwayatKas) is not a function[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mhari ini (WIB) -> now() apa adanya[32m 3[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mtanggal lampau -> 12:00 WIB (05:00 UTC) agar ::date tetap tanggal terpilih[32m 0[2mms[22m[39m
+ [32m✓[39m packages/shared/src/pengeluaran.test.ts[2m > [22mtanggalPengeluaranIso (C3: UTC vs rekap harian)[2m > [22mperbandingan hari memakai WIB (bukan UTC)[32m 1[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 8 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22m7 chip; setiap akun ∈ whitelist 5 akun; kelima akun terwakili (COA 0001:179–183)
+[31m[1mAssertionError[22m: Target cannot be null or undefined.[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m76:39[22m[39m
+    [90m 74| [39mdescribe("CHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, …
+    [90m 75| [39m  it("7 chip; setiap akun ∈ whitelist 5 akun; kelima akun terwakili (C…
+    [90m 76| [39m    [34mexpect[39m([33mCHIP_KATEGORI_PENGELUARAN[39m)[33m.[39m[34mtoHaveLength[39m([34m7[39m)[33m;[39m
+    [90m   | [39m                                      [31m^[39m
+    [90m 77| [39m    [35mconst[39m whitelist [33m=[39m [35mnew[39m [33mSet[39m([33mKATEGORI_PENGELUARAN[39m[33m.[39m[34mmap[39m((k) [33m=>[39m k[33m.[39mkode))[33m;[39m
+    [90m 78| [39m    [35mfor[39m ([35mconst[39m chip [35mof[39m [33mCHIP_KATEGORI_PENGELUARAN[39m) {
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22mmapping desain: Ongkir→6-6010, Bahan Baku & Kemasan→6-6020, Promosi→6-6030, Listrik & Lain-lain→6-6040, Platform/Fee→6-6050
+[31m[1mTypeError[22m: Cannot read properties of undefined (reading 'map')[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m87:33[22m[39m
+    [90m 85| [39m  it("mapping desain: Ongkir→6-6010, Bahan Baku & Kemasan→6-6020, Prom…
+    [90m 86| [39m    [35mconst[39m akun [33m=[39m [33mObject[39m[33m.[39m[34mfromEntries[39m(
+    [90m 87| [39m      [33mCHIP_KATEGORI_PENGELUARAN[39m[33m.[39m[34mmap[39m((c) [33m=>[39m [c[33m.[39mchip[33m,[39m c[33m.[39makun])[33m,[39m
+    [90m   | [39m                                [31m^[39m
+    [90m 88| [39m    )[33m;[39m
+    [90m 89| [39m    [34mexpect[39m(akun)[33m.[39m[34mtoMatchObject[39m({
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_KATEGORI_PENGELUARAN (7 chip desain → 5 akun existing, keputusan (c))[2m > [22msetiap chip punya label + emoji (mikrocopy desain)
+[31m[1mTypeError[22m: CHIP_KATEGORI_PENGELUARAN is not iterable[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m101:24[22m[39m
+    [90m 99| [39m
+    [90m100| [39m  [34mit[39m([32m"setiap chip punya label + emoji (mikrocopy desain)"[39m[33m,[39m () [33m=>[39m {
+    [90m101| [39m    [35mfor[39m ([35mconst[39m chip [35mof[39m [33mCHIP_KATEGORI_PENGELUARAN[39m) {
+    [90m   | [39m                       [31m^[39m
+    [90m102| [39m      [34mexpect[39m(chip[33m.[39mchip[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+    [90m103| [39m      [34mexpect[39m(chip[33m.[39memoji[33m.[39mlength)[33m.[39m[34mtoBeGreaterThan[39m([34m0[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mCHIP_QUICK (quick chips modal +Rp50/100/250/500rb)[2m > [22m4 nilai bigint sesuai desain — tanpa Number()
+[31m[1mAssertionError[22m: Target cannot be null or undefined.[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m110:24[22m[39m
+    [90m108| [39m[34mdescribe[39m([32m"CHIP_QUICK (quick chips modal +Rp50/100/250/500rb)"[39m[33m,[39m () [33m=>[39m {
+    [90m109| [39m  [34mit[39m([32m"4 nilai bigint sesuai desain — tanpa Number()"[39m[33m,[39m () [33m=>[39m {
+    [90m110| [39m    [34mexpect[39m([33mCHIP_QUICK[39m)[33m.[39m[34mtoHaveLength[39m([34m4[39m)[33m;[39m
+    [90m   | [39m                       [31m^[39m
+    [90m111| [39m    [34mexpect[39m([33mCHIP_QUICK[39m)[33m.[39m[34mtoEqual[39m([[34m50000n[39m[33m,[39m [34m100000n[39m[33m,[39m [34m250000n[39m[33m,[39m [34m500000n[39m])[33m;[39m
+    [90m112| [39m    [35mconst[39m hasil [33m=[39m [34m25000n[39m [33m+[39m [33mCHIP_QUICK[39m[[34m1[39m][33m![39m[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri hasil reversi → 'Reversi pengeluaran' (bukan Pengeluaran / kode T9)
+[31m[1mTypeError[22m: (0 , labelRiwayatKas) is not a function[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m121:7[22m[39m
+    [90m119| [39m  it("entri hasil reversi → 'Reversi pengeluaran' (bukan Pengeluaran /…
+    [90m120| [39m    [34mexpect[39m(
+    [90m121| [39m      [34mlabelRiwayatKas[39m({
+    [90m   | [39m      [31m^[39m
+    [90m122| [39m        arah[33m:[39m [32m"masuk"[39m[33m,[39m
+    [90m123| [39m        akunNama[33m:[39m [32m"Kas Tunai"[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri ber-order → 'Pesanan <orders.nomor>'
+[31m[1mTypeError[22m: (0 , labelRiwayatKas) is not a function[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m132:7[22m[39m
+    [90m130| [39m  [34mit[39m([32m"entri ber-order → 'Pesanan <orders.nomor>'"[39m[33m,[39m () [33m=>[39m {
+    [90m131| [39m    [34mexpect[39m(
+    [90m132| [39m      [34mlabelRiwayatKas[39m({
+    [90m   | [39m      [31m^[39m
+    [90m133| [39m        arah[33m:[39m [32m"masuk"[39m[33m,[39m
+    [90m134| [39m        akunNama[33m:[39m [32m"Kas Tunai"[39m[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mpengeluaran polos (T9 tanpa order/reversi) → 'Pengeluaran'
+[31m[1mTypeError[22m: (0 , labelRiwayatKas) is not a function[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m143:7[22m[39m
+    [90m141| [39m  it("pengeluaran polos (T9 tanpa order/reversi) → 'Pengeluaran'", () …
+    [90m142| [39m    [34mexpect[39m(
+    [90m143| [39m      labelRiwayatKas({ arah: "keluar", akunNama: "Kas Tunai", kejadia…
+    [90m   | [39m      [31m^[39m
+    [90m144| [39m    )[33m.[39m[34mtoBe[39m([32m"Pengeluaran"[39m)[33m;[39m
+    [90m145| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/pengeluaran.test.ts[2m > [22mlabelRiwayatKas (N1 — label jujur, tanpa karangan)[2m > [22mentri kas non-T9 tanpa order → 'Jurnal kas' (fallback netral)
+[31m[1mTypeError[22m: (0 , labelRiwayatKas) is not a function[39m
+[36m [2m❯[22m packages/shared/src/pengeluaran.test.ts:[2m149:7[22m[39m
+    [90m147| [39m  it("entri kas non-T9 tanpa order → 'Jurnal kas' (fallback netral)", …
+    [90m148| [39m    [34mexpect[39m(
+    [90m149| [39m      labelRiwayatKas({ arah: "keluar", akunNama: "Kas Tunai", kejadia…
+    [90m   | [39m      [31m^[39m
+    [90m150| [39m    )[33m.[39m[34mtoBe[39m([32m"Jurnal kas"[39m)[33m;[39m
+    [90m151| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m8 failed[39m[22m[2m | [22m[1m[32m10 passed[39m[22m[90m (18)[39m
+[2m   Start at [22m 11:29:33
+[2m   Duration [22m 2.24s[2m (transform 175ms, setup 0ms, collect 507ms, tests 61ms, environment 1ms, prepare 577ms)[22m
+
