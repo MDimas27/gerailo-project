@@ -9,6 +9,16 @@
       "nama": "T0 re-paritas remote Stitch vs aset lokal",
       "lulus": true,
       "detail": "kedua layar UNCHANGED (keuangan_sederhana 2068/480866a1; catat_uang_keluar 1116/2faa69f1) — detail + metode di re-paritas.json; tanpa refresh in-place"
+    },
+    {
+      "nama": "T1 klasifikasi elemen desain",
+      "lulus": true,
+      "detail": "24 elemen diklasifikasi (13 modal + 13 halaman): BUILDABLE 11, DROPPED 6 (saldo x3, catatan, bukti struk, Catat Masuk, kalimat dampak), EXISTING 4, DI LUAR SCOPE/G8c 4 — tabel di klasifikasi-elemen.md"
+    },
+    {
+      "nama": "T1 BEFORE capture",
+      "lulus": true,
+      "detail": "8 PNG desktop+HP (beranda/produk/pengaturan/keuangan) di before/ — baseline bundle staging SEBELUM T4/T5"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
