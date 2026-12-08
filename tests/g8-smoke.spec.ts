@@ -124,7 +124,7 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
   const chipKategori = await dialog.locator("[data-chip-kategori]").count();
   const chipQuick = await dialog.locator("[data-chip-quick]").count();
   const kartuSumber = await dialog.locator("[data-sumber]").count();
-  await dialog.getByRole("button", { name: "Ubah" }).click();
+  await dialog.getByRole("button", { name: "Ubah" }).click({ timeout: 15_000 });
   const inputTanggal = await dialog.getByLabel("Tanggal").isVisible();
   const tombolSimpan = await dialog
     .getByRole("button", { name: "Simpan Pengeluaran" })
@@ -144,11 +144,11 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
 
   // CEK2 — catat 25.000 Ongkir (chip → 6-6010) Kas via modal → jurnal T9 seimbang.
   const hariIni = new Date(Date.now() + 7 * 60 * 60 * 1000).toISOString().slice(0, 10);
-  await dialog.getByLabel("Nominal Pengeluaran").fill("25000");
-  await dialog.locator("[data-chip-kategori='6-6010']").click();
-  await dialog.locator("[data-sumber='KAS']").click();
-  await dialog.getByLabel("Tanggal").fill(hariIni);
-  await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click();
+  await dialog.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
+  await dialog.locator("[data-chip-kategori='6-6010']").click({ timeout: 15_000 });
+  await dialog.locator("[data-sumber='KAS']").click({ timeout: 15_000 });
+  await dialog.getByLabel("Tanggal").fill(hariIni, { timeout: 15_000 });
+  await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click({ timeout: 15_000 });
   await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
     timeout: 20_000,
   });
@@ -259,10 +259,14 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
   const totalMasuk = arus.data.reduce((n, r) => n + Number(r.masuk), 0);
   const totalKeluar = arus.data.reduce((n, r) => n + Number(r.keluar), 0);
   const kartuMasuk = Number(
-    (await page.locator("[data-kartu='inflow'] [data-nilai]").getAttribute("data-nilai")) ?? "-1",
+    (await page
+      .locator("[data-kartu='inflow'] [data-nilai]")
+      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
   );
   const kartuKeluar = Number(
-    (await page.locator("[data-kartu='outflow'] [data-nilai]").getAttribute("data-nilai")) ?? "-1",
+    (await page
+      .locator("[data-kartu='outflow'] [data-nilai]")
+      .getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
   );
   catat(
     "CEK7 inflow/outflow = v_arus_kas",
@@ -276,7 +280,9 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
   const jumlahItem = await item.count();
   const labelJujur: boolean[] = [];
   for (let i = 0; i < jumlahItem; i += 1) {
-    const label = (await item.nth(i).locator("[data-label]").innerText()).trim();
+    const label = (
+      await item.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
+    ).trim();
     labelJujur.push(
       /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label),
     );

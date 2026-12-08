@@ -1,0 +1,55 @@
+{
+  "stamp": "0500",
+  "shotDir": "docs/evidence/g8b/staging/g8/",
+  "bundle": "index-DWoCj0F3.js",
+  "env": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-DWoCj0F3.js"
+    },
+    {
+      "nama": "CEK1 modal + 7 chip + absensi 6 pola",
+      "lulus": true,
+      "detail": "chips=7 quick=4 sumber=2 tanggal=true simpan=true bocor=0"
+    },
+    {
+      "nama": "CEK2 catat via modal → jurnal T9",
+      "lulus": true,
+      "detail": "entry=f9c9c875 baris=2 debit=25000 kredit=25000 beban=6-6010 kas=1-1010"
+    },
+    {
+      "nama": "CEK3 negatif RPC",
+      "lulus": true,
+      "detail": "nol=JUMLAH_TIDAK_VALID asing=BEBAN_TIDAK_VALID"
+    },
+    {
+      "nama": "CEK4 reversi + double",
+      "lulus": true,
+      "detail": "reversi=200 rev2=400 SUDAH_DIREVERSI"
+    },
+    {
+      "nama": "CEK5 tanggal lampau C3",
+      "lulus": true,
+      "detail": "2026-12-05 tersimpan 2026-12-05 (akun 6-6040)"
+    },
+    {
+      "nama": "CEK6 viewport HP",
+      "lulus": true,
+      "detail": "modal terbuka=true"
+    },
+    {
+      "nama": "CEK7 inflow/outflow = v_arus_kas",
+      "lulus": true,
+      "detail": "ui=910000/390000 rest=910000/390000 (bulan 2026-12)"
+    },
+    {
+      "nama": "CEK8 riwayat kas (N1)",
+      "lulus": true,
+      "detail": "items=5 labelJujur=true,true,true,true,true filter=3"
+    }
+  ],
+  "catatan": "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99",
+  "tanpa_pii": true
+}

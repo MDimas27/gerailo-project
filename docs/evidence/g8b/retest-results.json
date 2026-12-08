@@ -44,6 +44,21 @@
       "nama": "T6 CI staging",
       "lulus": true,
       "detail": "CI 47988254078 4/4 sukses (quality+db-tests+db-migrate-staging+deploy-staging); log CI: pgTAP Files=24, Tests=708 (tetap — nol DB) + Vitest 393 passed; bundle staging index-CNYU37S9.js (1.130,68 kB)"
+    },
+    {
+      "nama": "T7 smoke staging g8b",
+      "lulus": true,
+      "detail": "PASS 12,6 dtk (bundle DWoCj0F3) CEK0–CEK8: modal 7 chip+4 quick+2 sumber+absensi 0 bocor; jurnal T9 2 baris 25.000 (6-6010/1-1010); negatif RPC; reversi+double 400 SUDAH_DIREVERSI; tanggal lampau ::date; HP modal; inflow/outflow UI=REST 910.000/390.000; riwayat 5 item label jujur + 3 filter"
+    },
+    {
+      "nama": "T7 temuan + fix z-index modal",
+      "lulus": true,
+      "detail": "smoke staging menemukan bottom-nav AppShell fixed z-50 menutupi tombol Simpan (modal z-50 seri) → overlay z-[60] + pb-8; commit ce15af4; CI 47990427898 hijau; run ulang PASS 12,6 dtk"
+    },
+    {
+      "nama": "T7 regresi staging",
+      "lulus": true,
+      "detail": "beranda-smoke PASS 6,6 dtk + m8-t10 PASS 16,8 dtk (sekuenrial --workers=1)"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
