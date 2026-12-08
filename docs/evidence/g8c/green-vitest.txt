@@ -1,0 +1,32 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT1 tanggalWib: 17:30Z = 00:30 WIB hari berikutnya (hariIniWib ikut)[32m 50[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT2 tanggalWib: 16:59Z = 23:59 WIB hari yang sama[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT15 rentangHariWib: 00:00 WIB = 17:00Z hari sebelumnya[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI: 1 Des 00:00 WIB → 1 Jan 00:00 WIB (UTC −7 jam)[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mHARI_INI: [00:00 WIB, 24:00 WIB) — sama dengan rentangHariWib[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI: mulai −6 hari WIB (2 Des 00:00 WIB) → selesai besok 00:00 WIB[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI lintas bulan: 2 Des → mulai 26 Nov 00:00 WIB[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI lintas tahun: 2 Jan 2027 → mulai 31 Des 2026 17:00Z[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mPILIH_TANGGAL: harian tanggal terpilih (WIB), bukan hari ini[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m20:00Z = 03:00 WIB besok → HARI_INI memakai tanggal WIB (9 Des)[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT3 pesanan masuk memakai hari WIB, bukan UTC[32m 3[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT4 pesanan masuk mengabaikan BATAL[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT5 tunggu bayar menjumlah sisa order aktif[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT6 tunggu bayar mengabaikan SELESAI dan BATAL[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT7 tunggu bayar: order lunas bersisa nol[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT8 perlu kirim: sudah_dibayar == total masuk[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT9 perlu kirim: lebih bayar (sudah_dibayar > total) tetap masuk[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT10 perlu kirim: SIAP_DIKIRIM / DRAFT belum lunas tidak masuk[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT11 perlu ditangani: prioritas, satu kartu per order, maks 3 tampil[32m 3[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT16 empty state[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT12 aktivitas terkini: gabung order + pembayaran, 5 terbaru[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — pendapatan hari ini dari jurnal (kanonik)[2m > [22mT13 jumlah neto hanya akun pendapatan 4-4010/4-4020[32m 0[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — pendapatan hari ini dari jurnal (kanonik)[2m > [22mT14 koreksi = reversi di hari yang sama → neto[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m1 passed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[32m23 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 13:32:16
+[2m   Duration [22m 1.75s[2m (transform 151ms, setup 0ms, collect 260ms, tests 78ms, environment 0ms, prepare 498ms)[22m
+

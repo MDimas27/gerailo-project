@@ -1,0 +1,126 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT1 tanggalWib: 17:30Z = 00:30 WIB hari berikutnya (hariIniWib ikut)[33m 455[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT2 tanggalWib: 16:59Z = 23:59 WIB hari yang sama[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — batas hari WIB[2m > [22mT15 rentangHariWib: 00:00 WIB = 17:00Z hari sebelumnya[32m 1[2mms[22m[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI: 1 Des 00:00 WIB → 1 Jan 00:00 WIB (UTC −7 jam)[32m 21[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mHARI_INI: [00:00 WIB, 24:00 WIB) — sama dengan rentangHariWib[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI: mulai −6 hari WIB (2 Des 00:00 WIB) → selesai besok 00:00 WIB[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI lintas bulan: 2 Des → mulai 26 Nov 00:00 WIB[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI lintas tahun: 2 Jan 2027 → mulai 31 Des 2026 17:00Z[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mPILIH_TANGGAL: harian tanggal terpilih (WIB), bukan hari ini[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [31m×[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m20:00Z = 03:00 WIB besok → HARI_INI memakai tanggal WIB (9 Des)[32m 1[2mms[22m[39m
+[31m   → (0 , rentangChipsWib) is not a function[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT3 pesanan masuk memakai hari WIB, bukan UTC[32m 3[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT4 pesanan masuk mengabaikan BATAL[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT5 tunggu bayar menjumlah sisa order aktif[32m 2[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT6 tunggu bayar mengabaikan SELESAI dan BATAL[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT7 tunggu bayar: order lunas bersisa nol[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT8 perlu kirim: sudah_dibayar == total masuk[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT9 perlu kirim: lebih bayar (sudah_dibayar > total) tetap masuk[32m 2[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT10 perlu kirim: SIAP_DIKIRIM / DRAFT belum lunas tidak masuk[32m 2[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT11 perlu ditangani: prioritas, satu kartu per order, maks 3 tampil[32m 4[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT16 empty state[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — bucket pesanan[2m > [22mT12 aktivitas terkini: gabung order + pembayaran, 5 terbaru[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — pendapatan hari ini dari jurnal (kanonik)[2m > [22mT13 jumlah neto hanya akun pendapatan 4-4010/4-4020[32m 0[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — pendapatan hari ini dari jurnal (kanonik)[2m > [22mT14 koreksi = reversi di hari yang sama → neto[32m 0[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 7 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI: 1 Des 00:00 WIB → 1 Jan 00:00 WIB (UTC −7 jam)
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m49:32[22m[39m
+    [90m 47| [39m
+    [90m 48| [39m  it("BULAN_INI: 1 Des 00:00 WIB → 1 Jan 00:00 WIB (UTC −7 jam)", () =…
+    [90m 49| [39m    [35mconst[39m { mulai[33m,[39m selesai } [33m=[39m [34mrentangChipsWib[39m([32m"BULAN_INI"[39m[33m,[39m pagi)[33m;[39m
+    [90m   | [39m                               [31m^[39m
+    [90m 50| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-11-30T17:00:00.000Z"[39m)[33m;[39m
+    [90m 51| [39m    [34mexpect[39m(selesai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-31T17:00:00.000Z"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mHARI_INI: [00:00 WIB, 24:00 WIB) — sama dengan rentangHariWib
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m55:32[22m[39m
+    [90m 53| [39m
+    [90m 54| [39m  it("HARI_INI: [00:00 WIB, 24:00 WIB) — sama dengan rentangHariWib", …
+    [90m 55| [39m    [35mconst[39m { mulai[33m,[39m selesai } [33m=[39m [34mrentangChipsWib[39m([32m"HARI_INI"[39m[33m,[39m pagi)[33m;[39m
+    [90m   | [39m                               [31m^[39m
+    [90m 56| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-07T17:00:00.000Z"[39m)[33m;[39m
+    [90m 57| [39m    [34mexpect[39m(selesai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-08T17:00:00.000Z"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI: mulai −6 hari WIB (2 Des 00:00 WIB) → selesai besok 00:00 WIB
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m61:32[22m[39m
+    [90m 59| [39m
+    [90m 60| [39m  it("7_HARI: mulai −6 hari WIB (2 Des 00:00 WIB) → selesai besok 00:0…
+    [90m 61| [39m    [35mconst[39m { mulai[33m,[39m selesai } [33m=[39m [34mrentangChipsWib[39m([32m"7_HARI"[39m[33m,[39m pagi)[33m;[39m
+    [90m   | [39m                               [31m^[39m
+    [90m 62| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-01T17:00:00.000Z"[39m)[33m;[39m
+    [90m 63| [39m    [34mexpect[39m(selesai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-08T17:00:00.000Z"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m7_HARI lintas bulan: 2 Des → mulai 26 Nov 00:00 WIB
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m67:23[22m[39m
+    [90m 65| [39m
+    [90m 66| [39m  [34mit[39m([32m"7_HARI lintas bulan: 2 Des → mulai 26 Nov 00:00 WIB"[39m[33m,[39m () [33m=>[39m {
+    [90m 67| [39m    const { mulai } = rentangChipsWib("7_HARI", new Date("2026-12-02T0…
+    [90m   | [39m                      [31m^[39m
+    [90m 68| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-11-25T17:00:00.000Z"[39m)[33m;[39m
+    [90m 69| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mBULAN_INI lintas tahun: 2 Jan 2027 → mulai 31 Des 2026 17:00Z
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m72:32[22m[39m
+    [90m 70| [39m
+    [90m 71| [39m  it("BULAN_INI lintas tahun: 2 Jan 2027 → mulai 31 Des 2026 17:00Z", …
+    [90m 72| [39m    const { mulai, selesai } = rentangChipsWib("BULAN_INI", new Date("…
+    [90m   | [39m                               [31m^[39m
+    [90m 73| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-31T17:00:00.000Z"[39m)[33m;[39m
+    [90m 74| [39m    [34mexpect[39m(selesai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2027-01-31T17:00:00.000Z"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22mPILIH_TANGGAL: harian tanggal terpilih (WIB), bukan hari ini
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m78:32[22m[39m
+    [90m 76| [39m
+    [90m 77| [39m  it("PILIH_TANGGAL: harian tanggal terpilih (WIB), bukan hari ini", (…
+    [90m 78| [39m    const { mulai, selesai } = rentangChipsWib("PILIH_TANGGAL", pagi, …
+    [90m   | [39m                               [31m^[39m
+    [90m 79| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-04T17:00:00.000Z"[39m)[33m;[39m
+    [90m 80| [39m    [34mexpect[39m(selesai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-05T17:00:00.000Z"[39m)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/beranda.test.ts[2m > [22mberanda — chips periode Keuangan G8c (rentang WIB eksak)[2m > [22m20:00Z = 03:00 WIB besok → HARI_INI memakai tanggal WIB (9 Des)
+[31m[1mTypeError[22m: (0 , rentangChipsWib) is not a function[39m
+[36m [2m❯[22m apps/web/src/lib/beranda.test.ts:[2m84:23[22m[39m
+    [90m 82| [39m
+    [90m 83| [39m  it("20:00Z = 03:00 WIB besok → HARI_INI memakai tanggal WIB (9 Des)"…
+    [90m 84| [39m    const { mulai } = rentangChipsWib("HARI_INI", new Date("2026-12-08…
+    [90m   | [39m                      [31m^[39m
+    [90m 85| [39m    [34mexpect[39m(mulai[33m.[39m[34mtoISOString[39m())[33m.[39m[34mtoBe[39m([32m"2026-12-08T17:00:00.000Z"[39m)[33m;[39m
+    [90m 86| [39m  })[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m7 failed[39m[22m[2m | [22m[1m[32m16 passed[39m[22m[90m (23)[39m
+[2m   Start at [22m 13:31:54
+[2m   Duration [22m 2.19s[2m (transform 175ms, setup 0ms, collect 238ms, tests 507ms, environment 0ms, prepare 499ms)[22m
+

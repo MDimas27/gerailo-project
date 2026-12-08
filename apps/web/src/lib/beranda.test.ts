@@ -6,6 +6,7 @@ import {
   bucketBeranda,
   hariIniWib,
   jumlahPendapatanHariIni,
+  rentangChipsWib,
   rentangHariWib,
   tanggalWib,
   type BarisJurnal,
@@ -38,6 +39,50 @@ describe("beranda — batas hari WIB", () => {
     const { mulai, selesai } = rentangHariWib(new Date("2026-12-04T10:00:00Z"));
     expect(mulai.toISOString()).toBe("2026-12-03T17:00:00.000Z");
     expect(selesai.toISOString()).toBe("2026-12-04T17:00:00.000Z");
+  });
+});
+
+describe("beranda — chips periode Keuangan G8c (rentang WIB eksak)", () => {
+  const pagi = new Date("2026-12-08T03:30:00Z"); // 10:30 WIB, 8 Des
+
+  it("BULAN_INI: 1 Des 00:00 WIB → 1 Jan 00:00 WIB (UTC −7 jam)", () => {
+    const { mulai, selesai } = rentangChipsWib("BULAN_INI", pagi);
+    expect(mulai.toISOString()).toBe("2026-11-30T17:00:00.000Z");
+    expect(selesai.toISOString()).toBe("2026-12-31T17:00:00.000Z");
+  });
+
+  it("HARI_INI: [00:00 WIB, 24:00 WIB) — sama dengan rentangHariWib", () => {
+    const { mulai, selesai } = rentangChipsWib("HARI_INI", pagi);
+    expect(mulai.toISOString()).toBe("2026-12-07T17:00:00.000Z");
+    expect(selesai.toISOString()).toBe("2026-12-08T17:00:00.000Z");
+  });
+
+  it("7_HARI: mulai −6 hari WIB (2 Des 00:00 WIB) → selesai besok 00:00 WIB", () => {
+    const { mulai, selesai } = rentangChipsWib("7_HARI", pagi);
+    expect(mulai.toISOString()).toBe("2026-12-01T17:00:00.000Z");
+    expect(selesai.toISOString()).toBe("2026-12-08T17:00:00.000Z");
+  });
+
+  it("7_HARI lintas bulan: 2 Des → mulai 26 Nov 00:00 WIB", () => {
+    const { mulai } = rentangChipsWib("7_HARI", new Date("2026-12-02T03:00:00Z"));
+    expect(mulai.toISOString()).toBe("2026-11-25T17:00:00.000Z");
+  });
+
+  it("BULAN_INI lintas tahun: 2 Jan 2027 → mulai 31 Des 2026 17:00Z", () => {
+    const { mulai, selesai } = rentangChipsWib("BULAN_INI", new Date("2027-01-02T03:00:00Z"));
+    expect(mulai.toISOString()).toBe("2026-12-31T17:00:00.000Z");
+    expect(selesai.toISOString()).toBe("2027-01-31T17:00:00.000Z");
+  });
+
+  it("PILIH_TANGGAL: harian tanggal terpilih (WIB), bukan hari ini", () => {
+    const { mulai, selesai } = rentangChipsWib("PILIH_TANGGAL", pagi, "2026-12-05");
+    expect(mulai.toISOString()).toBe("2026-12-04T17:00:00.000Z");
+    expect(selesai.toISOString()).toBe("2026-12-05T17:00:00.000Z");
+  });
+
+  it("20:00Z = 03:00 WIB besok → HARI_INI memakai tanggal WIB (9 Des)", () => {
+    const { mulai } = rentangChipsWib("HARI_INI", new Date("2026-12-08T20:00:00Z"));
+    expect(mulai.toISOString()).toBe("2026-12-08T17:00:00.000Z");
   });
 });
 

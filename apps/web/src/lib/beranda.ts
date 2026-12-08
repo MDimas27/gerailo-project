@@ -80,14 +80,56 @@ export function hariIniWib(sekarang: Date = new Date()): string {
   return tanggalWib(sekarang);
 }
 
-/** Rentang [00:00 WIB, 24:00 WIB) dalam instant UTC — eksak, tanpa asumsi sesi. */
+/** Rentang [00:00 WIB, 24:00 WIB) dalam instant UTC - eksak, tanpa asumsi sesi. */
 export function rentangHariWib(sekarang: Date): { mulai: Date; selesai: Date } {
   const bagian = tanggalWib(sekarang).split("-").map(Number);
   const tahun = bagian[0] ?? 1970;
   const bulan = bagian[1] ?? 1;
   const hari = bagian[2] ?? 1;
-  // 00:00 WIB (UTC+7) = tengah malam UTC − 7 jam.
+  // 00:00 WIB (UTC+7) = tengah malam UTC - 7 jam.
   const mulaiMs = Date.UTC(tahun, bulan - 1, hari) - 7 * 60 * 60 * 1000;
+  return { mulai: new Date(mulaiMs), selesai: new Date(mulaiMs + 24 * 60 * 60 * 1000) };
+}
+
+export type JenisRentangChips = "BULAN_INI" | "7_HARI" | "HARI_INI" | "PILIH_TANGGAL";
+
+/**
+ * Rentang chips periode Keuangan (G8c) — SEMUA rentang WIB eksak (pola
+ * `rentangHariWib`). Dipakai kartu Uang Masuk/Keluar + Riwayat Kas agar TIDAK
+ * memakai `v_arus_kas` (view berbasis tanggal UTC — jebakan #92/#94):
+ * - BULAN_INI: [1 <bulan> 00:00 WIB, 1 <bulan+1> 00:00 WIB)
+ * - 7_HARI:    [hari−6 00:00 WIB, besok 00:00 WIB)
+ * - HARI_INI:  [00:00 WIB, 24:00 WIB) — identik `rentangHariWib`
+ * - PILIH_TANGGAL: harian tanggal WIB terpilih (opsional; default hari ini)
+ */
+export function rentangChipsWib(
+  jenis: JenisRentangChips,
+  sekarang: Date = new Date(),
+  tanggal?: string,
+): { mulai: Date; selesai: Date } {
+  const bagian = tanggalWib(sekarang).split("-").map(Number);
+  const tahun = bagian[0] ?? 1970;
+  const bulan = bagian[1] ?? 1;
+  const hari = bagian[2] ?? 1;
+
+  if (jenis === "HARI_INI") {
+    return rentangHariWib(sekarang);
+  }
+
+  if (jenis === "BULAN_INI") {
+    const mulaiMs = Date.UTC(tahun, bulan - 1, 1) - 7 * 60 * 60 * 1000;
+    const selesaiMs = Date.UTC(tahun, bulan, 1) - 7 * 60 * 60 * 1000;
+    return { mulai: new Date(mulaiMs), selesai: new Date(selesaiMs) };
+  }
+
+  if (jenis === "7_HARI") {
+    const mulaiMs = Date.UTC(tahun, bulan - 1, hari - 6) - 7 * 60 * 60 * 1000;
+    const selesaiMs = Date.UTC(tahun, bulan - 1, hari + 1) - 7 * 60 * 60 * 1000;
+    return { mulai: new Date(mulaiMs), selesai: new Date(selesaiMs) };
+  }
+
+  const [ty, tm, td] = (tanggal ?? tanggalWib(sekarang)).split("-").map(Number);
+  const mulaiMs = Date.UTC(ty ?? tahun, (tm ?? bulan) - 1, td ?? hari) - 7 * 60 * 60 * 1000;
   return { mulai: new Date(mulaiMs), selesai: new Date(mulaiMs + 24 * 60 * 60 * 1000) };
 }
 

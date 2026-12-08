@@ -24,6 +24,11 @@
       "nama": "T2 smoke spec RED dulu",
       "lulus": true,
       "detail": "spec ditulis ulang (CEK0–CEK10: Ubah Kategori, chips vs journal_lines WIB, P&L, Piutang N1/N2, Catat Lunas end-to-end, guard overpay/kanal/probe DRAFT); run RED exit=1 gagal di [data-ubah-kategori] (Timeout 15s); log docs/evidence/g8c/red-smoke.txt UTF-8 tanpa BOM; fixture terverifikasi: ship_order 0012 memposting T2"
+    },
+    {
+      "nama": "T3 Vitest RED → hijau (rentangChipsWib)",
+      "lulus": true,
+      "detail": "RED 7 test gagal '(0, rentangChipsWib) is not a function' → implementasi BULAN_INI/7_HARI/HARI_INI/PILIH_TANGGAL (WIB eksak, Date.UTC −7 jam) → 23/23 hijau (16 lama + 7 baru), termasuk lintas tahun & 20:00Z=03:00 WIB; log red-vitest.txt + green-vitest.txt"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",
