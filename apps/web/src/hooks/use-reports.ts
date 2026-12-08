@@ -407,6 +407,35 @@ export function usePiutangUmp(businessId: string | null | undefined) {
   });
 }
 
+/** `orders.due_date` untuk item Piutang (N2 — label "Jatuh Tempo Hari Ini" dari kolom nyata). */
+export function useDueDateOrders(
+  businessId: string | null | undefined,
+  orderIds: string[],
+) {
+  const kunci = [...orderIds].sort().join(",");
+  return useQuery({
+    queryKey: ["due-date-orders", businessId, kunci],
+    enabled: Boolean(businessId && orderIds.length > 0),
+    queryFn: async (): Promise<{ id: string; due_date: string | null }[]> => {
+      if (!businessId || orderIds.length === 0) {
+        return [];
+      }
+
+      const { data, error } = await supabase
+        .from("orders")
+        .select("id,due_date")
+        .eq("business_id", businessId)
+        .in("id", orderIds);
+
+      if (error) {
+        throw error;
+      }
+
+      return (data ?? []) as unknown as { id: string; due_date: string | null }[];
+    },
+  });
+}
+
 export function usePersediaan(businessId: string | null | undefined) {
   return useQuery({
     queryKey: ["persediaan", businessId],

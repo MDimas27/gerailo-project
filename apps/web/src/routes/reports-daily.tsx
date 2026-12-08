@@ -20,13 +20,18 @@ import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
 import {
   bulanBerjalan,
+  useDueDateOrders,
   useKasRentangWib,
+  usePiutangUmp,
+  usePnlBulan,
   useRekapHarian,
   useRiwayatKas,
+  type PiutangUmpRow,
 } from "@/hooks/use-reports";
 
 export function ReportsDailyPage() {
   const { business, isPending: businessPending } = usePrimaryBusiness();
+  const qc = useQueryClient();
   const rekap = useRekapHarian(business?.id);
   const [bulan, setBulan] = useState(bulanBerjalan());
   const [periode, setPeriode] = useState<JenisRentangChips>("BULAN_INI");
@@ -35,11 +40,59 @@ export function ReportsDailyPage() {
   const rentangIso = { mulai: rentang.mulai.toISOString(), selesai: rentang.selesai.toISOString() };
   const kas = useKasRentangWib(business?.id, rentangIso);
   const riwayat = useRiwayatKas(business?.id, rentangIso);
+  const pnl = usePnlBulan(business?.id);
+  const piutang = usePiutangUmp(business?.id);
   const [modalBuka, setModalBuka] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [konfirmasi, setKonfirmasi] = useState<string | null>(null);
+  const [galatBayar, setGalatBayar] = useState<string | null>(null);
   const [filterRiwayat, setFilterRiwayat] = useState<"SEMUA" | "MASUK" | "KELUAR">(
     "SEMUA",
   );
+  const piutangItems = (piutang.data ?? []).filter(
+    (row) => row.piutang > 0n || row.uang_muka > 0n,
+  );
+  const dueDateOrders = useDueDateOrders(
+    business?.id,
+    piutangItems.map((row) => row.order_id),
+  );
+
+  const lunasi = useMutation({
+    mutationFn: async (row: PiutangUmpRow) => {
+      const { error } = await supabase.rpc("record_payment", {
+        p_order_id: row.order_id,
+        p_jenis: "PELUNASAN",
+        // supabase-js: BIGINT dikirim sebagai number/string — pola cast #76.
+        p_jumlah: row.piutang as unknown as number,
+        p_kanal: "MANUAL",
+      });
+      if (error) {
+        throw error;
+      }
+    },
+    onSuccess: () => {
+      setStatus("Pembayaran tercatat — piutang diperbarui.");
+      setGalatBayar(null);
+      setKonfirmasi(null);
+      void qc.invalidateQueries({ queryKey: ["piutang-ump", business?.id] });
+      void qc.invalidateQueries({ queryKey: ["orders", business?.id] });
+      void qc.invalidateQueries({ queryKey: ["rekap-harian", business?.id] });
+      void qc.invalidateQueries({ queryKey: ["kas-rentang", business?.id] });
+      void qc.invalidateQueries({ queryKey: ["riwayat-kas", business?.id] });
+    },
+    onError: (error) => {
+      const pesan = error instanceof Error ? error.message : "Gagal mencatat pembayaran.";
+      setGalatBayar(
+        /TRANSISI_TIDAK_VALID/.test(pesan)
+          ? "Status pesanan tidak mengizinkan pelunasan."
+          : /PEMBAYARAN_MELEBIHI_TOTAL/.test(pesan)
+            ? "Jumlah melebihi sisa tagihan."
+            : /KANAL_PEMBAYARAN_TIDAK_VALID/.test(pesan)
+              ? "Kanal pembayaran tidak valid."
+              : pesan,
+      );
+    },
+  });
 
   if (businessPending) {
     return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
@@ -60,6 +113,17 @@ export function ReportsDailyPage() {
     }
     return row.arah === (filterRiwayat === "MASUK" ? "masuk" : "keluar");
   });
+  const bulanWib = bulanBerjalan();
+  const pnlBulan = (pnl.data ?? []).find((row) => row.bulan.startsWith(bulanWib));
+  const labaBersih = (pnlBulan?.laba_kotor ?? 0n) - (pnlBulan?.beban ?? 0n);
+  const totalPiutang = piutangItems.reduce((total, row) => total + row.piutang, 0n);
+  const totalUmp = piutangItems.reduce((total, row) => total + row.uang_muka, 0n);
+  const labelBulanPnl = new Intl.DateTimeFormat("id-ID", {
+    month: "long",
+    year: "numeric",
+  }).format(new Date());
+  const jatuhTempoHariIni = (due: string | null | undefined): boolean =>
+    Boolean(due) && tanggalWib(due as string) === tanggalWib(new Date());
 
   return (
     <LaporanShell
@@ -192,6 +256,144 @@ export function ReportsDailyPage() {
           </p>
         </div>
       </div>
+
+      <section className="mb-3 rounded-card border border-border bg-surface p-4" data-kartu="pnl">
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">
+            Ringkasan Laba Rugi (Bulan Ini)
+          </h2>
+          <span className="text-[11px] text-muted">{labelBulanPnl}</span>
+        </div>
+        <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
+          <div className="flex items-baseline justify-between gap-2">
+            <dt className="text-muted">Pendapatan</dt>
+            <dd className="font-semibold text-ink" data-nilai="pendapatan">
+              {formatRupiah(pnlBulan?.pendapatan ?? 0n)}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <dt className="text-muted">HPP (Modal)</dt>
+            <dd className="font-semibold text-ink" data-nilai="hpp">
+              {formatRupiah(pnlBulan?.hpp ?? 0n)}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <dt className="text-muted">Laba Kotor</dt>
+            <dd className="font-semibold text-ink" data-nilai="laba_kotor">
+              {formatRupiah(pnlBulan?.laba_kotor ?? 0n)}
+            </dd>
+          </div>
+          <div className="flex items-baseline justify-between gap-2">
+            <dt className="text-muted">Biaya operasional</dt>
+            <dd className="font-semibold text-ink" data-nilai="beban">
+              {formatRupiah(pnlBulan?.beban ?? 0n)}
+            </dd>
+          </div>
+          <div className="col-span-2 flex items-baseline justify-between gap-2 border-t border-border/60 pt-1.5">
+            <dt className="font-semibold text-ink">Laba bersih</dt>
+            <dd className="text-base font-bold text-ink" data-nilai="laba_bersih">
+              {formatRupiah(labaBersih)}
+            </dd>
+          </div>
+        </dl>
+        <p className="mt-2 text-[10px] text-muted">
+          Laba bersih = laba kotor − biaya operasional · mengacu SAK EMKM
+        </p>
+      </section>
+
+      <section className="mb-3 rounded-card border border-border bg-surface p-4" data-kartu="piutang">
+        <h2 className="text-sm font-semibold text-ink">Piutang &amp; UMP</h2>
+        <div className="mt-2 grid grid-cols-2 gap-2">
+          <div className="rounded-control border border-border p-2">
+            <p className="text-[11px] text-muted">Piutang (Sisa Tagihan)</p>
+            <p className="text-sm font-bold text-ink" data-nilai="piutang">
+              {formatRupiah(totalPiutang)}
+            </p>
+          </div>
+          <div className="rounded-control border border-border p-2">
+            <p className="text-[11px] text-muted">UMP (DP Diterima)</p>
+            <p className="text-sm font-bold text-ink" data-nilai="ump">
+              {formatRupiah(totalUmp)}
+            </p>
+          </div>
+        </div>
+        {galatBayar ? (
+          <p
+            className="mt-2 rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+            role="alert"
+          >
+            {galatBayar}
+          </p>
+        ) : null}
+        {piutangItems.length === 0 ? (
+          <p className="mt-2 text-xs text-muted">Belum ada piutang atau uang muka.</p>
+        ) : (
+          <ul className="mt-2 divide-y divide-border/60">
+            {piutangItems.map((row) => {
+              const due = dueDateOrders.data?.find((d) => d.id === row.order_id)?.due_date;
+              return (
+                <li className="py-2" data-piutang-item key={row.order_id}>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold text-ink" data-nomor>
+                        {row.nomor}
+                      </p>
+                      <p className="text-[11px] text-muted">
+                        {row.status} · Sisa{" "}
+                        <span data-sisa={row.piutang.toString()}>
+                          {formatRupiah(row.piutang)}
+                        </span>
+                        {row.uang_muka > 0n ? ` · UMP ${formatRupiah(row.uang_muka)}` : ""}
+                      </p>
+                      {jatuhTempoHariIni(due) ? (
+                        <span
+                          className="mt-1 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
+                          data-jatuh-tempo="HARI_INI"
+                        >
+                          Jatuh Tempo Hari Ini
+                        </span>
+                      ) : null}
+                    </div>
+                    {row.piutang > 0n ? (
+                      konfirmasi === row.order_id ? (
+                        <div className="flex shrink-0 gap-1">
+                          <button
+                            className="min-h-9 rounded-control bg-primary px-3 text-xs font-semibold text-white disabled:opacity-60"
+                            data-konfirmasi="lunas"
+                            disabled={lunasi.isPending}
+                            onClick={() => lunasi.mutate(row)}
+                            type="button"
+                          >
+                            {lunasi.isPending ? "Menyimpan..." : "Ya, catat lunas"}
+                          </button>
+                          <button
+                            className="min-h-9 rounded-control border border-border px-2 text-xs font-semibold text-ink"
+                            onClick={() => setKonfirmasi(null)}
+                            type="button"
+                          >
+                            Batal
+                          </button>
+                        </div>
+                      ) : (
+                        <button
+                          className="min-h-9 shrink-0 rounded-control border border-primary px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
+                          onClick={() => {
+                            setGalatBayar(null);
+                            setKonfirmasi(row.order_id);
+                          }}
+                          type="button"
+                        >
+                          Catat Lunas
+                        </button>
+                      )
+                    ) : null}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
 
       <section className="mb-3 rounded-card border border-border bg-surface p-4">
         <div className="flex items-center justify-between gap-2">
