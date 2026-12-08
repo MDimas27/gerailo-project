@@ -1,9 +1,10 @@
 # W4-0025-CATATAN-GUARD-DRAFT — Catatan Pengeluaran (kolom keterangan) + guard DRAFT
 
-> dibuat 8 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **BER-DB**
-> (migrasi `0025` additive + create or replace `post_journal`/`catat_pengeluaran`
-> + guard DRAFT `_post_payment`) · GATE PREP **ACC founder 8 Des** · label commit
-> `0025: T<n>` · tag `0025-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des.
+> dibuat 8 Des 2026 · status: **SELESAI — PRODUKSI 8 Des (tag
+> `0025-production-v1` → `dc89de9`, review MERGE)** · cycle **BER-DB** (migrasi
+> `0025` additive + 3 fungsi mesin) · GATE PREP+PLAN **ACC founder 8 Des** ·
+> label commit `0025: T<n>` · tag `0025-production-v1` SEBELUM docs (#75) ·
+> merge ≤ 14 Des.
 >
 > **Dijalankan di bawah Ruling L1/L2 (ACC founder 8 Des):** L1 = go-live produksi
 > (sudah terjadi) → MVP blueprint kanonik + design Stitch aktif wajib tuntas,
@@ -135,8 +136,8 @@ prep-visual/` (STEP 0)
 | 6 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle + **pgTAP `Files=25` dari log**) | ops | — | (T4) | [x] |
 | 7 | **Smoke staging**: g8-smoke PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** | ops | — | (T7) | [x] |
 | 8 | **Evidence tutup + AFTER**: retest kanonik + AFTER capture + `verify-manual-founder.md` (catatan tersimpan & tampil di riwayat; **guard DRAFT via pgTAP — dinyatakan jujur**) | docs | `docs/evidence/0025/` | `0025: T8` | [x] |
-| 9 | **ACC produksi** → `production.yml` + approval → smoke produksi dua-mode (#96/#97) → **tag `0025-production-v1` SEBELUM docs (#75)** → rollback per Q2 | ops | — | `0025: T9` | [ ] |
-| 10 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; area suci diubah DENGAN test hijau — grep terverifikasi) + `review.json` + **LESSONS #112** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `0025: T10` | [ ] |
+| 9 | **ACC produksi** → `production.yml` + approval → smoke produksi dua-mode (#96/#97) → **tag `0025-production-v1` SEBELUM docs (#75)** → rollback per Q2 | ops | — | `0025: T9` | [x] |
+| 10 | **Review + laporan**: `/ecc-review` (CEK1–CEK10; area suci diubah DENGAN test hijau — grep terverifikasi) + `review.json` + **LESSONS #112** + ROADMAP L2 status + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `0025: T10` | [x] |
 
 ## 4. Golden test matrix (ditetapkan di fase PLAN)
 
@@ -218,7 +219,36 @@ hari); 19 Des = checkpoint stabilisasi.
   baru trailing) — pgTAP assert grant + pemanggilan 6-arg tetap bekerja via
   default; bila ternyata drop bermasalah (dependensi), stop & tanya founder.
 
-## 9. BACKLOG (temuan sesi ini yang di luar scope)
+## 9. Hasil produksi (T9, 8 Des)
+
+- Tag **`0025-production-v1` → `dc89de9`** (SEBELUM docs, #75).
+- CI `48034247430` (quality + deploy-production + approval); **migrasi `0025`
+  ter-apply produksi** (additive); bundle `index-yR8LMmk0.js`; Worker
+  `6299817d-9acf-4bb0-bb48-f6ba94de8cf2`; rollback
+  `f6f30d9e-e05d-4c7e-a6b0-179560716e9a`.
+- Smoke produksi: **g8 PASS 16,0 dtk** (catatan+counter, keterangan T9
+  tersimpan via REST, **draftProbe=DITOLAK**, Catat Lunas T4 tetap) · beranda
+  4,5 · m8-t10 12,3.
+- Staging: PASS 13,7 dtk + regresi 3,5/13,1; bundle `index-pAKsqopv.js`
+  (CI `48031448955`).
+- Angka kanonik: **pgTAP `Files=25, Tests=738`** (708 lama + 30 baru) ·
+  **Vitest `409`** (400+9; LESSONS #112).
+
+## 10. Review (/ecc-review, 8 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/0025/review.json` (CEK1–CEK10, 10 pass, 3 temuan
+non-blokir). **Area suci berubah DENGAN golden hijau** (HARD-RULES #4):
+post_journal 7-arg + `_post_payment` guard DRAFT + catat 5-arg; regresi penuh
+738 hijau; file terlarang (money/parser/worker/vite/auth/main) **nol**; RLS +
+grant tabel utuh (#27–#30); N1 (drop overload) & N2 (prioritas label) teruji;
+RED tersimpan (pgTAP/Vitest/smoke); tag sebelum docs (#75).
+
+Temuan: F1 patch test via node one-liner (ASCII terverifikasi; edit tool
+ditegakkan kembali); F2 test existing mengunci signature — diperbarui karena
+signature ACC berubah (regresi menangkap); F3 screen.png terpotong → mekanisme
+hash-vs-render terbukti.
+
+## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - **Keterangan pembayaran ber-order** (T1 DP/T4 pelunasan → tampil di detail
   order) = param `p_keterangan` `_post_payment` — **0026+** (bersama Catat Uang

@@ -49,6 +49,16 @@
       "nama": "T8 evidence tutup + AFTER",
       "lulus": true,
       "detail": "AFTER keuangan desktop 195.964 B + HP 170.168 B; modal+catatan HP (g8c-modal-hp.png 62.587 B); checklist C1–C6 (C5 jujur: guard DRAFT = pgTAP; tak ada tombol bayar DRAFT)"
+    },
+    {
+      "nama": "T9 produksi",
+      "lulus": true,
+      "detail": "tag 0025-production-v1 -> dc89de9 SEBELUM docs; CI 48034247430 + approval; migrasi 0025 ter-apply produksi; bundle index-yR8LMmk0.js; Worker 6299817d-9acf-4bb0-bb48-f6ba94de8cf2; smoke produksi g8 16,0 (keterangan tersimpan, DRAFT DITOLAK) + beranda 4,5 + m8-t10 12,3; rollback f6f30d9e-…"
+    },
+    {
+      "nama": "T10 review + laporan penutup",
+      "lulus": true,
+      "detail": "/ecc-review MERGE CEK1–CEK10 (area terlarang nol; mesin berubah dengan 738 hijau; mojibake/secret nol); LESSONS #112; ROADMAP L2 + AGENTS; plan SELESAI"
     }
   ],
   "catatan": "angka dari log lokal supabase test db; CI akan menegaskan angka kanonik; jurnal uji permanen (#99)",

@@ -1,0 +1,30 @@
+{
+  "stamp": "121000",
+  "shotDir": "docs/evidence/0025/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 8 Des",
+  "bundle": "index-yR8LMmk0.js (produksi @ dc89de9; staging index-pAKsqopv.js @ d08e7be)",
+  "ciRun": "48034247430",
+  "versionId": "6299817d-9acf-4bb0-bb48-f6ba94de8cf2",
+  "ruang_lingkup": "diff sesi 0025: 36aa11f (prep-visual) + b9454e4 (T1) .. dc89de9 (T8) — cycle BER-DB: migrasi 0025 additive + 3 fungsi mesin (post_journal 7-arg, catat_pengeluaran 5-arg, _post_payment guard DRAFT)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "8 commit: prep-visual, T1 (pgTAP RED+plan), T2 (migrasi+types+docs+regresi hijau), T3 (shared RED→hijau), T4 (UI), T5 (smoke spec RED), T7 (smoke staging PASS), T8 (evidence) — label 0025: T<n>; T6/T9 ops tanpa commit kode (provenance evidence)" },
+    { "nama": "CEK2 area suci DIUBAH dengan golden hijau", "lulus": true, "detail": "post_journal 7-arg + _post_payment guard DRAFT + catat_pengeluaran 5-arg = perubahan mesin SESUAI ACC (HARD-RULES #4 dipenuhi: pgTAP RED→HIJAU + regresi penuh). File terlarang money.ts/parser/worker/vite.config/auth/main = NOL (git diff --name-only). _post_payment di luar daftar tolak tidak berubah (diff terbatas)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48031448955 (staging) + 48034247430 (produksi): pgTAP **Files=25, Tests=738** (708 lama + 30 baru; regresi penuh hijau) + Vitest **409** (400+9); angka dikutip dari log, bukan memori" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; jumlah tetap bigint (cast #76 di UI); keterangan teks ≤200 (bukan angka); label riwayat teks" },
+    { "nama": "CEK5 jurnal-RLS-grants", "lulus": true, "detail": "jurnal immutable (nol UPDATE/DELETE); posting tetap via post_journal (keterangan = kolom header); RLS #27 (usaha B 0 baris); grant tabel tidak berubah (#28–#30); signature baru: post_journal 7-arg REVOKE semua, catat 5-arg GRANT authenticated + REVOKE public/anon/service_role; overload lama DROPPED (#4/#10)" },
+    { "nama": "CEK6 secret", "lulus": true, "detail": "grep diff: hanya teks dokumentasi (REVOKE service_role di API-CONTRACTS) — nol nilai secret; smoke hanya bisnis TEST" },
+    { "nama": "CEK7 scope + N1/N2 + Lurusan", "lulus": true, "detail": "keterangan ≤200 (CHECK+RPC+Vitest); N1 drop overload 6-arg/4-arg + atribut & grants dideklarasikan ulang; N2 label prioritas reversi→Pesanan→keterangan→fallback (dua cabang reversi diuji); Lurusan 1 (0013:48 → DRAFT/SELESAI/BATAL); Lurusan 2 (permukaan: textarea + riwayat; detail order TIDAK disentuh); DROPPED tetap (0026/0027/0028)" },
+    { "nama": "CEK8 guard RED + hazard", "lulus": true, "detail": "RED tersimpan: pgTAP not ok #1–#4 + 42883 (red-pgtap.txt), Vitest 3 gagal (red-vitest.txt), smoke timeout getByLabel Catatan (red-smoke.txt); hazard G8c DITERIMA-HAZARD → kini assertion #25/#26 HIJAU + smoke draftProbe=DITOLAK (staging & produksi)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag 0025-production-v1 -> dc89de9 (SHA ter-deploy, migrasi 0025 ter-apply produksi) dibuat SEBELUM docs T10; provenance CI 48034247430, bundle yR8LMmk0, Worker 6299817d-…, rollback f6f30d9e-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol + check:mojibake hijau; deviasi tercatat: patch signature test 0024 via node one-liner (ASCII, terverifikasi BOM/mojibake) setelah quoting PowerShell gagal — selanjutnya edit tool (#84/#109); 2 test existing (0010 #7, 0024 #1/grant) diperbarui karena signature ACC berubah (sah, dicatat LESSONS #112); nol flake CI" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "proses", "blokir": false, "detail": "patch file test 0024 via node one-liner (quoting PowerShell gagal) — ASCII & terverifikasi; aturan edit tool ditegakkan kembali" },
+    { "id": "F2", "jenis": "test", "blokir": false, "detail": "test existing mengunci signature (0010 #7 post_journal 6-arg; 0024 #1+grant catat 4-arg) harus diperbarui saat signature ACC berubah — regresi penuh menangkapnya" },
+    { "id": "F3", "jenis": "visual", "blokir": false, "detail": "screen.png lokal catat_uang_keluar terpotong — mekanisme baru (hash = bukti, render = alat melihat) terbukti diperlukan" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "8 Des 2026",
+  "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}
