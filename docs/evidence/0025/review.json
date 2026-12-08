@@ -21,10 +21,11 @@
   "temuan": [
     { "id": "F1", "jenis": "proses", "blokir": false, "detail": "patch file test 0024 via node one-liner (quoting PowerShell gagal) — ASCII & terverifikasi; aturan edit tool ditegakkan kembali" },
     { "id": "F2", "jenis": "test", "blokir": false, "detail": "test existing mengunci signature (0010 #7 post_journal 6-arg; 0024 #1+grant catat 4-arg) harus diperbarui saat signature ACC berubah — regresi penuh menangkapnya" },
-    { "id": "F3", "jenis": "visual", "blokir": false, "detail": "screen.png lokal catat_uang_keluar terpotong — mekanisme baru (hash = bukti, render = alat melihat) terbukti diperlukan" }
+    { "id": "F3", "jenis": "visual", "blokir": false, "detail": "screen.png lokal catat_uang_keluar terpotong — mekanisme baru (hash = bukti, render = alat melihat) terbukti diperlukan" },
+    { "id": "F4", "jenis": "device-feedback", "blokir": false, "detail": "founder: halaman Keuangan 'masih sama / tidak sesuai UI Stitch'. Verifikasi server: kedua domain menyajikan bundle terbaru yR8LMmk0 + semua marker 0025/G8c + sw.js precache terbaru — bukan deploy/cache server. Penyebab: (a) gap G8d belum dieksekusi (shell Rekap harian vs desain; kartu piutang polos; hero saldo dsb = analisis-visual.md), (b) kemungkinan SW/cache device (pola #91: incognito/refresh ×2). Tindakan: ACC 'perbaiki' membuka G8d (PREP menyusul); verifikasi device masuk checklist G8d" }
   ],
   "verdict": "MERGE",
-  "verdict_tanggal": "8 Des 2026",
+  "verdict_tanggal": "9 Des 2026",
   "soak": "merge produksi 8 Des — sebelum 14 Des, lolos soak >=2 hari",
   "tanpa_pii": true
 }

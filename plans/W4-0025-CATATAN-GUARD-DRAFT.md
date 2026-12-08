@@ -248,6 +248,22 @@ ditegakkan kembali); F2 test existing mengunci signature — diperbarui karena
 signature ACC berubah (regresi menangkap); F3 screen.png terpotong → mekanisme
 hash-vs-render terbukti.
 
+**F4 (9 Des — feedback device founder)**: "halaman Keuangan masih sama /
+tidak sesuai UI Stitch". Investigasi: kedua domain produksi
+(workers.dev + app.gerailo.com) menyajikan **bundle terbaru
+`index-yR8LMmk0.js`** dengan semua marker 0025/G8c (`Catatan Pembelian /
+Keterangan`, `Ringkasan Laba Rugi (Bulan Ini)`, `Bulan Ini (`, `Catat Keluar`,
+`Pilih Tanggal`, `Ya, catat lunas`) dan **sw.js precache menunjuk bundle
+terbaru** → bukan deploy/cache server. Kesimpulan: (a) **gap visual = G8d
+(poles Keuangan ala Stitch) yang memang BELUM dieksekusi** (analisis STEP 0
+G8c: shell "Rekap harian" vs desain "Laporan & Keuangan", kartu item piutang
+polos, dsb. — `docs/evidence/prep-keuangan-lanjutan/prep-visual/
+analisis-visual.md`); (b) device founder mungkin masih memakai **SW/cache lama**
+(pola #91: refresh ×2 / incognito). Tindakan: founder meminta "perbaiki" →
+**ACC membuka G8d** (PREP disusun setelah ini); verifikasi device tetap
+dilakukan dalam checklist G8d (incognito + refresh ×2 + cek fitur 0025:
+field Catatan di modal).
+
 ## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - **Keterangan pembayaran ber-order** (T1 DP/T4 pelunasan → tampil di detail
