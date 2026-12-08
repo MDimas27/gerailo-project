@@ -1,0 +1,47 @@
+{
+  "stamp": "083500",
+  "shotDir": "docs/evidence/0025/prep-visual/",
+  "device": "MCP Stitch remote vs aset lokal + render Playwright (390/desktop)",
+  "project": {
+    "id": "9722280792257201400",
+    "updateTime": "2026-12-08T05:28:44.762519Z",
+    "jumlah_screen": 24
+  },
+  "metode": {
+    "metrik_raw": "rawLen = code unit UTF-16 html mentah; FNV-1a 32-bit UTF-16 tanpa padding",
+    "metrik_teks": "teks(html) = strip script/style -> tag→spasi -> collapse -> trim; FNV-1a UTF-16 (identik scripts/rebaseline-delta.mjs)",
+    "catatan_mekanisme": "render ≠ paritas — hash tetap wajib (render bisa beda oleh font/CDN); render = alat melihat, hash = alat membuktikan; screen.png lokal bisa low-res (pola #100) — sumber kebenaran visual = render code.html + PNG diarsip"
+  },
+  "hasil": [
+    {
+      "slug": "catat_uang_keluar",
+      "baseline": { "raw": "222aae5f", "teks": "1116/2faa69f1" },
+      "remote": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1", "baris": 251 },
+      "lokal": { "rawLen": 486952, "rawHash": "02b100f1", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "verdict": "UNCHANGED — layar target 0025 (seksi FORM keterangan)"
+    },
+    {
+      "slug": "keuangan_sederhana",
+      "baseline": { "raw": "c4ff77e1", "teks": "2068/480866a1" },
+      "remote": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "verdict": "UNCHANGED — sekunder (ketegaran label/posisi)"
+    },
+    {
+      "slug": "catat_uang_masuk",
+      "baseline": { "raw": "f6f855fa", "teks": "230399 char (raw)" },
+      "remote": { "rawLen": 230399, "rawHash": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f", "baris": 226 },
+      "verdict": "UNCHANGED — arsip baseline 0026 (TIDAK dibangun di 0025; keterangan modal masuk = 0026, kolom sudah tersedia)"
+    }
+  ],
+  "render": [
+    "catat_uang_keluar-390.png",
+    "catat_uang_keluar-desktop.png",
+    "keuangan_sederhana-390.png",
+    "keuangan_sederhana-desktop.png"
+  ],
+  "arsip_lain": [
+    "screen-stitch-lokal.png (design/stitch/catat_uang_keluar/screen.png — terpotong, bukan acuan)",
+    "before-app-g8c-hp.png (BEFORE aplikasi G8c — modal TANPA seksi catatan)"
+  ],
+  "tanpa_pii": true
+}
