@@ -583,6 +583,7 @@ function ModalCatatKeluar({
   const [sumber, setSumber] = useState<string>(SUMBER_PENGELUARAN[0].kode);
   const [tanggal, setTanggal] = useState<string>(tanggalWib(new Date()));
   const [ubahTanggal, setUbahTanggal] = useState(false);
+  const [kategoriTerbuka, setKategoriTerbuka] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -753,11 +754,21 @@ function ModalCatatKeluar({
             ))}
           </div>
 
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-            Kategori Pengeluaran
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              Kategori Pengeluaran
+            </p>
+            <button
+              className="min-h-8 text-xs font-semibold text-primary"
+              data-ubah-kategori
+              onClick={() => setKategoriTerbuka(true)}
+              type="button"
+            >
+              Ubah Kategori
+            </button>
+          </div>
           <div className="flex flex-wrap gap-2">
-            {CHIP_KATEGORI_PENGELUARAN.map((chip) => {
+            {(kategoriTerbuka ? CHIP_KATEGORI_PENGELUARAN : [kategori]).map((chip) => {
               const aktif = chip.chip === chipAktif;
               return (
                 <button
@@ -769,7 +780,10 @@ function ModalCatatKeluar({
                   }
                   data-chip-kategori={chip.akun}
                   key={chip.chip}
-                  onClick={() => setChipAktif(chip.chip)}
+                  onClick={() => {
+                    setChipAktif(chip.chip);
+                    setKategoriTerbuka(false);
+                  }}
                   type="button"
                 >
                   <span aria-hidden="true">{chip.emoji}</span>
