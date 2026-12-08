@@ -1,0 +1,47 @@
+{
+  "stamp": "083300",
+  "shotDir": "docs/evidence/prep-keuangan-lanjutan/prep-visual/",
+  "device": "MCP Stitch remote vs aset lokal + render Playwright (390/desktop) + capture BEFORE staging",
+  "project": {
+    "id": "9722280792257201400",
+    "updateTime": "2026-12-08T05:28:44.762519Z",
+    "jumlah_screen": 24
+  },
+  "metode": {
+    "metrik_raw": "rawLen = code unit UTF-16 html mentah; FNV-1a 32-bit UTF-16 tanpa padding",
+    "metrik_teks": "teks(html) = strip script/style -> tag→spasi -> collapse -> trim; FNV-1a UTF-16 (identik scripts/rebaseline-delta.mjs)",
+    "render": "Playwright chromium, file:///design/stitch/<slug>/code.html, viewport 390x844 & 1280x900, fullPage"
+  },
+  "hasil": [
+    {
+      "slug": "keuangan_sederhana",
+      "remote": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "lokal": { "rawLen": 241090, "rawHash": "39f1a7b7", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "verdict": "UNCHANGED (teks 2068/480866a1 identik; raw beda 20 byte hanya line-ending CRLF lokal)",
+      "render": ["keuangan_sederhana-390.png", "keuangan_sederhana-desktop.png"],
+      "screen_png_lokal": "design/stitch/keuangan_sederhana/screen.png — VARIAN LAMA (header 'Keuangan Usaha' + 'Tagihan Pelanggan'); BUKAN acuan, SSoT = code.html (hash)"
+    },
+    {
+      "slug": "catat_uang_keluar",
+      "remote": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "lokal": { "rawLen": 486952, "rawHash": "02b100f1", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "verdict": "UNCHANGED (teks 1116/2faa69f1 identik; raw beda line-ending)",
+      "render": ["catat_uang_keluar-390.png", "catat_uang_keluar-desktop.png"],
+      "screen_png_lokal": "design/stitch/catat_uang_keluar/screen.png — screenshot Stitch terpotong (hanya 'Batal & Kembali' + nav); tidak berguna untuk analisis; code.html + render pengganti"
+    },
+    {
+      "slug": "catat_uang_masuk",
+      "remote": { "rawLen": 230399, "rawHash": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f" },
+      "lokal": null,
+      "verdict": "BARU — belum diekspor lokal (arsip baseline 0026; TIDAK dirender/diekspor pada step read-only)",
+      "render": null
+    }
+  ],
+  "before_app": {
+    "keuangan_hp": "before-app/keuangan-hp.png",
+    "keuangan_desktop": "before-app/keuangan-desktop.png",
+    "bundle": "index-BaIUwJFI.js (produksi G8c) / staging index-PzZMVymB.js",
+    "catatan": "capture di staging; data nyata bisnis TEST"
+  },
+  "tanpa_pii": true
+}
