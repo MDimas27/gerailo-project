@@ -1,0 +1,114 @@
+BEGIN
+CREATE EXTENSION
+ plan  
+-------
+ 1..30
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 3
+SET
+SET
+           create_business            
+--------------------------------------
+ 3b765793-5a84-4c2c-85e1-ebbf4047c83f
+(1 row)
+
+INSERT 0 1
+SET
+           create_business            
+--------------------------------------
+ 1744a4d9-7407-4350-ba03-4257af52eb9a
+(1 row)
+
+INSERT 0 1
+RESET
+                          has_function                          
+----------------------------------------------------------------
+ not ok 1 - catat_pengeluaran ada (K1: tanpa p_catatan)        +
+ # Failed test 1: "catat_pengeluaran ada (K1: tanpa p_catatan)"
+(1 row)
+
+                has_function                
+--------------------------------------------
+ not ok 2 - reversi_pengeluaran ada        +
+ # Failed test 2: "reversi_pengeluaran ada"
+(1 row)
+
+docker : psql:<stdin>:54: ERROR:  function "public.catat_pengeluaran(text,bigint,text,timestamptz)" does not exist
+At line:1 char:139
++ ... .sql -Raw | docker exec -i supabase_db_gerailo psql -U postgres -d po ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:<stdin>:54... does not exist:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+LINE 3:      'public.catat_pengeluaran(text,bigint,text,timestamptz)...
+             ^
+psql:<stdin>:59: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:68: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:75: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:82: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:85: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:86: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:90: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:91: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:93: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:94: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:98: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:99: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:101: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:103: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:107: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:109: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:113: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:117: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:120: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:122: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:124: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:126: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:128: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:130: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:152: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:168: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:178: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:188: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:194: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:198: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:202: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:206: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:210: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:212: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:213: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:220: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:226: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:229: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:231: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:233: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:239: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:244: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:245: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:261: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:271: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:273: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:275: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:280: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:282: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:287: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:288: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:291: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:293: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:299: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:301: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:302: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:304: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:306: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:312: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:318: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:319: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:329: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:338: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:346: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:353: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:<stdin>:355: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
