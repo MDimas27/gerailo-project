@@ -1,0 +1,44 @@
+{
+  "stamp": "082200",
+  "shotDir": "docs/evidence/g8c/",
+  "device": "MCP Stitch remote (project 9722280792257201400, updateTime 2026-12-08T05:28:44Z) vs aset lokal",
+  "metode": {
+    "reparitas": "get_project + list_screens (title -> htmlCode.name) + download_file(name) -> string html",
+    "metrik_raw": "rawLen = jumlah code unit UTF-16 html mentah; FNV-1a 32-bit atas UTF-16 code units TANPA zero-padding",
+    "metrik_delta_map": "teks(html) = strip <script>/<style> -> ganti tag dengan spasi -> collapse whitespace -> trim; FNV-1a UTF-16; identik scripts/rebaseline-delta.mjs",
+    "unit": "semua angka = UNIT eksplisit (code unit UTF-16) — #107/#110"
+  },
+  "hasil": [
+    {
+      "slug": "keuangan_sederhana",
+      "screen": "node_5b8784471c434b53bfb1954fe06c35b4",
+      "remote": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1", "baris": 409 },
+      "lokal": { "rawLen": 241070, "rawHash": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "deltaMap7Des": { "lenTeks": 2068, "hash": "480866a1" },
+      "verdict": "unchanged",
+      "tindakan": "tanpa refresh — aset lokal = SSoT visual"
+    },
+    {
+      "slug": "catat_uang_keluar",
+      "screen": "node_a8663333c2b7461fb585fefd95acbc47",
+      "remote": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1", "baris": 251 },
+      "lokal": { "rawLen": 486938, "rawHash": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "deltaMap7Des": { "lenTeks": 1116, "hash": "2faa69f1" },
+      "verdict": "unchanged",
+      "tindakan": "tanpa refresh — dipakai G8c untuk affordance Ubah Kategori"
+    },
+    {
+      "slug": "catat_uang_masuk",
+      "screen": "node_10293540873728401090",
+      "remote": { "rawLen": 230399, "rawHash": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f", "baris": 226 },
+      "verdict": "baru (layar 08 Des 05:28Z)",
+      "tindakan": "ARSIP baseline cycle 0026 — TIDAK dibangun/dipoles di G8c (scope ACC)"
+    }
+  ],
+  "results": [
+    { "nama": "T0 re-paritas keuangan_sederhana", "lulus": true, "detail": "remote 2068/480866a1 == lokal == delta-map 7 Des (unchanged)" },
+    { "nama": "T0 re-paritas catat_uang_keluar", "lulus": true, "detail": "remote 1116/2faa69f1; raw 486938/222aae5f/251 baris (unchanged)" },
+    { "nama": "T0 arsip catat_uang_masuk (0026)", "lulus": true, "detail": "raw 230399/f6f855fa/226 baris; teks 970/105f937f — tercatat sebagai baseline 0026, tidak disentuh G8c" }
+  ],
+  "tanpa_pii": true
+}
