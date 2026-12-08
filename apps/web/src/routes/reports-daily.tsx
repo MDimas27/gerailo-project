@@ -8,6 +8,7 @@ import {
   CHIP_QUICK,
   SUMBER_PENGELUARAN,
   formatRupiah,
+  labelRiwayatKas,
   parseRupiah,
   pengeluaranFormSchema,
   tanggalPengeluaranIso,
@@ -17,14 +18,26 @@ import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
 import { tanggalWib } from "@/lib/beranda";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
-import { bulanBerjalan, useRekapHarian } from "@/hooks/use-reports";
+import {
+  bulanBerjalan,
+  useArusKas,
+  useHitungKasBulan,
+  useRekapHarian,
+  useRiwayatKas,
+} from "@/hooks/use-reports";
 
 export function ReportsDailyPage() {
   const { business, isPending: businessPending } = usePrimaryBusiness();
   const rekap = useRekapHarian(business?.id);
+  const arus = useArusKas(business?.id);
+  const riwayat = useRiwayatKas(business?.id);
   const [bulan, setBulan] = useState(bulanBerjalan());
+  const hitungKas = useHitungKasBulan(business?.id, bulan);
   const [modalBuka, setModalBuka] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
+  const [filterRiwayat, setFilterRiwayat] = useState<"SEMUA" | "MASUK" | "KELUAR">(
+    "SEMUA",
+  );
 
   if (businessPending) {
     return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
@@ -37,6 +50,17 @@ export function ReportsDailyPage() {
   const baris = (rekap.data ?? []).filter((row) =>
     row.tanggal.startsWith(`${bulan}-`),
   );
+  const arusBulan = (arus.data ?? []).filter((row) =>
+    row.tanggal.startsWith(`${bulan}-`),
+  );
+  const totalMasuk = arusBulan.reduce((total, row) => total + row.masuk, 0n);
+  const totalKeluar = arusBulan.reduce((total, row) => total + row.keluar, 0n);
+  const riwayatTampil = (riwayat.data ?? []).filter((row) => {
+    if (filterRiwayat === "SEMUA") {
+      return true;
+    }
+    return row.arah === (filterRiwayat === "MASUK" ? "masuk" : "keluar");
+  });
 
   return (
     <LaporanShell
@@ -91,6 +115,118 @@ export function ReportsDailyPage() {
           {status}
         </p>
       ) : null}
+
+      <div className="mb-3 grid grid-cols-2 gap-2">
+        <div
+          className="rounded-card border border-border bg-surface p-3"
+          data-kartu="inflow"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            Uang Masuk
+          </p>
+          <p
+            className="mt-1 text-lg font-bold text-success"
+            data-nilai={totalMasuk.toString()}
+          >
+            {formatRupiah(totalMasuk)}
+          </p>
+          <p className="text-[11px] text-muted">
+            {hitungKas.data?.masuk ?? 0} transaksi masuk
+          </p>
+        </div>
+        <div
+          className="rounded-card border border-border bg-surface p-3"
+          data-kartu="outflow"
+        >
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            Uang Keluar
+          </p>
+          <p
+            className="mt-1 text-lg font-bold text-danger"
+            data-nilai={totalKeluar.toString()}
+          >
+            {formatRupiah(totalKeluar)}
+          </p>
+          <p className="text-[11px] text-muted">
+            {hitungKas.data?.keluar ?? 0} transaksi keluar
+          </p>
+        </div>
+      </div>
+
+      <section className="mb-3 rounded-card border border-border bg-surface p-4">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">Riwayat Kas Terbaru</h2>
+          <Link className="text-xs font-semibold text-primary" to="/reports/cashflow">
+            Lihat Semua
+          </Link>
+        </div>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {(
+            [
+              ["SEMUA", "Semua"],
+              ["MASUK", "Uang Masuk"],
+              ["KELUAR", "Uang Keluar"],
+            ] as const
+          ).map(([nilai, label]) => (
+            <button
+              aria-pressed={filterRiwayat === nilai}
+              className={
+                filterRiwayat === nilai
+                  ? "rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-white"
+                  : "rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted hover:bg-background"
+              }
+              data-filter-riwayat={nilai}
+              key={nilai}
+              onClick={() => setFilterRiwayat(nilai)}
+              type="button"
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+        {riwayat.isPending ? (
+          <p className="mt-2 text-xs text-muted">Memuat riwayat kas...</p>
+        ) : riwayatTampil.length === 0 ? (
+          <p className="mt-2 text-xs text-muted">
+            Belum ada transaksi kas pada periode ini.
+          </p>
+        ) : (
+          <ul className="mt-2 divide-y divide-border/60">
+            {riwayatTampil.map((row) => (
+              <li
+                className="flex items-center justify-between gap-3 py-2"
+                data-riwayat-item
+                key={row.id}
+              >
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-ink" data-label>
+                    {labelRiwayatKas({
+                      arah: row.arah,
+                      akunNama: row.akunNama,
+                      kejadian: row.kejadian,
+                      orderNomor: row.orderNomor,
+                      reversiDariId: row.reversiDariId,
+                    })}
+                  </p>
+                  <p className="text-[11px] text-muted">
+                    {row.akunNama} · {waktuRiwayatKas(row.tanggal)}
+                  </p>
+                </div>
+                <span
+                  className={
+                    row.arah === "masuk"
+                      ? "shrink-0 text-sm font-bold text-success"
+                      : "shrink-0 text-sm font-bold text-danger"
+                  }
+                >
+                  {row.arah === "masuk" ? "+" : "-"}
+                  {formatRupiah(row.jumlah)}
+                </span>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
 
       {modalBuka ? (
         <ModalCatatKeluar
@@ -170,6 +306,18 @@ function labelTanggalWib(tanggal: string, sekarang: Date = new Date()): string {
   }).format(sekarang);
 
   return `Hari Ini, ${namaTanggal} · Pukul ${jam} WIB`;
+}
+
+/** Waktu baris riwayat kas (WIB) — pola Intl beranda, tanpa dependensi baru. */
+function waktuRiwayatKas(waktu: string): string {
+  const tanggal = tanggalWib(waktu);
+  const jam = new Intl.DateTimeFormat("id-ID", {
+    hour: "2-digit",
+    hour12: false,
+    minute: "2-digit",
+    timeZone: "Asia/Jakarta",
+  }).format(new Date(waktu));
+  return `${tanggal} · ${jam} WIB`;
 }
 
 // G8b — modal bottom-sheet ala Stitch (menggantikan panel collapsible G8).

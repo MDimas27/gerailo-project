@@ -34,6 +34,11 @@
       "nama": "T4 modal + CTA (panel G8 dihapus)",
       "lulus": true,
       "detail": "PanelCatatPengeluaran dihapus → CTA Catat Keluar (merah) + ModalCatatKeluar bottom-sheet: hero nominal+badge, 4 quick chip BIGINT, 7 chip kategori (data-chip-kategori), sumber card tanpa saldo (data-sumber), tanggal native Ubah + label WIB (N2), Simpan/Batal, Esc/scrim/fokus; tanpa 6 pola DROPPED; lokal: typecheck 0, lint 0 error (1 warning lama), Vitest 393 passed, mojibake OK"
+    },
+    {
+      "nama": "T5 inflow/outflow + riwayat kas",
+      "lulus": true,
+      "detail": "kartu Uang Masuk/Keluar = Σ v_arus_kas bulan berjalan (data-nilai bigint) + count journal_lines kas/bank; Riwayat Kas Terbaru 5 baris (data-riwayat-item, label N1 via labelRiwayatKas, 3 chip filter); read-only security_invoker; typecheck 0, lint 0 error, mojibake OK"
     }
   ],
   "catatan": "evidence kanonik dimulai T0 (#101); baris ditambah per task; unit angka eksplisit (#107)",

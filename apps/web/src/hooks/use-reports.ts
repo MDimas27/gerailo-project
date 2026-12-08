@@ -220,6 +220,135 @@ export function useArusKas(businessId: string | null | undefined) {
   });
 }
 
+/** Baris Riwayat Kas Terbaru (G8b) — read-only journal_lines kas/bank (1-1010/1-1020). */
+export type RiwayatKasRow = {
+  id: string;
+  tanggal: string;
+  arah: "masuk" | "keluar";
+  jumlah: bigint;
+  akunNama: string;
+  kejadian: string;
+  orderNomor: string | null;
+  reversiDariId: string | null;
+};
+
+type RawRiwayatKas = {
+  id: string;
+  tanggal: string;
+  debit: string | number | null;
+  kredit: string | number | null;
+  accounts?: { kode: string; nama: string } | null;
+  journal_entries?: {
+    kejadian: string;
+    reversi_dari_id: string | null;
+    orders?: { nomor: string } | null;
+  } | null;
+};
+
+/**
+ * 5 transaksi kas/bank terbaru (read-only). Filter `accounts!inner` + `in`
+ * menyaring baris kas/bank di server; fallback filter klien menjaga bila
+ * embedded filter tidak diterapkan PostgREST.
+ */
+export function useRiwayatKas(businessId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["riwayat-kas", businessId],
+    enabled: Boolean(businessId),
+    queryFn: async (): Promise<RiwayatKasRow[]> => {
+      if (!businessId) {
+        return [];
+      }
+
+      const { data, error } = await supabase
+        .from("journal_lines")
+        .select(
+          "id,tanggal,debit,kredit,accounts!inner(kode,nama),journal_entries(kejadian,reversi_dari_id,orders(nomor))",
+        )
+        .eq("business_id", businessId)
+        .in("accounts.kode", ["1-1010", "1-1020"])
+        .order("tanggal", { ascending: false })
+        .limit(20);
+
+      if (error) {
+        throw error;
+      }
+
+      return ((data ?? []) as unknown as RawRiwayatKas[])
+        .filter((row) => {
+          const kode = row.accounts?.kode ?? "";
+          return kode === "1-1010" || kode === "1-1020";
+        })
+        .slice(0, 5)
+        .map((row) => {
+          const debit = parseRupiah(row.debit ?? "0");
+          const kredit = parseRupiah(row.kredit ?? "0");
+          return {
+            id: row.id,
+            tanggal: row.tanggal,
+            arah: debit > kredit ? "masuk" : "keluar",
+            jumlah: debit > kredit ? debit : kredit,
+            akunNama: row.accounts?.nama ?? "",
+            kejadian: row.journal_entries?.kejadian ?? "",
+            orderNomor: row.journal_entries?.orders?.nomor ?? null,
+            reversiDariId: row.journal_entries?.reversi_dari_id ?? null,
+          };
+        });
+    },
+  });
+}
+
+/** Jumlah transaksi kas/bank bulan berjalan (sub-label kartu Inflow/Outflow). */
+export function useHitungKasBulan(
+  businessId: string | null | undefined,
+  bulan: string,
+) {
+  return useQuery({
+    queryKey: ["hitung-kas-bulan", businessId, bulan],
+    enabled: Boolean(businessId && bulan),
+    queryFn: async (): Promise<{ masuk: number; keluar: number }> => {
+      if (!businessId || !bulan) {
+        return { masuk: 0, keluar: 0 };
+      }
+
+      const [tahun, bulanAngka] = bulan.split("-").map(Number);
+      const awal = `${bulan}-01`;
+      const berikut = new Date(Date.UTC(tahun ?? 2026, bulanAngka ?? 1, 1))
+        .toISOString()
+        .slice(0, 10);
+
+      const { data, error } = await supabase
+        .from("journal_lines")
+        .select("debit,kredit,accounts!inner(kode)")
+        .eq("business_id", businessId)
+        .in("accounts.kode", ["1-1010", "1-1020"])
+        .gte("tanggal", awal)
+        .lt("tanggal", berikut);
+
+      if (error) {
+        throw error;
+      }
+
+      let masuk = 0;
+      let keluar = 0;
+      for (const row of (data ?? []) as unknown as RawRiwayatKas[]) {
+        const kode = row.accounts?.kode ?? "";
+        if (kode !== "1-1010" && kode !== "1-1020") {
+          continue;
+        }
+        const debit = parseRupiah(row.debit ?? "0");
+        const kredit = parseRupiah(row.kredit ?? "0");
+        if (debit > kredit) {
+          masuk += 1;
+        } else if (kredit > debit) {
+          keluar += 1;
+        }
+      }
+
+      return { masuk, keluar };
+    },
+  });
+}
+
 export function usePiutangUmp(businessId: string | null | undefined) {
   return useQuery({
     queryKey: ["piutang-ump", businessId],

@@ -277,7 +277,9 @@ test("G8b: modal catat keluar → jurnal T9 → inflow/outflow → riwayat kas",
   const labelJujur: boolean[] = [];
   for (let i = 0; i < jumlahItem; i += 1) {
     const label = (await item.nth(i).locator("[data-label]").innerText()).trim();
-    labelJujur.push(/^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran)/.test(label));
+    labelJujur.push(
+      /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label),
+    );
   }
   const filterChips = await page.locator("[data-filter-riwayat]").count();
   catat(
