@@ -1,0 +1,56 @@
+{
+  "stamp": "080000",
+  "shotDir": "docs/evidence/0028/",
+  "device": "desktop (SMOKE_DESKTOP=1) + capture — staging 9 Des",
+  "bundle_staging": "index-PZy6VK-j.js (@ 593f044, CI 48254500330 4/4; pra-0028-UI = index-BgJvSGJf.js @ b3766f1)",
+  "ci": {
+    "staging": "48254500330 @ 593f044 (quality+db-tests+db-migrate-staging+deploy-staging; migrasi 0028 ter-apply staging)",
+    "riwayat": [
+      "2472978 T0 (STEP 0 + aset in-place + plan)",
+      "1ca4312 T2 (migrasi 0028 + pgTAP RED->HIJAU Files=28 Tests=821 + types + DATA-MODEL + API-CONTRACTS)",
+      "913e296 T3 (bukti.ts Vitest 463)",
+      "b3766f1 T3b (smoke RED 27 PASS + 4 FAIL vs bundle pra-0028-UI index-BgJvSGJf.js — SEBELUM T4)",
+      "593f044 T4 (UI)"
+    ]
+  },
+  "results": [
+    {
+      "nama": "T1 migrasi 0028 + T2 pgTAP",
+      "lulus": true,
+      "detail": "bucket privat bukti-transaksi (1 MB config; jpeg/png/webp; on conflict do nothing) + tabel journal_bukti (entry_id unique FK ON DELETE RESTRICT; CHECK bukti_path_pemilik) + RLS owner 4 policy + REVOKE anon/service_role (#74) + policy storage 4 arah; RED terbukti (red-pgtap.txt: Failed 28/28, 42P01) -> HIJAU 30 assertion (lintas usaha 0 baris/42501; hapus lampiran tidak menghapus entry; confdeltype=r; jurnal tanpa grant DELETE = 42501) -> regresi penuh Files=28 Tests=821 (791+30)"
+    },
+    {
+      "nama": "T3 Vitest",
+      "lulus": true,
+      "detail": "bukti.ts RED dulu (Cannot find module ./bukti.js) -> pathBukti N1 uuid (nama asli TIDAK tersimpan)/validasiFileBukti <=1 MB + tipe/ekstensiDariMime/konstanta eksak -> 463 (455+8; deviasi +1 edge file kosong dinyatakan); money.ts nol sentuhan"
+    },
+    {
+      "nama": "T3b smoke RED (koreksi urutan #115-1)",
+      "lulus": true,
+      "detail": "CEK23-26 dijalankan SEBELUM T4 di-push — bundle pra-0028-UI index-BgJvSGJf.js (CEK0; string bukti nol di bundle terverifikasi fetch) -> 27 PASS + 4 FAIL (elemen belum ada); fixture gambar SINTETIS PNG 1x1 (Q4)"
+    },
+    {
+      "nama": "T4 UI",
+      "lulus": true,
+      "detail": "seksi bukti eksak desain di kedua modal (posisi Tanggal -> Bukti -> Dampak; badge Opsional; keluar: tombol + preview grid 2 kolom; masuk: tombol penuh + preview ACC Q1) + alur dua-fase simpan->entry_id->upload->lampir (gagal = pesan jujur) + chip Bukti terlampir + LightboxBukti (signed URL TTL 10 mnt N3 + staleTime 9 mnt re-fetch) + Hapus Bukti (N2: delete object + baris)"
+    },
+    {
+      "nama": "T5 smoke staging",
+      "lulus": true,
+      "detail": "g8-smoke 31/31 PASS 1,1 mnt (CEK0-26): C23 seksi+simpan+upload+chip+path N1 uuid (nama asli tidak tersimpan); C24 lightbox signed URL 200 image/jpeg + hapus (chip hilang + baris 0 + object hilang sign 400) + ganti (unique 23505); C25 seksi masuk + preview (ACC Q1) + simpan + chip; C26 file >1 MB/gif ditolak pesan eksak (bukti 4->4 tidak bertambah) + anon 401 + absensi halaman publik 0 bocor"
+    },
+    {
+      "nama": "T5 regresi staging",
+      "lulus": true,
+      "detail": "beranda + m8-t10 PASS 2/2 17,8 dtk (--workers=1)"
+    },
+    {
+      "nama": "N1-N3 + Q3 pengikat",
+      "lulus": true,
+      "detail": "N1: path {business_id}/{entry_id}/{uuid}.{ext} (nama asli tidak pernah tersimpan — bukti C23 file uji 'struk-ibu-dewi.jpg' tidak muncul di path); N2: hapus/ganti di-smoke (chip hilang + baris 0 + object sign 400; unique 23505); N3: TTL 10 mnt + staleTime 9 mnt re-fetch (pola use-qris); Q3a: policy 4 arah folder pertama = business_id owner + CHECK folder kedua = entry_id; Q3b: file_size_limit 1 MB di config bucket (pgTAP) + validator klien; Q3c: absensi halaman publik (buyer /t/* + katalog /toko/*) 0 bocor (C26)"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=28, Tests=821", "vitest": "463" },
+  "tanpa_pii": true,
+  "catatan": "fixture gambar = sintetis (PNG 1x1 buatan, Q4); foto struk asli tidak pernah dipakai; PII bersih"
+}

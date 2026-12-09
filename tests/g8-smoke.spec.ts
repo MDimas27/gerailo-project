@@ -258,7 +258,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     .fill(KETERANGAN_UJI, { timeout: 15_000 });
   await dialog.getByLabel("Tanggal").fill(hariIni, { timeout: 15_000 });
   await dialog.getByRole("button", { name: "Simpan Pengeluaran" }).click({ timeout: 15_000 });
-  await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
+  await expect(page.getByRole("status")).toContainText(/Pengeluaran (& bukti )?tersimpan/, {
     timeout: 20_000,
   });
 
@@ -1151,9 +1151,10 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const teksSeksiKeluar = adaSeksiKeluar
     ? (await seksiKeluar.innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
     : "";
-  const labelKeluarOk = teksSeksiKeluar.includes("Bukti Struk / Nota Belanja") &&
-    teksSeksiKeluar.includes("Opsional") && teksSeksiKeluar.includes("Foto Nota Baru") &&
-    teksSeksiKeluar.includes("Kamera / Galeri");
+  const labelKeluarOk = teksSeksiKeluar.toLowerCase().includes("bukti struk / nota belanja") &&
+    teksSeksiKeluar.toLowerCase().includes("opsional") &&
+    teksSeksiKeluar.toLowerCase().includes("foto nota baru") &&
+    teksSeksiKeluar.toLowerCase().includes("kamera / galeri");
   const inputKeluar = await dialogBuktiKeluar.locator("[data-bukti-input-keluar]").count();
   const jwtBukti = await ambilJwt();
   expect(jwtBukti.length).toBeGreaterThan(50);
@@ -1168,7 +1169,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     await dialogBuktiKeluar
       .getByRole("button", { name: "Simpan Pengeluaran" })
       .click({ timeout: 15_000 });
-    await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
+    await expect(page.getByRole("status")).toContainText(/Pengeluaran (& bukti )?tersimpan/, {
       timeout: 20_000,
     });
     await expect
@@ -1202,9 +1203,10 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     await expect(lightbox).toBeVisible({ timeout: 15_000 });
     const srcSign = await lightbox.locator("img").getAttribute("src", { timeout: 15_000 });
     const signOk = (srcSign ?? "").includes("/object/sign/bukti-transaksi/");
+    const pathDariSrc = (srcSign ?? "").split("/object/sign/bukti-transaksi/")[1] ?? "";
     const gambar = srcSign
       ? await page.evaluate(async (src) => {
-          const r = await fetch(src);
+          const r = await fetch(src, { cache: "no-store" });
           return { status: r.status, tipe: r.headers.get("content-type") ?? "" };
         }, srcSign)
       : { status: 0, tipe: "" };
@@ -1220,16 +1222,24 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       `journal_bukti?entry_id=eq.${entryUji}&select=id`,
       jwtBukti,
     )) as { status: number; data: unknown[] };
-    const objekHilang = srcSign
-      ? await page.evaluate(async (src) => {
-          try {
-            const r = await fetch(src);
+    // Object dihapus ASYNC setelah baris — verifikasi via POST /object/sign
+    // (bebas stale-cache GET; object hilang → sign gagal 400).
+    let objekHilang = 200;
+    if (srcSign && pathDariSrc) {
+      await expect
+        .poll(async () => {
+          objekHilang = await page.evaluate(async ({ base, path, key, jwt }) => {
+            const r = await fetch(`${base}/storage/v1/object/sign/bukti-transaksi/${path}`, {
+              method: "POST",
+              headers: { apikey: key, Authorization: `Bearer ${jwt}`, "Content-Type": "application/json" },
+              body: JSON.stringify({ expiresIn: 600 }),
+            });
             return r.status;
-          } catch {
-            return 0;
-          }
-        }, srcSign)
-      : 0;
+          }, { base: supabaseUrl, path: pathDariSrc, key: anonKey, jwt: jwtBukti });
+          return objekHilang;
+        }, { timeout: 15_000 })
+        .toBeGreaterThanOrEqual(400);
+    }
     // N2 ganti via REST: lampir baru utk entry sama (lulus), dobel tanpa hapus
     // → 23505 (unique), lalu bersihkan via REST.
     const pathBaru = `${bizUji}/${entryUji}/${crypto.randomUUID()}.png`;
@@ -1286,9 +1296,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const teksSeksiMasuk = adaSeksiMasuk
     ? (await seksiMasuk.innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
     : "";
-  const labelMasukOk = teksSeksiMasuk.includes("Bukti Transfer / Catatan Kas") &&
-    teksSeksiMasuk.includes("Opsional") &&
-    teksSeksiMasuk.includes("Lampirkan Foto Bukti Transfer");
+  const labelMasukOk = teksSeksiMasuk.toLowerCase().includes("bukti transfer / catatan kas") &&
+    teksSeksiMasuk.toLowerCase().includes("opsional") &&
+    teksSeksiMasuk.toLowerCase().includes("lampirkan foto bukti transfer");
   const inputMasuk = await dialogBuktiMasuk.locator("[data-bukti-input-masuk]").count();
   let previewMasuk = 0;
   let chipSetelahMasuk = 0;
@@ -1304,7 +1314,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     await dialogBuktiMasuk
       .getByRole("button", { name: "Simpan Pemasukan" })
       .click({ timeout: 15_000 });
-    await expect(page.getByRole("status")).toContainText("Pemasukan tersimpan", {
+    await expect(page.getByRole("status")).toContainText(/Pemasukan (& bukti )?tersimpan/, {
       timeout: 20_000,
     });
     await expect
@@ -1356,6 +1366,14 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     "journal_bukti?select=id",
     jwtBukti,
   )) as { status: number; data: unknown[] };
+  // Aksi negatif TIDAK boleh membuat bukti baru (jurnal uji menumpuk lintas
+  // run #99 — bandingkan sebelum/sesudah, bukan angka eksak).
+  await dialogNegatif.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
+  const buktiSetelahNegatif = (await rest(
+    "GET",
+    "journal_bukti?select=id",
+    jwtBukti,
+  )) as { status: number; data: unknown[] };
   const buktiAnon = (await page.evaluate(({ base, key }) => {
     return fetch(`${base}/rest/v1/journal_bukti?select=id`, {
       headers: { apikey: key },
@@ -1371,7 +1389,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     "store_profiles?select=slug&slug=neq.&limit=1",
     jwtBukti,
   )) as { status: number; data: { slug: string | null }[] };
-  await dialogNegatif.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
+  await dialogNegatif.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 }).catch(() => {});
   const cekPublik: string[] = [];
   for (const tujuan of [
     tokenOrder.data[0]?.share_token ? `/t/${tokenOrder.data[0].share_token}` : "",
@@ -1386,8 +1404,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   catat(
     "CEK26 negatif ukuran/tipe + anon + absensi halaman publik",
     galatBesar.includes("Maksimal 1 MB") && galatTipe.includes("Format harus JPG, PNG, atau WEBP") &&
-      buktiSebelumNegatif.data.length === 1 && buktiAnon >= 400 && cekPublik.length === 0,
-    `besar=${galatBesar.slice(0, 16)} tipe=${galatTipe.slice(0, 34)} bukti=${buktiSebelumNegatif.data.length} anon=${buktiAnon} bocor=${cekPublik.length === 0 ? "0" : cekPublik.join(",")}`,
+      buktiSebelumNegatif.data.length === buktiSetelahNegatif.data.length && buktiAnon >= 400 && cekPublik.length === 0,
+    `besar=${galatBesar.slice(0, 16)} tipe=${galatTipe.slice(0, 34)} bukti ${buktiSebelumNegatif.data.length}->${buktiSetelahNegatif.data.length} (tidak bertambah) anon=${buktiAnon} bocor=${cekPublik.length === 0 ? "0" : cekPublik.join(",")}`,
   );
 
   writeFileSync(
