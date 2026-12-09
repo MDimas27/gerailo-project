@@ -114,7 +114,7 @@ laporan-shell.tsx` (judul/deskripsi prop; aksi header), `lib/beranda.ts`
 | # | Task | Jenis | File utama | Commit | Selesai |
 |---|---|---|---|---|---|
 | 0 | **Paritas + evidence base**: verifikasi `keuangan_sederhana` UNCHANGED (480866a1 — sudah T0 G8c/G8d-prep); **salin** render desain (390+desktop) + BEFORE ke `docs/evidence/g8d/` + **plan commit** | docs | `docs/evidence/g8d/` + plan | `g8d: T0` | [ ] |
-| 1 | **Vitest RED dulu** (`is not exported`): `packages/shared/src/lib-keuangan-ui.ts` — ① `waktuRelatifWib(waktu, sekarang)` → "Hari Ini · HH:MM" / "Kemarin · HH:MM" / "DD MMM · HH:MM" (WIB) ② `formatPersenLabaKotor(labaKotor, pendapatan)` → "37,5%" (BigInt ÷ 1000 permil; **tanpa `Number()`**; `pendapatan ≤ 0` → `""`) ③ `labelStatusPesanan(status)` (7 enum → teks Indonesia) ④ `tagihan-wa.ts` — `templateTagihWa({nama, nomor, sisa})` / `templatePengingatWa({nama, nomor, sisa, jatuhTempo})` + `tautanWaPelanggan(nomor, teks)` = **reuse `tautanWaKatalog`** (normalisasi; null bila telepon tidak valid) | kode | `packages/shared/src/tagihan-wa.ts` + `lib-keuangan-ui.ts` + `.test.ts`, `docs/evidence/g8d/red-vitest.txt` | `g8d: T1` | [ ] |
+| 1 | **Vitest RED dulu** (`is not exported`): `packages/shared/src/tagihan-wa.ts` — `templateTagihWa`/`templatePengingatWa`/`tautanWaPelanggan` (reuse normalisasi `tautanWaKatalog`); `apps/web/src/lib/keuangan-ui.ts` — ① `waktuRelatifWib` ② `formatPersenLabaKotor` (BigInt, N3: pendapatan ≤0 → null) ③ `labelStatusPesanan` (7 enum → teks Indonesia) | kode | `packages/shared/src/tagihan-wa.ts` (+`.test.ts`), `apps/web/src/lib/keuangan-ui.ts` (+`.test.ts`), `docs/evidence/g8d/red-vitest.txt` | `g8d: T1` | [x] |
 | 2 | **Smoke spec RED dulu**: perbarui `tests/g8-smoke.spec.ts` — RED selector C1–C8 (judul "Laporan & Keuangan" + subtitle; `[data-piutang-kartu]` avatar/badge/kolom; tombol WA `[data-wa='tagih'/'pengingat']` berupa `<a href>`; ikon arah `[data-arah]`; chip `[data-nilai='laba_persen']`; Riwayat `[data-waktu-relatif]`/chip akun; collapsible `[data-seksi='rekap-harian']`; footer `[data-footer='unduh']`) + **judul lama "Rekap harian" tidak ada lagi** + absensi 4 pola tetap + **mask PII**: detail smoke TIDAK memuat nomor WA/href/telepon | test | `tests/g8-smoke.spec.ts`, `docs/evidence/g8d/red-smoke.txt` | `g8d: T2` | [ ] |
 | 3 | **Implement UI C1–C8** (murni presentasi, data existing): C1 header via prop; C2 kartu item (avatar inisial dari `customer_nama` (null → "•"), badge mapping, 2 kolom, CTA WA `<a>` + Catat Lunas tetap); C3 ikon arah; C4 chip % (helper); C6 riwayat kaya (avatar arah, chip akun, waktu relatif, teks utama = keterangan bila ada); C7 badge "N Belum Lunas" + total sisa + tombol WA per item (Pengingat hanya bila due); C8 collapsible "Rekap Harian" (pemilih bulan + tabel) + footer card unduh/cetak + **hapus baris tab lama** + tautan "Lihat detail" per seksi | UI | `apps/web/src/routes/reports-daily.tsx`, `apps/web/src/components/laporan-shell.tsx` (prop `aksiHeader` opsional default true), `apps/web/src/hooks/use-reports.ts` (tambah `due_date` per item — read-only `orders`) | `g8d: T3` | [ ] |
 | 4 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle + pgTAP **25/738 tetap** dari log) | ops | — | (T3) | [ ] |
@@ -203,8 +203,15 @@ checkpoint.
 - (pra-isi, **sadar**) Kejujuran: **2 elemen menunggu DB** (hero saldo 0027,
   Catat Masuk 0026) → **G8e kecil** setelah 0026/0027; halaman belum 100%
   desain sampai itu.
-- (pra-isi) C7 tanpa tautan buyer (`/t/`) — `v_piutang_ump` tidak memuat token;
+- (pra-isi) C7 tanpa tautan buyer (`/t/`) - `v_piutang_ump` tidak memuat token;
   template tagihan/pengingat = teks manual (tanpa link karangan).
+- (pra-isi, **sadar**) Path helper deviasi kecil: `waktuRelatifWib`/
+  `formatPersenLabaKotor`/`labelStatusPesanan` di **`apps/web/src/lib/
+  keuangan-ui.ts`** (bukan `packages/shared`) — keluarga kalender WIB
+  (`tanggalWib`) dan mapping UI ada di apps/web; menaruhnya di shared berarti
+  **duplikasi `tanggalWib`**. `tagihan-wa.ts` tetap shared (butuh
+  `formatRupiah` + `tautanWaKatalog`). Dinyatakan agar review tidak salah
+  temuan.
 
 ## 9. BACKLOG (temuan sesi ini yang di luar scope)
 

@@ -1,0 +1,25 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+ [32m✓[39m packages/shared/src/tagihan-wa.test.ts[2m > [22mtemplateTagihWa (C7)[2m > [22mmemuat nama, nomor order, dan sisa (formatRupiah)[32m 7[2mms[22m[39m
+ [32m✓[39m packages/shared/src/tagihan-wa.test.ts[2m > [22mtemplateTagihWa (C7)[2m > [22mnama null -> sapaan netral (tanpa karangan)[32m 2[2mms[22m[39m
+ [32m✓[39m packages/shared/src/tagihan-wa.test.ts[2m > [22mtemplatePengingatWa (C7 — hanya bila due_date ada)[2m > [22mmemuat nomor, sisa, dan jatuh tempo[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/tagihan-wa.test.ts[2m > [22mtautanWaPelanggan (reuse normalisasi #108)[2m > [22m0812… -> wa.me/62812… dengan teks ter-encode[32m 1[2mms[22m[39m
+ [32m✓[39m packages/shared/src/tagihan-wa.test.ts[2m > [22mtautanWaPelanggan (reuse normalisasi #108)[2m > [22mtelepon tidak valid (<8 digit) -> null (tombol nonaktif)[32m 2[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mwaktuRelatifWib (G8d)[2m > [22mHari Ini · HH:MM (kalender WIB)[32m 13[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mwaktuRelatifWib (G8d)[2m > [22mKemarin · HH:MM[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mwaktuRelatifWib (G8d)[2m > [22mN3 — batas tengah malam WIB: 16:59Z = 23:59 WIB -> 'Kemarin' terhadap sekarang 00:00 WIB[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mwaktuRelatifWib (G8d)[2m > [22mN3 — 17:00Z = 00:00 WIB -> 'Hari Ini'[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mwaktuRelatifWib (G8d)[2m > [22mselisih >2 hari -> 'DD MMM · HH:MM'[33m 963[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mformatPersenLabaKotor (G8d)[2m > [22m1 desimal: 36000/96000 -> '37,5%'[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mformatPersenLabaKotor (G8d)[2m > [22mN3 — pendapatan 0 -> null (chip disembunyikan, bukan NaN/0%)[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mformatPersenLabaKotor (G8d)[2m > [22mlaba kotor negatif -> '-12,5%'[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mformatPersenLabaKotor (G8d)[2m > [22mtrunc 1 desimal tanpa Number(): 1n/3n -> '33,3%'[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mlabelStatusPesanan (teks presentasi dari enum kanonik)[2m > [22m7 enum kanonik -> teks Indonesia[32m 1[2mms[22m[39m
+ [32m✓[39m apps/web/src/lib/keuangan-ui.test.ts[2m > [22mlabelStatusPesanan (teks presentasi dari enum kanonik)[2m > [22mstatus di luar enum -> teks mentah (jujur)[32m 0[2mms[22m[39m
+
+[2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
+[2m      Tests [22m [1m[32m16 passed[39m[22m[90m (16)[39m
+[2m   Start at [22m 06:59:14
+[2m   Duration [22m 3.72s[2m (transform 469ms, setup 0ms, collect 806ms, tests 1.01s, environment 1ms, prepare 1.79s)[22m
+

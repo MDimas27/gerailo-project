@@ -8,4 +8,5 @@ export * from "./pengeluaran.js";
 export * from "./reports.js";
 export * from "./schemas/index.js";
 export * from "./store-profile.js";
+export * from "./tagihan-wa.js";
 export * from "./wa-update.js";

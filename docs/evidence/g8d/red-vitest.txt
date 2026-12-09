@@ -1,0 +1,46 @@
+
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+
+[31m⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Suites 2 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/tagihan-wa.test.ts[2m [ packages/shared/src/tagihan-wa.test.ts ][22m
+[31m[1mError[22m: Cannot find module './tagihan-wa.js' imported from 'D:/myproject/gerailo-project/packages/shared/src/tagihan-wa.test.ts'[39m
+[36m [2m❯[22m packages/shared/src/tagihan-wa.test.ts:[2m6:1[22m[39m
+    [90m  4| [39m[35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m"vitest"[39m[33m;[39m
+    [90m  5| [39m
+    [90m  6| [39m[35mimport[39m {
+    [90m   | [39m[31m^[39m
+    [90m  7| [39m  tautanWaPelanggan[33m,[39m
+    [90m  8| [39m  templatePengingatWa[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url ./tagihan-wa.js (resolved id: ./tagihan-wa.js) in D:/myproject/gerailo-project/packages/shared/src/tagihan-wa.test.ts. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@26.6_3a2f7facbc180c43a2e319d44cc41ec5/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯[22m[39m
+
+[41m[1m FAIL [22m[49m apps/web/src/lib/keuangan-ui.test.ts[2m [ apps/web/src/lib/keuangan-ui.test.ts ][22m
+[31m[1mError[22m: Cannot find module './keuangan-ui.js' imported from 'D:/myproject/gerailo-project/apps/web/src/lib/keuangan-ui.test.ts'[39m
+[36m [2m❯[22m apps/web/src/lib/keuangan-ui.test.ts:[2m6:1[22m[39m
+    [90m  4| [39m[35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m [32m"vitest"[39m[33m;[39m
+    [90m  5| [39m
+    [90m  6| [39m[35mimport[39m {
+    [90m   | [39m[31m^[39m
+    [90m  7| [39m  formatPersenLabaKotor[33m,[39m
+    [90m  8| [39m  labelStatusPesanan[33m,[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22m[39m
+[31m[1mSerialized Error:[22m[39m [90m{ code: 'ERR_MODULE_NOT_FOUND' }[39m
+[31m[1mCaused by: Error[22m: Failed to load url ./keuangan-ui.js (resolved id: ./keuangan-ui.js) in D:/myproject/gerailo-project/apps/web/src/lib/keuangan-ui.test.ts. Does the file exist?[39m
+[90m [2m❯[22m loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@26.6_3a2f7facbc180c43a2e319d44cc41ec5/node_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m2 failed[39m[22m[90m (2)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 06:58:03
+[2m   Duration [22m 2.72s[2m (transform 380ms, setup 0ms, collect 0ms, tests 0ms, environment 1ms, prepare 2.29s)[22m
+
