@@ -1,0 +1,52 @@
+﻿
+[1m[46m RUN [49m[22m [36mv3.2.7 [39m[90mD:/myproject/gerailo-project[39m
+
+node.exe : [1m[43m DEPRECATED [49m[22m [33m'basic' reporter is deprecated and will be removed in Vitest v3.
+At C:\Users\mdima\AppData\Local\fnm_multishells\17336_1796346766499\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ([1m[43m DEPRE...d in Vitest v3.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Remove 'basic' from 'reporters' option. To match 'basic' reporter 100%, use configuration:
+{
+  "test": {
+    "reporters": [
+      [
+        "default",
+        {
+          "summary": false
+        }
+      ]
+    ]
+  }
+}[39m
+
+
+[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m[1m[41m Failed Suites 1 [49m[22m[31mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[39m
+
+[41m[1m FAIL [22m[49m packages/shared/src/bukti.test.ts[2m [ packages/shared/src/bukti.test.ts ][22m
+[31m[1mError[22m: Cannot find module './bukti.js' imported from 
+'D:/myproject/gerailo-project/packages/shared/src/bukti.test.ts'[39m
+[36m [2mΓ¥»[22m packages/shared/src/bukti.test.ts:[2m8:1[22m[39m
+    [90m  6| [39m[35mimport[39m { describe[33m,[39m expect[33m,[39m it } [35mfrom[39m 
+[32m"vitest"[39m[33m;[39m
+    [90m  7| [39m
+    [90m  8| [39m[35mimport[39m {
+    [90m   | [39m[31m^[39m
+    [90m  9| [39m  [33mMAKS_BUKTI[39m[33m,[39m
+    [90m 10| [39m  [33mMIME_BUKTI[39m[33m,[39m
+
+[31m[1mCaused by: Error[22m: Failed to load url ./bukti.js (resolved id: ./bukti.js) in 
+D:/myproject/gerailo-project/packages/shared/src/bukti.test.ts. Does the file exist?[39m
+[90m [2mΓ¥»[22m loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@26.6_3a2f7facbc180c43a2e319d44cc41ec5/nod
+e_modules/vite/dist/node/chunks/config.js:[2m22907:33[22m[39m
+
+[31m[2mΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»ΓÄ»[1/1]ΓÄ»[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [2mno tests[22m
+[2m   Start at [22m 14:11:17
+[2m   Duration [22m 1.58s[2m (transform 121ms, setup 0ms, collect 0ms, tests 0ms, environment 1ms, prepare 544ms)[22m
+

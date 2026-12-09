@@ -4,6 +4,7 @@ export * from "./customers.js";
 export * from "./katalog-wa.js";
 export * from "./kurir.js";
 export * from "./money.js";
+export * from "./bukti.js";
 export * from "./pemasukan.js";
 export * from "./pengeluaran.js";
 export * from "./reports.js";
