@@ -6,6 +6,7 @@ import {
   type PnlBulan,
 } from "@gerailo/shared";
 
+import { parseSaldo } from "@gerailo/shared";
 import { supabase } from "@/lib/supabase";
 import { jumlahPendapatanHariIni, rentangHariWib } from "@/lib/beranda";
 
@@ -400,6 +401,42 @@ export function useRiwayatKas(
 }
 
 /** Jumlah transaksi kas/bank bulan berjalan (sub-label kartu Inflow/Outflow). */
+export function useSaldoAkun(businessId: string | null | undefined) {
+  return useQuery({
+    queryKey: ["saldo-akun", businessId],
+    enabled: Boolean(businessId),
+    queryFn: async (): Promise<SaldoAkunRow[]> => {
+      if (!businessId) {
+        return [];
+      }
+
+      const { data, error } = await supabase
+        .from("v_saldo_akun")
+        .select("akun_kode,akun_nama,saldo")
+        .eq("business_id", businessId)
+        .order("akun_kode");
+
+      if (error) {
+        throw error;
+      }
+
+      return ((data ?? []) as unknown as Record<string, string | number | null>[])
+        .map((row) => ({
+          akun_kode: String(row.akun_kode ?? ""),
+          akun_nama: String(row.akun_nama ?? ""),
+          // N1: saldo bisa negatif — parseSaldo negatif aman (tanpa lempar).
+          saldo: parseSaldo(row.saldo == null ? "0" : String(row.saldo)),
+        }));
+    },
+  });
+}
+
+export type SaldoAkunRow = {
+  akun_kode: string;
+  akun_nama: string;
+  saldo: bigint;
+};
+
 export function usePiutangUmp(businessId: string | null | undefined) {
   return useQuery({
     queryKey: ["piutang-ump", businessId],

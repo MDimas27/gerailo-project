@@ -6,6 +6,11 @@ import {
   ArrowUp,
   MinusCircle,
   PlusCircle,
+  Wallet,
+  Eye,
+  Info,
+  PiggyBank,
+  TrendingUp,
   X,
 } from "lucide-react";
 
@@ -27,6 +32,9 @@ import {
   CAPTION_STOK_TIDAK_TERPOTONG,
   pemasukanFormSchema,
   tanggalPemasukanIso,
+  dampakSaldo,
+  formatSaldoTeks,
+  totalSaldo,
 } from "@gerailo/shared";
 
 import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
@@ -49,7 +57,9 @@ import {
   usePnlBulan,
   useRekapHarian,
   useRiwayatKas,
+  useSaldoAkun,
   type PiutangUmpRow,
+  type SaldoAkunRow,
 } from "@/hooks/use-reports";
 
 export function ReportsDailyPage() {
@@ -65,6 +75,10 @@ export function ReportsDailyPage() {
   const riwayat = useRiwayatKas(business?.id, rentangIso);
   const pnl = usePnlBulan(business?.id);
   const piutang = usePiutangUmp(business?.id);
+  const saldoAkun = useSaldoAkun(business?.id);
+  const [sembunyiSaldo, setSembunyiSaldo] = useState(false);
+  const barisSaldo = saldoAkun.data ?? [];
+  const totalSaldoOperasional = totalSaldo(barisSaldo);
   const [modalBuka, setModalBuka] = useState(false);
   const [modalMasukBuka, setModalMasukBuka] = useState(false);
   const [status, setStatus] = useState<string | null>(null);
@@ -245,6 +259,64 @@ export function ReportsDailyPage() {
           value={tanggalPilih}
         />
       ) : null}
+
+      {/* 0027 — hero Total Saldo Operasional (posisi per desain: setelah
+          chips, sebelum kartu masuk/keluar). N3: toggle mata = SEMUA angka
+          saldo; default TERLIHAT; tidak persisten; hidden = "Rp ••••" +
+          atribut data dihapus dari DOM. N1: saldo negatif jujur ("-Rp…").
+          N4 0026: hero = arus kas termasuk T13 modal (financing) — bukan
+          angka pendapatan; caption menjelaskan. */}
+      {saldoAkun.isPending ? null : (
+        <section
+          className="mb-3 rounded-card bg-primary p-4 text-on-primary"
+          data-hero-saldo
+        >
+          <div className="flex items-center justify-between gap-2">
+            <p
+              className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider"
+              data-label-hero
+            >
+              <Wallet aria-hidden="true" className="h-4 w-4" />
+              Total Saldo Operasional Tercatat
+            </p>
+            <button
+              aria-label="Sembunyikan saldo"
+              aria-pressed={sembunyiSaldo}
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-on-primary/10 text-on-primary hover:bg-on-primary/20"
+              data-toggle-saldo
+              onClick={() => setSembunyiSaldo((nilai) => !nilai)}
+              type="button"
+            >
+              <Eye aria-hidden="true" className="h-4 w-4" />
+            </button>
+          </div>
+          <p
+            className="mt-1 text-2xl font-bold"
+            data-nilai={sembunyiSaldo ? undefined : totalSaldoOperasional.toString()}
+          >
+            {sembunyiSaldo ? "Rp ••••" : formatSaldoTeks(totalSaldoOperasional)}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {barisSaldo.map((row) => (
+              <span
+                className="flex items-center gap-1.5 rounded-lg bg-on-primary/10 px-2.5 py-1 text-[11px] font-semibold"
+                data-pill-saldo={sembunyiSaldo ? undefined : row.saldo.toString()}
+                key={row.akun_kode}
+              >
+                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-secondary-fixed" />
+                {row.akun_nama}:{" "}
+                <strong className="font-semibold">
+                  {sembunyiSaldo ? "Rp ••••" : formatSaldoTeks(row.saldo)}
+                </strong>
+              </span>
+            ))}
+          </div>
+          <p className="mt-2 flex items-center gap-1.5 text-xs opacity-90">
+            <Info aria-hidden="true" className="h-3.5 w-3.5" />
+            Berdasarkan transaksi tercatat di aplikasi.
+          </p>
+        </section>
+      )}
 
       <div className="mb-3 grid grid-cols-2 gap-2">
         <div
@@ -686,6 +758,8 @@ export function ReportsDailyPage() {
       {modalBuka ? (
         <ModalCatatKeluar
           businessId={business.id}
+          sembunyiSaldo={sembunyiSaldo}
+          saldoAkun={barisSaldo}
           onSukses={(teks) => {
             setStatus(teks);
             setModalBuka(false);
@@ -698,6 +772,8 @@ export function ReportsDailyPage() {
         <ModalCatatMasuk
           businessId={business.id}
           ordersSisa={piutangItems.filter((row) => row.piutang > 0n)}
+          sembunyiSaldo={sembunyiSaldo}
+          saldoAkun={barisSaldo}
           onSukses={(teks) => {
             setStatus(teks);
             setModalMasukBuka(false);
@@ -841,10 +917,14 @@ function labelTanggalWib(tanggal: string, sekarang: Date = new Date()): string {
 // Masuk", kalimat dampak saldo — guard absensi di smoke (6 pola).
 function ModalCatatKeluar({
   businessId,
+  sembunyiSaldo,
+  saldoAkun,
   onTutup,
   onSukses,
 }: {
   businessId: string;
+  sembunyiSaldo: boolean;
+  saldoAkun: SaldoAkunRow[];
   onTutup: () => void;
   onSukses: (teks: string) => void;
 }) {
@@ -960,6 +1040,21 @@ function ModalCatatKeluar({
     }
     setNominal((dasar + nilai).toString());
   };
+
+  // 0027 — dampak live: nominal sekarang (N2: tampil bila > 0).
+  const akunSumber = sumber === "BANK" ? "1-1020" : "1-1010";
+  const saldoUntuk = (akunKode: string): bigint =>
+    saldoAkun.find((row) => row.akun_kode === akunKode)?.saldo ?? 0n;
+  const namaAkunUntuk = (akunKode: string): string =>
+    saldoAkun.find((row) => row.akun_kode === akunKode)?.akun_nama ?? "";
+  let jumlahDampakKeluar = 0n;
+  if (nominal.trim().length > 0) {
+    try {
+      jumlahDampakKeluar = parseRupiah(nominal);
+    } catch {
+      jumlahDampakKeluar = 0n;
+    }
+  }
 
   return (
     <div
@@ -1105,6 +1200,7 @@ function ModalCatatKeluar({
           <div className="grid grid-cols-2 gap-2">
             {SUMBER_PENGELUARAN.map((opsi) => {
               const aktif = sumber === opsi.kode;
+              const saldoAkunTerpilih = saldoAkun.find((row) => row.akun_kode === opsi.akun);
               return (
                 <button
                   aria-pressed={aktif}
@@ -1119,6 +1215,16 @@ function ModalCatatKeluar({
                   type="button"
                 >
                   <span className="text-sm font-bold text-ink">{opsi.label}</span>
+                  {/* 0027 — "Saldo: Rp…" ala desain (saldo akun dari
+                      v_saldo_akun; N3: hidden = "Rp ••••" + attr dihapus). */}
+                  <span
+                    className="text-[11px] text-muted"
+                    data-saldo={sembunyiSaldo ? undefined : opsi.akun}
+                  >
+                    {sembunyiSaldo
+                      ? "Rp ••••"
+                      : `Saldo: ${formatSaldoTeks(saldoAkunTerpilih?.saldo ?? 0n)}`}
+                  </span>
                 </button>
               );
             })}
@@ -1151,6 +1257,35 @@ function ModalCatatKeluar({
               </div>
             )}
           </div>
+
+          {/* 0027 — baris "Dampak Saldo Otomatis" ala desain (N2: tampil
+              HANYA bila nominal > 0; N3: ikut disembunyikan oleh mata). */}
+          {jumlahDampakKeluar > 0n ? (
+            <div
+              className="flex items-start gap-2.5 rounded-card bg-secondary-container/50 p-3"
+              data-dampak
+            >
+              <PiggyBank aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+              <div className="flex flex-col">
+                <span className="text-xs font-bold text-ink">
+                  Dampak Saldo Otomatis
+                </span>
+                <p className="mt-0.5 text-xs leading-snug text-muted">
+                  Pengeluaran ini akan langsung memotong{" "}
+                  <strong className="font-semibold text-ink">
+                    {namaAkunUntuk(akunSumber)}
+                  </strong>{" "}
+                  menjadi{" "}
+                  <strong className="font-semibold text-danger">
+                    {sembunyiSaldo
+                      ? "Rp ••••"
+                      : formatSaldoTeks(dampakSaldo(saldoUntuk(akunSumber), jumlahDampakKeluar, "keluar"))}
+                  </strong>{" "}
+                  dan memperbarui rekap laba kotor hari ini.
+                </p>
+              </div>
+            </div>
+          ) : null}
 
           {galat ? (
             <p
@@ -1192,11 +1327,15 @@ function ModalCatatKeluar({
 function ModalCatatMasuk({
   businessId,
   ordersSisa,
+  sembunyiSaldo,
+  saldoAkun,
   onTutup,
   onSukses,
 }: {
   businessId: string;
   ordersSisa: PiutangUmpRow[];
+  sembunyiSaldo: boolean;
+  saldoAkun: SaldoAkunRow[];
   onTutup: () => void;
   onSukses: (teks: string) => void;
 }) {
@@ -1346,6 +1485,21 @@ function ModalCatatMasuk({
     }
     setNominal((dasar + nilai).toString());
   };
+
+  // 0027 — dampak live: nominal sekarang (N2: tampil bila > 0).
+  const akunSumberMasuk = sumber === "BANK" ? "1-1020" : "1-1010";
+  const saldoUntuk = (akunKode: string): bigint =>
+    saldoAkun.find((row) => row.akun_kode === akunKode)?.saldo ?? 0n;
+  const namaAkunUntuk = (akunKode: string): string =>
+    saldoAkun.find((row) => row.akun_kode === akunKode)?.akun_nama ?? "";
+  let jumlahDampakMasuk = 0n;
+  if (nominal.trim().length > 0) {
+    try {
+      jumlahDampakMasuk = parseRupiah(nominal);
+    } catch {
+      jumlahDampakMasuk = 0n;
+    }
+  }
 
   return (
     <div
@@ -1509,6 +1663,7 @@ function ModalCatatMasuk({
             <div className="grid grid-cols-2 gap-2">
               {SUMBER_PEMASUKAN.map((opsi) => {
                 const aktif = sumber === opsi.kode;
+                const saldoAkunTerpilih = saldoAkun.find((row) => row.akun_kode === opsi.akun);
                 return (
                   <button
                     aria-pressed={aktif}
@@ -1523,6 +1678,15 @@ function ModalCatatMasuk({
                     type="button"
                   >
                     <span className="text-sm font-bold text-ink">{opsi.label}</span>
+                    {/* 0027 — "Saldo: Rp…" ala desain (v_saldo_akun; N3). */}
+                    <span
+                      className="text-[11px] text-muted"
+                      data-saldo={sembunyiSaldo ? undefined : opsi.akun}
+                    >
+                      {sembunyiSaldo
+                        ? "Rp ••••"
+                        : `Saldo: ${formatSaldoTeks(saldoAkunTerpilih?.saldo ?? 0n)}`}
+                    </span>
                   </button>
                 );
               })}
@@ -1555,6 +1719,35 @@ function ModalCatatMasuk({
                 </div>
               )}
             </div>
+
+            {/* 0027 — baris "Dampak Saldo Otomatis" ala desain (N2: tampil
+                HANYA bila nominal > 0; N3: ikut disembunyikan oleh mata). */}
+            {jumlahDampakMasuk > 0n ? (
+              <div
+                className="flex items-start gap-2.5 rounded-card bg-secondary-container/50 p-3"
+                data-dampak
+              >
+                <TrendingUp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                <div className="flex flex-col">
+                  <span className="text-xs font-bold text-ink">
+                    Dampak Saldo Otomatis
+                  </span>
+                  <p className="mt-0.5 text-xs leading-snug text-muted">
+                    Pemasukan ini akan langsung menambah{" "}
+                    <strong className="font-semibold text-ink">
+                      {namaAkunUntuk(akunSumberMasuk)}
+                    </strong>{" "}
+                    menjadi{" "}
+                    <strong className="font-semibold text-success">
+                      {sembunyiSaldo
+                        ? "Rp ••••"
+                        : formatSaldoTeks(dampakSaldo(saldoUntuk(akunSumberMasuk), jumlahDampakMasuk, "masuk"))}
+                    </strong>{" "}
+                    dan memperbarui arus kas hari ini.
+                  </p>
+                </div>
+              </div>
+            ) : null}
 
             {galat ? (
               <p
