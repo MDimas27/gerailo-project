@@ -16,6 +16,10 @@ type LaporanShellProps = {
   bulan: string;
   padaBulanChange?: (bulan: string) => void;
   tampilkanFilter?: boolean;
+  /** G8d/C8: sembunyikan aksi unduh/cetak di header (aksi dipindah ke body). */
+  aksiHeader?: boolean;
+  /** G8d/C1: bila diisi, h1 mendapat data-judul-keuangan (selector smoke). */
+  tandaiJudul?: string;
   children: ReactNode;
 };
 
@@ -26,6 +30,8 @@ export function LaporanShell({
   bulan,
   padaBulanChange,
   tampilkanFilter = true,
+  aksiHeader = true,
+  tandaiJudul,
   children,
 }: LaporanShellProps) {
   const [galat, setGalat] = useState<string | null>(null);
@@ -50,7 +56,9 @@ export function LaporanShell({
         <Link className="text-xs font-semibold text-primary no-print" to="/">
           ← Beranda
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">{judul}</h1>
+        <h1 className="text-2xl font-semibold text-ink" data-judul-keuangan={tandaiJudul}>
+          {judul}
+        </h1>
         <p className="text-sm text-muted">{deskripsi}</p>
       </header>
 
@@ -64,18 +72,22 @@ export function LaporanShell({
             onChange={(event) => padaBulanChange(event.target.value)}
           />
         ) : null}
-        <Button
-          disabled={sibuk}
-          size="sm"
-          type="button"
-          variant="secondary"
-          onClick={() => void unduh()}
-        >
-          {sibuk ? "Mengunduh..." : "Unduh CSV"}
-        </Button>
-        <Button size="sm" type="button" onClick={() => window.print()}>
-          Cetak / PDF
-        </Button>
+        {aksiHeader ? (
+          <>
+            <Button
+              disabled={sibuk}
+              size="sm"
+              type="button"
+              variant="secondary"
+              onClick={() => void unduh()}
+            >
+              {sibuk ? "Mengunduh..." : "Unduh CSV"}
+            </Button>
+            <Button size="sm" type="button" onClick={() => window.print()}>
+              Cetak / PDF
+            </Button>
+          </>
+        ) : null}
       </div>
 
       {galat ? (

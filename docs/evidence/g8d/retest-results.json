@@ -19,6 +19,11 @@
       "nama": "T2 smoke spec RED dulu + N2",
       "lulus": true,
       "detail": "spec diperbarui RED (daftar perubahan di spec-changes.md: CEK0b judul, CEK7b persen, CEK7c waktu+chip akun, CEK8 badge/WA/arah, CEK11 navigasi+collapsible+footer, mask PII); RED exit=1 gagal pertama di [data-waktu-relatif] (bundle pra-G8d pAKsqopv; log red-smoke.txt)"
+    },
+    {
+      "nama": "T3 implement UI C1-C8",
+      "lulus": true,
+      "detail": "judul 'Laporan & Keuangan' (tandaiJudul), tab lama dihapus, kartu item Tagihan Pelanggan (avatar/badge/kolom DP-Sisa/WA links/Pengingat kondisional), ikon arah kartu+riwayat, chip % (helper, hidden saat pendapatan 0), riwayat kaya (chip akun + waktu relatif), collapsible Rekap Harian (bulan+tabel), footer card unduh/cetak (aksiHeader=false); N1 link data-detail 3 rute; typecheck 0, lint 0 error, mojibake OK"
     }
   ],
   "catatan": "evidence kanonik (#101); unit angka eksplisit; mask PII (#13)",

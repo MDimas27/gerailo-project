@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Link, Navigate } from "react-router";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { MinusCircle, X } from "lucide-react";
+import {
+  ArrowDown,
+  ArrowUp,
+  MinusCircle,
+  X,
+} from "lucide-react";
 
 import {
   CHIP_KATEGORI_PENGELUARAN,
@@ -12,10 +17,21 @@ import {
   parseRupiah,
   pengeluaranFormSchema,
   tanggalPengeluaranIso,
+  templatePengingatWa,
+  templateTagihWa,
+  tautanWaPelanggan,
 } from "@gerailo/shared";
 
 import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
+import { Input } from "@/components/ui/input";
+import {
+  formatPersenLabaKotor,
+  labelStatusPesanan,
+  waktuRelatifWib,
+} from "@/lib/keuangan-ui";
 import { rentangChipsWib, tanggalWib, type JenisRentangChips } from "@/lib/beranda";
+import { unduhCsv } from "@/lib/unduh-csv";
+import { pesanAksi } from "@/lib/form-error";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
 import {
@@ -49,6 +65,8 @@ export function ReportsDailyPage() {
   const [filterRiwayat, setFilterRiwayat] = useState<"SEMUA" | "MASUK" | "KELUAR">(
     "SEMUA",
   );
+  const [rekapTerbuka, setRekapTerbuka] = useState(false);
+  const [footerGalat, setFooterGalat] = useState<string | null>(null);
   const piutangItems = (piutang.data ?? []).filter(
     (row) => row.piutang > 0n || row.uang_muka > 0n,
   );
@@ -116,8 +134,13 @@ export function ReportsDailyPage() {
   const bulanWib = bulanBerjalan();
   const pnlBulan = (pnl.data ?? []).find((row) => row.bulan.startsWith(bulanWib));
   const labaBersih = (pnlBulan?.laba_kotor ?? 0n) - (pnlBulan?.beban ?? 0n);
+  const persenLabaKotor = formatPersenLabaKotor(
+    pnlBulan?.laba_kotor ?? 0n,
+    pnlBulan?.pendapatan ?? 0n,
+  );
   const totalPiutang = piutangItems.reduce((total, row) => total + row.piutang, 0n);
   const totalUmp = piutangItems.reduce((total, row) => total + row.uang_muka, 0n);
+  const belumLunas = piutangItems.filter((row) => row.piutang > 0n).length;
   const labelBulanPnl = new Intl.DateTimeFormat("id-ID", {
     month: "long",
     year: "numeric",
@@ -125,38 +148,25 @@ export function ReportsDailyPage() {
   const jatuhTempoHariIni = (due: string | null | undefined): boolean =>
     Boolean(due) && tanggalWib(due as string) === tanggalWib(new Date());
 
+  const unduhRekap = async () => {
+    try {
+      await unduhCsv("rekap-harian", bulan);
+    } catch (error) {
+      setFooterGalat(pesanAksi(error, "Gagal mengunduh CSV. Coba lagi."));
+    }
+  };
+
   return (
     <LaporanShell
       bulan={bulan}
-      deskripsi="Penjualan, HPP, kas masuk, piutang, dan UMP per hari."
+      deskripsi="Jurnal otomatis · Laba rugi, arus kas, piutang & UMP"
       jenisExport="rekap-harian"
-      judul="Rekap harian"
+      judul="Laporan & Keuangan"
       padaBulanChange={setBulan}
+      aksiHeader={false}
+      tampilkanFilter={false}
+      tandaiJudul="laporan-keuangan"
     >
-      <nav className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold">
-        <Link
-          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
-          to="/reports/cashflow"
-        >
-          Arus Kas
-        </Link>
-        <Link
-          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
-          to="/reports/pnl"
-        >
-          Laba Rugi
-        </Link>
-        <Link
-          className="rounded-full border border-border px-3 py-1.5 text-muted hover:bg-background"
-          to="/reports/receivables"
-        >
-          Piutang &amp; UMP
-        </Link>
-        <span className="rounded-full bg-primary px-3 py-1.5 text-white">
-          Rekap Harian
-        </span>
-      </nav>
-
       <button
         className="mb-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-card border border-danger/40 bg-surface px-4 text-sm font-bold text-danger hover:bg-danger/10"
         data-cta="catat-keluar"
@@ -219,9 +229,18 @@ export function ReportsDailyPage() {
           className="rounded-card border border-border bg-surface p-3"
           data-kartu="inflow"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-            Uang Masuk
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              Uang Masuk
+            </p>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-success/10 text-success"
+              data-arah="masuk"
+            >
+              <ArrowDown className="h-4 w-4" />
+            </span>
+          </div>
           <p
             className="mt-1 text-lg font-bold text-success"
             data-nilai={totalMasuk.toString()}
@@ -239,9 +258,18 @@ export function ReportsDailyPage() {
           className="rounded-card border border-border bg-surface p-3"
           data-kartu="outflow"
         >
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
-            Uang Keluar
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              Uang Keluar
+            </p>
+            <span
+              aria-hidden="true"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-danger/10 text-danger"
+              data-arah="keluar"
+            >
+              <ArrowUp className="h-4 w-4" />
+            </span>
+          </div>
           <p
             className="mt-1 text-lg font-bold text-danger"
             data-nilai={totalKeluar.toString()}
@@ -262,7 +290,24 @@ export function ReportsDailyPage() {
           <h2 className="text-sm font-semibold text-ink">
             Ringkasan Laba Rugi (Bulan Ini)
           </h2>
-          <span className="text-[11px] text-muted">{labelBulanPnl}</span>
+          <div className="flex items-baseline gap-2">
+            {persenLabaKotor ? (
+              <span
+                className="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success"
+                data-nilai="laba_persen"
+              >
+                Laba Kotor {persenLabaKotor}
+              </span>
+            ) : null}
+            <span className="text-[11px] text-muted">{labelBulanPnl}</span>
+            <Link
+              className="text-[11px] font-semibold text-primary"
+              data-detail="pnl"
+              to="/reports/pnl"
+            >
+              Lihat detail
+            </Link>
+          </div>
         </div>
         <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
           <div className="flex items-baseline justify-between gap-2">
@@ -322,7 +367,26 @@ export function ReportsDailyPage() {
       </section>
 
       <section className="mb-3 rounded-card border border-border bg-surface p-4" data-kartu="piutang">
-        <h2 className="text-sm font-semibold text-ink">Piutang &amp; UMP</h2>
+        <div className="flex items-baseline justify-between gap-2">
+          <h2 className="text-sm font-semibold text-ink">Tagihan Pelanggan</h2>
+          <div className="flex items-baseline gap-2">
+            {belumLunas > 0 ? (
+              <span
+                className="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
+                data-badge-belum-lunas={belumLunas.toString()}
+              >
+                {belumLunas} Belum Lunas
+              </span>
+            ) : null}
+            <Link
+              className="text-[11px] font-semibold text-primary"
+              data-detail="receivables"
+              to="/reports/receivables"
+            >
+              Lihat detail
+            </Link>
+          </div>
+        </div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-control border border-border p-2">
             <p className="text-[11px] text-muted">Piutang (Sisa Tagihan)</p>
@@ -356,37 +420,107 @@ export function ReportsDailyPage() {
         {piutangItems.length === 0 ? (
           <p className="mt-2 text-xs text-muted">Belum ada piutang atau uang muka.</p>
         ) : (
-          <ul className="mt-2 divide-y divide-border/60">
+          <ul className="mt-2 flex flex-col gap-2">
             {piutangItems.map((row) => {
               const due = dueDateOrders.data?.find((d) => d.id === row.order_id)?.due_date;
+              const jatuhTempoTanggal = due ? tanggalWib(due) : null;
+              const teksTagih = templateTagihWa({
+                namaPelanggan: row.customer_nama,
+                nomorOrder: row.nomor,
+                sisa: row.piutang,
+              });
+              const tautanTagih =
+                row.piutang > 0n
+                  ? tautanWaPelanggan(row.customer_telepon ?? "", teksTagih)
+                  : null;
+              const teksPengingat =
+                row.piutang > 0n && jatuhTempoTanggal
+                  ? templatePengingatWa({
+                      namaPelanggan: row.customer_nama,
+                      nomorOrder: row.nomor,
+                      sisa: row.piutang,
+                      jatuhTempo: jatuhTempoTanggal,
+                    })
+                  : null;
+              const tautanPengingat = teksPengingat
+                ? tautanWaPelanggan(row.customer_telepon ?? "", teksPengingat)
+                : null;
               return (
-                <li className="py-2" data-piutang-item key={row.order_id}>
+                <li className="rounded-card border border-border p-3" data-piutang-item key={row.order_id}>
                   <div className="flex items-start justify-between gap-2">
-                    <div className="min-w-0">
-                      <p className="text-sm font-semibold text-ink" data-nomor>
-                        {row.nomor}
-                      </p>
-                      <p className="text-[11px] text-muted">
-                        {row.status} · Sisa{" "}
-                        <span data-sisa={row.piutang.toString()}>
-                          {formatRupiah(row.piutang)}
-                        </span>
-                        {row.uang_muka > 0n ? ` · UMP ${formatRupiah(row.uang_muka)}` : ""}
-                      </p>
-                      {jatuhTempoHariIni(due) ? (
-                        <span
-                          className="mt-1 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
-                          data-jatuh-tempo="HARI_INI"
-                        >
-                          Jatuh Tempo Hari Ini
-                        </span>
-                      ) : null}
+                    <div className="flex min-w-0 gap-2">
+                      <span
+                        aria-hidden="true"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container font-bold text-ink"
+                      >
+                        {(row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "•"}
+                      </span>
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-semibold text-ink">
+                          {(row.customer_nama ?? "").trim() || "•"}
+                        </p>
+                        <p className="text-[11px] text-muted" data-nomor>
+                          {row.nomor}
+                        </p>
+                      </div>
                     </div>
-                    {row.piutang > 0n ? (
-                      konfirmasi === row.order_id ? (
-                        <div className="flex shrink-0 gap-1">
+                    <span
+                      className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary"
+                      data-badge-status
+                    >
+                      {labelStatusPesanan(row.status)}
+                    </span>
+                  </div>
+                  <div className="mt-2 grid grid-cols-2 gap-2">
+                    <div className="rounded-control bg-background px-3 py-1.5">
+                      <p className="text-[11px] text-muted">DP diterima</p>
+                      <p className="text-sm font-semibold text-ink">
+                        {formatRupiah(row.uang_muka)}
+                      </p>
+                    </div>
+                    <div className="rounded-control bg-background px-3 py-1.5">
+                      <p className="text-[11px] text-muted">Sisa tagihan</p>
+                      <p className="text-sm font-semibold text-danger" data-sisa={row.piutang.toString()}>
+                        {formatRupiah(row.piutang)}
+                      </p>
+                    </div>
+                  </div>
+                  {jatuhTempoHariIni(due) ? (
+                    <span
+                      className="mt-2 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
+                      data-jatuh-tempo="HARI_INI"
+                    >
+                      Jatuh Tempo Hari Ini
+                    </span>
+                  ) : null}
+                  {row.piutang > 0n ? (
+                    <div className="mt-2 flex flex-wrap gap-2">
+                      {tautanTagih ? (
+                        <a
+                          className="flex min-h-9 items-center gap-1 rounded-control bg-primary px-3 text-xs font-semibold text-white"
+                          data-wa="tagih"
+                          href={tautanTagih}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          Tagih via WA
+                        </a>
+                      ) : null}
+                      {tautanPengingat ? (
+                        <a
+                          className="flex min-h-9 items-center gap-1 rounded-control border border-primary px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
+                          data-wa="pengingat"
+                          href={tautanPengingat}
+                          rel="noreferrer"
+                          target="_blank"
+                        >
+                          Kirim Pengingat WA
+                        </a>
+                      ) : null}
+                      {konfirmasi === row.order_id ? (
+                        <>
                           <button
-                            className="min-h-9 rounded-control bg-primary px-3 text-xs font-semibold text-white disabled:opacity-60"
+                            className="min-h-9 rounded-control bg-success px-3 text-xs font-semibold text-white disabled:opacity-60"
                             data-konfirmasi="lunas"
                             disabled={lunasi.isPending}
                             onClick={() => lunasi.mutate(row)}
@@ -401,7 +535,7 @@ export function ReportsDailyPage() {
                           >
                             Batal
                           </button>
-                        </div>
+                        </>
                       ) : (
                         <button
                           className="min-h-9 shrink-0 rounded-control border border-primary px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
@@ -413,9 +547,9 @@ export function ReportsDailyPage() {
                         >
                           Catat Lunas
                         </button>
-                      )
-                    ) : null}
-                  </div>
+                      )}
+                    </div>
+                  ) : null}
                 </li>
               );
             })}
@@ -426,7 +560,11 @@ export function ReportsDailyPage() {
       <section className="mb-3 rounded-card border border-border bg-surface p-4">
         <div className="flex items-center justify-between gap-2">
           <h2 className="text-sm font-semibold text-ink">Riwayat Kas Terbaru</h2>
-          <Link className="text-xs font-semibold text-primary" to="/reports/cashflow">
+          <Link
+            className="text-xs font-semibold text-primary"
+            data-detail="cashflow"
+            to="/reports/cashflow"
+          >
             Lihat Semua
           </Link>
         </div>
@@ -461,27 +599,50 @@ export function ReportsDailyPage() {
             Belum ada transaksi kas pada periode ini.
           </p>
         ) : (
-          <ul className="mt-2 divide-y divide-border/60">
+          <ul className="mt-2 flex flex-col gap-2">
             {riwayatTampil.map((row) => (
               <li
-                className="flex items-center justify-between gap-3 py-2"
+                className="flex items-center justify-between gap-3 rounded-card border border-border bg-surface p-2"
                 data-riwayat-item
                 key={row.id}
               >
-                <div className="min-w-0">
-                  <p className="truncate text-sm font-semibold text-ink" data-label>
-                    {labelRiwayatKas({
-                      arah: row.arah,
-                      akunNama: row.akunNama,
-                      kejadian: row.kejadian,
-                      orderNomor: row.orderNomor,
-                      reversiDariId: row.reversiDariId,
-                      keterangan: row.keterangan,
-                    })}
-                  </p>
-                  <p className="text-[11px] text-muted">
-                    {row.akunNama} · {waktuRiwayatKas(row.tanggal)}
-                  </p>
+                <div className="flex min-w-0 items-start gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={
+                      row.arah === "masuk"
+                        ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success/10 text-success"
+                        : "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger"
+                    }
+                    data-arah-item={row.arah}
+                  >
+                    {row.arah === "masuk" ? (
+                      <ArrowDown className="h-4 w-4" />
+                    ) : (
+                      <ArrowUp className="h-4 w-4" />
+                    )}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-semibold text-ink" data-label>
+                      {labelRiwayatKas({
+                        arah: row.arah,
+                        akunNama: row.akunNama,
+                        kejadian: row.kejadian,
+                        orderNomor: row.orderNomor,
+                        reversiDariId: row.reversiDariId,
+                        keterangan: row.keterangan,
+                      })}
+                    </p>
+                    <p className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-muted">
+                      <span
+                        className="rounded-full bg-secondary-container px-1.5 py-0.5 text-[10px] font-semibold text-ink"
+                        data-chip-akun
+                      >
+                        {row.akunNama}
+                      </span>
+                      <span data-waktu-relatif>{waktuRelatifWib(row.tanggal)}</span>
+                    </p>
+                  </div>
                 </div>
                 <span
                   className={
@@ -510,45 +671,105 @@ export function ReportsDailyPage() {
         />
       ) : null}
 
-      {rekap.isPending ? (
-        <p className="text-sm text-muted">Memuat laporan...</p>
-      ) : rekap.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
-          Gagal memuat rekap harian.
-        </p>
-      ) : baris.length === 0 ? (
-        <p className="text-sm text-muted">
-          Belum ada aktivitas jurnal pada bulan ini.
-        </p>
-      ) : (
-        <TabelLaporan
-          kolom={[
-            "Tanggal",
-            "Penjualan",
-            "HPP",
-            "Laba kotor",
-            "Kas masuk",
-            "Piutang",
-            "UMP",
-            "Beban",
-          ]}
+      <section className="no-print">
+        <button
+          aria-expanded={rekapTerbuka}
+          className="flex min-h-12 w-full items-center justify-between gap-2 rounded-card border border-border bg-surface px-4 text-sm font-semibold text-ink"
+          data-toggle="rekap-harian"
+          onClick={() => setRekapTerbuka((nilai) => !nilai)}
+          type="button"
         >
-          {baris.map((row) => (
-            <tr className="border-b border-border/60" key={row.tanggal}>
-              <td className="px-3 py-2">{row.tanggal}</td>
-              <td className="px-3 py-2">{formatRupiah(row.pendapatan)}</td>
-              <td className="px-3 py-2">{formatRupiah(row.hpp)}</td>
-              <td className="px-3 py-2 font-semibold">
-                {formatRupiah(row.laba_kotor)}
-              </td>
-              <td className="px-3 py-2">{formatRupiah(row.kas_masuk)}</td>
-              <td className="px-3 py-2">{formatRupiah(row.piutang)}</td>
-              <td className="px-3 py-2">{formatRupiah(row.uang_muka)}</td>
-              <td className="px-3 py-2">{formatRupiah(row.beban)}</td>
-            </tr>
-          ))}
-        </TabelLaporan>
-      )}
+          <span>Rekap Harian</span>
+          <span className="text-xs font-semibold text-primary">
+            {rekapTerbuka ? "Tutup" : "Buka"}
+          </span>
+        </button>
+        {rekapTerbuka ? (
+          <div className="mt-2 rounded-card border border-border bg-surface p-3" data-tabel-rekap>
+            <Input
+              aria-label="Periode bulan rekap"
+              className="mb-2 w-40"
+              type="month"
+              value={bulan}
+              onChange={(event) => setBulan(event.target.value)}
+            />
+            {rekap.isPending ? (
+              <p className="text-sm text-muted">Memuat laporan...</p>
+            ) : rekap.error ? (
+              <p className="text-sm font-medium text-danger" role="alert">
+                Gagal memuat rekap harian.
+              </p>
+            ) : baris.length === 0 ? (
+              <p className="text-sm text-muted">
+                Belum ada aktivitas jurnal pada bulan ini.
+              </p>
+            ) : (
+              <TabelLaporan
+                kolom={[
+                  "Tanggal",
+                  "Penjualan",
+                  "HPP",
+                  "Laba kotor",
+                  "Kas masuk",
+                  "Piutang",
+                  "UMP",
+                  "Beban",
+                ]}
+              >
+                {baris.map((row) => (
+                  <tr className="border-b border-border/60" key={row.tanggal}>
+                    <td className="px-3 py-2">{row.tanggal}</td>
+                    <td className="px-3 py-2">{formatRupiah(row.pendapatan)}</td>
+                    <td className="px-3 py-2">{formatRupiah(row.hpp)}</td>
+                    <td className="px-3 py-2 font-semibold">
+                      {formatRupiah(row.laba_kotor)}
+                    </td>
+                    <td className="px-3 py-2">{formatRupiah(row.kas_masuk)}</td>
+                    <td className="px-3 py-2">{formatRupiah(row.piutang)}</td>
+                    <td className="px-3 py-2">{formatRupiah(row.uang_muka)}</td>
+                    <td className="px-3 py-2">{formatRupiah(row.beban)}</td>
+                  </tr>
+                ))}
+              </TabelLaporan>
+            )}
+          </div>
+        ) : null}
+      </section>
+
+      <footer
+        className="mb-2 flex items-center justify-between gap-3 rounded-card border border-border bg-secondary-container/40 p-4 no-print"
+        data-footer="unduh"
+      >
+        <div className="min-w-0">
+          <p className="text-sm font-semibold text-ink">
+            Butuh rekap pembukuan bulanan?
+          </p>
+          <p className="text-[11px] text-muted">
+            Ekspor jurnal, laba rugi &amp; arus kas ke CSV
+          </p>
+          {footerGalat ? (
+            <p className="mt-1 rounded-control bg-danger/10 px-2 py-1 text-xs font-medium text-danger" role="alert">
+              {footerGalat}
+            </p>
+          ) : null}
+        </div>
+        <div className="flex shrink-0 flex-col gap-1">
+          <button
+            className="min-h-9 rounded-control bg-primary px-3 text-xs font-semibold text-white"
+            onClick={() => void unduhRekap()}
+            type="button"
+          >
+            Unduh CSV
+          </button>
+          <button
+            className="min-h-9 rounded-control border border-border px-3 text-xs font-semibold text-ink"
+            onClick={() => window.print()}
+            type="button"
+          >
+            Cetak / PDF
+          </button>
+        </div>
+      </footer>
     </LaporanShell>
   );
 }
@@ -577,18 +798,6 @@ function labelTanggalWib(tanggal: string, sekarang: Date = new Date()): string {
   }).format(sekarang);
 
   return `Hari Ini, ${namaTanggal} · Pukul ${jam} WIB`;
-}
-
-/** Waktu baris riwayat kas (WIB) — pola Intl beranda, tanpa dependensi baru. */
-function waktuRiwayatKas(waktu: string): string {
-  const tanggal = tanggalWib(waktu);
-  const jam = new Intl.DateTimeFormat("id-ID", {
-    hour: "2-digit",
-    hour12: false,
-    minute: "2-digit",
-    timeZone: "Asia/Jakarta",
-  }).format(new Date(waktu));
-  return `${tanggal} · ${jam} WIB`;
 }
 
 // G8b — modal bottom-sheet ala Stitch (menggantikan panel collapsible G8).
