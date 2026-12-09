@@ -149,7 +149,7 @@ export function ReportsDailyPage() {
   });
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 text-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -205,7 +205,7 @@ export function ReportsDailyPage() {
     >
       <div className="mb-3 grid grid-cols-2 gap-2">
         <button
-          className="flex min-h-12 items-center justify-center gap-2 rounded-card bg-primary px-4 text-sm font-bold text-white hover:opacity-90"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-card bg-primary px-4 font-label-lg text-label-lg text-on-primary hover:bg-primary-container"
           data-cta="catat-masuk"
           onClick={() => {
             setStatus(null);
@@ -217,7 +217,7 @@ export function ReportsDailyPage() {
           Catat Masuk
         </button>
         <button
-          className="flex min-h-12 items-center justify-center gap-2 rounded-card border border-danger/40 bg-surface px-4 text-sm font-bold text-danger hover:bg-danger/10"
+          className="flex min-h-12 items-center justify-center gap-2 rounded-card border border-status-danger/40 bg-surface px-4 text-sm font-bold text-status-danger hover:bg-status-danger/10"
           data-cta="catat-keluar"
           onClick={() => {
             setStatus(null);
@@ -232,7 +232,7 @@ export function ReportsDailyPage() {
 
       {status ? (
         <p
-          className="mb-3 rounded-control bg-success/10 px-3 py-2 text-sm font-medium text-success"
+          className="mb-3 rounded-control bg-status-success/10 px-3 py-2 text-sm font-medium text-status-success"
           role="status"
         >
           {status}
@@ -253,7 +253,7 @@ export function ReportsDailyPage() {
             className={
               periode === nilai
                 ? "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white"
-                : "rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-muted hover:bg-background"
+                : "rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-container"
             }
             data-chip-periode={nilai}
             key={nilai}
@@ -282,12 +282,12 @@ export function ReportsDailyPage() {
           angka pendapatan; caption menjelaskan. */}
       {saldoAkun.isPending ? null : (
         <section
-          className="mb-3 rounded-card bg-primary p-4 text-on-primary"
+          className="relative mb-3 overflow-hidden rounded-xl bg-primary-container p-space-lg text-on-primary shadow-md"
           data-hero-saldo
         >
           <div className="flex items-center justify-between gap-2">
             <p
-              className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider"
+              className="flex items-center gap-1.5 font-label-md text-label-md text-on-primary-container"
               data-label-hero
             >
               <Wallet aria-hidden="true" className="h-4 w-4" />
@@ -305,7 +305,7 @@ export function ReportsDailyPage() {
             </button>
           </div>
           <p
-            className="mt-1 text-2xl font-bold"
+            className="mt-1 font-currency-display text-headline-lg font-bold tracking-tight"
             data-nilai={sembunyiSaldo ? undefined : totalSaldoOperasional.toString()}
           >
             {sembunyiSaldo ? "Rp ••••" : formatSaldoTeks(totalSaldoOperasional)}
@@ -313,11 +313,14 @@ export function ReportsDailyPage() {
           <div className="mt-2 flex flex-wrap gap-2">
             {barisSaldo.map((row) => (
               <span
-                className="flex items-center gap-1.5 rounded-lg bg-on-primary/10 px-2.5 py-1 text-[11px] font-semibold"
+                className="flex items-center gap-1.5 rounded-lg bg-on-primary/10 px-2.5 py-1 backdrop-blur-sm text-on-primary font-label-sm text-label-sm"
                 data-pill-saldo={sembunyiSaldo ? undefined : row.saldo.toString()}
                 key={row.akun_kode}
               >
-                <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-secondary-fixed" />
+                <span
+                  aria-hidden="true"
+                  className={`h-1.5 w-1.5 rounded-full ${row.akun_kode === "1-1020" ? "bg-secondary-fixed" : "bg-tertiary-fixed"}`}
+                />
                 {row.akun_nama}:{" "}
                 <strong className="font-semibold">
                   {sembunyiSaldo ? "Rp ••••" : formatSaldoTeks(row.saldo)}
@@ -325,7 +328,7 @@ export function ReportsDailyPage() {
               </span>
             ))}
           </div>
-          <p className="mt-2 flex items-center gap-1.5 text-xs opacity-90">
+          <p className="mt-2 flex items-center gap-1.5 text-body-sm font-body-sm text-on-primary-container opacity-90">
             <Info aria-hidden="true" className="h-3.5 w-3.5" />
             Berdasarkan transaksi tercatat di aplikasi.
           </p>
@@ -338,24 +341,24 @@ export function ReportsDailyPage() {
           data-kartu="inflow"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <p className="font-label-md text-label-md text-on-surface font-semibold">
               Uang Masuk
             </p>
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-success/10 text-success"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-status-success/10 text-status-success"
               data-arah="masuk"
             >
               <ArrowDown className="h-4 w-4" />
             </span>
           </div>
           <p
-            className="mt-1 text-lg font-bold text-success"
+            className="mt-1 text-lg font-bold text-status-success"
             data-nilai={totalMasuk.toString()}
           >
             {formatRupiah(totalMasuk)}
           </p>
-          <p className="text-[11px] text-muted">
+          <p className="text-[11px] text-text-secondary">
             <span data-nilai-count={(kas.data?.nMasuk ?? 0).toString()}>
               {kas.data?.nMasuk ?? 0}
             </span>{" "}
@@ -367,24 +370,24 @@ export function ReportsDailyPage() {
           data-kartu="outflow"
         >
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <p className="font-label-md text-label-md text-on-surface font-semibold">
               Uang Keluar
             </p>
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-danger/10 text-danger"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-status-danger/10 text-status-danger"
               data-arah="keluar"
             >
               <ArrowUp className="h-4 w-4" />
             </span>
           </div>
           <p
-            className="mt-1 text-lg font-bold text-danger"
+            className="mt-1 text-lg font-bold text-status-danger"
             data-nilai={totalKeluar.toString()}
           >
             {formatRupiah(totalKeluar)}
           </p>
-          <p className="text-[11px] text-muted">
+          <p className="text-[11px] text-text-secondary">
             <span data-nilai-count={(kas.data?.nKeluar ?? 0).toString()}>
               {kas.data?.nKeluar ?? 0}
             </span>{" "}
@@ -395,19 +398,19 @@ export function ReportsDailyPage() {
 
       <section className="mb-3 rounded-card border border-border bg-surface p-4" data-kartu="pnl">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">
+          <h2 className="text-sm font-semibold text-on-surface">
             Ringkasan Laba Rugi (Bulan Ini)
           </h2>
           <div className="flex items-baseline gap-2">
             {persenLabaKotor ? (
               <span
-                className="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success"
+                className="rounded-full bg-status-success/10 px-2 py-0.5 text-[10px] font-bold text-status-success"
                 data-nilai="laba_persen"
               >
                 Laba Kotor {persenLabaKotor}
               </span>
             ) : null}
-            <span className="text-[11px] text-muted">{labelBulanPnl}</span>
+            <span className="text-[11px] text-text-secondary">{labelBulanPnl}</span>
             <Link
               className="text-[11px] font-semibold text-primary"
               data-detail="pnl"
@@ -419,9 +422,9 @@ export function ReportsDailyPage() {
         </div>
         <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-1.5 text-sm">
           <div className="flex items-baseline justify-between gap-2">
-            <dt className="text-muted">Pendapatan</dt>
+            <dt className="text-text-secondary">Pendapatan</dt>
             <dd
-              className="font-semibold text-ink"
+              className="font-semibold text-on-surface"
               data-angka={(pnlBulan?.pendapatan ?? 0n).toString()}
               data-nilai="pendapatan"
             >
@@ -429,9 +432,9 @@ export function ReportsDailyPage() {
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <dt className="text-muted">HPP (Modal)</dt>
+            <dt className="text-text-secondary">HPP (Modal)</dt>
             <dd
-              className="font-semibold text-ink"
+              className="font-semibold text-on-surface"
               data-angka={(pnlBulan?.hpp ?? 0n).toString()}
               data-nilai="hpp"
             >
@@ -439,9 +442,9 @@ export function ReportsDailyPage() {
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <dt className="text-muted">Laba Kotor</dt>
+            <dt className="text-text-secondary">Laba Kotor</dt>
             <dd
-              className="font-semibold text-ink"
+              className="font-semibold text-on-surface"
               data-angka={(pnlBulan?.laba_kotor ?? 0n).toString()}
               data-nilai="laba_kotor"
             >
@@ -449,9 +452,9 @@ export function ReportsDailyPage() {
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">
-            <dt className="text-muted">Biaya operasional</dt>
+            <dt className="text-text-secondary">Biaya operasional</dt>
             <dd
-              className="font-semibold text-ink"
+              className="font-semibold text-on-surface"
               data-angka={(pnlBulan?.beban ?? 0n).toString()}
               data-nilai="beban"
             >
@@ -459,9 +462,9 @@ export function ReportsDailyPage() {
             </dd>
           </div>
           <div className="col-span-2 flex items-baseline justify-between gap-2 border-t border-border/60 pt-1.5">
-            <dt className="font-semibold text-ink">Laba bersih</dt>
+            <dt className="font-semibold text-on-surface">Laba bersih</dt>
             <dd
-              className="text-base font-bold text-ink"
+              className="text-base font-bold text-on-surface"
               data-angka={labaBersih.toString()}
               data-nilai="laba_bersih"
             >
@@ -469,18 +472,18 @@ export function ReportsDailyPage() {
             </dd>
           </div>
         </dl>
-        <p className="mt-2 text-[10px] text-muted">
+        <p className="mt-2 text-[10px] text-text-secondary">
           Laba bersih = laba kotor − biaya operasional · mengacu SAK EMKM
         </p>
       </section>
 
       <section className="mb-3 rounded-card border border-border bg-surface p-4" data-kartu="piutang">
         <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">Tagihan Pelanggan</h2>
+          <h2 className="text-sm font-semibold text-on-surface">Tagihan Pelanggan</h2>
           <div className="flex items-baseline gap-2">
             {belumLunas > 0 ? (
               <span
-                className="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
+                className="rounded-full bg-status-danger/10 px-2 py-0.5 text-[10px] font-bold text-status-danger"
                 data-badge-belum-lunas={belumLunas.toString()}
               >
                 {belumLunas} Belum Lunas
@@ -497,9 +500,9 @@ export function ReportsDailyPage() {
         </div>
         <div className="mt-2 grid grid-cols-2 gap-2">
           <div className="rounded-control border border-border p-2">
-            <p className="text-[11px] text-muted">Piutang (Sisa Tagihan)</p>
+            <p className="text-[11px] text-text-secondary">Piutang (Sisa Tagihan)</p>
             <p
-              className="text-sm font-bold text-ink"
+              className="text-sm font-bold text-on-surface"
               data-angka={totalPiutang.toString()}
               data-nilai="piutang"
             >
@@ -507,9 +510,9 @@ export function ReportsDailyPage() {
             </p>
           </div>
           <div className="rounded-control border border-border p-2">
-            <p className="text-[11px] text-muted">UMP (DP Diterima)</p>
+            <p className="text-[11px] text-text-secondary">UMP (DP Diterima)</p>
             <p
-              className="text-sm font-bold text-ink"
+              className="text-sm font-bold text-on-surface"
               data-angka={totalUmp.toString()}
               data-nilai="ump"
             >
@@ -519,14 +522,14 @@ export function ReportsDailyPage() {
         </div>
         {galatBayar ? (
           <p
-            className="mt-2 rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+            className="mt-2 rounded-control bg-status-danger/10 px-3 py-2 text-sm font-medium text-status-danger"
             role="alert"
           >
             {galatBayar}
           </p>
         ) : null}
         {piutangItems.length === 0 ? (
-          <p className="mt-2 text-xs text-muted">Belum ada piutang atau uang muka.</p>
+          <p className="mt-2 text-xs text-text-secondary">Belum ada piutang atau uang muka.</p>
         ) : (
           <ul className="mt-2 flex flex-col gap-2">
             {piutangItems.map((row) => {
@@ -559,15 +562,15 @@ export function ReportsDailyPage() {
                     <div className="flex min-w-0 gap-2">
                       <span
                         aria-hidden="true"
-                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container font-bold text-ink"
+                        className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container font-bold text-on-surface"
                       >
                         {(row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "•"}
                       </span>
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">
+                        <p className="truncate text-sm font-semibold text-on-surface">
                           {(row.customer_nama ?? "").trim() || "•"}
                         </p>
-                        <p className="text-[11px] text-muted" data-nomor>
+                        <p className="text-[11px] text-text-secondary" data-nomor>
                           {row.nomor}
                         </p>
                       </div>
@@ -580,22 +583,22 @@ export function ReportsDailyPage() {
                     </span>
                   </div>
                   <div className="mt-2 grid grid-cols-2 gap-2">
-                    <div className="rounded-control bg-background px-3 py-1.5">
-                      <p className="text-[11px] text-muted">DP diterima</p>
-                      <p className="text-sm font-semibold text-ink">
+                    <div className="rounded-control bg-surface-container-low px-3 py-1.5">
+                      <p className="text-[11px] text-text-secondary">DP diterima</p>
+                      <p className="text-sm font-semibold text-on-surface">
                         {formatRupiah(row.uang_muka)}
                       </p>
                     </div>
-                    <div className="rounded-control bg-background px-3 py-1.5">
-                      <p className="text-[11px] text-muted">Sisa tagihan</p>
-                      <p className="text-sm font-semibold text-danger" data-sisa={row.piutang.toString()}>
+                    <div className="rounded-control bg-surface-container-low px-3 py-1.5">
+                      <p className="text-[11px] text-text-secondary">Sisa tagihan</p>
+                      <p className="text-sm font-semibold text-status-danger" data-sisa={row.piutang.toString()}>
                         {formatRupiah(row.piutang)}
                       </p>
                     </div>
                   </div>
                   {jatuhTempoHariIni(due) ? (
                     <span
-                      className="mt-2 inline-block rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger"
+                      className="mt-2 inline-block rounded-full bg-status-danger/10 px-2 py-0.5 text-[10px] font-bold text-status-danger"
                       data-jatuh-tempo="HARI_INI"
                     >
                       Jatuh Tempo Hari Ini
@@ -628,7 +631,7 @@ export function ReportsDailyPage() {
                       {konfirmasi === row.order_id ? (
                         <>
                           <button
-                            className="min-h-9 rounded-control bg-success px-3 text-xs font-semibold text-white disabled:opacity-60"
+                            className="min-h-9 rounded-control bg-status-success px-3 text-xs font-semibold text-white disabled:opacity-60"
                             data-konfirmasi="lunas"
                             disabled={lunasi.isPending}
                             onClick={() => lunasi.mutate(row)}
@@ -637,7 +640,7 @@ export function ReportsDailyPage() {
                             {lunasi.isPending ? "Menyimpan..." : "Ya, catat lunas"}
                           </button>
                           <button
-                            className="min-h-9 rounded-control border border-border px-2 text-xs font-semibold text-ink"
+                            className="min-h-9 rounded-control border border-border px-2 text-xs font-semibold text-on-surface"
                             onClick={() => setKonfirmasi(null)}
                             type="button"
                           >
@@ -667,7 +670,7 @@ export function ReportsDailyPage() {
 
       <section className="mb-3 rounded-card border border-border bg-surface p-4">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-sm font-semibold text-ink">Riwayat Kas Terbaru</h2>
+          <h2 className="text-sm font-semibold text-on-surface">Riwayat Kas Terbaru</h2>
           <Link
             className="text-xs font-semibold text-primary"
             data-detail="cashflow"
@@ -689,7 +692,7 @@ export function ReportsDailyPage() {
               className={
                 filterRiwayat === nilai
                   ? "rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-white"
-                  : "rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-muted hover:bg-background"
+                  : "rounded-full border border-border px-3 py-1 text-[11px] font-semibold text-text-secondary hover:bg-surface-container"
               }
               data-filter-riwayat={nilai}
               key={nilai}
@@ -701,9 +704,9 @@ export function ReportsDailyPage() {
           ))}
         </div>
         {riwayat.isPending ? (
-          <p className="mt-2 text-xs text-muted">Memuat riwayat kas...</p>
+          <p className="mt-2 text-xs text-text-secondary">Memuat riwayat kas...</p>
         ) : riwayatTampil.length === 0 ? (
-          <p className="mt-2 text-xs text-muted">
+          <p className="mt-2 text-xs text-text-secondary">
             Belum ada transaksi kas pada periode ini.
           </p>
         ) : (
@@ -719,8 +722,8 @@ export function ReportsDailyPage() {
                     aria-hidden="true"
                     className={
                       row.arah === "masuk"
-                        ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-success/10 text-success"
-                        : "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-danger/10 text-danger"
+                        ? "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-status-success/10 text-status-success"
+                        : "flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-status-danger/10 text-status-danger"
                     }
                     data-arah-item={row.arah}
                   >
@@ -731,7 +734,7 @@ export function ReportsDailyPage() {
                     )}
                   </span>
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink" data-label>
+                    <p className="truncate text-sm font-semibold text-on-surface" data-label>
                       {labelRiwayatKas({
                         arah: row.arah,
                         akunNama: row.akunNama,
@@ -742,9 +745,9 @@ export function ReportsDailyPage() {
                         akunLawanKode: row.akunLawanKode,
                       })}
                     </p>
-                    <p className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-muted">
+                    <p className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-text-secondary">
                       <span
-                        className="rounded-full bg-secondary-container px-1.5 py-0.5 text-[10px] font-semibold text-ink"
+                        className="rounded-full bg-secondary-container px-1.5 py-0.5 text-[10px] font-semibold text-on-surface"
                         data-chip-akun
                       >
                         {row.akunNama}
@@ -753,7 +756,7 @@ export function ReportsDailyPage() {
                       {/* 0028 — chip "Bukti terlampir" (klik = lightbox signed URL). */}
                       {buktiRiwayat.data?.get(row.entryId) ? (
                         <button
-                          className="flex min-h-5 items-center gap-0.5 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold text-primary hover:bg-background"
+                          className="flex min-h-5 items-center gap-0.5 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold text-primary hover:bg-surface-container"
                           data-bukti-chip
                           onClick={() => setBuktiTerbuka(buktiRiwayat.data?.get(row.entryId) ?? null)}
                           type="button"
@@ -768,8 +771,8 @@ export function ReportsDailyPage() {
                 <span
                   className={
                     row.arah === "masuk"
-                      ? "shrink-0 text-sm font-bold text-success"
-                      : "shrink-0 text-sm font-bold text-danger"
+                      ? "shrink-0 text-sm font-bold text-status-success"
+                      : "shrink-0 text-sm font-bold text-status-danger"
                   }
                 >
                   {row.arah === "masuk" ? "+" : "-"}
@@ -815,7 +818,7 @@ export function ReportsDailyPage() {
       <section className="no-print">
         <button
           aria-expanded={rekapTerbuka}
-          className="flex min-h-12 w-full items-center justify-between gap-2 rounded-card border border-border bg-surface px-4 text-sm font-semibold text-ink"
+          className="flex min-h-12 w-full items-center justify-between gap-2 rounded-card border border-border bg-surface px-4 text-sm font-semibold text-on-surface"
           data-toggle="rekap-harian"
           onClick={() => setRekapTerbuka((nilai) => !nilai)}
           type="button"
@@ -835,13 +838,13 @@ export function ReportsDailyPage() {
               onChange={(event) => setBulan(event.target.value)}
             />
             {rekap.isPending ? (
-              <p className="text-sm text-muted">Memuat laporan...</p>
+              <p className="text-sm text-text-secondary">Memuat laporan...</p>
             ) : rekap.error ? (
-              <p className="text-sm font-medium text-danger" role="alert">
+              <p className="text-sm font-medium text-status-danger" role="alert">
                 Gagal memuat rekap harian.
               </p>
             ) : baris.length === 0 ? (
-              <p className="text-sm text-muted">
+              <p className="text-sm text-text-secondary">
                 Belum ada aktivitas jurnal pada bulan ini.
               </p>
             ) : (
@@ -882,14 +885,14 @@ export function ReportsDailyPage() {
         data-footer="unduh"
       >
         <div className="min-w-0">
-          <p className="text-sm font-semibold text-ink">
+          <p className="text-sm font-semibold text-on-surface">
             Butuh rekap pembukuan bulanan?
           </p>
-          <p className="text-[11px] text-muted">
+          <p className="text-[11px] text-text-secondary">
             Ekspor jurnal, laba rugi &amp; arus kas ke CSV
           </p>
           {footerGalat ? (
-            <p className="mt-1 rounded-control bg-danger/10 px-2 py-1 text-xs font-medium text-danger" role="alert">
+            <p className="mt-1 rounded-control bg-status-danger/10 px-2 py-1 text-xs font-medium text-status-danger" role="alert">
               {footerGalat}
             </p>
           ) : null}
@@ -903,7 +906,7 @@ export function ReportsDailyPage() {
             Unduh CSV
           </button>
           <button
-            className="min-h-9 rounded-control border border-border px-3 text-xs font-semibold text-ink"
+            className="min-h-9 rounded-control border border-border px-3 text-xs font-semibold text-on-surface"
             onClick={() => window.print()}
             type="button"
           >
@@ -1129,18 +1132,18 @@ function ModalCatatKeluar({
 
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-danger">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-danger" />
+            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-status-danger">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-status-danger" />
               Uang Keluar
             </p>
-            <h2 className="text-lg font-bold text-ink">Catat Uang Keluar</h2>
-            <p className="text-xs text-muted">
+            <h2 className="text-lg font-bold text-on-surface">Catat Uang Keluar</h2>
+            <p className="text-xs text-text-secondary">
               Pengeluaran belanja operasional &amp; bahan baku
             </p>
           </div>
           <button
             aria-label="Tutup"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted hover:bg-background"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-text-secondary hover:bg-surface-container"
             onClick={onTutup}
             type="button"
           >
@@ -1149,20 +1152,20 @@ function ModalCatatKeluar({
         </div>
 
         <form className="flex flex-col gap-3" onSubmit={(event) => kirim(event)}>
-          <div className="rounded-card border border-danger/30 bg-danger/5 p-4">
+          <div className="rounded-card border border-status-danger/30 bg-status-danger/5 p-4">
             <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <span className="font-label-md text-label-md text-on-surface font-semibold">
                 Nominal Pengeluaran
               </span>
-              <span className="rounded-full bg-danger/10 px-2 py-0.5 text-[10px] font-bold text-danger">
+              <span className="rounded-full bg-status-danger/10 px-2 py-0.5 text-[10px] font-bold text-status-danger">
                 Uang Keluar (-)
               </span>
             </div>
             <div className="mt-2 flex items-baseline gap-1">
-              <span className="text-lg font-semibold text-muted">Rp</span>
+              <span className="text-lg font-semibold text-text-secondary">Rp</span>
               <input
                 aria-label="Nominal Pengeluaran"
-                className="min-w-0 flex-1 bg-transparent text-3xl font-bold text-ink outline-none placeholder:text-muted/50"
+                className="min-w-0 flex-1 bg-transparent text-3xl font-bold text-on-surface outline-none placeholder:text-text-secondary/50"
                 inputMode="numeric"
                 onChange={(event) => setNominal(event.target.value)}
                 placeholder="0"
@@ -1187,7 +1190,7 @@ function ModalCatatKeluar({
           </div>
 
           <div className="flex items-center justify-between gap-2">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <p className="font-label-md text-label-md text-on-surface font-semibold">
               Kategori Pengeluaran
             </p>
             <button
@@ -1208,7 +1211,7 @@ function ModalCatatKeluar({
                   className={
                     aktif
                       ? "flex min-h-9 items-center gap-1 rounded-full border border-primary bg-primary px-3 text-xs font-semibold text-white"
-                      : "flex min-h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+                      : "flex min-h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold text-on-surface hover:bg-surface-container"
                   }
                   data-chip-kategori={chip.akun}
                   key={chip.chip}
@@ -1227,14 +1230,14 @@ function ModalCatatKeluar({
 
           <div className="flex flex-col gap-1">
             <label
-              className="text-[11px] font-semibold uppercase tracking-wider text-muted"
+              className="font-label-md text-label-md text-on-surface font-semibold"
               htmlFor="catatan-pengeluaran"
             >
               Catatan Pembelian / Keterangan
             </label>
-            <div className="rounded-xl border border-border bg-background p-3">
+            <div className="rounded-xl border border-border bg-surface-container-low p-3">
               <textarea
-                className="w-full resize-none bg-transparent text-sm text-ink outline-none placeholder:text-muted/60"
+                className="w-full resize-none bg-transparent text-sm text-on-surface outline-none placeholder:text-text-secondary/60"
                 id="catatan-pengeluaran"
                 maxLength={200}
                 onChange={(event) => setKeterangan(event.target.value)}
@@ -1243,14 +1246,14 @@ function ModalCatatKeluar({
                 value={keterangan}
               />
               <div className="flex justify-end pt-1">
-                <span className="text-[11px] text-muted">
+                <span className="text-[11px] text-text-secondary">
                   {keterangan.length} karakter
                 </span>
               </div>
             </div>
           </div>
 
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+          <p className="font-label-md text-label-md text-on-surface font-semibold">
             Sumber Dana
           </p>
           <div className="grid grid-cols-2 gap-2">
@@ -1263,18 +1266,18 @@ function ModalCatatKeluar({
                   className={
                     aktif
                       ? "flex min-h-14 flex-col items-start justify-center rounded-card border border-primary bg-primary/5 px-3 text-left"
-                      : "flex min-h-14 flex-col items-start justify-center rounded-card border border-border px-3 text-left hover:bg-background"
+                      : "flex min-h-14 flex-col items-start justify-center rounded-card border border-border px-3 text-left hover:bg-surface-container"
                   }
                   data-sumber={opsi.kode}
                   key={opsi.kode}
                   onClick={() => setSumber(opsi.kode)}
                   type="button"
                 >
-                  <span className="text-sm font-bold text-ink">{opsi.label}</span>
+                  <span className="text-sm font-bold text-on-surface">{opsi.label}</span>
                   {/* 0027 — "Saldo: Rp…" ala desain (saldo akun dari
                       v_saldo_akun; N3: hidden = "Rp ••••" + attr dihapus). */}
                   <span
-                    className="text-[11px] text-muted"
+                    className="text-[11px] text-text-secondary"
                     data-saldo={sembunyiSaldo ? undefined : opsi.akun}
                   >
                     {sembunyiSaldo
@@ -1287,7 +1290,7 @@ function ModalCatatKeluar({
           </div>
 
           <div className="rounded-card border border-border p-3">
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <p className="font-label-md text-label-md text-on-surface font-semibold">
               Tanggal &amp; Waktu Transaksi
             </p>
             {ubahTanggal ? (
@@ -1300,7 +1303,7 @@ function ModalCatatKeluar({
               />
             ) : (
               <div className="mt-1 flex items-center justify-between gap-2">
-                <span className="text-sm font-semibold text-ink">
+                <span className="text-sm font-semibold text-on-surface">
                   {labelTanggalWib(tanggal)}
                 </span>
                 <button
@@ -1319,15 +1322,15 @@ function ModalCatatKeluar({
               tombol + preview — ACC Q1; N1: nama file storage = UUID). */}
           <div className="space-y-2" data-bukti-keluar>
             <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <p className="font-label-md text-label-md text-on-surface font-semibold">
                 Bukti Struk / Nota Belanja
               </p>
-              <span className="text-[11px] text-muted">Opsional</span>
+              <span className="text-[11px] text-text-secondary">Opsional</span>
             </div>
             {berkasBukti ? (
               <div className="grid grid-cols-2 gap-2.5">
                 <button
-                  className="flex min-h-[94px] flex-col items-center justify-center rounded-xl bg-background text-center transition-colors hover:bg-surface-container"
+                  className="flex min-h-[94px] flex-col items-center justify-center rounded-xl bg-surface-container-low text-center transition-colors hover:bg-surface-container"
                   data-bukti-tombol-keluar
                   onClick={() => inputBuktiRef.current?.click()}
                   type="button"
@@ -1336,10 +1339,10 @@ function ModalCatatKeluar({
                     <Camera aria-hidden="true" className="h-5 w-5" />
                   </span>
                   <span className="text-xs font-semibold text-primary">Foto Nota Baru</span>
-                  <span className="text-[10px] text-muted">Kamera / Galeri</span>
+                  <span className="text-[10px] text-text-secondary">Kamera / Galeri</span>
                 </button>
                 <div
-                  className="relative flex items-center gap-2 rounded-xl bg-background p-2 shadow-xs"
+                  className="relative flex items-center gap-2 rounded-xl bg-surface-container-low p-2 shadow-xs"
                   data-bukti-preview
                 >
                   <span className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface">
@@ -1350,18 +1353,18 @@ function ModalCatatKeluar({
                     />
                   </span>
                   <div className="flex min-w-0 flex-col pr-5">
-                    <span className="truncate text-[11px] font-bold text-ink">
+                    <span className="truncate text-[11px] font-bold text-on-surface">
                       {berkasBukti.name}
                     </span>
                     {/* preview pending — badge "Terlampir" hanya di chip
                         riwayat setelah tersimpan (jujur; deviasi mikro §8). */}
-                    <span className="mt-0.5 text-[10px] text-muted">
+                    <span className="mt-0.5 text-[10px] text-text-secondary">
                       {Math.max(1, Math.round(berkasBukti.size / 1024))} KB
                     </span>
                   </div>
                   <button
                     aria-label="Hapus Nota"
-                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-danger/10 text-danger active:scale-90"
+                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-status-danger/10 text-status-danger active:scale-90"
                     data-bukti-batal
                     onClick={() => {
                       setBerkasBukti(null);
@@ -1375,14 +1378,14 @@ function ModalCatatKeluar({
               </div>
             ) : (
               <button
-                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-background transition-colors hover:bg-surface-container"
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-surface-container-low transition-colors hover:bg-surface-container"
                 data-bukti-tombol-keluar
                 onClick={() => inputBuktiRef.current?.click()}
                 type="button"
               >
                 <Camera aria-hidden="true" className="h-5 w-5 text-primary" />
                 <span className="text-xs font-semibold text-primary">Foto Nota Baru</span>
-                <span className="text-[10px] text-muted">Kamera / Galeri</span>
+                <span className="text-[10px] text-text-secondary">Kamera / Galeri</span>
               </button>
             )}
             <input
@@ -1399,7 +1402,7 @@ function ModalCatatKeluar({
               type="file"
             />
             {galatBukti ? (
-              <p className="text-xs font-medium text-danger" data-bukti-galat>
+              <p className="text-xs font-medium text-status-danger" data-bukti-galat>
                 {galatBukti}
               </p>
             ) : null}
@@ -1414,16 +1417,16 @@ function ModalCatatKeluar({
             >
               <PiggyBank aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-ink">
+                <span className="text-xs font-bold text-on-surface">
                   Dampak Saldo Otomatis
                 </span>
-                <p className="mt-0.5 text-xs leading-snug text-muted">
+                <p className="mt-0.5 text-xs leading-snug text-text-secondary">
                   Pengeluaran ini akan langsung memotong{" "}
-                  <strong className="font-semibold text-ink">
+                  <strong className="font-semibold text-on-surface">
                     {namaAkunUntuk(akunSumber)}
                   </strong>{" "}
                   menjadi{" "}
-                  <strong className="font-semibold text-danger">
+                  <strong className="font-semibold text-status-danger">
                     {sembunyiSaldo
                       ? "Rp ••••"
                       : formatSaldoTeks(dampakSaldo(saldoUntuk(akunSumber), jumlahDampakKeluar, "keluar"))}
@@ -1436,7 +1439,7 @@ function ModalCatatKeluar({
 
           {galat ? (
             <p
-              className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+              className="rounded-control bg-status-danger/10 px-3 py-2 text-sm font-medium text-status-danger"
               role="alert"
             >
               {galat}
@@ -1445,14 +1448,14 @@ function ModalCatatKeluar({
 
           <div className="mt-1 flex gap-2">
             <button
-              className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+              className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-on-surface hover:bg-surface-container"
               onClick={onTutup}
               type="button"
             >
               Batal &amp; Kembali
             </button>
             <button
-              className="min-h-11 flex-[2] rounded-control bg-primary px-3 text-sm font-semibold text-white disabled:opacity-60"
+              className="min-h-[50px] flex-[2] rounded-xl bg-primary-container px-space-md text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_12px_-2px_rgba(15,118,110,0.4)] hover:bg-primary"
               disabled={simpan.isPending}
               type="submit"
             >
@@ -1691,18 +1694,18 @@ function ModalCatatMasuk({
 
         <div className="mb-4 flex items-start justify-between gap-3">
           <div>
-            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-success">
-              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-success" />
+            <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-status-success">
+              <span aria-hidden="true" className="h-2 w-2 rounded-full bg-status-success" />
               Uang Masuk
             </p>
-            <h2 className="text-lg font-bold text-ink">Catat Uang Masuk</h2>
-            <p className="text-xs text-muted">
+            <h2 className="text-lg font-bold text-on-surface">Catat Uang Masuk</h2>
+            <p className="text-xs text-text-secondary">
               Pemasukan tunai, pelunasan, atau tambahan modal
             </p>
           </div>
           <button
             aria-label="Tutup Modal"
-            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-muted hover:bg-background"
+            className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-text-secondary hover:bg-surface-container"
             onClick={onTutup}
             type="button"
           >
@@ -1723,20 +1726,20 @@ function ModalCatatMasuk({
           />
         ) : (
           <form className="flex flex-col gap-3" onSubmit={(event) => kirim(event)}>
-            <div className="rounded-card border border-success/30 bg-success/5 p-4">
+            <div className="rounded-card border border-status-success/30 bg-status-success/5 p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <span className="font-label-md text-label-md text-on-surface font-semibold">
                   Nominal Pemasukan
                 </span>
-                <span className="rounded-full bg-success/10 px-2 py-0.5 text-[10px] font-bold text-success">
+                <span className="rounded-full bg-status-success/10 px-2 py-0.5 text-[10px] font-bold text-status-success">
                   Uang Masuk (+)
                 </span>
               </div>
               <div className="mt-2 flex items-baseline gap-1">
-                <span className="text-lg font-semibold text-muted">Rp</span>
+                <span className="text-lg font-semibold text-text-secondary">Rp</span>
                 <input
                   aria-label="Nominal Pemasukan"
-                  className="min-w-0 flex-1 bg-transparent text-3xl font-bold text-ink outline-none placeholder:text-muted/50"
+                  className="min-w-0 flex-1 bg-transparent text-3xl font-bold text-on-surface outline-none placeholder:text-text-secondary/50"
                   inputMode="numeric"
                   onChange={(event) => setNominal(event.target.value)}
                   placeholder="0"
@@ -1761,7 +1764,7 @@ function ModalCatatMasuk({
             </div>
 
             <div className="flex items-center justify-between gap-2">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <p className="font-label-md text-label-md text-on-surface font-semibold">
                 Kategori Pemasukan
               </p>
               <button
@@ -1782,7 +1785,7 @@ function ModalCatatMasuk({
                     className={
                       aktif
                         ? "flex min-h-9 items-center gap-1 rounded-full border border-primary bg-primary px-3 text-xs font-semibold text-white"
-                        : "flex min-h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+                        : "flex min-h-9 items-center gap-1 rounded-full border border-border px-3 text-xs font-semibold text-on-surface hover:bg-surface-container"
                     }
                     data-chip-kategori-masuk={chip.kode}
                     key={chip.kode}
@@ -1800,21 +1803,21 @@ function ModalCatatMasuk({
             </div>
 
             {kategori.kode === "PENJUALAN_TUNAI" ? (
-              <p className="text-[11px] text-muted" data-caption-stok>
+              <p className="text-[11px] text-text-secondary" data-caption-stok>
                 {CAPTION_STOK_TIDAK_TERPOTONG}
               </p>
             ) : null}
 
             <div className="flex flex-col gap-1">
               <label
-                className="text-[11px] font-semibold uppercase tracking-wider text-muted"
+                className="font-label-md text-label-md text-on-surface font-semibold"
                 htmlFor="catatan-pemasukan"
               >
                 Catatan Pemasukan / Keterangan
               </label>
-              <div className="rounded-xl border border-border bg-background p-3">
+              <div className="rounded-xl border border-border bg-surface-container-low p-3">
                 <textarea
-                  className="w-full resize-none bg-transparent text-sm text-ink outline-none placeholder:text-muted/60"
+                  className="w-full resize-none bg-transparent text-sm text-on-surface outline-none placeholder:text-text-secondary/60"
                   id="catatan-pemasukan"
                   maxLength={200}
                   onChange={(event) => setKeterangan(event.target.value)}
@@ -1823,14 +1826,14 @@ function ModalCatatMasuk({
                   value={keterangan}
                 />
                 <div className="flex justify-end pt-1">
-                  <span className="text-[11px] text-muted" data-counter-keterangan>
+                  <span className="text-[11px] text-text-secondary" data-counter-keterangan>
                     {keterangan.length} karakter
                   </span>
                 </div>
               </div>
             </div>
 
-            <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <p className="font-label-md text-label-md text-on-surface font-semibold">
               Masuk ke Rekening Tujuan
             </p>
             <div className="grid grid-cols-2 gap-2">
@@ -1843,17 +1846,17 @@ function ModalCatatMasuk({
                     className={
                       aktif
                         ? "flex min-h-14 flex-col items-start justify-center rounded-card border border-primary bg-primary/5 px-3 text-left"
-                        : "flex min-h-14 flex-col items-start justify-center rounded-card border border-border px-3 text-left hover:bg-background"
+                        : "flex min-h-14 flex-col items-start justify-center rounded-card border border-border px-3 text-left hover:bg-surface-container"
                     }
                     data-sumber-masuk={opsi.kode}
                     key={opsi.kode}
                     onClick={() => setSumber(opsi.kode)}
                     type="button"
                   >
-                    <span className="text-sm font-bold text-ink">{opsi.label}</span>
+                    <span className="text-sm font-bold text-on-surface">{opsi.label}</span>
                     {/* 0027 — "Saldo: Rp…" ala desain (v_saldo_akun; N3). */}
                     <span
-                      className="text-[11px] text-muted"
+                      className="text-[11px] text-text-secondary"
                       data-saldo={sembunyiSaldo ? undefined : opsi.akun}
                     >
                       {sembunyiSaldo
@@ -1866,7 +1869,7 @@ function ModalCatatMasuk({
             </div>
 
             <div className="rounded-card border border-border p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+              <p className="font-label-md text-label-md text-on-surface font-semibold">
                 Tanggal &amp; Waktu Transaksi
               </p>
               {ubahTanggal ? (
@@ -1879,7 +1882,7 @@ function ModalCatatMasuk({
                 />
               ) : (
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <span className="text-sm font-semibold text-ink">
+                  <span className="text-sm font-semibold text-on-surface">
                     {labelTanggalWib(tanggal)}
                   </span>
                   <button
@@ -1898,14 +1901,14 @@ function ModalCatatMasuk({
                 keluar — ACC Q1; N1: nama file storage = UUID). */}
             <div className="space-y-2" data-bukti-masuk>
               <div className="flex items-center justify-between">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                <p className="font-label-md text-label-md text-on-surface font-semibold">
                   Bukti Transfer / Catatan Kas
                 </p>
-                <span className="text-[11px] text-muted">Opsional</span>
+                <span className="text-[11px] text-text-secondary">Opsional</span>
               </div>
               {berkasBuktiMasuk ? (
                 <div
-                  className="relative flex items-center gap-2 rounded-xl bg-background p-2 shadow-xs"
+                  className="relative flex items-center gap-2 rounded-xl bg-surface-container-low p-2 shadow-xs"
                   data-bukti-preview
                 >
                   <span className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface">
@@ -1916,18 +1919,18 @@ function ModalCatatMasuk({
                     />
                   </span>
                   <div className="flex min-w-0 flex-col pr-5">
-                    <span className="truncate text-[11px] font-bold text-ink">
+                    <span className="truncate text-[11px] font-bold text-on-surface">
                       {berkasBuktiMasuk.name}
                     </span>
                     {/* preview pending — badge "Terlampir" hanya di chip
                         riwayat setelah tersimpan (juhur; deviasi mikro §8). */}
-                    <span className="mt-0.5 text-[10px] text-muted">
+                    <span className="mt-0.5 text-[10px] text-text-secondary">
                       {Math.max(1, Math.round(berkasBuktiMasuk.size / 1024))} KB
                     </span>
                   </div>
                   <button
                     aria-label="Hapus Bukti"
-                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-danger/10 text-danger active:scale-90"
+                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-status-danger/10 text-status-danger active:scale-90"
                     data-bukti-batal
                     onClick={() => {
                       setBerkasBuktiMasuk(null);
@@ -1940,7 +1943,7 @@ function ModalCatatMasuk({
                 </div>
               ) : (
                 <button
-                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-background transition-colors hover:bg-surface-container"
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-surface-container-low transition-colors hover:bg-surface-container"
                   data-bukti-tombol-masuk
                   onClick={() => inputBuktiMasukRef.current?.click()}
                   type="button"
@@ -1965,7 +1968,7 @@ function ModalCatatMasuk({
                 type="file"
               />
               {galatBuktiMasuk ? (
-                <p className="text-xs font-medium text-danger" data-bukti-galat>
+                <p className="text-xs font-medium text-status-danger" data-bukti-galat>
                   {galatBuktiMasuk}
                 </p>
               ) : null}
@@ -1980,16 +1983,16 @@ function ModalCatatMasuk({
               >
                 <TrendingUp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-ink">
+                  <span className="text-xs font-bold text-on-surface">
                     Dampak Saldo Otomatis
                   </span>
-                  <p className="mt-0.5 text-xs leading-snug text-muted">
+                  <p className="mt-0.5 text-xs leading-snug text-text-secondary">
                     Pemasukan ini akan langsung menambah{" "}
-                    <strong className="font-semibold text-ink">
+                    <strong className="font-semibold text-on-surface">
                       {namaAkunUntuk(akunSumberMasuk)}
                     </strong>{" "}
                     menjadi{" "}
-                    <strong className="font-semibold text-success">
+                    <strong className="font-semibold text-status-success">
                       {sembunyiSaldo
                         ? "Rp ••••"
                         : formatSaldoTeks(dampakSaldo(saldoUntuk(akunSumberMasuk), jumlahDampakMasuk, "masuk"))}
@@ -2002,7 +2005,7 @@ function ModalCatatMasuk({
 
             {galat ? (
               <p
-                className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+                className="rounded-control bg-status-danger/10 px-3 py-2 text-sm font-medium text-status-danger"
                 role="alert"
               >
                 {galat}
@@ -2011,14 +2014,14 @@ function ModalCatatMasuk({
 
             <div className="mt-1 flex gap-2">
               <button
-                className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+                className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-on-surface hover:bg-surface-container"
                 onClick={onTutup}
                 type="button"
               >
                 Batal &amp; Kembali
               </button>
               <button
-                className="min-h-11 flex-[2] rounded-control bg-primary px-3 text-sm font-semibold text-white disabled:opacity-60"
+                className="min-h-[50px] flex-[2] rounded-xl bg-primary-container px-space-md text-on-primary font-label-lg text-label-lg font-bold shadow-[0_4px_12px_-2px_rgba(15,118,110,0.4)] hover:bg-primary"
                 disabled={simpan.isPending}
                 type="submit"
               >
@@ -2065,17 +2068,17 @@ function LightboxBukti({ bukti, onTutup }: { bukti: BuktiRow; onTutup: () => voi
         role="dialog"
       >
         <div className="flex items-center justify-between">
-          <p className="text-xs font-semibold text-ink">Bukti Transaksi</p>
+          <p className="text-xs font-semibold text-on-surface">Bukti Transaksi</p>
           <button
             aria-label="Tutup Modal"
-            className="flex min-h-9 min-w-9 items-center justify-center rounded-full text-muted hover:bg-background"
+            className="flex min-h-9 min-w-9 items-center justify-center rounded-full text-text-secondary hover:bg-surface-container"
             onClick={onTutup}
             type="button"
           >
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
-        <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-background">
+        <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-surface-container-low">
           {url.data ? (
             <img
               alt="Bukti transaksi"
@@ -2083,19 +2086,19 @@ function LightboxBukti({ bukti, onTutup }: { bukti: BuktiRow; onTutup: () => voi
               src={url.data}
             />
           ) : (
-            <p className="p-8 text-xs text-muted">Memuat bukti...</p>
+            <p className="p-8 text-xs text-text-secondary">Memuat bukti...</p>
           )}
         </div>
         <div className="flex gap-2">
           <button
-            className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+            className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-on-surface hover:bg-surface-container"
             onClick={onTutup}
             type="button"
           >
             Kembali
           </button>
           <button
-            className="min-h-11 flex-1 rounded-control bg-danger px-3 text-sm font-semibold text-white disabled:opacity-60"
+            className="min-h-11 flex-1 rounded-control bg-status-danger px-3 text-sm font-semibold text-white disabled:opacity-60"
             data-bukti-hapus
             disabled={hapus.isPending}
             onClick={() => {
@@ -2132,11 +2135,11 @@ function PemilihPesanan({
   return (
     <div className="flex flex-col gap-3">
       <div className="rounded-card border border-border p-3">
-        <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+        <p className="font-label-md text-label-md text-on-surface font-semibold">
           Pilih Pesanan (piutang &gt; 0)
         </p>
         {orders.length === 0 ? (
-          <p className="mt-2 text-sm text-muted">
+          <p className="mt-2 text-sm text-text-secondary">
             Tidak ada pesanan ber-piutang. Pelunasan pesanan yang sudah
             tercatat tidak perlu diulang.
           </p>
@@ -2145,17 +2148,17 @@ function PemilihPesanan({
             {orders.map((row) => (
               <li key={row.order_id}>
                 <button
-                  className="flex min-h-14 w-full flex-col items-start rounded-card border border-border px-3 py-2 text-left hover:bg-background disabled:opacity-60"
+                  className="flex min-h-14 w-full flex-col items-start rounded-card border border-border px-3 py-2 text-left hover:bg-surface-container disabled:opacity-60"
                   data-pilih-order={row.order_id}
                   data-pilih-nomor={row.nomor}
                   disabled={lunasiPending}
                   onClick={() => pilih(row)}
                   type="button"
                 >
-                  <span className="text-sm font-bold text-ink">
+                  <span className="text-sm font-bold text-on-surface">
                     {row.nomor} · {row.customer_nama ?? "Pelanggan"}
                   </span>
-                  <span className="text-xs text-muted">
+                  <span className="text-xs text-text-secondary">
                     Sisa{" "}
                     <span data-nilai-sisa={row.piutang.toString()}>
                       {formatRupiah(row.piutang)}
@@ -2170,7 +2173,7 @@ function PemilihPesanan({
 
       {galat ? (
         <p
-          className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+          className="rounded-control bg-status-danger/10 px-3 py-2 text-sm font-medium text-status-danger"
           role="alert"
         >
           {galat}
@@ -2178,7 +2181,7 @@ function PemilihPesanan({
       ) : null}
 
       <button
-        className="min-h-11 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+        className="min-h-11 rounded-control border border-border px-3 text-sm font-semibold text-on-surface hover:bg-surface-container"
         onClick={onTutup}
         type="button"
       >

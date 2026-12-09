@@ -1470,9 +1470,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     }
   }
   catat(
-    "CEK28 surface-container (tombol kamera low #edf4ff; label-sm 11px/600 on-surface)",
+    "CEK28 surface-container (tombol kamera low #edf4ff; label seksi label-md 13px/600 on-surface)",
     kameraBg === "rgb(237, 244, 255)" &&
-      labelSize === "11px" && labelWeight === "600" &&
+      labelSize === "13px" && labelWeight === "600" &&
       labelWarnaSeksi === "rgb(18, 28, 38)",
     `kamera=${kameraBg} ikon=${ikonBg} label=${labelSize}/${labelWeight}/${labelWarnaSeksi}`,
   );
