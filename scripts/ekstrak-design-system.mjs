@@ -61,13 +61,10 @@ if (!config) {
 }
 
 // --- hitung konsistensi antar file ---
-const hashWarna = (c) => JSON.stringify(c.theme.extend.colors ?? {});
-const setWarna = new Set(files.map((f) => (perFile[f].ada ? null : "absen")));
 const warnaPerFile = files
   .filter((f) => perFile[f].ada)
   .map((f) => ekstrak(readFileSync(f, "utf8")).theme.extend.colors ?? {});
 const konsisten = warnaPerFile.every((w) => JSON.stringify(w) === JSON.stringify(warnaPerFile[0]));
-setWarna.clear();
 
 // --- delta vs index.css aplikasi ---
 const css = readFileSync("apps/web/src/index.css", "utf8");
