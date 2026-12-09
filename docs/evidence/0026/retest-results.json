@@ -1,0 +1,49 @@
+{
+  "stamp": "032600",
+  "shotDir": "docs/evidence/0026/",
+  "device": "desktop (SMOKE_DESKTOP=1, viewport 390x844 + desktop) — staging 9 Des",
+  "bundle_staging": "index-CfPJIPje.js (@ e8e2491, CI 48211139466 4/4; pra-0026 = index-SbY9iaX0.js)",
+  "ci": {
+    "staging_terakhir": "48211139466 @ e8e2491 (quality+db-tests+db-migrate-staging+deploy-staging; pgTAP Files=26 Tests=775; Vitest 446)",
+    "riwayat": ["48205349525 @ 2f26eae 4/4 (deploy 0026 pertama)", "48207129677 @ d2c7ac3 lint error ref (fix 232646e)", "48210439657 @ 232646e 4/4", "48211139466 @ e8e2491 4/4"]
+  },
+  "results": [
+    {
+      "nama": "T2 pgTAP RED→HIJAU",
+      "lulus": true,
+      "detail": "RED lokal terbukti (red-pgtap.txt: #1–#9 gagal — seed 19, akun 4-4030 absen, CHECK tanpa T13/T14, whitelist tanpa T14, catat_pemasukan 42883 abort) → migrasi → HIJAU lokal Files=26 Tests=775 (37 baru) + CI sama"
+    },
+    {
+      "nama": "T3 Vitest RED→HIJAU",
+      "lulus": true,
+      "detail": "RED: modul pemasukan.js tidak ada (red-vitest.txt, 0 tests) → implement pemasukan.ts + labelRiwayatKas fallback akun lawan (N2) → 446 (416+30)"
+    },
+    {
+      "nama": "T5 smoke staging",
+      "lulus": true,
+      "detail": "g8-smoke 23/23 PASS 19,6 dtk (CEK0–CEK18 + CEK7d): modal masuk desain (4 chip/counter/2 sumber/Simpan Pemasukan/Batal & Kembali, absensi dropped), T14-4-4010/T14-4-4030/T13-3-3010 eksak, P&L pendapatan = basis+135.000 (T13 eksklusi), pemilih pesanan DRAFT absen/COD tidak ditawarkan → record_payment T4 50.000 sisa 0 status DIKIRIM, guard catat_pemasukan ×4, label N2 (Tambah Modal/keterangan/Pesanan)"
+    },
+    {
+      "nama": "T5 regresi staging",
+      "lulus": true,
+      "detail": "beranda + m8-t10 PASS 2/2 17,5 dtk (--workers=1)"
+    },
+    {
+      "nama": "T5 evidence visual",
+      "lulus": true,
+      "detail": "BEFORE = g8d-after (keuangan-desktop 314.539/hp 288.544 B) vs AFTER 0026 (364.284/333.946 B) + render desain; PII bersih (flag mask = teks catatan, bukan nilai)"
+    },
+    {
+      "nama": "N3 absensi (ACC GATE PLAN)",
+      "lulus": true,
+      "detail": "pola 'Catat Masuk' & 'Catat Uang Masuk' dilepas dari POLA_TERLARANG (kini sah); pola 'bukti-transfer' ditambahkan; Saldo: Rp / Total Saldo / Dampak / Bukti Struk tetap 0 bocor"
+    },
+    {
+      "nama": "RED overtake (jujur)",
+      "lulus": true,
+      "detail": "CI auto-deploy staging memasang 0026 sebelum RED smoke env-lengkap selesai → CEK12–15 lulus di run RED; bukti RED = statik bundle pra-0026 (tanpa 'catat-masuk'/'catat_pemasukan') + RED asli pgTAP/Vitest + CEK16 pertama gagal (stale piutang → fix invalidate-on-open)"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=26, Tests=775", "vitest": "446" },
+  "tanpa_pii": true
+}

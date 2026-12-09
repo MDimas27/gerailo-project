@@ -87,6 +87,13 @@ const sesi = JSON.stringify({
 
 const out = flag("--out") || ".smoke-sesi.json";
 writeFileSync(out, sesi, "utf8");
+if (flag("--state")) {
+  writeFileSync(
+    flag("--state"),
+    JSON.stringify({ email: pemilik.email, user: pemilik }),
+    "utf8",
+  );
+}
 console.log(
   `OK sesi -> ${out} | bisnis=uji(order=${hitung.get(bisnisUji.id) ?? 0}) | pemilik=${pemilik.email.slice(0, 4)}*** | domain=${base}`,
 );

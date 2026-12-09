@@ -1,0 +1,27 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:183:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:183:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori ΓöÇ
+
+    TimeoutError: locator.click: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for getByRole('dialog', { name: 'Catat Uang Masuk' }).locator('[data-pilih-order=\'3149b513-c55b-4200-9b77-825a62ee4abd\']')
+
+
+      892 |   const codDiDialog = await dialogMasuk.getByText(/Catat COD|Kirim pesanan/).count();
+      893 |   await page.screenshot({ path: `${EVIDENCE}/g8e-pemilih-hp.png`, fullPage: true });
+    > 894 |   await dialogMasuk.locator(`[data-pilih-order='${orderOverId}']`).click({ timeout: 15_000 });
+          |                                                                    ^
+      895 |   await expect(page.getByRole("status")).toContainText("Pelunasan tercatat", {
+      896 |     timeout: 20_000,
+      897 |   });
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:894:68
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:183:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori ΓöÇΓöÇ
