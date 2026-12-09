@@ -6,8 +6,8 @@
 
 | Meta | Nilai |
 | --- | --- |
-| Versi | 2.3 |
-| Tanggal | 8 Desember 2026 |
+| Versi | 2.4 |
+| Tanggal | 9 Desember 2026 |
 | Status | Baseline arah produk, bisnis, dan pengembangan (pra-rilis publik) |
 | Platform utama | Progressive Web App (PWA) |
 | Target pasar awal | Indonesia |
@@ -25,6 +25,7 @@
 | 2.2-r1 | 8 Desember 2026 | **Amendemen freeze (ACC founder 8 Des):** G8 "Catat Uang Keluar" diaktifkan sebagai cycle ber-DB `0024` (RPC `catat_pengeluaran` T9 lines via `post_journal` + `reversi_pengeluaran` koreksi; UI panel Keuangan) — pindah dari backlog paska-launch menjadi A. Tidak mengubah narasi normatif lain; digabung ke changelog v2.3 bersama amendemen keranjang saat disetujui. | Digabung ke 2.3 |
 | 2.3 | 8 Desember 2026 | **Ruling L1/L2 (ACC founder 8 Des, mengikat):** L1 = go-live produksi (sudah terjadi) → MVP blueprint kanonik + design Stitch aktif **wajib tuntas**, backlog = **pekerjaan sekarang**; L2 = **launch promosi**, gate = Track D (bisnis + security); **19 Des = checkpoint stabilisasi**, bukan tenggat L2; soak ≥2 hari tetap praktik wajib. **Konsep "paska-launch" DIHAPUS; konsep "pilot" DIHAPUS** — DoD Launch #11 diamendemen (digantikan Uji Penerimaan Track D). **Freeze diamendemen**: "scope = blueprint kanonik + desain aktif". Urutan kerja aktif = `docs/ROADMAP.md` → **ROADMAP L2** (triage Track A/B/C/D). Realita: G8b "Keuangan ala Stitch" produksi (murni UI; RPC 0024 tetap) — panel pengeluaran diganti modal bottom-sheet + kartu kas/riwayat dari `v_arus_kas`/journal_lines. | Baseline baru |
 | 2.3-r2 | 8 Desember 2026 | **0025 Catatan Pengeluaran + guard DRAFT (ACC 8 Des):** kolom `journal_entries.keterangan text NULL` (CHECK ≤200; tabel tetap immutable) + `post_journal(…, p_keterangan)` (7-arg; reversi tanpa keterangan menyalin keterangan asli) + `catat_pengeluaran(…, p_keterangan)` (keterangan T9; `KETERANGAN_TIDAK_VALID` >200) + **guard DRAFT** `_post_payment` (`TRANSISI_TIDAK_VALID`; hazard G8c F4 tertutup); UI field "Catatan Pembelian / Keterangan" di modal Catat Keluar + label Riwayat Kas memakai keterangan. Bukti struk (0028) & view saldo (0027) tetap backlog. | Amendemen |
+| 2.4 | 9 Desember 2026 | **0026 Catat Uang Masuk (ACC 9 Des — GATE PREP 5 ruling + GATE PLAN N1–N4):** (1) **kejadian jurnal baru T13 "Tambah Modal" (kredit 3-3010 ekuitas) dan T14 "Pemasukan tunai"** — T14 memakai akun kredit per kategori: **Penjualan Tunai → 4-4010**, **Lain-lain → akun baru 4-4030 "Pendapatan lain-lain"** (COA 19 → **20**; usaha lama di-backfill migrasi `0026`, usaha baru via `create_business`); whitelist `post_journal` +T13/T14, T0 tetap ditolak; (2) RPC `catat_pemasukan` (lines eksplisit via `post_journal` — template `_journal_event` T13/T14 = CUT); (3) **pengecualian pengakuan: "Penjualan Tunai" = pengakuan langsung untuk penjualan non-order** (kas & serah terima terjadi bersamaan); aturan pengakuan saat barang DIKIRIM (rules/01 §5) tetap berlaku untuk alur order; penjualan tunai barang fisik TIDAK memotong stok otomatis → form menampilkan caption "Stok tidak terpotong — sesuaikan via menu Stok" (koreksi manual M5); (4) **pemilih pelunasan di dalam modal Catat Masuk**: chip "Pelunasan COD / DP" hanya menawarkan pesanan ber-piutang (1-1030 > 0) → `record_payment(PELUNASAN, sisa, MANUAL)`; COD tidak ditawarkan (penerimaan COD = alur order "Catat COD diterima" → auto-SELESAI per 0013); (5) **kartu "Uang Masuk" mencakup semua arus kas masuk termasuk T13 modal (financing)** — bukan angka pendapatan; `v_pnl_bulan` pendapatan += 4-4030; rekap harian kolom "Penjualan" tetap 4-4010/4-4020 (dideklarasikan jujur; penyelarasan = backlog); (6) bukti transfer/struk (0028) & hero saldo (0027) tetap backlog. | Baseline baru |
 
 > Dokumen ini adalah acuan bersama setiap kali mengambil keputusan produk, mendesain database, menulis kode, menentukan prioritas fitur, maupun menyusun strategi bisnis. Dokumen ini tidak berarti semua hipotesis bisnis sudah terbukti; aspek harga, segmentasi, diferensiasi, dan product-market fit harus terus divalidasi.
 
@@ -452,8 +453,8 @@ Metode: transfer/QRIS manual ke rekening seller + COD. Platform tidak memegang d
 
 **6. Financial Management**
 
-- Jurnal double-entry immutable per transaksi (COA 19 akun; koreksi/batal = entri reversi).
-- Pemasukan, pengeluaran, HPP rata-rata bergerak.
+- Jurnal double-entry immutable per transaksi (COA 20 akun — 0026: + 4-4030 Pendapatan lain-lain; koreksi/batal = entri reversi).
+- Pemasukan (T14 tunai/lain-lain + pemilih pelunasan), pengeluaran, T13 modal, HPP rata-rata bergerak.
 - Referensi transaksi ke pesanan; piutang dan UMP terpisah.
 - Laporan laba rugi, arus kas, piutang/UMP; rekap harian; export CSV.
 
@@ -565,7 +566,9 @@ Contoh: pesanan Rp1.000.000; DP diterima Rp300.000; pelunasan Rp700.000 — tota
 
 Perubahan status pesanan tidak boleh otomatis menciptakan pemasukan yang sama berulang kali. Pembayaran, refund, pembatalan, dan pengeluaran harus memiliki catatan transaksi yang jelas.
 
-Mesin keuangan MVP adalah **jurnal double-entry ringan yang immutable**: setiap transaksi tercatat sebagai pasangan debit-kredit di `journal_entries`/`journal_lines` dengan COA 19 akun; jurnal tidak pernah diubah atau dihapus — koreksi dan pembatalan dilakukan dengan entri reversi. Invariant debit = kredit dijaga ganda: assertion di RPC `post_journal` dan constraint trigger DEFERRED di database; menulis jurnal hanya lewat RPC. Ini bukan sistem akuntansi lengkap atau laporan pajak — laporan MVP meliputi laba rugi, arus kas, piutang/UMP, dan export CSV.
+Mesin keuangan MVP adalah **jurnal double-entry ringan yang immutable**: setiap transaksi tercatat sebagai pasangan debit-kredit di `journal_entries`/`journal_lines` dengan COA 20 akun (0026: + 4-4030); jurnal tidak pernah diubah atau dihapus — koreksi dan pembatalan dilakukan dengan entri reversi. Invariant debit = kredit dijaga ganda: assertion di RPC `post_journal` dan constraint trigger DEFERRED di database; menulis jurnal hanya lewat RPC. Ini bukan sistem akuntansi lengkap atau laporan pajak — laporan MVP meliputi laba rugi, arus kas, piutang/UMP, dan export CSV.
+
+**Pengecualian pengakuan (SSoT v2.4 — ACC 9 Des):** kejadian **T14 "Penjualan Tunai"** = pengakuan langsung untuk **penjualan non-order** (kas & serah terima terjadi bersamaan); aturan pengakuan saat barang DIKIRIM tetap berlaku untuk alur order. Penjualan tunai barang fisik tidak membuat movement stok (persediaan bisa lebih besar) — form menampilkan caption jujur "Stok tidak terpotong — sesuaikan via menu Stok"; **T13 "Tambah Modal"** = ekuitas (3-3010), bukan pendapatan. Kartu "Uang Masuk" di halaman Keuangan = Σ arus kas masuk **termasuk T13 modal (financing)** — bukan angka pendapatan.
 
 **Platform tidak pernah memegang dana buyer.** Pembayaran buyer→seller bersifat manual ke rekening/QRIS seller dan dicatat lewat `record_payment` (DP, pelunasan, COD). Gateway pembayaran hanya dipakai untuk tagihan langganan seller→Gerailo pada slice billing.
 
@@ -961,7 +964,7 @@ Setiap keputusan yang mengubah blueprint harus memiliki: tanggal; alasan; dampak
 | Kanal kontak katalog | Tombol WhatsApp dengan pesan prefilled per produk |
 | Atribusi katalog | Fase 1: teks terstruktur → Smart Paste + event PostHog; Fase 2: `orders.source` (`manual`/`catalog`) |
 | Pembayaran | Manual buyer→seller (rekening/QRIS seller + `record_payment`); DP, partial, pelunasan, COD; platform tidak memegang dana buyer |
-| Keuangan | Jurnal double-entry immutable + COA 19 akun; laba rugi, arus kas, piutang/UMP; bukan akuntansi lengkap/pajak |
+| Keuangan | Jurnal double-entry immutable + COA 20 akun (0026); laba rugi, arus kas, piutang/UMP; bukan akuntansi lengkap/pajak |
 | Pasar awal | Indonesia |
 | Android | Backlog pengembangan berikutnya |
 | Internasionalisasi | Disiapkan secara arsitektural, bukan fokus awal |

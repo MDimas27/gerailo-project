@@ -27,8 +27,8 @@
 | payment_reports | Laporan bayar dari buyer (M8 P1) | id, order_id, jumlah BIGINT, tanggal, catatan, url_bukti?, status (DILAPORKAN/KONFIRMASI/DITOLAK); insert HANYA via RPC by token |
 | order_leads | Pesanan masuk dari katalog publik (M9 Fase 2) | id, business_id, slug, items jsonb, nama, telepon, alamat?, catatan?, status (BARU/DIKONVERSI/DITOLAK); insert HANYA via RPC by slug; TIDAK pernah otomatis jadi orders |
 | stock_movements | Pergerakan stok | id, business_id, product_id, jenis (MASUK/KELUAR/PENYESUAIAN), qty, harga_beli BIGINT?, alasan, order_id? → orders (NOT VALID); UNIQUE order_id+product_id untuk KELUAR; MASUK pengembalian dari `gagal_kirim` boleh berdampingan dengan KELUAR |
-| accounts | COA per usaha | id, business_id, kode, nama, tipe (seed 19 akun) |
-| journal_entries | Header jurnal (immutable) | id, business_id, kejadian (T1..T12 + T0 hanya konsep), tanggal, order_id?, expense_id?, reversi_dari_id?, keterangan? (text ≤200, 0025) → journal_entries |
+| accounts | COA per usaha | id, business_id, kode, nama, tipe (seed 20 akun — 19 + 4-4030 Pendapatan lain-lain, 0026) |
+| journal_entries | Header jurnal (immutable) | id, business_id, kejadian (T1..T12 + T13 modal/T14 pemasukan tunai-lain 0026 + T0 hanya konsep), tanggal, order_id?, expense_id?, reversi_dari_id?, keterangan? (text ≤200, 0025) → journal_entries |
 | journal_lines | Baris debit-kredit (immutable) | id, entry_id → journal_entries, business_id, account_id, tanggal, debit BIGINT, kredit BIGINT |
 | expenses | Beban operasional manual | id, business_id, akun beban, jumlah BIGINT, tanggal |
 | ai_usage_logs | Log ekstraksi Smart Paste | id, business_id, sumber (PARSER/AI), skor, token, model?, simpan_teks (consent), teks_asli (NULL tanpa consent), dikoreksi, created_at |
@@ -72,7 +72,7 @@
 
 | RPC | Jaminan |
 |---|---|
-| `create_business(...)` | Transaksi: usaha + seed 19 akun COA + app_settings; SECURITY DEFINER + guard `auth.uid()` |
+| `create_business(...)` | Transaksi: usaha + seed 20 akun COA (19 + 4-4030, 0026) + app_settings; SECURITY DEFINER + guard `auth.uid()` |
 | `create_product(...)` | Transaksi: produk + alias + stok awal (MASUK) sekaligus; kuota paket diperiksa trigger; SECURITY DEFINER + guard pemilik usaha |
 | `confirm_draft_order(...)` | Transaksi: customer dedup + order DRAFT + items; harga dari `products.harga_jual` server; klien tidak boleh kirim harga/total; tanpa jurnal/payment/stok | 
 | `create_manual_order(...)` | Transaksi: customer dedup + order DRAFT + items; `harga_satuan` dari klien HANYA untuk form manual; product_id wajib milik usaha; tanpa jurnal/payment/stok (0006) |
@@ -145,5 +145,6 @@ masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
 - `kanal` payments: MANUAL, COD, QRIS, VA, E_WALLET, MIDTRANS, LAINNYA.
 - `payments.bukti_path` adalah path object di bucket Storage privat `bukti-pembayaran`;
   policy hanya mengizinkan prefix `business_id/` milik owner.
-- Seed `accounts` dijalankan oleh RPC `create_business` (M1) — 19 akun dari
-  docs/ACCOUNTING-RULES.md.
+- Seed `accounts` dijalankan oleh RPC `create_business` (M1) — 20 akun dari
+  docs/ACCOUNTING-RULES.md (0026: + 4-4030 Pendapatan lain-lain); usaha lama
+  di-backfill oleh migrasi `0026`.

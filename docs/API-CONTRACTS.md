@@ -30,7 +30,7 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 
 | RPC | Menjamin | Menggantikan |
 |---|---|---|
-| `create_business(p_nama, p_jenis, p_metode_bayar)` | Satu transaksi: usaha + seed 19 akun COA + app_settings | alur registrasi M1 |
+| `create_business(p_nama, p_jenis, p_metode_bayar)` | Satu transaksi: usaha + seed 20 akun COA (19 + `4-4030` Pendapatan lain-lain, 0026) + app_settings | alur registrasi M1 |
 | `create_product(p_business_id, p_nama, p_harga_jual, p_stok_min?, p_aliases?, p_stok_awal?, p_harga_beli?)` | Satu transaksi: produk + alias + movement MASUK stok awal; kuota paket dicek trigger; guard pemilik usaha | tambah produk M2 |
 | `confirm_draft_order(p_items, p_ongkir, p_dp, p_nama, p_telepon, p_alamat?, p_catatan?, p_metode_bayar[]?, p_due_date?)` | SATU transaksi: dedup customer + order DRAFT + items; harga dari katalog server; klien DILARANG kirim harga/total; `p_metode_bayar` array unik maks. 4 dari TRANSFER/COD/QRIS/LAINNYA | konfirmasi Smart Paste M3 |
 | `claim_ai_quota(p_model, p_tokens, p_skor, p_teks_asli?)` | Klaim kuota + log AI atomik; reset bulanan lazy `FOR UPDATE`; `AI_QUOTA_EXCEEDED` bila habis; teks asli hanya dengan consent | fallback AI M3 |
@@ -62,7 +62,7 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 | `get_public_catalog(p_slug)` | SECURITY DEFINER pin search_path: `{toko, produk[]}` — toko {nama_toko, logo_path, deskripsi, kontak, alamat_singkat, slug}; produk aktif+tampil_katalog (foto, nama, harga/promo, varian = LABEL, chip stok) — TANPA HPP/stok_min/alias/angka stok; slug salah/katalog mati = NULL | katalog publik M9 |
 | `add_order_lead(p_slug, p_items, p_nama, p_telepon, p_alamat?, p_catatan?)` | SECURITY DEFINER by slug → insert order_leads; TIDAK menulis orders/payments/jurnal | form pemesanan Fase 2 |
 | `convert_order_lead(p_lead_id)` | Dedup/buat customer + order DRAFT + items — satu transaksi, tanpa jurnal; lead → DIKONVERSI | inbox lead Fase 2 |
-| `post_journal(p_business_id, p_kejadian, p_tanggal, p_order_id, p_reversi_dari_id, p_lines, p_keterangan?)` | **INTERNAL** — REVOKE dari anon/authenticated/service_role; dipanggil RPC lain; assertion debit=kredit + constraint trigger DEFERRED + jurnal immutable; **keterangan ≤200**; **reversi tanpa keterangan → salin keterangan entri asli** (0025); overload 6-arg DROPPED | mesin jurnal |
+| `post_journal(p_business_id, p_kejadian, p_tanggal, p_order_id, p_reversi_dari_id, p_lines, p_keterangan?)` | **INTERNAL** — REVOKE dari anon/authenticated/service_role; dipanggil RPC lain; assertion debit=kredit + constraint trigger DEFERRED + jurnal immutable; **keterangan ≤200**; **reversi tanpa keterangan → salin keterangan entri asli** (0025); overload 6-arg DROPPED; whitelist kejadian **T1..T12 + T13 (Tambah Modal) + T14 (pemasukan tunai/lain-lain, 0026)**; T0 tetap ditolak | mesin jurnal |
 
 ### Pengeluaran — G8 (migrasi 0024; ACC founder 8 Des 2026, amendemen freeze)
 
@@ -70,6 +70,18 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 |---|---|---|
 | `catat_pengeluaran(p_beban_kode, p_jumlah, p_sumber, p_tanggal, p_keterangan?)` | SECURITY DEFINER pin `search_path`; business **selalu** dari `auth.uid()` (IDOR by construction); whitelist beban `6-6010..6-6050` (`BEBAN_TIDAK_VALID` 22023 — C1 mapping 1:1 tanpa akun/enum baru) + sumber `KAS`→1-1010 / `BANK`→1-1020 (`SUMBER_TIDAK_VALID`), jumlah > 0 (`JUMLAH_TIDAK_VALID`); **keterangan teks ≤200** (`KETERANGAN_TIDAK_VALID`; trim; kosong→NULL; tersimpan di `journal_entries.keterangan` — 0025); posting HANYA via `post_journal` lines eksplisit **T9** (debit BEBAN, kredit Kas/Bank); grant `authenticated`, REVOKE public/anon/service_role; **overload 4-arg DROPPED** (panggilan 4-posisional tetap sah via default). Bukti foto/saldo tetap backlog | catat uang keluar G8/0025 |
 | `reversi_pengeluaran(p_entry_id)` | Koreksi jurnal immutable: guard owner + `kejadian='T9'` + **belum pernah direversi** (`SUDAH_DIREVERSI` 22023 — `post_journal` TIDAK mencegah reversi ganda); mirror debit↔kredit via `post_journal` + `p_reversi_dari_id`; **keterangan asli ikut tersalin** (0025 — post_journal menyalin bila p_keterangan null); grant/revoke sama | koreksi salah catat G8/0025 |
+
+### Pemasukan — 0026 (migrasi `0026_catat_uang_masuk.sql`; ACC founder 9 Des 2026, GATE PREP 5 ruling + GATE PLAN N1–N4)
+
+| RPC | Menjamin | Menggantikan |
+|---|---|---|
+| `catat_pemasukan(p_kategori, p_jumlah, p_sumber, p_tanggal, p_keterangan?)` | SECURITY DEFINER pin `search_path`; business **selalu** dari `auth.uid()` (IDOR by construction); whitelist kategori jurnal **`PENJUALAN_TUNAI`→T14 kredit 4-4010 / `LAIN_LAIN`→T14 kredit 4-4030 / `TAMBAH_MODAL`→T13 kredit 3-3010** (`KATEGORI_TIDAK_VALID` 22023) + sumber `KAS`→1-1010 / `BANK`→1-1020 (`SUMBER_TIDAK_VALID`), jumlah > 0 (`JUMLAH_TIDAK_VALID`), keterangan ≤200 (`KETERANGAN_TIDAK_VALID`); posting HANYA via `post_journal` **lines eksplisit** (template `_journal_event` T13/T14 = CUT per ruling); grant `authenticated`, REVOKE public/anon/service_role; akun 4-4030 di-seed untuk usaha lama (backfill) + baru (`create_business` COA 20); **SSoT v2.4**: Penjualan Tunai = pengakuan langsung penjualan non-order (rules/01 §5 tetap untuk alur order) + caption stok tidak terpotong; chip "Pelunasan COD / DP" BUKAN jalur ini — pemilih pesanan memakai `record_payment` yang sudah ada | catat uang masuk 0026 |
+
+Catatan N4 (0026): kartu "Uang Masuk" di halaman Keuangan = Σ arus kas masuk
+(journal_lines Kas/Bank) — mencakup T14 **dan T13 Tambah Modal (financing)**;
+angka kartu BUKAN pendapatan. Pendapatan (P&L bulanan `v_pnl_bulan`) memuat
+4-4010/4-4020/4-4030; **rekap harian kolom "Penjualan" tetap 4-4010/4-4020**
+(jujur, dideklarasikan; penyelarasan = backlog).
 
 Catatan Gate #3: T8 tetap template manual internal `_journal_event('T8')` — UI jurnal
 manual kelak mem-prefill qty/harga dari `stock_movements` MASUK terakhir dan wajib

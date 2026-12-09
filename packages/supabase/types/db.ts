@@ -758,6 +758,9 @@ isOneToOne: false
 "cancel_order":
 { Args: { "p_order_id": string }; Returns: undefined
                            },
+"catat_pemasukan":
+{ Args: { "p_jumlah": number,"p_kategori": string,"p_keterangan"?: string,"p_sumber": string,"p_tanggal": string }; Returns: string
+                           },
 "catat_pengeluaran":
 { Args: { "p_beban_kode": string,"p_jumlah": number,"p_keterangan"?: string,"p_sumber": string,"p_tanggal": string }; Returns: string
                            },
