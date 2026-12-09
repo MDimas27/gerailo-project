@@ -14,6 +14,11 @@
       "nama": "T1 Vitest RED → hijau (4 helper)",
       "lulus": true,
       "detail": "RED: kedua file gagal (modul belum ada) → implement waktuRelatifWib (kalender WIB, N3 batas 16:59/17:00Z), formatPersenLabaKotor (BigInt 1 desimal; pendapatan ≤0 → null), labelStatusPesanan (7 enum), tagihan-wa (template + reuse tautanWaKatalog) → 16/16 hijau (2 file)"
+    },
+    {
+      "nama": "T2 smoke spec RED dulu + N2",
+      "lulus": true,
+      "detail": "spec diperbarui RED (daftar perubahan di spec-changes.md: CEK0b judul, CEK7b persen, CEK7c waktu+chip akun, CEK8 badge/WA/arah, CEK11 navigasi+collapsible+footer, mask PII); RED exit=1 gagal pertama di [data-waktu-relatif] (bundle pra-G8d pAKsqopv; log red-smoke.txt)"
     }
   ],
   "catatan": "evidence kanonik (#101); unit angka eksplisit; mask PII (#13)",

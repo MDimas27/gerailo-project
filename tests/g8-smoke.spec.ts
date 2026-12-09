@@ -198,6 +198,17 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     .toBe(`/assets/${bundleHarap}`);
   catat("CEK0 bundle", true, bundleHarap);
 
+  // CEK0b (G8d/C1) — judul ala desain "Laporan & Keuangan" (RED dulu).
+  const judulKeuangan = await page
+    .locator("[data-judul-keuangan]")
+    .innerText({ timeout: 15_000 })
+    .catch(() => "(elemen tidak ada)");
+  catat(
+    "CEK0b judul ala desain",
+    judulKeuangan.includes("Laporan & Keuangan"),
+    judulKeuangan,
+  );
+
   // CEK1 — modal G8b + "Ubah Kategori" (ringkas ↔ 7 chip) + absensi 7 pola.
   await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
   const dialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
@@ -393,7 +404,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     `bulan=${masukBulan}/${keluarBulan} (rest ${metrikBulan.masuk}/${metrikBulan.keluar}, count ${countMasukBulan}/${countKeluarBulan}) hari=${masukHari}/${keluarHari} 7hari=${masuk7} tgl${tanggalLampau}=${keluarTanggal}/${metrikTanggal.keluar}`,
   );
 
-  // CEK7b — kartu Ringkasan Laba Rugi = v_pnl_bulan bulan WIB berjalan.
+  // CEK7b — kartu Ringkasan Laba Rugi = v_pnl_bulan bulan WIB berjalan + chip % (G8d/C4).
   const bulanWib = hariIniWib().slice(0, 7);
   const pnl = (await rest(
     "GET",
@@ -413,14 +424,29 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     Number(pnlRow?.laba_kotor ?? "0") - Number(pnlRow?.beban ?? "0");
   const labelSak = await page.getByText(/mengacu SAK EMKM/i).count();
   const labelMematuhi = await page.getByText(/mematuhi/i).count();
+  // C4 (G8d) — chip "Laba Kotor X%" = helper persen dari angka REST (1 desimal);
+  // pendapatan ≤ 0 → chip TIDAK tampil (count 0).
+  const pendapatanRest = Number(pnlRow?.pendapatan ?? "0");
+  const labaKotorRest = Number(pnlRow?.laba_kotor ?? "0");
+  const persenHarapan =
+    pendapatanRest > 0
+      ? `${labaKotorRest >= 0 ? "" : "-"}${Math.floor(
+          (Math.abs(labaKotorRest) * 1000) / pendapatanRest / 10,
+        )},${(Math.abs(labaKotorRest) * 1000) / pendapatanRest % 10}%`
+      : null;
+  const persenElemen = await page
+    .locator("[data-nilai='laba_persen']")
+    .count()
+    .then(async (n) => (n === 0 ? null : (await page.locator("[data-nilai='laba_persen']").innerText({ timeout: 15_000 })).trim()));
   catat(
-    "CEK7b P&L = v_pnl_bulan",
+    "CEK7b P&L = v_pnl_bulan + persen",
     nilaiPnl.pendapatan === Number(pnlRow?.pendapatan ?? "-1") &&
       nilaiPnl.hpp === Number(pnlRow?.hpp ?? "-1") &&
       nilaiPnl.beban === Number(pnlRow?.beban ?? "-1") &&
       nilaiPnl.laba_kotor === Number(pnlRow?.laba_kotor ?? "-1") &&
-      nilaiPnl.laba_bersih === harapanLabaBersih && labelSak > 0 && labelMematuhi === 0,
-    `ui=${JSON.stringify(nilaiPnl)} rest pendapatan=${pnlRow?.pendapatan} hpp=${pnlRow?.hpp} beban=${pnlRow?.beban} laba_kotor=${pnlRow?.laba_kotor} sak=${labelSak} mematuhi=${labelMematuhi}`,
+      nilaiPnl.laba_bersih === harapanLabaBersih && labelSak > 0 && labelMematuhi === 0 &&
+      persenElemen === persenHarapan,
+    `ui=${JSON.stringify(nilaiPnl)} rest pendapatan=${pnlRow?.pendapatan} hpp=${pnlRow?.hpp} beban=${pnlRow?.beban} laba_kotor=${pnlRow?.laba_kotor} sak=${labelSak} mematuhi=${labelMematuhi} persen=${persenElemen} harapan=${persenHarapan}`,
   );
 
   // CEK7c — Riwayat Kas dalam rentang chip (kembali ke Bulan Ini) + label N1.
@@ -429,6 +455,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   await expect(itemRiwayat.first()).toBeVisible({ timeout: 15_000 });
   const jumlahRiwayat = await itemRiwayat.count();
   const labelJujur: boolean[] = [];
+  const waktuValid: boolean[] = [];
+  const chipAkunValid: boolean[] = [];
+  const teksWaktu = /^(Hari Ini|Kemarin|\d{2} [A-Za-z]{3}) · \d{2}:\d{2}$/;
   for (let i = 0; i < jumlahRiwayat; i += 1) {
     const label = (
       await itemRiwayat.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
@@ -437,12 +466,22 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label) ||
         label === KETERANGAN_UJI,
     );
+    // C6 (G8d) — waktu relatif WIB + chip akun pada tiap item.
+    const waktu = (
+      await itemRiwayat.nth(i).locator("[data-waktu-relatif]").innerText({ timeout: 15_000 })
+    ).trim();
+    waktuValid.push(teksWaktu.test(waktu));
+    const chip = (
+      await itemRiwayat.nth(i).locator("[data-chip-akun]").innerText({ timeout: 15_000 })
+    ).trim();
+    chipAkunValid.push(/^(Kas Tunai|Bank \/ e-wallet)$/.test(chip));
   }
   const filterRiwayat = await page.locator("[data-filter-riwayat]").count();
   catat(
-    "CEK7c riwayat dalam rentang + N1",
-    jumlahRiwayat >= 1 && jumlahRiwayat <= 5 && labelJujur.every(Boolean) && filterRiwayat === 3,
-    `items=${jumlahRiwayat} labelJujur=${labelJujur.join(",")} filter=${filterRiwayat}`,
+    "CEK7c riwayat dalam rentang + N1 + C6 kaya",
+    jumlahRiwayat >= 1 && jumlahRiwayat <= 5 && labelJujur.every(Boolean) && filterRiwayat === 3 &&
+      waktuValid.every(Boolean) && chipAkunValid.every(Boolean),
+    `items=${jumlahRiwayat} labelJujur=${labelJujur.join(",")} filter=${filterRiwayat} waktu=${waktuValid.join(",")} chipAkun=${chipAkunValid.join(",")}`,
   );
 
   // ==== FIXTURE order untuk Piutang/Catat Lunas (bisnis TEST; jurnal permanen #99) ====
@@ -562,6 +601,18 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const ctaPadaPiutang = await itemLunas
     .getByRole("button", { name: "Catat Lunas", exact: true })
     .count();
+  // C2/C7 (G8d) — kartu item ala desain: badge status manusiawi + tautan WA.
+  const badgeStatus = (
+    await itemLunas.locator("[data-badge-status]").innerText({ timeout: 15_000 })
+  ).trim();
+  const waTagih = itemLunas.locator("a[data-wa='tagih']");
+  await expect(waTagih).toHaveCount(1, { timeout: 15_000 });
+  const hrefWa = await waTagih.getAttribute("href", { timeout: 15_000 });
+  const waValid = Boolean(hrefWa?.startsWith("https://wa.me/62"));
+  // Mask PII: jangan masukkan href/nomor telepon ke log — hanya flag.
+  const waPadaUmp = await itemUmp.locator("a[data-wa='tagih']").count();
+  // C3 — ikon arah pada item riwayat/piutang.
+  const arahIcon = await itemLunas.locator("[data-arah]").count();
   // Chips tidak mempengaruhi angka piutang (saldo live).
   await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
   const piutangSetelahChip = Number(
@@ -571,10 +622,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
   await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
   catat(
-    "CEK8 piutang & UMP (N1/N2)",
+    "CEK8 piutang & UMP (N1/N2 + C2/C7 G8d)",
     angkaPiutang === totalPiutang && angkaUmp === totalUmp && ctaPadaUmp === 0 &&
-      ctaPadaPiutang === 1 && jatuhTempo === 1 && piutangSetelahChip === totalPiutang,
-    `piutang=${angkaPiutang}/${totalPiutang} ump=${angkaUmp}/${totalUmp} ctaPiutang=${ctaPadaPiutang} ctaUmp=${ctaPadaUmp} jatuhTempo=${jatuhTempo} chipTidakUbah=${piutangSetelahChip}`,
+      ctaPadaPiutang === 1 && jatuhTempo === 1 && piutangSetelahChip === totalPiutang &&
+      /^(Dikirim|Draf|DP diterima|Siap dikirim|Selesai|Batal)$/.test(badgeStatus) &&
+      waValid && waPadaUmp === 0 && arahIcon >= 1,
+    `piutang=${angkaPiutang}/${totalPiutang} ump=${angkaUmp}/${totalUmp} ctaPiutang=${ctaPadaPiutang} ctaUmp=${ctaPadaUmp} jatuhTempo=${jatuhTempo} chipTidakUbah=${piutangSetelahChip} badge=${badgeStatus} wa=${waValid} waUmp=${waPadaUmp} arah=${arahIcon} (href di-mask — PII)`,
   );
 
   // CEK9 — Catat Lunas end-to-end (T4 + piutang 0 + sisa 0 + status kode).
@@ -669,6 +722,27 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     `overpay=${overpay.data.message} kanal=${kanalSalah.data.message} draftProbe=${draftDitolak ? "DITOLAK (guard 0025)" : "LOLOS (BUG)"}`,
   );
 
+  // CEK11 (G8d — N1/C8): navigasi 4 laporan tetap terjangkau + collapsible + footer.
+  const tautanCashflow = await page.locator("[data-detail='cashflow']").getAttribute("href", { timeout: 15_000 });
+  const tautanPnl = await page.locator("[data-detail='pnl']").getAttribute("href", { timeout: 15_000 });
+  const tautanPiutang = await page.locator("[data-detail='receivables']").getAttribute("href", { timeout: 15_000 });
+  const navN1 = tautanCashflow === "/reports/cashflow" &&
+    tautanPnl === "/reports/pnl" && tautanPiutang === "/reports/receivables";
+  const tabLama = await page.locator("nav >> text=Arus Kas").count();
+  const toggleRekap = page.locator("[data-toggle='rekap-harian']");
+  await expect(toggleRekap).toBeVisible({ timeout: 15_000 });
+  const tabelSebelum = await page.locator("[data-tabel-rekap]").count();
+  await toggleRekap.click({ timeout: 15_000 });
+  const tabelSesudah = await page.locator("[data-tabel-rekap]").count();
+  const footerUnduh = await page.locator("[data-footer='unduh']").count();
+  const judulLama = await page.locator("[data-judul-lama='rekap-harian']").count();
+  catat(
+    "CEK11 navigasi N1 + collapsible + footer (C8)",
+    navN1 && tabLama === 0 && tabelSebelum === 0 && tabelSesudah >= 1 && footerUnduh === 1 &&
+      judulLama === 0,
+    `cashflow=${tautanCashflow} pnl=${tautanPnl} receivables=${tautanPiutang} tabLama=${tabLama} tabelSebelum=${tabelSebelum} tabelSesudah=${tabelSesudah} footer=${footerUnduh} judulLama=${judulLama}`,
+  );
+
   writeFileSync(
     `${EVIDENCE}/smoke-results.json`,
     JSON.stringify(
@@ -679,7 +753,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
         env: baseURL,
         results: hasil,
         catatan:
-          "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; K1: status SELESAI saat DIKIRIM pelunasan penuh menurut kode 0011:406",
+          "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; 0025: guard DRAFT aktif; G8d: badge/status via mapping kanonik; PII di-mask (tanpa href/nomor telepon)",
         tanpa_pii: true,
       },
       null,

@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ─
+
+    TimeoutError: locator.innerText: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-riwayat-item]').first().locator('[data-waktu-relatif]')
+
+
+      469 |     // C6 (G8d) — waktu relatif WIB + chip akun pada tiap item.
+      470 |     const waktu = (
+    > 471 |       await itemRiwayat.nth(i).locator("[data-waktu-relatif]").innerText({ timeout: 15_000 })
+          |                                                                ^
+      472 |     ).trim();
+      473 |     waktuValid.push(teksWaktu.test(waktu));
+      474 |     const chip = (
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:471:64
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:180:1 › G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori ──
