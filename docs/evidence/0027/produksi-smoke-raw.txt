@@ -1,0 +1,5 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:183:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori
+  1 passed (25.9s)

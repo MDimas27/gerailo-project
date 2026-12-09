@@ -1,0 +1,6 @@
+﻿
+Running 2 tests using 1 worker
+
+[1/2] tests\beranda-smoke.spec.ts:51:1 ΓÇ║ G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas
+[2/2] tests\m8-t10-smoke.spec.ts:84:1 ΓÇ║ M8 T10 smoke: Pengaturan ΓåÆ nama toko & rekening berubah di halaman pembeli
+  2 passed (16.9s)

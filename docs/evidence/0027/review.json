@@ -1,0 +1,33 @@
+{
+  "stamp": "070000",
+  "shotDir": "docs/evidence/0027/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 9 Des",
+  "bundle": "index-C0uhw415.js (produksi @ 0531560; staging index-BgJvSGJf.js @ 7d6aefe)",
+  "ciRun": "48236595419 (produksi) · 48235344905 (staging kanonik)",
+  "versionId": "094b8666-c259-445a-be98-24f5d1845a37",
+  "rollback": "daaca750-9ae5-4293-8f71-fe0283e91c10 (0026)",
+  "ruang_lingkup": "diff sesi 0027: 9e43cab (T0) .. 0531560 (T5 evidence) — 8 commit label 0027: T<n>; cycle BER-DB minimal (migrasi 0027 = view SAJA additive)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "T0 (STEP 0 + plan), T1 (migrasi+types+docs #98), T2 (pgTAP RED→HIJAU), T3 (Vitest RED→HIJAU), T4b (smoke RED SEBELUM T4 — koreksi urutan ACC), T4 (UI), T5 (evidence) — tag T6" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "git diff --name-only: migrasi 0027 BARU (view saja) + test 0027 + shared saldo + use-reports/reports-daily + docs/evidence/scripts — NOL money.ts/parser/worker/vite.config/auth/main/post_journal/_post_payment/enum/tabel" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48235344905 (staging) + 48236595419 (produksi): pgTAP **Files=27, Tests=791** (775+16) + Vitest **455** (446+9)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; saldo.ts = helper baru negatif aman (N1) — parse/format/Σ/dampak BIGINT murni; tanpa Number(); smoke fmt replikasi helper (String BigInt)" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "nol fungsi/kolom baru; view security_invoker (RLS mengikuti) + grants persis 0015 (pgTAP #3–#4); RLS lintas usaha 0 (#14); journal immutable regresi (#15–#16); saldo = READ-ONLY atas journal_lines" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "grep diff nol secret; smoke-results tanpa href WA/nomor telepon (PII bersih di kedua domain)" },
+    { "nama": "CEK7 scope N1-N3 + GATE PLAN", "lulus": true, "detail": "N1: saldo negatif aman (Vitest -Rp12.000; view net; money.ts utuh); N2: dampak tampil HANYA nominal > 0 (CEK22 kosong→0); N3: toggle SEMUA angka saldo (CEK20: hidden 'Rp ••••' + attr dihapus, kembali eksak; default TERLIHAT; tidak persisten); nama akun = nama COA dari view (bukan 'BCA Operasional' instance); dampak ± BigInt eksak vs REST; caption desain" },
+    { "nama": "CEK8 RED + urutan", "lulus": true, "detail": "RED pgTAP (42P02 relation does not exist; red-pgtap.txt) + RED Vitest (modul absen) + **RED smoke SEBELUM T4 di-push** (koreksi urutan anti RED-overtake #114-4, ACC GATE PLAN; bundle pra-0027 index-CfPJIPje.js verifikasi CEK0; 23 PASS + CEK19-22 FAIL) — N2 spec: spec-changes.md 7 butir" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag 0027-production-v1 -> 0531560 (SHA ter-deploy) dibuat SEBELUM docs T7; provenance CI 48236595419, bundle C0uhw415, Worker 094b8666-…, rollback daaca750-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol (bullet 'Rp ••••' UTF-8 terverifikasi); check:mojibake hijau di CI; temuan edit: 2 blok dampak tertukar antar-modal (indentasi identik mengecoh edit tool) — tertangkap typecheck, diperbaiki sebelum commit; env SMOKE_DESKTOP lupa sekali (rerun)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "aritmetika", "blokir": false, "detail": "fixture pgTAP pertama salah aritmetika (DP dihitung −20.000; faktanya DP = uang masuk → T1 debit Kas +20.000) → saldo Kas 160.000, bukan 120.000 — tertangkap pgTAP sendiri, komentar + assert diperbaiki" },
+    { "id": "F2", "jenis": "reloptions", "blokir": false, "detail": "cek security_invoker pertama memakai `'true' = any(reloptions)` (salah); format aktual = `security_invoker=true` → diperbaiki" },
+    { "id": "F3", "jenis": "smoke", "blokir": false, "detail": "CEK19 pertama gagal karena CSS uppercase: innerText = 'TOTAL SALDO OPERASIONAL TERCATAT' → assert toLowerCase (teks sumber tetap 'Total Saldo…' eksak desain)" },
+    { "id": "F4", "jenis": "edit", "blokir": false, "detail": "2 blok dampak tertukar antar-modal (tanggal+galat block indentasi identik di dua komponen — edit tool match pertama) → tertangkap tsc, diperbaiki (helper saldo dipindah ke scope modal masing-masing)" },
+    { "id": "F5", "jenis": "env", "blokir": false, "detail": "SMOKE_DESKTOP lupa set sekali (env antar-call shell tidak persist) → CDP ECONNREFUSED → rerun; capture produksi pertama tanpa --state → rerun" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "9 Des 2026",
+  "soak": "merge produksi 9 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

@@ -1,11 +1,11 @@
 # W4-0027 — Saldo Operasional (view `v_saldo_akun` + hero teal + Saldo cards + Dampak)
 
-> dibuat 9 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **BER-DB
-> minimal** (migrasi `0027` = **view saja, additive**) · **GATE PREP ACC founder
-> 9 Des dengan 3 catatan pengikat (N1–N3) + GATE PLAN ACC founder 9 Des
-> (toggle SEMUA angka saldo, nama COA, koreksi urutan RED anti-overtake)** ·
-> label commit `0027: T<n>` · tag `0027-production-v1` SEBELUM docs (#75) ·
-> merge ≤ 14 Des · 19 Des = checkpoint.
+> dibuat 9 Des 2026 · status: **SELESAI — PRODUKSI 9 Des (tag
+> `0027-production-v1` → `0531560`, review MERGE)** · cycle **BER-DB minimal**
+> (migrasi `0027` = view SAJA additive ter-apply) · GATE PREP **ACC founder
+> 9 Des (N1–N3)** + GATE PLAN **ACC founder 9 Des (toggle-semua, nama COA,
+> koreksi urutan RED)** · label commit `0027: T<n>` · tag
+> `0027-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des.
 
 ## 0. Ruling GATE PREP yang mengikat (ACC founder 9 Des)
 
@@ -65,14 +65,14 @@ G8d N1); nominal contoh desain = instance data (angka nyata dari REST).
 | # | Task | Jenis | File utama | Label commit | Selesai |
 |---|---|---|---|---|---|
 | 0 | **STEP 0** paritas 3 layar + mikrocopy eksak + render + analisis posisi (SELESAI `9e43cab`) | riset+evidence | `docs/evidence/0027/prep-visual/*` | `0027: T0` | [x] |
-| 1 | **Migrasi `0027_saldo_akun.sql`** — view `v_saldo_akun` (security_invoker, additive, detail §4) + `supabase gen types` (via cmd, UTF-8) + DATA-MODEL + API-CONTRACTS (commit sama — #98) | migrasi | `packages/supabase/migrations/0027_saldo_akun.sql` · `packages/supabase/types/db.ts` · `docs/DATA-MODEL.md` · `docs/API-CONTRACTS.md` | `0027: T1` | [ ] |
-| 2 | **pgTAP RED dulu** — `0027_saldo_akun_test.sql` dijalankan SEBELUM migrasi lokal (bukti RED `42P02`/has_view tersimpan) → apply → HIJAU + **regresi penuh `Files=27`** | test | `packages/supabase/tests/0027_saldo_akun_test.sql` | `0027: T2` | [ ] |
-| 3 | **Vitest RED dulu** — `packages/shared/src/saldo.ts`: `parseSaldo` (BigInt, **negatif aman** — N1), `formatSaldoTeks` ("Rp…"/"-Rp…"), `totalSaldo` (Σ), `dampakSaldo` (saldo ± jumlah; N2) + test RED tersimpan → implement → HIJAU | test+kode | `packages/shared/src/saldo.ts` · `saldo.test.ts` · `index.ts` | `0027: T3` | [ ] |
-| 4 | **Wiring UI** — hook `useSaldoAkun` + `HeroSaldo` (setelah chips; pill; mata; caption) + state `sembunyiSaldo` (parent, pure UI) + "Saldo: Rp…" & **baris Dampak** di kedua modal (detail §6) | UI | `apps/web/src/hooks/use-reports.ts` · `apps/web/src/routes/reports-daily.tsx` | `0027: T4` | [ ] |
-| 4b | **KOREKSI URUTAN (anti RED-overtake #114-4, ACC GATE PLAN)**: tulis + jalankan smoke spec CEK19–CEK22 **MERAH vs bundle 0026 yang masih live di staging — SEBELUM T4 di-push** (bukti = log run + hash bundle pra-deploy; bila mekanisme statik dipakai, dinyatakan eksplisit) | test | `tests/g8-smoke.spec.ts` · `docs/evidence/0027/red-smoke.txt` | `0027: T4b` | [ ] |
-| 5 | **Push T4 → CI staging** (deploy bundle 0027) → smoke staging PASS + regresi (`--workers=1`: beranda, m8-t10, g8) → evidence BEFORE/AFTER + berdampingan | UI+ops | `apps/web/src/routes/reports-daily.tsx` · `use-reports.ts` · `docs/evidence/0027/` | `0027: T5` | [ ] |
-| 6 | **ACC produksi** → `production.yml` + approval → view ter-apply → smoke produksi + regresi → **tag `0027-production-v1` SEBELUM docs (#75)** → rollback target Worker `daaca750-…` (0026) | ops | — | `0027: T6` | [ ] |
-| 7 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #115** + ROADMAP + AGENTS + plan SELESAI + **putusan G8e** (bandingkan AFTER vs desain; delta nyata?) | docs | AGENTS · LESSONS · ROADMAP · plan | `0027: T7` | [ ] |
+| 1 | **Migrasi `0027_saldo_akun.sql`** — view `v_saldo_akun` (security_invoker, additive, detail §4) + `supabase gen types` (via cmd, UTF-8) + DATA-MODEL + API-CONTRACTS (commit sama — #98) | migrasi | `packages/supabase/migrations/0027_saldo_akun.sql` · `packages/supabase/types/db.ts` · `docs/DATA-MODEL.md` · `docs/API-CONTRACTS.md` | `0027: T1` | [x] |
+| 2 | **pgTAP RED dulu** — `0027_saldo_akun_test.sql` dijalankan SEBELUM migrasi lokal (bukti RED `42P02`/has_view tersimpan) → apply → HIJAU + **regresi penuh `Files=27`** | test | `packages/supabase/tests/0027_saldo_akun_test.sql` | `0027: T2` | [x] |
+| 3 | **Vitest RED dulu** — `packages/shared/src/saldo.ts`: `parseSaldo` (BigInt, **negatif aman** — N1), `formatSaldoTeks` ("Rp…"/"-Rp…"), `totalSaldo` (Σ), `dampakSaldo` (saldo ± jumlah; N2) + test RED tersimpan → implement → HIJAU | test+kode | `packages/shared/src/saldo.ts` · `saldo.test.ts` · `index.ts` | `0027: T3` | [x] |
+| 4 | **Wiring UI** — hook `useSaldoAkun` + `HeroSaldo` (setelah chips; pill; mata; caption) + state `sembunyiSaldo` (parent, pure UI) + "Saldo: Rp…" & **baris Dampak** di kedua modal (detail §6) | UI | `apps/web/src/hooks/use-reports.ts` · `apps/web/src/routes/reports-daily.tsx` | `0027: T4` | [x] |
+| 4b | **KOREKSI URUTAN (anti RED-overtake #114-4, ACC GATE PLAN)**: tulis + jalankan smoke spec CEK19–CEK22 **MERAH vs bundle 0026 yang masih live di staging — SEBELUM T4 di-push** (bukti = log run + hash bundle pra-deploy; bila mekanisme statik dipakai, dinyatakan eksplisit) | test | `tests/g8-smoke.spec.ts` · `docs/evidence/0027/red-smoke.txt` | `0027: T4b` | [x] |
+| 5 | **Push T4 → CI staging** (deploy bundle 0027) → smoke staging PASS + regresi (`--workers=1`: beranda, m8-t10, g8) → evidence BEFORE/AFTER + berdampingan | UI+ops | `apps/web/src/routes/reports-daily.tsx` · `use-reports.ts` · `docs/evidence/0027/` | `0027: T5` | [x] |
+| 6 | **ACC produksi** → `production.yml` + approval → view ter-apply → smoke produksi + regresi → **tag `0027-production-v1` SEBELUM docs (#75)** → rollback target Worker `daaca750-…` (0026) | ops | — | `0027: T6` | [x] |
+| 7 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #115** + ROADMAP + AGENTS + plan SELESAI + **putusan G8e** (bandingkan AFTER vs desain; delta nyata?) | docs | AGENTS · LESSONS · ROADMAP · plan | `0027: T7` | [x] |
 
 ## 4. Migrasi `0027` (detail — view saja, additive)
 
@@ -195,11 +195,54 @@ saldo+jumlah; BigInt eksak; negatif hasil diterima). Target **446 → ≥454**.
 | Flake infra CI (#107) | rerun `--failed`, bukan kode |
 | Rollback | drop view (nol data); Worker rollback ke `daaca750-…` |
 
-## 10. Deviasi dari plan (diisi saat berjalan, dengan alasan)
+## 10. Deviasi dari plan (dinyatakan saat berjalan)
 
-- —
+- **Aritmetika fixture pgTAP salah awal**: DP dihitung −20.000; faktanya **DP = uang masuk → T1 debit Kas +20.000** → saldo Kas 160.000 (bukan 120.000) — tertangkap pgTAP, komentar diperbaiki.
+- **Cek security_invoker** memakai `'security_invoker=true' = any(reloptions)` (format aktual), bukan `'true'` polos.
+- **2 blok dampak tertukar antar-modal** (tanggal+galat block indentasi identik — edit tool match komponen lain) → tertangkap `tsc` → tukar + helper `saldoUntuk/namaAkunUntuk` dipindah ke scope modal masing-masing.
+- **CEK19 pertama gagal**: CSS `uppercase` mengubah `innerText` → assert `toLowerCase` (teks sumber tetap eksak desain).
+- **N1 koreksi urutan dijalankan penuh**: smoke RED (CEK19–22) dijalankan terhadap bundle pra-0027 `index-CfPJIPje.js` **SEBELUM T4 di-push** — bukan RED-overtake.
 
-## 11. BACKLOG (temuan sesi ini di luar scope — tanpa ACC tidak dibuka)
+## 11. Hasil produksi (T6, 9 Des)
+
+- Tag **`0027-production-v1` → `0531560`** (SEBELUM docs, #75).
+- CI `48236595419` (workflow_dispatch + approval founder); **migrasi `0027`
+  ter-apply produksi** (view saja); bundle `index-C0uhw415.js`; Worker
+  `094b8666-c259-445a-be98-24f5d1845a37`; rollback `daaca750-…` (0026).
+- Smoke produksi: **g8 27/27 PASS 25,9 dtk** — hero data-nilai = Σ REST
+  1.151.000 (kas 1.046.000 + bank 105.000), 2 pill eksak, mata, Saldo 2
+  modal, Dampak ± eksak · beranda + m8-t10 **2/2 16,9 dtk** · health OK.
+- Angka kanonik: **pgTAP `Files=27, Tests=791`** (775+16) · **Vitest `455`**
+  (446+9; dari log CI).
+
+## 12. Review (/ecc-review, 9 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/0027/review.json` (CEK1–CEK10, 10 pass, 5 temuan
+non-blokir). Area terlarang **nol**; N1–N3 + keputusan GATE PLAN ditegakkan;
+tag sebelum docs; mask PII; soak ≤14 Des.
+
+Temuan: F1 aritmetika DP (tertangkap pgTAP) · F2 format reloptions ·
+F3 uppercase innerText (spec) · F4 blok dampak tertukar (tsc menangkap) ·
+F5 env smoke lupa sekali (rerun).
+
+## 13. PUTUSAN G8E (tertulis — dijanjikan di penutup 0027)
+
+Perbandingan AFTER (`after/keuangan-hp.png`) vs render desain
+(`perbandingan-render-desain-hp.png`) berdampingan: semua elemen desain
+yang bisa dibangun **sudah live** — hero (label/ikon/nominal/pill/caption/mata
+— posisi persis), kartu masuk/keluar, P&L, tagihan, riwayat kaya, rekap
+collapsible, footer, CTA 2. Delta tersisa = **bukan elemen hilang**:
+(a) label hero dirender UPPERCASE oleh CSS desain sendiri; (b) nama pill =
+nama COA (desain = instance data); (c) tab "Arus Kas/…" desain sengaja tidak
+dikembalikan (keputusan G8d N1); (d) warna kartu berbeda P&L cell/pastel →
+kandidat **G8f** (poles warna, murni UI).
+
+**G8e: TIDAK DIBUKA** — janji "sisa 2 elemen" LUNAS (Catat Masuk=0026,
+hero=0027). G8e hanya dibuka bila founder menemukan delta nyata saat verify
+manual. Berikutnya: **0028** (bukti transfer) → checkpoint 19 Des + go/no-go
+promosi (Track D).
+
+## 14. BACKLOG (temuan sesi ini di luar scope — tanpa ACC tidak dibuka)
 
 - Bukti Transfer / struk + foto → **0028**; checkpoint 19 Des + go/no-go
   promosi (Track D); tombol batalkan pemasukan/pengeluaran (reversi UI);
