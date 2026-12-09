@@ -1,0 +1,53 @@
+RED Vitest 0027 — modul saldo.js belum ada
+
+ RUN  v3.2.7 D:/myproject/gerailo-project
+
+node.exe :  DEPRECATED  'basic' reporter is deprecated and will be removed in Vitest v3.
+At C:\Users\mdima\AppData\Local\fnm_multishells\17336_1796346766499\npx.ps1:29 char:3
++   & $NODE_EXE $NPX_CLI_JS $args
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: ( DEPRE...d in Vitest v3.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+Remove 'basic' from 'reporters' option. To match 'basic' reporter 100%, use configuration:
+{
+  "test": {
+    "reporters": [
+      [
+        "default",
+        {
+          "summary": false
+        }
+      ]
+    ]
+  }
+}
+
+
+?????????????????? Failed Suites 1 ?????????????????????
+
+ FAIL  packages/shared/src/saldo.test.ts [ packages/shared/src/saldo.test.ts ]
+Error: Cannot find module './saldo.js' imported from 
+'D:/myproject/gerailo-project/packages/shared/src/saldo.test.ts'
+ ??? packages/shared/src/saldo.test.ts:10:1
+      8| import { describe, expect, it } from 
+"vitest";
+      9| 
+     10| import {
+       | ^
+     11|   dampakSaldo,
+     12|   formatSaldoTeks,
+
+Caused by: Error: Failed to load url ./saldo.js (resolved id: ./saldo.js) in 
+D:/myproject/gerailo-project/packages/shared/src/saldo.test.ts. Does the file exist?
+ ??? loadAndTransform node_modules/.pnpm/vite@7.3.8_@types+node@26.6_3a2f7facbc180c43a2e319d44cc41ec5/nod
+e_modules/vite/dist/node/chunks/config.js:22907:33
+
+????????????????????????????????????????????????????????????????????????[1/1]???
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  12:05:06
+   Duration  2.25s (transform 177ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 943ms)
+
