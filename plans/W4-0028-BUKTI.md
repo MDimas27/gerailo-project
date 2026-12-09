@@ -1,9 +1,9 @@
 # W4-0028 — Bukti Transfer / Struk (journal_bukti)
 
-> W4-0028-BUKTI.md · dibuat oleh /ecc-plan pada 9 Des 2026 · status: **DRAFT —
-> MENUNGGU GATE PLAN** · GATE PREP **ACC founder 9 Des** (5 keputusan + 3
-> tambahan Q3 + salin aset masuk in-place di T0) · **GATE PLAN ACC founder
-> 9 Des dengan 3 catatan pengikat (N1–N3, di bawah)** · label commit
+> W4-0028-BUKTI.md · dibuat oleh /ecc-plan pada 9 Des 2026 · status: **SELESAI
+> — PRODUKSI 9 Des (tag `0028-production-v1` → `2f685d0`, review MERGE)** ·
+> GATE PREP **ACC founder 9 Des (Q1–Q5)** · GATE PLAN **ACC founder 9 Des
+> (N1–N3, di bawah)** · label commit
 > `0028: T<n>` · tag `0028-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des ·
 > **19 Des = checkpoint Track D (go/no-go promosi)**.
 
@@ -105,14 +105,14 @@ kartu-upload-gambar.tsx (komponen reusable) + use-reports.ts (riwayat punya
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
 | 0 | STEP 0 (SUDAH selesai di PREP: get_project + paritas 3/3 + mikrocopy + render/analisis → `prep-visual/`) + **salin aset masuk in-place** ke `design/stitch/catat_uang_masuk/code.html` | riset+evidence | `docs/evidence/0028/prep-visual/*` · `design/stitch/catat_uang_masuk/code.html` | [x] |
-| 1 | **Migrasi `0028_bukti_transaksi.sql`** (bucket + tabel + RLS + CHECK + REVOKE; §3) + `supabase gen types --local --workdir packages` + DATA-MODEL (tabel+bucket+imutabilitas eksplisit) + API-CONTRACTS (tanpa endpoint/RPC baru — catat keputusan) — **commit bersama** (#98) | migrasi | `packages/supabase/migrations/0028_bukti_transaksi.sql` · `packages/supabase/types/db.ts` · `docs/DATA-MODEL.md` · `docs/API-CONTRACTS.md` | [ ] |
-| 2 | **pgTAP RED dulu** — file test `0028_bukti_transaksi_test.sql` (matrix §4) DITULIS & DIJALANKAN sebelum migrasi lokal → RED tersimpan (`docs/evidence/0028/red-pgtap.txt`) → terapkan migrasi → HIJAU → **regresi penuh** `Files=28` | test | `packages/supabase/tests/0028_bukti_transaksi_test.sql` | [ ] |
-| 3 | **Vitest RED dulu** — helper shared `bukti.ts` (validator tipe/ukuran ≤1 MB + penyusun path **N1: {business_id}/{entry_id}/{uuid}.{ext} — nama asli TIDAK tersimpan** + sanitasi untuk ekstensi/validasi) | test+kode | `packages/shared/src/bukti.ts` · `packages/shared/src/index.ts` · `packages/shared/src/bukti.test.ts` (atau pola test existing) | [ ] |
-| 3b | **Smoke RED anti-overtake (#115-1)** — CEK23–CEK26 DITULIS & DIJALANKAN **SEBELUM T4 di-push** vs bundle pra-0028 yang live (bukti CEK0 + log run) → 4 FAIL (elemen belum ada) + sisanya PASS | test | `tests/g8-smoke.spec.ts` · `docs/evidence/0028/red-run/` | [ ] |
-| 4 | **Wiring UI** — hook `use-bukti.ts` (query bukti per entry, upload, hapus, signedUrl) + seksi bukti di **kedua modal** + chip riwayat + lightbox + guard tipe/ukuran + **ganti POLA_TERLARANG bukti** di spec | UI | `apps/web/src/hooks/use-bukti.ts` · `apps/web/src/routes/reports-daily.tsx` · `tests/g8-smoke.spec.ts` | [ ] |
-| 5 | **Smoke staging** CEK0–CEK26 PASS + regresi `--workers=1` (beranda/m8-t10) + BEFORE/AFTER + evidence kanonik | ops | `docs/evidence/0028/staging/` | [ ] |
-| 6 | **Produksi** — `gh workflow run Production --ref main` → ACC founder → view/migrasi 0028 ter-apply → smoke produksi penuh → **tag `0028-production-v1` SEBELUM docs** | ops | tag + evidence `docs/evidence/0028/produksi/` | [ ] |
-| 7 | **Review + laporan** — `/ecc-review` CEK1–CEK10 (jq retest kanonik) + LESSONS #116 + AGENTS + ROADMAP + plan SELESAI + verify-manual-founder | docs | `docs/evidence/0028/review.json` · `LESSONS-LEARNED.md` · `AGENTS.md` · `docs/ROADMAP.md` | [ ] |
+| 1 | **Migrasi `0028_bukti_transaksi.sql`** (bucket + tabel + RLS + CHECK + REVOKE; §3) + `supabase gen types --local --workdir packages` + DATA-MODEL (tabel+bucket+imutabilitas eksplisit) + API-CONTRACTS (tanpa endpoint/RPC baru — catat keputusan) — **commit bersama** (#98) | migrasi | `packages/supabase/migrations/0028_bukti_transaksi.sql` · `packages/supabase/types/db.ts` · `docs/DATA-MODEL.md` · `docs/API-CONTRACTS.md` | [x] |
+| 2 | **pgTAP RED dulu** — file test `0028_bukti_transaksi_test.sql` (matrix §4) DITULIS & DIJALANKAN sebelum migrasi lokal → RED tersimpan (`docs/evidence/0028/red-pgtap.txt`) → terapkan migrasi → HIJAU → **regresi penuh** `Files=28` | test | `packages/supabase/tests/0028_bukti_transaksi_test.sql` | [x] |
+| 3 | **Vitest RED dulu** — helper shared `bukti.ts` (validator tipe/ukuran ≤1 MB + penyusun path **N1: {business_id}/{entry_id}/{uuid}.{ext} — nama asli TIDAK tersimpan** + sanitasi untuk ekstensi/validasi) | test+kode | `packages/shared/src/bukti.ts` · `packages/shared/src/index.ts` · `packages/shared/src/bukti.test.ts` (atau pola test existing) | [x] |
+| 3b | **Smoke RED anti-overtake (#115-1)** — CEK23–CEK26 DITULIS & DIJALANKAN **SEBELUM T4 di-push** vs bundle pra-0028 yang live (bukti CEK0 + log run) → 4 FAIL (elemen belum ada) + sisanya PASS | test | `tests/g8-smoke.spec.ts` · `docs/evidence/0028/red-run/` | [x] |
+| 4 | **Wiring UI** — hook `use-bukti.ts` (query bukti per entry, upload, hapus, signedUrl) + seksi bukti di **kedua modal** + chip riwayat + lightbox + guard tipe/ukuran + **ganti POLA_TERLARANG bukti** di spec | UI | `apps/web/src/hooks/use-bukti.ts` · `apps/web/src/routes/reports-daily.tsx` · `tests/g8-smoke.spec.ts` | [x] |
+| 5 | **Smoke staging** CEK0–CEK26 PASS + regresi `--workers=1` (beranda/m8-t10) + BEFORE/AFTER + evidence kanonik | ops | `docs/evidence/0028/staging/` | [x] |
+| 6 | **Produksi** — `gh workflow run Production --ref main` → ACC founder → view/migrasi 0028 ter-apply → smoke produksi penuh → **tag `0028-production-v1` SEBELUM docs** | ops | tag + evidence `docs/evidence/0028/produksi/` | [x] |
+| 7 | **Review + laporan** — `/ecc-review` CEK1–CEK10 (jq retest kanonik) + LESSONS #116 + AGENTS + ROADMAP + plan SELESAI + verify-manual-founder | docs | `docs/evidence/0028/review.json` · `LESSONS-LEARNED.md` · `AGENTS.md` · `docs/ROADMAP.md` | [x] |
 
 ## Desain migrasi 0028 (detail — sumber: ACC GATE PREP + pola 0019/0020)
 
@@ -272,7 +272,38 @@ tetap dipatuhi: DB serial, tidak ada lane paralel yang menyentuh area sama.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **pgTAP FK RESTRICT**: assert awal = throws 23503; faktanya klien tanpa grant
+  DELETE `journal_entries` → **42501** (immutable total, HARD-RULES #1) —
+  diperbaiki: assert katalog `confdeltype='r'` (RESTRICT deklaratif) + throws
+  42501 dengan label jujur; plan(28)→plan(30) (bad-plan, kelebihan hitung).
+- **Vitest +8 bukan +7**: edge file kosong (0 B) ikut dites — non-blokir.
+- **Smoke assert diperbaiki 3×** (semua fungsi UI sudah benar): label
+  toLowerCase (#115-5 CSS uppercase), toast regex ("& bukti tersimpan"),
+  verifikasi object hilang via **POST /object/sign** (GET signed URL = stale
+  200 walau object terhapus — bukti: DELETE 200 + bucket list tanpa yatim),
+  bukti uji menumpang lintas-run (#99; owner >1 usaha) → assert before/after.
+- **Guard jalur RED**: elemen absen → catat FAIL + lanjut (run RED tetap
+  menyimpan JSON 27 PASS + 4 FAIL — bukan throw sebelum write).
+
+## Hasil produksi (T6, 9 Des)
+
+- Tag **`0028-production-v1` → `2f685d0`** (SEBELUM docs, #75).
+- CI `48258546848` (workflow_dispatch + approval founder); **migrasi `0028`
+  ter-apply produksi**; bundle `index-Ddn4PWy6.js`; Worker
+  `f8bf3e1b-96d5-4935-8d4f-b773142f901b`; rollback `daaca750-…` (0026).
+- Smoke produksi: **g8 31/31 PASS (1,1 mnt)** — seksi keluar+simpan+upload+chip
+  + path N1 uuid; lightbox signed URL 200 image/jpeg; hapus (chip hilang +
+  baris 0 + object sign 400); ganti (unique 23505); seksi masuk + preview +
+  chip; file besar/gif ditolak; anon 401; absensi publik 0 bocor · beranda +
+  m8-t10 **2/2 19,2 dtk** · health OK.
+- Angka kanonik: **pgTAP `Files=28, Tests=821`** (791+30) · **Vitest `463`**
+  (455+8; dari log CI).
+
+## Review (/ecc-review, 9 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/0028/review.json` (CEK1–CEK10, 10 pass, 5 temuan
+non-blokir). Area terlarang **nol**; Q1–Q5 + N1–N3 ditegakkan; tag sebelum
+docs; mask PII (fixture sintetis Q4); soak ≤14 Des.
 
 ## BACKLOG (temuan sesi ini yang di luar scope — tanpa ACC tidak dibuka)
 

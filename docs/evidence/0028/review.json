@@ -1,0 +1,33 @@
+{
+  "stamp": "090000",
+  "shotDir": "docs/evidence/0028/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 9 Des",
+  "bundle": "index-Ddn4PWy6.js (produksi @ 2f685d0; staging index-PZy6VK-j.js @ 593f044)",
+  "ciRun": "48258546848 (produksi) · 48254500330 (staging kanonik)",
+  "versionId": "f8bf3e1b-96d5-4935-8d4f-b773142f901b",
+  "rollback": "daaca750-9ae5-4293-8f71-fe0283e91c10 (0026)",
+  "ruang_lingkup": "diff sesi 0028: 2472978 (T0) .. 2f685d0 (T5 evidence) — 7 commit label 0028: T<n>; migrasi 0028 = bucket + tabel + policy (additive, jurnal tak tersentuh)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "T0 (STEP 0 + aset in-place + plan), T2 (migrasi+pgTAP+types+docs #98), T3 (bukti.ts), T3b (smoke RED SEBELUM T4), T4 (UI), T5 (evidence) — tag T6" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "migrasi 0028 BARU (bucket/tabel/policy additive) + test 0028 + shared bukti.ts + hook use-bukti + reports-daily/use-reports + spec — NOL money.ts/parser/worker/vite.config/auth/main/post_journal/_post_payment/enum/kolom jurnal; journal_entries/journal_lines tidak diubah (immutable utuh)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48254500330 (staging) + 48258546848 (produksi): pgTAP **Files=28, Tests=821** (791+30) + Vitest **463** (455+8)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; bukti.ts = helper non-uang (ukuran/tipe/path — BIGINT tidak terlibat); bukti uji jurnal tetap via RPC catat_pengeluaran/catat_pemasukan (signature tak berubah, returns uuid)" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "journal_bukti RLS owner 4 policy (pola 0019) + REVOKE anon/service_role (#74; pgTAP P7/P15) + lintas usaha ditolak (0 baris / 42501) + FK RESTRICT (confdeltype=r; entry ber-bukti tak bisa dihapus) + jurnal immutable regresi #15-16 hijau; klien tanpa grant DELETE journal (42501)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "grep diff nol secret; smoke-results tanpa href WA/nomor telepon (PII bersih kedua domain); fixture gambar = SINTETIS PNG 1x1 (Q4) — foto struk asli tidak pernah dipakai; N1: nama file uji 'struk-ibu-dewi.jpg' tidak muncul di path storage" },
+    { "nama": "CEK7 scope ACC", "lulus": true, "detail": "Q1: seksi 2 modal eksak desain (badge Opsional; posisi Tanggal->Bukti->Dampak) + preview pola keluar di modal masuk (ACC); Q2: bucket BARU bukti-transaksi + DATA-MODEL imutabilitas eksplisit; Q3a: policy 4 arah folder pertama = business_id owner + CHECK folder kedua = entry_id (pgTAP); Q3b: file_size_limit 1 MB di config bucket (pgTAP) + validator klien; Q3c: absensi halaman publik 0 bocor (C26); N1 uuid filename; N2 hapus/ganti di-smoke (chip hilang + baris 0 + object sign 400 + unique 23505); N3 TTL 10 mnt + staleTime 9 mnt re-fetch" },
+    { "nama": "CEK8 RED + urutan", "lulus": true, "detail": "RED pgTAP (Failed 28/28; red-pgtap.txt) + RED Vitest (Cannot find module) + RED smoke SEBELUM T4 di-push vs bundle pra-0028-UI index-BgJvSGJf.js (CEK0; string bukti nol terverifikasi fetch) — bukan RED-overtake (#115-1)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag 0028-production-v1 -> 2f685d0 (SHA ter-deploy) dibuat SEBELUM docs T7; provenance CI 48258546848, bundle Ddn4PWy6, Worker f8bf3e1b-…, rollback daaca750-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol (bullet 'Rp ••••' UTF-8 terverifikasi); check:mojibake hijau di CI; temuan edit: oldString dua modal indentasi berbeda (10 vs 12 spasi) — konteks unik dipakai; env smoke per-call lengkap" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "pgtap", "blokir": false, "detail": "assert FK RESTRICT awal = throws 23503, faktanya klien tanpa grant DELETE journal -> 42501 (immutable total); diperbaiki: confdeltype='r' (katalog) + throws 42501 dengan label jujur; plan(28)->plan(30) bad-plan diperbaiki" },
+    { "id": "F2", "jenis": "smoke", "blokir": false, "detail": "RED pertama throw di setInputFiles (elemen absen) sebelum writeFileSync — guard jalur RED ditambahkan (elemen absen -> catat FAIL, run tetap menyimpan JSON 27 PASS + 4 FAIL)" },
+    { "id": "F3", "jenis": "smoke", "blokir": false, "detail": "label assert gagal: CSS uppercase mengubah innerText ('BUKTI STRUK / NOTA BELANJA') -> assert toLowerCase (#115-5 terulang); toast 'Pengeluaran & bukti tersimpan' != 'Pengeluaran tersimpan' -> regex" },
+    { "id": "F4", "jenis": "smoke", "blokir": false, "detail": "verifikasi object hilang via GET signed URL = 200 stale (cache), padahal DELETE 200 + bucket tanpa yatim (terverifikasi list) -> diganti POST /object/sign (object hilang = 400; bebas stale-cache GET); debug manual: upload->sign->GET 200->DELETE 200->GET no-store 400 = perilaku storage benar" },
+    { "id": "F5", "jenis": "smoke", "blokir": false, "detail": "bukti uji menumpang lintas-run (jurnal uji permanen #99; owner punya >1 usaha -> baris usaha lain sah) -> assert C26 diganti before/after (tidak bertambah), bukan angka eksak" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "9 Des 2026",
+  "soak": "merge produksi 9 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}
