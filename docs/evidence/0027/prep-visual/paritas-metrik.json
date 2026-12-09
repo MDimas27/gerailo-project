@@ -1,0 +1,74 @@
+{
+  "stamp": "041500",
+  "shotDir": "docs/evidence/0027/prep-visual/",
+  "layar": [
+    "keuangan_sederhana (hero saldo + Saldo cards — target 0027)",
+    "catat_uang_keluar (Saldo: Rp… + Dampak Saldo)",
+    "catat_uang_masuk (Saldo: Rp… + Dampak Saldo)"
+  ],
+  "metode": {
+    "paritas": "MCP Stitch get_project (updateTime) + list_screens + download_file(name) -> output tersimpan otomatis ke file tool-output -> decode base64 (ASCII-safe) -> FNV-1a 32-bit atas UTF-16 code units TANPA padding (#107/#110/#114-5, UNIT eksplisit); teks = strip <script>/<style> -> tag jadi spasi -> collapse -> trim; FNV-1a UTF-16",
+    "render": "scripts/render-desain-0026.mjs --html (Playwright file://, 390x844 + 1280x800, fullPage)"
+  },
+  "project": { "id": "9722280792257201400", "updateTime": "2026-12-08T05:28:44.762519Z", "title": "GERAILO WhatsApp Business Ops Platform" },
+  "paritas": [
+    {
+      "slug": "keuangan_sederhana",
+      "remote": { "rawLen": 241070, "rawFNV": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1", "baris": 409 },
+      "lokal": { "rawLen": 241070, "rawFNV": "c4ff77e1", "lenTeks": 2068, "hashTeks": "480866a1" },
+      "baseline_arsip": { "lenTeks": 2068, "hashTeks": "480866a1" },
+      "verdict": "unchanged"
+    },
+    {
+      "slug": "catat_uang_keluar",
+      "remote": { "rawLen": 486938, "rawFNV": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1", "baris": 251 },
+      "lokal": { "rawLen": 486938, "rawFNV": "222aae5f", "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "baseline_arsip": { "lenTeks": 1116, "hashTeks": "2faa69f1" },
+      "verdict": "unchanged"
+    },
+    {
+      "slug": "catat_uang_masuk",
+      "remote_baseline": { "rawLen": 230399, "rawFNV": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f", "baris": 226 },
+      "lokal_arsip_0026": { "rawLen": 230399, "rawFNV": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f" },
+      "verdict": "unchanged (ekspor 0026 = baseline; remote == arsip)"
+    }
+  ],
+  "mikrocopy_eksak_dari_file": {
+    "keuangan_sederhana": {
+      "hero_label": "Total Saldo Operasional Tercatat (ikon account_balance_wallet)",
+      "hero_nominal": "Rp18.450.000 (contoh desain)",
+      "ikon_mata": "material symbol `visibility` (TANPA visibility_off di file — toggle = ikon sama, state lokal; koreksi jujur: desain hanya punya satu ikon mata)",
+      "chip_breakdown": [
+        "• BCA Operasional: Rp14.200.000 (pill; titik bulat secondary-fixed)",
+        "• Kas Tunai: Rp4.250.000 (pill; titik bulat tertiary-fixed)"
+      ],
+      "caption": "Berdasarkan transaksi tercatat di aplikasi. (ikon info)",
+      "posisi": "chips periode (Bulan Ini (Oktober)/7 Hari Terakhir/Hari Ini/Pilih) @219334 -> HERO @220862 -> kartu Uang Masuk/Keluar @222273 — hero SETELAH chips, SEBELUM kartu masuk/keluar",
+      "catatan_tabs": "desain punya tab 'Arus Kas/Laba Rugi/Piutang & UMP/Rekap Harian' di atas chips — G8d N1 telah memindahkan navigasi ke 4 rute laporan (tab lama tidak dikembalikan); implementasi = hero langsung setelah chips",
+      "hero_warna": "bg-primary (teal #005C55) + teks on-primary; pill bg-on-primary/10"
+    },
+    "catat_uang_keluar": {
+      "saldo_kartu_sumber": [
+        "Kas Tunai -> 'Saldo: Rp4.250.000' (span text-[11px] text-text-secondary)",
+        "BCA Bisnis -> 'Saldo: Rp14.200.000'"
+      ],
+      "dampak_header": "Dampak Saldo Otomatis",
+      "dampak_kalimat": "Pengeluaran ini akan langsung memotong **Kas Tunai** menjadi **Rp3.800.000** dan memperbarui rekap laba kotor hari ini. (strong = nama akun + nominal; ikon savings)"
+    },
+    "catat_uang_masuk": {
+      "saldo_kartu_sumber": [
+        "BCA Bisnis -> 'Saldo: Rp14.200.000'",
+        "Kas Tunai -> 'Saldo: Rp4.250.000'"
+      ],
+      "dampak_header": "Dampak Saldo Otomatis",
+      "dampak_kalimat": "Pemasukan ini akan langsung menambah **BCA Bisnis** menjadi **Rp14.850.000** dan memperbarui arus kas hari ini. (ikon trending_up)"
+    },
+    "entity": "semua string '&amp;' dikutip eksak; konteks di-cek dari file mentah (bukan ingatan)"
+  },
+  "visual": {
+    "render_hp": "docs/evidence/0027/prep-visual/render-desain-hp.png (201.399 B)",
+    "render_desktop": "docs/evidence/0027/prep-visual/render-desain-desktop.png (229.915 B)",
+    "arsip": "prep-visual/keuangan_sederhana/code.html (SSoT visual in-place, hash = bukti)"
+  },
+  "tanpa_pii": true
+}
