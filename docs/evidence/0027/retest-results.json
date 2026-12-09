@@ -1,0 +1,49 @@
+{
+  "stamp": "061500",
+  "shotDir": "docs/evidence/0027/",
+  "device": "desktop (SMOKE_DESKTOP=1) + capture — staging 9 Des",
+  "bundle_staging": "index-BgJvSGJf.js (@ 7d6aefe, CI 48235344905 4/4; pra-0027 = index-CfPJIPje.js)",
+  "ci": {
+    "staging": "48235344905 @ 7d6aefe (quality+db-tests+db-migrate-staging+deploy-staging; pgTAP Files=27 Tests=791; Vitest 455)",
+    "riwayat": ["0d1b77e T1+T2 (migrasi+test)", "8186c3f T3 (saldo.ts)", "120f898 T4b (smoke RED — SEBELUM T4, koreksi urutan)", "7d6aefe T4 (UI)"]
+  },
+  "results": [
+    {
+      "nama": "T1 migrasi + T2 pgTAP",
+      "lulus": true,
+      "detail": "view v_saldo_akun additive (security_invoker, saldo net, left join 2 baris selalu); RED terbukti (red-pgtap.txt: has_view gagal + 42P02 relation does not exist); HIJAU 16 assertion — saldo Kas 160.000/Bank 70.000 eksak dari fixture T9/T14/T13/DP+reversi (DP = uang masuk +20.000); regresi penuh Files=27 Tests=791"
+    },
+    {
+      "nama": "T3 Vitest",
+      "lulus": true,
+      "detail": "saldo.ts RED dulu (modul absen) → parseSaldo negatif aman (N1)/formatSaldoTeks '-Rp12.000'/totalSaldo/dampakSaldo (N2) → 455 (446+9); money.ts tidak disentuh"
+    },
+    {
+      "nama": "T4b smoke RED (koreksi urutan ACC GATE PLAN)",
+      "lulus": true,
+      "detail": "CEK19–22 dijalankan SEBELUM T4 di-push — bundle pra-0027 index-CfPJIPje.js (CEK0 verifikasi): 23 CEK PASS + CEK19-22 FAIL (elemen belum ada; rest kas 1.963.000/bank 200.000) — bukan RED-overtake"
+    },
+    {
+      "nama": "T5 smoke staging",
+      "lulus": true,
+      "detail": "g8-smoke 27/27 PASS 24,6 dtk (CEK0–CEK22 + CEK7d): hero data-nilai = Σ REST eksak 2.503.000 (kas 2.238.000 + bank 265.000) + 2 pill eksak + caption; mata: semua angka saldo tersembunyi 'Rp ••••' + attr hilang lalu kembali; Saldo: Rp di 2 modal eksak; Dampak keluar −25.000/masuk +65.000 eksak; nominal kosong → dampak hilang (N2)"
+    },
+    {
+      "nama": "T5 regresi staging",
+      "lulus": true,
+      "detail": "beranda + m8-t10 PASS 2/2 20,8 dtk (--workers=1)"
+    },
+    {
+      "nama": "T5 evidence visual",
+      "lulus": true,
+      "detail": "BEFORE = 0026-after (364.284/333.946 B) vs AFTER 0027 (402.907/367.487 B) + render desain; hero teal + pills terlihat di atas kartu masuk/keluar"
+    },
+    {
+      "nama": "N1-N3 pengikat",
+      "lulus": true,
+      "detail": "N1: parseSaldo/formatSaldoTeks negatif aman (Vitest '-Rp12.000'; money.ts nol sentuhan); N2: dampak hanya bila nominal > 0 (CEK22); N3: toggle SEMUA angka saldo (hero+pill+Saldo:Rp+Dampak), default TERLIHAT, tidak persisten, hidden 'Rp ••••' + attr dihapus (CEK20); nama akun = nama COA (view akun_nama)"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=27, Tests=791", "vitest": "455" },
+  "tanpa_pii": true
+}
