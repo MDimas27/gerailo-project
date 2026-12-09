@@ -1,0 +1,305 @@
+{
+  "sumber": "Design System Stitch, diekstrak dari tailwind-config inline code.html (designTheme MCP tidak terekspor — #104)",
+  "tanggal": "2026-12-09",
+  "file_sumber": {
+    "design/stitch/catat_uang_keluar/code.html": {
+      "ada": true,
+      "jumlahWarna": 53
+    },
+    "design/stitch/keuangan_sederhana/code.html": {
+      "ada": true,
+      "jumlahWarna": 53
+    },
+    "docs/evidence/0026/prep-visual/catat_uang_masuk/code.html": {
+      "ada": true,
+      "jumlahWarna": 53
+    }
+  },
+  "konsisten_antar_file": true,
+  "design_system": {
+    "colors": {
+      "tertiary-container": "#9c573a",
+      "on-surface-variant": "#3e4947",
+      "status-warning": "#D97706",
+      "on-background": "#121c26",
+      "on-tertiary-fixed-variant": "#72361b",
+      "on-secondary-fixed": "#00201c",
+      "inverse-on-surface": "#e8f2ff",
+      "on-tertiary-fixed": "#370e00",
+      "error-container": "#ffdad6",
+      "surface-container": "#e4effd",
+      "on-secondary-container": "#416c65",
+      "inverse-surface": "#27313c",
+      "outline-variant": "#bdc9c6",
+      "outline": "#6e7977",
+      "status-danger": "#DC2626",
+      "on-primary-fixed": "#00201d",
+      "on-primary": "#ffffff",
+      "text-secondary": "#667085",
+      "status-success": "#15803D",
+      "surface-dim": "#d1dbe9",
+      "surface-container-high": "#dfe9f7",
+      "primary-fixed": "#9cf2e8",
+      "status-info": "#2563EB",
+      "on-secondary-fixed-variant": "#224e47",
+      "secondary-container": "#bdece2",
+      "surface-tint": "#006a63",
+      "on-tertiary": "#ffffff",
+      "secondary-fixed": "#bdece2",
+      "surface": "#FFFFFF",
+      "surface-bright": "#f7f9ff",
+      "on-error-container": "#93000a",
+      "on-secondary": "#ffffff",
+      "tertiary-fixed-dim": "#ffb598",
+      "on-primary-container": "#a3faef",
+      "on-error": "#ffffff",
+      "primary": "#005c55",
+      "border": "#E6E9ED",
+      "inverse-primary": "#80d5cb",
+      "primary-fixed-dim": "#80d5cb",
+      "secondary": "#3b665f",
+      "primary-container": "#0f766e",
+      "surface-variant": "#d9e3f1",
+      "background": "#F7F8FA",
+      "on-primary-fixed-variant": "#00504a",
+      "tertiary": "#7f4025",
+      "tertiary-fixed": "#ffdbce",
+      "on-tertiary-container": "#ffe5db",
+      "surface-container-highest": "#d9e3f1",
+      "error": "#ba1a1a",
+      "surface-container-low": "#edf4ff",
+      "on-surface": "#121c26",
+      "surface-container-lowest": "#ffffff",
+      "secondary-fixed-dim": "#a2d0c6"
+    },
+    "borderRadius": {
+      "DEFAULT": "0.25rem",
+      "lg": "0.5rem",
+      "xl": "0.75rem",
+      "full": "9999px"
+    },
+    "spacing": {
+      "space-xs": "0.25rem",
+      "space-md": "0.75rem",
+      "gutter": "1rem",
+      "margin-desktop": "2rem",
+      "space-lg": "1rem",
+      "space-xl": "1.5rem",
+      "margin": "1rem",
+      "space-sm": "0.5rem"
+    },
+    "fontFamily": {
+      "currency-body": [
+        "Inter"
+      ],
+      "headline-sm": [
+        "Inter"
+      ],
+      "headline-md": [
+        "Inter"
+      ],
+      "headline-lg": [
+        "Inter"
+      ],
+      "body-md": [
+        "Inter"
+      ],
+      "currency-display": [
+        "Inter"
+      ],
+      "label-md": [
+        "Inter"
+      ],
+      "label-lg": [
+        "Inter"
+      ],
+      "body-sm": [
+        "Inter"
+      ],
+      "label-sm": [
+        "Inter"
+      ],
+      "body-lg": [
+        "Inter"
+      ]
+    },
+    "fontSize": {
+      "currency-body": [
+        "14px",
+        {
+          "lineHeight": "20px",
+          "fontWeight": "600"
+        }
+      ],
+      "headline-sm": [
+        "18px",
+        {
+          "lineHeight": "24px",
+          "fontWeight": "600"
+        }
+      ],
+      "headline-md": [
+        "22px",
+        {
+          "lineHeight": "28px",
+          "letterSpacing": "-0.01em",
+          "fontWeight": "600"
+        }
+      ],
+      "body-md": [
+        "14px",
+        {
+          "lineHeight": "20px",
+          "fontWeight": "400"
+        }
+      ],
+      "currency-display": [
+        "24px",
+        {
+          "lineHeight": "32px",
+          "letterSpacing": "-0.02em",
+          "fontWeight": "700"
+        }
+      ],
+      "headline-lg": [
+        "30px",
+        {
+          "lineHeight": "38px",
+          "letterSpacing": "-0.02em",
+          "fontWeight": "700"
+        }
+      ],
+      "label-md": [
+        "13px",
+        {
+          "lineHeight": "18px",
+          "fontWeight": "500"
+        }
+      ],
+      "label-lg": [
+        "15px",
+        {
+          "lineHeight": "20px",
+          "fontWeight": "600"
+        }
+      ],
+      "body-sm": [
+        "12px",
+        {
+          "lineHeight": "16px",
+          "fontWeight": "400"
+        }
+      ],
+      "label-sm": [
+        "11px",
+        {
+          "lineHeight": "14px",
+          "letterSpacing": "0.02em",
+          "fontWeight": "600"
+        }
+      ],
+      "body-lg": [
+        "16px",
+        {
+          "lineHeight": "24px",
+          "fontWeight": "400"
+        }
+      ]
+    }
+  },
+  "aplikasi_saat_ini": {
+    "colors": {
+      "primary": "#0f766e",
+      "primary-soft": "#ccfbf1",
+      "background": "#f7f8fa",
+      "surface": "#ffffff",
+      "ink": "#17212b",
+      "muted": "#667085",
+      "border": "#e6e9ed",
+      "success": "#15803d",
+      "warning": "#d97706",
+      "danger": "#dc2626",
+      "info": "#2563eb"
+    },
+    "sumber_css": "apps/web/src/index.css @theme"
+  },
+  "delta": {
+    "aplikasi_saja": [
+      "primary-soft",
+      "ink",
+      "muted",
+      "success",
+      "warning",
+      "danger",
+      "info"
+    ],
+    "stitch_saja": [
+      "tertiary-container",
+      "on-surface-variant",
+      "status-warning",
+      "on-background",
+      "on-tertiary-fixed-variant",
+      "on-secondary-fixed",
+      "inverse-on-surface",
+      "on-tertiary-fixed",
+      "error-container",
+      "surface-container",
+      "on-secondary-container",
+      "inverse-surface",
+      "outline-variant",
+      "outline",
+      "status-danger",
+      "on-primary-fixed",
+      "on-primary",
+      "text-secondary",
+      "status-success",
+      "surface-dim",
+      "surface-container-high",
+      "primary-fixed",
+      "status-info",
+      "on-secondary-fixed-variant",
+      "secondary-container",
+      "surface-tint",
+      "on-tertiary",
+      "secondary-fixed",
+      "surface-bright",
+      "on-error-container",
+      "on-secondary",
+      "tertiary-fixed-dim",
+      "on-primary-container",
+      "on-error",
+      "inverse-primary",
+      "primary-fixed-dim",
+      "secondary",
+      "primary-container",
+      "surface-variant",
+      "on-primary-fixed-variant",
+      "tertiary",
+      "tertiary-fixed",
+      "on-tertiary-container",
+      "surface-container-highest",
+      "error",
+      "surface-container-low",
+      "on-surface",
+      "surface-container-lowest",
+      "secondary-fixed-dim"
+    ],
+    "beda_nilai": [
+      "primary"
+    ],
+    "identik": [
+      "background",
+      "surface",
+      "border"
+    ],
+    "catatan_beda": {
+      "primary": {
+        "aplikasi": "#0f766e",
+        "stitch": "#005c55"
+      }
+    }
+  },
+  "kunci_peta": {
+    "catatan": "token aplikasi dipetakan: ink≈on-surface (#17212b vs #121c26 — BEDA nilai), muted≈text-secondary (#667085 identik), border identik, background identik, surface identik, success/status-success identik, warning/status-warning identik, danger/status-danger identik, info/status-info identik; primary aplikasi #0f766e = primary-container Stitch; primary Stitch #005c55 = NILAI BARU"
+  }
+}
