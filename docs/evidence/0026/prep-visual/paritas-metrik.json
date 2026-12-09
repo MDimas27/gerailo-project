@@ -1,0 +1,35 @@
+{
+  "stamp": "103500",
+  "shotDir": "docs/evidence/0026/prep-visual/",
+  "layar": "catat_uang_masuk (project Stitch aktif 9722280792257201400, screen node_10293540873728401090)",
+  "metode": {
+    "ekspor": "MCP Stitch download_file(name) -> output execute tersimpan otomatis ke file tool-output -> decode base64 (ASCII-safe, tanpa bucket/secret) -> docs/evidence/0026/prep-visual/catat_uang_masuk/code.html",
+    "metrik": "rawLen = jumlah code unit UTF-16 html mentah; FNV-1a 32-bit atas UTF-16 code units TANPA zero-padding (#107/#110, UNIT eksplisit); teks = strip <script>/<style> -> tag jadi spasi -> collapse -> trim; FNV-1a UTF-16",
+    "render": "scripts/render-desain-0026.mjs (Playwright file://, viewport 390x844 + 1280x800, networkidle, fullPage)"
+  },
+  "paritas": {
+    "baseline_arsip": { "rawLen": 230399, "rawFNV": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f", "baris": 226 },
+    "ekspor_lokal": { "rawLen": 230399, "rawFNV": "f6f855fa", "lenTeks": 970, "hashTeks": "105f937f", "baris": 226 },
+    "byteFile": 230399,
+    "sha256File": "398008b3256c14b4",
+    "verdict": "unchanged — byte-eksak baseline G8c/G8d/0025 (hash = bukti; render = alat melihat)",
+    "catatan_metode": "sha256 file = 398008b3... (metrik tambahan, BUKAN metrik paritas; baseline memakai FNV-1a UTF-16)"
+  },
+  "mikrocopy_eksak_dari_file": {
+    "verdict_batal": "TERKOREKSI: 'Batal & Kembali' ADA verbatim — di file mentah tertulis 'Batal &amp; Kembali' (HTML entity '&'), pencarian string '&' langsung gagal → koreksi ruling GATE PREP; kode UI memakai label 'Batal & Kembali' + aria-label 'Tutup Modal'",
+    "header": ["Catat Uang Masuk", "Pemasukan tunai, pelunasan, atau tambahan modal", "Tutup Modal (aria-label)"],
+    "hero": ["Nominal Pemasukan", "Uang Masuk (+)", "+Rp50.000", "+Rp100.000", "+Rp250.000", "+Rp500.000"],
+    "kategori": ["Kategori Pemasukan", "Ubah Kategori", "Penjualan Tunai (chip aktif, ikon check)", "Pelunasan COD / DP", "Tambah Modal", "Lain-lain"],
+    "catatan": ["Catatan Pemasukan / Keterangan", "contoh desain: 'Penjualan langsung di gerai (5 box kue kering) & transfer pelunasan pelanggan'", "76 karakter (counter)"],
+    "sumber": ["Masuk ke Rekening Tujuan", "BCA Bisnis (aktif, check)", "Kas Tunai", "Saldo: Rp14.200.000 (DROPPED -> 0027)", "Saldo: Rp4.250.000 (DROPPED -> 0027)"],
+    "tanggal": ["Tanggal & Waktu Transaksi", "Hari Ini, 24 Okt 2024 (sample desain)", "Pukul 14:15 WIB", "Ubah"],
+    "dropped": ["Bukti Transfer / Catatan Kas (DROPPED -> 0028)", "Lampirkan Foto Bukti Transfer (DROPPED -> 0028)", "Dampak Saldo Otomatis (DROPPED -> 0027)", "Saldo: Rp... (DROPPED -> 0027)"],
+    "aksi": ["Simpan Pemasukan", "Batal & Kembali"]
+  },
+  "visual": {
+    "render_hp": "docs/evidence/0026/prep-visual/render-desain-hp.png (68.410 B)",
+    "render_desktop": "docs/evidence/0026/prep-visual/render-desain-desktop.png (73.546 B)",
+    "layout": "bottom-sheet penuh di HP; header toko (Dapur Bu Rena + chip Buka + notifikasi + avatar) abu di atas sheet; hero nominal teal muda; chip kategori 2 baris (aktif = teal solid); sumber 2 kartu (aktif = teal); CTA Simpan Pemasukan teal solid + Batal & Kembali teks di bawah"
+  },
+  "tanpa_pii": true
+}
