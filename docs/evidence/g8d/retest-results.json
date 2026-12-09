@@ -24,6 +24,16 @@
       "nama": "T3 implement UI C1-C8",
       "lulus": true,
       "detail": "judul 'Laporan & Keuangan' (tandaiJudul), tab lama dihapus, kartu item Tagihan Pelanggan (avatar/badge/kolom DP-Sisa/WA links/Pengingat kondisional), ikon arah kartu+riwayat, chip % (helper, hidden saat pendapatan 0), riwayat kaya (chip akun + waktu relatif), collapsible Rekap Harian (bulan+tabel), footer card unduh/cetak (aksiHeader=false); N1 link data-detail 3 rute; typecheck 0, lint 0 error, mojibake OK"
+    },
+    {
+      "nama": "T4 CI staging",
+      "lulus": true,
+      "detail": "CI 48194533907 4/4: pgTAP **Files=25, Tests=738 tetap** + Vitest 416 (409+7); bundle staging index-DIClaTmp.js"
+    },
+    {
+      "nama": "T5 smoke staging + regresi",
+      "lulus": true,
+      "detail": "g8-smoke PASS 18,2 dtk CEK0–CEK11: judul ala desain, catatan+counter, chips eksak (1533000/690000), P&L eksak + persen 55,1% = helper BigInt, riwayat kaya (chip akun+waktu relatif valid), kartu piutang badge 'Dikirim'+WA (UMP tanpa WA)+arah 2, Catat Lunas T4, guard DRAFT DITOLAK, navigasi N1 3 rute + collapsible + footer + judul lama 0; regresi beranda 6,5 + m8-t10 14,8"
     }
   ],
   "catatan": "evidence kanonik (#101); unit angka eksplisit; mask PII (#13)",
