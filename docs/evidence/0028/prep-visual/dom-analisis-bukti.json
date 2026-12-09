@@ -1,0 +1,70 @@
+[
+  {
+    "file": "design/stitch/catat_uang_keluar/code.html",
+    "basename": "code.html",
+    "label": "keluar",
+    "dom": {
+      "ada": true,
+      "teks": "Bukti Struk / Nota Belanja Opsional add_a_photo Foto Nota Baru Kamera / Galeri nota_pasar_24okt.jpg verified Terlampir 1.2 MB close",
+      "box_seksi": {
+        "top": 858,
+        "left": 16,
+        "w": 358,
+        "h": 122
+      },
+      "box_label": {
+        "top": 859,
+        "left": 16,
+        "w": 159,
+        "h": 18
+      },
+      "box_dampak": {
+        "top": 1014,
+        "left": 60,
+        "w": 300,
+        "h": 18
+      },
+      "box_simpan": {
+        "top": 732,
+        "left": 16,
+        "w": 358,
+        "h": 50
+      },
+      "urutan_dom": "seksi<simpan"
+    }
+  },
+  {
+    "file": "docs/evidence/0026/prep-visual/catat_uang_masuk/code.html",
+    "basename": "code.html",
+    "label": "masuk",
+    "dom": {
+      "ada": true,
+      "teks": "Bukti Transfer / Catatan Kas Opsional add_a_photo Lampirkan Foto Bukti Transfer",
+      "box_seksi": {
+        "top": 809,
+        "left": 16,
+        "w": 358,
+        "h": 72
+      },
+      "box_label": {
+        "top": 810,
+        "left": 16,
+        "w": 176,
+        "h": 18
+      },
+      "box_dampak": {
+        "top": 915,
+        "left": 60,
+        "w": 300,
+        "h": 18
+      },
+      "box_simpan": {
+        "top": 732,
+        "left": 16,
+        "w": 358,
+        "h": 50
+      },
+      "urutan_dom": "seksi<simpan"
+    }
+  }
+]
