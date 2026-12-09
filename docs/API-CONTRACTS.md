@@ -127,6 +127,15 @@ ditutup dari akses langsung (termasuk `service_role`).
   `saldo bigint = Σ(debit − kredit)`; hero Total Saldo = Σ kedua akun,
   **termasuk T13 modal/financing per N4** — bukan angka pendapatan; ikon mata
   = toggle privasi semua angka saldo, pure UI).
+- `journal_bukti` (0028 — Bukti Struk/Nota & Bukti Transfer): **TANPA RPC dan
+  TANPA endpoint Worker** — lampiran via INSERT/DELETE tabel langsung dengan
+  RLS owner (operasi sederhana tanpa atomisitas multi-tabel); storage upload/
+  hapus ke bucket privat `bukti-transaksi` via supabase-js Storage (JWT owner,
+  policy folder pertama = business_id milik owner, config bucket: 1 MB +
+  jpeg/png/webp); viewing = `createSignedUrl(path, 600)` client-side (pola
+  use-qris); nama file = UUID (N1); ganti = hapus object + baris + upload baru
+  (unique per entry menegakkan). Signature `catat_pengeluaran`/`catat_pemasukan`
+  TIDAK berubah — `return entry_id` dipakai untuk path.
 
 ## D. Web Share Target & PWA
 

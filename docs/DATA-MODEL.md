@@ -35,6 +35,7 @@
 | subscriptions | Paket & masa berlaku | id, business_id, paket ('STARTER'), status (TRIAL/AKTIF/SELESAI/DIBATALKAN; partial-unique: satu baris aktif per usaha), mulai, berakhir, catatan, dibuat_oleh → auth.users |
 | app_admins | Admin platform (guard RPC billing) | user_id → auth.users (PK), created_at; REVOKE dari klien — hanya RPC SECURITY DEFINER yang membaca |
 | app_settings | Pengaturan usaha | kuota_ai_terpakai, kuota_ai_periode (reset bulanan lazy), preferensi export, retensi log |
+| journal_bukti | Lampiran bukti jurnal kas (0028) | id, business_id (FK cascade), entry_id **unique** → journal_entries **ON DELETE RESTRICT**, bukti_path (bucket privat `bukti-transaksi`, ≤300 char, CHECK path = `{business_id}/{entry_id}/{uuid}.{ext}`), dibuat_pada; RLS owner; **mutable** (hapus/ganti bebas) — imutabilitas HANYA journal_entries/journal_lines; baca privat seller via supabase-js `createSignedUrl` (JWT owner, TTL 10 mnt) — TANPA endpoint publik |
 | v_rekap_harian | View ringkasan harian minimal (M7) | turunan `journal_lines` per business_id+tanggal: pendapatan, HPP, laba kotor, kas masuk, piutang, UMP, beban; `security_invoker = on` |
 
 ## Relasi & aturan integritas
@@ -151,6 +152,11 @@ masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
 - `kanal` payments: MANUAL, COD, QRIS, VA, E_WALLET, MIDTRANS, LAINNYA.
 - `payments.bukti_path` adalah path object di bucket Storage privat `bukti-pembayaran`;
   policy hanya mengizinkan prefix `business_id/` milik owner.
+- `journal_bukti.bukti_path` (0028) adalah path object di bucket Storage privat
+  `bukti-transaksi` (1 MB; jpeg/png/webp); policy folder pertama = `business_id`
+  milik owner + CHECK tabel folder kedua = `entry_id`; nama file = UUID
+  (nama asli dari user TIDAK pernah tersimpan — GATE PLAN N1); lampiran
+  mutable — menghapus/mengganti lampiran TIDAK mengubah jurnal.
 - Seed `accounts` dijalankan oleh RPC `create_business` (M1) — 20 akun dari
   docs/ACCOUNTING-RULES.md (0026: + 4-4030 Pendapatan lain-lain); usaha lama
   di-backfill oleh migrasi `0026`.

@@ -151,6 +151,32 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"journal_bukti": {
+                  Row: {
+                    "bukti_path": string,"business_id": string,"dibuat_pada": string,"entry_id": string,"id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "bukti_path": string,"business_id": string,"dibuat_pada"?: string,"entry_id": string,"id"?: string
+                  }
+                  Update: {
+                    "bukti_path"?: string,"business_id"?: string,"dibuat_pada"?: string,"entry_id"?: string,"id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "journal_bukti_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_bukti_entry_id_fkey"
+      columns: ["entry_id"]
+isOneToOne: true
+      referencedRelation: "journal_entries"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"journal_entries": {
                   Row: {
                     "business_id": string,"created_at": string,"id": string,"kejadian": string,"keterangan": string | null,"order_id": string | null,"reversi_dari_id": string | null,"tanggal": string
