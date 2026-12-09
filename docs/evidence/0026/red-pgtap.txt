@@ -1,0 +1,104 @@
+﻿BEGIN
+CREATE EXTENSION
+ plan  
+-------
+ 1..43
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 2
+SET
+SET
+           create_business            
+--------------------------------------
+ 160ebb91-1146-4893-8c85-1859ee93299a
+(1 row)
+
+INSERT 0 1
+SET
+           create_business            
+--------------------------------------
+ 9fe4198c-4cac-4c77-b48e-4033eb0373cb
+(1 row)
+
+INSERT 0 1
+RESET
+                                    is                                     
+---------------------------------------------------------------------------
+ not ok 1 - usaha baru (A) ter-seed 20 akun COA (19 lama + 4-4030)        +
+ # Failed test 1: "usaha baru (A) ter-seed 20 akun COA (19 lama + 4-4030)"+
+ #         have: 19                                                       +
+ #         want: 20
+(1 row)
+
+                                  is                                  
+----------------------------------------------------------------------
+ not ok 2 - akun 4-4030 ada di usaha baru (nama + tipe eksak)        +
+ # Failed test 2: "akun 4-4030 ada di usaha baru (nama + tipe eksak)"+
+ #         have: NULL                                                +
+ #         want: PENDAPATAN|Pendapatan lain-lain
+(1 row)
+
+                             is                              
+-------------------------------------------------------------
+ not ok 3 - usaha baru (B) juga ter-seed 20 akun COA        +
+ # Failed test 3: "usaha baru (B) juga ter-seed 20 akun COA"+
+ #         have: 19                                         +
+ #         want: 20
+(1 row)
+
+                         is                         
+----------------------------------------------------
+ not ok 4 - CHECK kejadian memuat T13 & T14        +
+ # Failed test 4: "CHECK kejadian memuat T13 & T14"+
+ #         have: 0                                 +
+ #         want: 1
+(1 row)
+
+                                 throws_ok                                 
+---------------------------------------------------------------------------
+ not ok 5 - kejadian T0 tetap ditolak CHECK (posisi jurnal konsep)        +
+ # Failed test 5: "kejadian T0 tetap ditolak CHECK (posisi jurnal konsep)"+
+ #       caught: no exception                                             +
+ #       wanted: 23514
+(1 row)
+
+                          is                          
+------------------------------------------------------
+ not ok 6 - whitelist post_journal memuat T14        +
+ # Failed test 6: "whitelist post_journal memuat T14"+
+ #         have: false                               +
+ #         want: true
+(1 row)
+
+                          is                          
+------------------------------------------------------
+ not ok 7 - whitelist post_journal memuat T13        +
+ # Failed test 7: "whitelist post_journal memuat T13"+
+ #         have: false                               +
+ #         want: true
+(1 row)
+
+                     has_function                     
+------------------------------------------------------
+ ok 8 - post_journal 7-arg (signature 0025) tetap ada
+(1 row)
+
+                 has_function                 
+----------------------------------------------
+ not ok 9 - catat_pemasukan 5-arg ada        +
+ # Failed test 9: "catat_pemasukan 5-arg ada"
+(1 row)
+
+docker : psql:/tmp/t26.sql:110: ERROR:  function "public.catat_pemasukan(text,bigint,text,timestamptz,text)" does not 
+exist
+At line:1 char:101
++ ... p/t26.sql ; docker exec supabase_db_gerailo psql -U postgres -d postg ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:/tmp/t26.s... does not exist:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+LINE 3:      'public.catat_pemasukan(text,bigint,text,timestamptz,te...
+             ^
+ROLLBACK

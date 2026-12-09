@@ -1,4 +1,4 @@
--- Test golden 0001: create_business (19 COA, rollback) + RLS lintas usaha.
+-- Test golden 0001: create_business (COA, rollback) + RLS lintas usaha.
 -- Dijalankan oleh `supabase test db --workdir packages`.
 begin;
 
@@ -24,8 +24,8 @@ select lives_ok(
 
 select is(
   (select count(*) from public.accounts),
-  19::bigint,
-  'usaha A mendapat tepat 19 akun COA'
+  20::bigint,
+  'usaha A mendapat tepat 20 akun COA (0026: 19 + 4-4030)'
 );
 
 select is(
@@ -71,8 +71,8 @@ select is(
 
 select is(
   (select count(*) from public.accounts),
-  19::bigint,
-  'usaha B hanya melihat 19 akun miliknya'
+  20::bigint,
+  'usaha B hanya melihat 20 akun miliknya (0026)'
 );
 
 -- --- Isolasi RLS dari sisi A ---
