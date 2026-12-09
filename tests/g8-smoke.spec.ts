@@ -147,10 +147,17 @@ async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): 
 // 0027 (ACC GATE PLAN): "Total Saldo" / "Saldo: Rp" / "Dampak Saldo" KINI SAH
 // (hero + Saldo cards + Dampak live) -> tiga pola DILEPAS; tersisa bukti
 // struk & bukti transfer (0028).
-const POLA_TERLARANG: [string, RegExp][] = [
-  ["bukti-struk", /Bukti Struk/i],
-  ["bukti-transfer", /Bukti Transfer/i],
-];
+// 0028 (ACC GATE PREP): seksi bukti KINI SAH di kedua modal -> kedua pola
+// DILEPAS; daftar tetap dipertahankan untuk guard absensi cycle berikutnya.
+const POLA_TERLARANG: [string, RegExp][] = [];
+
+// 0028 — fixture gambar SINTETIS (Q4): PNG 1×1 polos buatan, BUKAN foto struk
+// asli — mask PII trivial. Nama file uji sengaja memuat nama (PII) untuk
+// membuktikan N1: nama asli TIDAK pernah tersimpan di storage.
+const PNG_SINTETIS = Buffer.from(
+  "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==",
+  "base64",
+);
 
 const KETERANGAN_UJI = "Beli cabai rawit 5kg";
 const KETERANGAN_MASUK_UJI = "Penjualan gerai SMOKE 0026";
@@ -1130,6 +1137,257 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     dampakKeluar === 1 && teksDampakKeluar.includes(harapanKeluar) && dampakKosong === 0 &&
       dampakMasuk === 1 && teksDampakMasuk.includes(harapanMasuk),
     `keluar=${dampakKeluar} teks=${teksDampakKeluar.slice(0, 60)} harapan=${harapanKeluar} kosong=${dampakKosong} masuk=${dampakMasuk} teks=${teksDampakMasuk.slice(0, 60)} harapan=${harapanMasuk}`,
+  );
+
+  // ===== 0028 — Bukti Struk / Bukti Transfer (ACC GATE PREP Q1–Q5 + N1–N3) =====
+
+  // CEK23 — seksi keluar: label eksak + "Opsional" + pilih gambar sintetis +
+  // simpan → upload → chip riwayat + path N1 (uuid, tanpa nama asli).
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
+  const dialogBuktiKeluar = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(dialogBuktiKeluar).toBeVisible({ timeout: 15_000 });
+  const seksiKeluar = dialogBuktiKeluar.locator("[data-bukti-keluar]");
+  const adaSeksiKeluar = (await seksiKeluar.count()) > 0;
+  const teksSeksiKeluar = adaSeksiKeluar
+    ? (await seksiKeluar.innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
+    : "";
+  const labelKeluarOk = teksSeksiKeluar.includes("Bukti Struk / Nota Belanja") &&
+    teksSeksiKeluar.includes("Opsional") && teksSeksiKeluar.includes("Foto Nota Baru") &&
+    teksSeksiKeluar.includes("Kamera / Galeri");
+  const inputKeluar = await dialogBuktiKeluar.locator("[data-bukti-input-keluar]").count();
+  const jwtBukti = await ambilJwt();
+  expect(jwtBukti.length).toBeGreaterThan(50);
+  if (adaSeksiKeluar && inputKeluar === 1) {
+    await dialogBuktiKeluar
+      .locator("[data-bukti-input-keluar]")
+      .setInputFiles(
+        { name: "struk-ibu-dewi.jpg", mimeType: "image/jpeg", buffer: PNG_SINTETIS },
+        { timeout: 15_000 },
+      );
+    await dialogBuktiKeluar.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
+    await dialogBuktiKeluar
+      .getByRole("button", { name: "Simpan Pengeluaran" })
+      .click({ timeout: 15_000 });
+    await expect(page.getByRole("status")).toContainText("Pengeluaran tersimpan", {
+      timeout: 20_000,
+    });
+    await expect
+      .poll(() => page.locator("[data-bukti-chip]").count(), { timeout: 20_000 })
+      .toBeGreaterThan(0);
+    const buktiTerakhir = (await rest(
+      "GET",
+      "journal_bukti?select=business_id,entry_id,bukti_path&order=dibuat_pada.desc&limit=1",
+      jwtBukti,
+    )) as {
+      status: number;
+      data: { business_id: string; entry_id: string; bukti_path: string }[];
+    };
+    const pathBuktiUji = buktiTerakhir.data[0]?.bukti_path ?? "";
+    const bagianPath = pathBuktiUji.split("/");
+    const pathN1Ok = bagianPath.length === 3 &&
+      bagianPath[0] === (buktiTerakhir.data[0]?.business_id ?? "x") &&
+      bagianPath[1] === (buktiTerakhir.data[0]?.entry_id ?? "y") &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\.jpg$/.test(bagianPath[2] ?? "") &&
+      !pathBuktiUji.includes("ibu");
+    catat(
+      "CEK23 seksi keluar + simpan + upload + chip + path N1",
+      adaSeksiKeluar && labelKeluarOk && inputKeluar === 1 && pathN1Ok,
+      `seksi=${adaSeksiKeluar} label=${labelKeluarOk} input=${inputKeluar} path=${pathBuktiUji.split("/")[2] ?? "-"} (N1 uuid, nama asli tidak tersimpan)`,
+    );
+
+    // CEK24 — lightbox: signed URL 200 + image/* + N2 hapus (chip hilang +
+    // baris 0 + object hilang) + N2 ganti (unique menegakkan).
+    await page.locator("[data-bukti-chip]").first().click({ timeout: 15_000 });
+    const lightbox = page.locator("[data-bukti-lightbox]");
+    await expect(lightbox).toBeVisible({ timeout: 15_000 });
+    const srcSign = await lightbox.locator("img").getAttribute("src", { timeout: 15_000 });
+    const signOk = (srcSign ?? "").includes("/object/sign/bukti-transaksi/");
+    const gambar = srcSign
+      ? await page.evaluate(async (src) => {
+          const r = await fetch(src);
+          return { status: r.status, tipe: r.headers.get("content-type") ?? "" };
+        }, srcSign)
+      : { status: 0, tipe: "" };
+    const gambarOk = gambar.status === 200 && gambar.tipe.startsWith("image/");
+    await lightbox.locator("[data-bukti-hapus]").click({ timeout: 15_000 });
+    await expect
+      .poll(() => page.locator("[data-bukti-chip]").count(), { timeout: 20_000 })
+      .toBe(0);
+    const entryUji = buktiTerakhir.data[0]?.entry_id ?? "0";
+    const bizUji = buktiTerakhir.data[0]?.business_id ?? "0";
+    const buktiSetelahHapus = (await rest(
+      "GET",
+      `journal_bukti?entry_id=eq.${entryUji}&select=id`,
+      jwtBukti,
+    )) as { status: number; data: unknown[] };
+    const objekHilang = srcSign
+      ? await page.evaluate(async (src) => {
+          try {
+            const r = await fetch(src);
+            return r.status;
+          } catch {
+            return 0;
+          }
+        }, srcSign)
+      : 0;
+    // N2 ganti via REST: lampir baru utk entry sama (lulus), dobel tanpa hapus
+    // → 23505 (unique), lalu bersihkan via REST.
+    const pathBaru = `${bizUji}/${entryUji}/${crypto.randomUUID()}.png`;
+    const ganti1 = (await rest("POST", "journal_bukti", jwtBukti, {
+      business_id: bizUji,
+      entry_id: entryUji,
+      bukti_path: pathBaru,
+    })) as { status: number };
+    const ganti2 = (await rest("POST", "journal_bukti", jwtBukti, {
+      business_id: bizUji,
+      entry_id: entryUji,
+      bukti_path: `${bizUji}/${entryUji}/${crypto.randomUUID()}.png`,
+    })) as { status: number; data: { code?: string } | string };
+    const ganti2Kode = typeof ganti2.data === "object" && ganti2.data !== null
+      ? ((ganti2.data as { code?: string }).code ?? "")
+      : "";
+    await rest("DELETE", "journal_bukti?entry_id=eq." + entryUji, jwtBukti);
+    const objekBaruHilang = await page.evaluate(async ({ base, path, key, jwt }) => {
+      const r = await fetch(`${base}/storage/v1/object/bukti-transaksi/${path}`, {
+        headers: { apikey: key, Authorization: `Bearer ${jwt}` },
+      });
+      return r.status;
+    }, { base: supabaseUrl, path: pathBaru, key: anonKey, jwt: jwtBukti });
+    catat(
+      "CEK24 lightbox signed URL + N2 hapus/ganti",
+      signOk && gambarOk && buktiSetelahHapus.data.length === 0 &&
+        objekHilang >= 400 && ganti1.status === 201 && ganti2.status >= 400 &&
+        ganti2Kode === "23505" && objekBaruHilang >= 400,
+      `sign=${signOk} gambar=${gambar.status}/${gambar.tipe.slice(0, 10)} chipHilang=${buktiSetelahHapus.data.length} lamaObjek=${objekHilang} ganti1=${ganti1.status} dobel=${ganti2.status}/${ganti2Kode} baruObjek=${objekBaruHilang}`,
+    );
+  } else {
+    catat(
+      "CEK23 seksi keluar + simpan + upload + chip + path N1",
+      false,
+      `RED: seksi belum ada di bundle pra-0028 (seksi=${adaSeksiKeluar} input=${inputKeluar} label="${teksSeksiKeluar.slice(0, 40)}")`,
+    );
+    catat(
+      "CEK24 lightbox signed URL + N2 hapus/ganti",
+      false,
+      "RED: bukti belum bisa dilampir (elemen belum ada)",
+    );
+    await dialogBuktiKeluar
+      .getByRole("button", { name: "Tutup", exact: true })
+      .click({ timeout: 15_000 });
+  }
+
+  // CEK25 — seksi masuk: label eksak + tombol; preview-card pola keluar
+  // (ACC Q1) muncul saat file dipilih; simpan → chip "Bukti terlampir".
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  const dialogBuktiMasuk = page.getByRole("dialog", { name: "Catat Uang Masuk" });
+  await expect(dialogBuktiMasuk).toBeVisible({ timeout: 15_000 });
+  const seksiMasuk = dialogBuktiMasuk.locator("[data-bukti-masuk]");
+  const adaSeksiMasuk = (await seksiMasuk.count()) > 0;
+  const teksSeksiMasuk = adaSeksiMasuk
+    ? (await seksiMasuk.innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
+    : "";
+  const labelMasukOk = teksSeksiMasuk.includes("Bukti Transfer / Catatan Kas") &&
+    teksSeksiMasuk.includes("Opsional") &&
+    teksSeksiMasuk.includes("Lampirkan Foto Bukti Transfer");
+  const inputMasuk = await dialogBuktiMasuk.locator("[data-bukti-input-masuk]").count();
+  let previewMasuk = 0;
+  let chipSetelahMasuk = 0;
+  if (adaSeksiMasuk && inputMasuk === 1) {
+    await dialogBuktiMasuk
+      .locator("[data-bukti-input-masuk]")
+      .setInputFiles(
+        { name: "bukti-transfer-anon.jpg", mimeType: "image/jpeg", buffer: PNG_SINTETIS },
+        { timeout: 15_000 },
+      );
+    previewMasuk = await dialogBuktiMasuk.locator("[data-bukti-preview]").count();
+    await dialogBuktiMasuk.getByLabel("Nominal Pemasukan").fill("65000", { timeout: 15_000 });
+    await dialogBuktiMasuk
+      .getByRole("button", { name: "Simpan Pemasukan" })
+      .click({ timeout: 15_000 });
+    await expect(page.getByRole("status")).toContainText("Pemasukan tersimpan", {
+      timeout: 20_000,
+    });
+    await expect
+      .poll(() => page.locator("[data-bukti-chip]").count(), { timeout: 20_000 })
+      .toBe(1);
+    chipSetelahMasuk = 1;
+    await dialogBuktiMasuk
+      .getByRole("button", { name: "Tutup Modal", exact: true })
+      .click({ timeout: 15_000 }).catch(() => {});
+  } else {
+    await dialogBuktiMasuk
+      .getByRole("button", { name: "Tutup Modal", exact: true })
+      .click({ timeout: 15_000 }).catch(() => {});
+  }
+  catat(
+    "CEK25 seksi masuk + preview-card (ACC Q1) + simpan + chip",
+    adaSeksiMasuk && labelMasukOk && inputMasuk === 1 && previewMasuk === 1 && chipSetelahMasuk === 1,
+    `seksi=${adaSeksiMasuk} label=${labelMasukOk} input=${inputMasuk} preview=${previewMasuk} chip=${chipSetelahMasuk}`,
+  );
+
+  // CEK26 — negatif: file >1 MB & .gif ditolak (pesan eksak, entry tidak
+  // dibuat) + lintas usaha (anon ditolak) + absensi halaman publik (Q3c).
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
+  const dialogNegatif = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(dialogNegatif).toBeVisible({ timeout: 15_000 });
+  const inputNegatif = await dialogNegatif.locator("[data-bukti-input-keluar]").count();
+  let galatBesar = "RED: input absen";
+  let galatTipe = "RED: input absen";
+  if (inputNegatif === 1) {
+    const fileBesar = { name: "nota-besar.jpg", mimeType: "image/jpeg", buffer: Buffer.alloc(1_048_577, 1) };
+    await dialogNegatif.locator("[data-bukti-input-keluar]").setInputFiles(fileBesar, { timeout: 15_000 });
+    galatBesar = await dialogNegatif
+      .locator("[data-bukti-galat]")
+      .innerText({ timeout: 15_000 })
+      .catch(() => "");
+    await dialogNegatif
+      .locator("[data-bukti-input-keluar]")
+      .setInputFiles(
+        { name: "nota.gif", mimeType: "image/gif", buffer: PNG_SINTETIS },
+        { timeout: 15_000 },
+      );
+    galatTipe = await dialogNegatif
+      .locator("[data-bukti-galat]")
+      .innerText({ timeout: 15_000 })
+      .catch(() => "");
+  }
+  const buktiSebelumNegatif = (await rest(
+    "GET",
+    "journal_bukti?select=id",
+    jwtBukti,
+  )) as { status: number; data: unknown[] };
+  const buktiAnon = (await page.evaluate(({ base, key }) => {
+    return fetch(`${base}/rest/v1/journal_bukti?select=id`, {
+      headers: { apikey: key },
+    }).then((r) => r.status);
+  }, { base: supabaseUrl, key: anonKey }));
+  const tokenOrder = (await rest(
+    "GET",
+    "orders?select=share_token&share_token=neq.&order=created_at.desc&limit=1",
+    jwtBukti,
+  )) as { status: number; data: { share_token: string }[] };
+  const slugToko = (await rest(
+    "GET",
+    "store_profiles?select=slug&slug=neq.&limit=1",
+    jwtBukti,
+  )) as { status: number; data: { slug: string | null }[] };
+  await dialogNegatif.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
+  const cekPublik: string[] = [];
+  for (const tujuan of [
+    tokenOrder.data[0]?.share_token ? `/t/${tokenOrder.data[0].share_token}` : "",
+    slugToko.data[0]?.slug ? `/toko/${slugToko.data[0].slug}` : "",
+  ]) {
+    if (tujuan === "") continue;
+    await page.goto(`${baseURL}${tujuan}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    const bocorBukti = (await page.getByText(/Bukti Struk|Bukti Transfer|Bukti terlampir/).count()) +
+      (await page.locator("img[src*='bukti-transaksi']").count());
+    if (bocorBukti > 0) cekPublik.push(tujuan.split("/").slice(0, 2).join("/"));
+  }
+  catat(
+    "CEK26 negatif ukuran/tipe + anon + absensi halaman publik",
+    galatBesar.includes("Maksimal 1 MB") && galatTipe.includes("Format harus JPG, PNG, atau WEBP") &&
+      buktiSebelumNegatif.data.length === 1 && buktiAnon >= 400 && cekPublik.length === 0,
+    `besar=${galatBesar.slice(0, 16)} tipe=${galatTipe.slice(0, 34)} bukti=${buktiSebelumNegatif.data.length} anon=${buktiAnon} bocor=${cekPublik.length === 0 ? "0" : cekPublik.join(",")}`,
   );
 
   writeFileSync(
