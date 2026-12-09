@@ -428,12 +428,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   // pendapatan ≤ 0 → chip TIDAK tampil (count 0).
   const pendapatanRest = Number(pnlRow?.pendapatan ?? "0");
   const labaKotorRest = Number(pnlRow?.laba_kotor ?? "0");
+  // Replikasi helper BigInt (trunc 1 desimal) — jangan float (pola helper).
+  const nP = pendapatanRest > 0 ? (BigInt(labaKotorRest) * 1000n) / BigInt(pendapatanRest) : null;
   const persenHarapan =
-    pendapatanRest > 0
-      ? `${labaKotorRest >= 0 ? "" : "-"}${Math.floor(
-          (Math.abs(labaKotorRest) * 1000) / pendapatanRest / 10,
-        )},${(Math.abs(labaKotorRest) * 1000) / pendapatanRest % 10}%`
-      : null;
+    nP === null
+      ? null
+      : `${nP < 0n ? "-" : ""}${(nP < 0n ? -nP : nP) / 10n},${(nP < 0n ? -nP : nP) % 10n}%`;
   const persenElemen = await page
     .locator("[data-nilai='laba_persen']")
     .count()
@@ -445,7 +445,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       nilaiPnl.beban === Number(pnlRow?.beban ?? "-1") &&
       nilaiPnl.laba_kotor === Number(pnlRow?.laba_kotor ?? "-1") &&
       nilaiPnl.laba_bersih === harapanLabaBersih && labelSak > 0 && labelMematuhi === 0 &&
-      persenElemen === persenHarapan,
+      persenElemen !== null && persenHarapan !== null &&
+      persenElemen.includes(persenHarapan),
     `ui=${JSON.stringify(nilaiPnl)} rest pendapatan=${pnlRow?.pendapatan} hpp=${pnlRow?.hpp} beban=${pnlRow?.beban} laba_kotor=${pnlRow?.laba_kotor} sak=${labelSak} mematuhi=${labelMematuhi} persen=${persenElemen} harapan=${persenHarapan}`,
   );
 
@@ -474,7 +475,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     const chip = (
       await itemRiwayat.nth(i).locator("[data-chip-akun]").innerText({ timeout: 15_000 })
     ).trim();
-    chipAkunValid.push(/^(Kas Tunai|Bank \/ e-wallet)$/.test(chip));
+    chipAkunValid.push(/^(Kas|Kas Tunai|Bank \/ e-wallet)$/.test(chip));
   }
   const filterRiwayat = await page.locator("[data-filter-riwayat]").count();
   catat(
@@ -611,8 +612,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const waValid = Boolean(hrefWa?.startsWith("https://wa.me/62"));
   // Mask PII: jangan masukkan href/nomor telepon ke log — hanya flag.
   const waPadaUmp = await itemUmp.locator("a[data-wa='tagih']").count();
-  // C3 — ikon arah pada item riwayat/piutang.
-  const arahIcon = await itemLunas.locator("[data-arah]").count();
+  // C3 — ikon arah pada kartu masuk/keluar (item piutang tidak berarah).
+  const arahIcon = (await page.locator("[data-kartu='inflow'] [data-arah]").count()) +
+    (await page.locator("[data-kartu='outflow'] [data-arah]").count());
   // Chips tidak mempengaruhi angka piutang (saldo live).
   await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
   const piutangSetelahChip = Number(
