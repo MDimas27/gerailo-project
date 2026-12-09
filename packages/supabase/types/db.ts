@@ -688,6 +688,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_saldo_akun": {
+                  Row: {
+                    "akun_kode": string | null,"akun_nama": string | null,"business_id": string | null,"saldo": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "accounts_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"v_stock_balance": {
                   Row: {
                     "business_id": string | null,"product_id": string | null,"saldo": number | null

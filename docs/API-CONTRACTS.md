@@ -122,7 +122,11 @@ ditutup dari akses langsung (termasuk `service_role`).
   (dedup telepon server-side; arsip bukan hapus).
 - UPDATE/DELETE langsung pada `orders`, `payments`, `journal_*` = DILARANG -
   hanya lewat RPC (REVOKE di migrasi). Laporan = SQL views `security_invoker`
-  (`v_rekap_harian`, `v_pnl_bulan`, `v_arus_kas`, `v_piutang_ump`).
+  (`v_rekap_harian`, `v_pnl_bulan`, `v_arus_kas`, `v_piutang_ump`) +
+  `v_saldo_akun` (0027 — Saldo Operasional: 2 baris Kas/Bank per usaha;
+  `saldo bigint = Σ(debit − kredit)`; hero Total Saldo = Σ kedua akun,
+  **termasuk T13 modal/financing per N4** — bukan angka pendapatan; ikon mata
+  = toggle privasi semua angka saldo, pure UI).
 
 ## D. Web Share Target & PWA
 

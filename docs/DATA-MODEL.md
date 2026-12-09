@@ -139,6 +139,12 @@
 masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
 `security_invoker = on` agar mengikuti RLS.
 
+- `v_saldo_akun` (0027 — Saldo Operasional): `business_id, akun_kode,
+  akun_nama, saldo bigint = Σ(debit − kredit)` untuk akun **1-1010/1-1020**
+  (net; reversi otomatis terhitung; T13 modal ikut saldo Kas per SSoT v2.4
+  N4); `security_invoker = on`; left join → setiap usaha selalu 2 baris
+  (saldo 0 bila belum ada pergerakan); grants authenticated + service_role.
+
 ## Enum & nilai awal penting
 
 - `metode_bayar` order: array `text[]` unik, 1–4 pilihan dari TRANSFER, COD, QRIS, LAINNYA. `businesses.metode_bayar` tetap satu metode utama untuk onboarding.
