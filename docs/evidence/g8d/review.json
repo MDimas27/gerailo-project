@@ -1,0 +1,30 @@
+{
+  "stamp": "095000",
+  "shotDir": "docs/evidence/g8d/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 9 Des",
+  "bundle": "index-C8l7_BCJ.js (produksi @ 7dc3bf8; staging index-DIClaTmp.js @ 2805638)",
+  "ciRun": "48195636254",
+  "versionId": "5be3bd15-8792-4c9c-adaa-a4dc83fadef2",
+  "ruang_lingkup": "diff sesi G8d: aeebb67 (T0) .. 7dc3bf8 (T6) — 6 commit label g8d: T<n>; MURNI UI (nol migrasi/RPC/RLS/enum)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "6 commit: T0 (paritas+evidence+plan), T1 (Vitest RED→hijau 4 helper), T2 (smoke RED+spec-changes N2), T3 (implement C1–C8), T5 (smoke staging PASS), T6 (evidence+perbandingan); T4/T7 ops tanpa commit kode" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "git diff --name-only: hanya laporan-shell/reports-daily/use-reports/lib keuangan-ui+test/shared tagihan-wa+test/index.ts/spec/evidence/plan — NOL money.ts/parser/worker/vite.config/auth/main/migrasi" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48194533907 (staging) + 48195636254 (produksi): pgTAP **Files=25, Tests=738 tetap** (nol DB) + Vitest **416** (409+7)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; persen via BigInt (36000/96000 → '37,5%'; 1/3 → '33,3%'; N3 pendapatan ≤0 → null — teruji); formatRupiah tetap satu-satunya format uang; nol Number() pada uang" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "nol migrasi/RPC/RLS; semua data read-only existing (v_piutang_ump/v_pnl_bulan/journal_lines/orders due_date); angka UI=REST eksak tetap (CEK7/7b/8)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "grep diff nol secret; **mask PII**: smoke-results tanpa href WA/nomor telepon (hanya flag wa=true); template WA memuat data nyata di UI seller-side (data usaha sendiri) sesuai rules" },
+    { "nama": "CEK7 scope C1–C8 + N1", "lulus": true, "detail": "C1 judul+subtitle; C2 kartu item (avatar/badge mapping kanonik/2 kolom/WA); C3 ikon arah; C4 chip %; C5 spacing; C6 riwayat kaya (chip akun + waktu relatif; keterangan = teks utama); C7 badge N Belum Lunas + total + WA tagih/pengingat (Pengingat hanya bila due); C8 tab lama hilang → N1 link 'Lihat detail' 3 rute (CEK11) + collapsible Rekap Harian + footer card; **jujur: 2 elemen menunggu DB (hero saldo 0027, Catat Masuk 0026 → G8e)**" },
+    { "nama": "CEK8 RED + N2", "lulus": true, "detail": "RED tersimpan: Vitest modul belum ada (red-vitest.txt) + smoke gagal pertama di [data-waktu-relatif] (red-smoke.txt); **N2: spec lama diperbarui RED — daftar perubahan spec = spec-changes.md (7 butir)**; N3 edge teruji (persen null; batas 16:59/17:00Z)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag g8d-production-v1 -> 7dc3bf8 (SHA ter-deploy) dibuat SEBELUM docs T8; provenance CI 48195636254, bundle C8l7_BCJ, Worker 5be3bd15-…, rollback 6299817d-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol; check:mojibake hijau; 3 run smoke kegagalan spec (float persen, chip 'Kas' COA, target data-arah) diperbaiki spec — bukan kode; nol flake CI" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "test", "blokir": false, "detail": "harapan persen spec pertama memakai float JS (52,8.2999…) → direplikasi helper BigInt; UI helper benar sejak awal" },
+    { "id": "F2", "jenis": "test", "blokir": false, "detail": "chip akun = nama COA ('Kas'/'Bank / e-wallet') — spec regex diperluas; desain 'Kas Tunai' tidak ditiru (jangan karangan; COA = sumber)" },
+    { "id": "F3", "jenis": "path", "blokir": false, "detail": "helper WIB/status di apps/web/src/lib/keuangan-ui.ts (deviasi path plan — hindari duplikasi tanggalWib); tagihan-wa tetap shared" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "9 Des 2026",
+  "soak": "merge produksi 9 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

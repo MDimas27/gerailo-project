@@ -39,6 +39,16 @@
       "nama": "T6 evidence + perbandingan",
       "lulus": true,
       "detail": "AFTER staging desktop 314.539 B + HP 288.544 B (vs BEFORE 184.914/160.290); kolom berdampingan render-desain vs AFTER di after/ + render-desain-*; checklist V1–V8 (cache: incognito + refresh ×2; sisa 2 elemen DB → G8e jujur)"
+    },
+    {
+      "nama": "T7 produksi",
+      "lulus": true,
+      "detail": "tag g8d-production-v1 -> 7dc3bf8 SEBELUM docs; CI 48195636254 + approval; nol migrasi; bundle index-C8l7_BCJ.js; Worker 5be3bd15-8792-4c9c-adaa-a4dc83fadef2; smoke produksi g8d 22,4 (semua CEK; P&L 530.000/30.000/25.000 + persen 94,3% = helper; DRAFT DITOLAK) + beranda 9,5 + m8-t10 18,4; rollback 6299817d-…"
+    },
+    {
+      "nama": "T8 review + laporan penutup",
+      "lulus": true,
+      "detail": "/ecc-review MERGE CEK1–CEK10 (area terlarang nol; 3 temuan non-blokir); LESSONS #113; ROADMAP L2 (G8d selesai; G8e = hero + Catat Masuk pasca 0026/0027); AGENTS; plan SELESAI"
     }
   ],
   "catatan": "evidence kanonik (#101); unit angka eksplisit; mask PII (#13)",

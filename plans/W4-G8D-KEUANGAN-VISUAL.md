@@ -1,10 +1,10 @@
 # W4-G8D-KEUANGAN-VISUAL — Poles Visual Halaman Keuangan ala Stitch (C1–C8)
 
-> dibuat 9 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **MURNI UI**
-> (nol migrasi/RPC/RLS/enum; satu-satunya query baru = **tidak ada** — semua data
-> existing; agregat badge/total dari `v_piutang_ump` yang sudah dimuat) · GATE
-> PREP **ACC founder 9 Des (C1–C8)** · label commit `g8d: T<n>` · tag
-> `g8d-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des.
+> dibuat 9 Des 2026 · status: **SELESAI — PRODUKSI 9 Des (tag
+> `g8d-production-v1` → `7dc3bf8`, review MERGE)** · cycle **MURNI UI**
+> (nol migrasi/RPC/RLS/enum) · GATE PREP+PLAN **ACC founder 9 Des (C1–C8,
+> N1–N3)** · label commit `g8d: T<n>` · tag `g8d-production-v1` SEBELUM docs
+> (#75) · merge ≤ 14 Des.
 >
 > **Dijalankan di bawah Ruling L1/L2 (ACC founder 8 Des)** — backlog = pekerjaan
 > sekarang; 19 Des = checkpoint stabilisasi; soak ≥2 hari.
@@ -120,8 +120,8 @@ laporan-shell.tsx` (judul/deskripsi prop; aksi header), `lib/beranda.ts`
 | 4 | lint + typecheck + test + build + `check:mojibake`; CI staging hijau (catat bundle + pgTAP **25/738 tetap** dari log) | ops | — | (T3) | [x] |
 | 5 | **Smoke staging**: g8-smoke PASS + regresi `beranda` + `m8-t10` **sekuenrial `--workers=1`** | ops | — | (T5) | [x] |
 | 6 | **Evidence tutup + perbandingan**: `retest-results.json` kanonik; **AFTER device HP incognito + refresh ×2** + AFTER desktop; **kolom gambar berdampingan** (render desain vs device); `verify-manual-founder.md` (termasuk langkah cache + **sisa 2 elemen DB → G8e** jujur) | docs | `docs/evidence/g8d/` | `g8d: T6` | [x] |
-| 7 | **ACC produksi** → `production.yml` + approval → smoke produksi dua-mode (#96/#97) → **tag `g8d-production-v1` SEBELUM docs (#75)** → rollback `wrangler versions rollback` ke `6299817d-…` + revert UI | ops | — | `g8d: T7` | [ ] |
-| 8 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #113** + ROADMAP L2 (G8d selesai; **G8e = hero saldo + Catat Masuk setelah 0026/0027**) + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `g8d: T8` | [ ] |
+| 7 | **ACC produksi** → `production.yml` + approval → smoke produksi dua-mode (#96/#97) → **tag `g8d-production-v1` SEBELUM docs (#75)** → rollback `wrangler versions rollback` ke `6299817d-…` + revert UI | ops | — | `g8d: T7` | [x] |
+| 8 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #113** + ROADMAP L2 (G8d selesai; **G8e = hero saldo + Catat Masuk setelah 0026/0027**) + AGENTS + plan SELESAI | docs | AGENTS, LESSONS, ROADMAP, plans | `g8d: T8` | [x] |
 
 > Plan file ini dikommit bersama T0 SETELAH GATE PLAN ACC.
 
@@ -213,7 +213,39 @@ checkpoint.
   `formatRupiah` + `tautanWaKatalog`). Dinyatakan agar review tidak salah
   temuan.
 
-## 9. BACKLOG (temuan sesi ini yang di luar scope)
+## 9. Hasil produksi (T7, 9 Des)
+
+- Tag **`g8d-production-v1` → `7dc3bf8`** (SEBELUM docs, #75).
+- CI `48195636254` (quality + deploy-production + approval); **nol migrasi**;
+  bundle `index-C8l7_BCJ.js`; Worker `5be3bd15-8792-4c9c-adaa-a4dc83fadef2`;
+  rollback `6299817d-9acf-4bb0-bb48-f6ba94de8cf2`.
+- Smoke produksi: **g8d PASS 22,4 dtk** CEK0–CEK11 — judul ala desain, catatan
+  + counter, chips 726.000/315.000 eksak, P&L 530.000/30.000/25.000/500.000 +
+  **persen 94,3%** (helper BigInt), riwayat kaya, kartu piutang badge
+  "Dikirim" + WA, Catat Lunas T4 50.000 + status DIKIRIM, **guard DRAFT
+  DITOLAK**, navigasi N1 3 rute + collapsible + footer · beranda 9,5 ·
+  m8-t10 18,4.
+- Staging: PASS 18,2 dtk + regresi 6,5/14,8; bundle `index-DIClaTmp.js`
+  (CI `48194533907`).
+- Angka kanonik: **pgTAP `Files=25, Tests=738` TETAP** · **Vitest `409→416`**
+  (+7; LESSONS #113).
+- **Jujur**: sisa **2 elemen menunggu DB** (hero saldo → 0027; Catat Masuk →
+  0026) — ditutup **G8e** setelah itu.
+
+## 10. Review (/ecc-review, 9 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/g8d/review.json` (CEK1–CEK10, 10 pass, 3 temuan
+non-blokir). Area terlarang **nol**; **N1** navigasi 4 laporan selamat
+(CEK11); **N2** spec lama diperbarui RED (spec-changes.md); **N3** edge helper
+teruji (persen null; batas tengah malam WIB); mask PII (tanpa href/telepon di
+log); tag sebelum docs (#75).
+
+Temuan: F1 harapan persen spec pertama float → replikasi helper BigInt;
+F2 chip akun = nama COA ("Kas") — spec regex diperluas (tanpa karangan);
+F3 helper WIB/status di `apps/web/src/lib/keuangan-ui.ts` (deviasi path —
+hindari duplikasi `tanggalWib`).
+
+## 11. BACKLOG (temuan sesi ini yang di luar scope)
 
 - **G8e** (setelah 0026+0027): hero "Total Saldo Operasional Tercatat" (view
   saldo) + CTA "Catat Masuk"/modal masuk (T13/4-4030/SSoT v2.4 — 0026) +
