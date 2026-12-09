@@ -1417,10 +1417,10 @@ function ModalCatatKeluar({
             >
               <PiggyBank aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
               <div className="flex flex-col">
-                <span className="text-xs font-bold text-on-surface">
+                <span className="font-label-md text-label-md font-bold text-primary">
                   Dampak Saldo Otomatis
                 </span>
-                <p className="mt-0.5 text-xs leading-snug text-text-secondary">
+                <p className="mt-0.5 font-body-sm text-body-sm leading-snug text-on-surface-variant">
                   Pengeluaran ini akan langsung memotong{" "}
                   <strong className="font-semibold text-on-surface">
                     {namaAkunUntuk(akunSumber)}
@@ -1983,10 +1983,10 @@ function ModalCatatMasuk({
               >
                 <TrendingUp aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                 <div className="flex flex-col">
-                  <span className="text-xs font-bold text-on-surface">
+                  <span className="font-label-md text-label-md font-bold text-primary">
                     Dampak Saldo Otomatis
                   </span>
-                  <p className="mt-0.5 text-xs leading-snug text-text-secondary">
+                  <p className="mt-0.5 font-body-sm text-body-sm leading-snug text-on-surface-variant">
                     Pemasukan ini akan langsung menambah{" "}
                     <strong className="font-semibold text-on-surface">
                       {namaAkunUntuk(akunSumberMasuk)}

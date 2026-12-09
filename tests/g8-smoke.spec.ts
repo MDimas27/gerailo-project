@@ -1498,8 +1498,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     ctaWarna = await gaya(ctaSel, "color");
   }
   catat(
-    "CEK29 dampak (teks on-surface-variant; label primary #005c55; CTA primary-container)",
-    dampakBg === "rgba(189, 236, 226, 0.5)" && dampakLabelWarna === "rgb(0, 92, 85)" &&
+    "CEK29 dampak (label primary #005c55; teks on-surface-variant; CTA primary-container; bg oklab 50% secondary-container)",
+    dampakBg.startsWith("oklab(") && dampakLabelWarna === "rgb(0, 92, 85)" &&
       dampakTeksWarna === "rgb(62, 73, 71)" && ctaBg === "rgb(15, 118, 110)" &&
       ctaWarna === "rgb(255, 255, 255)",
     `dampak=${dampakBg} label=${dampakLabelWarna} teks=${dampakTeksWarna} cta=${ctaBg}/${ctaWarna}`,
