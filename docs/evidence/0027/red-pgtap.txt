@@ -1,0 +1,79 @@
+RED pgTAP 0027 — view belum ada (42P01/42P02)
+﻿BEGIN
+CREATE EXTENSION
+ plan  
+-------
+ 1..16
+(1 row)
+
+CREATE TABLE
+GRANT
+INSERT 0 2
+SET
+SET
+           create_business            
+--------------------------------------
+ 3a6d6053-b978-4506-a370-15eee71e4316
+(1 row)
+
+INSERT 0 1
+SET
+           create_business            
+--------------------------------------
+ 28375fd5-d84c-44d3-9a82-d70b575a934b
+(1 row)
+
+INSERT 0 1
+RESET
+                    has_view                     
+-------------------------------------------------
+ not ok 1 - view v_saldo_akun ada (0027)        +
+ # Failed test 1: "view v_saldo_akun ada (0027)"
+(1 row)
+
+                          is                           
+-------------------------------------------------------
+ not ok 2 - v_saldo_akun security_invoker = on        +
+ # Failed test 2: "v_saldo_akun security_invoker = on"+
+ #         have: false                                +
+ #         want: true
+(1 row)
+
+docker : psql:/tmp/t27.sql:55: ERROR:  relation "public.v_saldo_akun" does not exist
+At line:1 char:297
++ ... p/t27.sql ; docker exec supabase_db_gerailo psql -U postgres -d postg ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (psql:/tmp/t27.s... does not exist:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+psql:/tmp/t27.sql:60: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:65: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:68: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:70: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:74: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:75: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:76: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:77: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:78: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:79: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:84: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:94: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:95: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:98: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:99: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:107: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:114: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:121: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:128: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:134: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:140: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:146: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:153: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:156: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:158: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:164: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:165: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:171: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:175: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+psql:/tmp/t27.sql:177: ERROR:  current transaction is aborted, commands ignored until end of transaction block
+ROLLBACK
