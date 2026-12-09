@@ -244,6 +244,14 @@ Temuan: F1 harapan persen spec pertama float → replikasi helper BigInt;
 F2 chip akun = nama COA ("Kas") — spec regex diperluas (tanpa karangan);
 F3 helper WIB/status di `apps/web/src/lib/keuangan-ui.ts` (deviasi path —
 hindari duplikasi `tanggalWib`).
+**F4 (9 Des — verify founder, incognito)**: "halaman masih beda dari Stitch" —
+valid: (1) kartu putih semua (desain punya kartu berwarna/hero teal),
+(2) indikator header toko (Buka/notif/avatar) tidak ada di laporan,
+(3) CTA "Catat Masuk" belum ada. Server terverifikasi menyajikan bundle
+terbaru → bukan cache. Penjelasan: (1)&(2) = **delta warna/shell belum
+dipoles → kandidat G8f kecil**; (3) = keputusan sebelumnya — **Catat Masuk
+= FITUR-BARU (backend T13/akun 4-4030) → dijadwalkan 0026**; pilihan urutan
+diajukan ke founder.
 
 ## 11. BACKLOG (temuan sesi ini yang di luar scope)
 

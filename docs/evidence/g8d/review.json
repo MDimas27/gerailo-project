@@ -21,7 +21,8 @@
   "temuan": [
     { "id": "F1", "jenis": "test", "blokir": false, "detail": "harapan persen spec pertama memakai float JS (52,8.2999…) → direplikasi helper BigInt; UI helper benar sejak awal" },
     { "id": "F2", "jenis": "test", "blokir": false, "detail": "chip akun = nama COA ('Kas'/'Bank / e-wallet') — spec regex diperluas; desain 'Kas Tunai' tidak ditiru (jangan karangan; COA = sumber)" },
-    { "id": "F3", "jenis": "path", "blokir": false, "detail": "helper WIB/status di apps/web/src/lib/keuangan-ui.ts (deviasi path plan — hindari duplikasi tanggalWib); tagihan-wa tetap shared" }
+    { "id": "F3", "jenis": "path", "blokir": false, "detail": "helper WIB/status di apps/web/src/lib/keuangan-ui.ts (deviasi path plan — hindari duplikasi tanggalWib); tagihan-wa tetap shared" },
+    { "id": "F4", "jenis": "device-feedback", "blokir": false, "detail": "founder (9 Des, INCOGNITO): halaman Keuangan masih beda dari Stitch — (1) kartu background putih semua (desain: beberapa kartu berwarna/hero teal), (2) indikator header toko (chip Buka/notif/avatar) tidak ada di halaman laporan, (3) CTA Catat Masuk belum ada. Verifikasi: server menyajikan bundle terbaru C8l7_BCJ + marker (bukan cache/deploy). Penjelasan jujur: (1)&(2) = delta warna/shell yang belum dipoles — kandidat G8f kecil (header toko di laporan + warna kartu); (3) = ACC sebelumnya: Catat Masuk = FITUR-BARU (butuh backend T13/akun 4-4030) → dijadwalkan 0026; tawarkan pilihan urutan ke founder" }
   ],
   "verdict": "MERGE",
   "verdict_tanggal": "9 Des 2026",
