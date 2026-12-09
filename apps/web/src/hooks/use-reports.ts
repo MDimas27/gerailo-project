@@ -232,6 +232,8 @@ export type RiwayatKasRow = {
   reversiDariId: string | null;
   /** 0025: catatan pengeluaran (journal_entries.keterangan). */
   keterangan: string | null;
+  /** 0026 (N2): kode akun lawan (counterpart) — membedakan kategori T13/T14. */
+  akunLawanKode: string | null;
 };
 
 export type KasRentang = { mulai: string; selesai: string };
@@ -245,6 +247,7 @@ export type KasRentangRingkas = {
 
 type RawRiwayatKas = {
   id: string;
+  entry_id: string;
   tanggal: string;
   debit: string | number | null;
   kredit: string | number | null;
@@ -331,7 +334,7 @@ export function useRiwayatKas(
       const { data, error } = await supabase
         .from("journal_lines")
         .select(
-          "id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,keterangan,orders(nomor))",
+          "id,entry_id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,keterangan,orders(nomor))",
         )
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])
@@ -344,25 +347,52 @@ export function useRiwayatKas(
         throw error;
       }
 
-      return ((data ?? []) as unknown as RawRiwayatKas[])
+      const semuanya = (data ?? []) as unknown as RawRiwayatKas[];
+      const terpilih = semuanya
         .filter((row) => {
           const kode = row.accounts?.kode ?? "";
           return kode === "1-1010" || kode === "1-1020";
         })
-        .slice(0, 5)
+        .slice(0, 5);
+
+      // 0026 (N2): akun lawan (counterpart) tiap entri — read-only; bila
+      // fetch kedua gagal, fallback tetap jalan (akunLawanKode null).
+      const entryIds = terpilih.map((row) => row.entry_id);
+      const lawanById = new Map<string, string>();
+      if (entryIds.length > 0) {
+        const lawanRes = await supabase
+          .from("journal_lines")
+          .select("entry_id,accounts(kode)")
+          .eq("business_id", businessId)
+          .in("entry_id", entryIds);
+        if (!lawanRes.error) {
+          for (const baris of (lawanRes.data ?? []) as unknown as {
+            entry_id: string;
+            accounts?: { kode: string } | null;
+          }[]) {
+            const kode = baris.accounts?.kode ?? "";
+            if (kode && kode !== "1-1010" && kode !== "1-1020") {
+              lawanById.set(baris.entry_id, kode);
+            }
+          }
+        }
+      }
+
+      return terpilih
         .map((row) => {
           const debit = parseRupiah(row.debit ?? "0");
           const kredit = parseRupiah(row.kredit ?? "0");
           return {
             id: row.id,
             tanggal: row.tanggal,
-            arah: debit > kredit ? "masuk" : "keluar",
+            arah: debit > kredit ? ("masuk" as const) : ("keluar" as const),
             jumlah: debit > kredit ? debit : kredit,
             akunNama: row.accounts?.nama ?? "",
             kejadian: row.journal_entries?.kejadian ?? "",
             orderNomor: row.journal_entries?.orders?.nomor ?? null,
             reversiDariId: row.journal_entries?.reversi_dari_id ?? null,
             keterangan: row.journal_entries?.keterangan ?? null,
+            akunLawanKode: lawanById.get(row.entry_id) ?? null,
           };
         });
     },
