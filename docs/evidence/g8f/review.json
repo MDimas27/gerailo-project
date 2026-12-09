@@ -1,0 +1,33 @@
+{
+  "stamp": "083100",
+  "shotDir": "docs/evidence/g8f/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 9 Des",
+  "bundle": "index-D3nyhPek.js (produksi @ 473f67a; staging index-CVnheaT6.js)",
+  "ciRun": "48323222585 (produksi) · 48319991451 (staging kanonik) + 48313642748 (rerun lint T1)",
+  "versionId": "cff9f179-2415-4cc2-a75f-a1b76ec81e7b",
+  "rollback": "2f685d0 Worker f8bf3e1b-… (0028)",
+  "ruang_lingkup": "diff sesi G8f-1: bc0be3b (T0) .. 473f67a (T4) — murni CSS/UI (index.css + reports-daily.tsx + smoke spec); NOL DB/logika",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "T0 (STEP 0 + plan), T1 (token global + lint fix), T2 (smoke RED SEBELUM T3), T3 (sweep hero/CTA), T3b (Dampak), T4 (evidence + m8-p1 fix kontrak) — tag T5" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "git diff --name-only sesi: index.css + reports-daily.tsx + tests (g8-smoke/m8-p1) + docs/evidence + scripts — NOL money.ts/parser/worker/vite.config/auth/main/routing/DB/RPC/jurnal; LaporanShell & komponen shared lintas-halaman tidak disentuh (GATE PLAN N-baru); pgTAP 821 & Vitest 463 tetap (bukti log CI)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48319991451 (staging) + 48323222585 (produksi): pgTAP Files=28 Tests=821 tetap + Vitest 463 tetap (nol logika)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; token bukan logika — uang BIGINT tidak terpengaruh (angka dari money.ts render identik)" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "nol perubahan DB; halaman buyer/katalog/jurnal tidak diubah; bukti privat tetap seller-only (CEK26 hijau)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "grep diff nol secret; smoke-results tanpa href WA/nomor telepon (PII bersih kedua domain); check:mojibake hijau (CSS aman)" },
+    { "nama": "CEK7 scope ACC", "lulus": true, "detail": "Q1: G8f-1 = token + Keuangan (G8f-2 pasca-checkpoint); Q3: computed-style eksak RED->HIJAU (C27 rgb(15,118,110)/rgb(163,250,239)/30px-700; C28 rgb(237,244,255)/13px-600-rgb(18,28,38); C29 rgb(0,92,85)/rgb(62,73,71)/rgb(15,118,110); bg dampak oklab dinyatakan); N-baru-1: LaporanShell tak disentuh; N-baru-2: peta nilai = semua halaman membaik seketika (dinyatakan §8 + verify)" },
+    { "nama": "CEK8 RED + urutan", "lulus": true, "detail": "RED computed-style 31 PASS + 3 FAIL vs bundle pra-sweep index-Eqk6BXpG.js SEBELUM T3 di-push (CEK0 + log; #115-1) — nilai lama eksak tercatat" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag g8f-production-v1 -> 473f67a (SHA ter-deploy) SEBELUM docs T6; provenance CI 48323222585, bundle D3nyhPek, Worker cff9f179-…, rollback 2f685d0" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol; check:mojibake hijau; temuan edit: computed property camelCase tidak valid (getComputedStyle = kebab-case) -> konversi di helper gaya; selector ikon absen saat state kosong -> guard count; goto kembali reports/daily setelah CEK26 (halaman publik)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "ci", "blokir": false, "detail": "CI T1 merah (lint): variabel sisa hashWarna/setWarna di skrip ekstrak -> dihapus, rerun hijau (48313642748)" },
+    { "id": "F2", "jenis": "smoke", "blokir": false, "detail": "C27 hang: setelah CEK26 halaman aktif = halaman publik -> goto reports/daily kembali; C28 hang: selector ikon absen saat state kosong -> guard count (ikon = state terisi; dinyatakan)" },
+    { "id": "F3", "jenis": "smoke", "blokir": false, "detail": "getPropertyValue camelCase = string kosong -> konversi kebab-case di helper gaya (camelCase->kebab otomatis)" },
+    { "id": "F4", "jenis": "smoke", "blokir": false, "detail": "bg-secondary-container/50 computed = oklab(...) (Tailwind v4 alpha modifier) -> assert startsWith oklab + nilai anggota eksak dinyatakan" },
+    { "id": "F5", "jenis": "smoke", "blokir": false, "detail": "m8-p1 CEK6 record_payment pada DRAFT = test basi kontrak (guard DRAFT 0025; bukan regresi CSS) -> confirm_order dulu (pola #105, m8-smoke:240) — dinyatakan deviasi smoke" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "9 Des 2026",
+  "soak": "merge produksi 9 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

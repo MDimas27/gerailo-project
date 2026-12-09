@@ -1,0 +1,49 @@
+{
+  "stamp": "083000",
+  "shotDir": "docs/evidence/g8f/",
+  "device": "desktop (SMOKE_DESKTOP=1) + capture — staging & produksi 9 Des",
+  "bundle": "index-D3nyhPek.js (produksi @ 473f67a; staging index-CVnheaT6.js @ 0f7a077)",
+  "ciRun": "48323222585 (produksi) · 48319991451 (staging kanonik T3) + rerun lint 48313642748 (T1)",
+  "versionId": "cff9f179-2415-4cc2-a75f-a1b76ec81e7b",
+  "rollback": "2f685d0 Worker f8bf3e1b-96d5-4935-8d4f-b773142f901b (0028)",
+  "ruang_lingkup": "diff sesi G8f-1: bc0be3b (T0) .. 473f67a (T4) — 7 commit label g8f: T<n>; NOL DB (pgTAP 821 tetap, Vitest 463 tetap); index.css + reports-daily.tsx + smoke spec",
+  "results": [
+    {
+      "nama": "T0 STEP 0 (paritas + ekstraksi)",
+      "lulus": true,
+      "detail": "paritas 3 layar IDENTIK (c4ff77e1/222aae5f/f6f855fa; teks 480866a1/2faa69f1/105f937f) + Design System diekstrak dari tailwind-config inline code.html (designTheme MCP tidak terekspor #104): 53 token warna konsisten 3/3 file + radius + spacing + skala tipografi Inter -> design-tokens.json + delta vs index.css (1 beda nilai; 49 Stitch-saja; 7 app-saja; 3 identik)"
+    },
+    {
+      "nama": "T1 token global",
+      "lulus": true,
+      "detail": "@theme index.css: 53 warna Stitch nilai eksak (on-primary #ffffff; primary-container #0f766e = nilai lama tetap hidup; surface-container family 6 lapis; outline/inverse/fixed/error-container/on-*) + token lama DIPETAKAN (ink #17212b->#121c26 = on-surface; muted/success/warning/danger/info nilai status-* sama; primary->#005c55 N2 perbaikan kontras global; primary-soft legacy G8f-2) + radius/spacing Stitch + skala tipografi v4 --text-* (label-md 13px/18px/500; headline-lg 30px/38px/700/-0.02em; currency-display 24px/32px/700) — v4.3.5 mendukung sub-key; CI lint fix (hashWarna sisa) rerun hijau"
+    },
+    {
+      "nama": "T2 smoke RED computed-style (anti-overtake #115-1)",
+      "lulus": true,
+      "detail": "CEK27-29 ditulis & dijalankan SEBELUM T3 di-push vs bundle pra-sweep index-Eqk6BXpG.js (token T1 live; CEK0): 31 PASS + 3 FAIL eksak (hero bg rgb(0,92,85)=primary bukan primary-container rgb(15,118,110); label putih bukan on-primary-container rgb(163,250,239); angka 24px bukan headline-lg 30px; kamera rgb(247,248,250) bukan surface-container-low rgb(237,244,255); label seksi muted rgb(102,112,133) bukan on-surface rgb(18,28,38); CTA primary bukan primary-container)"
+    },
+    {
+      "nama": "T3 sweep Keuangan",
+      "lulus": true,
+      "detail": "reports-daily.tsx SAJA: hero desain eksak (bg-primary-container p-space-lg shadow-md rounded-xl; label font-label-md text-label-md text-on-primary-container; angka font-currency-display text-headline-lg 30px/38px/700 tracking-tight; pill bg-on-primary/10 backdrop-blur-sm font-label-sm + dot bg-secondary-fixed/bg-tertiary-fixed per akun; caption on-primary-container body-sm) + CTA halaman (font-label-lg text-on-primary hover:bg-primary-container) + CTA modal 2x (bg-primary-container hover:bg-primary min-h-[50px] rounded-xl shadow) + Dampak (label text-primary; teks text-on-surface-variant) + peta mekanis N3 (text-ink->text-on-surface; text-muted->text-text-secondary; text-danger/success/warning->status-*; bg-background->bg-surface-container-low + hover:bg-surface-container; label seksi font-label-md text-label-md text-on-surface font-semibold TANPA uppercase 15x); grep pemakaian file: 61 muted + 44 ink + 25 bg-background + 22 primary + 21 danger + ...; LaporanShell/komponen shared TIDAK disentuh (GATE PLAN)"
+    },
+    {
+      "nama": "T4 smoke + regresi",
+      "lulus": true,
+      "detail": "staging g8 34/34 PASS (C27 bg rgb(15,118,110) label rgb(163,250,239) angka 30px/700; C28 kamera rgb(237,244,255) label-md 13px/600/rgb(18,28,38); C29 label rgb(0,92,85) teks rgb(62,73,71) CTA rgb(15,118,110); bg dampak oklab 50% dinyatakan — Tailwind v4 alpha modifier) + regresi beranda/m8-t10/katalog-22 3/3 38,6 dtk + M8 suite 3/3 42,5 dtk (kuitansi+buyer tidak rusak); temuan: m8-p1 CEK6 record_payment DRAFT = test basi kontrak guard DRAFT 0025 -> confirm_order dulu (pola #105) — dinyatakan deviasi smoke, bukan regresi CSS"
+    },
+    {
+      "nama": "T5 produksi",
+      "lulus": true,
+      "detail": "CI 48323222585 + approval founder; nol migrasi; bundle index-D3nyhPek.js; Worker cff9f179-2415-4cc2-a75f-a1b76ec81e7b; tag g8f-production-v1 -> 473f67a SEBELUM docs; smoke produksi 5/5 suite (g8 34/34 + beranda + m8-t10 + katalog + m8-p1) 2,0 mnt; health OK; PII bersih"
+    },
+    {
+      "nama": "Kejujuran sisa delta (N1 + N2 + N3)",
+      "lulus": true,
+      "detail": "N1: ikon Material Symbols (desain) vs Lucide (app) = sisa delta — backlog G8g; N2: SEMUA halaman mendapat nilai token baru seketika (ink #121c26; primary #005c55) — halaman lain tampak sedikit lebih pekat tanpa di-sweep, bukan klaim 'semua sudah Stitch'; N3: pemetaan class = bagian sweep (file ini saja); 7 token lama dihapus hanya di task penutup G8f-2"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=28, Tests=821 (tetap)", "vitest": "463 (tetap)" },
+  "tanpa_pii": true
+}

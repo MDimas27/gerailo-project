@@ -1,0 +1,50 @@
+{
+  "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-D3nyhPek.js",
+  "tanggal": "2026-12-09T14:33:37.458Z",
+  "order_uji": {
+    "order_id": "a758dadb-0c0f-4aeb-bdf9-a52a9552e551",
+    "nomor": "ORD-20261209-025",
+    "status": "BATAL"
+  },
+  "catatan": "Laporan pembayaran = jalur tulis publik satu-satunya; test negatif 2x (lapor & resolve) membuktikan TIDAK menulis payments/jurnal/orders.status; uang HANYA record_payment (pola M4).",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "https://gerailo-production.mdimas-jobs.workers.dev live, bundle index-D3nyhPek.js"
+    },
+    {
+      "cek": "CEK0c",
+      "hasil": "order ORD-20261209-025 dibuat (DRAFT)"
+    },
+    {
+      "cek": "CEK2",
+      "hasil": "lapor via UI → kartu Menunggu konfirmasi + langkah 3 timeline"
+    },
+    {
+      "cek": "CEK3",
+      "hasil": "NEGATIF: payments 0, jurnal 0, status tetap DRAFT"
+    },
+    {
+      "cek": "CEK4",
+      "hasil": "seller tandai terkonfirmasi → kartu hilang"
+    },
+    {
+      "cek": "CEK5",
+      "hasil": "NEGATIF: resolve tidak menulis payments"
+    },
+    {
+      "cek": "CEK6",
+      "hasil": "uang dicatat via record_payment (1 payments)"
+    },
+    {
+      "cek": "CEK7",
+      "hasil": "buyer: chip terkonfirmasi, menunggu hilang"
+    },
+    {
+      "cek": "CEK8",
+      "hasil": "order uji di-cancel (BATAL) — staging bersih"
+    }
+  ]
+}
