@@ -56,14 +56,28 @@ export type BarisRiwayatKas = {
   reversiDariId?: string | null;
   /** 0025: catatan pengeluaran dari `journal_entries.keterangan`. */
   keterangan?: string | null;
+  /**
+   * 0026 (N2): kode akun LAWAN (counterpart, read-only) — membedakan
+   * kategori T14/T13 dari data jurnal: 3-3010 → Tambah Modal, 4-4010 →
+   * Penjualan tunai, 4-4030 → Pendapatan lain. Tanpa counterpart →
+   * fallback terakhir "Pemasukan" (dinyatakan, bukan karangan).
+   */
+  akunLawanKode?: string | null;
+};
+
+/** Peta fallback label dari akun lawan T13/T14 (nama akun = data nyata). */
+const LABEL_AKUN_LAWAN_MASUK: Record<string, string> = {
+  "3-3010": "Tambah Modal",
+  "4-4010": "Penjualan tunai",
+  "4-4030": "Pendapatan lain",
 };
 
 /**
- * Label riwayat kas — HANYA dari data nyata (N1 G8b + N2 0025):
- * **prioritas: reversi → Pesanan (nomor) → keterangan → fallback**
- * ("Pengeluaran" untuk T9 / "Jurnal kas" untuk lainnya). Reversi tetap
- * prioritas tertinggi walau entri asli punya keterangan (keterangan asli
- * terbawa di data entri reversi). Tanpa teks karangan.
+ * Label riwayat kas — HANYA dari data nyata (N1 G8b + N2 0025 + N2 0026):
+ * **prioritas: reversi → Pesanan (nomor) → keterangan → fallback akun lawan
+ * (T13/T14) → fallback generik → "Jurnal kas"**. Reversi tetap prioritas
+ * tertinggi walau entri asli punya keterangan (keterangan asli terbawa di
+ * data entri reversi). Tanpa teks karangan.
  */
 export function labelRiwayatKas(baris: BarisRiwayatKas): string {
   if (baris.reversiDariId) {
@@ -75,6 +89,15 @@ export function labelRiwayatKas(baris: BarisRiwayatKas): string {
   const keterangan = baris.keterangan?.trim();
   if (keterangan && keterangan.length > 0) {
     return keterangan;
+  }
+  if (baris.kejadian === "T13" || baris.kejadian === "T14") {
+    const dariLawan = baris.akunLawanKode
+      ? LABEL_AKUN_LAWAN_MASUK[baris.akunLawanKode]
+      : undefined;
+    if (dariLawan) {
+      return dariLawan;
+    }
+    return "Pemasukan";
   }
   if (baris.kejadian === "T9") {
     return "Pengeluaran";
