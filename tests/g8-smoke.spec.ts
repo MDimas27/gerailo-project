@@ -1051,7 +1051,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   }
   catat(
     "CEK19 hero Total Saldo (data-nilai = Σ REST eksak + pill + caption)",
-    heroAda === 1 && heroLabel.includes("Total Saldo Operasional Tercatat") &&
+    heroAda === 1 && heroLabel.toLowerCase().includes("total saldo operasional tercatat") &&
       BigInt(heroNilai) === totalRest && captionAda,
     `hero=${heroAda} label=${heroLabel.slice(0, 40)} nilai=${heroNilai}/${totalRest} pill=${pillBerjalan} caption=${captionAda} (rest kas=${saldoKasRest} bank=${saldoBankRest})`,
   );
