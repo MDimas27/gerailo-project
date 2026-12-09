@@ -1,0 +1,180 @@
+{
+  "stamp": "1400216",
+  "shotDir": "docs/evidence/g8f/red-run/",
+  "bundle": "index-Eqk6BXpG.js",
+  "env": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-Eqk6BXpG.js"
+    },
+    {
+      "nama": "CEK0b judul ala desain",
+      "lulus": true,
+      "detail": "Laporan & Keuangan"
+    },
+    {
+      "nama": "CEK1 modal + Ubah Kategori + catatan + absensi",
+      "lulus": true,
+      "detail": "ringkas=1 penuh=7 kembali=1 tanggal=true catatan=true counter=1 simpan=true bocor=0"
+    },
+    {
+      "nama": "CEK2 catat via modal → jurnal T9 + keterangan",
+      "lulus": true,
+      "detail": "entry=c0eed683 baris=2 debit=25000 kredit=25000 beban=6-6010 kas=1-1010 keterangan=Beli cabai rawit 5kg"
+    },
+    {
+      "nama": "CEK3 negatif RPC",
+      "lulus": true,
+      "detail": "nol=JUMLAH_TIDAK_VALID asing=BEBAN_TIDAK_VALID"
+    },
+    {
+      "nama": "CEK4 reversi + double",
+      "lulus": true,
+      "detail": "reversi=200 rev2=400 SUDAH_DIREVERSI"
+    },
+    {
+      "nama": "CEK5 tanggal lampau C3",
+      "lulus": true,
+      "detail": "2026-12-06 tersimpan 2026-12-06"
+    },
+    {
+      "nama": "CEK6 viewport HP",
+      "lulus": true,
+      "detail": "modal terbuka=true"
+    },
+    {
+      "nama": "CEK7 chips = journal_lines WIB eksak",
+      "lulus": true,
+      "detail": "bulan=9293000/1620000 (rest 9293000/1620000, count 183/80) hari=7980000/925000 7hari=9293000 tgl2026-12-06=125000/125000"
+    },
+    {
+      "nama": "CEK7b P&L = v_pnl_bulan + persen",
+      "lulus": true,
+      "detail": "ui={\"pendapatan\":6385000,\"hpp\":971708,\"beban\":465000,\"laba_kotor\":5413292,\"laba_bersih\":4948292} rest pendapatan=6385000 hpp=971708 beban=465000 laba_kotor=5413292 sak=2 mematuhi=0 persen=Laba Kotor 84,7% harapan=84,7%"
+    },
+    {
+      "nama": "CEK7c riwayat dalam rentang + N1 + C6 kaya",
+      "lulus": true,
+      "detail": "items=5 labelJujur=true,true,true,true,true filter=3 waktu=true,true,true,true,true chipAkun=true,true,true,true,true"
+    },
+    {
+      "nama": "CEK7d label mentah riwayat (debug, selalu lulus)",
+      "lulus": true,
+      "detail": "Reversi pengeluaran | Beli cabai rawit 5kg | Penjualan tunai | Pengeluaran | Pesanan ORD-20261209-096"
+    },
+    {
+      "nama": "CEK8 piutang & UMP (N1/N2 + C2/C7 G8d)",
+      "lulus": true,
+      "detail": "piutang=580000/580000 ump=293000/293000 ctaPiutang=1 ctaUmp=0 jatuhTempo=1 chipTidakUbah=580000 badge=Dikirim wa=true waUmp=0 arah=2 (href di-mask — PII)"
+    },
+    {
+      "nama": "CEK9 Catat Lunas → T4 + piutang 0 (0013: non-COD tetap DIKIRIM)",
+      "lulus": true,
+      "detail": "t4=87b7e799 bars=2 debit=50000 kredit=50000 piutangLine=50000 piutangAkhir=0 totalBayar=50000 status=DIKIRIM"
+    },
+    {
+      "nama": "CEK10 guard negatif",
+      "lulus": true,
+      "detail": "overpay=PEMBAYARAN_MELEBIHI_TOTAL kanal=KANAL_PEMBAYARAN_TIDAK_VALID draftProbe=DITOLAK (guard 0025)"
+    },
+    {
+      "nama": "CEK11 navigasi N1 + collapsible + footer (C8)",
+      "lulus": true,
+      "detail": "cashflow=/reports/cashflow pnl=/reports/pnl receivables=/reports/receivables tabLama=0 tabelSebelum=0 tabelSesudah=1 footer=1 judulLama=0"
+    },
+    {
+      "nama": "CEK12 modal masuk ala desain + absensi (N3)",
+      "lulus": true,
+      "detail": "ringkas=1 penuh=4 catatan=true counter=1 sumber=2 simpan=true batal=true bocor=0"
+    },
+    {
+      "nama": "CEK13 Penjualan Tunai -> T14 debit Kas kredit 4-4010",
+      "lulus": true,
+      "detail": "entry=bb4e94e8 baris=2 jumlah=65000 kas=1-1010 pendapatan=4-4010 keterangan=Penjualan gerai SMOKE 0026"
+    },
+    {
+      "nama": "CEK14 Lain-lain -> T14 kredit 4-4030",
+      "lulus": true,
+      "detail": "baris=2 kas=1-1020 pendapatan=4-4030"
+    },
+    {
+      "nama": "CEK15 Tambah Modal -> T13 3-3010; T13 tidak masuk pendapatan (P&L)",
+      "lulus": true,
+      "detail": "baris=2 ekuitas=3-3010 pnl=6485000->6620000 (harapan 6620000)"
+    },
+    {
+      "nama": "CEK16 pemilih pesanan -> record_payment PELUNASAN (DRAFT absen; COD tidak ditawarkan)",
+      "lulus": true,
+      "detail": "daftar=11 over=1 draft=0 cod=0 t4=1 bayar=50000 piutang=0 status=DIKIRIM (nama/telepon di-mask — PII)"
+    },
+    {
+      "nama": "CEK17 guard negatif catat_pemasukan",
+      "lulus": true,
+      "detail": "nol=JUMLAH_TIDAK_VALID kategori=KATEGORI_TIDAK_VALID sumber=SUMBER_TIDAK_VALID ket=KETERANGAN_TIDAK_VALID"
+    },
+    {
+      "nama": "CEK18 label riwayat N2 (akun lawan/keterangan/pesanan)",
+      "lulus": true,
+      "detail": "t13=true ket=true pesanan=true items=5"
+    },
+    {
+      "nama": "CEK19 hero Total Saldo (data-nilai = Σ REST eksak + pill + caption)",
+      "lulus": true,
+      "detail": "hero=1 label=TOTAL SALDO OPERASIONAL TERCATAT nilai=8018000/8018000 pill=n=2 ok=11 caption=true (rest kas=6713000 bank=1305000)"
+    },
+    {
+      "nama": "CEK20 toggle mata (semua angka saldo; default TERLIHAT; tidak persisten)",
+      "lulus": true,
+      "detail": "mata=1 tersembunyi=true kembali=true"
+    },
+    {
+      "nama": "CEK21 Saldo: Rp… di kartu sumber kedua modal (eksak vs REST)",
+      "lulus": true,
+      "detail": "keluar=1 masuk=1 teks=Saldo: Rp6.713.000/Saldo: Rp6.713.000 harapan=Saldo: Rp6.713.000"
+    },
+    {
+      "nama": "CEK22 Dampak Saldo Otomatis (N2: hanya nominal > 0; angka = saldo ± nominal)",
+      "lulus": true,
+      "detail": "keluar=1 teks=Dampak Saldo Otomatis Pengeluaran ini akan langsung memotong harapan=menjadi Rp6.688.000 kosong=0 masuk=1 teks=Dampak Saldo Otomatis Pemasukan ini akan langsung menambah K harapan=menjadi Rp6.778.000"
+    },
+    {
+      "nama": "CEK23 seksi keluar + simpan + upload + chip + path N1",
+      "lulus": true,
+      "detail": "seksi=true label=true input=1 path=8d8b1f06-5415-42c6-9e8c-a8bf7527072e.jpg (N1 uuid, nama asli tidak tersimpan)"
+    },
+    {
+      "nama": "CEK24 lightbox signed URL + N2 hapus/ganti",
+      "lulus": true,
+      "detail": "sign=true gambar=200/image/jpeg chipHilang=0 lamaObjek=400 ganti1=201 dobel=409/23505 baruObjek=400"
+    },
+    {
+      "nama": "CEK25 seksi masuk + preview-card (ACC Q1) + simpan + chip",
+      "lulus": true,
+      "detail": "seksi=true label=true input=1 preview=1 chip=1"
+    },
+    {
+      "nama": "CEK26 negatif ukuran/tipe + anon + absensi halaman publik",
+      "lulus": true,
+      "detail": "besar=Maksimal 1 MB tipe=Format harus JPG, PNG, atau WEBP bukti 8->8 (tidak bertambah) anon=401 bocor=0"
+    },
+    {
+      "nama": "CEK27 hero on-primary (bg primary-container #0f766e; label on-primary-container; angka headline-lg 30px/700)",
+      "lulus": false,
+      "detail": "bg=rgb(0, 92, 85) label=rgb(255, 255, 255) angka=24px/700"
+    },
+    {
+      "nama": "CEK28 surface-container (tombol kamera low #edf4ff; label-sm 11px/600 on-surface)",
+      "lulus": false,
+      "detail": "kamera=rgb(247, 248, 250) ikon=RED: state kosong (lingkaran ikon hanya saat terisi) label=11px/600/rgb(102, 112, 133)"
+    },
+    {
+      "nama": "CEK29 dampak (teks on-surface-variant; label primary #005c55; CTA primary-container)",
+      "lulus": false,
+      "detail": "dampak=RED: isi nominal dulu label=RED: elemen tidak ada teks=RED: elemen tidak ada cta=rgb(0, 92, 85)/rgb(255, 255, 255)"
+    }
+  ],
+  "catatan": "jurnal uji TIDAK dihapus (immutable; reversi membalik) — pola #99; 0025: guard DRAFT aktif; G8d: badge/status via mapping kanonik; PII di-mask (tanpa href/nomor telepon)",
+  "tanpa_pii": true
+}

@@ -11,7 +11,7 @@
 // mark_ready → ship_order(T2) → CTA → T4 + piutang 0 + sisa 0 + status SELESAI
 // menurut kode 0011:406 — K1) · CEK10 guard negatif (overpay, kanal TRANSFER,
 // probe DRAFT = hazard tercatat). Fixture: bisnis TEST; jurnal uji PERMANEN (#99).
-import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
+import { chromium, expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
@@ -31,6 +31,15 @@ const TZ_MS = 7 * 60 * 60 * 1000;
 
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
+}
+
+/** G8f-1 — computed-style Design System (nilai eksak design-tokens.json). */
+async function gaya(sel: Locator, prop: string): Promise<string> {
+  const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+  return sel.evaluate(
+    (el, p) => getComputedStyle(el as Element).getPropertyValue(p).trim(),
+    kebab,
+  );
 }
 
 function hariIniWib(): string {
@@ -1407,6 +1416,95 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       buktiSebelumNegatif.data.length === buktiSetelahNegatif.data.length && buktiAnon >= 400 && cekPublik.length === 0,
     `besar=${galatBesar.slice(0, 16)} tipe=${galatTipe.slice(0, 34)} bukti ${buktiSebelumNegatif.data.length}->${buktiSetelahNegatif.data.length} (tidak bertambah) anon=${buktiAnon} bocor=${cekPublik.length === 0 ? "0" : cekPublik.join(",")}`,
   );
+
+  // ===== G8f-1 — computed-style Design System (ACC GATE PREP Q3; N2/N3) =====
+  // Kembali ke halaman Keuangan (CEK26 terakhir membuka halaman publik).
+  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await expect(page.locator("[data-hero-saldo]")).toBeVisible({ timeout: 20_000 });
+
+  // CEK27 — hero: bg primary-container + label on-primary-container + angka
+  // headline-lg (30px/700) — persis desain keuangan_sederhana.
+  if (heroAda > 0) {
+    const heroBg = await gaya(heroSel, "backgroundColor");
+    const labelWarna = await gaya(heroSel.locator("[data-label-hero]"), "color");
+    const angkaSel = heroSel.locator("[data-nilai]").first();
+    const angkaSize = await gaya(angkaSel, "fontSize");
+    const angkaWeight = await gaya(angkaSel, "fontWeight");
+    catat(
+      "CEK27 hero on-primary (bg primary-container #0f766e; label on-primary-container; angka headline-lg 30px/700)",
+      heroBg === "rgb(15, 118, 110)" && labelWarna === "rgb(163, 250, 239)" &&
+        angkaSize === "30px" && angkaWeight === "700",
+      `bg=${heroBg} label=${labelWarna} angka=${angkaSize}/${angkaWeight}`,
+    );
+  } else {
+    catat(
+      "CEK27 hero on-primary (bg primary-container; label on-primary-container; angka headline-lg)",
+      false,
+      "RED: hero tidak ada",
+    );
+  }
+
+  // CEK28 — modal keluar: tombol kamera surface-container-low + lingkaran
+  // ikon secondary-container + label seksi label-sm (11px/600) on-surface.
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
+  const dialogGaya = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(dialogGaya).toBeVisible({ timeout: 15_000 });
+  const tombolKamera = dialogGaya.locator("[data-bukti-tombol-keluar]").first();
+  const kameraAda = (await tombolKamera.count()) > 0;
+  let kameraBg = "RED: elemen tidak ada";
+  let ikonBg = "RED: state kosong (lingkaran ikon hanya saat terisi)";
+  let labelSize = "RED: elemen tidak ada";
+  let labelWeight = "RED: elemen tidak ada";
+  let labelWarnaSeksi = "RED: elemen tidak ada";
+  if (kameraAda) {
+    kameraBg = await gaya(tombolKamera, "backgroundColor");
+    const seksiLabel = dialogGaya.locator("[data-bukti-keluar] p").first();
+    labelSize = await gaya(seksiLabel, "fontSize");
+    labelWeight = await gaya(seksiLabel, "fontWeight");
+    labelWarnaSeksi = await gaya(seksiLabel, "color");
+    // Lingkaran ikon hanya ada saat state terisi (desain menggambar state
+    // terisi) — bila kosong, beri nilai netral (bukan bagian assert).
+    const ikonSel = dialogGaya.locator("[data-bukti-keluar] .rounded-full.bg-secondary-container").first();
+    if ((await ikonSel.count()) > 0) {
+      ikonBg = await gaya(ikonSel, "backgroundColor");
+    }
+  }
+  catat(
+    "CEK28 surface-container (tombol kamera low #edf4ff; label-sm 11px/600 on-surface)",
+    kameraBg === "rgb(237, 244, 255)" &&
+      labelSize === "11px" && labelWeight === "600" &&
+      labelWarnaSeksi === "rgb(18, 28, 38)",
+    `kamera=${kameraBg} ikon=${ikonBg} label=${labelSize}/${labelWeight}/${labelWarnaSeksi}`,
+  );
+
+  // CEK29 — Dampak on-surface-variant + label primary + CTA primary-container.
+  await dialogGaya.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
+  const dampakSel = dialogGaya.locator("[data-dampak]").first();
+  const dampakAda = (await dampakSel.count()) > 0;
+  let dampakBg = "RED: isi nominal dulu";
+  let dampakLabelWarna = "RED: elemen tidak ada";
+  let dampakTeksWarna = "RED: elemen tidak ada";
+  let ctaBg = "RED: elemen tidak ada";
+  let ctaWarna = "RED: elemen tidak ada";
+  if (dampakAda) {
+    dampakBg = await gaya(dampakSel, "backgroundColor");
+    dampakLabelWarna = await gaya(dampakSel.locator("span").first(), "color");
+    dampakTeksWarna = await gaya(dampakSel.locator("p").first(), "color");
+  }
+  await dialogGaya.getByLabel("Nominal Pengeluaran").fill("", { timeout: 15_000 });
+  const ctaSel = dialogGaya.getByRole("button", { name: "Simpan Pengeluaran" });
+  if ((await ctaSel.count()) > 0) {
+    ctaBg = await gaya(ctaSel, "backgroundColor");
+    ctaWarna = await gaya(ctaSel, "color");
+  }
+  catat(
+    "CEK29 dampak (teks on-surface-variant; label primary #005c55; CTA primary-container)",
+    dampakBg === "rgba(189, 236, 226, 0.5)" && dampakLabelWarna === "rgb(0, 92, 85)" &&
+      dampakTeksWarna === "rgb(62, 73, 71)" && ctaBg === "rgb(15, 118, 110)" &&
+      ctaWarna === "rgb(255, 255, 255)",
+    `dampak=${dampakBg} label=${dampakLabelWarna} teks=${dampakTeksWarna} cta=${ctaBg}/${ctaWarna}`,
+  );
+  await dialogGaya.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
 
   writeFileSync(
     `${EVIDENCE}/smoke-results.json`,

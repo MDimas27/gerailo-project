@@ -1,0 +1,30 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:199:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:199:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori ΓöÇ
+
+    Error: [{"nama":"CEK27 hero on-primary (bg primary-container #0f766e; label on-primary-container; angka headline-lg 30px/700)","lulus":false,"detail":"bg=rgb(0, 92, 85) label=rgb(255, 255, 255) angka=24px/700"},{"nama":"CEK28 surface-container (tombol kamera low #edf4ff; label-sm 11px/600 on-surface)","lulus":false,"detail":"kamera=rgb(247, 248, 250) ikon=RED: state kosong (lingkaran ikon hanya saat terisi) label=11px/600/rgb(102, 112, 133)"},{"nama":"CEK29 dampak (teks on-surface-variant; label primary #005c55; CTA primary-container)","lulus":false,"detail":"dampak=RED: isi nominal dulu label=RED: elemen tidak ada teks=RED: elemen tidak ada cta=rgb(0, 92, 85)/rgb(255, 255, 255)"}]
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 3
+    Received array:  [{"detail": "bg=rgb(0, 92, 85) label=rgb(255, 255, 255) angka=24px/700", "lulus": false, "nama": "CEK27 hero on-primary (bg primary-container #0f766e; label on-primary-container; angka headline-lg 30px/700)"}, {"detail": "kamera=rgb(247, 248, 250) ikon=RED: state kosong (lingkaran ikon hanya saat terisi) label=11px/600/rgb(102, 112, 133)", "lulus": false, "nama": "CEK28 surface-container (tombol kamera low #edf4ff; label-sm 11px/600 on-surface)"}, {"detail": "dampak=RED: isi nominal dulu label=RED: elemen tidak ada teks=RED: elemen tidak ada cta=rgb(0, 92, 85)/rgb(255, 255, 255)", "lulus": false, "nama": "CEK29 dampak (teks on-surface-variant; label primary #005c55; CTA primary-container)"}]
+
+      1524 |
+      1525 |   const gagal = hasil.filter((row) => !row.lulus);
+    > 1526 |   expect(gagal, JSON.stringify(gagal)).toHaveLength(0);
+           |                                        ^
+      1527 | });
+      1528 |
+      1529 | test.afterAll(async () => {
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:1526:40
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:199:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori ΓöÇΓöÇ
