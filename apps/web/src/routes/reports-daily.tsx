@@ -653,6 +653,7 @@ export function ReportsDailyPage() {
                         orderNomor: row.orderNomor,
                         reversiDariId: row.reversiDariId,
                         keterangan: row.keterangan,
+                        akunLawanKode: row.akunLawanKode,
                       })}
                     </p>
                     <p className="mt-0.5 flex flex-wrap items-center gap-1 text-[11px] text-muted">

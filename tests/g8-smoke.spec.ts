@@ -487,6 +487,18 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       waktuValid.every(Boolean) && chipAkunValid.every(Boolean),
     `items=${jumlahRiwayat} labelJujur=${labelJujur.join(",")} filter=${filterRiwayat} waktu=${waktuValid.join(",")} chipAkun=${chipAkunValid.join(",")}`,
   );
+  // Label mentah untuk debug/detail (bukan asert) — lihat CEK18 untuk N2.
+  const labelMentah: string[] = [];
+  for (let i = 0; i < jumlahRiwayat; i += 1) {
+    labelMentah.push(
+      (await itemRiwayat.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })).trim(),
+    );
+  }
+  catat(
+    "CEK7d label mentah riwayat (debug, selalu lulus)",
+    true,
+    labelMentah.map((l) => l.slice(0, 40)).join(" | "),
+  );
 
   // ==== FIXTURE order untuk Piutang/Catat Lunas (bisnis TEST; jurnal permanen #99) ====
   const stamp = new Date().toISOString().slice(11, 16).replace(":", "") + String(Date.now() % 1000);
