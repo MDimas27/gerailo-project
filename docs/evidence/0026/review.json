@@ -1,0 +1,32 @@
+{
+  "stamp": "033500",
+  "shotDir": "docs/evidence/0026/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 9 Des",
+  "bundle": "index-BydyC3q1.js (produksi @ 6b7d137; staging index-CfPJIPje.js @ e8e2491)",
+  "ciRun": "48212078295 (produksi) · 48211139466 (staging kanonik)",
+  "versionId": "daaca750-9ae5-4293-8f71-fe0283e91c10",
+  "ruang_lingkup": "diff sesi 0026: 31dbe2d (T0) .. 6b7d137 (T5 evidence) — 10 commit label 0026: T<n>; cycle BER-DB (migrasi 0026 additive)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "10 commit: T0 (ekspor+paritas+render+plan), T1 (migrasi+types+docs+SSoT v2.4 #98), T2 (pgTAP RED→HIJAU), T3 (Vitest RED→HIJAU), T4 (UI), T5 (spec RED+fix lint+fix N2+evidence) — 1 task 1 commit; tag T6" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "git diff --name-only: migrasi 0026 BARU + test 0001 (19→20, test-saja) + shared pemasukan/pengeluaran + reports-daily/use-reports + docs/evidence/scripts — NOL money.ts/parser/worker/vite.config/auth/main/_post_payment/0010/0011/0013; file 0001 MIGRASI tidak disentuh (N1 tertegakkan)" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "log CI 48211139466 (staging) + 48212078295 (produksi): pgTAP **Files=26, Tests=775** (738+37) + Vitest **446** (416+30)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts tidak disentuh; semua uang bigint (quick chips BIGINT, parse/format via money.ts, cast #76); tanpa Number() pada uang" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "post_journal signature 0025 SAMA (create or replace) + whitelist +T13/T14; catat_pemasukan = lines EKSLISIT (template _journal_event CUT per ruling); pgTAP #27-#28 immutable grants tetap; RLS lintas usaha #30-#31; grants K2 (REVOKE public/anon/service_role)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "grep diff nol secret; smoke-results TIDAK memuat href WA/nomor telepon (CEK16 hanya nama pelanggan data usaha sendiri di UI seller-side; detail ber-catatan mask); smoke-sesi.mjs tidak mencetak email" },
+    { "nama": "CEK7 scope ruling 1-5", "lulus": true, "detail": "Q1: T14-4-4010/T14-4-4030/T13-3-3010 (pgTAP #16-#21 + smoke CEK13-15); pemilih = record_payment tanpa duplikasi, COD tidak ditawarkan, DRAFT absen (CEK16); Q1.1b: caption stok + SSoT v2.4; Q1.5: template CUT (verifikasi: catat_pemasukan memakai jsonb_build_array); N1: seed 20 via create_business di 0026 + backfill; N2: label akun lawan + 'Pemasukan' fallback terakhir (dinyatakan); N3: 2 pola dilepas + bukti-transfer ditambah (spec-changes); N4: catatan kartu Uang Masuk di API-CONTRACTS + SSoT" },
+    { "nama": "CEK8 RED + N2 spec", "lulus": true, "detail": "RED pgTAP (red-pgtap.txt #1–#9) + RED Vitest (red-vitest.txt modul absen) tersimpan; RED smoke = overtake jujur (CI auto-deploy staging memasang 0026 sebelum RED env-lengkap selesai; bukti statik bundle pra-0026 tanpa 'catat-masuk') — spec-changes.md 9 butir" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag 0026-production-v1 -> 6b7d137 (SHA ter-deploy) dibuat SEBELUM docs T7; provenance CI 48212078295, bundle BydyC3q1, Worker daaca750-…, rollback 5be3bd15-…" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "mojibake added-lines nol; check:mojibake hijau di CI; ekspor desain via base64 (ASCII-safe #84/#109); db-tests flake docker registry ×1 (pola #107 — rerun hijau); lint error 'ref' unused ×1 (fix)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "ops", "blokir": false, "detail": "CI db-tests gagal sekali (docker registry rate-limit — flake infra #107; rerun hijau) — bukan kode" },
+    { "id": "F2", "jenis": "smoke", "blokir": false, "detail": "CEK16 pertama gagal: pemilih memakai data piutang staleness (order dibuat setelah halaman dimuat) → fix invalidateQueries piutang-on-open di ModalCatatMasuk; bukan bug backend" },
+    { "id": "F3", "jenis": "smoke", "blokir": false, "detail": "CEK7c/CEK18 gagal pertama: label fallback akun lawan tidak hidup karena render tidak meneruskan akunLawanKode → fix 1 baris prop; N2 terbukti pasca-fix (staging 23/23 + produksi)" },
+    { "id": "F4", "jenis": "evidence", "blokir": false, "detail": "capture produksi pertama memakai ENV_FILE=.env.staging default → login page; rerun ENV_FILE=.env.production — dicatat di produksi-results" },
+    { "id": "F5", "jenis": "mikrocopy", "blokir": false, "detail": "verdict T0: 'Batal & Kembali' ADA verbatim di desain (file mentah 'Batal &amp; Kembali' — entity '&'); koreksi atas ruling GATE PREP, tercatat paritas-metrik.json; 'Ubah Kategori' diimplementasi sebagai toggle ringkas↔4 chip (pola pengeluaran)" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "9 Des 2026",
+  "soak": "merge produksi 9 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

@@ -1,0 +1,27 @@
+{
+  "stamp": "033200",
+  "shotDir": "docs/evidence/0026/",
+  "device": "desktop (SMOKE_DESKTOP=1) + capture — produksi 9 Des",
+  "bundle": "index-BydyC3q1.js (produksi @ 6b7d137)",
+  "ciRun": "48212078295 (workflow_dispatch Production; approval founder environment production)",
+  "versionId": "daaca750-9ae5-4293-8f71-fe0283e91c10",
+  "rollback": "5be3bd15-8792-4c9c-adaa-a4dc83fadef2 (G8d)",
+  "results": [
+    {
+      "nama": "T6 produksi",
+      "lulus": true,
+      "detail": "CI 48212078295 4/4 + approval founder; migrasi 0026_catat_uang_masuk.sql ter-apply produksi (additive); bundle index-BydyC3q1.js; Worker daaca750-…; health {status:ok,service:gerailo-worker}; tag 0026-production-v1 -> 6b7d137 SEBELUM docs; rollback target 5be3bd15-… (G8d)"
+    },
+    {
+      "nama": "T6 smoke produksi",
+      "lulus": true,
+      "detail": "g8-smoke 23/23 PASS 25,7 dtk (semua CEK: modal masuk desain, T14-4010/T14-4030/T13-3010 eksak, P&L eksklusi T13, pemilih pesanan record_payment T4 50.000 sisa 0 status DIKIRIM, guard ×4, label N2) + regresi beranda/m8-t10 2/2 18,5 dtk; PII bersih"
+    },
+    {
+      "nama": "T6 evidence produksi",
+      "lulus": true,
+      "detail": "produksi/after/keuangan-hp.png (195.089 B): CTA grid Catat Masuk + Catat Keluar; Riwayat Kas memuat label N2 nyata (Tambah Modal/Pendapatan lain/Pesanan/keterangan); capture dulu salah ENV_FILE (staging sesi) — dinyatakan, rerun ENV_FILE=.env.production"
+    }
+  ],
+  "tanpa_pii": true
+}

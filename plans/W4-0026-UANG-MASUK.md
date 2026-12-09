@@ -1,9 +1,10 @@
 # W4-0026 — Catat Uang Masuk (modal masuk + T13 Tambah Modal + akun 4-4030 + pemilih pelunasan)
 
-> dibuat 9 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN** · cycle **BER-DB**
-> (migrasi `0026` additive) · **GATE PREP ACC founder 9 Des dengan 5 ruling** ·
-> label commit `0026: T<n>` · tag `0026-production-v1` SEBELUM docs (#75) ·
-> merge ≤ 14 Des (soak ≥2 hari) · 19 Des = checkpoint stabilisasi.
+> dibuat 9 Des 2026 · status: **SELESAI — PRODUKSI 9 Des (tag
+> `0026-production-v1` → `6b7d137`, review MERGE)** · cycle **BER-DB**
+> (migrasi `0026` additive ter-apply) · GATE PREP **ACC founder 9 Des
+> (5 ruling)** + GATE PLAN **ACC founder 9 Des (N1–N4)** · label commit
+> `0026: T<n>` · tag `0026-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des.
 
 ## 0. Ruling GATE PREP yang mengikat (ACC founder 9 Des)
 
@@ -74,14 +75,14 @@ hero saldo/"Saldo: Rp" → **0027** · bukti transfer/struk → **0028** ·
 
 | # | Task | Jenis | File utama | Label commit | Selesai |
 |---|---|---|---|---|---|
-| 0 | **Ekspor desain in-place** (code.html `catat_uang_masuk` 230 KB + render PNG 390×844 & desktop) — metode §8 (base64-chunk via node, ASCII-safe; tanpa bucket/secret) — + **prep-visual evidence**: paritas hash, mikrocopy eksak dari file (termasuk verdict tombol "Batal…"), render | riset+evidence | `docs/evidence/0026/prep-visual/` (paritas-metrik, mikrocopy, render-hp/desktop, code.html arsip) | `0026: T0` | [ ] |
-| 1 | **Migrasi `0026`** (detail §4) + **`supabase gen types`** (commit types, API-CONTRACTS, DATA-MODEL, SSoT v2.4 **dalam commit yang sama** — #98) | migrasi | `packages/supabase/migrations/0026_catat_uang_masuk.sql` · `packages/supabase/types/db.ts` · `docs/API-CONTRACTS.md` · `docs/DATA-MODEL.md` · `docs/SSOT/Gerailo_Blueprint.md` (v2.4) | `0026: T1` | [ ] |
-| 2 | **pgTAP RED dulu** — file test baru `0026_catat_uang_masuk_test.sql` (matrix §5) DITULIS & DIJALANKAN **sebelum migrasi dieksekusi lokal** → bukti RED tersimpan (`docs/evidence/0026/red-pgtap.txt`); lalu terapkan migrasi → HIJAU; **regresi penuh** `supabase test db --workdir packages` → `Files=26` | test | `packages/supabase/tests/0026_catat_uang_masuk_test.sql` (+ update test `0001` 19→20) | `0026: T2` | [ ] |
-| 3 | **Vitest RED dulu** — `packages/shared/src/pemasukan.ts` (peta kategori + schema + label fallback) test RED tersimpan; implement → HIJAU; `pnpm test` | test+kode | `packages/shared/src/pemasukan.ts` · `packages/shared/src/pengeluaran.ts` (ekstensi `labelRiwayatKas`) · test di `packages/shared/src/pemasukan.test.ts` | `0026: T3` | [ ] |
-| 4 | **Wiring UI** — CTA "Catat Masuk" + `ModalCatatMasuk` + pemilih pesanan (detail §6) di halaman Keuangan; **tanpa** menyentuh `money.ts`/worker/`vite.config.ts`/`auth.tsx`/`main.tsx` | UI | `apps/web/src/routes/reports-daily.tsx` (+ pemilih sebagai sub-komponen file sama, pola ModalCatatKeluar) | `0026: T4` | [ ] |
-| 5 | **CI staging** (`quality`+`db-tests`+`db-migrate-staging`+`deploy-staging`) → smoke spec RED dulu (CEK12–CEK18) → smoke staging PASS + regresi (`--workers=1`, fixture write) → evidence BEFORE/AFTER + perbandingan berdampingan | ops | `tests/g8-smoke.spec.ts` · `docs/evidence/0026/` | `0026: T5` | [ ] |
-| 6 | **ACC produksi** → `production.yml` + approval → migrasi `0026` ter-apply produksi → smoke produksi + regresi → **tag `0026-production-v1` SEBELUM docs (#75)** → rollback target Worker `5be3bd15-…` (G8d) | ops | — | `0026: T6` | [ ] |
-| 7 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #114** + ROADMAP L2 + AGENTS status + plan SELESAI | docs | AGENTS · LESSONS-LEARNED · ROADMAP · plan | `0026: T7` | [ ] |
+| 0 | **Ekspor desain in-place** (code.html `catat_uang_masuk` 230 KB + render PNG 390×844 & desktop) — metode §8 (base64-chunk via node, ASCII-safe; tanpa bucket/secret) — + **prep-visual evidence**: paritas hash, mikrocopy eksak dari file (termasuk verdict tombol "Batal…"), render | riset+evidence | `docs/evidence/0026/prep-visual/` (paritas-metrik, mikrocopy, render-hp/desktop, code.html arsip) | `0026: T0` | [x] |
+| 1 | **Migrasi `0026`** (detail §4) + **`supabase gen types`** (commit types, API-CONTRACTS, DATA-MODEL, SSoT v2.4 **dalam commit yang sama** — #98) | migrasi | `packages/supabase/migrations/0026_catat_uang_masuk.sql` · `packages/supabase/types/db.ts` · `docs/API-CONTRACTS.md` · `docs/DATA-MODEL.md` · `docs/SSOT/Gerailo_Blueprint.md` (v2.4) | `0026: T1` | [x] |
+| 2 | **pgTAP RED dulu** — file test baru `0026_catat_uang_masuk_test.sql` (matrix §5) DITULIS & DIJALANKAN **sebelum migrasi dieksekusi lokal** → bukti RED tersimpan (`docs/evidence/0026/red-pgtap.txt`); lalu terapkan migrasi → HIJAU; **regresi penuh** `supabase test db --workdir packages` → `Files=26` | test | `packages/supabase/tests/0026_catat_uang_masuk_test.sql` (+ update test `0001` 19→20) | `0026: T2` | [x] |
+| 3 | **Vitest RED dulu** — `packages/shared/src/pemasukan.ts` (peta kategori + schema + label fallback) test RED tersimpan; implement → HIJAU; `pnpm test` | test+kode | `packages/shared/src/pemasukan.ts` · `packages/shared/src/pengeluaran.ts` (ekstensi `labelRiwayatKas`) · test di `packages/shared/src/pemasukan.test.ts` | `0026: T3` | [x] |
+| 4 | **Wiring UI** — CTA "Catat Masuk" + `ModalCatatMasuk` + pemilih pesanan (detail §6) di halaman Keuangan; **tanpa** menyentuh `money.ts`/worker/`vite.config.ts`/`auth.tsx`/`main.tsx` | UI | `apps/web/src/routes/reports-daily.tsx` (+ pemilih sebagai sub-komponen file sama, pola ModalCatatKeluar) | `0026: T4` | [x] |
+| 5 | **CI staging** (`quality`+`db-tests`+`db-migrate-staging`+`deploy-staging`) → smoke spec RED dulu (CEK12–CEK18) → smoke staging PASS + regresi (`--workers=1`, fixture write) → evidence BEFORE/AFTER + perbandingan berdampingan | ops | `tests/g8-smoke.spec.ts` · `docs/evidence/0026/` | `0026: T5` | [x] |
+| 6 | **ACC produksi** → `production.yml` + approval → migrasi `0026` ter-apply produksi → smoke produksi + regresi → **tag `0026-production-v1` SEBELUM docs (#75)** → rollback target Worker `5be3bd15-…` (G8d) | ops | — | `0026: T6` | [x] |
+| 7 | **Review + laporan**: `/ecc-review` CEK1–CEK10 + `review.json` + **LESSONS #114** + ROADMAP L2 + AGENTS status + plan SELESAI | docs | AGENTS · LESSONS-LEARNED · ROADMAP · plan | `0026: T7` | [x] |
 
 ## 4. Migrasi `0026` (detail — additive, satu penulis)
 
@@ -251,12 +252,49 @@ Fallback bila chunking gagal: minta founder jalankan MCP Stitch → bucket tmp
 | Rollback DB terblokir bila entri T13/T14 sudah ada | forward-only dinyatakan §4.8; tag sebelum docs; Worker rollback `5be3bd15-…` |
 | Cache PWA device ("masih sama" #91/#113) | verify founder **incognito + refresh ×2** + checklist server-side |
 
-## 10. Deviasi dari ruling (dinyatakan, diisi saat berjalan)
+## 9. Hasil produksi (T6, 9 Des)
 
-- (diisi saat berjalan — mis. label tombol "Batal…" bila tidak ditemukan
-  eksak di desain; fallback label riwayat T14 "Pemasukan" vs "nama kategori")
+- Tag **`0026-production-v1` → `6b7d137`** (SEBELUM docs, #75).
+- CI `48212078295` (workflow_dispatch + approval founder environment
+  production); **migrasi `0026` ter-apply produksi** (additive); bundle
+  `index-BydyC3q1.js`; Worker `daaca750-9ae5-4293-8f71-fe0283e91c10`;
+  rollback `5be3bd15-…` (G8d).
+- Smoke produksi: **g8 23/23 PASS 25,7 dtk** — modal masuk desain, T14-4010 /
+  T14-4030 / T13-3010 eksak, P&L pendapatan = basis + 135.000 (T13 eksklusi),
+  pemilih pesanan → record_payment T4 50.000 sisa 0 status DIKIRIM, guard ×4,
+  label N2 · beranda + m8-t10 **2/2 18,5 dtk**.
+- Staging: PASS **23/23 19,6 dtk** (CI `48211139466` @ `e8e2491`)+ regresi
+  2/2 17,5; bundle `index-CfPJIPje.js`.
+- Angka kanonik: **pgTAP `Files=26, Tests=775`** (738+37) · **Vitest `446`**
+  (416+30; dari log CI).
+- Health produksi `{status:ok,service:gerailo-worker}`.
 
-## 11. BACKLOG (di luar scope — tanpa ACC tidak dibuka)
+## 10. Review (/ecc-review, 9 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/0026/review.json` (CEK1–CEK10, 10 pass, 5 temuan
+non-blokir). Area terlarang **nol** (N1 tertegakkan — migrasi `0001` tidak
+disentuh, hanya test-nya 19→20); tag sebelum docs; mask PII; soak ≤14 Des.
+
+Temuan: F1 db-tests flake docker registry (rerun #107) · F2 pemilih staleness
+→ invalidate-on-open · F3 label N2 tidak hidup (prop `akunLawanKode` tidak
+diteruskan render → fix 1 baris) · F4 capture produksi salah ENV_FILE (rerun)
+· F5 verdict mikrocopy "Batal & Kembali" ADA verbatim (entity `&amp;` —
+koreksi atas ruling GATE PREP).
+
+## 11. Deviasi dari plan (dinyatakan saat berjalan)
+
+- Label tombol tutup = **"Batal & Kembali"** (ADA verbatim di desain via
+  entity `&amp;` — bukan label pengganti).
+- Fallback label T14/T13 = **akun lawan** (N2 GATE PLAN — bukan "Pemasukan"
+  generik; "Pemasukan" hanya fallback terakhir tanpa counterpart).
+- "Ubah Kategori" = toggle ringkas↔4 chip (pola modal pengeluaran — semua
+  4 chip desain tetap tampil saat terbuka).
+- P&L test memakai assert eksak **basis + 135.000** (bukan 120.000 — smoke
+  pakai 65.000+70.000; pgTAP tetap 120.000 dengan fixture 50.000+70.000).
+- RED smoke ter-lampaui deploy otomatis staging — bukti RED = statik bundle
+  pra-0026 + RED pgTAP/Vitest asli (dinyatakan §spec-changes).
+
+## 12. BACKLOG (temuan sesi ini yang di luar scope)
 
 - Tombol **batalkan pemasukan** (reversi UI) — mirror `reversi_pengeluaran`
   dengan guard `SUDAH_DIREVERSI` untuk T13/T14 (butuh putusan mesin)
