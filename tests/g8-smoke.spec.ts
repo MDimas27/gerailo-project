@@ -144,12 +144,12 @@ async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): 
 // 0026 (N3, ACC GATE PLAN): "Catat Masuk" & "Catat Uang Masuk" KINI SAH ->
 // kedua pola DILEPAS dari daftar; tersisa saldo (0027) / bukti struk &
 // bukti transfer (0028) / dampak saldo (0027).
+// 0027 (ACC GATE PLAN): "Total Saldo" / "Saldo: Rp" / "Dampak Saldo" KINI SAH
+// (hero + Saldo cards + Dampak live) -> tiga pola DILEPAS; tersisa bukti
+// struk & bukti transfer (0028).
 const POLA_TERLARANG: [string, RegExp][] = [
-  ["saldo-kartu-sumber", /Saldo\s*:\s*Rp/i],
-  ["hero-total-saldo", /Total Saldo Operasional Tercatat/i],
   ["bukti-struk", /Bukti Struk/i],
   ["bukti-transfer", /Bukti Transfer/i],
-  ["kalimat-dampak", /memotong Kas|Dampak Saldo/i],
 ];
 
 const KETERANGAN_UJI = "Beli cabai rawit 5kg";
@@ -1003,6 +1003,133 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     "CEK18 label riwayat N2 (akun lawan/keterangan/pesanan)",
     labelT13 && labelKet && labelPesananBaru,
     `t13=${labelT13} ket=${labelKet} pesanan=${labelPesananBaru} items=${jumlahRiwayatMasuk}`,
+  );
+
+  // ==== 0027 — CEK19-CEK22: hero Total Saldo + mata + Saldo modal + Dampak ====
+  const saldoRest = (await rest(
+    "GET",
+    "v_saldo_akun?select=akun_kode,akun_nama,saldo&order=akun_kode",
+    jwt,
+  )) as { data: { akun_kode: string; akun_nama: string; saldo: string }[] };
+  const saldoKasRest = BigInt(saldoRest.data.find((r) => r.akun_kode === "1-1010")?.saldo ?? "0");
+  const saldoBankRest = BigInt(saldoRest.data.find((r) => r.akun_kode === "1-1020")?.saldo ?? "0");
+  const totalRest = saldoKasRest + saldoBankRest;
+  const fmt = (n: bigint): string => {
+    let teks = (n < 0n ? -n : n).toString();
+    let hasil = "";
+    while (teks.length > 3) {
+      hasil = `.${teks.slice(-3)}${hasil}`;
+      teks = teks.slice(0, -3);
+    }
+    return `${n < 0n ? "-" : ""}Rp${teks}${hasil}`;
+  };
+
+  // CEK19 — hero ala desain: label + data-nilai eksak = Σ REST + 2 pill + caption.
+  const heroSel = page.locator("[data-hero-saldo]");
+  const heroAda = await heroSel.count();
+  let heroLabel = "";
+  let heroNilai = "-1";
+  let pillBerjalan = "(-)";
+  let captionAda = false;
+  if (heroAda > 0) {
+    heroLabel = (await heroSel.locator("[data-label-hero]").innerText({ timeout: 15_000 })).trim();
+    heroNilai = (await heroSel.locator("[data-nilai]").first().getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1";
+    const pills = heroSel.locator("[data-pill-saldo]");
+    const pillOk: boolean[] = [];
+    const pillJumlah = await pills.count();
+    for (let i = 0; i < pillJumlah; i += 1) {
+      const nilai = BigInt((await pills.nth(i).getAttribute("data-pill-saldo", { timeout: 15_000 })) ?? "-1");
+      const teks = (await pills.nth(i).innerText({ timeout: 15_000 })).trim();
+      pillOk.push(
+        (nilai === saldoKasRest || nilai === saldoBankRest) && teks.includes(fmt(nilai)),
+      );
+    }
+    pillBerjalan = `n=${pillJumlah} ok=${pillOk.map((x) => (x ? 1 : 0)).join("")}`;
+    captionAda = (await heroSel.innerText({ timeout: 15_000 })).includes(
+      "Berdasarkan transaksi tercatat di aplikasi",
+    );
+  }
+  catat(
+    "CEK19 hero Total Saldo (data-nilai = Σ REST eksak + pill + caption)",
+    heroAda === 1 && heroLabel.includes("Total Saldo Operasional Tercatat") &&
+      BigInt(heroNilai) === totalRest && captionAda,
+    `hero=${heroAda} label=${heroLabel.slice(0, 40)} nilai=${heroNilai}/${totalRest} pill=${pillBerjalan} caption=${captionAda} (rest kas=${saldoKasRest} bank=${saldoBankRest})`,
+  );
+
+  // CEK20 — toggle mata: SEMUA angka saldo tersembunyi ("Rp ••••", attr hilang) lalu kembali.
+  const mata = page.locator("[data-toggle-saldo]");
+  const mataAda = await mata.count();
+  let tersembunyi = false;
+  let kembali = false;
+  if (mataAda > 0) {
+    await mata.click({ timeout: 15_000 });
+    const teksHero = (await heroSel.innerText({ timeout: 15_000 })).replace(/\s+/g, " ");
+    tersembunyi = teksHero.includes("Rp ••••") &&
+      (await heroSel.locator("[data-nilai]").count()) === 0 &&
+      (await heroSel.locator("[data-pill-saldo]").count()) === 0;
+    await mata.click({ timeout: 15_000 });
+    kembali = BigInt(
+      (await heroSel.locator("[data-nilai]").first().getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1",
+    ) === totalRest;
+  }
+  catat(
+    "CEK20 toggle mata (semua angka saldo; default TERLIHAT; tidak persisten)",
+    mataAda === 1 && tersembunyi && kembali,
+    `mata=${mataAda} tersembunyi=${tersembunyi} kembali=${kembali}`,
+  );
+
+  // CEK21 — "Saldo: Rp…" di kartu sumber KEDUA modal (nilai per akun eksak).
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
+  const dialogKeluar = page.getByRole("dialog", { name: "Catat Uang Keluar" });
+  await expect(dialogKeluar).toBeVisible({ timeout: 15_000 });
+  const saldoKasKeluar = await dialogKeluar
+    .locator("[data-sumber='KAS'] [data-saldo='1-1010']")
+    .count();
+  const teksSaldoKas = saldoKasKeluar > 0
+    ? (await dialogKeluar.locator("[data-saldo='1-1010']").innerText({ timeout: 15_000 })).trim()
+    : "";
+  await dialogKeluar.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  const saldoKasMasuk = await dialogMasuk
+    .locator("[data-sumber-masuk='KAS'] [data-saldo='1-1010']")
+    .count();
+  const teksSaldoKasMasuk = saldoKasMasuk > 0
+    ? (await dialogMasuk.locator("[data-saldo='1-1010']").innerText({ timeout: 15_000 })).trim()
+    : "";
+  await dialogMasuk.getByRole("button", { name: "Tutup Modal", exact: true }).click({ timeout: 15_000 });
+  catat(
+    "CEK21 Saldo: Rp… di kartu sumber kedua modal (eksak vs REST)",
+    saldoKasKeluar === 1 && saldoKasMasuk === 1 &&
+      teksSaldoKas === `Saldo: ${fmt(saldoKasRest)}` &&
+      teksSaldoKasMasuk === `Saldo: ${fmt(saldoKasRest)}`,
+    `keluar=${saldoKasKeluar} masuk=${saldoKasMasuk} teks=${teksSaldoKas.slice(0, 30)}/${teksSaldoKasMasuk.slice(0, 30)} harapan=Saldo: ${fmt(saldoKasRest)}`,
+  );
+
+  // CEK22 — baris "Dampak Saldo Otomatis": tampil bila nominal > 0 (N2);
+  // angka = saldo akun terpilih ± nominal (BigInt eksak); kosong -> hilang.
+  await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
+  await dialogKeluar.getByLabel("Nominal Pengeluaran").fill("25000", { timeout: 15_000 });
+  const dampakKeluar = await dialogKeluar.locator("[data-dampak]").count();
+  const teksDampakKeluar = dampakKeluar > 0
+    ? (await dialogKeluar.locator("[data-dampak]").innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
+    : "";
+  const harapanKeluar = `menjadi ${fmt(saldoKasRest - 25000n)}`;
+  await dialogKeluar.getByLabel("Nominal Pengeluaran").fill("", { timeout: 15_000 });
+  const dampakKosong = await dialogKeluar.locator("[data-dampak]").count();
+  await dialogKeluar.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  await dialogMasuk.getByLabel("Nominal Pemasukan").fill("65000", { timeout: 15_000 });
+  const dampakMasuk = await dialogMasuk.locator("[data-dampak]").count();
+  const teksDampakMasuk = dampakMasuk > 0
+    ? (await dialogMasuk.locator("[data-dampak]").innerText({ timeout: 15_000 })).replace(/\s+/g, " ")
+    : "";
+  const harapanMasuk = `menjadi ${fmt(saldoKasRest + 65000n)}`;
+  await dialogMasuk.getByRole("button", { name: "Tutup Modal", exact: true }).click({ timeout: 15_000 });
+  catat(
+    "CEK22 Dampak Saldo Otomatis (N2: hanya nominal > 0; angka = saldo ± nominal)",
+    dampakKeluar === 1 && teksDampakKeluar.includes(harapanKeluar) && dampakKosong === 0 &&
+      dampakMasuk === 1 && teksDampakMasuk.includes(harapanMasuk),
+    `keluar=${dampakKeluar} teks=${teksDampakKeluar.slice(0, 60)} harapan=${harapanKeluar} kosong=${dampakKosong} masuk=${dampakMasuk} teks=${teksDampakMasuk.slice(0, 60)} harapan=${harapanMasuk}`,
   );
 
   writeFileSync(
