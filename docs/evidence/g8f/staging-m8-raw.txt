@@ -1,0 +1,7 @@
+﻿
+Running 3 tests using 1 worker
+
+[1/3] tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment
+[2/3] tests\m8-sisa-smoke.spec.ts:78:1 ΓÇ║ M8 sisa: kuitansi PDF + resi lacak + template WA per status
+[3/3] tests\m8-smoke.spec.ts:95:1 ΓÇ║ M8 smoke penuh: share ΓåÆ status di link sama ΓåÆ rotasi 404
+  3 passed (42.5s)

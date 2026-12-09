@@ -238,6 +238,9 @@ test("M8 P1 smoke: lapor bayar → menunggu → seller putuskan → uang via rec
   bukti.push({ cek: "CEK5", hasil: "NEGATIF: resolve tidak menulis payments" });
 
   // --- CEK6: uang dicatat HANYA via record_payment (pola M4) ---
+  // G8f-1 regresi menangkap test basi kontrak: guard DRAFT 0025 menolak
+  // record_payment pada DRAFT — konfirmasi dulu (pola #105, m8-smoke:240).
+  await rpc("confirm_order", { p_order_id: orderId }, jwt);
   await rpc(
     "record_payment",
     {

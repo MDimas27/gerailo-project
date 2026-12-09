@@ -1,0 +1,26 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment
+  1) tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment 
+
+    Error: REST rpc/record_payment 400: {"code":"22023","details":null,"hint":null,"message":"TRANSISI_TIDAK_VALID"}
+
+      41 |
+      42 |   if (!res.ok) {
+    > 43 |     throw new Error(`REST ${path} ${res.status}: ${teks}`);
+         |           ^
+      44 |   }
+      45 |
+      46 |   return teks.length > 0 ? JSON.parse(teks) : null;
+        at rest (D:\myproject\gerailo-project\tests\m8-p1-smoke.spec.ts:43:11)
+        at rpc (D:\myproject\gerailo-project\tests\m8-p1-smoke.spec.ts:50:10)
+        at D:\myproject\gerailo-project\tests\m8-p1-smoke.spec.ts:241:3
+
+    Error Context: test-results\tests-m8-p1-smoke-M8-P1-sm-40047-n-ΓåÆ-uang-via-record-payment\error-context.md
+
+    Error Context: test-results\tests-m8-p1-smoke-M8-P1-sm-40047-n-ΓåÆ-uang-via-record-payment\error-context.md
+
+
+  1 failed
+    tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment 
