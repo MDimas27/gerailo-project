@@ -76,7 +76,6 @@ for (let i = 0; i < 5; i += 1) {
 const hash = url.includes("#") ? url.slice(url.indexOf("#") + 1) : url.slice(url.indexOf("?") + 1);
 const p = new URLSearchParams(hash);
 
-const ref = new URL(supabaseUrl).hostname.split(".")[0];
 const sesi = JSON.stringify({
   access_token: p.get("access_token"),
   refresh_token: p.get("refresh_token"),
