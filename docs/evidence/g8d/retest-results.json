@@ -34,6 +34,11 @@
       "nama": "T5 smoke staging + regresi",
       "lulus": true,
       "detail": "g8-smoke PASS 18,2 dtk CEK0–CEK11: judul ala desain, catatan+counter, chips eksak (1533000/690000), P&L eksak + persen 55,1% = helper BigInt, riwayat kaya (chip akun+waktu relatif valid), kartu piutang badge 'Dikirim'+WA (UMP tanpa WA)+arah 2, Catat Lunas T4, guard DRAFT DITOLAK, navigasi N1 3 rute + collapsible + footer + judul lama 0; regresi beranda 6,5 + m8-t10 14,8"
+    },
+    {
+      "nama": "T6 evidence + perbandingan",
+      "lulus": true,
+      "detail": "AFTER staging desktop 314.539 B + HP 288.544 B (vs BEFORE 184.914/160.290); kolom berdampingan render-desain vs AFTER di after/ + render-desain-*; checklist V1–V8 (cache: incognito + refresh ×2; sisa 2 elemen DB → G8e jujur)"
     }
   ],
   "catatan": "evidence kanonik (#101); unit angka eksplisit; mask PII (#13)",
