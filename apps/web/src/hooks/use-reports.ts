@@ -224,6 +224,8 @@ export function useArusKas(businessId: string | null | undefined) {
 /** Baris Riwayat Kas Terbaru (G8b/G8c) — read-only journal_lines kas/bank (1-1010/1-1020). */
 export type RiwayatKasRow = {
   id: string;
+  /** 0028: id entri jurnal — kunci chip "Bukti terlampir". */
+  entryId: string;
   tanggal: string;
   arah: "masuk" | "keluar";
   jumlah: bigint;
@@ -385,6 +387,7 @@ export function useRiwayatKas(
           const kredit = parseRupiah(row.kredit ?? "0");
           return {
             id: row.id,
+            entryId: row.entry_id,
             tanggal: row.tanggal,
             arah: debit > kredit ? ("masuk" as const) : ("keluar" as const),
             jumlah: debit > kredit ? debit : kredit,

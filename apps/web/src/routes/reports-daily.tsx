@@ -11,6 +11,7 @@ import {
   Info,
   PiggyBank,
   TrendingUp,
+  Camera,
   X,
 } from "lucide-react";
 
@@ -39,6 +40,14 @@ import {
 
 import { LaporanShell, TabelLaporan } from "@/components/laporan-shell";
 import { Input } from "@/components/ui/input";
+import {
+  useBuktiByEntries,
+  useHapusBukti,
+  useLampirBukti,
+  useUrlBukti,
+  validasiBerkasBukti,
+} from "@/hooks/use-bukti";
+import type { BuktiRow } from "@/hooks/use-bukti";
 import {
   formatPersenLabaKotor,
   labelStatusPesanan,
@@ -73,6 +82,11 @@ export function ReportsDailyPage() {
   const rentangIso = { mulai: rentang.mulai.toISOString(), selesai: rentang.selesai.toISOString() };
   const kas = useKasRentangWib(business?.id, rentangIso);
   const riwayat = useRiwayatKas(business?.id, rentangIso);
+  // 0028 — chip "Bukti terlampir" per item riwayat (query bukti per entri;
+  // read-only RLS owner; TanStack Query).
+  const entryIdsRiwayat = (riwayat.data ?? []).map((row) => row.entryId);
+  const buktiRiwayat = useBuktiByEntries(business?.id ?? null, entryIdsRiwayat);
+  const [buktiTerbuka, setBuktiTerbuka] = useState<BuktiRow | null>(null);
   const pnl = usePnlBulan(business?.id);
   const piutang = usePiutangUmp(business?.id);
   const saldoAkun = useSaldoAkun(business?.id);
@@ -736,6 +750,18 @@ export function ReportsDailyPage() {
                         {row.akunNama}
                       </span>
                       <span data-waktu-relatif>{waktuRelatifWib(row.tanggal)}</span>
+                      {/* 0028 — chip "Bukti terlampir" (klik = lightbox signed URL). */}
+                      {buktiRiwayat.data?.get(row.entryId) ? (
+                        <button
+                          className="flex min-h-5 items-center gap-0.5 rounded-full border border-border px-1.5 py-0.5 text-[10px] font-semibold text-primary hover:bg-background"
+                          data-bukti-chip
+                          onClick={() => setBuktiTerbuka(buktiRiwayat.data?.get(row.entryId) ?? null)}
+                          type="button"
+                        >
+                          <Camera aria-hidden="true" className="h-3 w-3" />
+                          Bukti terlampir
+                        </button>
+                      ) : null}
                     </p>
                   </div>
                 </div>
@@ -754,6 +780,10 @@ export function ReportsDailyPage() {
           </ul>
         )}
       </section>
+
+      {buktiTerbuka ? (
+        <LightboxBukti bukti={buktiTerbuka} onTutup={() => setBuktiTerbuka(null)} />
+      ) : null}
 
       {modalBuka ? (
         <ModalCatatKeluar
@@ -940,6 +970,12 @@ function ModalCatatKeluar({
   const [kategoriTerbuka, setKategoriTerbuka] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // 0028 — bukti struk: file dipilih di seksi; upload SETELAH entri tersimpan
+  // (gagal upload = pesan jujur, entry tetap sah).
+  const [berkasBukti, setBerkasBukti] = useState<File | null>(null);
+  const [galatBukti, setGalatBukti] = useState<string | null>(null);
+  const inputBuktiRef = useRef<HTMLInputElement>(null);
+  const lampirBukti = useLampirBukti();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -982,7 +1018,7 @@ function ModalCatatKeluar({
 
       return data as string;
     },
-    onSuccess: () => {
+    onSuccess: async (entryId) => {
       void qc.invalidateQueries({ queryKey: ["rekap-harian", businessId] });
       void qc.invalidateQueries({ queryKey: ["arus-kas", businessId] });
       void qc.invalidateQueries({ queryKey: ["pnl-bulan", businessId] });
@@ -991,7 +1027,27 @@ function ModalCatatKeluar({
       void qc.invalidateQueries({ queryKey: ["riwayat-kas", businessId] });
       setNominal("");
       setKeterangan("");
-      onSukses("Pengeluaran tersimpan — laporan di bawah ikut diperbarui.");
+      // 0028 — lampir bukti SETELAH entri tersimpan (alur dua-fase; gagal
+      // upload = pesan jujur, entry tetap sah — ACC GATE PREP).
+      let teks = "Pengeluaran tersimpan — laporan di bawah ikut diperbarui.";
+      if (berkasBukti) {
+        try {
+          await lampirBukti.mutateAsync({
+            businessId,
+            entryId,
+            berkas: berkasBukti,
+          });
+          void qc.invalidateQueries({ queryKey: ["journal-bukti"] });
+          teks = "Pengeluaran & bukti tersimpan — laporan di bawah ikut diperbarui.";
+        } catch (error) {
+          teks = error instanceof Error
+            ? error.message
+            : "Pengeluaran tersimpan, tetapi bukti gagal diunggah.";
+        }
+      }
+      setBerkasBukti(null);
+      setGalatBukti(null);
+      onSukses(teks);
     },
     onError: (error) => {
       setGalat(
@@ -1258,6 +1314,97 @@ function ModalCatatKeluar({
             )}
           </div>
 
+          {/* 0028 — seksi "Bukti Struk / Nota Belanja" ala desain (badge
+              "Opsional"; kosong = tombol kamera; terisi = grid 2 kolom
+              tombol + preview — ACC Q1; N1: nama file storage = UUID). */}
+          <div className="space-y-2" data-bukti-keluar>
+            <div className="flex items-center justify-between">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                Bukti Struk / Nota Belanja
+              </p>
+              <span className="text-[11px] text-muted">Opsional</span>
+            </div>
+            {berkasBukti ? (
+              <div className="grid grid-cols-2 gap-2.5">
+                <button
+                  className="flex min-h-[94px] flex-col items-center justify-center rounded-xl bg-background text-center transition-colors hover:bg-surface-container"
+                  data-bukti-tombol-keluar
+                  onClick={() => inputBuktiRef.current?.click()}
+                  type="button"
+                >
+                  <span className="mb-1 flex h-8 w-8 items-center justify-center rounded-full bg-secondary-container text-primary">
+                    <Camera aria-hidden="true" className="h-5 w-5" />
+                  </span>
+                  <span className="text-xs font-semibold text-primary">Foto Nota Baru</span>
+                  <span className="text-[10px] text-muted">Kamera / Galeri</span>
+                </button>
+                <div
+                  className="relative flex items-center gap-2 rounded-xl bg-background p-2 shadow-xs"
+                  data-bukti-preview
+                >
+                  <span className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface">
+                    <img
+                      alt=""
+                      className="h-full w-full object-cover"
+                      src={URL.createObjectURL(berkasBukti)}
+                    />
+                  </span>
+                  <div className="flex min-w-0 flex-col pr-5">
+                    <span className="truncate text-[11px] font-bold text-ink">
+                      {berkasBukti.name}
+                    </span>
+                    {/* preview pending — badge "Terlampir" hanya di chip
+                        riwayat setelah tersimpan (jujur; deviasi mikro §8). */}
+                    <span className="mt-0.5 text-[10px] text-muted">
+                      {Math.max(1, Math.round(berkasBukti.size / 1024))} KB
+                    </span>
+                  </div>
+                  <button
+                    aria-label="Hapus Nota"
+                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-danger/10 text-danger active:scale-90"
+                    data-bukti-batal
+                    onClick={() => {
+                      setBerkasBukti(null);
+                      setGalatBukti(null);
+                    }}
+                    type="button"
+                  >
+                    <X aria-hidden="true" className="h-3 w-3" />
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-background transition-colors hover:bg-surface-container"
+                data-bukti-tombol-keluar
+                onClick={() => inputBuktiRef.current?.click()}
+                type="button"
+              >
+                <Camera aria-hidden="true" className="h-5 w-5 text-primary" />
+                <span className="text-xs font-semibold text-primary">Foto Nota Baru</span>
+                <span className="text-[10px] text-muted">Kamera / Galeri</span>
+              </button>
+            )}
+            <input
+              accept="image/jpeg,image/png,image/webp"
+              className="hidden"
+              data-bukti-input-keluar
+              onChange={(event) => {
+                const berkas = event.target.files?.[0] ?? null;
+                setGalatBukti(berkas ? validasiBerkasBukti(berkas) : null);
+                setBerkasBukti(berkas);
+                event.target.value = "";
+              }}
+              ref={inputBuktiRef}
+              type="file"
+            />
+            {galatBukti ? (
+              <p className="text-xs font-medium text-danger" data-bukti-galat>
+                {galatBukti}
+              </p>
+            ) : null}
+          </div>
+
           {/* 0027 — baris "Dampak Saldo Otomatis" ala desain (N2: tampil
               HANYA bila nominal > 0; N3: ikut disembunyikan oleh mata). */}
           {jumlahDampakKeluar > 0n ? (
@@ -1351,6 +1498,12 @@ function ModalCatatMasuk({
   const [kategoriTerbuka, setKategoriTerbuka] = useState(false);
   const [galat, setGalat] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  // 0028 — bukti transfer: hanya jalur jurnal (T13/T14) — pelunasan pesanan
+  // memakai domain bukti pembayaran yang berbeda (bukan scope 0028).
+  const [berkasBuktiMasuk, setBerkasBuktiMasuk] = useState<File | null>(null);
+  const [galatBuktiMasuk, setGalatBuktiMasuk] = useState<string | null>(null);
+  const inputBuktiMasukRef = useRef<HTMLInputElement>(null);
+  const lampirBukti = useLampirBukti();
 
   useEffect(() => {
     inputRef.current?.focus();
@@ -1397,14 +1550,34 @@ function ModalCatatMasuk({
 
       return data as string;
     },
-    onSuccess: () => {
+    onSuccess: async (entryId) => {
       void qc.invalidateQueries({ queryKey: ["rekap-harian", businessId] });
       void qc.invalidateQueries({ queryKey: ["pnl-bulan", businessId] });
       void qc.invalidateQueries({ queryKey: ["kas-rentang", businessId] });
       void qc.invalidateQueries({ queryKey: ["riwayat-kas", businessId] });
       setNominal("");
       setKeterangan("");
-      onSukses("Pemasukan tersimpan — jurnal masuk tercatat.");
+      // 0028 — lampir bukti SETELAH entri tersimpan (alur dua-fase; gagal
+      // upload = pesan jujur, entry tetap sah).
+      let teks = "Pemasukan tersimpan — jurnal masuk tercatat.";
+      if (berkasBuktiMasuk) {
+        try {
+          await lampirBukti.mutateAsync({
+            businessId,
+            entryId,
+            berkas: berkasBuktiMasuk,
+          });
+          void qc.invalidateQueries({ queryKey: ["journal-bukti"] });
+          teks = "Pemasukan & bukti tersimpan — jurnal masuk tercatat.";
+        } catch (error) {
+          teks = error instanceof Error
+            ? error.message
+            : "Pemasukan tersimpan, tetapi bukti gagal diunggah.";
+        }
+      }
+      setBerkasBuktiMasuk(null);
+      setGalatBuktiMasuk(null);
+      onSukses(teks);
     },
     onError: (error) => {
       setGalat(
@@ -1720,6 +1893,84 @@ function ModalCatatMasuk({
               )}
             </div>
 
+            {/* 0028 — seksi "Bukti Transfer / Catatan Kas" ala desain (badge
+                "Opsional"; kosong = tombol penuh; terisi = preview-card pola
+                keluar — ACC Q1; N1: nama file storage = UUID). */}
+            <div className="space-y-2" data-bukti-masuk>
+              <div className="flex items-center justify-between">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-muted">
+                  Bukti Transfer / Catatan Kas
+                </p>
+                <span className="text-[11px] text-muted">Opsional</span>
+              </div>
+              {berkasBuktiMasuk ? (
+                <div
+                  className="relative flex items-center gap-2 rounded-xl bg-background p-2 shadow-xs"
+                  data-bukti-preview
+                >
+                  <span className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-surface">
+                    <img
+                      alt=""
+                      className="h-full w-full object-cover"
+                      src={URL.createObjectURL(berkasBuktiMasuk)}
+                    />
+                  </span>
+                  <div className="flex min-w-0 flex-col pr-5">
+                    <span className="truncate text-[11px] font-bold text-ink">
+                      {berkasBuktiMasuk.name}
+                    </span>
+                    {/* preview pending — badge "Terlampir" hanya di chip
+                        riwayat setelah tersimpan (juhur; deviasi mikro §8). */}
+                    <span className="mt-0.5 text-[10px] text-muted">
+                      {Math.max(1, Math.round(berkasBuktiMasuk.size / 1024))} KB
+                    </span>
+                  </div>
+                  <button
+                    aria-label="Hapus Bukti"
+                    className="absolute right-2 top-2 flex h-5 w-5 items-center justify-center rounded-full bg-danger/10 text-danger active:scale-90"
+                    data-bukti-batal
+                    onClick={() => {
+                      setBerkasBuktiMasuk(null);
+                      setGalatBuktiMasuk(null);
+                    }}
+                    type="button"
+                  >
+                    <X aria-hidden="true" className="h-3 w-3" />
+                  </button>
+                </div>
+              ) : (
+                <button
+                  className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-background transition-colors hover:bg-surface-container"
+                  data-bukti-tombol-masuk
+                  onClick={() => inputBuktiMasukRef.current?.click()}
+                  type="button"
+                >
+                  <Camera aria-hidden="true" className="h-5 w-5 text-primary" />
+                  <span className="text-xs font-semibold text-primary">
+                    Lampirkan Foto Bukti Transfer
+                  </span>
+                </button>
+              )}
+              <input
+                accept="image/jpeg,image/png,image/webp"
+                className="hidden"
+                data-bukti-input-masuk
+                onChange={(event) => {
+                  const berkas = event.target.files?.[0] ?? null;
+                  setGalatBuktiMasuk(berkas ? validasiBerkasBukti(berkas) : null);
+                  setBerkasBuktiMasuk(berkas);
+                  event.target.value = "";
+                }}
+                ref={inputBuktiMasukRef}
+                type="file"
+              />
+              {galatBuktiMasuk ? (
+                <p className="text-xs font-medium text-danger" data-bukti-galat>
+                  {galatBuktiMasuk}
+                </p>
+              ) : null}
+            </div>
+
             {/* 0027 — baris "Dampak Saldo Otomatis" ala desain (N2: tampil
                 HANYA bila nominal > 0; N3: ikut disembunyikan oleh mata). */}
             {jumlahDampakMasuk > 0n ? (
@@ -1776,6 +2027,85 @@ function ModalCatatMasuk({
             </div>
           </form>
         )}
+      </div>
+    </div>
+  );
+}
+
+// 0028 — lightbox bukti: signed URL TTL 10 mnt (N3; staleTime 9 mnt =
+// re-fetch sebelum kedaluwarsa — pola use-qris) + N2 hapus (delete object +
+// delete baris; owner-only via RLS). Bukti privat seller — TIDAK tampil di
+// halaman publik manapun (ACC GATE PREP Q3c).
+function LightboxBukti({ bukti, onTutup }: { bukti: BuktiRow; onTutup: () => void }) {
+  const url = useUrlBukti(bukti.bukti_path);
+  const hapus = useHapusBukti();
+
+  useEffect(() => {
+    const padaTombol = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        onTutup();
+      }
+    };
+    window.addEventListener("keydown", padaTombol);
+    return () => window.removeEventListener("keydown", padaTombol);
+  }, [onTutup]);
+
+  return (
+    <div
+      className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 p-4"
+      onClick={onTutup}
+      role="presentation"
+    >
+      <div
+        aria-label="Bukti terlampir"
+        aria-modal="true"
+        className="flex max-h-[92vh] w-full max-w-md flex-col gap-3 rounded-card border border-border bg-surface p-4 shadow-xl"
+        data-bukti-lightbox
+        onClick={(event) => event.stopPropagation()}
+        role="dialog"
+      >
+        <div className="flex items-center justify-between">
+          <p className="text-xs font-semibold text-ink">Bukti Transaksi</p>
+          <button
+            aria-label="Tutup Modal"
+            className="flex min-h-9 min-w-9 items-center justify-center rounded-full text-muted hover:bg-background"
+            onClick={onTutup}
+            type="button"
+          >
+            <X aria-hidden="true" className="h-5 w-5" />
+          </button>
+        </div>
+        <div className="flex min-h-48 items-center justify-center overflow-hidden rounded-xl bg-background">
+          {url.data ? (
+            <img
+              alt="Bukti transaksi"
+              className="max-h-[60vh] w-full object-contain"
+              src={url.data}
+            />
+          ) : (
+            <p className="p-8 text-xs text-muted">Memuat bukti...</p>
+          )}
+        </div>
+        <div className="flex gap-2">
+          <button
+            className="min-h-11 flex-1 rounded-control border border-border px-3 text-sm font-semibold text-ink hover:bg-background"
+            onClick={onTutup}
+            type="button"
+          >
+            Kembali
+          </button>
+          <button
+            className="min-h-11 flex-1 rounded-control bg-danger px-3 text-sm font-semibold text-white disabled:opacity-60"
+            data-bukti-hapus
+            disabled={hapus.isPending}
+            onClick={() => {
+              hapus.mutate(bukti, { onSuccess: () => onTutup() });
+            }}
+            type="button"
+          >
+            {hapus.isPending ? "Menghapus..." : "Hapus Bukti"}
+          </button>
+        </div>
       </div>
     </div>
   );
