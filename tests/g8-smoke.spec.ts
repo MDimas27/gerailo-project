@@ -141,16 +141,19 @@ async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): 
 
 // Guard absensi 6 pola G8b + 4 pola G8c (ACC 8 Des). 0025: seksi catatan
 // pengeluaran KINI SAH -> pola `catatan-textarea` DILEPAS (dinyatakan plan §8).
+// 0026 (N3, ACC GATE PLAN): "Catat Masuk" & "Catat Uang Masuk" KINI SAH ->
+// kedua pola DILEPAS dari daftar; tersisa saldo (0027) / bukti struk &
+// bukti transfer (0028) / dampak saldo (0027).
 const POLA_TERLARANG: [string, RegExp][] = [
   ["saldo-kartu-sumber", /Saldo\s*:\s*Rp/i],
   ["hero-total-saldo", /Total Saldo Operasional Tercatat/i],
-  ["catat-masuk", /^Catat Masuk$/],
-  ["catat-uang-masuk", /Catat Uang Masuk/i],
   ["bukti-struk", /Bukti Struk/i],
+  ["bukti-transfer", /Bukti Transfer/i],
   ["kalimat-dampak", /memotong Kas|Dampak Saldo/i],
 ];
 
 const KETERANGAN_UJI = "Beli cabai rawit 5kg";
+const KETERANGAN_MASUK_UJI = "Penjualan gerai SMOKE 0026";
 
 test.beforeAll(async () => {
   if (process.env.SMOKE_DESKTOP) {
@@ -464,7 +467,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       await itemRiwayat.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
     ).trim();
     labelJujur.push(
-      /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas)/.test(label) ||
+      /^(Pesanan|Pengeluaran|Beban|Reversi pengeluaran|Jurnal kas|Penjualan tunai|Pendapatan lain|Tambah Modal|Pemasukan)/.test(label) ||
         label === KETERANGAN_UJI,
     );
     // C6 (G8d) — waktu relatif WIB + chip akun pada tiap item.
@@ -743,6 +746,251 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     navN1 && tabLama === 0 && tabelSebelum === 0 && tabelSesudah >= 1 && footerUnduh === 1 &&
       judulLama === 0,
     `cashflow=${tautanCashflow} pnl=${tautanPnl} receivables=${tautanPiutang} tabLama=${tabLama} tabelSebelum=${tabelSebelum} tabelSesudah=${tabelSesudah} footer=${footerUnduh} judulLama=${judulLama}`,
+  );
+
+  // ==== 0026 — CEK12-CEK18: modal masuk + T13/T14 + pemilih pelunasan ====
+  const pnlRest = (await rest(
+    "GET",
+    `v_pnl_bulan?select=pendapatan&bulan=eq.${new Date().toISOString().slice(0, 7)}-01`,
+    jwt,
+  )) as { data: { pendapatan: string }[] };
+  const pendapatanBasis = Number(pnlRest.data[0]?.pendapatan ?? "0");
+
+  // CEK12 — modal masuk ala desain: 4 chip + catatan + counter + sumber 2 kartu
+  // + tanggal + Simpan Pemasukan + Batal & Kembali; absensi (dropped 0027/0028).
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  const dialogMasuk = page.getByRole("dialog", { name: "Catat Uang Masuk" });
+  await expect(dialogMasuk).toBeVisible({ timeout: 15_000 });
+  const chipRingkasMasuk = await dialogMasuk.locator("[data-chip-kategori-masuk]").count();
+  await dialogMasuk.locator("[data-ubah-kategori-masuk]").click({ timeout: 15_000 });
+  const chipPenuhMasuk = await dialogMasuk.locator("[data-chip-kategori-masuk]").count();
+  await dialogMasuk.locator("[data-chip-kategori-masuk='PENJUALAN_TUNAI']").click({ timeout: 15_000 });
+  const catatanMasuk = await dialogMasuk
+    .getByLabel("Catatan Pemasukan / Keterangan")
+    .isVisible();
+  const counterMasuk = await dialogMasuk.locator("[data-counter-keterangan]").count();
+  const sumberMasuk = await dialogMasuk.locator("[data-sumber-masuk]").count();
+  const tombolSimpanMasuk = await dialogMasuk
+    .getByRole("button", { name: "Simpan Pemasukan" })
+    .isVisible();
+  const tombolBatalMasuk = await dialogMasuk
+    .getByRole("button", { name: "Batal & Kembali" })
+    .isVisible();
+  const bocorMasuk: string[] = [];
+  for (const [nama, pola] of POLA_TERLARANG) {
+    if ((await dialogMasuk.getByText(pola).count()) > 0) {
+      bocorMasuk.push(nama);
+    }
+  }
+  catat(
+    "CEK12 modal masuk ala desain + absensi (N3)",
+    chipRingkasMasuk === 1 && chipPenuhMasuk === 4 && catatanMasuk && counterMasuk === 1 &&
+      sumberMasuk === 2 && tombolSimpanMasuk && tombolBatalMasuk && bocorMasuk.length === 0,
+    `ringkas=${chipRingkasMasuk} penuh=${chipPenuhMasuk} catatan=${catatanMasuk} counter=${counterMasuk} sumber=${sumberMasuk} simpan=${tombolSimpanMasuk} batal=${tombolBatalMasuk} bocor=${bocorMasuk.join(",") || "0"}`,
+  );
+
+  // CEK13 — Penjualan Tunai 65.000 Kas + catatan -> T14 (debit 1-1010, kredit 4-4010).
+  await dialogMasuk.getByLabel("Nominal Pemasukan").fill("65000", { timeout: 15_000 });
+  await dialogMasuk
+    .getByLabel("Catatan Pemasukan / Keterangan")
+    .fill(KETERANGAN_MASUK_UJI, { timeout: 15_000 });
+  await dialogMasuk.getByRole("button", { name: "Simpan Pemasukan" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("status")).toContainText("Pemasukan tersimpan", {
+    timeout: 20_000,
+  });
+  const t14Tunai = (await rest(
+    "GET",
+    "journal_entries?select=id,kejadian,keterangan&kejadian=eq.T14&order=created_at.desc&limit=1",
+    jwt,
+  )) as { status: number; data: { id: string; keterangan: string | null }[] };
+  const barisT14Tunai = (await rest(
+    "GET",
+    `journal_lines?entry_id=eq.${t14Tunai.data[0]?.id ?? ""}&select=debit,kredit,accounts(kode)`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  const kasT14 = barisT14Tunai.data.find((r) => Number(r.debit) > 0)?.accounts.kode;
+  const pendapatanT14 = barisT14Tunai.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
+  const sumT14Tunai = barisT14Tunai.data.reduce((n, r) => n + Number(r.debit), 0);
+  catat(
+    "CEK13 Penjualan Tunai -> T14 debit Kas kredit 4-4010",
+    barisT14Tunai.data.length === 2 && sumT14Tunai === 65000 && kasT14 === "1-1010" &&
+      pendapatanT14 === "4-4010" && t14Tunai.data[0]?.keterangan === KETERANGAN_MASUK_UJI,
+    `entry=${(t14Tunai.data[0]?.id ?? "").slice(0, 8)} baris=${barisT14Tunai.data.length} jumlah=${sumT14Tunai} kas=${kasT14} pendapatan=${pendapatanT14} keterangan=${t14Tunai.data[0]?.keterangan}`,
+  );
+
+  // CEK14 — Lain-lain 70.000 Bank -> T14 kredit 4-4030 (akun baru).
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-ubah-kategori-masuk]").click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-chip-kategori-masuk='LAIN_LAIN']").click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-sumber-masuk='BANK']").click({ timeout: 15_000 });
+  await dialogMasuk.getByLabel("Nominal Pemasukan").fill("70000", { timeout: 15_000 });
+  await dialogMasuk.getByRole("button", { name: "Simpan Pemasukan" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("status")).toContainText("Pemasukan tersimpan", {
+    timeout: 20_000,
+  });
+  const t14Lain = (await rest(
+    "GET",
+    "journal_entries?select=id&kejadian=eq.T14&order=created_at.desc&limit=1",
+    jwt,
+  )) as { status: number; data: { id: string }[] };
+  const barisT14Lain = (await rest(
+    "GET",
+    `journal_lines?entry_id=eq.${t14Lain.data[0]?.id ?? ""}&select=debit,kredit,accounts(kode)`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  const pendapatanLain = barisT14Lain.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
+  const kasLain = barisT14Lain.data.find((r) => Number(r.debit) > 0)?.accounts.kode;
+  catat(
+    "CEK14 Lain-lain -> T14 kredit 4-4030",
+    barisT14Lain.data.length === 2 && kasLain === "1-1020" && pendapatanLain === "4-4030",
+    `baris=${barisT14Lain.data.length} kas=${kasLain} pendapatan=${pendapatanLain}`,
+  );
+
+  // CEK15 — Tambah Modal 100.000 Kas -> T13 kredit 3-3010; T13 BUKAN pendapatan
+  // (v_pnl_bulan pendapatan = basis + 65000 + 70000 saja).
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-ubah-kategori-masuk]").click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-chip-kategori-masuk='TAMBAH_MODAL']").click({ timeout: 15_000 });
+  await dialogMasuk.getByLabel("Nominal Pemasukan").fill("100000", { timeout: 15_000 });
+  await dialogMasuk.getByRole("button", { name: "Simpan Pemasukan" }).click({ timeout: 15_000 });
+  await expect(page.getByRole("status")).toContainText("Pemasukan tersimpan", {
+    timeout: 20_000,
+  });
+  const t13 = (await rest(
+    "GET",
+    "journal_entries?select=id&kejadian=eq.T13&order=created_at.desc&limit=1",
+    jwt,
+  )) as { status: number; data: { id: string }[] };
+  const barisT13 = (await rest(
+    "GET",
+    `journal_lines?entry_id=eq.${t13.data[0]?.id ?? ""}&select=debit,kredit,accounts(kode)`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  const ekuitasT13 = barisT13.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
+  const pnlSesudah = (await rest(
+    "GET",
+    `v_pnl_bulan?select=pendapatan&bulan=eq.${new Date().toISOString().slice(0, 7)}-01`,
+    jwt,
+  )) as { data: { pendapatan: string }[] };
+  const pendapatanSesudah = Number(pnlSesudah.data[0]?.pendapatan ?? "0");
+  catat(
+    "CEK15 Tambah Modal -> T13 3-3010; T13 tidak masuk pendapatan (P&L)",
+    barisT13.data.length === 2 && ekuitasT13 === "3-3010" &&
+      pendapatanSesudah === pendapatanBasis + 65000 + 70000,
+    `baris=${barisT13.data.length} ekuitas=${ekuitasT13} pnl=${pendapatanBasis}->${pendapatanSesudah} (harapan ${pendapatanBasis + 135000})`,
+  );
+
+  // CEK16 — pemilih pesanan (chip Pelunasan COD/DP): daftar = piutang>0;
+  // DRAFT tidak muncul; COD tidak ditawarkan; pilih -> record_payment T4.
+  await page.getByRole("button", { name: "Catat Masuk", exact: true }).click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-ubah-kategori-masuk]").click({ timeout: 15_000 });
+  await dialogMasuk.locator("[data-chip-kategori-masuk='PELUNASAN_COD_DP']").click({ timeout: 15_000 });
+  await expect(dialogMasuk.locator("[data-pilih-order]").first()).toBeVisible({ timeout: 15_000 });
+  const daftarPilih = await dialogMasuk.locator("[data-pilih-order]").count();
+  const adaOver = await dialogMasuk.locator(`[data-pilih-order='${orderOverId}']`).count();
+  const adaDraft = await dialogMasuk.locator(`[data-pilih-order='${orderDraftId}']`).count();
+  const codDiDialog = await dialogMasuk.getByText(/Catat COD|Kirim pesanan/).count();
+  await page.screenshot({ path: `${EVIDENCE}/g8e-pemilih-hp.png`, fullPage: true });
+  await dialogMasuk.locator(`[data-pilih-order='${orderOverId}']`).click({ timeout: 15_000 });
+  await expect(page.getByRole("status")).toContainText("Pelunasan tercatat", {
+    timeout: 20_000,
+  });
+  const t4Pemilih = (await rest(
+    "GET",
+    `journal_entries?order_id=eq.${orderOverId}&kejadian=eq.T4&select=id`,
+    jwt,
+  )) as { data: { id: string }[] };
+  const barisT4Pemilih = (await rest(
+    "GET",
+    `journal_lines?entry_id=eq.${t4Pemilih.data[0]?.id ?? ""}&select=debit,kredit,accounts(kode)`,
+    jwt,
+  )) as { data: BarisJurnal[] };
+  const bayarPemilih = (await rest(
+    "GET",
+    `payments?order_id=eq.${orderOverId}&select=jumlah`,
+    jwt,
+  )) as { data: { jumlah: string }[] };
+  const sisaPemilih = ((await rest(
+    "GET",
+    `v_piutang_ump?order_id=eq.${orderOverId}&select=piutang,status`,
+    jwt,
+  )) as { data: { piutang: string; status: string }[] }).data[0];
+  catat(
+    "CEK16 pemilih pesanan -> record_payment PELUNASAN (DRAFT absen; COD tidak ditawarkan)",
+    adaOver === 1 && adaDraft === 0 && codDiDialog === 0 && daftarPilih >= 1 &&
+      t4Pemilih.data.length === 1 && barisT4Pemilih.data.length === 2 &&
+      bayarPemilih.data.reduce((n, r) => n + Number(r.jumlah), 0) === 50000 &&
+      Number(sisaPemilih?.piutang ?? "-1") === 0 && sisaPemilih?.status === "DIKIRIM",
+    `daftar=${daftarPilih} over=${adaOver} draft=${adaDraft} cod=${codDiDialog} t4=${t4Pemilih.data.length} bayar=${bayarPemilih.data.reduce((n, r) => n + Number(r.jumlah), 0)} piutang=${sisaPemilih?.piutang} status=${sisaPemilih?.status} (nama/telepon di-mask — PII)`,
+  );
+
+  // CEK17 — guard negatif RPC catat_pemasukan (4 guard, 22023).
+  const pMasukNol = (await rest("POST", "rpc/catat_pemasukan", jwt, {
+    p_kategori: "PENJUALAN_TUNAI",
+    p_jumlah: 0,
+    p_sumber: "KAS",
+    p_tanggal: new Date().toISOString(),
+  })) as { status: number; data: { message?: string } };
+  const pMasukKategori = (await rest("POST", "rpc/catat_pemasukan", jwt, {
+    p_kategori: "MODAL_LUAAR",
+    p_jumlah: 1000,
+    p_sumber: "KAS",
+    p_tanggal: new Date().toISOString(),
+  })) as { status: number; data: { message?: string } };
+  const pMasukSumber = (await rest("POST", "rpc/catat_pemasukan", jwt, {
+    p_kategori: "PENJUALAN_TUNAI",
+    p_jumlah: 1000,
+    p_sumber: "EWALLET",
+    p_tanggal: new Date().toISOString(),
+  })) as { status: number; data: { message?: string } };
+  const pMasukKet = (await rest("POST", "rpc/catat_pemasukan", jwt, {
+    p_kategori: "PENJUALAN_TUNAI",
+    p_jumlah: 1000,
+    p_sumber: "KAS",
+    p_tanggal: new Date().toISOString(),
+    p_keterangan: "a".repeat(201),
+  })) as { status: number; data: { message?: string } };
+  catat(
+    "CEK17 guard negatif catat_pemasukan",
+    pMasukNol.status >= 400 && /JUMLAH_TIDAK_VALID/.test(pMasukNol.data.message ?? "") &&
+      pMasukKategori.status >= 400 && /KATEGORI_TIDAK_VALID/.test(pMasukKategori.data.message ?? "") &&
+      pMasukSumber.status >= 400 && /SUMBER_TIDAK_VALID/.test(pMasukSumber.data.message ?? "") &&
+      pMasukKet.status >= 400 && /KETERANGAN_TIDAK_VALID/.test(pMasukKet.data.message ?? ""),
+    `nol=${pMasukNol.data.message} kategori=${pMasukKategori.data.message} sumber=${pMasukSumber.data.message} ket=${pMasukKet.data.message}`,
+  );
+
+  // CEK18 — N2 label riwayat: fallback akun lawan (T13 'Tambah Modal' tanpa
+  // keterangan) + keterangan menimpa + Pelunasan = 'Pesanan <nomor>'.
+  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await expect(page.locator("[data-riwayat-item]").first()).toBeVisible({ timeout: 15_000 });
+  const itemsRiwayatMasuk = page.locator("[data-riwayat-item]");
+  const jumlahRiwayatMasuk = await itemsRiwayatMasuk.count();
+  let labelT13 = false;
+  let labelKet = false;
+  let labelPesananBaru = false;
+  const t13NomorPemilih = ((await rest(
+    "GET",
+    `orders?id=eq.${orderOverId}&select=nomor`,
+    jwt,
+  )) as { data: { nomor: string }[] }).data[0]?.nomor ?? "";
+  for (let i = 0; i < jumlahRiwayatMasuk; i += 1) {
+    const label = (
+      await itemsRiwayatMasuk.nth(i).locator("[data-label]").innerText({ timeout: 15_000 })
+    ).trim();
+    if (label === "Tambah Modal") {
+      labelT13 = true;
+    }
+    if (label === KETERANGAN_MASUK_UJI) {
+      labelKet = true;
+    }
+    if (t13NomorPemilih && label === `Pesanan ${t13NomorPemilih}`) {
+      labelPesananBaru = true;
+    }
+  }
+  catat(
+    "CEK18 label riwayat N2 (akun lawan/keterangan/pesanan)",
+    labelT13 && labelKet && labelPesananBaru,
+    `t13=${labelT13} ket=${labelKet} pesanan=${labelPesananBaru} items=${jumlahRiwayatMasuk}`,
   );
 
   writeFileSync(

@@ -1,0 +1,10 @@
+﻿      275 |   const kodeKas = baris.data.find((r) => Number(r.kredit) > 0)?.accounts.kode;
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:272:28
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-d02ea-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:183:1 ΓÇ║ G8c: keuangan ΓÇö chips, P&L, piutang+Catat Lunas, ubah kategori ΓöÇΓöÇ

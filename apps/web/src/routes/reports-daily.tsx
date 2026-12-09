@@ -1214,7 +1214,10 @@ function ModalCatatMasuk({
 
   useEffect(() => {
     inputRef.current?.focus();
-  }, []);
+    // Pemilih pesanan wajib data piutang segar saat modal dibuka (bisa saja
+    // order ber-sisa dibuat di luar modal sejak halaman terakhir dimuat).
+    void qc.invalidateQueries({ queryKey: ["piutang-ump", businessId] });
+  }, [businessId, qc]);
 
   useEffect(() => {
     const padaTombol = (event: KeyboardEvent) => {
