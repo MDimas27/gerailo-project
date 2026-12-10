@@ -42,7 +42,6 @@ export function groupingRekapWib(
   kas: BarisKasWib[],
   orders: BarisOrderHarian[],
 ): HariRekapWib[] {
-  const hariIniWib = tanggalWibIso(sekarang);
   const daftar: string[] = [];
   const sekarangWib = new Date(sekarang.getTime() + OFFSET_WIB_MS);
   for (let i = 6; i >= 0; i--) {
