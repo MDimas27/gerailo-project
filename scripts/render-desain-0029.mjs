@@ -5,7 +5,7 @@
 // Pemakaian:
 //   node scripts/render-desain-0029.mjs --out docs/evidence/0029/prep-visual
 import { chromium } from "@playwright/test";
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, writeFileSync } from "node:fs";
 import { resolve, join } from "node:path";
 
 const argv = process.argv.slice(2);
@@ -37,7 +37,6 @@ try {
     if (!fsExtra.existsSync(htmlPath)) {
       htmlPath = resolve(join("design/stitch", slug, "code.html"));
     }
-    const html = readFileSync(htmlPath, "utf8");
     for (const vp of VIEWPORTS) {
       const ctx = await browser.newContext({ viewport: { width: vp.width, height: vp.height } });
       const page = await ctx.newPage();
