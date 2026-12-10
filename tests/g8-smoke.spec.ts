@@ -248,8 +248,8 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   catat("CEK0 bundle", true, bundleHarap);
 
   // 0029: id usaha utama (usePrimaryBusiness = created_at ASC pertama) —
-  // semua REST pembanding UI wajib discope (user bisa punya >1 usaha uji).
-  const idUsaha = await idUsahaUtama0029(jwt);
+  // semua REST pembanding UI wajib discope (user bisa punya >1 usaha uji);
+  // dihitung SETELAH jwt tersedia (bawah).
 
   // CEK0b (G8d/C1) — judul ala desain "Laporan & Keuangan" (RED dulu).
   const judulKeuangan = await page
@@ -306,6 +306,9 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   });
 
   const jwt = await ambilJwt();
+  // 0029: id usaha utama (usePrimaryBusiness = created_at ASC pertama) —
+  // semua REST pembanding UI wajib discope (user bisa punya >1 usaha uji).
+  const idUsaha = await idUsahaUtama0029(jwt);
   expect(jwt.length).toBeGreaterThan(50);
   const entri = (await rest(
     "GET",
