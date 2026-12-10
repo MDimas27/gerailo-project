@@ -119,14 +119,18 @@ async function idUsahaUtama0029(jwt: string): Promise<string> {
 
 type BarisJurnal = { debit: string; kredit: string; accounts: { kode: string } };
 
-/** Metrik kas/bank RENTANG WIB — formula dideklarasikan (dipakai UI & spec sama). */
+/** Metrik kas/bank RENTANG WIB - formula dideklarasikan (dipakai UI & spec sama).
+ * 0029: WAJIB scope business_id (usePrimaryBusiness = 1 usaha; REST tanpa
+ * filter menjumlah SEMUA usaha milik user — temuan smoke). */
 async function metrikKas(
   jwt: string,
   rentang: { mulai: string; selesai: string },
+  businessId?: string,
 ): Promise<{ masuk: bigint; keluar: bigint; nMasuk: number; nKeluar: number }> {
+  const scope = businessId ? `&business_id=eq.${businessId}` : "";
   const res = (await rest(
     "GET",
-    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentang.mulai}&tanggal=lt.${rentang.selesai}`,
+    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)${scope}&tanggal=gte.${rentang.mulai}&tanggal=lt.${rentang.selesai}`,
     jwt,
   )) as { data: BarisJurnal[] };
   let masuk = 0n;
@@ -242,6 +246,10 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
     })
     .toBe(`/assets/${bundleHarap}`);
   catat("CEK0 bundle", true, bundleHarap);
+
+  // 0029: id usaha utama (usePrimaryBusiness = created_at ASC pertama) —
+  // semua REST pembanding UI wajib discope (user bisa punya >1 usaha uji).
+  const idUsaha = await idUsahaUtama0029(jwt);
 
   // CEK0b (G8d/C1) — judul ala desain "Laporan & Keuangan" (RED dulu).
   const judulKeuangan = await page
@@ -392,7 +400,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   const chipDefault = await page
     .locator("[data-chip-periode='BULAN_INI']")
     .getAttribute("aria-pressed", { timeout: 15_000 });
-  const metrikBulan = await metrikKas(jwt, rentangWib("BULAN_INI"));
+  const metrikBulan = await metrikKas(jwt, rentangWib("BULAN_INI"), idUsaha);
   await expect
     .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
     .toBe(Number(metrikBulan.masuk));
@@ -411,7 +419,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   const countKeluarBulan = await angkaKartu("outflow", "data-nilai-count");
 
   await page.locator("[data-chip-periode='HARI_INI']").click({ timeout: 15_000 });
-  const metrikHari = await metrikKas(jwt, rentangWib("HARI_INI"));
+  const metrikHari = await metrikKas(jwt, rentangWib("HARI_INI"), idUsaha);
   await expect
     .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
     .toBe(Number(metrikHari.masuk));
@@ -422,7 +430,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   const keluarHari = await angkaKartu("outflow");
 
   await page.locator("[data-chip-periode='7_HARI']").click({ timeout: 15_000 });
-  const metrik7 = await metrikKas(jwt, rentangWib("7_HARI"));
+  const metrik7 = await metrikKas(jwt, rentangWib("7_HARI"), idUsaha);
   await expect
     .poll(() => angkaKartu("inflow"), { timeout: 15_000 })
     .toBe(Number(metrik7.masuk));
@@ -433,7 +441,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
     .slice(0, 10);
   await page.locator("[data-chip-periode='PILIH_TANGGAL']").click({ timeout: 15_000 });
   await page.getByLabel("Pilih tanggal periode").fill(tanggalLampau, { timeout: 15_000 });
-  const metrikTanggal = await metrikKas(jwt, rentangWib("TANGGAL", tanggalLampau));
+  const metrikTanggal = await metrikKas(jwt, rentangWib("TANGGAL", tanggalLampau), idUsaha);
   await expect
     .poll(() => angkaKartu("outflow"), { timeout: 15_000 })
     .toBe(Number(metrikTanggal.keluar));
@@ -455,7 +463,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   const bulanWib = hariIniWib().slice(0, 7);
   const pnl = (await rest(
     "GET",
-    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWib}-01`,
+    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWib}-01&business_id=eq.${idUsaha}`,
     jwt,
   )) as { data: { pendapatan: string; hpp: string; beban: string; laba_kotor: string }[] };
   const pnlRow = pnl.data[0];
@@ -611,7 +619,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   await gotoKeuangan(page);
   const viutang = (await rest(
     "GET",
-    "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=200",
+    "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=200&business_id=eq." + idUsaha,
     jwt,
   )) as { data: { order_id: string; nomor: string; status: string; piutang: string; uang_muka: string }[] };
   const totalPiutang = viutang.data.reduce((n, r) => n + Number(r.piutang), 0);
@@ -1637,7 +1645,6 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
 
   // CEK32 - tab Laba Rugi = REST (v_pnl_bulan bulan WIB + v_laba_produk_bulan).
   const bulanWibLaba = hariIniWib().slice(0, 7);
-  const idUsaha = await idUsahaUtama0029(jwt);
   const pnlLaba = (await rest(
     "GET",
     `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWibLaba}-01&business_id=eq.${idUsaha}`,
