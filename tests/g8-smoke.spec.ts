@@ -622,7 +622,9 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   await gotoKeuangan(page);
   const viutang = (await rest(
     "GET",
-    "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=200&business_id=eq." + idUsaha,
+    // 0029: business_id scope + limit 1000 (data uji 211 baris > limit lama 200
+    // — REST terpotong membuat harapan salah; paginasi penuh = pola UI T4j).
+    "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=1000&business_id=eq." + idUsaha,
     jwt,
   )) as { data: { order_id: string; nomor: string; status: string; piutang: string; uang_muka: string }[] };
   const totalPiutang = viutang.data.reduce((n, r) => n + Number(r.piutang), 0);
