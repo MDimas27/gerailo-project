@@ -1,0 +1,9 @@
+﻿
+Running 5 tests using 1 worker
+
+[1/5] tests\beranda-smoke.spec.ts:51:1 ΓÇ║ G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas
+[2/5] tests\katalog-smoke.spec.ts:104:1 ΓÇ║ Slice B: katalog publik buyer + seller + og + negatif
+[3/5] tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment
+[4/5] tests\m8-smoke.spec.ts:95:1 ΓÇ║ M8 smoke penuh: share ΓåÆ status di link sama ΓåÆ rotasi 404
+[5/5] tests\m8-t10-smoke.spec.ts:84:1 ΓÇ║ M8 T10 smoke: Pengaturan ΓåÆ nama toko & rekening berubah di halaman pembeli
+  5 passed (56.6s)

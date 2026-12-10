@@ -1,12 +1,13 @@
 # W4-0029 — Tab Keuangan ala Stitch (4 tab state + 3 layar baru + view laba produk)
 
 > W4-0029-TAB-KEUANGAN.md · dibuat oleh /ecc-plan pada 10 Des 2026 · status:
-> **SIAP EKSEKUSI — GATE PLAN ACC final** (verdict arsitek ACC DISARANKAN +
-> **ketukan founder: ACC routing GLM penuh + mulai T1, 10 Des**) · GATE PREP
-> **ACC founder 10 Des (Q1–Q5 + 4 ruling)** · GATE PLAN rulings **N1 re-ship
-> + N3 WIB diterapkan; N2 routing = ACC founder** · label commit `0029: T<n>`
-> · tag `0029-production-v1` SEBELUM docs (#75) · merge ≤ 14 Des (soak ≥2
-> hari) · checkpoint 19 Des tetap (Track D).
+> **SELESAI — PRODUKSI 10 Des** (tag `0029-production-v1` → `e421529`, review
+> MERGE; CI `48465512645` + approval founder; bundle `index-HU4gIvm-.js`;
+> Worker `f03603f6-29e8-42ad-8ea3-6be3a243da04`; rollback `cff9f179-…`) ·
+> GATE PREP **ACC founder 10 Des (Q1–Q5 + 4 ruling)** · GATE PLAN **ACC final
+> + N1 re-ship / N2 routing / N3 WIB diterapkan** · kanonik **pgTAP `Files=29,
+> Tests=879` · Vitest `491`** · smoke staging 42/42 + produksi 42/42 · regresi
+> 5/5 keduanya · merge ≤ 14 Des (soak ≥2 hari) · checkpoint 19 Des tetap.
 
 ## Tujuan sesi
 
@@ -123,12 +124,12 @@ render-desain-0029.mjs
 |---|---|---|---|---|
 | 0 | STEP 0 (paritas 4/4 EKSAK + 3 layar ekspor in-place + mikrocopy + DOM tab + 8 PNG) | riset+evidence | `docs/evidence/0029/prep-visual/` · `scripts/ekspor-0029.mjs` · `scripts/render-desain-0029.mjs` · `design/stitch/tab_*/code.html` | [x] |
 | 1 | **T1 migrasi 0029** — pgTAP `tests/0029_laba_produk_test.sql` DITULIS & DIJALANKAN MERAH dulu (`42P02` RED probe vs DB lokal; bukti log) → migrasi `packages/supabase/migrations/0029_laba_produk_bulan.sql` (SQL §Kontrak) → HIJAU (`1..58` 0 not ok — plan dikoreksi 30→58; temuan RED: unique index 0011:9 = P9a/P9b) → `supabase gen types` (`packages/supabase/types/db.ts` — commit bersama) + **DATA-MODEL §Views** (+ SSoT rujukan) di commit SAMA (#98) | migrasi+test | migrations/0029 · tests/0029_*.sql · types/db.ts · docs/DATA-MODEL.md | [x] |
-| 2 | **T2 helper RED-first** — Vitest MERAH (`Cannot find module`) → implement 3 helper shared baru di `apps/web/src/lib/`: `laba-produk.ts` (margin % guard pendapatan ≤0 → null, label "Terjual N" tanpa unit), `piutang-filter.ts` (`saringPiutang`: SEMUA/JATUH TEMPO/COD/DP_MASUK + count live), `rekap-harian.ts` (`groupingRekapWib` 7 hari dari baris kas WIB neto reversi + per metode bayar mapping kanal→label jujur "Transfer"/"Kas Tunai / COD"/"QRIS"/"Lainnya" — TANPA "BCA Bisnis", backlog #115-9; `formatRekapWa` template teks nol PII/token) → HIJAU | kode+test | apps/web/src/lib/{laba-produk,piutang-filter,rekap-harian}.ts + test | [ ] |
-| 3 | **T3 smoke RED (anti-overtake #115-1)** — CEK30+ DITULIS & DIJALANKAN vs bundle **pra-0029 yang live** (CEK0 bukti + log tersimpan) SEBELUM T4 di-push: FAIL struktur tab (tanpa bar tab / konten Laba Rugi) | test | tests/g8-smoke.spec.ts (CEK30–CEK39) · docs/evidence/0029/red-run/ | [ ] |
-| 4 | **T4 UI rebuild** — `reports-daily.tsx` dipecah: 4 file tab baru di `apps/web/src/routes/` (ruling Q5-ii) + rewire halaman (bar tab grid-cols-4 ala desain; default Arus Kas; state tanpa persisten; konten per tab: Arus Kas = hero+cards+CTA **di bawah kartu**+riwayat clickable **bottom-sheet** (detail: kejadian/tanggal/akun/keterangan/nominal + lightbox bukti bila ada + "Lihat pesanan" bila ber-order); Laba Rugi = kartu v_pnl_bulan rincian + margin + **daftar produk teruntung dari v_laba_produk_bulan** + Unduh CSV `/api/export/pnl`; Piutang = 2 kartu + filter + daftar + catatan pemula + CTA record_payment/WA; Rekap = Tutup Kas hari ini WIB + per metode bayar + Kirim Rekap ke WA + riwayat 7 hari **tanpa badge Seimbang**) — token desain EKSAK code.html (Q1); `check:mojibake` hijau; build + typecheck | UI | reports-daily.tsx + tab-*.tsx ×4 + tests/g8-smoke.spec.ts (CEK30+ HIJAU) | [ ] |
-| 5 | **T5 staging** — CI hijau 4/4 (quality+db-tests+migrate+deploy; pgTAP `Files=29` dari log) + smoke g8 staging penuh (CEK0–CEK39) + regresi `--workers=1` (beranda/m8-t10/katalog/M8 suite) + BEFORE/AFTER capture + evidence | ops | docs/evidence/0029/staging/ | [ ] |
-| 6 | **T6 produksi** — `gh workflow run Production` + ACC founder → migrasi 0029 ter-apply → smoke produksi (g8 + regresi) → **tag `0029-production-v1` SEBELUM docs** → provenance (CI, bundle, Worker Version ID, rollback) | ops | tag + docs/evidence/0029/produksi/ | [ ] |
-| 7 | **T7 review + laporan** — /ecc-review CEK1–CEK10 (area terlarang = `git diff --name-only`) + LESSONS #118 (angka pgTAP BARU dicatat #5) + **SSoT changelog v2.6** + AGENTS + ROADMAP + plan SELESAI + verify-manual-founder V1–V12 | docs | docs/evidence/0029/review.json · LESSONS · SSoT · AGENTS · ROADMAP | [ ] |
+| 2 | **T2 helper RED-first** — Vitest MERAH (`Cannot find module`) → implement 3 helper shared baru di `apps/web/src/lib/`: `laba-produk.ts` (margin % guard pendapatan ≤0 → null, label "Terjual N" tanpa unit), `piutang-filter.ts` (`saringPiutang`: SEMUA/JATUH TEMPO/COD/DP_MASUK + count live), `rekap-harian.ts` (`groupingRekapWib` 7 hari dari baris kas WIB neto reversi + per metode bayar mapping kanal→label jujur "Transfer"/"Kas Tunai / COD"/"QRIS"/"Lainnya" — TANPA "BCA Bisnis", backlog #115-9; `formatRekapWa` template teks nol PII/token) → HIJAU | kode+test | apps/web/src/lib/{laba-produk,piutang-filter,rekap-harian}.ts + test | [x] |
+| 3 | **T3 smoke RED (anti-overtake #115-1)** — CEK30+ DITULIS & DIJALANKAN vs bundle **pra-0029 yang live** (CEK0 bukti + log tersimpan) SEBELUM T4 di-push: FAIL struktur tab (tanpa bar tab / konten Laba Rugi) | test | tests/g8-smoke.spec.ts (CEK30–CEK39) · docs/evidence/0029/red-run/ | [x] |
+| 4 | **T4 UI rebuild** — `reports-daily.tsx` dipecah: 4 file tab baru di `apps/web/src/routes/` (ruling Q5-ii) + rewire halaman (bar tab grid-cols-4 ala desain; default Arus Kas; state tanpa persisten; konten per tab: Arus Kas = hero+cards+CTA **di bawah kartu**+riwayat clickable **bottom-sheet** (detail: kejadian/tanggal/akun/keterangan/nominal + lightbox bukti bila ada + "Lihat pesanan" bila ber-order); Laba Rugi = kartu v_pnl_bulan rincian + margin + **daftar produk teruntung dari v_laba_produk_bulan** + Unduh CSV `/api/export/pnl`; Piutang = 2 kartu + filter + daftar + catatan pemula + CTA record_payment/WA; Rekap = Tutup Kas hari ini WIB + per metode bayar + Kirim Rekap ke WA + riwayat 7 hari **tanpa badge Seimbang**) — token desain EKSAK code.html (Q1); `check:mojibake` hijau; build + typecheck | UI | reports-daily.tsx + tab-*.tsx ×4 + tests/g8-smoke.spec.ts (CEK30+ HIJAU) | [x] |
+| 5 | **T5 staging** — CI hijau 4/4 (quality+db-tests+migrate+deploy; pgTAP `Files=29` dari log) + smoke g8 staging penuh (CEK0–CEK39) + regresi `--workers=1` (beranda/m8-t10/katalog/M8 suite) + BEFORE/AFTER capture + evidence | ops | docs/evidence/0029/staging/ | [x] |
+| 6 | **T6 produksi** — `gh workflow run Production` + ACC founder → migrasi 0029 ter-apply → smoke produksi (g8 + regresi) → **tag `0029-production-v1` SEBELUM docs** → provenance (CI, bundle, Worker Version ID, rollback) | ops | tag + docs/evidence/0029/produksi/ | [x] |
+| 7 | **T7 review + laporan** — /ecc-review CEK1–CEK10 (area terlarang = `git diff --name-only`) + LESSONS #118 (angka pgTAP BARU dicatat #5) + **SSoT changelog v2.6** + AGENTS + ROADMAP + plan SELESAI + verify-manual-founder V1–V12 | docs | docs/evidence/0029/review.json · LESSONS · SSoT · AGENTS · ROADMAP | [x] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)
 
@@ -247,6 +248,41 @@ ini sesi-spesifik dan dicatat di LESSONS saat T7.
 - **T1 — plan(30) → plan(58)**: miscount awal (28 `lives_ok` + 30 assert);
   koreksi sebelum commit, run final `1..58` 0 not ok (bukti
   `docs/evidence/0029/hijau-pgtap/`).
+- **T1b — lint CI** (`html`/import tak terpakai di skrip STEP 0) — rerun
+  hijau.
+- **T2b/T2c — lint + tsc strict** pada file test baru (`hariIniWib`,
+  guard `noUncheckedIndexedAccess`) — rerun hijau.
+- **T4b–T4m — lima temuan smoke besar** (semua dinyatakan + fix RED-first
+  bila testable): (1) attr kontrak `data-sheet-riwayat` + bulan view
+  `YYYY-MM` + CEK30 sisi aktif + CEK33 `data-angka`; (2) **filter embed
+  PostgREST tidak menyaring parent** → guard klien kode (RED
+  90000n/65000n; shape `accounts.kode`); (3) reload + expect.poll (stale
+  #111-4); (4) **paginasi PGRST 1000** (data 1.282 baris) di kasRows/orderRows;
+  (5) **scope business_id** SEMUA REST pembanding (multi-usaha) + CEK8
+  `limit=200`→`1000` (211 baris) + urutan jwt/idUsaha.
+- **Spec N2 (dinyatakan)**: helper `bukaTab0029` + navigasi tab pada
+  CEK7b/7c/8/9/11/12 — panel MOUNTED-hidden; `gotoKeuangan` cache-buster
+  (CF edge cache #96).
+
+## Hasil produksi (T6, 10 Des)
+
+- Tag **`0029-production-v1` → `e421529`** (SEBELUM docs, #75).
+- CI `48465512645` (Production; approval founder); **migrasi `0029`
+  ter-apply** (view SAJA — additive; drop view = rollback DB aman);
+  bundle `index-HU4gIvm-.js`; Worker `f03603f6-29e8-42ad-8ea3-6be3a243da04`;
+  rollback Worker `cff9f179` (G8f-1); health OK.
+- Smoke produksi: **42/42 PASS** (CEK0 bundle fresh; CEK30–37 computed/REST
+  eksak: Laba Bersih 1.747.024; Rekap masuk 435.000/keluar 50.000; Seimbang
+  ABSEN) + regresi **5/5 suite (56,6 dtk)**.
+- Angka kanonik: **pgTAP `Files=29, Tests=879`** (CI `48461471640`; regresi
+  penuh 821+58) · **Vitest `491`** (Production quality).
+
+## Review (/ecc-review, 10 Des) — verdict: **MERGE**
+
+Bukti: `docs/evidence/0029/review.json` (CEK1–CEK10, 10 pass, 5 temuan
+non-blokir F1–F5). Area terlarang **nol** (`git diff 2738ec2..e421529
+--name-only` pola eksplisit kosong); N1–N3 ditegakkan; tag sebelum docs;
+mask PII; soak ≤14 Des (produksi 10 Des ≥2 hari sebelum 14 Des ✓).
 
 ## BACKLOG (temuan sesi ini yang di luar scope — tanpa ACC tidak dibuka)
 

@@ -1,0 +1,33 @@
+{
+  "stamp": "123500",
+  "shotDir": "docs/evidence/0029/",
+  "device": "audit statis (diff/log/bukti) + smoke staging & produksi 10 Des",
+  "bundle": "index-HU4gIvm-.js (produksi @ e421529)",
+  "ciRun": "48465512645 (produksi) · 48461471640 (staging kanonik) · 48439683226 (T1) · 48449378041 (T4)",
+  "versionId": "f03603f6-29e8-42ad-8ea3-6be3a243da04",
+  "rollback": "cff9f179-2415-4cc2-a75f-a1b76ec81e7b (G8f-1)",
+  "ruang_lingkup": "diff 2738ec2..e421529 — murni: migrasi 0029 (view additive) + lib/komponen UI + hooks scope/filter + spec; git diff --name-only pola terlarang (money/parser/worker/vite.config/auth/main/wrangler/.github) = KOSONG",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "T0 (STEP 0+plan), T1 (+T1b lint), T2 (+T2b/T2c), T3, T4 (UI; fix T4b-T4m terpisah), T5, T6 — label 0029: T<n>; fix kecil dinyatakan di tiap commit" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "git diff 2738ec2..e421529 --name-only: NOL money.ts/parser/apps-worker/vite.config/auth/main/index.html/wrangler/.github; satu-satunya DB = migrasi 0029 view additive (tanpa tabel/kolom/RPC baru); LaporanShell & komponen shared TIDAK disentuh" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "dari log CI: pgTAP Files=29 Tests=879 (48461471640, regresi penuh 821+58) · Vitest 491 (48465512645 quality) — dicatat LESSONS #5" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts nol sentuhan; uang BIGINT via money.ts di semua tab; angka UI = view/jurnal REST (data-nilai bigint)" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "view security_invoker + grants authenticated/service_role + revoke public/anon (pgTAP P2); lintas usaha 0 (P7); pengakuan = rules/01 §5 (P3-P6+P9: retur tersaring secara movement; HPP snapshot §4; BATAL pra-kirim keluar)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "secret-scan: commit T2 sempat DITOLAK Push Protection (log CI mentah memuat sb_secret) -> evidence disanitasi + amend; smoke-results tanpa href WA/nomor telepon (PII bersih); formatRekapWa guard unit (nol token/URL/telepon)" },
+    { "nama": "CEK7 scope ACC", "lulus": true, "detail": "Q1-Q5 + N1-N3 ditegakkan: struktur tab token eksak (computed C30); re-ship = P9a 23505 (unique index) + P9b guard movement; badge Seimbang/unit satuan/nama bank = DIHILANGKAN (ruling Q5-i + founder); 4 komponen di folder routes (Q5-ii); LaporanShell tak disentuh" },
+    { "nama": "CEK8 RED + urutan", "lulus": true, "detail": "RED tiga lapis terbukti: pgTAP 42P02 (log lokal + run), Vitest Cannot find module ×3 + guard-kode 90000n vs 65000n, smoke CEK30-37 8 FAIL vs bundle pra-0029 SEBELUM T4 (#115-1; bukti CEK0 CVnheaT6)" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "tag 0029-production-v1 -> e421529 SEBELUM docs T7; provenance lengkap" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "check:mojibake hijau; edit tool/node mechanical (#90-3) — tanpa roundtrip PowerShell; hash paritas FNV-1a UTF-16; mikrocopy kutip dari FILE (entity &amp;)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "infra", "blokir": false, "detail": "CF edge cache kadang menyajikan HTML/bundle lama belasan menit pasca-deploy (#96) -> gotoKeuangan cache-buster ?b= permanen di spec + tunggu TTL sebelum smoke" },
+    { "id": "F2", "jenis": "data", "blokir": false, "detail": "filter embed PostgREST accounts.kode=in.(...) TIDAK menyaring baris parent (embed null utk baris non-cocok) -> guard klien WAJIB di groupingRekapWib (RED dulu) — pola useKasRentangWib #111" },
+    { "id": "F3", "jenis": "data", "blokir": false, "detail": "PGRST default limit 1000 baris: query 7 hari terpotong (data uji 1.282) -> paginasi .range() di rekap; CEK8 limit 200 -> 1000 (211 baris)" },
+    { "id": "F4", "jenis": "data", "blokir": false, "detail": "REST pembanding wajib scope business_id (user uji punya >1 usaha; usePrimaryBusiness = created_at ASC) — idUsahaUtama0029 + filter di metrikKas/CEK7b/CEK8/CEK32/33/35" },
+    { "id": "F5", "jenis": "secret", "blokir": false, "detail": "salinan gh run view --log memuat raw sb_secret (Start local Supabase) -> GitHub Push Protection MENOLAK push -> evidence CI log wajib disanitasi (node sanitizer) sebelum commit" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "10 Des 2026",
+  "soak": "merge produksi 10 Des — sebelum 14 Des, lolos soak >=2 hari",
+  "tanpa_pii": true
+}

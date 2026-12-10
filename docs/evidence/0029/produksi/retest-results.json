@@ -1,0 +1,33 @@
+{
+  "stamp": "123000",
+  "shotDir": "docs/evidence/0029/produksi/",
+  "bundle": "index-HU4gIvm-.js (produksi @ 0029-production-v1 -> e421529)",
+  "ciRun": "48465512645 (Production; approval founder; migrasi 0029 ter-apply) · kanonik pgTAP dari CI 48461471640",
+  "versionId": "f03603f6-29e8-42ad-8ea3-6be3a243da04",
+  "rollback": "cff9f179-2415-4cc2-a75f-a1b76ec81e7b (G8f-1)",
+  "ruang_lingkup": "diff 2738ec2..e421529 — migrasi 0029 (view SAJA additive) + 3 helper lib + 4 komponen tab + reports-daily rebuild + use-reports (scope/filter/orderId read-only) + spec CEK30-39 + skrip debug/ekspor/render; area terlarang nol (git diff --name-only kosong utk money/parser/worker/vite.config/auth/main/wrangler/.github)",
+  "results": [
+    {
+      "nama": "T5 produksi (T6)",
+      "lulus": true,
+      "detail": "Production run 48465512645 (quality + deploy-production; approval founder 10 Des): migrasi 0029_laba_produk_bulan.sql ter-apply (log: Applying migration 0029); bundle index-HU4gIvm-.js; Worker f03603f6-29e8-42ad-8ea3-6be3a243da04; health OK; rollback Worker = cff9f179 (G8f-1); DB forward-only (drop view aman)"
+    },
+    {
+      "nama": "smoke g8 produksi CEK0-CEK37",
+      "lulus": true,
+      "detail": "42/42 PASS 0 FAIL (bundle fresh index-HU4gIvm-.js; CEK30 computed bar/aktif/nonaktif eksak; CEK31 default arus-kas + switch; CEK32 Laba Bersih 1.747.024 = v_pnl_bulan REST + produk Sosis Smoke M8/18,Sambal Uji/2 = v_laba_produk_bulan REST; CEK33 ump 131.000/sisa 215.000 = REST + filter 4 + daftar 14->11; CEK34 bottom-sheet + Lihat bukti; CEK35 Rekap masuk 435.000/keluar 50.000 = REST eksak + metode + wa.me + Seimbang=0; CEK36 CSV; CEK37 kartu<cta)"
+    },
+    {
+      "nama": "regresi produksi --workers=1",
+      "lulus": true,
+      "detail": "5/5 suite PASS 56,6 dtk (beranda + m8-t10 + katalog + m8-p1 + m8); PII bersih (tanpa href WA/nomor telepon di smoke-results)"
+    },
+    {
+      "nama": "tag-before-docs (#75)",
+      "lulus": true,
+      "detail": "tag 0029-production-v1 -> e421529 dibuat SEBELUM commit docs T7; provenance lengkap (CI run, bundle, Worker Version ID, rollback)"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=29, Tests=879 (CI 48461471640)", "vitest": "491 (Production 48465512645)" },
+  "tanpa_pii": true
+}
