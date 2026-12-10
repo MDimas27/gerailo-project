@@ -201,8 +201,18 @@ test.beforeAll(async () => {
   mkdirSync(EVIDENCE, { recursive: true });
 });
 
-test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async () => {
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+/** 0029 — goto keuangan + cache-buster query (CF edge cache kadang HIT
+ * menyajikan HTML/bundle lama sampai belasan menit — pola #96; router SPA
+ * mengabaikan query). */
+async function gotoKeuangan(halaman: Page): Promise<void> {
+  await halaman.goto(`${baseURL}/reports/daily?b=${Date.now()}`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+}
+
+test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () => {
+  await gotoKeuangan(page);
   await page.evaluate(async () => {
     if ("serviceWorker" in navigator) {
       for (const r of await navigator.serviceWorker.getRegistrations()) {
@@ -213,7 +223,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
     }
   });
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   await expect
     .poll(() => page.locator("script[src*='index-']").first().getAttribute("src"), {
       timeout: 30_000,
@@ -358,7 +368,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
 
   // CEK6 — viewport HP modal.
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   await page.getByRole("button", { name: "Catat Keluar", exact: true }).click({ timeout: 15_000 });
   const hpDialog = page.getByRole("dialog", { name: "Catat Uang Keluar" });
   await expect(hpDialog).toBeVisible({ timeout: 15_000 });
@@ -587,7 +597,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const orderDraftId = await buatOrder(`SMOKE G8C DRAFT ${stamp}`);
 
   // CEK8 — Piutang & UMP (saldo live; TIDAK ikut chips) + N1 + N2.
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   const viutang = (await rest(
     "GET",
     "v_piutang_ump?select=order_id,nomor,status,piutang,uang_muka&order=created_at.desc&limit=200",
@@ -1007,7 +1017,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
 
   // CEK18 — N2 label riwayat: fallback akun lawan (T13 'Tambah Modal' tanpa
   // keterangan) + keterangan menimpa + Pelunasan = 'Pesanan <nomor>'.
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   await expect(page.locator("[data-riwayat-item]").first()).toBeVisible({ timeout: 15_000 });
   const itemsRiwayatMasuk = page.locator("[data-riwayat-item]");
   const jumlahRiwayatMasuk = await itemsRiwayatMasuk.count();
@@ -1437,7 +1447,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
 
   // ===== G8f-1 — computed-style Design System (ACC GATE PREP Q3; N2/N3) =====
   // Kembali ke halaman Keuangan (CEK26 terakhir membuka halaman publik).
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   await expect(page.locator("[data-hero-saldo]")).toBeVisible({ timeout: 20_000 });
 
   // CEK27 — hero: bg primary-container + label on-primary-container + angka
@@ -1722,7 +1732,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   // CEK35 - tab Rekap Harian: hari ini WIB + per metode + kirim WA + guard Seimbang ABSEN.
   // 0029: reload dulu — query rekap berjalan saat mount; test sebelumnya
   // menulis entri kas (jurnal uji permanen #99) → tanpa reload angka stale.
-  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await gotoKeuangan(page);
   const rentangHari = rentangWib("HARI_INI");
   const kasRest0029 = (await rest(
     "GET",
