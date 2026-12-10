@@ -44,7 +44,7 @@ export function CustomerDetailPage() {
   const [sukses, setSukses] = useState<string | null>(null);
 
   if (businessPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -52,7 +52,7 @@ export function CustomerDetailPage() {
   }
 
   if (customer.isPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat pelanggan...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat pelanggan...</p>;
   }
 
   if (customer.error || !customer.data) {
@@ -143,24 +143,24 @@ export function CustomerDetailPage() {
             {labelPelangganArsip(data.aktif)}
           </Badge>
         </div>
-        <p className="font-label-md tabular-nums text-label-md text-secondary">{data.telepon}</p>
+        <p className="font-label-md tabular-nums text-label-md text-text-secondary">{data.telepon}</p>
       </header>
 
       <div className="grid grid-cols-3 gap-2">
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Total belanja</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Total belanja</p>
           <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {formatRupiah(stat.totalBelanja)}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Frekuensi</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Frekuensi</p>
           <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {stat.frekuensi}Ã—
           </p>
         </Card>
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Terakhir</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Terakhir</p>
           <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {stat.tanggalTerakhir
               ? tanggal.format(new Date(stat.tanggalTerakhir))
@@ -248,7 +248,7 @@ export function CustomerDetailPage() {
           ) : null}
         </div>
         {punyaOrder ? (
-          <p className="font-label-sm text-label-sm text-secondary">
+          <p className="font-label-sm text-label-sm text-text-secondary">
             Pelanggan ini punya pesanan, jadi tidak bisa dihapus. Gunakan
             Arsipkan agar riwayat jurnal tetap utuh.
           </p>
@@ -258,13 +258,13 @@ export function CustomerDetailPage() {
       <Card className="flex flex-col gap-2">
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Histori pesanan</h2>
         {orders.isPending ? (
-          <p className="font-body-md text-body-md text-secondary">Memuat pesanan...</p>
+          <p className="font-body-md text-body-md text-text-secondary">Memuat pesanan...</p>
         ) : orders.error ? (
           <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
             Gagal memuat pesanan.
           </p>
         ) : (orders.data ?? []).length === 0 ? (
-          <p className="font-body-md text-body-md text-secondary">Belum ada pesanan.</p>
+          <p className="font-body-md text-body-md text-text-secondary">Belum ada pesanan.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {(orders.data ?? []).map((order) => (
@@ -279,7 +279,7 @@ export function CustomerDetailPage() {
                   >
                     {order.nomor}
                   </Link>
-                  <p className="font-label-sm text-label-sm text-secondary">
+                  <p className="font-label-sm text-label-sm text-text-secondary">
                     {labelStatus(order.status as never)} ·{" "}
                     {tanggal.format(new Date(order.created_at))}
                   </p>

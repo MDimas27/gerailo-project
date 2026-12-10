@@ -150,7 +150,14 @@ test("G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep", async () 
   await cekGaya("GS5 tab nonaktif bg-surface", tabNonaktif, "backgroundColor", "rgb(255, 255, 255)");
   await cekGaya("GS5 tab nonaktif on-surface-variant", tabNonaktif, "color", "rgb(62, 73, 71)");
   await cekGaya("GS5 tab nonaktif label-md 13px", tabNonaktif, "fontSize", "13px");
-  await cekGaya("GS5 tab nonaktif rounded-full", tabNonaktif, "borderRadius", "9999px");
+  // GS5 — borderRadius: rounded-full di Chrome = calc(infinity*1px) →
+  // computed ~3.35e7px (desain memakai rounded-full yang sama) → assert numerik.
+  const radiusTab = parseFloat(await gaya(tabNonaktif, "borderRadius"));
+  catat(
+    "GS5 tab nonaktif rounded-full",
+    Number.isFinite(radiusTab) && radiusTab > 1000,
+    `borderRadius aktual=${radiusTab}px harap=9999px / pill penuh`,
+  );
 
   // GS6 — badge "Lunas" ala desain: teks text-status-success (transparent bg) label-sm 11px/600
   // (kelola_pesanan/code.html:297 — inline-flex text-status-success font-label-sm).

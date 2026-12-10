@@ -64,7 +64,7 @@ export function StockAdjustPage() {
   }, [overview.data?.movements, selected]);
 
   if (businessPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -128,7 +128,7 @@ export function StockAdjustPage() {
           ← Stok produk
         </Link>
         <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Catat stok</h1>
-        <p className="font-body-md text-body-md text-secondary">
+        <p className="font-body-md text-body-md text-text-secondary">
           Tambah pasokan masuk atau sesuaikan stok lewat opname. Stok tidak pernah
           diedit langsung.
         </p>
@@ -153,7 +153,7 @@ export function StockAdjustPage() {
           </Label>
 
           {selected ? (
-            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-secondary">
+            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-text-secondary">
               <p>
                 Saldo saat ini:{" "}
                 <span className="font-semibold tabular-nums text-on-surface">
@@ -192,7 +192,7 @@ export function StockAdjustPage() {
               value={form.qty}
               onChange={(event) => update({ qty: event.target.value })}
             />
-            <p className="font-body-sm font-normal text-body-sm text-secondary">
+            <p className="font-body-sm font-normal text-body-sm text-text-secondary">
               {form.jenis === "PENYESUAIAN"
                 ? "Gunakan minus untuk mengurangi stok. Penyesuaian yang membuat saldo minus akan ditolak."
                 : "Jumlah barang yang masuk."}
@@ -209,7 +209,7 @@ export function StockAdjustPage() {
                 value={form.harga_beli}
                 onChange={(event) => update({ harga_beli: event.target.value })}
               />
-              <p className="font-body-sm font-normal text-body-sm text-secondary">
+              <p className="font-body-sm font-normal text-body-sm text-text-secondary">
                 Kosongkan bila belum tahu harga beli. HPP tidak berubah dan
                 ditampilkan "HPP belum di-set".
               </p>
@@ -237,11 +237,11 @@ export function StockAdjustPage() {
             <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
               Data jurnal pembelian (T8)
             </h2>
-            <p className="font-body-sm tabular-nums text-body-sm text-secondary">
+            <p className="font-body-sm tabular-nums text-body-sm text-text-secondary">
               Masuk terakhir: {prefill.qty.toString()} pcs @{" "}
               {formatRupiah(prefill.hargaBeli)} = {formatRupiah(prefill.total)}
             </p>
-            <p className="font-body-sm text-body-sm text-secondary">
+            <p className="font-body-sm text-body-sm text-text-secondary">
               Jurnal T8 dicatat manual. Bila tidak dicatat atau diedit, nilai
               persediaan di jurnal bisa berbeda dari stok fisik.
             </p>

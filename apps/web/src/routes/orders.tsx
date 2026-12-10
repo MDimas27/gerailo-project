@@ -71,7 +71,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
           <p className="truncate font-label-md font-semibold tabular-nums text-on-surface">
             {order.nomor}
           </p>
-          <p className="truncate font-body-sm text-body-sm text-secondary">{order.nama_pelanggan}</p>
+          <p className="truncate font-body-sm text-body-sm text-text-secondary">{order.nama_pelanggan}</p>
         </div>
         <Badge variant={variantStatus(order.status)} className="font-label-sm text-label-sm">
           {ringkasan.label}
@@ -94,7 +94,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
             />
           ))}
         </div>
-        <p className="font-body-sm text-[11px] text-secondary">
+        <p className="font-body-sm text-[11px] text-text-secondary">
           {order.status === "BATAL"
             ? "Dibatalkan"
             : aktif
@@ -111,11 +111,11 @@ function OrderCard({ order }: { order: OrderRecord }) {
             src={urlGambarPublik(order.items[0].foto_paths[0])}
           />
         ) : (
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-secondary">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-text-secondary">
             <ImageIcon aria-hidden="true" className="size-4" />
           </span>
         )}
-        <p className="min-w-0 flex-1 truncate font-body-sm text-body-sm text-secondary">
+        <p className="min-w-0 flex-1 truncate font-body-sm text-body-sm text-text-secondary">
           {order.items.length === 0
             ? "Belum ada item"
             : `${order.items[0]?.nama_produk ?? "Produk"} × ${order.items[0]?.qty ?? 0}${
@@ -133,7 +133,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
             ? `DP masuk: ${formatRupiah(order.sudah_dibayar)}`
             : "Belum ada pembayaran"}
         </span>
-        <span className="text-secondary">
+        <span className="text-text-secondary">
           Sisa:{" "}
           <span className="font-semibold tabular-nums text-status-warning">
             {formatRupiah(sisa)}
@@ -151,11 +151,11 @@ function OrderCard({ order }: { order: OrderRecord }) {
             {ringkasan.pembayaran}
           </Badge>
         )}
-        <span className="font-body-sm text-[11px] text-secondary">
+        <span className="font-body-sm text-[11px] text-text-secondary">
           {new Date(order.created_at).toLocaleDateString("id-ID")}
         </span>
         {ringkasan.aksi.kind !== "TIDAK_ADA" ? (
-          <span className="font-body-sm text-body-sm text-secondary">Langkah: {ringkasan.aksi.label}</span>
+          <span className="font-body-sm text-body-sm text-text-secondary">Langkah: {ringkasan.aksi.label}</span>
         ) : null}
       </div>
 
@@ -211,7 +211,7 @@ export function OrdersPage() {
   const orders = useOrders(business?.id, { status: "SEMUA" });
 
   if (isPending) {
-    return <p className="p-6 font-body-sm text-body-sm text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-sm text-body-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (error) {
@@ -249,7 +249,7 @@ export function OrdersPage() {
       <label className="relative block">
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary"
         />
         <input
           className="min-h-11 w-full rounded-xl bg-surface pl-9 pr-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
@@ -294,7 +294,7 @@ export function OrdersPage() {
       </div>
 
       {orders.isPending ? (
-        <p className="font-body-sm text-body-sm text-secondary">Memuat pesanan...</p>
+        <p className="font-body-sm text-body-sm text-text-secondary">Memuat pesanan...</p>
       ) : null}
 
       {orders.error ? (
@@ -304,14 +304,14 @@ export function OrdersPage() {
       ) : null}
 
       {!orders.isPending && !orders.error ? (
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           {daftar.length} pesanan
           {cari.trim() ? ` cocok dengan “${cari.trim()}”` : ""}
         </p>
       ) : null}
 
       {!orders.isPending && !orders.error && daftar.length === 0 ? (
-        <Card className="p-5 font-body-sm text-body-sm text-secondary">
+        <Card className="p-5 font-body-sm text-body-sm text-text-secondary">
           {cari.trim()
             ? `Tidak ada pesanan yang cocok dengan “${cari.trim()}”.`
             : `Belum ada pesanan di kelompok ${labelFilter(lane).toLowerCase()}.`}

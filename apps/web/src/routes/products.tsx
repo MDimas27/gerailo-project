@@ -96,7 +96,7 @@ function ProductCard({ product }: { product: ProductListItem }) {
       </p>
 
       {product.aliases.length > 0 ? (
-        <p className="line-clamp-1 font-body-sm text-body-sm text-secondary">
+        <p className="line-clamp-1 font-body-sm text-body-sm text-text-secondary">
           Alias: {product.aliases.join(", ")}
         </p>
       ) : null}
@@ -137,7 +137,7 @@ export function ProductsPage() {
   }, [products.data, search, showArchived]);
 
   if (isPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat produk...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat produk...</p>;
   }
 
   if (error) {
@@ -181,19 +181,19 @@ export function ProductsPage() {
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Produk aktif</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Produk aktif</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">{activeProducts.length}</p>
         </Card>
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Stok aman</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Stok aman</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-success">{safeCount}</p>
         </Card>
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Menipis</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Menipis</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-warning">{lowCount}</p>
         </Card>
         <Card className="p-3">
-          <p className="font-label-sm text-label-sm text-secondary">Habis</p>
+          <p className="font-label-sm text-label-sm text-text-secondary">Habis</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-danger">{emptyCount}</p>
         </Card>
       </div>
@@ -203,7 +203,7 @@ export function ProductsPage() {
           <span className="sr-only">Cari produk</span>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary"
           />
           <Input
             className="pl-9"
@@ -213,7 +213,7 @@ export function ProductsPage() {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
-        <label className="flex items-center gap-2 font-body-sm text-body-sm text-secondary">
+        <label className="flex items-center gap-2 font-body-sm text-body-sm text-text-secondary">
           <input
             checked={showArchived}
             className="size-4 rounded border-border text-primary"
@@ -225,7 +225,7 @@ export function ProductsPage() {
       </div>
 
       {products.isPending ? (
-        <p className="font-body-md text-body-md text-secondary">Memuat produk...</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memuat produk...</p>
       ) : products.error ? (
         <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat produk. Coba muat ulang halaman.
@@ -235,7 +235,7 @@ export function ProductsPage() {
           <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
             {search ? "Produk tidak ditemukan" : "Belum ada produk"}
           </h2>
-          <p className="mt-1 font-body-md text-body-md text-secondary">
+          <p className="mt-1 font-body-md text-body-md text-text-secondary">
             {search
               ? "Coba kata kunci lain atau cek alias produk."
               : "Tambah produk pertama supaya bisa dipakai di Smart Paste dan pesanan."}

@@ -68,7 +68,7 @@ function BarisNilai({
   return (
     <div className="flex items-start justify-between gap-3 border-b border-border py-2 last:border-0">
       <div className="min-w-0">
-        <p className="font-body-sm text-body-sm text-secondary">{label}</p>
+        <p className="font-body-sm text-body-sm text-text-secondary">{label}</p>
         <p className="break-words font-body-md font-medium text-body-md text-on-surface">{nilai}</p>
       </div>
       <Penanda source={sumber} />
@@ -200,7 +200,7 @@ export function PastePage() {
           </span>
           <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Smart Paste</h1>
         </div>
-        <p className="font-body-md text-body-md text-secondary">
+        <p className="font-body-md text-body-md text-text-secondary">
           Tempel chat WhatsApp, lalu periksa hasilnya sebelum disimpan. Pola
           dibaca dulu — bantuan AI hanya bila perlu.
         </p>
@@ -212,7 +212,7 @@ export function PastePage() {
             Teks pesanan WhatsApp
           </label>
           <button
-            className="inline-flex items-center gap-1 font-label-sm font-semibold text-label-sm text-secondary hover:text-status-danger"
+            className="inline-flex items-center gap-1 font-label-sm font-semibold text-label-sm text-text-secondary hover:text-status-danger"
             type="button"
             onClick={() => {
               setTeks("");
@@ -236,7 +236,7 @@ export function PastePage() {
             }}
           />
         </div>
-        <p className="text-right font-body-sm tabular-nums text-body-sm text-secondary">
+        <p className="text-right font-body-sm tabular-nums text-body-sm text-text-secondary">
           {teks.length} karakter
         </p>
         <Button
@@ -268,7 +268,7 @@ export function PastePage() {
               {ringkasVerifikasi(extraction).cocok} informasi cocok otomatis,{" "}
               {ringkasVerifikasi(extraction).perlu} butir perlu diperiksa.
             </p>
-            <p className="font-body-sm text-body-sm text-secondary">
+            <p className="font-body-sm text-body-sm text-text-secondary">
               {extraction.sumber === "AI" ? "Dibantu AI" : "Dibaca otomatis"} ·
               Total sementara {formatRupiah(extraction.total)}
             </p>
@@ -306,7 +306,7 @@ export function PastePage() {
           <Card className="flex flex-col gap-3">
             <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Item terdeteksi</h2>
             {extraction.items.length === 0 ? (
-              <p className="font-body-md text-body-md text-secondary">
+              <p className="font-body-md text-body-md text-text-secondary">
                 Produk belum ditemukan. Pilih manual di halaman konfirmasi.
               </p>
             ) : (
@@ -320,7 +320,7 @@ export function PastePage() {
                       <p className="font-label-lg font-semibold text-label-lg text-on-surface">
                         {item.nama_produk.value ?? "Produk belum ditemukan"}
                       </p>
-                      <p className="font-body-sm text-body-sm text-secondary">
+                      <p className="font-body-sm text-body-sm text-text-secondary">
                         {item.qty.value ?? 0} × {formatRupiah(item.harga_satuan.value ?? "0")}
                       </p>
                     </div>
@@ -348,7 +348,7 @@ export function PastePage() {
                     </div>
                   ) : null}
 
-                  <label className="flex flex-col gap-1 font-body-sm text-body-sm text-secondary">
+                  <label className="flex flex-col gap-1 font-body-sm text-body-sm text-text-secondary">
                     Produk katalog
                     <select
                       className="min-h-11 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"

@@ -59,7 +59,7 @@ function StockCard({
           <h2 className="truncate font-label-lg font-semibold text-label-lg text-on-surface">
             {product.nama}
           </h2>
-          <p className="font-body-sm tabular-nums text-body-sm text-secondary">
+          <p className="font-body-sm tabular-nums text-body-sm text-text-secondary">
             HPP: {formatHppLabel(product.hpp_rata_rata)} · Jual:{" "}
             {formatRupiah(product.harga_jual)}
           </p>
@@ -69,13 +69,13 @@ function StockCard({
 
       <div className="flex items-end justify-between gap-2">
         <div>
-          <p className="font-body-sm text-body-sm text-secondary">Saldo stok</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Saldo stok</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
             {product.saldo.toString()}
-            <span className="ml-1 font-body-sm font-normal text-body-sm text-secondary">pcs</span>
+            <span className="ml-1 font-body-sm font-normal text-body-sm text-text-secondary">pcs</span>
           </p>
         </div>
-        <p className="font-body-sm tabular-nums text-body-sm text-secondary">
+        <p className="font-body-sm tabular-nums text-body-sm text-text-secondary">
           Minimum: {product.stok_min} pcs
         </p>
       </div>
@@ -95,7 +95,7 @@ function StockCard({
       ) : null}
 
       {prefill ? (
-        <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-secondary">
+        <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-text-secondary">
           <p className="font-semibold text-on-surface">Data jurnal pembelian (T8)</p>
           <p className="mt-0.5 tabular-nums">
             Masuk terakhir: {prefill.qty.toString()} pcs @{" "}
@@ -187,7 +187,7 @@ export function StockPage() {
   }, [products]);
 
   if (businessPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -202,7 +202,7 @@ export function StockPage() {
             ← Beranda
           </Link>
           <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Stok produk</h1>
-          <p className="font-body-md text-body-md text-secondary">
+          <p className="font-body-md text-body-md text-text-secondary">
             Pantau saldo, HPP rata-rata, dan catat pergerakan stok.
           </p>
         </div>
@@ -218,7 +218,7 @@ export function StockPage() {
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
           Stok minus diblokir
         </h2>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Penyesuaian yang membuat saldo di bawah nol akan ditolak. Kirim pesanan
           juga ditolak bila stok kurang — catat pasokan masuk dulu.
         </p>
@@ -226,25 +226,25 @@ export function StockPage() {
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Card className="p-3">
-          <p className="font-body-sm text-body-sm text-secondary">Produk aktif</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Produk aktif</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
             {counts.total}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="font-body-sm text-body-sm text-secondary">Tersedia</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Tersedia</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-success">
             {counts.tersedia}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="font-body-sm text-body-sm text-secondary">Menipis</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Menipis</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-warning">
             {counts.menipis}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="font-body-sm text-body-sm text-secondary">Habis</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Habis</p>
           <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-danger">
             {counts.habis}
           </p>
@@ -255,7 +255,7 @@ export function StockPage() {
         <span className="sr-only">Cari produk</span>
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-text-secondary"
         />
         <Input
           className="pl-9"
@@ -267,7 +267,7 @@ export function StockPage() {
       </label>
 
       {overview.isPending ? (
-        <p className="font-body-md text-body-md text-secondary">Memuat stok...</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memuat stok...</p>
       ) : overview.error ? (
         <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           Gagal memuat stok. Coba muat ulang halaman.
@@ -277,7 +277,7 @@ export function StockPage() {
           <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
             {search ? "Produk tidak ditemukan" : "Belum ada produk aktif"}
           </h2>
-          <p className="mt-1 font-body-md text-body-md text-secondary">
+          <p className="mt-1 font-body-md text-body-md text-text-secondary">
             {search
               ? "Coba kata kunci lain."
               : "Tambah produk dulu supaya stok bisa dicatat."}

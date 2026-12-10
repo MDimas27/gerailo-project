@@ -123,7 +123,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
   }, [mode, product.data, reset]);
 
   if (businessPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -131,7 +131,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
   }
 
   if (mode === "edit" && product.isPending) {
-    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat produk...</p>;
+    return <p className="p-6 font-body-md text-body-md text-text-secondary">Memuat produk...</p>;
   }
 
   if (mode === "edit" && (product.error || !product.data)) {
@@ -449,7 +449,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
         <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">
           {mode === "create" ? "Tambah produk" : "Edit produk"}
         </h1>
-        <p className="font-body-md text-body-md text-secondary">
+        <p className="font-body-md text-body-md text-text-secondary">
           Harga disimpan sebagai rupiah bulat. Stok awal dicatat sebagai pergerakan MASUK.
         </p>
       </header>
@@ -493,7 +493,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           <Label>
             Nama lain yang sering dipakai pembeli (opsional)
             <Input placeholder="daster jmb, DJ bunga" {...register("aliases")} />
-            <p className="font-body-sm font-normal text-body-sm text-secondary">
+            <p className="font-body-sm font-normal text-body-sm text-text-secondary">
               Isi yang paling sering muncul saja, tidak harus semua. Contoh: daster jmb, DJ
               bunga. Pisahkan dengan koma.
             </p>
@@ -527,7 +527,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
               </Label>
             </>
           ) : (
-            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-secondary">
+            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-text-secondary">
               Stok saat ini:{" "}
               <span className="font-semibold tabular-nums text-on-surface">
                 {product.data?.saldo.toString() ?? "0"}
@@ -541,7 +541,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           <div className="flex items-center justify-between gap-3">
             <div>
               <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Varian (opsional)</h2>
-              <p className="font-body-sm text-body-sm text-secondary">
+              <p className="font-body-sm text-body-sm text-text-secondary">
                 Nama varian + selisih harga, mis. "L" +2.000.
               </p>
             </div>
@@ -559,7 +559,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           </div>
 
           {variants.fields.length === 0 ? (
-            <p className="font-body-sm text-body-sm text-secondary">Belum ada varian.</p>
+            <p className="font-body-sm text-body-sm text-text-secondary">Belum ada varian.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {variants.fields.map((field, index) => (
@@ -601,7 +601,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
             <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
               Katalog publik (M9)
             </h2>
-            <p className="font-body-sm text-body-sm text-secondary">
+            <p className="font-body-sm text-body-sm text-text-secondary">
               Produk muncul di /toko/… bila "Tampil di katalog" aktif dan
               katalog toko dinyalakan di Pengaturan.
             </p>
@@ -697,7 +697,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
       {mode === "edit" && product.data ? (
         <Card className="flex flex-col gap-2">
           <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Status produk</h2>
-          <p className="font-body-sm text-body-sm text-secondary">
+          <p className="font-body-sm text-body-sm text-text-secondary">
             {product.data.aktif
               ? "Produk aktif dan bisa dipakai di pesanan."
               : "Produk diarsipkan; histori pesanan tetap menyimpan namanya."}

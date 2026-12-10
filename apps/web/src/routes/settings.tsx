@@ -83,7 +83,7 @@ export function SettingsPage() {
               <p className="truncate font-label-lg font-bold text-label-lg text-on-surface">
                 {profil.data.profil.nama_toko}
               </p>
-              <p className="truncate font-body-sm text-body-sm text-secondary">
+              <p className="truncate font-body-sm text-body-sm text-text-secondary">
                 {business ? (jenisLabel[business.jenis] ?? business.jenis) : ""} ·{" "}
                 {profil.data.profil.katalog_aktif
                   ? "Katalog publik aktif"
@@ -99,7 +99,7 @@ export function SettingsPage() {
       <FormProfilUsaha />
 
       {profil.isPending ? (
-        <p className="font-body-md font-medium text-body-md text-secondary">Memuat pengaturan…</p>
+        <p className="font-body-md font-medium text-body-md text-text-secondary">Memuat pengaturan…</p>
       ) : profil.error ? (
         <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat pengaturan. Coba muat ulang halaman.
@@ -127,7 +127,7 @@ export function SettingsPage() {
         </>
       )}
 
-      <p className="border-t border-border pt-4 font-body-sm text-body-sm text-secondary">
+      <p className="border-t border-border pt-4 font-body-sm text-body-sm text-text-secondary">
         <Link className="underline decoration-dotted" to="/privasi">
           Kebijakan Privasi
         </Link>{" "}
@@ -188,11 +188,11 @@ function KartuWaUsaha({ kontak }: { kontak: string | null }) {
           </button>
         </div>
       ) : (
-        <p className="font-body-md font-medium text-body-md text-secondary">
+        <p className="font-body-md font-medium text-body-md text-text-secondary">
           Belum diisi — lengkapi nomor WA di bagian <strong>Identitas toko</strong> di bawah.
         </p>
       )}
-      <p className="font-body-sm text-body-sm text-secondary">
+      <p className="font-body-sm text-body-sm text-text-secondary">
         Digunakan untuk tombol pesan katalog &amp; kirim link pelacakan pelanggan.
       </p>
     </section>
@@ -209,7 +209,7 @@ function FormProfilUsaha() {
   if (businesses.isPending || profil.isPending) {
     return (
       <Card>
-        <p className="font-body-md font-medium text-body-md text-secondary">Memuat profil usaha…</p>
+        <p className="font-body-md font-medium text-body-md text-text-secondary">Memuat profil usaha…</p>
       </Card>
     );
   }
@@ -276,7 +276,7 @@ function FormProfilFields({
     <Card className="flex flex-col gap-4">
       <div>
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Profil usaha</h2>
-        <p className="mt-0.5 font-body-sm text-body-sm text-secondary">
+        <p className="mt-0.5 font-body-sm text-body-sm text-text-secondary">
           Data dasar usaha untuk pencatatan internal. Tidak tampil di halaman
           pembeli maupun katalog.
         </p>
@@ -366,7 +366,7 @@ function FormIdentitasToko({
     <Card className="flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Identitas toko</h2>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Yang dilihat pembeli di halaman transaksi (/t/…) dan katalog publik
           (/toko/…). Default nama toko: nama usaha (
           {namaUsaha}).
@@ -413,7 +413,7 @@ function FormIdentitasToko({
           placeholder="Contoh: Sambal rumahan tanpa pengawet, kirim se-Indonesia."
           value={deskripsi}
         />
-        <span className="font-body-sm font-normal text-body-sm text-secondary">
+        <span className="font-body-sm font-normal text-body-sm text-text-secondary">
           {deskripsi.length}/{batasDeskripsi} — tampil di header katalog publik.
         </span>
       </label>
@@ -522,14 +522,14 @@ function DaftarRekening({
     <Card className="flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Rekening pembayaran</h2>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Rekening aktif tampil sebagai instruksi bayar di halaman pembeli.
           Nonaktifkan bila salah — jangan dihapus.
         </p>
       </div>
 
       {rekening.length === 0 ? (
-        <p className="font-body-md font-medium text-body-md text-secondary">
+        <p className="font-body-md font-medium text-body-md text-text-secondary">
           Belum ada rekening. Buyer akan diminta menghubungi toko.
         </p>
       ) : (
@@ -542,14 +542,14 @@ function DaftarRekening({
               <div className="min-w-0">
                 <p className="font-label-lg font-semibold text-label-lg text-on-surface">
                   {rek.bank}{" "}
-                  <span className="font-body-sm font-normal text-body-sm text-secondary">
+                  <span className="font-body-sm font-normal text-body-sm text-text-secondary">
                     ({rek.aktif ? "aktif" : "nonaktif"})
                   </span>
                 </p>
                 <p className="font-mono text-sm text-on-surface tabular-nums">
                   {rek.nomor_rekening}
                 </p>
-                <p className="font-body-sm text-body-sm text-secondary">a.n. {rek.atas_nama}</p>
+                <p className="font-body-sm text-body-sm text-text-secondary">a.n. {rek.atas_nama}</p>
               </div>
               <Button
                 variant={rek.aktif ? "secondary" : "primary"}
@@ -668,14 +668,14 @@ function KartuQris() {
     <Card className="flex flex-col gap-3 p-5">
       <div className="flex flex-col gap-1">
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">QRIS (opsional)</h2>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Pembeli bisa scan QRIS di halaman pembayaran. Tetap opsional —
           pencatatan uang dilakukan manual oleh Anda.
         </p>
       </div>
 
       {qris.isPending ? (
-        <p className="font-body-md font-medium text-body-md text-secondary">Memuat QRIS…</p>
+        <p className="font-body-md font-medium text-body-md text-text-secondary">Memuat QRIS…</p>
       ) : qris.error ? (
         <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat QRIS. Coba muat ulang halaman.
@@ -689,7 +689,7 @@ function KartuQris() {
                 "rounded-full px-2 py-0.5 text-xs font-semibold " +
                 (data.aktif
                   ? "bg-status-success/10 text-status-success"
-                  : "bg-surface-container text-secondary")
+                  : "bg-surface-container text-text-secondary")
               }
             >
               {data.aktif ? "Tampil ke pembeli" : "Nonaktif"}
@@ -703,7 +703,7 @@ function KartuQris() {
               src={url.data}
             />
           ) : (
-            <p className="font-body-sm text-body-sm text-secondary">Menyiapkan pratinjau…</p>
+            <p className="font-body-sm text-body-sm text-text-secondary">Menyiapkan pratinjau…</p>
           )}
 
           <div className="flex flex-wrap items-center gap-2">
@@ -775,7 +775,7 @@ function KartuQris() {
           <span className="font-label-lg font-semibold text-label-lg text-on-surface">
             Unggah gambar QRIS
           </span>
-          <span className="font-body-sm text-body-sm text-secondary">
+          <span className="font-body-sm text-body-sm text-text-secondary">
             JPG atau PNG, maksimal 1 MB. Bisa dihapus kapan saja.
           </span>
           <input
@@ -794,7 +794,7 @@ function KartuQris() {
       ) : null}
       {info ? <p className="font-body-md font-medium text-body-md text-status-success">{info}</p> : null}
       {unggah.isPending ? (
-        <p className="font-body-md font-medium text-body-md text-secondary">Mengunggah QRIS…</p>
+        <p className="font-body-md font-medium text-body-md text-text-secondary">Mengunggah QRIS…</p>
       ) : null}
     </Card>
   );
@@ -907,7 +907,7 @@ function KartuKatalogPublik({
     <Card className="flex flex-col gap-3">
       <div>
         <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Katalog publik</h2>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Halaman daftar produk untuk dibagikan ke pembeli:{" "}
           <span className="font-mono">/toko/{slug || "slug"}</span>. Produk
           diatur di menu <strong>Produk</strong> (centang "Tampilkan di
@@ -928,7 +928,7 @@ function KartuKatalogPublik({
           value={slug}
         />
       </label>
-      <p className="break-all font-body-sm text-body-sm text-secondary">Link: {link}</p>
+      <p className="break-all font-body-sm text-body-sm text-text-secondary">Link: {link}</p>
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -982,7 +982,7 @@ function KartuKatalogPublik({
 
       <div className="flex flex-col gap-2 rounded-xl bg-surface-container-low p-3">
         <p className="font-label-lg font-semibold text-label-lg text-on-surface">QR katalog</p>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Scan untuk membuka katalog. Tempel di kemasan, poster, status WA, atau
           bio sosmed.
         </p>
@@ -1005,10 +1005,10 @@ function KartuKatalogPublik({
               </a>
             </div>
           ) : (
-            <p className="font-body-sm text-body-sm text-secondary">Membuat QR…</p>
+            <p className="font-body-sm text-body-sm text-text-secondary">Membuat QR…</p>
           )
         ) : (
-          <p className="font-body-sm text-body-sm text-secondary">
+          <p className="font-body-sm text-body-sm text-text-secondary">
             Isi slug dulu (huruf kecil, angka, tanda hubung) untuk membuat QR.
           </p>
         )}
@@ -1036,8 +1036,8 @@ function KartuLangganan({ businessId }: { businessId: string | null | undefined 
           {ringkas.label}
         </span>
       </div>
-      <p className="font-body-md font-medium text-body-md text-secondary">{ringkas.keterangan}</p>
-      <p className="font-body-sm text-body-sm text-secondary">
+      <p className="font-body-md font-medium text-body-md text-text-secondary">{ringkas.keterangan}</p>
+      <p className="font-body-sm text-body-sm text-text-secondary">
         Paket STARTER (fase pilot). Status saja — fitur tetap bisa dipakai selama
         pilot; tagihan manual lewat tim Gerailo.
       </p>

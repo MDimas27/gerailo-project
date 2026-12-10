@@ -290,7 +290,7 @@ export function PasteConfirmPage() {
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
         <Card className="flex flex-col gap-3">
           <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Pesanan tersimpan</h1>
-          <p className="font-body-md text-body-md text-secondary">
+          <p className="font-body-md text-body-md text-text-secondary">
             Draft pesanan <span className="font-semibold text-on-surface">{orderId}</span>{" "}
             berhasil dibuat. Periksa lalu konfirmasi di halaman pesanan.
           </p>
@@ -318,7 +318,7 @@ export function PasteConfirmPage() {
           ← Kembali ke hasil
         </Link>
         <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Periksa &amp; simpan pesanan</h1>
-        <p className="font-body-md text-body-md text-secondary">
+        <p className="font-body-md text-body-md text-text-secondary">
           Koreksi data yang belum tepat. Harga tetap diambil dari katalog.
         </p>
       </div>
@@ -328,7 +328,7 @@ export function PasteConfirmPage() {
           {verifikasi.cocok} informasi cocok otomatis, {verifikasi.perlu} butir
           perlu diperiksa.
         </p>
-        <p className="font-body-sm text-body-sm text-secondary">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Item terpetakan {verifikasi.itemCocok}/{verifikasi.itemTotal} — total
           dihitung server saat disimpan.
         </p>
@@ -388,7 +388,7 @@ export function PasteConfirmPage() {
               </label>
             ))}
           </div>
-          <p className="font-body-sm text-body-sm text-secondary">Bisa pilih lebih dari satu.</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">Bisa pilih lebih dari satu.</p>
         </fieldset>
       </Card>
 
@@ -409,7 +409,7 @@ export function PasteConfirmPage() {
         </div>
 
         {form.items.length === 0 ? (
-          <p className="font-body-md text-body-md text-secondary">Belum ada item. Tambah produk dulu.</p>
+          <p className="font-body-md text-body-md text-text-secondary">Belum ada item. Tambah produk dulu.</p>
         ) : (
           form.items.map((item, indeks) => (
             <div
@@ -424,11 +424,11 @@ export function PasteConfirmPage() {
                     src={produkFoto(item.product_id) ?? ""}
                   />
                 ) : (
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface-container text-secondary">
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface-container text-text-secondary">
                     <ImageIcon aria-hidden="true" className="size-5" />
                   </span>
                 )}
-                <label className="flex min-w-0 flex-1 flex-col gap-1 font-body-sm text-body-sm text-secondary">
+                <label className="flex min-w-0 flex-1 flex-col gap-1 font-body-sm text-body-sm text-text-secondary">
                   Produk
                   <select
                     className="min-h-11 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
@@ -442,7 +442,7 @@ export function PasteConfirmPage() {
                       </option>
                     ))}
                   </select>
-                  <span className="font-body-sm text-body-sm text-secondary">
+                  <span className="font-body-sm text-body-sm text-text-secondary">
                     Harga {formatRupiah(hargaProduk(item.product_id))} / item
                   </span>
                 </label>
@@ -508,7 +508,7 @@ export function PasteConfirmPage() {
           <p className="font-body-md font-semibold text-body-md text-status-warning">
             Butuh konfirmasi ongkos kirim
           </p>
-          <p className="font-body-sm text-body-sm text-secondary">
+          <p className="font-body-sm text-body-sm text-text-secondary">
             Ongkir dari chat sering belum final — pastikan nominalnya.
           </p>
           <Input
@@ -537,11 +537,11 @@ export function PasteConfirmPage() {
             onChange={(event) => ubah("catatan", event.target.value)}
           />
         </div>
-        <div className="flex justify-between font-body-md text-body-md text-secondary">
+        <div className="flex justify-between font-body-md text-body-md text-text-secondary">
           <span>Subtotal produk</span>
           <span className="tabular-nums">{formatRupiah(subtotal)}</span>
         </div>
-        <div className="flex justify-between font-body-md text-body-md text-secondary">
+        <div className="flex justify-between font-body-md text-body-md text-text-secondary">
           <span>Ongkos kirim</span>
           <span className="tabular-nums">{formatRupiah(ongkir)}</span>
         </div>

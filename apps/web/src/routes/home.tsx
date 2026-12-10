@@ -76,7 +76,7 @@ export function HomePage() {
   });
 
   if (businesses.isPending) {
-    return <p className="p-6 font-body-sm text-body-sm text-secondary">Memuat usaha...</p>;
+    return <p className="p-6 font-body-sm text-body-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (businesses.error) {
@@ -129,7 +129,7 @@ export function HomePage() {
         <h1 className="font-headline-md text-headline-md tracking-tight text-on-surface">
           Halo, {business.nama}! 👋
         </h1>
-        <p className="font-body-md text-body-md text-secondary">
+        <p className="font-body-md text-body-md text-text-secondary">
           Siap proses pesanan hari ini? Semua angka di bawah dari jurnal usahamu.
         </p>
       </section>
@@ -138,7 +138,7 @@ export function HomePage() {
       <section className="flex flex-col gap-2">
         <div className="rounded-2xl bg-surface p-space-lg shadow-sm">
           <div className="flex items-center justify-between gap-2">
-            <p className="font-label-md text-label-md text-secondary">Penjualan Hari Ini</p>
+            <p className="font-label-md text-label-md text-text-secondary">Penjualan Hari Ini</p>
             <span className="rounded-full bg-surface-container px-2 py-0.5 font-label-sm text-[10px] font-semibold text-primary">
               dari jurnal · WIB
             </span>
@@ -146,25 +146,25 @@ export function HomePage() {
           <p className="font-currency-display text-currency-display mt-0.5 tabular-nums text-on-surface">
             {pendapatanHariIni.isPending ? "…" : formatRupiah(pendapatanHariIni.data ?? 0n)}
           </p>
-          <p className="font-body-sm text-body-sm mt-0.5 text-secondary">
+          <p className="font-body-sm text-body-sm mt-0.5 text-text-secondary">
             dari jurnal pendapatan (hari ini WIB)
           </p>
         </div>
         <div className="grid grid-cols-3 gap-2">
           <div className="rounded-2xl bg-surface px-2.5 py-2 shadow-sm">
-            <p className="font-label-sm text-label-sm leading-tight text-secondary">Pesanan Masuk</p>
+            <p className="font-label-sm text-label-sm leading-tight text-text-secondary">Pesanan Masuk</p>
             <p className="font-label-lg text-label-lg font-semibold tabular-nums text-on-surface">
               {bucket.pesananMasukHariIni}
             </p>
           </div>
           <div className="rounded-2xl bg-surface px-2.5 py-2 shadow-sm">
-            <p className="font-label-sm text-label-sm leading-tight text-secondary">Tunggu Bayar</p>
+            <p className="font-label-sm text-label-sm leading-tight text-text-secondary">Tunggu Bayar</p>
             <p className="font-label-lg text-label-lg font-semibold tabular-nums text-status-warning">
               {formatRupiah(bucket.tungguBayar)}
             </p>
           </div>
           <div className="rounded-2xl bg-surface px-2.5 py-2 shadow-sm">
-            <p className="font-label-sm text-label-sm leading-tight text-secondary">Perlu Kirim</p>
+            <p className="font-label-sm text-label-sm leading-tight text-text-secondary">Perlu Kirim</p>
             <p className="font-label-lg text-label-lg font-semibold tabular-nums text-on-surface">{bucket.perluKirim}</p>
           </div>
         </div>
@@ -186,7 +186,7 @@ export function HomePage() {
             </span>
           </span>
           <span
-            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-4 font-label-lg text-label-lg shadow-sm"
+            className="flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-4 font-label-lg text-label-lg text-primary-container shadow-sm"
             data-cta-paste
           >
             <ClipboardList className="size-5 text-primary-container" aria-hidden /> Tempel Chat Sekarang
@@ -227,7 +227,7 @@ export function HomePage() {
         </div>
 
         {bucket.perluDitangani.length === 0 ? (
-          <p className="rounded-card border border-dashed border-border p-4 font-body-sm text-body-sm text-secondary">
+          <p className="rounded-card border border-dashed border-border p-4 font-body-sm text-body-sm text-text-secondary">
             Tidak ada yang perlu ditangani. Pesanan baru akan muncul di sini.
           </p>
         ) : (
@@ -244,7 +244,7 @@ export function HomePage() {
                     <span className="truncate font-label-md text-label-md font-semibold text-on-surface">
                       {tugas.order.nama_pelanggan}
                     </span>
-                    <span className="shrink-0 font-body-sm text-[11px] text-secondary">{tugas.order.nomor}</span>
+                    <span className="shrink-0 font-body-sm text-[11px] text-text-secondary">{tugas.order.nomor}</span>
                   </span>
                   <span className="flex items-center justify-between gap-2 font-body-sm text-body-sm">
                     <span className="text-status-warning">{labelTugas[tugas.jenis]}</span>
@@ -265,10 +265,10 @@ export function HomePage() {
       <section className="flex flex-col gap-2">
         <div className="flex items-center justify-between">
           <h2 className="font-label-lg text-label-lg font-semibold text-on-surface">Aktivitas Terkini</h2>
-          <span className="font-body-sm text-[11px] text-secondary">Hari ini</span>
+          <span className="font-body-sm text-[11px] text-text-secondary">Hari ini</span>
         </div>
         {aktivitas.length === 0 ? (
-          <p className="rounded-card border border-dashed border-border p-4 font-body-sm text-body-sm text-secondary">
+          <p className="rounded-card border border-dashed border-border p-4 font-body-sm text-body-sm text-text-secondary">
             Belum ada aktivitas. Buat pesanan pertama lewat Smart Paste.
           </p>
         ) : (
@@ -284,9 +284,9 @@ export function HomePage() {
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="flex items-center justify-between gap-1">
                     <span className="truncate font-label-md text-label-md font-semibold text-on-surface">{satu.judul}</span>
-                    <span className="shrink-0 font-body-sm text-[11px] text-secondary">{jamWib(satu.waktu)}</span>
+                    <span className="shrink-0 font-body-sm text-[11px] text-text-secondary">{jamWib(satu.waktu)}</span>
                   </div>
-                  <p className="truncate font-body-sm text-body-sm text-secondary">{satu.keterangan}</p>
+                  <p className="truncate font-body-sm text-body-sm text-text-secondary">{satu.keterangan}</p>
                 </div>
               </div>
             ))}
@@ -305,12 +305,12 @@ export function HomePage() {
         <div className="mt-2 grid grid-cols-2 gap-1.5">
           {kartu.map((satu) => (
             <div className="rounded-xl bg-surface-bright px-2.5 py-1.5" key={satu.label}>
-              <p className="font-label-sm text-label-sm text-secondary">{satu.label}</p>
+              <p className="font-label-sm text-label-sm text-text-secondary">{satu.label}</p>
               <p className={`font-label-lg text-label-lg font-semibold tabular-nums ${satu.warna}`}>
                 {formatRupiah(satu.nilai)}
               </p>
               {satu.catatan ? (
-                <p className="font-body-sm text-[10px] text-secondary">{satu.catatan}</p>
+                <p className="font-body-sm text-[10px] text-text-secondary">{satu.catatan}</p>
               ) : null}
             </div>
           ))}
@@ -347,7 +347,7 @@ export function HomePage() {
       {!adaOrder ? (
         <section className="rounded-2xl border border-dashed border-border p-5">
           <h2 className="font-label-lg text-label-lg font-semibold text-on-surface">Langkah berikutnya</h2>
-          <ul className="mt-2 flex flex-col gap-2 font-body-md text-body-md text-secondary">
+          <ul className="mt-2 flex flex-col gap-2 font-body-md text-body-md text-text-secondary">
             <li>1. Tambah produk pertama dan harga.</li>
             <li>
               2.{" "}
