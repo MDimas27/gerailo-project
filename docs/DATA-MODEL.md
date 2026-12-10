@@ -145,6 +145,21 @@ masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
   (net; reversi otomatis terhitung; T13 modal ikut saldo Kas per SSoT v2.4
   N4); `security_invoker = on`; left join → setiap usaha selalu 2 baris
   (saldo 0 bila belum ada pergerakan); grants authenticated + service_role.
+- `v_laba_produk_bulan` (0029 - Tab Laba Rugi / "Paling Menguntungkan"):
+  `business_id, bulan (YYYY-MM WIB dari tanggal T2 terakhir), product_id,
+  nama_produk, qty (Σ order_items.qty), pendapatan (Σ qty × harga_satuan —
+  TANPA ongkir; ongkir tidak beraerasi ke produk), hpp (oi.qty × harga_beli
+  movement KELUAR terakhir — snapshot HARD-RULES §4; unique index 0011
+  menegakkan satu KELUAR per order+produk sehingga HPP dobel mustahil),
+  laba (= pendapatan − hpp)`. Basis order (pgTAP 0029 P3–P9): status
+  `DIKIRIM/SELESAI` + retur tersaring SECARA MOVEMENT (MASUK retur = movement
+  terakhir → keluar; BATAL pra-kirim keluar via status; gagal-kirim tersaring
+  meski status dipaksa DIKIRIM); layanan tanpa movement = HPP 0 (0012);
+  penjualan tunai T14 (0026, tanpa order_id) tidak masuk. Perluasan §Views
+  ACC GATE PREP Q2 (per-produk tidak bisa dari journal_lines — T3 tidak
+  menyimpan product_id); `security_invoker = on`; grants authenticated +
+  service_role; delta bulan WIB vs `v_pnl_bulan` UTC dinyatakan (utang
+  penyatuan WIB = Track B).
 
 ## Enum & nilai awal penting
 

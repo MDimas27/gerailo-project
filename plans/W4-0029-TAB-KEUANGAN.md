@@ -122,7 +122,7 @@ render-desain-0029.mjs
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
 | 0 | STEP 0 (paritas 4/4 EKSAK + 3 layar ekspor in-place + mikrocopy + DOM tab + 8 PNG) | riset+evidence | `docs/evidence/0029/prep-visual/` · `scripts/ekspor-0029.mjs` · `scripts/render-desain-0029.mjs` · `design/stitch/tab_*/code.html` | [x] |
-| 1 | **T1 migrasi 0029** — pgTAP `tests/0029_laba_produk_test.sql` DITULIS & DIJALANKAN MERAH dulu (`42P02` RED probe vs DB lokal; bukti log) → migrasi `packages/supabase/migrations/0029_laba_produk_bulan.sql` (SQL §Kontrak) → HIJAU (assert eksak §Matrix) → `supabase gen types` (`packages/supabase/types/db.ts` — commit bersama) + **DATA-MODEL §Views** (+ SSoT rujukan) di commit SAMA (#98) | migrasi+test | migrations/0029 · tests/0029_*.sql · types/db.ts · docs/DATA-MODEL.md | [ ] |
+| 1 | **T1 migrasi 0029** — pgTAP `tests/0029_laba_produk_test.sql` DITULIS & DIJALANKAN MERAH dulu (`42P02` RED probe vs DB lokal; bukti log) → migrasi `packages/supabase/migrations/0029_laba_produk_bulan.sql` (SQL §Kontrak) → HIJAU (`1..58` 0 not ok — plan dikoreksi 30→58; temuan RED: unique index 0011:9 = P9a/P9b) → `supabase gen types` (`packages/supabase/types/db.ts` — commit bersama) + **DATA-MODEL §Views** (+ SSoT rujukan) di commit SAMA (#98) | migrasi+test | migrations/0029 · tests/0029_*.sql · types/db.ts · docs/DATA-MODEL.md | [x] |
 | 2 | **T2 helper RED-first** — Vitest MERAH (`Cannot find module`) → implement 3 helper shared baru di `apps/web/src/lib/`: `laba-produk.ts` (margin % guard pendapatan ≤0 → null, label "Terjual N" tanpa unit), `piutang-filter.ts` (`saringPiutang`: SEMUA/JATUH TEMPO/COD/DP_MASUK + count live), `rekap-harian.ts` (`groupingRekapWib` 7 hari dari baris kas WIB neto reversi + per metode bayar mapping kanal→label jujur "Transfer"/"Kas Tunai / COD"/"QRIS"/"Lainnya" — TANPA "BCA Bisnis", backlog #115-9; `formatRekapWa` template teks nol PII/token) → HIJAU | kode+test | apps/web/src/lib/{laba-produk,piutang-filter,rekap-harian}.ts + test | [ ] |
 | 3 | **T3 smoke RED (anti-overtake #115-1)** — CEK30+ DITULIS & DIJALANKAN vs bundle **pra-0029 yang live** (CEK0 bukti + log tersimpan) SEBELUM T4 di-push: FAIL struktur tab (tanpa bar tab / konten Laba Rugi) | test | tests/g8-smoke.spec.ts (CEK30–CEK39) · docs/evidence/0029/red-run/ | [ ] |
 | 4 | **T4 UI rebuild** — `reports-daily.tsx` dipecah: 4 file tab baru di `apps/web/src/routes/` (ruling Q5-ii) + rewire halaman (bar tab grid-cols-4 ala desain; default Arus Kas; state tanpa persisten; konten per tab: Arus Kas = hero+cards+CTA **di bawah kartu**+riwayat clickable **bottom-sheet** (detail: kejadian/tanggal/akun/keterangan/nominal + lightbox bukti bila ada + "Lihat pesanan" bila ber-order); Laba Rugi = kartu v_pnl_bulan rincian + margin + **daftar produk teruntung dari v_laba_produk_bulan** + Unduh CSV `/api/export/pnl`; Piutang = 2 kartu + filter + daftar + catatan pemula + CTA record_payment/WA; Rekap = Tutup Kas hari ini WIB + per metode bayar + Kirim Rekap ke WA + riwayat 7 hari **tanpa badge Seimbang**) — token desain EKSAK code.html (Q1); `check:mojibake` hijau; build + typecheck | UI | reports-daily.tsx + tab-*.tsx ×4 + tests/g8-smoke.spec.ts (CEK30+ HIJAU) | [ ] |
@@ -153,7 +153,7 @@ runtime UI).
 | P6 | BATAL pra-kirim TIDAK dihitung | ruling Q3 + cancel_order pra-kirim | order BATAL (tanpa movement): NOL baris | P1 | tests/0029 |
 | P7 | lintas usaha 0 (RLS) | rules/00 §5 + DATA-MODEL §Views | jwt usaha B → `is((select count(*)),0)` — security_invoker mengikuti RLS | P1 | tests/0029 |
 | P8 | angka kumulatif 2 order 2 bulan | fixture Siti (2 order beda tanggal T2) | 2 baris produk/2 bulan; Σ pendapatan/hpp/laba = Σ fixture; kolom bulan eksak per tanggal T2 WIB | P1 | tests/0029 |
-| P9 | **re-ship anti-HPP-dobel (N1)** | ruling N1 (2 KELUAR + 1 MASUK retur) | fixture: order dikirim → `gagal_kirim` (retur) → re-ship disimulasikan (movement KELUAR kedua harga_beli BEDA + status kembali DIKIRIM via UPDATE fixture test — tabel non-jurnal, bukan produksi) → order **DIHITUNG kembali**: HPP = oi.qty × harga_beli KELUAR TERAKHIR (eksak, bukan Σ dobel), pendapatan/qty tetap sekali; kasus gagal-kirim-belum-reship tetap NOL (P5) | P1 | tests/0029 |
+| P9 | **re-ship anti-HPP-dobel (N1)** | ruling N1 + **temuan RED**: unique index `stock_movements_keluar_order_produk_key` (`0011:9` — KELUAR unik per (order, product)) | **P9a**: INSERT movement `KELUAR` kedua untuk (order, produk) sama → `throws_ok 23505` (HPP dobel **mustahil struktural** — jalur "nyatakan keterbatasan + assert eksplisit" per ruling); **P9b**: order_reship (gagal-kirim → retur) dengan status dipaksa DIKIRIM → **0 baris** (guard movement retur-terakhir); kontrak view tetap KELUAR TERAKHIR × qty (future-proof) | P1 | tests/0029 |
 | V1 | RED helper module | ruling Q5 + peta tab | Vitest MERAH `Cannot find module './laba-produk.js'/'./piutang-filter.js'/'./rekap-harian.js'` | run log | lib *.test.ts |
 | V2 | `saringPiutang` 4 filter | desain tab_piutang_ump (mikrocopy §3c prep) | SEMUA=3; JATUH TEMPO=1 (due_date lewat, belum lunas); COD = metode_bayar array includes COD; DP_MASUK = uang_muka>0; count live mengikuti filter | V1 | piutang-filter.test.ts |
 | V3 | `groupingRekapWib` | pola G8c `useKasRentangWib` (#111: Σ journal_lines WIB neto) | 7 hari WIB; neto reversi (debit−kredit per baris); order selesai count per hari; selisih masuk−keluar | V1 | rekap-harian.test.ts |
@@ -235,7 +235,18 @@ ini sesi-spesifik dan dicatat di LESSONS saat T7.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T1 — RED menemukan unique index `0011:9`**: fixture P9 awal (INSERT
+  movement `KELUAR` kedua untuk re-ship) GAGAL `23505` —
+  `stock_movements_keluar_order_produk_key` menegakkan **satu KELUAR per
+  (order, product)**; re-ship dengan KELUAR kedua **mustahil struktural** →
+  HPP dobel dijaga DB (lebih kuat dari pick terakhir di view). P9
+  direalisasikan: P9a `throws_ok 23505` + P9b guard retur-terakhir pada
+  order_reship (status dipaksa DIKIRIM → 0 baris). Kontrak view tetap
+  "harga_beli KELUAR TERAKHIR × oi.qty" (future-proof). Dinyatakan di plan
+  §matrix + DATA-MODEL.
+- **T1 — plan(30) → plan(58)**: miscount awal (28 `lives_ok` + 30 assert);
+  koreksi sebelum commit, run final `1..58` 0 not ok (bukti
+  `docs/evidence/0029/hijau-pgtap/`).
 
 ## BACKLOG (temuan sesi ini yang di luar scope — tanpa ACC tidak dibuka)
 

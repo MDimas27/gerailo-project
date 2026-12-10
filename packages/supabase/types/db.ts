@@ -672,6 +672,20 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"v_laba_produk_bulan": {
+                  Row: {
+                    "bulan": string | null,"business_id": string | null,"hpp": number | null,"laba": number | null,"nama_produk": string | null,"pendapatan": number | null,"product_id": string | null,"qty": number | null
+                  }
+                  ComputedFields: never
+                  Relationships: [
+                    {
+      foreignKeyName: "orders_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"v_piutang_ump": {
                   Row: {
                     "business_id": string | null,"created_at": string | null,"customer_nama": string | null,"customer_telepon": string | null,"nomor": string | null,"order_id": string | null,"piutang": number | null,"status": Database["public"]['Enums']["order_status"] | null,"total": number | null,"uang_muka": number | null
