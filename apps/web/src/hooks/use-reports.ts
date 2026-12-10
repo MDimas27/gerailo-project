@@ -237,6 +237,8 @@ export type RiwayatKasRow = {
   keterangan: string | null;
   /** 0026 (N2): kode akun lawan (counterpart) — membedakan kategori T13/T14. */
   akunLawanKode: string | null;
+  /** 0029: id order bila ber-order — tombol "Lihat pesanan" di bottom-sheet. */
+  orderId: string | null;
 };
 
 export type KasRentang = { mulai: string; selesai: string };
@@ -259,6 +261,7 @@ type RawRiwayatKas = {
     kejadian: string;
     reversi_dari_id: string | null;
     keterangan: string | null;
+    order_id: string | null;
     orders?: { nomor: string } | null;
   } | null;
 };
@@ -337,7 +340,7 @@ export function useRiwayatKas(
       const { data, error } = await supabase
         .from("journal_lines")
         .select(
-          "id,entry_id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,keterangan,orders(nomor))",
+          "id,entry_id,tanggal,debit,kredit,accounts(kode,nama),journal_entries(kejadian,reversi_dari_id,keterangan,order_id,orders(nomor))",
         )
         .eq("business_id", businessId)
         .in("accounts.kode", ["1-1010", "1-1020"])
@@ -394,6 +397,7 @@ export function useRiwayatKas(
             akunNama: row.accounts?.nama ?? "",
             kejadian: row.journal_entries?.kejadian ?? "",
             orderNomor: row.journal_entries?.orders?.nomor ?? null,
+            orderId: row.journal_entries?.order_id ?? null,
             reversiDariId: row.journal_entries?.reversi_dari_id ?? null,
             keterangan: row.journal_entries?.keterangan ?? null,
             akunLawanKode: lawanById.get(row.entry_id) ?? null,
@@ -481,7 +485,8 @@ export function usePiutangUmp(businessId: string | null | undefined) {
   });
 }
 
-/** `orders.due_date` untuk item Piutang (N2 — label "Jatuh Tempo Hari Ini" dari kolom nyata). */
+/** `orders.due_date` + `metode_bayar` untuk item Piutang 0029 (N2 — label
+ * "Jatuh Tempo Hari Ini" + filter COD dari kolom nyata text[] — #24/#50). */
 export function useDueDateOrders(
   businessId: string | null | undefined,
   orderIds: string[],
@@ -490,14 +495,16 @@ export function useDueDateOrders(
   return useQuery({
     queryKey: ["due-date-orders", businessId, kunci],
     enabled: Boolean(businessId && orderIds.length > 0),
-    queryFn: async (): Promise<{ id: string; due_date: string | null }[]> => {
+    queryFn: async (): Promise<
+      { id: string; due_date: string | null; metode_bayar: string[] }[]
+    > => {
       if (!businessId || orderIds.length === 0) {
         return [];
       }
 
       const { data, error } = await supabase
         .from("orders")
-        .select("id,due_date")
+        .select("id,due_date,metode_bayar")
         .eq("business_id", businessId)
         .in("id", orderIds);
 
@@ -505,7 +512,11 @@ export function useDueDateOrders(
         throw error;
       }
 
-      return (data ?? []) as unknown as { id: string; due_date: string | null }[];
+      return (data ?? []) as unknown as {
+        id: string;
+        due_date: string | null;
+        metode_bayar: string[];
+      }[];
     },
   });
 }

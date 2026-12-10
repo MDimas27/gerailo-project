@@ -148,6 +148,11 @@ async function angkaKartu(kunci: "inflow" | "outflow", atribut = "data-nilai"): 
   return Number(nilai ?? "-1");
 }
 
+/** 0029 — navigasi tab Keuangan (bar tab state; helper spec). */
+async function bukaTab0029(halaman: Page, kunci: string): Promise<void> {
+  await halaman.locator(`[data-tab-chip='${kunci}']`).click({ timeout: 15_000 });
+}
+
 // Guard absensi 6 pola G8b + 4 pola G8c (ACC 8 Des). 0025: seksi catatan
 // pengeluaran KINI SAH -> pola `catatan-textarea` DILEPAS (dinyatakan plan §8).
 // 0026 (N3, ACC GATE PLAN): "Catat Masuk" & "Catat Uang Masuk" KINI SAH ->
@@ -424,6 +429,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK7b — kartu Ringkasan Laba Rugi = v_pnl_bulan bulan WIB berjalan + chip % (G8d/C4).
+  // 0029: kartu P&L kini di tab Laba Rugi — navigasi tab dulu (N2 spec).
+  await bukaTab0029(page, "laba-rugi");
   const bulanWib = hariIniWib().slice(0, 7);
   const pnl = (await rest(
     "GET",
@@ -470,6 +477,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK7c — Riwayat Kas dalam rentang chip (kembali ke Bulan Ini) + label N1.
+  await bukaTab0029(page, "arus-kas"); // 0029: chips + riwayat kembali di tab Arus Kas.
   await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
   const itemRiwayat = page.locator("[data-riwayat-item]");
   await expect(itemRiwayat.first()).toBeVisible({ timeout: 15_000 });
@@ -587,6 +595,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   )) as { data: { order_id: string; nomor: string; status: string; piutang: string; uang_muka: string }[] };
   const totalPiutang = viutang.data.reduce((n, r) => n + Number(r.piutang), 0);
   const totalUmp = viutang.data.reduce((n, r) => n + Number(r.uang_muka), 0);
+  // 0029: kartu Piutang kini di tab Piutang & UMP — navigasi tab dulu (N2 spec).
+  await bukaTab0029(page, "piutang-ump");
   await expect
     .poll(
       async () =>
@@ -756,6 +766,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK11 (G8d — N1/C8): navigasi 4 laporan tetap terjangkau + collapsible + footer.
+  // CEK11 — 0029: collapsible rekap + footer kini di tab Rekap Harian.
+  await bukaTab0029(page, "rekap-harian");
   const tautanCashflow = await page.locator("[data-detail='cashflow']").getAttribute("href", { timeout: 15_000 });
   const tautanPnl = await page.locator("[data-detail='pnl']").getAttribute("href", { timeout: 15_000 });
   const tautanPiutang = await page.locator("[data-detail='receivables']").getAttribute("href", { timeout: 15_000 });
@@ -777,6 +789,8 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // ==== 0026 — CEK12-CEK18: modal masuk + T13/T14 + pemilih pelunasan ====
+  // 0029: CTA "Catat Masuk" kini di tab Arus Kas — kembali dulu.
+  await bukaTab0029(page, "arus-kas");
   const pnlRest = (await rest(
     "GET",
     `v_pnl_bulan?select=pendapatan&bulan=eq.${new Date().toISOString().slice(0, 7)}-01`,
@@ -1560,7 +1574,6 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK31 - default Arus Kas + klik switch 4 tab (state, tanpa rute baru).
-  let defaultAktif = "RED: elemen tidak ada";
   const panelKey = async (): Promise<string> => {
     const visibel = await page
       .locator("[data-tab-panel]:not([hidden])")
@@ -1569,7 +1582,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       .catch(() => "RED: elemen tidak ada");
     return visibel ?? "";
   };
-  defaultAktif = await panelKey();
+  const defaultAktif: string = await panelKey();
   let panelLaba = "RED: elemen tidak ada";
   let panelPiutang = "RED: elemen tidak ada";
   let panelRekap = "RED: elemen tidak ada";
@@ -1613,7 +1626,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   const produkRest = Array.isArray(labaProdukRest.data) ? labaProdukRest.data : [];
   let bersihNilai = -1;
   let persenLabaNilai: string | null = null;
-  let produkUi: string[] = [];
+  const produkUi: string[] = [];
   await tabChip("laba-rugi").click({ timeout: 15_000 }).catch(() => {});
   const pnlDiTab = page.locator("[data-tab-panel='laba-rugi'] [data-kartu='pnl']");
   if ((await pnlDiTab.count()) > 0) {
@@ -1732,14 +1745,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK36 - Unduh CSV Laba Rugi = export existing /api/export/pnl.
-  let csvHref = "RED: elemen tidak ada";
-  await tabChip("laba-rugi").click({ timeout: 15_000 }).catch(() => {});
-  csvHref = (await page
+  const csvHref: string = (await page
     .locator("[data-tab-panel='laba-rugi'] [data-unduh-csv]")
     .first()
     .getAttribute("href", { timeout: 15_000 })
     .catch(() => "RED: elemen tidak ada")) ?? "RED: elemen tidak ada";
-  await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
   catat(
     "CEK36 unduh CSV Laba Rugi (endpoint existing pnl)",
     csvHref.includes("/api/export/pnl"),
@@ -1747,8 +1757,6 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK37 - urutan CTA baru: baris CTA SETELAH kartu Masuk/Keluar (founder c).
-  const kartuInflow = page.locator("[data-kartu='inflow']").first();
-  const ctaBar = page.locator("[data-cta-bar]").first();
   const urutan = (await (page.evaluate(
     ({ kartu, cta }: { kartu: string; cta: string }) => {
       const a = document.querySelector(kartu);
@@ -1760,7 +1768,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
     },
     { kartu: "[data-kartu='inflow']", cta: "[data-cta-bar]" },
   )) as string);
-  const inflowAda = (await kartuInflow.count()) > 0;
+  const inflowAda = (await page.locator("[data-kartu='inflow']").count()) > 0;
   catat(
     "CEK37 urutan CTA di bawah kartu Masuk/Keluar",
     inflowAda && urutan === "kartu<cta",
