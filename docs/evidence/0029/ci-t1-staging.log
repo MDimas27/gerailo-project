@@ -1,0 +1,1608 @@
+﻿quality	Set up job	∩╗┐2026-12-10T00:30:55.6487428Z Current runner version: '2.338.2'
+quality	Set up job	2026-12-10T00:30:55.6511887Z ##[group]Runner Image Provisioner
+quality	Set up job	2026-12-10T00:30:55.6512630Z Hosted Compute Agent
+quality	Set up job	2026-12-10T00:30:55.6513275Z Version: 20261111.635
+quality	Set up job	2026-12-10T00:30:55.6513914Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+quality	Set up job	2026-12-10T00:30:55.6514524Z Build Date: 2026-11-11T01:49:01Z
+quality	Set up job	2026-12-10T00:30:55.6515174Z Worker ID: {af553b0f-0cf7-45ac-aa80-fee639cb40e0}
+quality	Set up job	2026-12-10T00:30:55.6515781Z Region: eastus2
+quality	Set up job	2026-12-10T00:30:55.6516235Z Cloud: Azure
+quality	Set up job	2026-12-10T00:30:55.6516770Z ##[endgroup]
+quality	Set up job	2026-12-10T00:30:55.6517952Z ##[group]Operating System
+quality	Set up job	2026-12-10T00:30:55.6518510Z Ubuntu
+quality	Set up job	2026-12-10T00:30:55.6518962Z 26.04.1
+quality	Set up job	2026-12-10T00:30:55.6519395Z LTS
+quality	Set up job	2026-12-10T00:30:55.6519896Z ##[endgroup]
+quality	Set up job	2026-12-10T00:30:55.6520361Z ##[group]Runner Image
+quality	Set up job	2026-12-10T00:30:55.6520927Z Image: ubuntu-26.04
+quality	Set up job	2026-12-10T00:30:55.6521411Z Version: 20261129.15.1
+quality	Set up job	2026-12-10T00:30:55.6522265Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+quality	Set up job	2026-12-10T00:30:55.6523857Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+quality	Set up job	2026-12-10T00:30:55.6525021Z ##[endgroup]
+quality	Set up job	2026-12-10T00:30:55.6526017Z ##[group]GITHUB_TOKEN Permissions
+quality	Set up job	2026-12-10T00:30:55.6527963Z Contents: read
+quality	Set up job	2026-12-10T00:30:55.6528506Z Metadata: read
+quality	Set up job	2026-12-10T00:30:55.6528981Z Packages: read
+quality	Set up job	2026-12-10T00:30:55.6529659Z ##[endgroup]
+quality	Set up job	2026-12-10T00:30:55.6531886Z Secret source: Actions
+quality	Set up job	2026-12-10T00:30:55.6533358Z Cache mode: write
+quality	Set up job	2026-12-10T00:30:55.6534256Z Prepare workflow directory
+quality	Set up job	2026-12-10T00:30:55.6892384Z Prepare all required actions
+quality	Set up job	2026-12-10T00:30:55.6975593Z Getting action download info
+quality	Set up job	2026-12-10T00:30:55.9972051Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+quality	Set up job	2026-12-10T00:30:56.0665924Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+quality	Set up job	2026-12-10T00:30:56.2693502Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+quality	Set up job	2026-12-10T00:30:56.4904736Z Complete job name: quality
+quality	Checkout	∩╗┐2026-12-10T00:30:56.5707311Z ##[group]Run actions/checkout@v4
+quality	Checkout	2026-12-10T00:30:56.5708091Z with:
+quality	Checkout	2026-12-10T00:30:56.5708509Z   repository: MDimas27/gerailo-project
+quality	Checkout	2026-12-10T00:30:56.5711792Z   token: ***
+quality	Checkout	2026-12-10T00:30:56.5712180Z   ssh-strict: true
+quality	Checkout	2026-12-10T00:30:56.5712568Z   ssh-user: git
+quality	Checkout	2026-12-10T00:30:56.5713097Z   persist-credentials: true
+quality	Checkout	2026-12-10T00:30:56.5713533Z   clean: true
+quality	Checkout	2026-12-10T00:30:56.5713929Z   sparse-checkout-cone-mode: true
+quality	Checkout	2026-12-10T00:30:56.5714394Z   fetch-depth: 1
+quality	Checkout	2026-12-10T00:30:56.5714771Z   fetch-tags: false
+quality	Checkout	2026-12-10T00:30:56.5715159Z   show-progress: true
+quality	Checkout	2026-12-10T00:30:56.5715554Z   lfs: false
+quality	Checkout	2026-12-10T00:30:56.5715934Z   submodules: false
+quality	Checkout	2026-12-10T00:30:56.5716356Z   set-safe-directory: true
+quality	Checkout	2026-12-10T00:30:56.5716804Z   allow-unsafe-pr-checkout: false
+quality	Checkout	2026-12-10T00:30:56.5717457Z ##[endgroup]
+quality	Checkout	2026-12-10T00:30:56.8880146Z Syncing repository: MDimas27/gerailo-project
+quality	Checkout	2026-12-10T00:30:56.8881903Z ##[group]Getting Git version info
+quality	Checkout	2026-12-10T00:30:56.8882631Z Working directory is '/home/runner/work/gerailo-project/gerailo-project'
+quality	Checkout	2026-12-10T00:30:56.8884061Z [command]/usr/bin/git version
+quality	Checkout	2026-12-10T00:30:56.9033662Z git version 2.56.1
+quality	Checkout	2026-12-10T00:30:56.9049812Z ##[endgroup]
+quality	Checkout	2026-12-10T00:30:56.9062704Z Temporarily overriding HOME='/home/runner/work/_temp/c931de79-8633-4435-b0a7-7e0bea62f6ea' before making global git config changes
+quality	Checkout	2026-12-10T00:30:56.9064908Z Adding repository directory to the temporary git global config as a safe directory
+quality	Checkout	2026-12-10T00:30:56.9066579Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+quality	Checkout	2026-12-10T00:30:56.9122803Z Deleting the contents of '/home/runner/work/gerailo-project/gerailo-project'
+quality	Checkout	2026-12-10T00:30:56.9131265Z ##[group]Initializing the repository
+quality	Checkout	2026-12-10T00:30:56.9132500Z [command]/usr/bin/git init /home/runner/work/gerailo-project/gerailo-project
+quality	Checkout	2026-12-10T00:30:56.9213772Z hint: Using 'master' as the name for the initial branch. This default branch name
+quality	Checkout	2026-12-10T00:30:56.9215557Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+quality	Checkout	2026-12-10T00:30:56.9217021Z hint: to use in all of your new repositories, which will suppress this warning,
+quality	Checkout	2026-12-10T00:30:56.9218109Z hint: call:
+quality	Checkout	2026-12-10T00:30:56.9218719Z hint:
+quality	Checkout	2026-12-10T00:30:56.9219472Z hint: 	git config --global init.defaultBranch <name>
+quality	Checkout	2026-12-10T00:30:56.9220372Z hint:
+quality	Checkout	2026-12-10T00:30:56.9221220Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+quality	Checkout	2026-12-10T00:30:56.9222572Z hint: 'development'. The just-created branch can be renamed via this command:
+quality	Checkout	2026-12-10T00:30:56.9223882Z hint:
+quality	Checkout	2026-12-10T00:30:56.9224524Z hint: 	git branch -m <name>
+quality	Checkout	2026-12-10T00:30:56.9225236Z hint:
+quality	Checkout	2026-12-10T00:30:56.9226145Z hint: Disable this message with "git config set advice.defaultBranchName false"
+quality	Checkout	2026-12-10T00:30:56.9234240Z Initialized empty Git repository in /home/runner/work/gerailo-project/gerailo-project/.git/
+quality	Checkout	2026-12-10T00:30:56.9245896Z [command]/usr/bin/git remote add origin https://github.com/MDimas27/gerailo-project
+quality	Checkout	2026-12-10T00:30:56.9293109Z ##[endgroup]
+quality	Checkout	2026-12-10T00:30:56.9294314Z ##[group]Disabling automatic garbage collection
+quality	Checkout	2026-12-10T00:30:56.9296531Z [command]/usr/bin/git config --local gc.auto 0
+quality	Checkout	2026-12-10T00:30:56.9341923Z ##[endgroup]
+quality	Checkout	2026-12-10T00:30:56.9343216Z ##[group]Setting up auth
+quality	Checkout	2026-12-10T00:30:56.9347456Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Checkout	2026-12-10T00:30:56.9382675Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Checkout	2026-12-10T00:30:57.0001706Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Checkout	2026-12-10T00:30:57.0032141Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Checkout	2026-12-10T00:30:57.0266943Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Checkout	2026-12-10T00:30:57.0297993Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Checkout	2026-12-10T00:30:57.0544680Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+quality	Checkout	2026-12-10T00:30:57.0581375Z ##[endgroup]
+quality	Checkout	2026-12-10T00:30:57.0588772Z ##[group]Fetching the repository
+quality	Checkout	2026-12-10T00:30:57.0590129Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6d82e59fe67cc76e888cef9b4ce9229ec6a162e:refs/remotes/origin/main
+quality	Checkout	2026-12-10T00:31:00.0776235Z From https://github.com/MDimas27/gerailo-project
+quality	Checkout	2026-12-10T00:31:00.0778891Z  * [new ref]         c6d82e59fe67cc76e888cef9b4ce9229ec6a162e -> origin/main
+quality	Checkout	2026-12-10T00:31:00.0783050Z ##[endgroup]
+quality	Checkout	2026-12-10T00:31:00.0784568Z ##[group]Determining the checkout info
+quality	Checkout	2026-12-10T00:31:00.0786244Z ##[endgroup]
+quality	Checkout	2026-12-10T00:31:00.0787421Z [command]/usr/bin/git sparse-checkout disable
+quality	Checkout	2026-12-10T00:31:00.0837034Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+quality	Checkout	2026-12-10T00:31:00.0867642Z ##[group]Checking out the ref
+quality	Checkout	2026-12-10T00:31:00.0871228Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+quality	Checkout	2026-12-10T00:31:00.2273633Z Switched to a new branch 'main'
+quality	Checkout	2026-12-10T00:31:00.2275554Z branch 'main' set up to track 'origin/main'.
+quality	Checkout	2026-12-10T00:31:00.2298464Z ##[endgroup]
+quality	Checkout	2026-12-10T00:31:00.2587647Z [command]/usr/bin/git log -1 --format=%H
+quality	Checkout	2026-12-10T00:31:00.2614422Z c6d82e59fe67cc76e888cef9b4ce9229ec6a162e
+quality	Setup pnpm	∩╗┐2026-12-10T00:31:00.2975739Z ##[group]Run pnpm/action-setup@v4
+quality	Setup pnpm	2026-12-10T00:31:00.2976775Z with:
+quality	Setup pnpm	2026-12-10T00:31:00.2977499Z   dest: ~/setup-pnpm
+quality	Setup pnpm	2026-12-10T00:31:00.2978293Z   run_install: null
+quality	Setup pnpm	2026-12-10T00:31:00.2979283Z   cache: false
+quality	Setup pnpm	2026-12-10T00:31:00.2980107Z   cache_dependency_path: pnpm-lock.yaml
+quality	Setup pnpm	2026-12-10T00:31:00.2981165Z   package_json_file: package.json
+quality	Setup pnpm	2026-12-10T00:31:00.2982110Z   standalone: false
+quality	Setup pnpm	2026-12-10T00:31:00.2983013Z ##[endgroup]
+quality	Setup pnpm	2026-12-10T00:31:00.4245922Z ##[group]Running self-installer...
+quality	Setup pnpm	2026-12-10T00:31:01.1026310Z (node:2203) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+quality	Setup pnpm	2026-12-10T00:31:01.1027437Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quality	Setup pnpm	2026-12-10T00:31:01.2624051Z Progress: resolved 1, reused 0, downloaded 0, added 0
+quality	Setup pnpm	2026-12-10T00:31:01.2701290Z Packages: +1
+quality	Setup pnpm	2026-12-10T00:31:01.2703476Z +
+quality	Setup pnpm	2026-12-10T00:31:01.6250537Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+quality	Setup pnpm	2026-12-10T00:31:01.6641818Z 
+quality	Setup pnpm	2026-12-10T00:31:01.6642320Z dependencies:
+quality	Setup pnpm	2026-12-10T00:31:01.6642699Z + pnpm 10.29.3 (12.28.0 is available)
+quality	Setup pnpm	2026-12-10T00:31:01.6643130Z 
+quality	Setup pnpm	2026-12-10T00:31:01.6976219Z Done in 1.1s
+quality	Setup pnpm	2026-12-10T00:31:01.7165240Z ##[endgroup]
+quality	Setup pnpm	2026-12-10T00:31:01.7166187Z Installation Completed!
+quality	Setup Node	∩╗┐2026-12-10T00:31:01.7341276Z ##[group]Run actions/setup-node@v4
+quality	Setup Node	2026-12-10T00:31:01.7341519Z with:
+quality	Setup Node	2026-12-10T00:31:01.7341695Z   node-version: 22
+quality	Setup Node	2026-12-10T00:31:01.7341879Z   cache: pnpm
+quality	Setup Node	2026-12-10T00:31:01.7342047Z   always-auth: false
+quality	Setup Node	2026-12-10T00:31:01.7342227Z   check-latest: false
+quality	Setup Node	2026-12-10T00:31:01.7344235Z   token: ***
+quality	Setup Node	2026-12-10T00:31:01.7344411Z env:
+quality	Setup Node	2026-12-10T00:31:01.7344628Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Setup Node	2026-12-10T00:31:01.7344893Z ##[endgroup]
+quality	Setup Node	2026-12-10T00:31:01.9434994Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+quality	Setup Node	2026-12-10T00:31:01.9437541Z ##[group]Environment details
+quality	Setup Node	2026-12-10T00:31:01.9446289Z (node:2217) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+quality	Setup Node	2026-12-10T00:31:01.9453468Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quality	Setup Node	2026-12-10T00:31:07.8520269Z node: v22.23.5
+quality	Setup Node	2026-12-10T00:31:07.8520587Z npm: 10.9.9
+quality	Setup Node	2026-12-10T00:31:07.8520819Z yarn: 1.22.22
+quality	Setup Node	2026-12-10T00:31:07.8523829Z ##[endgroup]
+quality	Setup Node	2026-12-10T00:31:07.8538038Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+quality	Setup Node	2026-12-10T00:31:08.6141317Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+quality	Setup Node	2026-12-10T00:31:08.7085545Z Cache hit for: node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd
+quality	Setup Node	2026-12-10T00:31:08.7173266Z (node:2217) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+quality	Setup Node	2026-12-10T00:31:09.4060088Z Received 134532962 of 134532962 (100.0%), 206.3 MBs/sec
+quality	Setup Node	2026-12-10T00:31:09.4060652Z Cache Size: ~128 MB (134532962 B)
+quality	Setup Node	2026-12-10T00:31:09.4085950Z [command]/usr/bin/tar -xf /home/runner/work/_temp/97dc8c8c-1e13-4ef1-89f2-b43e13c92a28/cache.tzst -P -C /home/runner/work/gerailo-project/gerailo-project --use-compress-program unzstd
+quality	Setup Node	2026-12-10T00:31:10.7493472Z Cache restored successfully
+quality	Setup Node	2026-12-10T00:31:10.7555631Z Cache restored from key: node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd
+quality	Install dependencies	∩╗┐2026-12-10T00:31:10.7807763Z ##[group]Run pnpm install --frozen-lockfile
+quality	Install dependencies	2026-12-10T00:31:10.7808145Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+quality	Install dependencies	2026-12-10T00:31:10.7882577Z shell: /usr/bin/bash -e {0}
+quality	Install dependencies	2026-12-10T00:31:10.7882831Z env:
+quality	Install dependencies	2026-12-10T00:31:10.7883312Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Install dependencies	2026-12-10T00:31:10.7883621Z ##[endgroup]
+quality	Install dependencies	2026-12-10T00:31:11.0360161Z Scope: all 5 workspace projects
+quality	Install dependencies	2026-12-10T00:31:11.0999572Z Lockfile is up to date, resolution step is skipped
+quality	Install dependencies	2026-12-10T00:31:11.2134468Z Progress: resolved 1, reused 0, downloaded 0, added 0
+quality	Install dependencies	2026-12-10T00:31:11.2950385Z Packages: +594
+quality	Install dependencies	2026-12-10T00:31:11.2964478Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+quality	Install dependencies	2026-12-10T00:31:12.2118940Z Progress: resolved 594, reused 594, downloaded 0, added 260
+quality	Install dependencies	2026-12-10T00:31:12.7094179Z Progress: resolved 594, reused 594, downloaded 0, added 594, done
+quality	Install dependencies	2026-12-10T00:31:17.2108164Z 
+quality	Install dependencies	2026-12-10T00:31:17.2109015Z devDependencies:
+quality	Install dependencies	2026-12-10T00:31:17.2109403Z + @eslint/js 10.0.1
+quality	Install dependencies	2026-12-10T00:31:17.2109849Z + @playwright/test 1.65.1
+quality	Install dependencies	2026-12-10T00:31:17.2110176Z + eslint 10.15.0
+quality	Install dependencies	2026-12-10T00:31:17.2110577Z + eslint-plugin-react-hooks 7.1.1
+quality	Install dependencies	2026-12-10T00:31:17.2111041Z + eslint-plugin-react-refresh 0.5.8
+quality	Install dependencies	2026-12-10T00:31:17.2111415Z + typescript 5.9.3
+quality	Install dependencies	2026-12-10T00:31:17.2111692Z + typescript-eslint 8.73.0
+quality	Install dependencies	2026-12-10T00:31:17.2112012Z + vitest 3.2.7
+quality	Install dependencies	2026-12-10T00:31:17.2112167Z 
+quality	Install dependencies	2026-12-10T00:31:17.2413669Z Done in 6.4s using pnpm v10.29.3
+quality	Lint	∩╗┐2026-12-10T00:31:17.3634916Z ##[group]Run pnpm lint
+quality	Lint	2026-12-10T00:31:17.3635174Z ^[[36;1mpnpm lint^[[0m
+quality	Lint	2026-12-10T00:31:17.3665007Z shell: /usr/bin/bash -e {0}
+quality	Lint	2026-12-10T00:31:17.3665256Z env:
+quality	Lint	2026-12-10T00:31:17.3665484Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Lint	2026-12-10T00:31:17.3665744Z ##[endgroup]
+quality	Lint	2026-12-10T00:31:17.5933864Z 
+quality	Lint	2026-12-10T00:31:17.5944287Z > gerailo@0.0.0 lint /home/runner/work/gerailo-project/gerailo-project
+quality	Lint	2026-12-10T00:31:17.5953500Z > eslint .
+quality	Lint	2026-12-10T00:31:17.5964068Z 
+quality	Lint	2026-12-10T00:31:25.8525927Z 
+quality	Lint	2026-12-10T00:31:25.8527299Z /home/runner/work/gerailo-project/gerailo-project/apps/web/src/lib/auth.tsx
+quality	Lint	2026-12-10T00:31:25.8551091Z ##[warning]  61:17  warning  Fast refresh only works when a file only exports components. Use a new file to share constants or functions between components  react-refresh/only-export-components
+quality	Lint	2026-12-10T00:31:25.8558539Z 
+quality	Lint	2026-12-10T00:31:25.8559012Z /home/runner/work/gerailo-project/gerailo-project/scripts/ekspor-0029.mjs
+quality	Lint	2026-12-10T00:31:25.8559693Z   2:1  warning  Unused eslint-disable directive (no problems were reported from 'no-undef')
+quality	Lint	2026-12-10T00:31:25.8560061Z 
+quality	Lint	2026-12-10T00:31:25.8560354Z /home/runner/work/gerailo-project/gerailo-project/scripts/ekstrak-design-system.mjs
+quality	Lint	2026-12-10T00:31:25.8560942Z    2:1  warning  Unused eslint-disable directive (no problems were reported from 'no-undef')
+quality	Lint	2026-12-10T00:31:25.8561530Z   38:9  warning  Unused eslint-disable directive (no problems were reported from 'no-new-func')
+quality	Lint	2026-12-10T00:31:25.8561811Z 
+quality	Lint	2026-12-10T00:31:25.8562062Z /home/runner/work/gerailo-project/gerailo-project/scripts/render-desain-0026.mjs
+quality	Lint	2026-12-10T00:31:25.8562620Z   2:1  warning  Unused eslint-disable directive (no problems were reported from 'no-undef')
+quality	Lint	2026-12-10T00:31:25.8563117Z 
+quality	Lint	2026-12-10T00:31:25.8563513Z Γ£û 5 problems (0 errors, 5 warnings)
+quality	Lint	2026-12-10T00:31:25.8563917Z   0 errors and 4 warnings potentially fixable with the `--fix` option.
+quality	Lint	2026-12-10T00:31:25.8564150Z 
+quality	Guard mojibake + BOM (apps/web/src)	∩╗┐2026-12-10T00:31:26.0462715Z ##[group]Run pnpm check:mojibake
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.0463193Z ^[[36;1mpnpm check:mojibake^[[0m
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.0493707Z shell: /usr/bin/bash -e {0}
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.0493969Z env:
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.0494190Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.0494455Z ##[endgroup]
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.2827987Z 
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.2828951Z > gerailo@0.0.0 check:mojibake /home/runner/work/gerailo-project/gerailo-project
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.2829459Z > node scripts/check-mojibake.mjs
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.2829608Z 
+quality	Guard mojibake + BOM (apps/web/src)	2026-12-10T00:31:26.3168897Z check:mojibake OK ΓÇö apps/web/src bersih (pola mojibake & BOM)
+quality	Test	∩╗┐2026-12-10T00:31:26.3342007Z ##[group]Run pnpm test
+quality	Test	2026-12-10T00:31:26.3342246Z ^[[36;1mpnpm test^[[0m
+quality	Test	2026-12-10T00:31:26.3372164Z shell: /usr/bin/bash -e {0}
+quality	Test	2026-12-10T00:31:26.3372396Z env:
+quality	Test	2026-12-10T00:31:26.3372626Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Test	2026-12-10T00:31:26.3373070Z ##[endgroup]
+quality	Test	2026-12-10T00:31:26.5705147Z 
+quality	Test	2026-12-10T00:31:26.5706017Z > gerailo@0.0.0 test /home/runner/work/gerailo-project/gerailo-project
+quality	Test	2026-12-10T00:31:26.5706389Z > vitest run
+quality	Test	2026-12-10T00:31:26.5706501Z 
+quality	Test	2026-12-10T00:31:27.0210593Z 
+quality	Test	2026-12-10T00:31:27.0214677Z ^[[1m^[[46m RUN ^[[49m^[[22m ^[[36mv3.2.7 ^[[39m^[[90m/home/runner/work/gerailo-project/gerailo-project^[[39m
+quality	Test	2026-12-10T00:31:27.0215242Z 
+quality	Test	2026-12-10T00:31:27.4649175Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/beranda.test.ts ^[[2m(^[[22m^[[2m23 tests^[[22m^[[2m)^[[22m^[[32m 42^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:27.5330777Z  ^[[32mΓ£ô^[[39m packages/shared/src/pengeluaran.test.ts ^[[2m(^[[22m^[[2m27 tests^[[22m^[[2m)^[[22m^[[32m 18^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:27.8625075Z  ^[[32mΓ£ô^[[39m packages/shared/src/buyer-status.test.ts ^[[2m(^[[22m^[[2m35 tests^[[22m^[[2m)^[[22m^[[32m 16^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:27.8774965Z  ^[[32mΓ£ô^[[39m apps/worker/tests/payments-route.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 47^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:27.9391927Z  ^[[32mΓ£ô^[[39m packages/shared/src/pemasukan.test.ts ^[[2m(^[[22m^[[2m21 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.2457258Z  ^[[32mΓ£ô^[[39m apps/worker/tests/public-order-route.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 30^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.2567361Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/order-presentation.test.ts ^[[2m(^[[22m^[[2m21 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.2606162Z  ^[[32mΓ£ô^[[39m packages/shared/src/wa-update.test.ts ^[[2m(^[[22m^[[2m13 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.5357163Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/nav-items.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.5957719Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/legal-konten.test.ts ^[[2m(^[[22m^[[2m16 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.8044935Z  ^[[32mΓ£ô^[[39m apps/worker/tests/smart-paste-route.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 27^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.8890070Z  ^[[32mΓ£ô^[[39m packages/shared/src/money.test.ts ^[[2m(^[[22m^[[2m24 tests^[[22m^[[2m)^[[22m^[[32m 18^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:28.9857653Z  ^[[32mΓ£ô^[[39m packages/shared/src/schemas/stock.test.ts ^[[2m(^[[22m^[[2m12 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.2274942Z  ^[[32mΓ£ô^[[39m packages/shared/src/kurir.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.2985299Z  ^[[32mΓ£ô^[[39m apps/worker/tests/midtrans-signature.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 16^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.3334955Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/posthog-katalog.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.6721692Z  ^[[32mΓ£ô^[[39m apps/worker/tests/katalog-og.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.7984926Z  ^[[32mΓ£ô^[[39m apps/worker/tests/admin-route.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 15^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:29.8113974Z  ^[[32mΓ£ô^[[39m apps/worker/tests/export-route.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 22^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.0722250Z  ^[[32mΓ£ô^[[39m packages/shared/src/store-profile.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.1094942Z  ^[[32mΓ£ô^[[39m packages/shared/src/bukti.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 10^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.3055167Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/form-error.test.ts ^[[2m(^[[22m^[[2m7 tests^[[22m^[[2m)^[[22m^[[32m 8^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.4364906Z  ^[[32mΓ£ô^[[39m packages/shared/src/saldo.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.4385859Z  ^[[32mΓ£ô^[[39m packages/shared/src/katalog-wa.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.6914299Z  ^[[32mΓ£ô^[[39m apps/worker/tests/katalog-route.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 21^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.8300293Z  ^[[32mΓ£ô^[[39m apps/worker/tests/qris-route.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 26^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:30.8328846Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/keuangan-ui.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 23^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.0495004Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/langganan.test.ts ^[[2m(^[[22m^[[2m8 tests^[[22m^[[2m)^[[22m^[[32m 22^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.2952133Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/order-stitch-mapping.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.3575335Z  ^[[32mΓ£ô^[[39m apps/worker/tests/llm.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 18^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.4565979Z  ^[[32mΓ£ô^[[39m packages/shared/src/schemas/payment.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 11^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.6615037Z  ^[[32mΓ£ô^[[39m packages/shared/src/csv.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.7348786Z  ^[[32mΓ£ô^[[39m packages/shared/src/schemas/product.test.ts ^[[2m(^[[22m^[[2m9 tests^[[22m^[[2m)^[[22m^[[32m 19^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:31.8074512Z  ^[[32mΓ£ô^[[39m packages/shared/src/customers.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.0430388Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/profil-usaha.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.0674944Z  ^[[32mΓ£ô^[[39m packages/shared/src/tagihan-wa.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.1419988Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/pwa-update.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.3775382Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/smart-paste-fallback.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 3^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.3824540Z  ^[[32mΓ£ô^[[39m packages/shared/src/reports.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.6195453Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/09-ai-fallback-mock.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 11^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.7026246Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/landing-konten.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.7210246Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/kompresi-gambar.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:32.9554806Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/sentry-init.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.1655010Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/12-wa-katalog-e2e.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.1722032Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/12-ai-typo.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 12^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.4587196Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/01-siti-lengkap.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.4735536Z  ^[[32mΓ£ô^[[39m packages/shared/src/reports-bulan.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.6041513Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/uang-ringkas.test.ts ^[[2m(^[[22m^[[2m6 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.8064191Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/katalog-media.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.8587453Z  ^[[32mΓ£ô^[[39m packages/shared/src/schemas/reports.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:33.9320884Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/consent-pdp.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.1471105Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/sw-config.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 3^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.2575142Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/worker-url.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.3072229Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/10-kuota-habis.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.4504883Z  ^[[32mΓ£ô^[[39m apps/web/src/lib/qty-stepper.test.ts ^[[2m(^[[22m^[[2m3 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.7719212Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/11-format-katalog-m9.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 9^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.7814884Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/07-produk-luar-katalog.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:34.9384052Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/02-cod-singkat.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.2315107Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/06-teks-acak.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 5^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.2789449Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/08-dua-produk.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 6^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.4116491Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/05-ongkir-baris-akhir.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 7^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.6845618Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/03-angka-varian.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m)^[[22m^[[32m 4^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.7171096Z  ^[[32mΓ£ô^[[39m apps/worker/tests/parser/04-qty-varian.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[32m 3^[[2mms^[[22m^[[39m
+quality	Test	2026-12-10T00:31:35.7376386Z 
+quality	Test	2026-12-10T00:31:35.7382780Z ^[[2m Test Files ^[[22m ^[[1m^[[32m63 passed^[[39m^[[22m^[[90m (63)^[[39m
+quality	Test	2026-12-10T00:31:35.7384075Z ^[[2m      Tests ^[[22m ^[[1m^[[32m463 passed^[[39m^[[22m^[[90m (463)^[[39m
+quality	Test	2026-12-10T00:31:35.7388699Z ^[[2m   Start at ^[[22m 00:31:27
+quality	Test	2026-12-10T00:31:35.7414627Z ^[[2m   Duration ^[[22m 8.71s^[[2m (transform 1.46s, setup 0ms, collect 6.55s, tests 688ms, environment 15ms, prepare 6.21s)^[[22m
+quality	Test	2026-12-10T00:31:35.7415774Z 
+quality	Build	∩╗┐2026-12-10T00:31:35.8861279Z ##[group]Run pnpm build
+quality	Build	2026-12-10T00:31:35.8861530Z ^[[36;1mpnpm build^[[0m
+quality	Build	2026-12-10T00:31:35.8891446Z shell: /usr/bin/bash -e {0}
+quality	Build	2026-12-10T00:31:35.8891672Z env:
+quality	Build	2026-12-10T00:31:35.8891878Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Build	2026-12-10T00:31:35.8892134Z ##[endgroup]
+quality	Build	2026-12-10T00:31:36.1186345Z 
+quality	Build	2026-12-10T00:31:36.1187304Z > gerailo@0.0.0 build /home/runner/work/gerailo-project/gerailo-project
+quality	Build	2026-12-10T00:31:36.1187921Z > pnpm -r --if-present build
+quality	Build	2026-12-10T00:31:36.1188145Z 
+quality	Build	2026-12-10T00:31:36.3610076Z Scope: 4 of 5 workspace projects
+quality	Build	2026-12-10T00:31:36.3661392Z packages/shared build$ tsc --noEmit
+quality	Build	2026-12-10T00:31:37.6547719Z packages/shared build: Done
+quality	Build	2026-12-10T00:31:37.6555353Z apps/web build$ tsc --noEmit && vite build
+quality	Build	2026-12-10T00:31:37.6558857Z apps/worker build$ tsc --noEmit
+quality	Build	2026-12-10T00:31:39.9193118Z apps/worker build: Done
+quality	Build	2026-12-10T00:31:45.2852607Z apps/web build: ^[[36mvite v8.3.8 ^[[32mbuilding client environment for production...^[[36m^[[39m
+quality	Build	2026-12-10T00:31:45.2966776Z apps/web build: transforming...
+quality	Build	2026-12-10T00:31:45.6016546Z apps/web build: Γ£ô 2868 modules transformed.
+quality	Build	2026-12-10T00:31:45.7004541Z apps/web build: rendering chunks...
+quality	Build	2026-12-10T00:31:45.8801109Z apps/web build: computing gzip size...
+quality	Build	2026-12-10T00:31:45.8849632Z apps/web build: dist/registerSW.js                 0.13 kB
+quality	Build	2026-12-10T00:31:45.8850863Z apps/web build: dist/manifest.webmanifest          0.69 kB
+quality	Build	2026-12-10T00:31:45.8853824Z apps/web build: dist/index.html                    0.99 kB Γöé gzip:   0.46 kB
+quality	Build	2026-12-10T00:31:45.8855215Z apps/web build: dist/assets/index-Blb6kvyX.css    45.48 kB Γöé gzip:   8.33 kB
+quality	Build	2026-12-10T00:31:45.8856568Z apps/web build: dist/assets/browser-Dfk3BO_4.js   23.45 kB Γöé gzip:   8.85 kB
+quality	Build	2026-12-10T00:31:45.8858376Z apps/web build: dist/assets/index-B5cLR6aP.js    361.53 kB Γöé gzip: 111.32 kB
+quality	Build	2026-12-10T00:31:45.8871055Z apps/web build: ^[[32mΓ£ô built in 602ms^[[39m
+quality	Build	2026-12-10T00:31:47.2349186Z apps/web build: ^[[36mPWA v2.0.0^[[39m
+quality	Build	2026-12-10T00:31:47.2349864Z apps/web build: mode      ^[[35mgenerateSW^[[39m
+quality	Build	2026-12-10T00:31:47.2350800Z apps/web build: precache  ^[[32m14 entries^[[39m ^[[2m(558.49 KiB)^[[22m
+quality	Build	2026-12-10T00:31:47.2351551Z apps/web build: files generated
+quality	Build	2026-12-10T00:31:47.2351998Z apps/web build:   ^[[2mdist/sw.js^[[22m
+quality	Build	2026-12-10T00:31:47.2352448Z apps/web build:   ^[[2mdist/workbox-9c191d2f.js^[[22m
+quality	Build	2026-12-10T00:31:47.3290138Z apps/web build: Done
+quality	Validate Worker bundle	∩╗┐2026-12-10T00:31:47.3550982Z ##[group]Run pnpm --filter @gerailo/worker build:bundle
+quality	Validate Worker bundle	2026-12-10T00:31:47.3551548Z ^[[36;1mpnpm --filter @gerailo/worker build:bundle^[[0m
+quality	Validate Worker bundle	2026-12-10T00:31:47.3589747Z shell: /usr/bin/bash -e {0}
+quality	Validate Worker bundle	2026-12-10T00:31:47.3590106Z env:
+quality	Validate Worker bundle	2026-12-10T00:31:47.3590445Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Validate Worker bundle	2026-12-10T00:31:47.3590841Z ##[endgroup]
+quality	Validate Worker bundle	2026-12-10T00:31:47.6088019Z 
+quality	Validate Worker bundle	2026-12-10T00:31:47.6088818Z > @gerailo/worker@0.0.0 build:bundle /home/runner/work/gerailo-project/gerailo-project/apps/worker
+quality	Validate Worker bundle	2026-12-10T00:31:47.6089382Z > wrangler deploy --dry-run --env staging --outdir dist
+quality	Validate Worker bundle	2026-12-10T00:31:47.6089590Z 
+quality	Validate Worker bundle	2026-12-10T00:31:48.5373524Z 
+quality	Validate Worker bundle	2026-12-10T00:31:48.5374725Z  Γ¢à∩╕Å wrangler 4.166.0
+quality	Validate Worker bundle	2026-12-10T00:31:48.5375488Z ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+quality	Validate Worker bundle	2026-12-10T00:31:48.8174684Z Γ£¿ Read 19 files from the assets directory /home/runner/work/gerailo-project/gerailo-project/apps/web/dist
+quality	Validate Worker bundle	2026-12-10T00:31:48.8681295Z Total Upload: 1657.04 KiB / gzip: 300.35 KiB
+quality	Validate Worker bundle	2026-12-10T00:31:48.8784794Z Your Worker has access to the following bindings:
+quality	Validate Worker bundle	2026-12-10T00:31:48.8785494Z Binding                                                       Resource                  
+quality	Validate Worker bundle	2026-12-10T00:31:48.8786122Z env.ASSETS                                                    Assets                    
+quality	Validate Worker bundle	2026-12-10T00:31:48.8786724Z env.APP_ENV ("staging")                                       Environment Variable      
+quality	Validate Worker bundle	2026-12-10T00:31:48.8787333Z env.LLM_BASE_URL ("https://integrate.api.nvidia.com/v1")      Environment Variable      
+quality	Validate Worker bundle	2026-12-10T00:31:48.8788515Z env.LLM_MODEL ("nvidia/nemotron-3-ultra-550b-a55b")           Environment Variable      
+quality	Validate Worker bundle	2026-12-10T00:31:48.8788860Z 
+quality	Validate Worker bundle	2026-12-10T00:31:48.8789444Z --dry-run: exiting now.
+quality	Validate Worker bundle	2026-12-10T00:31:48.8801632Z 
+quality	Validate Worker bundle	2026-12-10T00:31:48.8802384Z Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+quality	Guard browser bundle	∩╗┐2026-12-10T00:31:49.0207575Z ##[group]Run if grep -rE "service_role***REDACTED***
+quality	Guard browser bundle	2026-12-10T00:31:49.0208562Z ^[[36;1mif grep -rE "service_role***REDACTED***
+quality	Guard browser bundle	2026-12-10T00:31:49.0209176Z ^[[36;1m  echo "Kredensial server terdeteksi di bundle browser"^[[0m
+quality	Guard browser bundle	2026-12-10T00:31:49.0209445Z ^[[36;1m  exit 1^[[0m
+quality	Guard browser bundle	2026-12-10T00:31:49.0209619Z ^[[36;1mfi^[[0m
+quality	Guard browser bundle	2026-12-10T00:31:49.0239605Z shell: /usr/bin/bash -e {0}
+quality	Guard browser bundle	2026-12-10T00:31:49.0239830Z env:
+quality	Guard browser bundle	2026-12-10T00:31:49.0240044Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Guard browser bundle	2026-12-10T00:31:49.0240299Z ##[endgroup]
+quality	Fail on direct journal writes outside migrations	∩╗┐2026-12-10T00:31:49.0341253Z ##[group]Run if grep -rEi --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --exclude-dir=node_modules '(update|insert|delete)[[:space:]]+(into[[:space:]]+)?(public\.)?journal_(entries|lines)' apps packages; then
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0342374Z ^[[36;1mif grep -rEi --include='*.ts' --include='*.tsx' --include='*.js' --include='*.jsx' --exclude-dir=node_modules '(update|insert|delete)[[:space:]]+(into[[:space:]]+)?(public\.)?journal_(entries|lines)' apps packages; then^[[0m
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0343377Z ^[[36;1m  echo "Tulis jurnal langsung dari aplikasi dilarang; gunakan post_journal"^[[0m
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0343714Z ^[[36;1m  exit 1^[[0m
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0343896Z ^[[36;1mfi^[[0m
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0371663Z shell: /usr/bin/bash -e {0}
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0371875Z env:
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0372106Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+quality	Fail on direct journal writes outside migrations	2026-12-10T00:31:49.0372373Z ##[endgroup]
+quality	Post Setup Node	∩╗┐2026-12-10T00:31:49.0582534Z Post job cleanup.
+quality	Post Setup Node	2026-12-10T00:31:49.1642795Z (node:4588) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+quality	Post Setup Node	2026-12-10T00:31:49.1643685Z (Use `node --trace-deprecation ...` to show where the warning was created)
+quality	Post Setup Node	2026-12-10T00:31:49.1646415Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd, not saving cache.
+quality	Post Setup pnpm	∩╗┐2026-12-10T00:31:49.1752214Z Post job cleanup.
+quality	Post Setup pnpm	2026-12-10T00:31:49.2970584Z Pruning is unnecessary.
+quality	Post Checkout	∩╗┐2026-12-10T00:31:49.3095600Z Post job cleanup.
+quality	Post Checkout	2026-12-10T00:31:49.3940627Z [command]/usr/bin/git version
+quality	Post Checkout	2026-12-10T00:31:49.3990665Z git version 2.56.1
+quality	Post Checkout	2026-12-10T00:31:49.4033970Z Temporarily overriding HOME='/home/runner/work/_temp/c6eac583-f2bf-4fa7-bc8d-11c587a87112' before making global git config changes
+quality	Post Checkout	2026-12-10T00:31:49.4036871Z Adding repository directory to the temporary git global config as a safe directory
+quality	Post Checkout	2026-12-10T00:31:49.4039677Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+quality	Post Checkout	2026-12-10T00:31:49.4095384Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+quality	Post Checkout	2026-12-10T00:31:49.4140581Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+quality	Post Checkout	2026-12-10T00:31:49.4502223Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+quality	Post Checkout	2026-12-10T00:31:49.4548475Z http.https://github.com/.extraheader
+quality	Post Checkout	2026-12-10T00:31:49.4552380Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+quality	Post Checkout	2026-12-10T00:31:49.4599008Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+quality	Post Checkout	2026-12-10T00:31:49.4959383Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+quality	Post Checkout	2026-12-10T00:31:49.5001502Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+quality	Complete job	∩╗┐2026-12-10T00:31:49.5437891Z Cleaning up orphan processes
+quality	Complete job	2026-12-10T00:31:49.5779021Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+db-tests	Set up job	∩╗┐2026-12-10T00:30:56.7126017Z Current runner version: '2.338.2'
+db-tests	Set up job	2026-12-10T00:30:56.7149844Z ##[group]Runner Image Provisioner
+db-tests	Set up job	2026-12-10T00:30:56.7150927Z Hosted Compute Agent
+db-tests	Set up job	2026-12-10T00:30:56.7151356Z Version: 20261111.635
+db-tests	Set up job	2026-12-10T00:30:56.7151848Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+db-tests	Set up job	2026-12-10T00:30:56.7152396Z Build Date: 2026-11-11T01:49:01Z
+db-tests	Set up job	2026-12-10T00:30:56.7152889Z Worker ID: {3c431496-f534-45b4-9f48-21f443d8148a}
+db-tests	Set up job	2026-12-10T00:30:56.7153422Z Region: us-west-2
+db-tests	Set up job	2026-12-10T00:30:56.7153852Z Cloud: AWS
+db-tests	Set up job	2026-12-10T00:30:56.7154252Z ##[endgroup]
+db-tests	Set up job	2026-12-10T00:30:56.7155261Z ##[group]Operating System
+db-tests	Set up job	2026-12-10T00:30:56.7155744Z Ubuntu
+db-tests	Set up job	2026-12-10T00:30:56.7156136Z 26.04.1
+db-tests	Set up job	2026-12-10T00:30:56.7156510Z LTS
+db-tests	Set up job	2026-12-10T00:30:56.7156892Z ##[endgroup]
+db-tests	Set up job	2026-12-10T00:30:56.7157306Z ##[group]Runner Image
+db-tests	Set up job	2026-12-10T00:30:56.7157737Z Image: ubuntu-26.04
+db-tests	Set up job	2026-12-10T00:30:56.7158188Z Version: 20261129.15.1
+db-tests	Set up job	2026-12-10T00:30:56.7158953Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+db-tests	Set up job	2026-12-10T00:30:56.7160469Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+db-tests	Set up job	2026-12-10T00:30:56.7161183Z ##[endgroup]
+db-tests	Set up job	2026-12-10T00:30:56.7162087Z ##[group]GITHUB_TOKEN Permissions
+db-tests	Set up job	2026-12-10T00:30:56.7163903Z Contents: read
+db-tests	Set up job	2026-12-10T00:30:56.7164498Z Metadata: read
+db-tests	Set up job	2026-12-10T00:30:56.7164902Z Packages: read
+db-tests	Set up job	2026-12-10T00:30:56.7165293Z ##[endgroup]
+db-tests	Set up job	2026-12-10T00:30:56.7166941Z Secret source: Actions
+db-tests	Set up job	2026-12-10T00:30:56.7167607Z Cache mode: write
+db-tests	Set up job	2026-12-10T00:30:56.7168130Z Prepare workflow directory
+db-tests	Set up job	2026-12-10T00:30:56.7401507Z Prepare all required actions
+db-tests	Set up job	2026-12-10T00:30:56.7454230Z Getting action download info
+db-tests	Set up job	2026-12-10T00:30:57.1740970Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+db-tests	Set up job	2026-12-10T00:30:59.0763655Z Download action repository 'supabase/setup-cli@v1' (SHA:1dedf2c611547ede7232d26866dd3c56ab903bbb)
+db-tests	Set up job	2026-12-10T00:30:59.5287056Z Complete job name: db-tests
+db-tests	Checkout	∩╗┐2026-12-10T00:30:59.5975994Z ##[group]Run actions/checkout@v4
+db-tests	Checkout	2026-12-10T00:30:59.5976895Z with:
+db-tests	Checkout	2026-12-10T00:30:59.5977459Z   repository: MDimas27/gerailo-project
+db-tests	Checkout	2026-12-10T00:30:59.5983966Z   token: ***
+db-tests	Checkout	2026-12-10T00:30:59.5984474Z   ssh-strict: true
+db-tests	Checkout	2026-12-10T00:30:59.5985029Z   ssh-user: git
+db-tests	Checkout	2026-12-10T00:30:59.5985547Z   persist-credentials: true
+db-tests	Checkout	2026-12-10T00:30:59.5986128Z   clean: true
+db-tests	Checkout	2026-12-10T00:30:59.5986661Z   sparse-checkout-cone-mode: true
+db-tests	Checkout	2026-12-10T00:30:59.5987403Z   fetch-depth: 1
+db-tests	Checkout	2026-12-10T00:30:59.5987995Z   fetch-tags: false
+db-tests	Checkout	2026-12-10T00:30:59.5988524Z   show-progress: true
+db-tests	Checkout	2026-12-10T00:30:59.5989077Z   lfs: false
+db-tests	Checkout	2026-12-10T00:30:59.5989590Z   submodules: false
+db-tests	Checkout	2026-12-10T00:30:59.5990292Z   set-safe-directory: true
+db-tests	Checkout	2026-12-10T00:30:59.5990957Z   allow-unsafe-pr-checkout: false
+db-tests	Checkout	2026-12-10T00:30:59.5991800Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:01.7886925Z Syncing repository: MDimas27/gerailo-project
+db-tests	Checkout	2026-12-10T00:31:01.7889076Z ##[group]Getting Git version info
+db-tests	Checkout	2026-12-10T00:31:01.7889773Z Working directory is '/home/runner/work/gerailo-project/gerailo-project'
+db-tests	Checkout	2026-12-10T00:31:01.7891325Z [command]/usr/bin/git version
+db-tests	Checkout	2026-12-10T00:31:01.7891768Z git version 2.56.1
+db-tests	Checkout	2026-12-10T00:31:01.7904385Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:01.7915842Z Temporarily overriding HOME='/home/runner/work/_temp/cf2a0d92-1a6f-401d-9ad5-f3082e75f630' before making global git config changes
+db-tests	Checkout	2026-12-10T00:31:01.7917016Z Adding repository directory to the temporary git global config as a safe directory
+db-tests	Checkout	2026-12-10T00:31:01.7919269Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+db-tests	Checkout	2026-12-10T00:31:01.7997296Z Deleting the contents of '/home/runner/work/gerailo-project/gerailo-project'
+db-tests	Checkout	2026-12-10T00:31:01.7999276Z ##[group]Initializing the repository
+db-tests	Checkout	2026-12-10T00:31:01.8002940Z [command]/usr/bin/git init /home/runner/work/gerailo-project/gerailo-project
+db-tests	Checkout	2026-12-10T00:31:01.8820275Z hint: Using 'master' as the name for the initial branch. This default branch name
+db-tests	Checkout	2026-12-10T00:31:01.8821789Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+db-tests	Checkout	2026-12-10T00:31:01.8822377Z hint: to use in all of your new repositories, which will suppress this warning,
+db-tests	Checkout	2026-12-10T00:31:01.8822832Z hint: call:
+db-tests	Checkout	2026-12-10T00:31:01.8823107Z hint:
+db-tests	Checkout	2026-12-10T00:31:01.8823457Z hint: 	git config --global init.defaultBranch <name>
+db-tests	Checkout	2026-12-10T00:31:01.8823780Z hint:
+db-tests	Checkout	2026-12-10T00:31:01.8824134Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+db-tests	Checkout	2026-12-10T00:31:01.8824595Z hint: 'development'. The just-created branch can be renamed via this command:
+db-tests	Checkout	2026-12-10T00:31:01.8824957Z hint:
+db-tests	Checkout	2026-12-10T00:31:01.8825224Z hint: 	git branch -m <name>
+db-tests	Checkout	2026-12-10T00:31:01.8825514Z hint:
+db-tests	Checkout	2026-12-10T00:31:01.8825882Z hint: Disable this message with "git config set advice.defaultBranchName false"
+db-tests	Checkout	2026-12-10T00:31:01.8840999Z Initialized empty Git repository in /home/runner/work/gerailo-project/gerailo-project/.git/
+db-tests	Checkout	2026-12-10T00:31:01.8851028Z [command]/usr/bin/git remote add origin https://github.com/MDimas27/gerailo-project
+db-tests	Checkout	2026-12-10T00:31:01.8914254Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:01.8914830Z ##[group]Disabling automatic garbage collection
+db-tests	Checkout	2026-12-10T00:31:01.8917684Z [command]/usr/bin/git config --local gc.auto 0
+db-tests	Checkout	2026-12-10T00:31:01.8941178Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:01.8941823Z ##[group]Setting up auth
+db-tests	Checkout	2026-12-10T00:31:01.8946252Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+db-tests	Checkout	2026-12-10T00:31:01.8970316Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+db-tests	Checkout	2026-12-10T00:31:02.2899792Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+db-tests	Checkout	2026-12-10T00:31:02.2923544Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+db-tests	Checkout	2026-12-10T00:31:02.3108637Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+db-tests	Checkout	2026-12-10T00:31:02.3135399Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+db-tests	Checkout	2026-12-10T00:31:02.3313720Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+db-tests	Checkout	2026-12-10T00:31:02.3340432Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:02.3341175Z ##[group]Fetching the repository
+db-tests	Checkout	2026-12-10T00:31:02.3346592Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6d82e59fe67cc76e888cef9b4ce9229ec6a162e:refs/remotes/origin/main
+db-tests	Checkout	2026-12-10T00:31:06.1086864Z From https://github.com/MDimas27/gerailo-project
+db-tests	Checkout	2026-12-10T00:31:06.1087578Z  * [new ref]         c6d82e59fe67cc76e888cef9b4ce9229ec6a162e -> origin/main
+db-tests	Checkout	2026-12-10T00:31:06.1095643Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:06.1096092Z ##[group]Determining the checkout info
+db-tests	Checkout	2026-12-10T00:31:06.1097338Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:06.1097823Z [command]/usr/bin/git sparse-checkout disable
+db-tests	Checkout	2026-12-10T00:31:06.1171015Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+db-tests	Checkout	2026-12-10T00:31:06.1172425Z ##[group]Checking out the ref
+db-tests	Checkout	2026-12-10T00:31:06.1190891Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+db-tests	Checkout	2026-12-10T00:31:06.2218073Z Switched to a new branch 'main'
+db-tests	Checkout	2026-12-10T00:31:06.2225862Z branch 'main' set up to track 'origin/main'.
+db-tests	Checkout	2026-12-10T00:31:06.2241263Z ##[endgroup]
+db-tests	Checkout	2026-12-10T00:31:06.2288716Z [command]/usr/bin/git log -1 --format=%H
+db-tests	Checkout	2026-12-10T00:31:06.2308799Z c6d82e59fe67cc76e888cef9b4ce9229ec6a162e
+db-tests	Setup Supabase CLI	∩╗┐2026-12-10T00:31:06.2491021Z ##[group]Run supabase/setup-cli@v1
+db-tests	Setup Supabase CLI	2026-12-10T00:31:06.2491349Z with:
+db-tests	Setup Supabase CLI	2026-12-10T00:31:06.2491597Z   version: 2.120.0
+db-tests	Setup Supabase CLI	2026-12-10T00:31:06.2491850Z ##[endgroup]
+db-tests	Setup Supabase CLI	2026-12-10T00:31:06.8193575Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1c8da352-0a6f-44fe-9a33-61c0aef5f9ef -f /home/runner/work/_temp/c0fb0219-8473-4c5d-81ee-66167230e46d
+db-tests	Start local Supabase	∩╗┐2026-12-10T00:31:07.7765783Z ##[group]Run supabase start --workdir packages
+db-tests	Start local Supabase	2026-12-10T00:31:07.7766331Z ^[[36;1msupabase start --workdir packages^[[0m
+db-tests	Start local Supabase	2026-12-10T00:31:07.7790664Z shell: /usr/bin/bash -e {0}
+db-tests	Start local Supabase	2026-12-10T00:31:07.7791099Z ##[endgroup]
+db-tests	Start local Supabase	2026-12-10T00:31:09.9475898Z v1.31.3: Pulling from supabase/mailpit
+db-tests	Start local Supabase	2026-12-10T00:31:09.9476491Z v16.4: Pulling from supabase/postgrest
+db-tests	Start local Supabase	2026-12-10T00:31:09.9552065Z v2.197.0: Pulling from supabase/gotrue
+db-tests	Start local Supabase	2026-12-10T00:31:09.9640156Z 17.11.0.004: Pulling from supabase/postgres
+db-tests	Start local Supabase	2026-12-10T00:31:09.9652723Z v1.77.4: Pulling from supabase/edge-runtime
+db-tests	Start local Supabase	2026-12-10T00:31:09.9690727Z 1.52.0: Pulling from supabase/logflare
+db-tests	Start local Supabase	2026-12-10T00:31:09.9731860Z 2026.10.05-sha-94b8b06: Pulling from supabase/studio
+db-tests	Start local Supabase	2026-12-10T00:31:09.9778718Z v1.79.36: Pulling from supabase/storage-api
+db-tests	Start local Supabase	2026-12-10T00:31:09.9832824Z v0.100.0: Pulling from supabase/postgres-meta
+db-tests	Start local Supabase	2026-12-10T00:31:09.9876047Z v2.140.10: Pulling from supabase/realtime
+db-tests	Start local Supabase	2026-12-10T00:31:09.9946879Z 0.58.0-alpine: Pulling from supabase/vector
+db-tests	Start local Supabase	2026-12-10T00:31:10.0186317Z 2.8.1: Pulling from supabase/kong
+db-tests	Start local Supabase	2026-12-10T00:31:10.0860715Z 0b67f6a8a496: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0880816Z d0c1d894c237: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0897905Z 2a7fe997b3bc: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0899397Z a089d1f2d97d: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0900317Z b594b09cdd92: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0900637Z ac0658ef7013: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0910837Z 61cdca7212db: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0912985Z c7702d9346eb: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0918068Z 1af9995b8d71: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0918726Z 2f8950e7369c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0919386Z f4c8c0988961: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0920061Z b72d0b0c7819: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0920583Z 887d4dcfbb60: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0921714Z b4770aa5855a: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0922292Z f48c9b774cf3: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0922761Z 031bc7c39c03: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0923236Z 532d14cf7b90: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0923726Z d0b84d5f07f5: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0924553Z 2271b8d67cdb: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0925013Z 92c57cef4d95: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0925522Z 9bad77f51394: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0925880Z 6d07fafc16fc: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0926198Z 02b1eb22dea5: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0926514Z 95e2e129052b: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0926760Z 3bc958d77632: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0927068Z c91d81325bd0: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0927371Z 434c95230705: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0927709Z 4bc1415e9b24: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.0928015Z 8d0d2729c399: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1346378Z 9d7a4870f477: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1868470Z c8706a120d79: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1883757Z 7fd1ebe418b5: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1885382Z f0400f4b55b0: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1886187Z d22c69a95cf4: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1886723Z 2cfab517365c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1887347Z a8de9fa05220: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1887948Z 3d7229f68518: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1888539Z 86db7dae1346: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1889081Z ae5d6c6b373f: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1889476Z 6de2243f7511: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1890191Z c0cb7126d877: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1890729Z 55afa1ecc21d: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1895610Z 71eb50013731: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1897432Z 74c409e3506a: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1899271Z e5d190db8191: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1925034Z f30f4fcb85f4: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1973135Z d1a8e31ddf82: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1973839Z 774043ccc8cc: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1974469Z 8ab8fd6c9445: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1974868Z 61592f5b6030: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1975459Z 8d9d84ee3188: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1975849Z dc40c63c08b5: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1976228Z 7f671b4847c3: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1976722Z eb5130e0eb3a: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.1977156Z 1e1bbdfd288c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2039244Z f3cd403dd5f1: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2063391Z 9c75133e8cdb: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2070134Z 08642d89f64c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2070620Z f6c983d3a8fb: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2070933Z 4f4fb700ef54: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2071258Z d1c29bd1ed11: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2071551Z 119d43eec815: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2071869Z 6ab314c4284c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2072180Z 79eda1d835fc: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2072529Z e1527ae63eb4: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.2211301Z c7702d9346eb: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2213626Z 1af9995b8d71: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2229165Z f48c9b774cf3: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2231029Z 9bad77f51394: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2238074Z 8d0d2729c399: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2256418Z a089d1f2d97d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2273530Z 61cdca7212db: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2313372Z ac0658ef7013: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2334038Z 887d4dcfbb60: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2354878Z 031bc7c39c03: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2374251Z 2f8950e7369c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2384356Z 4f4fb700ef54: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.2415266Z f4c8c0988961: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2438060Z d0b84d5f07f5: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2470379Z c91d81325bd0: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2510882Z 4bc1415e9b24: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2522987Z 0b67f6a8a496: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2548978Z 02b1eb22dea5: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2580820Z 95e2e129052b: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2634149Z 434c95230705: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2689466Z b72d0b0c7819: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2781876Z 92c57cef4d95: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2782455Z 532d14cf7b90: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2813705Z 2271b8d67cdb: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2824384Z 3bc958d77632: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2831310Z b4770aa5855a: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.2832357Z 6d07fafc16fc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.3694099Z 9d7a4870f477: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.3722424Z c8706a120d79: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.3817936Z a8de9fa05220: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.4091511Z a9ac7aa23d56: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4110926Z 774043ccc8cc: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4143119Z 8a4221b43423: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4143829Z 6b96467f84f7: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4146081Z 298a48d0e2b6: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4146727Z 11f138902885: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4147619Z 4f4fb700ef54: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4148207Z 062e450697fa: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4148660Z 2f95f9f41a30: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4150624Z b470f3a22f61: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4151929Z 32b7ef0c5fea: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4155502Z 115059bab117: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4156101Z f47527675d7e: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4156640Z aadc1df55248: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4157279Z 1069c9c41b7a: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4157724Z 7b69c108b62c: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4158322Z 2f8dc9fd16f0: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4158873Z e7e8db2397d8: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4159457Z d0c1d894c237: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.4183855Z fb9dd83d9835: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4184308Z 018eaf08b9fd: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4185120Z 6a5c742fadca: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4185717Z fb772985a92d: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4186324Z 2923bc55a2bd: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4186862Z 23af072915d6: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4187443Z 9f5e13364d13: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4187922Z 4c76576d4885: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4188402Z bf5074c0b7fa: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4188857Z d0c1d894c237: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4189469Z f0bff0b17bb6: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4190043Z 8039b21a00ac: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4190479Z 76bc8d85aed0: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4191214Z 0c91f59dd719: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.4211040Z c0cb7126d877: 2a7fe997b3bc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.4211889Z Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5010498Z 71eb50013731: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5122454Z 74c409e3506a: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5131207Z 8ab8fd6c9445: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5159688Z 6de2243f7511: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5161279Z dc40c63c08b5: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5162256Z f30f4fcb85f4: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5195385Z 1e1bbdfd288c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5205619Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.5206596Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.5268483Z f0400f4b55b0: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5320428Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.5341922Z 2cfab517365c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5423924Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.5457278Z 86db7dae1346: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5458526Z d0c1d894c237: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5641224Z 55afa1ecc21d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.5847320Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.5848726Z 8d9d84ee3188: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.6083634Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.6127355Z 4f4fb700ef54: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.6129610Z 6c11b30372ef: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.6130417Z 0a0b1cce89bf: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.6198433Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.6360906Z f6c983d3a8fb: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.6460415Z 79eda1d835fc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.6683885Z 1069c9c41b7a: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.6734310Z 814dd06d26c7: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.6736842Z a70653f7a2d5: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.6740738Z 213ec9aee27d: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.6743406Z 531e3bd93090: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7038340Z 4f4fb700ef54: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7064867Z 80af27af8935: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7071178Z 55afa1ecc21d: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7071828Z 921bfecda4c1: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7082744Z 30fdcf1539bd: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7098595Z 7c115bed1203: Pulling fs layer
+db-tests	Start local Supabase	2026-12-10T00:31:10.7100206Z 3d7229f68518: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7270901Z 115059bab117: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7344756Z 2f8dc9fd16f0: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7453273Z e1527ae63eb4: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7480924Z 7b69c108b62c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7499082Z 6ab314c4284c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.7502595Z 32b7ef0c5fea: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8180200Z 6b96467f84f7: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8202246Z 41e9f49dd3b3: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8218994Z 2f6472198157: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8219669Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.8229322Z f26c3b9fc0cc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8274680Z 4c76576d4885: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8280554Z 4f4fb700ef54: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.8298607Z 43380ec096b1: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8435386Z fb9dd83d9835: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8558895Z 55afa1ecc21d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8564401Z 018eaf08b9fd: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.8850233Z 44136fa355b3: Already exists
+db-tests	Start local Supabase	2026-12-10T00:31:10.9063627Z e7e8db2397d8: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9072192Z f1b6bcd7648d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9178152Z 6a5c742fadca: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9216863Z 41a9a2f0af38: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9296283Z 76bc8d85aed0: f29c1ac30645: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9319236Z Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9329037Z 2923bc55a2bd: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9382181Z 0c91f59dd719: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9995735Z 6c11b30372ef: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:10.9998722Z ee04af1da5ce: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0028107Z 814dd06d26c7: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0116812Z a70653f7a2d5: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0183131Z 2f95f9f41a30: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0226142Z 30fdcf1539bd: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0269411Z 80862ff61dbf: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0781857Z 55afa1ecc21d: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0835316Z 9f5e13364d13: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0925146Z bf5074c0b7fa: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.0931163Z 921bfecda4c1: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.1010442Z 7c115bed1203: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.1496511Z d0c1d894c237: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.1607121Z 71eb50013731: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.1763669Z 3dedb1a083ec: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.2907762Z 9d7a4870f477: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.2976743Z 213ec9aee27d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.3160579Z 74c409e3506a: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.3478368Z Digest: sha256:d155c6718ed9a9f990d159a2ab7c0a3f16944dbb6d0a0344557421042acfe0df
+db-tests	Start local Supabase	2026-12-10T00:31:11.3480167Z Status: Downloaded newer image for public.ecr.aws/supabase/postgrest:v16.4
+db-tests	Start local Supabase	2026-12-10T00:31:11.3612066Z public.ecr.aws/supabase/postgrest:v16.4
+db-tests	Start local Supabase	2026-12-10T00:31:11.5147094Z 921bfecda4c1: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.5805702Z a70653f7a2d5: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.5841909Z 213ec9aee27d: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.5868270Z 2a7fe997b3bc: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.6187596Z a089d1f2d97d: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.7856455Z 0a0b1cce89bf: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:11.9658045Z fb772985a92d: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.0639684Z f47527675d7e: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.1617241Z eb5130e0eb3a: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.1795540Z 0a0b1cce89bf: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.2552488Z a9ac7aa23d56: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.2699459Z 6c11b30372ef: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.3127275Z Digest: sha256:ed9b00c609e77e99c79b93f1178255ebc271868920f2c69a8d166bd5634ed10d
+db-tests	Start local Supabase	2026-12-10T00:31:12.3128801Z Status: Downloaded newer image for public.ecr.aws/supabase/mailpit:v1.31.3
+db-tests	Start local Supabase	2026-12-10T00:31:12.3158233Z public.ecr.aws/supabase/mailpit:v1.31.3
+db-tests	Start local Supabase	2026-12-10T00:31:12.3271693Z d1c29bd1ed11: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.4760752Z 7fd1ebe418b5: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.5139355Z e5d190db8191: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.5716353Z b470f3a22f61: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.6661464Z 774043ccc8cc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.6710986Z 774043ccc8cc: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.6753874Z ae5d6c6b373f: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.7376817Z 119d43eec815: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:12.8824805Z 062e450697fa: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.7727654Z d22c69a95cf4: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.8442154Z f30f4fcb85f4: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.8563124Z e5d190db8191: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.9421939Z c0cb7126d877: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.9431297Z 08642d89f64c: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:13.9493534Z 9c75133e8cdb: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.0780680Z Digest: sha256:1736a63078f5922b198c4cbe50f80ab9a2d3b54fe8b7b6cfb2e9dc5dbbc12c6b
+db-tests	Start local Supabase	2026-12-10T00:31:14.0791122Z Status: Downloaded newer image for public.ecr.aws/supabase/gotrue:v2.197.0
+db-tests	Start local Supabase	2026-12-10T00:31:14.0989686Z public.ecr.aws/supabase/gotrue:v2.197.0
+db-tests	Start local Supabase	2026-12-10T00:31:14.1575556Z 531e3bd93090: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.1662285Z 8a4221b43423: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.1746508Z 61592f5b6030: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.3401041Z aadc1df55248: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.4390192Z f0bff0b17bb6: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.4591562Z 298a48d0e2b6: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:14.5967028Z 80af27af8935: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.1878342Z 7fd1ebe418b5: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.2624270Z 23af072915d6: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.3386327Z f3cd403dd5f1: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.4223407Z f0400f4b55b0: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.5044139Z 774043ccc8cc: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.5703308Z 119d43eec815: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.8435773Z 062e450697fa: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:15.8741333Z 8ab8fd6c9445: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:16.7573214Z 8039b21a00ac: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:17.7681590Z d1a8e31ddf82: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:17.9896058Z d1c29bd1ed11: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:18.0731381Z 7f671b4847c3: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:18.2585761Z 6ab314c4284c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:18.9617854Z 531e3bd93090: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.1039456Z 80af27af8935: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.3508787Z 814dd06d26c7: 11f138902885: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.3509430Z Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.3978612Z 30fdcf1539bd: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.4940593Z Digest: sha256:1b53405d8680a09d6f44494b7990bf7da2ea43f84a258c59717d4539abf09f6d
+db-tests	Start local Supabase	2026-12-10T00:31:19.4943484Z Status: Downloaded newer image for public.ecr.aws/supabase/kong:2.8.1
+db-tests	Start local Supabase	2026-12-10T00:31:19.5546631Z public.ecr.aws/supabase/kong:2.8.1
+db-tests	Start local Supabase	2026-12-10T00:31:19.5811344Z 7c115bed1203: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.5885246Z f0bff0b17bb6: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.9708309Z 4f4fb700ef54: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:19.9819685Z 4f4fb700ef54: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.0039826Z bf5074c0b7fa: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.0421270Z Digest: sha256:5dcf67db0ee378caa87f3395cb9484ebe3e97bb0334d119f2ac33116e00c5773
+db-tests	Start local Supabase	2026-12-10T00:31:20.0425650Z Status: Downloaded newer image for public.ecr.aws/supabase/vector:0.58.0-alpine
+db-tests	Start local Supabase	2026-12-10T00:31:20.0570016Z 8a4221b43423: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.1032151Z public.ecr.aws/supabase/vector:0.58.0-alpine
+db-tests	Start local Supabase	2026-12-10T00:31:20.1647552Z 76bc8d85aed0: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.3518686Z 6b96467f84f7: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.3898223Z d22c69a95cf4: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.5823817Z 61592f5b6030: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.7714826Z 8d9d84ee3188: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.7828305Z 2cfab517365c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.9832399Z dc40c63c08b5: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:20.9911328Z a8de9fa05220: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:21.4911331Z 86db7dae1346: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:21.4986015Z 3d7229f68518: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:21.5977777Z aadc1df55248: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.2360161Z f3cd403dd5f1: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.3513105Z b470f3a22f61: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.3570570Z b594b09cdd92: Download complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.5302424Z e1527ae63eb4: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.5797052Z 7b69c108b62c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.7769763Z 2f8dc9fd16f0: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.8850255Z e7e8db2397d8: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:22.9892846Z 2f95f9f41a30: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:23.0575370Z 298a48d0e2b6: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:23.1778359Z 32b7ef0c5fea: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:23.2719159Z 115059bab117: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:23.8415749Z 9c75133e8cdb: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:24.4757028Z 1069c9c41b7a: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:24.4795343Z f47527675d7e: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:24.5207327Z Digest: sha256:f704b3222e3c772610865e016153d606a3f94f0a55a7548a903b3f6d7f3f8270
+db-tests	Start local Supabase	2026-12-10T00:31:24.5208151Z Status: Downloaded newer image for public.ecr.aws/supabase/realtime:v2.140.10
+db-tests	Start local Supabase	2026-12-10T00:31:24.5240462Z public.ecr.aws/supabase/realtime:v2.140.10
+db-tests	Start local Supabase	2026-12-10T00:31:25.0357681Z 08642d89f64c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.1300238Z f6c983d3a8fb: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.3756977Z ae5d6c6b373f: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.5218133Z 4f4fb700ef54: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.5856171Z 8039b21a00ac: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.7217813Z 79eda1d835fc: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.7652826Z 0c91f59dd719: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.7686988Z 6de2243f7511: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.8412945Z Digest: sha256:8c6f4c7c155d7fd2bc2781987eeeaf5d4072c1913542b32ec34dad7267f13842
+db-tests	Start local Supabase	2026-12-10T00:31:25.8421138Z Status: Downloaded newer image for public.ecr.aws/supabase/logflare:1.52.0
+db-tests	Start local Supabase	2026-12-10T00:31:25.8606328Z c8706a120d79: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:25.8616190Z Digest: sha256:145325b7e39f8ef4931d6e8cfd3f6f4d655de09d72a2ccc96d9513542c2202bd
+db-tests	Start local Supabase	2026-12-10T00:31:25.8617582Z Status: Downloaded newer image for public.ecr.aws/supabase/postgres-meta:v0.100.0
+db-tests	Start local Supabase	2026-12-10T00:31:25.9008968Z public.ecr.aws/supabase/logflare:1.52.0
+db-tests	Start local Supabase	2026-12-10T00:31:25.9071258Z public.ecr.aws/supabase/postgres-meta:v0.100.0
+db-tests	Start local Supabase	2026-12-10T00:31:25.9685132Z 6a5c742fadca: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.0707950Z 018eaf08b9fd: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.4567991Z 11f138902885: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.6679009Z fb772985a92d: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.8641976Z 7f671b4847c3: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.9412185Z a9ac7aa23d56: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.9442143Z Digest: sha256:ad45164b7548bf5820ed7be714789c17ac2865edce79a09cfb4c3756c3d365a8
+db-tests	Start local Supabase	2026-12-10T00:31:26.9444995Z Status: Downloaded newer image for public.ecr.aws/supabase/edge-runtime:v1.77.4
+db-tests	Start local Supabase	2026-12-10T00:31:26.9694942Z 2923bc55a2bd: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:26.9696243Z public.ecr.aws/supabase/edge-runtime:v1.77.4
+db-tests	Start local Supabase	2026-12-10T00:31:27.3586959Z eb5130e0eb3a: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:27.4593745Z 1e1bbdfd288c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:37.3525267Z d1a8e31ddf82: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:37.3540750Z Digest: sha256:d878dcd9dba73b66d1c2c19aeaf53d07704e71604d93013225be1d1c51475237
+db-tests	Start local Supabase	2026-12-10T00:31:37.3541898Z Status: Downloaded newer image for public.ecr.aws/supabase/studio:2026.10.05-sha-94b8b06
+db-tests	Start local Supabase	2026-12-10T00:31:37.3621536Z public.ecr.aws/supabase/studio:2026.10.05-sha-94b8b06
+db-tests	Start local Supabase	2026-12-10T00:31:40.2571585Z 23af072915d6: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.4514897Z b594b09cdd92: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.5310789Z 61cdca7212db: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.5324808Z ac0658ef7013: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6196728Z c7702d9346eb: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6216350Z 1af9995b8d71: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6533203Z 4c76576d4885: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6544651Z fb9dd83d9835: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6561339Z 9f5e13364d13: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.6579251Z Digest: sha256:6a32896ae2d1ae2ea2d05ecaf6ed6c8a6b091739b469a8cf860ee89b2604d28f
+db-tests	Start local Supabase	2026-12-10T00:31:40.6580488Z Status: Downloaded newer image for public.ecr.aws/supabase/storage-api:v1.79.36
+db-tests	Start local Supabase	2026-12-10T00:31:40.6756119Z public.ecr.aws/supabase/storage-api:v1.79.36
+db-tests	Start local Supabase	2026-12-10T00:31:40.7258255Z 887d4dcfbb60: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.7275705Z 2f8950e7369c: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.7284408Z f4c8c0988961: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.7384630Z b72d0b0c7819: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.8203154Z f48c9b774cf3: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.8252751Z 031bc7c39c03: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.8377393Z 532d14cf7b90: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.8409080Z b4770aa5855a: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:40.9233403Z d0b84d5f07f5: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.0332282Z 2271b8d67cdb: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.2195340Z 9bad77f51394: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.2340221Z 92c57cef4d95: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.2353618Z 6d07fafc16fc: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3218815Z c91d81325bd0: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3237276Z 4bc1415e9b24: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3265939Z 02b1eb22dea5: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3277120Z 95e2e129052b: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3287234Z 434c95230705: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3305200Z 3bc958d77632: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3562258Z 8d0d2729c399: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3582393Z 0b67f6a8a496: Pull complete
+db-tests	Start local Supabase	2026-12-10T00:31:41.3583586Z Digest: sha256:b15d862126dd2dac02da524696ccfde2dcce2ceaee0a58973b2727befe492706
+db-tests	Start local Supabase	2026-12-10T00:31:41.3586056Z Status: Downloaded newer image for public.ecr.aws/supabase/postgres:17.11.0.004
+db-tests	Start local Supabase	2026-12-10T00:31:41.3651364Z public.ecr.aws/supabase/postgres:17.11.0.004
+db-tests	Start local Supabase	2026-12-10T00:31:41.3896980Z Starting database...
+db-tests	Start local Supabase	2026-12-10T00:32:02.4023021Z Initialising schema...
+db-tests	Start local Supabase	2026-12-10T00:32:06.3239724Z Seeding globals from roles.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.3289583Z Applying migration 0001_businesses_accounts_settings.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.3481225Z Applying migration 0002_products_stock.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.3791092Z Applying migration 0003_m3_smart_paste.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.3971208Z Applying migration 0004_multi_metode_bayar.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4037775Z Applying migration 0005_m4_manual_payments.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4128665Z Applying migration 0006_m4_manual_order.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4158380Z Applying migration 0007_m4_midtrans_events.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4261094Z Applying migration 0008_m4_midtrans_verifications.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4305254Z Applying migration 0009_m4_receive_order.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4334844Z Applying migration 0010_m4_journal_core.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4412292Z Applying migration 0011_m4_journal_integration.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4506156Z Applying migration 0012_m4_failed_shipment.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4535170Z Applying migration 0013_m4_cod_only_completion.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4557469Z Applying migration 0014_m5_stock.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4585172Z Applying migration 0015_m7_reports.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4638545Z Applying migration 0016_m6_customers.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4681167Z Applying migration 0017_m8_public_order.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4862896Z Applying migration 0018_m8_payment_reports.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.4925586Z Applying migration 0019_qris_seller.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5050459Z Applying migration 0020_profil_usaha.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5098380Z Applying migration 0021_katalog_publik.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5124576Z Applying migration 0022_billing_langganan.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5184845Z Applying migration 0023_trial_start.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5205766Z Applying migration 0024_g8_uang_keluar.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5237077Z Applying migration 0025_catatan_uang_keluar.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5288837Z Applying migration 0026_catat_uang_masuk.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5352512Z Applying migration 0027_saldo_akun.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5375939Z Applying migration 0028_bukti_transaksi.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5500006Z Applying migration 0029_laba_produk_bulan.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5592733Z Seeding data from supabase/seed.sql...
+db-tests	Start local Supabase	2026-12-10T00:32:06.5621763Z Starting containers...
+db-tests	Start local Supabase	2026-12-10T00:32:09.1945210Z Waiting for health checks...
+db-tests	Start local Supabase	2026-12-10T00:32:20.0908186Z Started supabase local development setup.
+db-tests	Start local Supabase	2026-12-10T00:32:20.0908768Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0915463Z Γò¡ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò«
+db-tests	Start local Supabase	2026-12-10T00:32:20.0916086Z Γöé ≡ƒöº Development Tools                 Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0917274Z Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+db-tests	Start local Supabase	2026-12-10T00:32:20.0917756Z Γöé Studio  Γöé http://127.0.0.1:54323     Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0918281Z Local dev security notice
+db-tests	Start local Supabase	2026-12-10T00:32:20.0918699Z All services bind to 0.0.0.0 (network-accessible, not just localhost)
+db-tests	Start local Supabase	2026-12-10T00:32:20.0919245Z API keys and JWT secrets are shared defaults. Do not use in production
+db-tests	Start local Supabase	2026-12-10T00:32:20.0919758Z Studio, pgMeta (/pg/*), and analytics have no authentication
+db-tests	Start local Supabase	2026-12-10T00:32:20.0920310Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0920530Z Γöé Mailpit Γöé http://127.0.0.1:54324     Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0921018Z Γöé MCP     Γöé http://127.0.0.1:54321/mcp Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0921439Z Γò░ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò»
+db-tests	Start local Supabase	2026-12-10T00:32:20.0921720Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0921993Z Γò¡ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò«
+db-tests	Start local Supabase	2026-12-10T00:32:20.0922943Z Γöé ≡ƒîÉ APIs                                              Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0923376Z Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+db-tests	Start local Supabase	2026-12-10T00:32:20.0924036Z Γöé Project URL    Γöé http://127.0.0.1:54321              Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0924536Z Γöé REST           Γöé http://127.0.0.1:54321/rest/v1      Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0924994Z Γöé GraphQL        Γöé http://127.0.0.1:54321/graphql/v1   Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0925516Z Γöé Edge Functions Γöé http://127.0.0.1:54321/functions/v1 Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0926041Z Γò░ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò»
+db-tests	Start local Supabase	2026-12-10T00:32:20.0926328Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0926702Z Γò¡ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò«
+db-tests	Start local Supabase	2026-12-10T00:32:20.0927282Z Γöé Γ¢ü Database                                                    Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0927839Z Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+db-tests	Start local Supabase	2026-12-10T00:32:20.0929224Z Γöé URL Γöé ***127.0.0.1:54322/postgres Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0929788Z Γò░ΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò»
+db-tests	Start local Supabase	2026-12-10T00:32:20.0930375Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0930759Z Γò¡ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò«
+db-tests	Start local Supabase	2026-12-10T00:32:20.0931420Z Γöé ≡ƒöæ Authentication Keys                                       Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0931874Z Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+db-tests	Start local Supabase	2026-12-10T00:32:20.0932426Z Γöé Publishable Γöé sb_publishable_ACJWlzQHlZjBrEguHvfOxg_3BJgxAaH Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0932931Z Γöé Secret      Γöé sb_secret***REDACTED***      Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0933431Z Γò░ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò»
+db-tests	Start local Supabase	2026-12-10T00:32:20.0933730Z 
+db-tests	Start local Supabase	2026-12-10T00:32:20.0934017Z Γò¡ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò«
+db-tests	Start local Supabase	2026-12-10T00:32:20.0934512Z Γöé ≡ƒôª Storage (S3)                                                               Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0935100Z Γö£ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö¼ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöñ
+db-tests	Start local Supabase	2026-12-10T00:32:20.0935617Z Γöé URL        Γöé http://127.0.0.1:54321/storage/v1/s3                             Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0936084Z Γöé Access Key Γöé 625729a08b95bf1b7ff351a663f3a23c                                 Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0936592Z Γöé Secret Key Γöé 850181e4652dd023b7a98c58ae0d2d34bd487ee0cc3254aed6eda37307425907 Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0937630Z Γöé Region     Γöé local                                                            Γöé
+db-tests	Start local Supabase	2026-12-10T00:32:20.0938398Z Γò░ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓö┤ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓò»
+db-tests	Apply migrations	∩╗┐2026-12-10T00:32:20.7717158Z ##[group]Run supabase db reset --workdir packages
+db-tests	Apply migrations	2026-12-10T00:32:20.7717558Z ^[[36;1msupabase db reset --workdir packages^[[0m
+db-tests	Apply migrations	2026-12-10T00:32:20.7737111Z shell: /usr/bin/bash -e {0}
+db-tests	Apply migrations	2026-12-10T00:32:20.7737439Z ##[endgroup]
+db-tests	Apply migrations	2026-12-10T00:32:21.1080139Z Resetting local database...
+db-tests	Apply migrations	2026-12-10T00:32:21.3298805Z Recreating database...
+db-tests	Apply migrations	2026-12-10T00:32:31.7727264Z Initialising schema...
+db-tests	Apply migrations	2026-12-10T00:32:35.8977792Z Seeding globals from roles.sql...
+db-tests	Apply migrations	2026-12-10T00:32:35.9021712Z Applying migration 0001_businesses_accounts_settings.sql...
+db-tests	Apply migrations	2026-12-10T00:32:35.9249649Z Applying migration 0002_products_stock.sql...
+db-tests	Apply migrations	2026-12-10T00:32:35.9697451Z Applying migration 0003_m3_smart_paste.sql...
+db-tests	Apply migrations	2026-12-10T00:32:35.9902766Z Applying migration 0004_multi_metode_bayar.sql...
+db-tests	Apply migrations	2026-12-10T00:32:35.9968375Z Applying migration 0005_m4_manual_payments.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0072426Z Applying migration 0006_m4_manual_order.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0108906Z Applying migration 0007_m4_midtrans_events.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0212374Z Applying migration 0008_m4_midtrans_verifications.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0261770Z Applying migration 0009_m4_receive_order.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0295297Z Applying migration 0010_m4_journal_core.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0384531Z Applying migration 0011_m4_journal_integration.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0489302Z Applying migration 0012_m4_failed_shipment.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0522683Z Applying migration 0013_m4_cod_only_completion.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0557141Z Applying migration 0014_m5_stock.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0584349Z Applying migration 0015_m7_reports.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0642332Z Applying migration 0016_m6_customers.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0696240Z Applying migration 0017_m8_public_order.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0792467Z Applying migration 0018_m8_payment_reports.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.0869036Z Applying migration 0019_qris_seller.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1012761Z Applying migration 0020_profil_usaha.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1078611Z Applying migration 0021_katalog_publik.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1104343Z Applying migration 0022_billing_langganan.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1184605Z Applying migration 0023_trial_start.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1206513Z Applying migration 0024_g8_uang_keluar.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1242614Z Applying migration 0025_catatan_uang_keluar.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1297466Z Applying migration 0026_catat_uang_masuk.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1366996Z Applying migration 0027_saldo_akun.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1390396Z Applying migration 0028_bukti_transaksi.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1532070Z Applying migration 0029_laba_produk_bulan.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1629461Z Seeding data from supabase/seed.sql...
+db-tests	Apply migrations	2026-12-10T00:32:36.1652663Z Restarting containers...
+db-tests	Apply migrations	2026-12-10T00:32:46.8587912Z Finished supabase db reset on branch main.
+db-tests	Run pgTAP tests	∩╗┐2026-12-10T00:32:47.3277980Z ##[group]Run supabase test db --workdir packages
+db-tests	Run pgTAP tests	2026-12-10T00:32:47.3278387Z ^[[36;1msupabase test db --workdir packages^[[0m
+db-tests	Run pgTAP tests	2026-12-10T00:32:47.3297625Z shell: /usr/bin/bash -e {0}
+db-tests	Run pgTAP tests	2026-12-10T00:32:47.3298017Z ##[endgroup]
+db-tests	Run pgTAP tests	2026-12-10T00:32:47.6602688Z Connecting to local database...
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.0320534Z 3.36: Pulling from supabase/pg_prove
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1111187Z 06d62d0de6d7: Pulling fs layer
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1111843Z dcccee43ad5d: Pulling fs layer
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1113985Z a22cb17b3b93: Pulling fs layer
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1114539Z 4f4fb700ef54: Pulling fs layer
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1926332Z 4f4fb700ef54: Already exists
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.1938953Z 4f4fb700ef54: Pull complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.2867951Z dcccee43ad5d: Download complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.2871312Z a22cb17b3b93: Download complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.2874430Z 06d62d0de6d7: Download complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.3873492Z a008cf086da5: Download complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.3897408Z dcccee43ad5d: Pull complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.5511096Z a22cb17b3b93: Pull complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.5522883Z 06d62d0de6d7: Pull complete
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.5523340Z Digest: sha256:eda7c5e68719e9c8287e78c017118407b48df904a51c935f5ab6098b8c0bc6bc
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.5523969Z Status: Downloaded newer image for public.ecr.aws/supabase/pg_prove:3.36
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.5527091Z public.ecr.aws/supabase/pg_prove:3.36
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.7757547Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0001_create_business_test.sql:5: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.7943725Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0001_create_business_test.sql ............ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.8084516Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.8402757Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql ............. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.8543373Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.9031274Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql ............. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.9174810Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.9401916Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql ......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:48.9572008Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.0338046Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql ......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.0474606Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.0765324Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql ............ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.0906785Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.1344085Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql ......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.1486759Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.1798100Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql .. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.1940520Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.2455092Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql ........... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.2598296Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.2829402Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql ............ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.2966578Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.3885465Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql ..... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.4005248Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.4634006Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql ......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.4777709Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.5140878Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql ..... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.5290109Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.5923719Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql ................... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.6061874Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql:7: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.6522662Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql ................. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.6664952Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.6991062Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql ............... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.7128359Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.7600273Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql ............ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.7732195Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.8082240Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql ......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.8215601Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.8611630Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql ................ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.8754642Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.9004589Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql ............... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.9145394Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql:11: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.9492503Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql ............. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.9627713Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:49.9888358Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql .......... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.0026425Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.0266134Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql ................ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.0394947Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.0753704Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql ............. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.0886388Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.1253963Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql ........ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.1397226Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0026_catat_uang_masuk_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.1896258Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0026_catat_uang_masuk_test.sql ........... ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.2035162Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0027_saldo_akun_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.2381447Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0027_saldo_akun_test.sql ................. ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.2522261Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0028_bukti_transaksi_test.sql:12: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.2858127Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0028_bukti_transaksi_test.sql ............ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.2985019Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0029_laba_produk_test.sql:18: NOTICE:  extension "pgtap" already exists, skipping
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.3916590Z /home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0029_laba_produk_test.sql ................ ok
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.3917497Z All tests successful.
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.3917920Z Files=29, Tests=879,  2 wallclock secs ( 0.11 usr  0.04 sys +  0.21 cusr  0.08 csys =  0.44 CPU)
+db-tests	Run pgTAP tests	2026-12-10T00:32:50.3918424Z Result: PASS
+db-tests	Check generated types drift	∩╗┐2026-12-10T00:32:50.9552226Z ##[group]Run supabase gen types typescript --local --workdir packages > /tmp/db.ts
+db-tests	Check generated types drift	2026-12-10T00:32:50.9552758Z ^[[36;1msupabase gen types typescript --local --workdir packages > /tmp/db.ts^[[0m
+db-tests	Check generated types drift	2026-12-10T00:32:50.9553224Z ^[[36;1mgit diff --no-index --exit-code packages/supabase/types/db.ts /tmp/db.ts^[[0m
+db-tests	Check generated types drift	2026-12-10T00:32:50.9574752Z shell: /usr/bin/bash -e {0}
+db-tests	Check generated types drift	2026-12-10T00:32:50.9575133Z ##[endgroup]
+db-tests	Check generated types drift	2026-12-10T00:32:51.2838829Z Connecting to 127.0.0.1 54322
+db-tests	Check generated types drift	2026-12-10T00:32:51.3540433Z Generated TypeScript is unformatted. Format it with:
+db-tests	Check generated types drift	2026-12-10T00:32:51.3541097Z   npx oxfmt <generated-file.ts>
+db-tests	Post Checkout	∩╗┐2026-12-10T00:32:51.8387974Z Post job cleanup.
+db-tests	Post Checkout	2026-12-10T00:32:51.9058233Z [command]/usr/bin/git version
+db-tests	Post Checkout	2026-12-10T00:32:51.9093494Z git version 2.56.1
+db-tests	Post Checkout	2026-12-10T00:32:51.9122934Z Temporarily overriding HOME='/home/runner/work/_temp/50bec5e6-e53a-4518-a993-d58ae7489b12' before making global git config changes
+db-tests	Post Checkout	2026-12-10T00:32:51.9123867Z Adding repository directory to the temporary git global config as a safe directory
+db-tests	Post Checkout	2026-12-10T00:32:51.9127605Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+db-tests	Post Checkout	2026-12-10T00:32:51.9159730Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+db-tests	Post Checkout	2026-12-10T00:32:51.9185568Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+db-tests	Post Checkout	2026-12-10T00:32:51.9402450Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+db-tests	Post Checkout	2026-12-10T00:32:51.9420644Z http.https://github.com/.extraheader
+db-tests	Post Checkout	2026-12-10T00:32:51.9428485Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+db-tests	Post Checkout	2026-12-10T00:32:51.9461981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+db-tests	Post Checkout	2026-12-10T00:32:51.9658874Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+db-tests	Post Checkout	2026-12-10T00:32:51.9681624Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+db-tests	Complete job	∩╗┐2026-12-10T00:32:51.9994283Z Cleaning up orphan processes
+db-tests	Complete job	2026-12-10T00:32:52.0679341Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, supabase/setup-cli@v1. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+deploy-staging	Set up job	∩╗┐2026-12-10T00:31:53.4982316Z Current runner version: '2.338.2'
+deploy-staging	Set up job	2026-12-10T00:31:53.5005231Z ##[group]Runner Image Provisioner
+deploy-staging	Set up job	2026-12-10T00:31:53.5006094Z Hosted Compute Agent
+deploy-staging	Set up job	2026-12-10T00:31:53.5006623Z Version: 20261111.635
+deploy-staging	Set up job	2026-12-10T00:31:53.5007179Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+deploy-staging	Set up job	2026-12-10T00:31:53.5007909Z Build Date: 2026-11-11T01:49:01Z
+deploy-staging	Set up job	2026-12-10T00:31:53.5008496Z Worker ID: {524ff185-da08-442a-adf2-ece307f134c8}
+deploy-staging	Set up job	2026-12-10T00:31:53.5009137Z Region: eastus2
+deploy-staging	Set up job	2026-12-10T00:31:53.5009615Z Cloud: Azure
+deploy-staging	Set up job	2026-12-10T00:31:53.5010065Z ##[endgroup]
+deploy-staging	Set up job	2026-12-10T00:31:53.5011532Z ##[group]Operating System
+deploy-staging	Set up job	2026-12-10T00:31:53.5012118Z Ubuntu
+deploy-staging	Set up job	2026-12-10T00:31:53.5012632Z 26.04.1
+deploy-staging	Set up job	2026-12-10T00:31:53.5013086Z LTS
+deploy-staging	Set up job	2026-12-10T00:31:53.5013505Z ##[endgroup]
+deploy-staging	Set up job	2026-12-10T00:31:53.5014396Z ##[group]Runner Image
+deploy-staging	Set up job	2026-12-10T00:31:53.5014944Z Image: ubuntu-26.04
+deploy-staging	Set up job	2026-12-10T00:31:53.5015500Z Version: 20261129.15.1
+deploy-staging	Set up job	2026-12-10T00:31:53.5016400Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+deploy-staging	Set up job	2026-12-10T00:31:53.5018061Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+deploy-staging	Set up job	2026-12-10T00:31:53.5018842Z ##[endgroup]
+deploy-staging	Set up job	2026-12-10T00:31:53.5019904Z ##[group]GITHUB_TOKEN Permissions
+deploy-staging	Set up job	2026-12-10T00:31:53.5022020Z Contents: read
+deploy-staging	Set up job	2026-12-10T00:31:53.5022659Z Metadata: read
+deploy-staging	Set up job	2026-12-10T00:31:53.5023152Z Packages: read
+deploy-staging	Set up job	2026-12-10T00:31:53.5023660Z ##[endgroup]
+deploy-staging	Set up job	2026-12-10T00:31:53.5026440Z Secret source: Actions
+deploy-staging	Set up job	2026-12-10T00:31:53.5027324Z Cache mode: write
+deploy-staging	Set up job	2026-12-10T00:31:53.5028232Z Prepare workflow directory
+deploy-staging	Set up job	2026-12-10T00:31:53.5462928Z Prepare all required actions
+deploy-staging	Set up job	2026-12-10T00:31:53.5522865Z Getting action download info
+deploy-staging	Set up job	2026-12-10T00:31:53.8357150Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy-staging	Set up job	2026-12-10T00:31:54.0096812Z Download action repository 'pnpm/action-setup@v4' (SHA:b906affcce14559ad1aafd4ab0e942779e9f58b1)
+deploy-staging	Set up job	2026-12-10T00:31:54.2146080Z Download action repository 'actions/setup-node@v4' (SHA:49933ea5288caeca8642d1e84afbd3f7d6820020)
+deploy-staging	Set up job	2026-12-10T00:31:54.3372156Z Download action repository 'cloudflare/wrangler-action@v3' (SHA:9acf94ace14e7dc412b076f2c5c20b8ce93c79cd)
+deploy-staging	Set up job	2026-12-10T00:31:54.5314102Z Complete job name: deploy-staging
+deploy-staging	Checkout	∩╗┐2026-12-10T00:31:54.6012461Z ##[group]Run actions/checkout@v4
+deploy-staging	Checkout	2026-12-10T00:31:54.6013537Z with:
+deploy-staging	Checkout	2026-12-10T00:31:54.6013958Z   repository: MDimas27/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:54.6017192Z   token: ***
+deploy-staging	Checkout	2026-12-10T00:31:54.6017590Z   ssh-strict: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6017987Z   ssh-user: git
+deploy-staging	Checkout	2026-12-10T00:31:54.6018388Z   persist-credentials: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6018829Z   clean: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6019223Z   sparse-checkout-cone-mode: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6019670Z   fetch-depth: 1
+deploy-staging	Checkout	2026-12-10T00:31:54.6020133Z   fetch-tags: false
+deploy-staging	Checkout	2026-12-10T00:31:54.6020545Z   show-progress: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6020946Z   lfs: false
+deploy-staging	Checkout	2026-12-10T00:31:54.6021540Z   submodules: false
+deploy-staging	Checkout	2026-12-10T00:31:54.6021963Z   set-safe-directory: true
+deploy-staging	Checkout	2026-12-10T00:31:54.6022436Z   allow-unsafe-pr-checkout: false
+deploy-staging	Checkout	2026-12-10T00:31:54.6023120Z env:
+deploy-staging	Checkout	2026-12-10T00:31:54.6023814Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Checkout	2026-12-10T00:31:54.6024673Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Checkout	2026-12-10T00:31:54.6025424Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Checkout	2026-12-10T00:31:54.6026205Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Checkout	2026-12-10T00:31:54.6026913Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Checkout	2026-12-10T00:31:54.6027829Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Checkout	2026-12-10T00:31:54.6028614Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:55.0679244Z Syncing repository: MDimas27/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:55.0682800Z ##[group]Getting Git version info
+deploy-staging	Checkout	2026-12-10T00:31:55.0684365Z Working directory is '/home/runner/work/gerailo-project/gerailo-project'
+deploy-staging	Checkout	2026-12-10T00:31:55.0686659Z [command]/usr/bin/git version
+deploy-staging	Checkout	2026-12-10T00:31:55.0688596Z git version 2.56.1
+deploy-staging	Checkout	2026-12-10T00:31:55.0700145Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:55.0714968Z Temporarily overriding HOME='/home/runner/work/_temp/c2d089b8-5307-4e2a-9940-9327c114b46f' before making global git config changes
+deploy-staging	Checkout	2026-12-10T00:31:55.0718274Z Adding repository directory to the temporary git global config as a safe directory
+deploy-staging	Checkout	2026-12-10T00:31:55.0721506Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:55.0792035Z Deleting the contents of '/home/runner/work/gerailo-project/gerailo-project'
+deploy-staging	Checkout	2026-12-10T00:31:55.0795817Z ##[group]Initializing the repository
+deploy-staging	Checkout	2026-12-10T00:31:55.0800128Z [command]/usr/bin/git init /home/runner/work/gerailo-project/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:55.0916464Z hint: Using 'master' as the name for the initial branch. This default branch name
+deploy-staging	Checkout	2026-12-10T00:31:55.0922415Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+deploy-staging	Checkout	2026-12-10T00:31:55.0926050Z hint: to use in all of your new repositories, which will suppress this warning,
+deploy-staging	Checkout	2026-12-10T00:31:55.0928851Z hint: call:
+deploy-staging	Checkout	2026-12-10T00:31:55.0930450Z hint:
+deploy-staging	Checkout	2026-12-10T00:31:55.0932508Z hint: 	git config --global init.defaultBranch <name>
+deploy-staging	Checkout	2026-12-10T00:31:55.0934712Z hint:
+deploy-staging	Checkout	2026-12-10T00:31:55.0936714Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+deploy-staging	Checkout	2026-12-10T00:31:55.0939813Z hint: 'development'. The just-created branch can be renamed via this command:
+deploy-staging	Checkout	2026-12-10T00:31:55.0942521Z hint:
+deploy-staging	Checkout	2026-12-10T00:31:55.0944088Z hint: 	git branch -m <name>
+deploy-staging	Checkout	2026-12-10T00:31:55.0945569Z hint:
+deploy-staging	Checkout	2026-12-10T00:31:55.0947231Z hint: Disable this message with "git config set advice.defaultBranchName false"
+deploy-staging	Checkout	2026-12-10T00:31:55.0951265Z Initialized empty Git repository in /home/runner/work/gerailo-project/gerailo-project/.git/
+deploy-staging	Checkout	2026-12-10T00:31:55.0956943Z [command]/usr/bin/git remote add origin https://github.com/MDimas27/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:55.1014285Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:55.1015917Z ##[group]Disabling automatic garbage collection
+deploy-staging	Checkout	2026-12-10T00:31:55.1018525Z [command]/usr/bin/git config --local gc.auto 0
+deploy-staging	Checkout	2026-12-10T00:31:55.1070153Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:55.1072914Z ##[group]Setting up auth
+deploy-staging	Checkout	2026-12-10T00:31:55.1087547Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy-staging	Checkout	2026-12-10T00:31:55.1134600Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy-staging	Checkout	2026-12-10T00:31:55.1703892Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy-staging	Checkout	2026-12-10T00:31:55.1737866Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy-staging	Checkout	2026-12-10T00:31:55.1978130Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy-staging	Checkout	2026-12-10T00:31:55.2011258Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy-staging	Checkout	2026-12-10T00:31:55.2256088Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy-staging	Checkout	2026-12-10T00:31:55.2295921Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:55.2297444Z ##[group]Fetching the repository
+deploy-staging	Checkout	2026-12-10T00:31:55.2304615Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6d82e59fe67cc76e888cef9b4ce9229ec6a162e:refs/remotes/origin/main
+deploy-staging	Checkout	2026-12-10T00:31:58.2499842Z From https://github.com/MDimas27/gerailo-project
+deploy-staging	Checkout	2026-12-10T00:31:58.2500626Z  * [new ref]         c6d82e59fe67cc76e888cef9b4ce9229ec6a162e -> origin/main
+deploy-staging	Checkout	2026-12-10T00:31:58.2504422Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:58.2505131Z ##[group]Determining the checkout info
+deploy-staging	Checkout	2026-12-10T00:31:58.2507756Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:58.2512278Z [command]/usr/bin/git sparse-checkout disable
+deploy-staging	Checkout	2026-12-10T00:31:58.2658080Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy-staging	Checkout	2026-12-10T00:31:58.2685833Z ##[group]Checking out the ref
+deploy-staging	Checkout	2026-12-10T00:31:58.2689047Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy-staging	Checkout	2026-12-10T00:31:58.4035378Z Switched to a new branch 'main'
+deploy-staging	Checkout	2026-12-10T00:31:58.4040589Z branch 'main' set up to track 'origin/main'.
+deploy-staging	Checkout	2026-12-10T00:31:58.4063533Z ##[endgroup]
+deploy-staging	Checkout	2026-12-10T00:31:58.4220701Z [command]/usr/bin/git log -1 --format=%H
+deploy-staging	Checkout	2026-12-10T00:31:58.4247295Z c6d82e59fe67cc76e888cef9b4ce9229ec6a162e
+deploy-staging	Setup pnpm	∩╗┐2026-12-10T00:31:58.4537530Z ##[group]Run pnpm/action-setup@v4
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4537838Z with:
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4538038Z   dest: ~/setup-pnpm
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4538238Z   run_install: null
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4538430Z   cache: false
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4538640Z   cache_dependency_path: pnpm-lock.yaml
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4538906Z   package_json_file: package.json
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4539130Z   standalone: false
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4539314Z env:
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4539818Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4540144Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4540547Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4540951Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4541571Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4542085Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.4542594Z ##[endgroup]
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.5779513Z ##[group]Running self-installer...
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.9281798Z (node:2207) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+deploy-staging	Setup pnpm	2026-12-10T00:31:58.9283279Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.0837744Z Progress: resolved 1, reused 0, downloaded 0, added 0
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.0906614Z Packages: +1
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.0907005Z +
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.4134946Z Progress: resolved 1, reused 0, downloaded 1, added 1, done
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.5504525Z 
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.5505124Z dependencies:
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.5505492Z + pnpm 10.29.3 (12.28.0 is available)
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.5505715Z 
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.6502348Z Done in 925ms
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.6760123Z ##[endgroup]
+deploy-staging	Setup pnpm	2026-12-10T00:31:59.6760561Z Installation Completed!
+deploy-staging	Setup Node	∩╗┐2026-12-10T00:31:59.7229020Z ##[group]Run actions/setup-node@v4
+deploy-staging	Setup Node	2026-12-10T00:31:59.7229276Z with:
+deploy-staging	Setup Node	2026-12-10T00:31:59.7229456Z   node-version: 22
+deploy-staging	Setup Node	2026-12-10T00:31:59.7229635Z   cache: pnpm
+deploy-staging	Setup Node	2026-12-10T00:31:59.7229808Z   always-auth: false
+deploy-staging	Setup Node	2026-12-10T00:31:59.7230001Z   check-latest: false
+deploy-staging	Setup Node	2026-12-10T00:31:59.7232225Z   token: ***
+deploy-staging	Setup Node	2026-12-10T00:31:59.7232406Z env:
+deploy-staging	Setup Node	2026-12-10T00:31:59.7232691Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Setup Node	2026-12-10T00:31:59.7232989Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Setup Node	2026-12-10T00:31:59.7233358Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Setup Node	2026-12-10T00:31:59.7233753Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Setup Node	2026-12-10T00:31:59.7234127Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Setup Node	2026-12-10T00:31:59.7234617Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Setup Node	2026-12-10T00:31:59.7235079Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+deploy-staging	Setup Node	2026-12-10T00:31:59.7235394Z ##[endgroup]
+deploy-staging	Setup Node	2026-12-10T00:31:59.8520530Z Found in cache @ /opt/hostedtoolcache/node/22.23.5/x64
+deploy-staging	Setup Node	2026-12-10T00:31:59.8524699Z (node:2221) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy-staging	Setup Node	2026-12-10T00:31:59.8525475Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy-staging	Setup Node	2026-12-10T00:31:59.8526699Z ##[group]Environment details
+deploy-staging	Setup Node	2026-12-10T00:32:04.0741747Z node: v22.23.5
+deploy-staging	Setup Node	2026-12-10T00:32:04.0742118Z npm: 10.9.9
+deploy-staging	Setup Node	2026-12-10T00:32:04.0742399Z yarn: 1.22.22
+deploy-staging	Setup Node	2026-12-10T00:32:04.0743440Z ##[endgroup]
+deploy-staging	Setup Node	2026-12-10T00:32:04.0761783Z [command]/home/runner/setup-pnpm/node_modules/.bin/pnpm store path --silent
+deploy-staging	Setup Node	2026-12-10T00:32:04.5784445Z /home/runner/setup-pnpm/node_modules/.bin/store/v10
+deploy-staging	Setup Node	2026-12-10T00:32:04.7005740Z Cache hit for: node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd
+deploy-staging	Setup Node	2026-12-10T00:32:04.7090519Z (node:2221) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+deploy-staging	Setup Node	2026-12-10T00:32:05.3479866Z Received 134532962 of 134532962 (100.0%), 216.4 MBs/sec
+deploy-staging	Setup Node	2026-12-10T00:32:05.3480516Z Cache Size: ~128 MB (134532962 B)
+deploy-staging	Setup Node	2026-12-10T00:32:05.3505242Z [command]/usr/bin/tar -xf /home/runner/work/_temp/fe3e9f74-f233-4e2f-a643-f194a42a0585/cache.tzst -P -C /home/runner/work/gerailo-project/gerailo-project --use-compress-program unzstd
+deploy-staging	Setup Node	2026-12-10T00:32:06.7563585Z Cache restored successfully
+deploy-staging	Setup Node	2026-12-10T00:32:06.7625684Z Cache restored from key: node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd
+deploy-staging	Install dependencies	∩╗┐2026-12-10T00:32:06.7901831Z ##[group]Run pnpm install --frozen-lockfile
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7902245Z ^[[36;1mpnpm install --frozen-lockfile^[[0m
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7988519Z shell: /usr/bin/bash -e {0}
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7988777Z env:
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7989188Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7989502Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7989914Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7990312Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7990707Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7991473Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7991963Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+deploy-staging	Install dependencies	2026-12-10T00:32:06.7992233Z ##[endgroup]
+deploy-staging	Install dependencies	2026-12-10T00:32:07.0435073Z Scope: all 5 workspace projects
+deploy-staging	Install dependencies	2026-12-10T00:32:07.0846211Z Lockfile is up to date, resolution step is skipped
+deploy-staging	Install dependencies	2026-12-10T00:32:07.1392620Z Progress: resolved 1, reused 0, downloaded 0, added 0
+deploy-staging	Install dependencies	2026-12-10T00:32:07.1911680Z Packages: +594
+deploy-staging	Install dependencies	2026-12-10T00:32:07.1912302Z ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+deploy-staging	Install dependencies	2026-12-10T00:32:08.1379052Z Progress: resolved 594, reused 594, downloaded 0, added 386
+deploy-staging	Install dependencies	2026-12-10T00:32:08.4610827Z Progress: resolved 594, reused 594, downloaded 0, added 594, done
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6814179Z 
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6814893Z devDependencies:
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6815298Z + @eslint/js 10.0.1
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6815637Z + @playwright/test 1.65.1
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6815974Z + eslint 10.15.0
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6816370Z + eslint-plugin-react-hooks 7.1.1
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6816826Z + eslint-plugin-react-refresh 0.5.8
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6817195Z + typescript 5.9.3
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6817515Z + typescript-eslint 8.73.0
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6817863Z + vitest 3.2.7
+deploy-staging	Install dependencies	2026-12-10T00:32:12.6818012Z 
+deploy-staging	Install dependencies	2026-12-10T00:32:12.7103514Z Done in 5.8s using pnpm v10.29.3
+deploy-staging	Build web assets	∩╗┐2026-12-10T00:32:12.8177238Z ##[group]Run pnpm --filter @gerailo/web build
+deploy-staging	Build web assets	2026-12-10T00:32:12.8177581Z ^[[36;1mpnpm --filter @gerailo/web build^[[0m
+deploy-staging	Build web assets	2026-12-10T00:32:12.8208102Z shell: /usr/bin/bash -e {0}
+deploy-staging	Build web assets	2026-12-10T00:32:12.8208329Z env:
+deploy-staging	Build web assets	2026-12-10T00:32:12.8208693Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Build web assets	2026-12-10T00:32:12.8209009Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Build web assets	2026-12-10T00:32:12.8209400Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Build web assets	2026-12-10T00:32:12.8209809Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Build web assets	2026-12-10T00:32:12.8210194Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Build web assets	2026-12-10T00:32:12.8210840Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Build web assets	2026-12-10T00:32:12.8211489Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+deploy-staging	Build web assets	2026-12-10T00:32:12.8211758Z ##[endgroup]
+deploy-staging	Build web assets	2026-12-10T00:32:13.0729566Z 
+deploy-staging	Build web assets	2026-12-10T00:32:13.0730629Z > @gerailo/web@0.0.0 build /home/runner/work/gerailo-project/gerailo-project/apps/web
+deploy-staging	Build web assets	2026-12-10T00:32:13.0731386Z > tsc --noEmit && vite build
+deploy-staging	Build web assets	2026-12-10T00:32:13.0731614Z 
+deploy-staging	Build web assets	2026-12-10T00:32:19.9066021Z ^[[36mvite v8.3.8 ^[[32mbuilding client environment for production...^[[36m^[[39m
+deploy-staging	Build web assets	2026-12-10T00:32:19.9193665Z transforming...
+deploy-staging	Build web assets	2026-12-10T00:32:20.2059187Z Γ£ô 2868 modules transformed.
+deploy-staging	Build web assets	2026-12-10T00:32:20.2888364Z rendering chunks...
+deploy-staging	Build web assets	2026-12-10T00:32:20.4402184Z computing gzip size...
+deploy-staging	Build web assets	2026-12-10T00:32:20.4549547Z dist/registerSW.js                   0.13 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4550076Z dist/manifest.webmanifest            0.69 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4551173Z dist/index.html                      0.99 kB Γöé gzip:   0.46 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4551799Z dist/assets/index-Blb6kvyX.css      45.48 kB Γöé gzip:   8.33 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4552405Z dist/assets/browser-DACLTLeZ.js     23.45 kB Γöé gzip:   8.85 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4553001Z dist/assets/index-CVnheaT6.js    1,177.20 kB Γöé gzip: 332.37 kB
+deploy-staging	Build web assets	2026-12-10T00:32:20.4553293Z 
+deploy-staging	Build web assets	2026-12-10T00:32:20.4560564Z ^[[33m[plugin builtin:vite-reporter] 
+deploy-staging	Build web assets	2026-12-10T00:32:20.4561400Z (!) Some chunks are larger than 500 kB after minification. Consider:
+deploy-staging	Build web assets	2026-12-10T00:32:20.4562049Z - Using dynamic import() to code-split the application
+deploy-staging	Build web assets	2026-12-10T00:32:20.4563104Z - Use build.rolldownOptions.output.codeSplitting to improve chunking: https://rolldown.rs/reference/OutputOptions.codeSplitting
+deploy-staging	Build web assets	2026-12-10T00:32:20.4564331Z - Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.^[[39m
+deploy-staging	Build web assets	2026-12-10T00:32:20.4577101Z ^[[32mΓ£ô built in 550ms^[[39m
+deploy-staging	Build web assets	2026-12-10T00:32:21.7694729Z 
+deploy-staging	Build web assets	2026-12-10T00:32:21.7695649Z ^[[36mPWA v2.0.0^[[39m
+deploy-staging	Build web assets	2026-12-10T00:32:21.7696047Z mode      ^[[35mgenerateSW^[[39m
+deploy-staging	Build web assets	2026-12-10T00:32:21.7696432Z precache  ^[[32m14 entries^[[39m ^[[2m(1355.04 KiB)^[[22m
+deploy-staging	Build web assets	2026-12-10T00:32:21.7696721Z files generated
+deploy-staging	Build web assets	2026-12-10T00:32:21.7696944Z   ^[[2mdist/sw.js^[[22m
+deploy-staging	Build web assets	2026-12-10T00:32:21.7697195Z   ^[[2mdist/workbox-9c191d2f.js^[[22m
+deploy-staging	Deploy staging	∩╗┐2026-12-10T00:32:21.8935754Z ##[group]Run cloudflare/wrangler-action@v3
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8936036Z with:
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8936333Z   apiToken: ***
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8936542Z   workingDirectory: apps/worker
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8936776Z   command: deploy --env staging
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8936992Z   quiet: false
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8937167Z env:
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8937449Z   CLOUDFLARE_API_TOKEN: ***
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8937763Z   VITE_SUPABASE_URL: https://wdpkhhvxroxfiqkikinb.supabase.co
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8938154Z   VITE_SUPABASE_ANON_KEY: sb_publishable_sNb5cKFnxXBhNdwtAISt0A_LnNKq-xD
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8938547Z   VITE_WORKER_URL: https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8938937Z   VITE_POSTHOG_KEY: phc_t8QrifvvtqooKfSkJExMpquc565nk7UWtdKn8swphHn6
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8939441Z   VITE_SENTRY_DSN: https://f7d68932302f59af8f48162638ac111c@o4511653207015424.ingest.us.sentry.io/4512464832167936
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8939891Z   PNPM_HOME: /home/runner/setup-pnpm/node_modules/.bin
+deploy-staging	Deploy staging	2026-12-10T00:32:21.8940154Z ##[endgroup]
+deploy-staging	Deploy staging	2026-12-10T00:32:21.9667783Z ##[group]≡ƒöì Checking for existing Wrangler installation
+deploy-staging	Deploy staging	2026-12-10T00:32:21.9727122Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npx --no-install wrangler --version
+deploy-staging	Deploy staging	2026-12-10T00:32:24.3803923Z 4.166.0
+deploy-staging	Deploy staging	2026-12-10T00:32:24.4582229Z Γ£à No wrangler version specified, using pre-installed wrangler version 4.166.0
+deploy-staging	Deploy staging	2026-12-10T00:32:24.4583051Z ##[endgroup]
+deploy-staging	Deploy staging	2026-12-10T00:32:24.4583365Z ##[endgroup]
+deploy-staging	Deploy staging	2026-12-10T00:32:24.4584549Z ##[group]≡ƒÜÇ Running Wrangler Commands
+deploy-staging	Deploy staging	2026-12-10T00:32:24.4595996Z [command]/opt/hostedtoolcache/node/22.23.5/x64/bin/npx wrangler deploy --env staging
+deploy-staging	Deploy staging	2026-12-10T00:32:25.5515294Z 
+deploy-staging	Deploy staging	2026-12-10T00:32:25.5516955Z  Γ¢à∩╕Å wrangler 4.166.0
+deploy-staging	Deploy staging	2026-12-10T00:32:25.5518119Z ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+deploy-staging	Deploy staging	2026-12-10T00:32:26.8207180Z ≡ƒîÇ Building list of assets...
+deploy-staging	Deploy staging	2026-12-10T00:32:26.8214102Z Γ£¿ Read 19 files from the assets directory /home/runner/work/gerailo-project/gerailo-project/apps/web/dist
+deploy-staging	Deploy staging	2026-12-10T00:32:26.8325130Z ≡ƒîÇ Starting asset upload...
+deploy-staging	Deploy staging	2026-12-10T00:32:28.2551417Z No updated asset files to upload. Proceeding with deployment...
+deploy-staging	Deploy staging	2026-12-10T00:32:28.2968843Z Total Upload: 1657.04 KiB / gzip: 300.35 KiB
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1328890Z Worker Startup Time: 46 ms
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1336907Z Your Worker has access to the following bindings:
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1337623Z Binding                                                       Resource                  
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1339148Z env.ASSETS                                                    Assets                    
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1340230Z env.APP_ENV ("staging")                                       Environment Variable      
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1341293Z env.LLM_BASE_URL ("https://integrate.api.nvidia.com/v1")      Environment Variable      
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1342292Z env.LLM_MODEL ("nvidia/nemotron-3-ultra-550b-a55b")           Environment Variable      
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1342877Z 
+deploy-staging	Deploy staging	2026-12-10T00:32:30.1343283Z Uploaded gerailo-staging (3.48 sec)
+deploy-staging	Deploy staging	2026-12-10T00:32:30.8780618Z Deployed gerailo-staging triggers (0.74 sec)
+deploy-staging	Deploy staging	2026-12-10T00:32:30.8781460Z   https://gerailo-staging.mdimas-jobs.workers.dev
+deploy-staging	Deploy staging	2026-12-10T00:32:30.8782323Z Current Version ID: 14ebe8ab-4215-40f6-a023-f2763674c2e2
+deploy-staging	Deploy staging	2026-12-10T00:32:30.8807710Z 
+deploy-staging	Deploy staging	2026-12-10T00:32:30.8808868Z Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+deploy-staging	Deploy staging	2026-12-10T00:32:30.9662555Z ##[endgroup]
+deploy-staging	Deploy staging	2026-12-10T00:32:30.9663412Z ≡ƒÅü Wrangler Action completed
+deploy-staging	Post Setup Node	∩╗┐2026-12-10T00:32:30.9805065Z Post job cleanup.
+deploy-staging	Post Setup Node	2026-12-10T00:32:31.0821314Z (node:2467) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+deploy-staging	Post Setup Node	2026-12-10T00:32:31.0822071Z (Use `node --trace-deprecation ...` to show where the warning was created)
+deploy-staging	Post Setup Node	2026-12-10T00:32:31.0824130Z Cache hit occurred on the primary key node-cache-Linux-x64-pnpm-841c26789e7c5a440640a09e064339a73d51b371dd2684209478cc76a22e4dfd, not saving cache.
+deploy-staging	Post Setup pnpm	∩╗┐2026-12-10T00:32:31.0941623Z Post job cleanup.
+deploy-staging	Post Setup pnpm	2026-12-10T00:32:31.2120453Z Pruning is unnecessary.
+deploy-staging	Post Checkout	∩╗┐2026-12-10T00:32:31.2251610Z Post job cleanup.
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3106598Z [command]/usr/bin/git version
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3149208Z git version 2.56.1
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3190100Z Temporarily overriding HOME='/home/runner/work/_temp/8ab6938d-9768-455e-86e6-afc7608f104b' before making global git config changes
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3193345Z Adding repository directory to the temporary git global config as a safe directory
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3203729Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3245411Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3284999Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3612637Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3638871Z http.https://github.com/.extraheader
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3647739Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3682627Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy-staging	Post Checkout	2026-12-10T00:32:31.3999233Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy-staging	Post Checkout	2026-12-10T00:32:31.4023868Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy-staging	Complete job	∩╗┐2026-12-10T00:32:31.4403511Z Cleaning up orphan processes
+deploy-staging	Complete job	2026-12-10T00:32:31.4730626Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, cloudflare/wrangler-action@v3, pnpm/action-setup@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+db-migrate-staging	Set up job	∩╗┐2026-12-10T00:31:53.7582304Z Current runner version: '2.338.2'
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7609236Z ##[group]Runner Image Provisioner
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7610481Z Hosted Compute Agent
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7611119Z Version: 20261207.648
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7611745Z Commit: 28fb6ac5947595b6550f32bd231881ac121b6eb5
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7612268Z Build Date: 2026-12-07T12:11:09Z
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7612794Z Worker ID: {1b0433fa-b4e8-4d0e-845f-116529d50e7d}
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7613394Z Region: centralus
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7613798Z Cloud: Azure
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7614239Z ##[endgroup]
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7616086Z ##[group]Operating System
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7616758Z Ubuntu
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7617160Z 26.04.1
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7617544Z LTS
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7617966Z ##[endgroup]
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7618374Z ##[group]Runner Image
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7618938Z Image: ubuntu-26.04
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7619383Z Version: 20261207.23.1
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7620426Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261207.23/images/ubuntu/Ubuntu2604-Readme.md
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7622279Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261207.23
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7622978Z ##[endgroup]
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7623909Z ##[group]GITHUB_TOKEN Permissions
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7625897Z Contents: read
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7626359Z Metadata: read
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7626825Z Packages: read
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7627249Z ##[endgroup]
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7629707Z Secret source: Actions
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7630716Z Cache mode: write
+db-migrate-staging	Set up job	2026-12-10T00:31:53.7631487Z Prepare workflow directory
+db-migrate-staging	Set up job	2026-12-10T00:31:53.8055871Z Prepare all required actions
+db-migrate-staging	Set up job	2026-12-10T00:31:53.8121988Z Getting action download info
+db-migrate-staging	Set up job	2026-12-10T00:31:54.1177459Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+db-migrate-staging	Set up job	2026-12-10T00:31:54.2253717Z Download action repository 'supabase/setup-cli@v1' (SHA:1dedf2c611547ede7232d26866dd3c56ab903bbb)
+db-migrate-staging	Set up job	2026-12-10T00:31:54.7124326Z Complete job name: db-migrate-staging
+db-migrate-staging	Checkout	∩╗┐2026-12-10T00:31:54.7771817Z ##[group]Run actions/checkout@v4
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7772499Z with:
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7772864Z   repository: MDimas27/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7775829Z   token: ***
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7776162Z   ssh-strict: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7776496Z   ssh-user: git
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7776837Z   persist-credentials: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7777214Z   clean: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7777560Z   sparse-checkout-cone-mode: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7777957Z   fetch-depth: 1
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7778301Z   fetch-tags: false
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7778644Z   show-progress: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7779008Z   lfs: false
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7779333Z   submodules: false
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7779677Z   set-safe-directory: true
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7780174Z   allow-unsafe-pr-checkout: false
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7780660Z env:
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7781120Z   SUPABASE_ACCESS_TOKEN: ***
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7782038Z   SUPABASE_DB_URL: ***
+db-migrate-staging	Checkout	2026-12-10T00:31:54.7782408Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0311513Z Syncing repository: MDimas27/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0313527Z ##[group]Getting Git version info
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0314146Z Working directory is '/home/runner/work/gerailo-project/gerailo-project'
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0315047Z [command]/usr/bin/git version
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0339023Z git version 2.56.1
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0354526Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0367599Z Temporarily overriding HOME='/home/runner/work/_temp/959748b8-ebf8-47bd-ae69-230cfc7ed0d4' before making global git config changes
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0370323Z Adding repository directory to the temporary git global config as a safe directory
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0372530Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0443600Z Deleting the contents of '/home/runner/work/gerailo-project/gerailo-project'
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0450991Z ##[group]Initializing the repository
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0461534Z [command]/usr/bin/git init /home/runner/work/gerailo-project/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0560428Z hint: Using 'master' as the name for the initial branch. This default branch name
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0563497Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0565184Z hint: to use in all of your new repositories, which will suppress this warning,
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0566460Z hint: call:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0567141Z hint:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0567919Z hint: 	git config --global init.defaultBranch <name>
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0568640Z hint:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0569378Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0571083Z hint: 'development'. The just-created branch can be renamed via this command:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0572252Z hint:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0572801Z hint: 	git branch -m <name>
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0573359Z hint:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0574108Z hint: Disable this message with "git config set advice.defaultBranchName false"
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0575505Z Initialized empty Git repository in /home/runner/work/gerailo-project/gerailo-project/.git/
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0579218Z [command]/usr/bin/git remote add origin https://github.com/MDimas27/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0656828Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0658182Z ##[group]Disabling automatic garbage collection
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0659241Z [command]/usr/bin/git config --local gc.auto 0
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0701355Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0702590Z ##[group]Setting up auth
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0710749Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+db-migrate-staging	Checkout	2026-12-10T00:31:55.0756712Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1255556Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1293061Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1580956Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1622881Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1909254Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1954979Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1962899Z ##[group]Fetching the repository
+db-migrate-staging	Checkout	2026-12-10T00:31:55.1964492Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +c6d82e59fe67cc76e888cef9b4ce9229ec6a162e:refs/remotes/origin/main
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2089508Z From https://github.com/MDimas27/gerailo-project
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2090316Z  * [new ref]         c6d82e59fe67cc76e888cef9b4ce9229ec6a162e -> origin/main
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2093244Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2093578Z ##[group]Determining the checkout info
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2095499Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2101248Z [command]/usr/bin/git sparse-checkout disable
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2156958Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2195053Z ##[group]Checking out the ref
+db-migrate-staging	Checkout	2026-12-10T00:31:58.2198286Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+db-migrate-staging	Checkout	2026-12-10T00:31:58.3592066Z Switched to a new branch 'main'
+db-migrate-staging	Checkout	2026-12-10T00:31:58.3600969Z branch 'main' set up to track 'origin/main'.
+db-migrate-staging	Checkout	2026-12-10T00:31:58.3622288Z ##[endgroup]
+db-migrate-staging	Checkout	2026-12-10T00:31:58.3674246Z [command]/usr/bin/git log -1 --format=%H
+db-migrate-staging	Checkout	2026-12-10T00:31:58.3703272Z c6d82e59fe67cc76e888cef9b4ce9229ec6a162e
+db-migrate-staging	Setup Supabase CLI	∩╗┐2026-12-10T00:31:58.3932438Z ##[group]Run supabase/setup-cli@v1
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3932776Z with:
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3932968Z   version: 2.120.0
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3933365Z env:
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3933917Z   SUPABASE_ACCESS_TOKEN: ***
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3934628Z   SUPABASE_DB_URL: ***
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.3934829Z ##[endgroup]
+db-migrate-staging	Setup Supabase CLI	2026-12-10T00:31:58.9343424Z [command]/usr/bin/tar xz --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/1a33ba23-791f-4153-83db-ad5e87b9f2e0 -f /home/runner/work/_temp/4a514627-ccb7-4fdb-8c69-0996fa9821fb
+db-migrate-staging	Push migrations to staging	∩╗┐2026-12-10T00:32:00.0455159Z ##[group]Run set -euo pipefail
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0455508Z ^[[36;1mset -euo pipefail^[[0m
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0456094Z ^[[36;1mDB_URL="$(printf '%s' "$SUPABASE_DB_URL" | sed -e 's#@db\.wdpkhhvxroxfiqkikinb\.supabase\.co:#@aws-0-ap-southeast-2.pooler.supabase.com:#' -e 's#//postgres:#//postgres.wdpkhhvxroxfiqkikinb:#')"^[[0m
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0456716Z ^[[36;1msupabase db push --db-url "$DB_URL" --workdir packages --yes^[[0m
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0501660Z shell: /usr/bin/bash -e {0}
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0501918Z env:
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0502340Z   SUPABASE_ACCESS_TOKEN: ***
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0502994Z   SUPABASE_DB_URL: ***
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.0503238Z ##[endgroup]
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:00.4300848Z Connecting to remote database...
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:01.9548209Z Do you want to push these migrations to the remote database?
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:01.9549035Z  ΓÇó 0029_laba_produk_bulan.sql
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:01.9549314Z  [Y/n] y
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:02.1483330Z Applying migration 0029_laba_produk_bulan.sql...
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:02.6661390Z Finished supabase db push.
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:03.1797593Z A new version of Supabase CLI is available: v3.5.0 (currently installed v2.120.0)
+db-migrate-staging	Push migrations to staging	2026-12-10T00:32:03.1798333Z We recommend updating regularly for new features and bug fixes: https://supabase.com/docs/guides/cli/getting-started#updating-the-supabase-cli
+db-migrate-staging	Post Checkout	∩╗┐2026-12-10T00:32:03.2033980Z Post job cleanup.
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2785773Z [command]/usr/bin/git version
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2829170Z git version 2.56.1
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2869785Z Temporarily overriding HOME='/home/runner/work/_temp/6aaadc9e-ff59-4c35-bdb9-58d53aaa2179' before making global git config changes
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2881208Z Adding repository directory to the temporary git global config as a safe directory
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2882441Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/gerailo-project/gerailo-project
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2927659Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.2971686Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3334128Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3373282Z http.https://github.com/.extraheader
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3386655Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3444263Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3767964Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+db-migrate-staging	Post Checkout	2026-12-10T00:32:03.3805361Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+db-migrate-staging	Complete job	∩╗┐2026-12-10T00:32:03.4285966Z Cleaning up orphan processes
+db-migrate-staging	Complete job	2026-12-10T00:32:03.4608508Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, supabase/setup-cli@v1. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
