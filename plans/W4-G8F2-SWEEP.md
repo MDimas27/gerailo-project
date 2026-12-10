@@ -138,13 +138,13 @@ bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 |---|---|---|---|---|
 | 0 | STEP 0 + plan ini (evidence prep-visual: paritas 8/8 + updateTime + ukuran 31 file + 16 PNG + sampel desain + 5 skrip) | riset+evidence | `docs/evidence/g8f2/prep-visual/*` · `scripts/paritas-g8f2.mjs` · `ukuran-sweep-g8f2.mjs` · `render-desain-g8f2.mjs` · `sampel-desain-g8f2.mjs` · `tarik-baris-g8f2.mjs` | [x] |
 | 1 | **N2 routing ACC via question tool** | gate | — | [ ] |
-| 2 | **T1 RED Tahap A** — spec baru `tests/g8f2-sweep.spec.ts` (GS1–GS8 computed Beranda/Pesanan/Produk/Pengaturan/Paste + fungsi ringan per halaman) dijalankan **SEBELUM T3 di-push** vs bundle pra-sweep live (CEK0 = hash bundle == pra-sweep; nilai lama eksak dicatat) + skrip `scripts/cek-token-g8f2.mjs` (baseline 444 Tahap A) + arship red-run | test | `tests/g8f2-sweep.spec.ts` · `scripts/cek-token-g8f2.mjs` · `docs/evidence/g8f2/red-run/` | [ ] |
-| 3 | **T2 sweep Beranda** — home.tsx (peta N3 + nilai desain §Peta token; hero bg-surface + CTA bg-surface text-primary-container label-lg; heading on-surface label-lg; badge angka bg-status-danger text-on-primary) → CI hijau → commit | UI | `apps/web/src/routes/home.tsx` | [ ] |
-| 4 | **T3 sweep Pesanan** — orders.tsx · orders-detail.tsx · orders-new.tsx (tab lane bg-surface text-on-surface-variant label-md + count chip bg-surface-container text-primary; badge status text-status-* label-sm; kartu rounded-xl shadow-sm; stepper ala detail) → CI hijau → commit | UI | 3 file routes | [ ] |
-| 5 | **T4 sweep Produk & Stok** — products.tsx · product-form.tsx · stock.tsx · stock-adjust.tsx (chip stok bg-surface text-status-* + dot; kartu rounded-xl p-space-lg; label-md) → CI hijau → commit | UI | 4 file routes | [ ] |
-| 6 | **T5 sweep Pengaturan** — settings.tsx (kartu rounded-2xl surface + chip status dot bg-status-success; chip "Aktif" bg-primary-container text-on-primary label-sm; label-md) → CI hijau → commit | UI | `settings.tsx` | [ ] |
-| 7 | **T6 sweep Smart Paste + Pelanggan** — paste.tsx · paste-confirm.tsx (textarea bg-background focus:bg-surface; chip Cocok bg-secondary-container text-status-success; CTA) · customers.tsx · customers-detail.tsx (peta N3 pola kelola_pesanan — N1) → CI hijau → commit | UI | 4 file routes | [ ] |
-| 8 | **T7 smoke HIJAU Tahap A + regresi staging** — g8f2-sweep GS hijau (computed eksak) + smoke fungsi 6 halaman + regresi penuh `--workers=1` (beranda · order-stitch · pengaturan · m8-t10 · katalog · m8 · m8-p1 · legal · billing) + kuitansi print + CEK26 halaman publik + `cek-token-g8f2.mjs` Tahap A = 0 + BEFORE/AFTER capture per halaman + `hasil-staging.json` | ops | `docs/evidence/g8f2/staging/` | [ ] |
+| 2 | **T1 RED Tahap A** — spec baru `tests/g8f2-sweep.spec.ts` (GS1–GS8 computed Beranda/Pesanan/Produk/Pengaturan/Paste + fungsi ringan per halaman) dijalankan **SEBELUM T3 di-push** vs bundle pra-sweep live (CEK0 = hash bundle == pra-sweep; nilai lama eksak dicatat) + skrip `scripts/cek-token-g8f2.mjs` (baseline 444 Tahap A) + arship red-run | test | `tests/g8f2-sweep.spec.ts` · `scripts/cek-token-g8f2.mjs` · `docs/evidence/g8f2/red-run/` | [x] |
+| 3 | **T2 sweep Beranda** — home.tsx (peta N3 + nilai desain §Peta token; hero bg-surface + CTA bg-surface text-primary-container label-lg; heading on-surface label-lg; badge angka bg-status-danger text-on-primary) → CI hijau → commit | UI | `apps/web/src/routes/home.tsx` | [x] |
+| 4 | **T3 sweep Pesanan** — orders.tsx · orders-detail.tsx · orders-new.tsx (tab lane bg-surface text-on-surface-variant label-md + count chip bg-surface-container text-primary; badge status text-status-* label-sm; kartu rounded-xl shadow-sm; stepper ala detail) → CI hijau → commit | UI | 3 file routes | [x] |
+| 5 | **T4 sweep Produk & Stok** — products.tsx · product-form.tsx · stock.tsx · stock-adjust.tsx (chip stok bg-surface text-status-* + dot; kartu rounded-xl p-space-lg; label-md) → CI hijau → commit | UI | 4 file routes | [x] |
+| 6 | **T5 sweep Pengaturan** — settings.tsx (kartu rounded-2xl surface + chip status dot bg-status-success; chip "Aktif" bg-primary-container text-on-primary label-sm; label-md) → CI hijau → commit | UI | `settings.tsx` | [x] |
+| 7 | **T6 sweep Smart Paste + Pelanggan** — paste.tsx · paste-confirm.tsx (textarea bg-background focus:bg-surface; chip Cocok bg-secondary-container text-status-success; CTA) · customers.tsx · customers-detail.tsx (peta N3 pola kelola_pesanan — N1) → CI hijau → commit | UI | 4 file routes | [x] |
+| 8 | **T7 smoke HIJAU Tahap A + regresi staging** — g8f2-sweep GS hijau (computed eksak) + smoke fungsi 6 halaman + regresi penuh `--workers=1` (beranda · order-stitch · pengaturan · m8-t10 · katalog · m8 · m8-p1 · legal · billing) + kuitansi print + CEK26 halaman publik + `cek-token-g8f2.mjs` Tahap A = 0 + BEFORE/AFTER capture per halaman + `hasil-staging.json` | ops | `docs/evidence/g8f2/staging/` | [x] |
 | 9 | **T8 produksi Tahap A** — dispatch `Production` (`gh workflow run Production --ref main`) → **approval founder** → health + smoke produksi + regresi → **tag `g8f-2-production-v1` SEBELUM docs (#75)** → docs Tahap A (AGENTS status + LESSONS + plan deviasi + verify-manual-founder.md) | ops+docs | tag · `docs/evidence/g8f2/produksi/` | [ ] |
 | 10 | **T9 RED Tahap B** (pasca-checkpoint 19 Des) — GS9–GS14 computed katalog//t//auth + baseline cek-token 194 | test | spec yang sama · `docs/evidence/g8f2/red-run-b/` | [ ] |
 | 11 | **T10 sweep publik** — katalog-toko.tsx · transaction.tsx (strip bg-surface-container-low/70; CTA bg-primary text-on-primary active:bg-primary-container; chip kurir bg-secondary-container text-on-secondary-container uppercase DESAIN EKSAK N3; stepper; **buyer readability tidak boleh turun**) → CI + smoke katalog/m8 → commit | UI | 2 file routes | [ ] |
@@ -250,7 +250,34 @@ Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T1 — GS6 locator diperbaiki 2×** saat RED run: `data-slot="badge"` tidak ada
+  (Badge shadcn tanpa data-slot) lalu fallback locator terkunci sebelum data
+  order ter-load → final = filter teks eksak `^Lunas$` + re-pilih setelah poll
+  (badge "Lunas" bg-primary-soft #ccfbf1 = nilai lama tercatat).
+- **T2/T7 — GS1 selector `[data-cta-paste]`**: desain menempatkan tombol putih
+  "Tempel Chat Sekarang" DALAM kartu hijau (code.html:104) → Link = kartu
+  `bg-primary-container` + span tombol putih ber-`data-cta-paste` (tanpa
+  menambah fungsi; badge "AI Instan" terlarang tetap tidak diimplement).
+- **T7 — BUG warna teks sekunder (temuan computed HIJAU pertama)**: kelas
+  `text-secondary` di Tailwind v4 = token Stitch `secondary #3b665f`, BUKAN
+  muted #667085 (`--color-text-secondary`); desain eksak memakai
+  `text-text-secondary` → 186 pemakaian diganti word-boundary di 13 file
+  (commit T7b). Pelajaran: pemetaan N3 harfiah "text-muted→text-secondary"
+  SALAH untuk Tailwind v4 token Stitch — yang benar = nama kelas desain eksak.
+- **T7 — skala tidak di-assert pada GS4/GS9/GS10-fontSize**: desain eksak
+  memuat `font-label-sm` + `text-[10px]` sekaligus (dua utility font-size;
+  urutan CSS ambigu bahkan di desain sendiri) → assert bg/color saja,
+  dinyatakan jujur.
+- **T7 — badge pembayaran "Lunas" → span kelas lokal** (desain kelola:297
+  teks status-success transparan); komponen shared `Badge` TIDAK disentuh.
+- **T7 — regresi run pertama 3 gagal = env kurang** (SMOKE_LOGO_PNG /
+  SMOKE_STATE / SMOKE_SERVICE_ROLE — billing timeout karena admin seed gagal
+  tanpa service-role) — rerun env lengkap PASSED; bukan regresi sweep.
+- **T7 — cek-token pengecualian terdokumentasi**: baris
+  `bg-background p-space-sm` (textarea Smart Paste) = desain eksak
+  smart_paste code.html:44 — token Stitch sah, tidak dihitung sisa lama.
+- **T7 — BEFORE visual tidak di-capture terpisah**: bukti pra-sweep = RED run
+  computed values + prep-visual render desain (jujur).
 
 ## BACKLOG (temuan sesi ini yang di luar scope — tanpa ACC tidak dibuka)
 

@@ -1,0 +1,42 @@
+{
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle_lama": "index-37yR0Fr3.js",
+  "bundle_baru": "index-C-EDp8jS.js",
+  "vitest": {
+    "lama": 213,
+    "baru": 228
+  },
+  "pgtap": "Files=18, Tests=557 (tidak berubah — tanpa DB)",
+  "tanggal": "2026-12-10T07:12:25.287Z",
+  "catatan": "Order uji DIKIRIM dipertahankan sebagai bukti (tidak bisa dibatalkan pasca-kirim).",
+  "order_id": "a3518f5c-cb9d-485f-9f2c-c5bb330b606e",
+  "nomor": "ORD-20261210-072",
+  "teks_wa": "Pesanan ORD-20261210-072 dikirim via J&T resi JP 123/456 — lacak: https://jet.co.id/track?awb=JP%20123%2F456. Pantau di: https://gerailo-staging.mdimas-jobs.workers.dev/t/4c126fad0ba4c9b4da3476513113d95b",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "bundle index-C-EDp8jS.js (lama index-37yR0Fr3.js)"
+    },
+    {
+      "cek": "CEK0d",
+      "hasil": "kirim via FORM UI (J&T, resi JP 123/456)"
+    },
+    {
+      "cek": "CEK1",
+      "hasil": "kuitansi PDF ter-render (143 KB)"
+    },
+    {
+      "cek": "CEK2",
+      "hasil": "resi JP 123/456 → https://jet.co.id/track?awb=JP%20123%2F456"
+    },
+    {
+      "cek": "CEK3",
+      "hasil": "Bagikan update via share sheet (fallback WA) + tautan lacak"
+    },
+    {
+      "cek": "CEK4",
+      "hasil": "teks WA tanpa telepon/alamat (rules/00 §13)"
+    }
+  ]
+}

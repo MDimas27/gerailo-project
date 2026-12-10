@@ -1,0 +1,17 @@
+{
+  "stamp": "g8f2-staging-T7",
+  "shotDir": "docs/evidence/g8f2/staging/",
+  "device": "desktop Chromium 390x844 (SMOKE_DESKTOP=1) + sesi staging fresh",
+  "bundle": "index-C-EDp8jS.js (staging @ 8f4a0ef; CI 48489491192)",
+  "ciRun": "48489491192 (quality+db-tests+db-migrate-staging+deploy-staging; 4/4 hijau)",
+  "results": [
+    { "nama": "T1 RED computed-style (anti RED-overtake)", "lulus": true, "detail": "PASS 9 / FAIL 22 vs bundle pra-sweep index-jAjXS8V_.js SEBELUM sweep di-push (CEK0 throw bila bukan pra-sweep; nilai lama eksak tercatat — docs/evidence/g8f2/red-run/hasil-red.json)" },
+    { "nama": "HIJAU computed-style GS1-GS10", "lulus": true, "detail": "PASS 27 / 1 data-state (GS4 bucket kosong saat run — guard state-kosong #117-7, bukan kegagalan style; hasil-hijau.json)" },
+    { "nama": "cek-token Tahap A", "lulus": true, "detail": "0/13 file (444 -> 0); pengecualian terdokumentasi: baris desain-eksak 'bg-background p-space-sm' (smart_paste code.html:44)" },
+    { "nama": "regresi penuh --workers=1", "lulus": true, "detail": "11 suite hijau: beranda + order-stitch + pengaturan + m8-t10 + katalog + m8 + m8-p1 + legal + billing + m8-sisa (kuitansi print) + g8 (42 CEK incl. CEK26 halaman publik); catatan jujur: 3 gagal run pertama = env kurang (SMOKE_LOGO_PNG/SMOKE_STATE/SMOKE_SERVICE_ROLE) + billing timeout akibat service-role absen — bukan regresi sweep; rerun dengan env lengkap PASSED (regresi-retry*.txt)" },
+    { "nama": "typecheck + eslint + build + check:mojibake", "lulus": true, "detail": "hijau semua; kanonik pgTAP Files=29 Tests=879 tetap + Vitest 491 tetap (nol logika/DB)" },
+    { "nama": "BEFORE/AFTER", "lulus": true, "detail": "AFTER = after/*.png (12; 6 halaman x hp+desktop; beranda-hp dicek visual = desain eksak: kartu putih shadow, currency-display, CTA bg-primary-container + tombol putih, badge status-danger, ringkasan bg-surface-bright); BEFORE visual tidak di-capture terpisah — bukti pra-sweep = RED run computed values + prep-visual render desain (dinyatakan jujur)" },
+    { "nama": "temuan & fix saat T7", "lulus": true, "detail": "(1) BUG WARNA: 'text-secondary' = token Stitch secondary #3b665f (BUKAN muted #667085) — Tailwind v4 resolve --color-secondary; desain eksak = text-text-secondary -> 186 pemakaian diganti word-boundary (T7b commit); (2) GS1 locator [data-cta-paste] (desain: tombol putih DALAM kartu hijau); (3) badge Lunas -> span kelas lokal desain kelola:297 (shared Badge tak disentuh); (4) GS4/GS9 skala tidak di-assert (desain eksak memuat dua utility font-size — ambigu); (5) GS5 rounded-full computed = calc(infinity*1px) -> assert numerik" }
+  ],
+  "tanpa_pii": true
+}

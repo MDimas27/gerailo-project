@@ -1,0 +1,6 @@
+﻿
+Running 2 tests using 1 worker
+
+[1/2] tests\billing-smoke.spec.ts:90:1 ΓÇ║ Task Γæú billing: guard admin + aktivasi manual + soft
+[2/2] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  2 passed (27.4s)

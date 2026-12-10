@@ -1,0 +1,78 @@
+﻿
+Running 9 tests using 1 worker
+
+[1/9] tests\beranda-smoke.spec.ts:51:1 ΓÇ║ G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas
+[2/9] tests\billing-smoke.spec.ts:90:1 ΓÇ║ Task Γæú billing: guard admin + aktivasi manual + soft
+  1) tests\billing-smoke.spec.ts:90:1 ΓÇ║ Task Γæú billing: guard admin + aktivasi manual + soft ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.click: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('[data-business-id="f60de7f8-4ccf-4d3c-9abf-ef7262c881eb"]').getByRole('button', { name: 'Aktifkan / perpanjang' })
+
+
+      139 |   // CEK3 ΓÇö aktivasi TRIAL 14 ΓåÆ badge Trial; owner melihat di Pengaturan.
+      140 |   const kartu = page.locator(`[data-business-id="${businessId}"]`);
+    > 141 |   await kartu.getByRole("button", { name: "Aktifkan / perpanjang" }).click();
+          |                                                                      ^
+      142 |   await expect(kartu.getByText(/Trial ┬╖/)).toBeVisible({ timeout: 45_000 });
+      143 |   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      144 |   await page.waitForTimeout(2_000);
+        at D:\myproject\gerailo-project\tests\billing-smoke.spec.ts:141:70
+
+    Error Context: test-results\tests-billing-smoke-Task-Γæú-7b118--admin-aktivasi-manual-soft\error-context.md
+
+    Error Context: test-results\tests-billing-smoke-Task-Γæú-7b118--admin-aktivasi-manual-soft\error-context.md
+
+
+[3/9] tests\katalog-smoke.spec.ts:104:1 ΓÇ║ Slice B: katalog publik buyer + seller + og + negatif
+  2) tests\katalog-smoke.spec.ts:104:1 ΓÇ║ Slice B: katalog publik buyer + seller + og + negatif ΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: ENOENT: no such file or directory, stat ''
+
+      199 |   await expect(page.getByText("Katalog publik (M9)")).toBeVisible({ timeout: 30_000 });
+      200 |   await expect(page.getByRole("button", { name: /Tampilkan di katalog|Tampil di katalog/ })).toBeVisible();
+    > 201 |   await page.locator('input[type="file"]').setInputFiles(berkasPng);
+          |   ^
+      202 |   // Tunggu thumbnail lokal tampil (unggah storage selesai, path masuk form state).
+      203 |   await expect(page.locator('img[alt="Foto produk"]').first()).toBeVisible({ timeout: 60_000 });
+      204 |   // Foto kedua (uji galeri buyer: marketplace bisa lihat foto secondary).
+        at D:\myproject\gerailo-project\tests\katalog-smoke.spec.ts:201:3
+
+    Error Context: test-results\tests-katalog-smoke-Slice--977a0-lik-buyer-seller-og-negatif\error-context.md
+
+    Error Context: test-results\tests-katalog-smoke-Slice--977a0-lik-buyer-seller-og-negatif\error-context.md
+
+
+[4/9] tests\legal-smoke.spec.ts:76:1 ΓÇ║ Task Γæá legal PDP: halaman + link
+[5/9] tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment
+[6/9] tests\m8-smoke.spec.ts:95:1 ΓÇ║ M8 smoke penuh: share ΓåÆ status di link sama ΓåÆ rotasi 404
+[7/9] tests\m8-t10-smoke.spec.ts:84:1 ΓÇ║ M8 T10 smoke: Pengaturan ΓåÆ nama toko & rekening berubah di halaman pembeli
+[8/9] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  3) tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: ENOENT: no such file or directory, open 'D:\myproject\gerailo-project\docs\evidence\g8f2\staging\regresi\before\state.json'
+
+      52 |
+      53 | test.beforeAll(async () => {
+    > 54 |   state = JSON.parse(readFileSync(STATE, "utf8"));
+         |                      ^
+      55 |   mkdirSync(EVIDENCE, { recursive: true });
+      56 |   browser = await chromium.launch();
+      57 |   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:54:22
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+[9/9] tests\pengaturan-smoke.spec.ts:86:1 ΓÇ║ UI-STITCH-4: Pengaturan ΓÇö kartu WA + profil + absensi elemen terlarang
+  Slow test file: tests\billing-smoke.spec.ts (10.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  3 failed
+    tests\billing-smoke.spec.ts:90:1 ΓÇ║ Task Γæú billing: guard admin + aktivasi manual + soft ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    tests\katalog-smoke.spec.ts:104:1 ΓÇ║ Slice B: katalog publik buyer + seller + og + negatif ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+    tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  6 passed (11.2m)

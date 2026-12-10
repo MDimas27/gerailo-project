@@ -1,0 +1,6 @@
+﻿
+Running 2 tests using 1 worker
+
+[1/2] tests\g8-smoke.spec.ts:229:1 ΓÇ║ G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori
+[2/2] tests\m8-sisa-smoke.spec.ts:78:1 ΓÇ║ M8 sisa: kuitansi PDF + resi lacak + template WA per status
+  2 passed (1.4m)
