@@ -1506,6 +1506,267 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
   await dialogGaya.getByRole("button", { name: "Tutup", exact: true }).click({ timeout: 15_000 });
 
+  // ======================================================================
+  // 0029 — Tab Keuangan ala Stitch (4 tab state + 3 layar baru).
+  // RED dulu (#115-1) vs bundle pra-0029 live (CEK0). Data attr T4:
+  // [data-bar-tab] + [data-tab-chip='<key>'] (data-aktif) + [data-tab-panel],
+  // laba-rugi: data-kartu='pnl' (pindah ke tab) + [data-produk-teruntung],
+  // piutang: [data-filter-piutang] + [data-kartu-piutang],
+  // rekap: [data-rekap-hari-ini] + [data-metode-rekap] + [data-kirim-wa],
+  // riwayat: [data-riwayat-item] -> [data-sheet-riwayat], [data-unduh-csv],
+  // [data-cta-bar] (urutan CTA di bawah kartu — putusan founder c).
+  // ======================================================================
+
+  /** data-nilai aman ("" -> -1) tanpa throw (pola angkaKartu). */
+  async function nilaiAman(sel: Locator): Promise<number> {
+    try {
+      return Number((await sel.getAttribute("data-nilai", { timeout: 15_000 })) ?? "-1");
+    } catch {
+      return -1;
+    }
+  }
+
+  const tabChip = (kunci: string) => page.locator(`[data-tab-chip='${kunci}']`).first();
+
+  // CEK30 - bar tab computed-style eksak code.html (STEP 0 §3a).
+  const barTab = page.locator("[data-bar-tab]").first();
+  const barAda = (await barTab.count()) > 0;
+  let barBg = "RED: elemen tidak ada";
+  let aktifBg = "RED: elemen tidak ada";
+  let aktifWarna = "RED: elemen tidak ada";
+  let aktifBobot = "RED: elemen tidak ada";
+  let nonaktifWarna = "RED: elemen tidak ada";
+  let chipCount = 0;
+  let labelChip = "";
+  if (barAda) {
+    chipCount = (await barTab.locator("[data-tab-chip]").count()) as number;
+    barBg = await gaya(barTab, "backgroundColor");
+    const aktif = barTab.locator("[data-tab-chip='laba-rugi']").first();
+    aktifBg = await gaya(aktif, "backgroundColor");
+    aktifWarna = await gaya(aktif, "color");
+    aktifBobot = await gaya(aktif, "fontWeight");
+    const nonaktif = barTab.locator("[data-tab-chip='arus-kas']").first();
+    nonaktifWarna = await gaya(nonaktif, "color");
+    labelChip = ((await barTab.innerText().catch(() => "")) as string).toLowerCase();
+  }
+  catat(
+    "CEK30 bar tab desain eksak (surface-container-low; chip aktif bg-surface text-primary 600; 4 chip)",
+    barAda && chipCount === 4 && barBg === "rgb(237, 244, 255)" &&
+      aktifBg === "rgb(255, 255, 255)" && aktifWarna === "rgb(0, 92, 85)" &&
+      aktifBobot === "600" && nonaktifWarna === "rgb(102, 112, 133)" &&
+      labelChip.includes("arus kas") && labelChip.includes("laba rugi") &&
+      labelChip.includes("piutang & ump") && labelChip.includes("rekap harian"),
+    `bar=${barBg} chip=${chipCount} aktif=${aktifBg}/${aktifWarna}/${aktifBobot} nonaktif=${nonaktifWarna} label=${labelChip || "(tidak ada)"}`,
+  );
+
+  // CEK31 - default Arus Kas + klik switch 4 tab (state, tanpa rute baru).
+  let defaultAktif = "RED: elemen tidak ada";
+  const panelKey = async (): Promise<string> => {
+    const visibel = await page
+      .locator("[data-tab-panel]:not([hidden])")
+      .first()
+      .getAttribute("data-tab-panel", { timeout: 15_000 })
+      .catch(() => "RED: elemen tidak ada");
+    return visibel ?? "";
+  };
+  defaultAktif = await panelKey();
+  let panelLaba = "RED: elemen tidak ada";
+  let panelPiutang = "RED: elemen tidak ada";
+  let panelRekap = "RED: elemen tidak ada";
+  let catatanPemula = "RED: elemen tidak ada";
+  if (defaultAktif !== "RED: elemen tidak ada") {
+    await tabChip("laba-rugi").click({ timeout: 15_000 });
+    panelLaba = await panelKey();
+    await tabChip("piutang-ump").click({ timeout: 15_000 });
+    panelPiutang = await panelKey();
+    catatanPemula = await page
+      .getByText(/UMP adalah uang muka/i)
+      .first()
+      .innerText({ timeout: 15_000 })
+      .catch(() => "RED: elemen tidak ada");
+    await tabChip("rekap-harian").click({ timeout: 15_000 });
+    panelRekap = await panelKey();
+    await tabChip("arus-kas").click({ timeout: 15_000 });
+  }
+  catat(
+    "CEK31 default Arus Kas + 4 tab state berganti (tanpa rute baru)",
+    defaultAktif === "arus-kas" && panelLaba === "laba-rugi" &&
+      panelPiutang === "piutang-ump" && panelRekap === "rekap-harian" &&
+      /ump adalah uang muka/i.test(catatanPemula),
+    `default=${defaultAktif} laba=${panelLaba} piutang=${panelPiutang} rekap=${panelRekap} catatan=${catatanPemula.slice(0, 60)}`,
+  );
+
+  // CEK32 - tab Laba Rugi = REST (v_pnl_bulan bulan WIB + v_laba_produk_bulan).
+  const bulanWibLaba = hariIniWib().slice(0, 7);
+  const pnlLaba = (await rest(
+    "GET",
+    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWibLaba}-01`,
+    jwt,
+  )) as { data: { pendapatan: string; hpp: string; beban: string; laba_kotor: string }[] };
+  const pnlLabaRow = pnlLaba.data[0];
+  const harapanBersih = Number(pnlLabaRow?.laba_kotor ?? "0") - Number(pnlLabaRow?.beban ?? "0");
+  const labaProdukRest = (await rest(
+    "GET",
+    "v_laba_produk_bulan?select=nama_produk,qty,pendapatan,hpp,laba&order=laba.desc&limit=3",
+    jwt,
+  )) as { data: { nama_produk: string; qty: string; laba: string }[] };
+  const produkRest = Array.isArray(labaProdukRest.data) ? labaProdukRest.data : [];
+  let bersihNilai = -1;
+  let persenLabaNilai: string | null = null;
+  let produkUi: string[] = [];
+  await tabChip("laba-rugi").click({ timeout: 15_000 }).catch(() => {});
+  const pnlDiTab = page.locator("[data-tab-panel='laba-rugi'] [data-kartu='pnl']");
+  if ((await pnlDiTab.count()) > 0) {
+    bersihNilai = Number(
+      (await pnlDiTab.locator("[data-nilai='laba_bersih']").getAttribute("data-angka", { timeout: 15_000 }).catch(() => null)) ?? "-1",
+    );
+    persenLabaNilai =
+      (await pnlDiTab.locator("[data-nilai='laba_persen']").count()) > 0
+        ? (await pnlDiTab.locator("[data-nilai='laba_persen']").innerText({ timeout: 15_000 })).trim()
+        : null;
+  }
+  const produkUiSel = page.locator("[data-tab-panel='laba-rugi'] [data-produk-teruntung]");
+  const produkUiCount = await produkUiSel.count();
+  for (let i = 0; i < Math.min(produkUiCount, produkRest.length); i++) {
+    const satu = produkUiSel.nth(i);
+    const nama = (await satu.getAttribute("data-nama", { timeout: 15_000 }).catch(() => "")) ?? "";
+    const qty = (await satu.getAttribute("data-qty", { timeout: 15_000 }).catch(() => "")) ?? "";
+    produkUi.push(`${nama}/${qty}`);
+  }
+  await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
+  catat(
+    "CEK32 Laba Rugi = REST (laba bersih v_pnl_bulan; daftar produk = v_laba_produk_bulan)",
+    bersihNilai === harapanBersih &&
+      produkUi.length === Math.min(produkRest.length, 3) &&
+      produkRest.every((r, i) => produkUi[i] === `${r.nama_produk}/${Number(r.qty)}`),
+    `bersih=${bersihNilai} harapan=${harapanBersih} persen=${persenLabaNilai ?? "-"} produk=${produkUi.join(",") || "(tidak ada)"} rest=${produkRest.map((r) => `${r.nama_produk}/${Number(r.qty)}`).join(",") || "-"}`,
+  );
+
+  // CEK33 - tab Piutang & UMP: filter 4 chip + angka = v_piutang_ump REST.
+  const piutangRest = (await rest(
+    "GET",
+    "v_piutang_ump?select=piutang,uang_muka,nomor,due_date:orders(due_date)",
+    jwt,
+  ).catch(async () => {
+    return await rest("GET", "v_piutang_ump?select=piutang,uang_muka,nomor", jwt);
+  })) as { data: { piutang: string; uang_muka: string; nomor: string }[] };
+  const piutangRows = Array.isArray(piutangRest.data) ? piutangRest.data : [];
+  const umpHarapan = piutangRows.reduce((a, r) => a + Number(r.uang_muka ?? "0"), 0);
+  const sisaHarapan = piutangRows.reduce((a, r) => a + Number(r.piutang ?? "0"), 0);
+  let filterCount = -1;
+  let umpNilai = -1;
+  let sisaNilai = -1;
+  let daftarLewat = -1;
+  await tabChip("piutang-ump").click({ timeout: 15_000 }).catch(() => {});
+  const panelPiutangSel = page.locator("[data-tab-panel='piutang-ump']");
+  if ((await panelPiutangSel.count()) > 0) {
+    filterCount = (await panelPiutangSel.locator("[data-filter-piutang]").count()) as number;
+    umpNilai = await nilaiAman(panelPiutangSel.locator("[data-nilai='ump']").first());
+    sisaNilai = await nilaiAman(panelPiutangSel.locator("[data-nilai='piutang']").first());
+    await panelPiutangSel
+      .locator("[data-filter-piutang='JATUH_TEMPO']")
+      .click({ timeout: 15_000 })
+      .catch(() => {});
+    daftarLewat = (await panelPiutangSel.locator("[data-kartu-piutang]").count()) as number;
+  }
+  await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
+  catat(
+    "CEK33 Piutang & UMP (2 kartu + 4 filter live + daftar berubah)",
+    filterCount === 4 && umpNilai === umpHarapan && sisaNilai === sisaHarapan && daftarLewat >= 0,
+    `filter=${filterCount} ump=${umpNilai}/${umpHarapan} sisa=${sisaNilai}/${sisaHarapan} daftarJatuhTempo=${daftarLewat}`,
+  );
+
+  // CEK34 - riwayat item tap -> bottom-sheet detail (usulan founder b).
+  let sheetCount = 0;
+  let sheetIsi = "";
+  await page.locator("[data-riwayat-item]").first().click({ timeout: 15_000 }).catch(() => {});
+  const sheetSel = page.locator("[data-sheet-riwayat]").first();
+  if ((await sheetSel.count()) > 0) {
+    sheetCount = 1;
+    sheetIsi = ((await sheetSel.innerText().catch(() => "")) as string).replace(/\s+/g, " ").slice(0, 120);
+    await page.locator("[data-sheet-tutup]").first().click({ timeout: 15_000 }).catch(() => {});
+  }
+  catat(
+    "CEK34 riwayat -> bottom-sheet (kejadian/akun/nominal; bukti bila ada)",
+    sheetCount === 1 && sheetIsi.length > 10,
+    `sheet=${sheetCount} isi=${sheetIsi || "(tidak ada)"}`,
+  );
+
+  // CEK35 - tab Rekap Harian: hari ini WIB + per metode + kirim WA + guard Seimbang ABSEN.
+  const rentangHari = rentangWib("HARI_INI");
+  const kasRest0029 = (await rest(
+    "GET",
+    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentangHari.mulai}&tanggal=lt.${rentangHari.selesai}`,
+    jwt,
+  )) as { data: { debit: string; kredit: string }[] };
+  let masukHari0029 = 0n;
+  let keluarHari0029 = 0n;
+  for (const row of Array.isArray(kasRest0029.data) ? kasRest0029.data : []) {
+    const debit = BigInt(row.debit);
+    const kredit = BigInt(row.kredit);
+    if (debit > kredit) masukHari0029 += debit - kredit;
+    else if (kredit > debit) keluarHari0029 += kredit - debit;
+  }
+  let rekapMasuk = -1n;
+  let rekapKeluar = -1n;
+  let metodeRows = -1;
+  let waHref = "RED: elemen tidak ada";
+  const seimbang = await page.getByText(/^Seimbang$/i).count();
+  await tabChip("rekap-harian").click({ timeout: 15_000 }).catch(() => {});
+  const panelRekapSel = page.locator("[data-tab-panel='rekap-harian']");
+  if ((await panelRekapSel.count()) > 0) {
+    rekapMasuk = BigInt(await nilaiAman(panelRekapSel.locator("[data-rekap-masuk]").first()));
+    rekapKeluar = BigInt(await nilaiAman(panelRekapSel.locator("[data-rekap-keluar]").first()));
+    metodeRows = (await panelRekapSel.locator("[data-metode-rekap]").count()) as number;
+    waHref = (await panelRekapSel
+      .locator("[data-kirim-wa]")
+      .getAttribute("href", { timeout: 15_000 })
+      .catch(() => "RED: elemen tidak ada")) ?? "RED: elemen tidak ada";
+  }
+  await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
+  catat(
+    "CEK35 Rekap Harian (hari ini WIB = REST; metode = payments; kirim WA link; Seimbang ABSEN)",
+    rekapMasuk === masukHari0029 && rekapKeluar === keluarHari0029 && metodeRows >= 0 &&
+      waHref.startsWith("https://wa.me") && seimbang === 0,
+    `masuk=${rekapMasuk}/${masukHari0029} keluar=${rekapKeluar}/${keluarHari0029} metode=${metodeRows} wa=${waHref.slice(0, 40)} seimbang=${seimbang}`,
+  );
+
+  // CEK36 - Unduh CSV Laba Rugi = export existing /api/export/pnl.
+  let csvHref = "RED: elemen tidak ada";
+  await tabChip("laba-rugi").click({ timeout: 15_000 }).catch(() => {});
+  csvHref = (await page
+    .locator("[data-tab-panel='laba-rugi'] [data-unduh-csv]")
+    .first()
+    .getAttribute("href", { timeout: 15_000 })
+    .catch(() => "RED: elemen tidak ada")) ?? "RED: elemen tidak ada";
+  await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
+  catat(
+    "CEK36 unduh CSV Laba Rugi (endpoint existing pnl)",
+    csvHref.includes("/api/export/pnl"),
+    `href=${csvHref}`,
+  );
+
+  // CEK37 - urutan CTA baru: baris CTA SETELAH kartu Masuk/Keluar (founder c).
+  const kartuInflow = page.locator("[data-kartu='inflow']").first();
+  const ctaBar = page.locator("[data-cta-bar]").first();
+  const urutan = (await (page.evaluate(
+    ({ kartu, cta }: { kartu: string; cta: string }) => {
+      const a = document.querySelector(kartu);
+      const b = document.querySelector(cta);
+      if (!a || !b) return "RED: elemen tidak ada";
+      return (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0
+        ? "kartu<cta"
+        : "cta<kartu";
+    },
+    { kartu: "[data-kartu='inflow']", cta: "[data-cta-bar]" },
+  )) as string);
+  const inflowAda = (await kartuInflow.count()) > 0;
+  catat(
+    "CEK37 urutan CTA di bawah kartu Masuk/Keluar",
+    inflowAda && urutan === "kartu<cta",
+    `urutan=${urutan} inflow=${inflowAda}`,
+  );
+
   writeFileSync(
     `${EVIDENCE}/smoke-results.json`,
     JSON.stringify(
