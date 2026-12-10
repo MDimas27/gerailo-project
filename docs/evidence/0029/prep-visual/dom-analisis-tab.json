@@ -1,0 +1,94 @@
+[
+  {
+    "slug": "tab_laba_rugi",
+    "dom": {
+      "bar_tab": {
+        "cls": "grid grid-cols-4 gap-1 p-1 rounded-xl bg-surface-container-low",
+        "box": {
+          "top": 138,
+          "left": 16,
+          "w": 358,
+          "h": 52
+        }
+      },
+      "chip_aktif": {
+        "teks": "Laba Rugi",
+        "cls": "py-2 px-1 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm text-center"
+      },
+      "chip_periode": {
+        "teks": "Bulan Ini (Oktober)",
+        "box": {
+          "top": 204,
+          "left": 16,
+          "w": 140,
+          "h": 30
+        }
+      }
+    }
+  },
+  {
+    "slug": "tab_piutang_ump",
+    "dom": {
+      "bar_tab": {
+        "cls": "grid grid-cols-4 gap-1 p-1 rounded-xl bg-surface-container-low",
+        "box": {
+          "top": 138,
+          "left": 16,
+          "w": 358,
+          "h": 52
+        }
+      },
+      "chip_aktif": {
+        "teks": "Piutang & UMP",
+        "cls": "py-2 px-1 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm text-center"
+      },
+      "chip_periode": null
+    }
+  },
+  {
+    "slug": "tab_rekap_harian",
+    "dom": {
+      "bar_tab": {
+        "cls": "grid grid-cols-4 gap-1 p-1 rounded-xl bg-surface-container-low",
+        "box": {
+          "top": 138,
+          "left": 16,
+          "w": 358,
+          "h": 52
+        }
+      },
+      "chip_aktif": {
+        "teks": "Rekap Harian",
+        "cls": "py-2 px-1 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm text-center"
+      },
+      "chip_periode": null
+    }
+  },
+  {
+    "slug": "keuangan_sederhana",
+    "dom": {
+      "bar_tab": {
+        "cls": "grid grid-cols-4 gap-1 p-1 rounded-xl bg-surface-container-low",
+        "box": {
+          "top": 122,
+          "left": 16,
+          "w": 358,
+          "h": 52
+        }
+      },
+      "chip_aktif": {
+        "teks": "Arus Kas",
+        "cls": "py-2 px-1 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm text-center"
+      },
+      "chip_periode": {
+        "teks": "Bulan Ini (Oktober)",
+        "box": {
+          "top": 188,
+          "left": 16,
+          "w": 140,
+          "h": 30
+        }
+      }
+    }
+  }
+]
