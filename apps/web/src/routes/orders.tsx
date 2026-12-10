@@ -142,12 +142,15 @@ function OrderCard({ order }: { order: OrderRecord }) {
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Badge
-          variant={ringkasan.pembayaran === "Lunas" ? "success" : "neutral"}
-          className="font-label-sm text-label-sm"
-        >
-          {ringkasan.pembayaran}
-        </Badge>
+        {ringkasan.pembayaran === "Lunas" ? (
+          <span className="inline-flex items-center gap-1 font-label-sm text-label-sm text-status-success">
+            {ringkasan.pembayaran}
+          </span>
+        ) : (
+          <Badge variant="neutral" className="font-label-sm text-label-sm">
+            {ringkasan.pembayaran}
+          </Badge>
+        )}
         <span className="font-body-sm text-[11px] text-secondary">
           {new Date(order.created_at).toLocaleDateString("id-ID")}
         </span>
