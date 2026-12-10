@@ -103,11 +103,11 @@ function BuktiPembayaran({ path }: { path: string }) {
   const bukti = usePaymentProofUrl(path);
 
   if (bukti.isPending) {
-    return <p className="mt-1 text-xs text-muted">Menyiapkan bukti...</p>;
+    return <p className="mt-1 font-body-sm text-body-sm text-secondary">Menyiapkan bukti...</p>;
   }
 
   if (bukti.isError || !bukti.data) {
-    return <p className="mt-1 text-xs text-danger">Bukti tidak bisa dibuka.</p>;
+    return <p className="mt-1 text-xs text-status-danger">Bukti tidak bisa dibuka.</p>;
   }
 
   const gambar = /\.(png|jpe?g|webp|gif)$/i.test(path);
@@ -118,7 +118,7 @@ function BuktiPembayaran({ path }: { path: string }) {
         href={bukti.data}
         target="_blank"
         rel="noreferrer"
-        className="text-xs font-semibold text-primary underline"
+        className="font-label-md font-semibold text-label-md text-primary underline"
       >
         Lihat bukti
       </a>
@@ -214,8 +214,8 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
 
   return (
     <Card className="flex flex-col gap-2 border-primary p-4">
-      <p className="text-sm font-semibold text-ink">Halaman pembeli</p>
-      <p className="break-all rounded-control bg-background p-2 font-mono text-xs text-ink">
+      <p className="font-label-lg font-semibold text-label-lg text-on-surface">Halaman pembeli</p>
+      <p className="break-all rounded-xl bg-surface-container-low p-2 font-mono text-xs text-on-surface">
         {link}
       </p>
       <div className="flex flex-wrap gap-2">
@@ -258,10 +258,10 @@ function KartuBagikanBuyer({ order }: { order: OrderRecord }) {
           </Button>
         )}
       </div>
-      <p className="text-xs text-muted">
+      <p className="font-body-sm text-body-sm text-secondary">
         Rotasi membuat link lama mati (404) — kirim link baru ke pembeli.
       </p>
-      {info ? <p className="text-xs font-medium text-success">{info}</p> : null}
+      {info ? <p className="text-xs font-medium text-status-success">{info}</p> : null}
     </Card>
   );
 }
@@ -301,31 +301,31 @@ function KartuLaporanBayar({ order }: { order: OrderRecord }) {
   }
 
   return (
-    <Card className="flex flex-col gap-2 border-warning/50 bg-warning/5 p-4">
-      <p className="text-sm font-semibold text-warning">
+    <Card className="flex flex-col gap-2 border-status-warning/50 bg-status-warning/5 p-4">
+      <p className="font-label-lg font-semibold text-label-lg text-status-warning">
         Laporan bayar dari pembeli ({laporanPending.length})
       </p>
-      <p className="text-xs text-muted">
+      <p className="font-body-sm text-body-sm text-secondary">
         Cek transfer masuk, catat uang lewat form pembayaran, lalu tandai
         laporannya. Laporan tidak pernah mengubah uang otomatis.
       </p>
       {laporanPending.map((l) => (
         <div
           key={l.id}
-          className="flex flex-col gap-2 rounded-control border border-border bg-surface p-3"
+          className="flex flex-col gap-2 rounded-xl bg-surface p-3 shadow-sm"
         >
           <div className="flex items-center justify-between gap-2">
-            <span className="text-sm font-semibold text-ink tabular-nums">
+            <span className="font-label-lg font-semibold text-label-lg text-on-surface tabular-nums">
               {formatRupiah(l.jumlah)}
             </span>
-            <span className="text-xs text-muted">
+            <span className="font-body-sm text-body-sm text-secondary">
               {new Date(l.tanggal).toLocaleString("id-ID", {
                 dateStyle: "short",
                 timeStyle: "short",
               })}
             </span>
           </div>
-          <p className="text-sm text-ink">{l.catatan}</p>
+          <p className="text-sm text-on-surface">{l.catatan}</p>
           <div className="flex gap-2">
             <Button
               size="sm"
@@ -345,8 +345,8 @@ function KartuLaporanBayar({ order }: { order: OrderRecord }) {
           </div>
         </div>
       ))}
-      {info ? <p className="text-xs font-medium text-success">{info}</p> : null}
-      {galat ? <p role="alert" className="text-xs font-medium text-danger">{galat}</p> : null}
+      {info ? <p className="text-xs font-medium text-status-success">{info}</p> : null}
+      {galat ? <p role="alert" className="text-xs font-medium text-status-danger">{galat}</p> : null}
     </Card>
   );
 }
@@ -366,12 +366,12 @@ export function OrderDetailPage() {
   const [tersalinAlamat, setTersalinAlamat] = useState(false);
 
   if (isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (businessError) {
     return (
-      <p role="alert" className="p-6 text-sm font-medium text-danger">
+      <p role="alert" className="p-6 font-body-md font-medium text-body-md text-status-danger">
         Gagal memuat data usaha. Coba muat ulang halaman.
       </p>
     );
@@ -382,12 +382,12 @@ export function OrderDetailPage() {
   }
 
   if (orders.isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat pesanan...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat pesanan...</p>;
   }
 
   if (orders.error) {
     return (
-      <p role="alert" className="p-6 text-sm font-medium text-danger">
+      <p role="alert" className="p-6 font-body-md font-medium text-body-md text-status-danger">
         Gagal memuat pesanan. Coba muat ulang halaman.
       </p>
     );
@@ -398,10 +398,10 @@ export function OrderDetailPage() {
   if (!selectedOrder) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 px-5 py-8">
-        <Link className="text-xs font-semibold text-primary" to="/orders">
+        <Link className="font-label-md font-semibold text-label-md text-primary" to="/orders">
           ← Daftar pesanan
         </Link>
-        <Card className="p-5 text-sm text-muted">Pesanan tidak ditemukan.</Card>
+        <Card className="p-5 font-body-md text-body-md text-secondary">Pesanan tidak ditemukan.</Card>
       </main>
     );
   }
@@ -629,13 +629,13 @@ export function OrderDetailPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
       <div className="flex flex-col gap-1">
-        <Link className="text-xs font-semibold text-primary" to="/orders">
+        <Link className="font-label-md font-semibold text-label-md text-primary" to="/orders">
           ← Daftar pesanan
         </Link>
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="text-2xl font-semibold tabular-nums text-ink">{order.nomor}</h1>
-            <p className="text-xs text-muted">
+            <h1 className="font-headline-md font-semibold tabular-nums text-headline-md text-on-surface">{order.nomor}</h1>
+            <p className="font-body-sm text-body-sm text-secondary">
               {new Date(order.created_at).toLocaleString("id-ID")}
               {Array.isArray(order.metode_bayar)
                 ? ` · ${order.metode_bayar.join(", ")}`
@@ -651,24 +651,25 @@ export function OrderDetailPage() {
                     ? "danger"
                     : "warning"
               }
+              className="font-label-sm text-label-sm"
             >
               {ringkasan.label}
             </Badge>
-            <Badge variant={ringkasan.pembayaran === "Lunas" ? "success" : "neutral"}>
+            <Badge variant={ringkasan.pembayaran === "Lunas" ? "success" : "neutral"} className="font-label-sm text-label-sm">
               {ringkasan.pembayaran}
             </Badge>
           </div>
         </div>
-        <p className="text-sm text-muted">
+        <p className="font-body-md text-body-md text-secondary">
           {order.nama_pelanggan} · {order.telepon_pelanggan}
         </p>
       </div>
 
       <Card className="flex flex-col gap-3 p-4">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-sm font-semibold text-ink">Alur pesanan</p>
+          <p className="font-label-lg font-semibold text-label-lg text-on-surface">Alur pesanan</p>
           {stepper ? (
-            <span className="text-[11px] font-medium text-muted">
+            <span className="text-[11px] font-medium text-secondary">
               {stepper.filter((tahap) => tahap.status === "selesai").length}/
               {stepper.length} selesai
             </span>
@@ -689,10 +690,10 @@ export function OrderDetailPage() {
                     className={
                       "flex size-6 items-center justify-center rounded-full text-[11px] font-bold " +
                       (selesai
-                        ? "bg-primary text-white"
+                        ? "bg-primary-container text-on-primary"
                         : aktif
-                          ? "bg-warning text-white"
-                          : "bg-border text-muted")
+                          ? "bg-primary-container text-on-primary ring-2 ring-on-primary/20"
+                          : "bg-surface-container text-secondary")
                     }
                   >
                     {selesai ? "✓" : <span className="size-1.5 rounded-full bg-current" />}
@@ -701,16 +702,16 @@ export function OrderDetailPage() {
                     className={
                       "text-center text-[10px] leading-tight " +
                       (aktif
-                        ? "font-semibold text-warning"
+                        ? "font-semibold text-status-warning"
                         : selesai
-                          ? "font-medium text-ink"
-                          : "text-muted")
+                          ? "font-medium text-on-surface"
+                          : "text-secondary")
                     }
                   >
                     {tahap.label}
                   </span>
                   {tahap.detail ? (
-                    <span className="text-center text-[10px] leading-tight text-muted">
+                    <span className="text-center text-[10px] leading-tight text-secondary">
                       {tahap.detail}
                     </span>
                   ) : null}
@@ -719,14 +720,14 @@ export function OrderDetailPage() {
             })}
           </ol>
         ) : (
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             {order.status === "BATAL"
               ? "Pesanan dibatalkan — alur kerja tidak berjalan."
               : "Konfirmasi pesanan untuk memulai alur kerja."}
           </p>
         )}
         {order.status === "DIKIRIM" || order.status === "SELESAI" ? (
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             Kurir: {order.kurir_nama ?? "-"} · Resi: {order.nomor_resi ?? "-"}
           </p>
         ) : null}
@@ -734,21 +735,21 @@ export function OrderDetailPage() {
 
       <Card className="flex flex-col gap-3 p-4">
         <div className="flex items-center gap-2">
-          <span className="flex size-10 items-center justify-center rounded-full bg-primary-soft text-sm font-semibold text-primary">
+          <span className="flex size-10 items-center justify-center rounded-full bg-secondary-container font-body-md font-semibold text-body-md text-primary">
             {inisial(order.nama_pelanggan)}
           </span>
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-ink">
+            <p className="truncate font-label-lg font-semibold text-label-lg text-on-surface">
               {order.nama_pelanggan}
             </p>
-            <p className="text-xs tabular-nums text-muted">
+            <p className="text-xs tabular-nums text-secondary">
               {order.telepon_pelanggan}
             </p>
           </div>
         </div>
         {order.alamat_pelanggan ? (
-          <div className="flex items-start justify-between gap-2 rounded-control bg-background p-2">
-            <p className="min-w-0 flex-1 text-xs text-ink">{order.alamat_pelanggan}</p>
+          <div className="flex items-start justify-between gap-2 rounded-xl bg-surface-container-low p-2">
+            <p className="min-w-0 flex-1 text-xs text-on-surface">{order.alamat_pelanggan}</p>
             <button
               className="no-print shrink-0 text-[11px] font-semibold text-primary"
               type="button"
@@ -761,7 +762,7 @@ export function OrderDetailPage() {
         <div className="no-print grid grid-cols-2 gap-2">
           {nomorWa ? (
             <a
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control bg-primary-soft px-3 text-xs font-semibold text-primary"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-secondary-container px-3 font-label-md font-semibold text-label-md text-primary"
               href={`https://wa.me/${nomorWa}`}
               rel="noopener noreferrer"
               target="_blank"
@@ -772,7 +773,7 @@ export function OrderDetailPage() {
           ) : null}
           {order.telepon_pelanggan.trim() ? (
             <a
-              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+              className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant"
               href={`tel:${order.telepon_pelanggan.replace(/[^\d+]/g, "")}`}
             >
               <Phone aria-hidden="true" className="size-3.5" />
@@ -789,7 +790,7 @@ export function OrderDetailPage() {
       ) : null}
 
       <Card className="flex flex-col gap-3 p-4">
-        <p className="text-sm font-semibold text-ink">Item pesanan</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">Item pesanan</p>
         {order.items.map((item) => {
           const produk = products.data?.find((product) => product.id === item.product_id);
           const nama = item.nama_produk ?? produk?.nama ?? "Produk";
@@ -799,41 +800,41 @@ export function OrderDetailPage() {
               {item.foto_paths[0] ? (
                 <img
                   alt={nama}
-                  className="size-14 shrink-0 rounded-control border border-border object-cover"
+                  className="size-14 shrink-0 rounded-lg object-cover"
                   src={urlGambarPublik(item.foto_paths[0])}
                 />
               ) : (
-                <span className="flex size-14 shrink-0 items-center justify-center rounded-control border border-border bg-background text-muted">
+                <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface-container text-secondary">
                   <ImageIcon aria-hidden="true" className="size-5" />
                 </span>
               )}
               <div className="min-w-0 flex-1">
-                <p className="truncate text-sm font-medium text-ink">
+                <p className="truncate text-sm font-medium text-on-surface">
                   {nama} × {item.qty}
                 </p>
-                <p className="text-xs tabular-nums text-muted">
+                <p className="text-xs tabular-nums text-secondary">
                   {formatRupiah(item.harga_satuan)} / item
                   {item.saldo_stok !== null
                     ? ` · Sisa stok: ${item.saldo_stok.toString()}`
                     : ""}
                 </p>
               </div>
-              <span className="shrink-0 text-sm font-semibold tabular-nums text-ink">
+              <span className="shrink-0 text-sm font-semibold tabular-nums text-on-surface">
                 {formatRupiah(item.subtotal)}
               </span>
             </div>
           );
         })}
         <div className="mt-1 border-t border-border pt-2 text-sm">
-          <div className="flex justify-between text-muted">
+          <div className="flex justify-between text-secondary">
             <span>Ongkir</span>
             <span className="tabular-nums">{formatRupiah(order.ongkir)}</span>
           </div>
-          <div className="flex justify-between font-semibold text-ink">
+          <div className="flex justify-between font-semibold text-on-surface">
             <span>Total</span>
             <span className="tabular-nums">{formatRupiah(order.total)}</span>
           </div>
-          <div className="flex justify-between text-muted">
+          <div className="flex justify-between text-secondary">
             <span>Sudah dibayar</span>
             <span className="tabular-nums">{formatRupiah(order.sudah_dibayar)}</span>
           </div>
@@ -845,7 +846,7 @@ export function OrderDetailPage() {
         <div className="no-print flex flex-wrap gap-2">
           {lacak ? (
             <a
-              className="inline-flex min-h-10 items-center justify-center rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+              className="inline-flex min-h-10 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant"
               href={lacak}
               rel="noopener noreferrer"
               target="_blank"
@@ -866,33 +867,33 @@ export function OrderDetailPage() {
       </Card>
 
       {sisa > 0n && order.status !== "BATAL" ? (
-        <Card className="flex flex-col gap-1 border-warning/40 bg-warning/10 p-4">
+        <Card className="flex flex-col gap-1 border-status-warning/40 bg-status-warning/10 p-4">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-semibold text-warning">
+            <p className="font-label-lg font-semibold text-label-lg text-status-warning">
               Sisa tagihan (piutang)
             </p>
-            <p className="text-lg font-bold tabular-nums text-warning">
+            <p className="text-lg font-bold tabular-nums text-status-warning">
               {formatRupiah(sisa)}
             </p>
           </div>
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             Tagih via WhatsApp atau catat pelunasan setelah dana masuk.
           </p>
         </Card>
       ) : null}
 
       <Card className="flex flex-col gap-2 p-4">
-        <p className="text-sm font-semibold text-ink">Riwayat pembayaran</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">Riwayat pembayaran</p>
         {order.payments.length === 0 ? (
-          <p className="text-xs text-muted">Belum ada pembayaran dicatat.</p>
+          <p className="font-body-sm text-body-sm text-secondary">Belum ada pembayaran dicatat.</p>
         ) : null}
         {order.payments.map((payment) => (
           <div key={payment.id} className="flex flex-col gap-0.5 border-b border-border pb-2 last:border-0 last:pb-0">
             <div className="flex justify-between gap-2 text-sm">
-              <span className="font-semibold text-ink">{payment.jenis}</span>
-              <span className="tabular-nums text-ink">{formatRupiah(payment.jumlah)}</span>
+              <span className="font-semibold text-on-surface">{payment.jenis}</span>
+              <span className="tabular-nums text-on-surface">{formatRupiah(payment.jumlah)}</span>
             </div>
-            <p className="text-xs text-muted">
+            <p className="font-body-sm text-body-sm text-secondary">
               {payment.kanal} · {new Date(payment.created_at).toLocaleString("id-ID")}
             </p>
             {payment.bukti_path ? (
@@ -903,17 +904,17 @@ export function OrderDetailPage() {
       </Card>
 
       <Card className="flex flex-col gap-2 border-primary p-4">
-        <p className="text-xs font-semibold text-primary">Langkah berikutnya</p>
-        <p className="text-sm font-semibold text-ink">{aksi.label}</p>
-        <p className="text-xs text-muted">{aksi.bantuan}</p>
+        <p className="font-label-md font-semibold text-label-md text-primary">Langkah berikutnya</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">{aksi.label}</p>
+        <p className="font-body-sm text-body-sm text-secondary">{aksi.bantuan}</p>
         {order.status === "DIKIRIM" && sisa > 0n ? (
-          <p className="text-xs font-semibold text-danger">
+          <p className="font-label-md font-semibold text-label-md text-status-danger">
             Masih ada sisa {formatRupiah(sisa)} - catat pelunasan dulu.
           </p>
         ) : null}
         {sisa > 0n && nomorWa && order.status !== "BATAL" ? (
           <a
-            className="no-print inline-flex min-h-10 items-center justify-center gap-1.5 rounded-control bg-primary-soft px-3 text-xs font-semibold text-primary"
+            className="no-print inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl bg-secondary-container px-3 font-label-md font-semibold text-label-md text-primary"
             href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(
               templateUpdateWa(
                 {
@@ -940,8 +941,8 @@ export function OrderDetailPage() {
 
       {aksi.kind === "KONFIRMASI" ? (
         <Card className="flex flex-col gap-3 p-4">
-          <p className="text-sm font-semibold text-ink">Periksa pesanan</p>
-          <p className="text-xs text-muted">
+          <p className="font-label-lg font-semibold text-label-lg text-on-surface">Periksa pesanan</p>
+          <p className="font-body-sm text-body-sm text-secondary">
             Pastikan produk, harga, alamat, dan estimasi pengerjaan sudah sesuai
             sebelum menyetujui pesanan ini.
           </p>
@@ -965,29 +966,29 @@ export function OrderDetailPage() {
 
       {bisaBayar ? (
         <Card className="flex flex-col gap-3 p-4">
-          <p className="text-sm font-semibold text-ink">{aksi.label}</p>
-          <p className="text-xs text-muted">
+          <p className="font-label-lg font-semibold text-label-lg text-on-surface">{aksi.label}</p>
+          <p className="font-body-sm text-body-sm text-secondary">
             Total {formatRupiah(order.total)} · sudah dibayar{" "}
             {formatRupiah(order.sudah_dibayar)} · sisa {formatRupiah(sisa)}.
           </p>
           {order.status === "DIKIRIM" && sisa > 0n ? (
-            <p className="text-xs text-danger">
+            <p className="text-xs text-status-danger">
               Masih ada sisa {formatRupiah(sisa)} — catat pelunasan dulu.
             </p>
           ) : null}
           {modeCod || modePelunasan ? (
             <div className="grid gap-2 sm:grid-cols-2">
-              <p className="text-xs text-muted">
-                Jenis: <span className="font-semibold text-ink">{jenisEfektif}</span>
+              <p className="font-body-sm text-body-sm text-secondary">
+                Jenis: <span className="font-semibold text-on-surface">{jenisEfektif}</span>
               </p>
-              <p className="text-xs text-muted">
-                Kanal: <span className="font-semibold text-ink">{kanalEfektif}</span>
+              <p className="font-body-sm text-body-sm text-secondary">
+                Kanal: <span className="font-semibold text-on-surface">{kanalEfektif}</span>
               </p>
             </div>
           ) : (
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-muted">Jenis</span>
+                <span className="font-label-md font-semibold text-label-md text-secondary">Jenis</span>
                 <Select
                   value={formBayar.jenis}
                   onChange={(event) =>
@@ -1006,7 +1007,7 @@ export function OrderDetailPage() {
                 <FieldError>{galatField.jenis}</FieldError>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-muted">Kanal</span>
+                <span className="font-label-md font-semibold text-label-md text-secondary">Kanal</span>
                 <Select
                   value={formBayar.kanal}
                   onChange={(event) =>
@@ -1027,7 +1028,7 @@ export function OrderDetailPage() {
             </div>
           )}
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">Nominal</span>
+            <span className="font-label-md font-semibold text-label-md text-secondary">Nominal</span>
             <Input
               inputMode="numeric"
               placeholder="0"
@@ -1039,7 +1040,7 @@ export function OrderDetailPage() {
             <FieldError>{galatField.jumlah}</FieldError>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">
+            <span className="font-label-md font-semibold text-label-md text-secondary">
               Bukti pembayaran (opsional, privat)
             </span>
             <Input
@@ -1083,8 +1084,8 @@ export function OrderDetailPage() {
 
       {aksi.kind === "SIAP_DIKIRIM" ? (
         <Card className="flex flex-col gap-3 p-4">
-          <p className="text-sm font-semibold text-ink">{aksi.label}</p>
-          <p className="text-xs text-muted">{aksi.bantuan}</p>
+          <p className="font-label-lg font-semibold text-label-lg text-on-surface">{aksi.label}</p>
+          <p className="font-body-sm text-body-sm text-secondary">{aksi.bantuan}</p>
           <Button
             type="button"
             disabled={busy}
@@ -1105,17 +1106,17 @@ export function OrderDetailPage() {
 
       {aksi.kind === "KIRIM" || order.status === "DIKIRIM" || bisaKirim ? (
         <Card className="flex flex-col gap-3 p-4">
-          <p className="text-sm font-semibold text-ink">
+          <p className="font-label-lg font-semibold text-label-lg text-on-surface">
             {order.status === "DIKIRIM" ? "Pengiriman" : "Kirim pesanan"}
           </p>
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             {order.status === "DIKIRIM"
               ? "Perbarui kurir/resi bila perlu."
               : "Isi kurir dan nomor resi agar pembeli bisa melacak. Kosongkan bila diantar sendiri."}
           </p>
           <div className="grid gap-2 sm:grid-cols-2">
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-muted">Kurir</span>
+              <span className="font-label-md font-semibold text-label-md text-secondary">Kurir</span>
               <Input
                 value={kirim.kurir_nama}
                 onChange={(event) =>
@@ -1125,7 +1126,7 @@ export function OrderDetailPage() {
               <FieldError>{galatField.kurir_nama}</FieldError>
             </label>
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-muted">Nomor resi</span>
+              <span className="font-label-md font-semibold text-label-md text-secondary">Nomor resi</span>
               <Input
                 value={kirim.nomor_resi}
                 onChange={(event) =>
@@ -1136,7 +1137,7 @@ export function OrderDetailPage() {
             </label>
           </div>
           {order.status === "DIKIRIM" && sisa > 0n ? (
-            <p className="text-xs text-danger">
+            <p className="text-xs text-status-danger">
               Masih ada sisa {formatRupiah(sisa)} — catat pelunasan dulu.
             </p>
           ) : null}
@@ -1206,13 +1207,13 @@ export function OrderDetailPage() {
         </div>
       ) : null}
 
-      {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
+      {info ? <p className="font-body-md font-medium text-body-md text-status-success">{info}</p> : null}
       {galat ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           {galat}
         </p>
       ) : null}
-      <p className="text-xs text-muted">
+      <p className="font-body-sm text-body-sm text-secondary">
         Jurnal otomatis aktif; kiriman gagal dibatalkan lewat reversi.
       </p>
     </main>

@@ -85,12 +85,12 @@ export function OrderNewPage() {
     (customers.data ?? []).find((row) => row.id === pelangganDipilih) ?? null;
 
   if (isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (businessError) {
     return (
-      <p role="alert" className="p-6 text-sm font-medium text-danger">
+      <p role="alert" className="p-6 text-sm font-medium text-status-danger">
         Gagal memuat data usaha. Coba muat ulang halaman.
       </p>
     );
@@ -221,20 +221,20 @@ export function OrderNewPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
       <div className="flex flex-col gap-1">
-        <Link className="text-xs font-semibold text-primary" to="/orders">
+        <Link className="font-label-md font-semibold text-label-md text-primary" to="/orders">
           ← Daftar pesanan
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">Order manual</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Order manual</h1>
+        <p className="font-body-md text-body-md text-secondary">
           Harga di form ini boleh beda dari katalog
         </p>
       </div>
 
       <Card className="flex flex-col gap-3 p-4">
-        <p className="text-sm font-semibold text-ink">Pelanggan</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">Pelanggan</p>
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">Nama</span>
+            <span className="font-label-md font-semibold text-label-md text-secondary">Nama</span>
             <Input
               value={form.nama}
               onChange={(event) => setForm((value) => ({ ...value, nama: event.target.value }))}
@@ -242,7 +242,7 @@ export function OrderNewPage() {
             <FieldError>{galatField.nama}</FieldError>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">Telepon</span>
+            <span className="font-label-md font-semibold text-label-md text-secondary">Telepon</span>
             <Input
               inputMode="tel"
               value={form.telepon}
@@ -252,12 +252,12 @@ export function OrderNewPage() {
           </label>
         </div>
 
-        <div className="rounded-control border border-border p-2">
+        <div className="rounded-xl bg-surface-container-low p-2">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-muted">
+            <p className="font-label-md font-semibold text-label-md text-secondary">
               Pilih pelanggan lama
             </p>
-            <label className="flex items-center gap-1 text-[11px] text-muted">
+            <label className="flex items-center gap-1 font-body-sm text-[11px] text-secondary">
               <input
                 checked={tampilkanArsipPelanggan}
                 className="size-3.5 rounded border-border text-primary"
@@ -271,7 +271,7 @@ export function OrderNewPage() {
           </div>
 
           {saranPelanggan.length === 0 ? (
-            <p className="mt-1 text-[11px] text-muted">
+            <p className="mt-1 font-body-sm text-[11px] text-secondary">
               Ketik nama (≥2 huruf) atau telepon (≥3 angka).
             </p>
           ) : (
@@ -279,7 +279,7 @@ export function OrderNewPage() {
               {saranPelanggan.map((row) => (
                 <li key={row.id}>
                   <button
-                    className="flex w-full items-center justify-between gap-2 rounded-control px-2 py-1 text-left hover:bg-background"
+                    className="flex w-full items-center justify-between gap-2 rounded-lg px-2 py-1 text-left hover:bg-surface-container"
                     type="button"
                     onClick={() => {
                       setForm((value) => ({
@@ -292,15 +292,15 @@ export function OrderNewPage() {
                     }}
                   >
                     <span className="min-w-0">
-                      <span className="block truncate text-xs font-semibold text-ink">
+                      <span className="block truncate text-xs font-semibold text-on-surface">
                         {row.nama}
                       </span>
-                      <span className="block text-[11px] tabular-nums text-muted">
+                      <span className="block text-[11px] tabular-nums text-secondary">
                         {row.telepon}
                       </span>
                     </span>
                     {!row.aktif ? (
-                      <Badge variant="warning">
+                      <Badge variant="warning" className="font-label-sm text-label-sm">
                         {labelPelangganArsip(row.aktif)}
                       </Badge>
                     ) : null}
@@ -311,7 +311,7 @@ export function OrderNewPage() {
           )}
 
           {pelangganTerpilih && !pelangganTerpilih.aktif ? (
-            <p className="mt-1 text-[11px] text-warning">
+            <p className="mt-1 text-[11px] text-status-warning">
               Pelanggan ini diarsipkan; order tetap terhubung.{" "}
               <Link
                 className="font-semibold underline"
@@ -324,7 +324,7 @@ export function OrderNewPage() {
         </div>
 
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-semibold text-muted">Alamat (opsional)</span>
+          <span className="font-label-md font-semibold text-label-md text-secondary">Alamat (opsional)</span>
           <Input
             value={form.alamat}
             onChange={(event) => setForm((value) => ({ ...value, alamat: event.target.value }))}
@@ -332,7 +332,7 @@ export function OrderNewPage() {
           <FieldError>{galatField.alamat}</FieldError>
         </label>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-semibold text-muted">Catatan (opsional)</span>
+          <span className="font-label-md font-semibold text-label-md text-secondary">Catatan (opsional)</span>
           <Textarea
             value={form.catatan}
             onChange={(event) => setForm((value) => ({ ...value, catatan: event.target.value }))}
@@ -342,11 +342,11 @@ export function OrderNewPage() {
       </Card>
 
       <Card className="flex flex-col gap-3 p-4">
-        <p className="text-sm font-semibold text-ink">Item</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">Item</p>
         {items.map((item, indeks) => (
-          <div key={item.kunci} className="flex flex-col gap-2 rounded-control border border-border p-3">
+          <div key={item.kunci} className="flex flex-col gap-2 rounded-xl bg-surface p-3 shadow-sm">
             <label className="flex flex-col gap-1">
-              <span className="text-xs font-semibold text-muted">Produk</span>
+              <span className="font-label-md font-semibold text-label-md text-secondary">Produk</span>
               <Select
                 value={item.product_id}
                 onChange={(event) => pilihProduk(item.kunci, event.target.value)}
@@ -362,7 +362,7 @@ export function OrderNewPage() {
             </label>
             <div className="grid gap-2 sm:grid-cols-2">
               <label className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-muted">Jumlah</span>
+                <span className="font-label-md font-semibold text-label-md text-secondary">Jumlah</span>
                 <Input
                   inputMode="numeric"
                   value={item.qty}
@@ -371,7 +371,7 @@ export function OrderNewPage() {
                 <FieldError>{galatField[`items.${indeks}.qty`]}</FieldError>
               </label>
               <label className="flex flex-col gap-1">
-                <span className="text-xs font-semibold text-muted">Harga satuan</span>
+                <span className="font-label-md font-semibold text-label-md text-secondary">Harga satuan</span>
                 <Input
                   inputMode="numeric"
                   value={item.harga_satuan}
@@ -410,10 +410,10 @@ export function OrderNewPage() {
       </Card>
 
       <Card className="flex flex-col gap-3 p-4">
-        <p className="text-sm font-semibold text-ink">Pembayaran</p>
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">Pembayaran</p>
         <div className="grid gap-2 sm:grid-cols-2">
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">Ongkir</span>
+            <span className="font-label-md font-semibold text-label-md text-secondary">Ongkir</span>
             <Input
               inputMode="numeric"
               value={form.ongkir}
@@ -422,7 +422,7 @@ export function OrderNewPage() {
             <FieldError>{galatField.ongkir}</FieldError>
           </label>
           <label className="flex flex-col gap-1">
-            <span className="text-xs font-semibold text-muted">DP</span>
+            <span className="font-label-md font-semibold text-label-md text-secondary">DP</span>
             <Input
               inputMode="numeric"
               value={form.dp}
@@ -432,7 +432,7 @@ export function OrderNewPage() {
           </label>
         </div>
         <label className="flex flex-col gap-1">
-          <span className="text-xs font-semibold text-muted">Batas pelunasan (opsional)</span>
+          <span className="font-label-md font-semibold text-label-md text-secondary">Batas pelunasan (opsional)</span>
           <Input
             type="date"
             value={form.due_date}
@@ -441,10 +441,10 @@ export function OrderNewPage() {
           <FieldError>{galatField.due_date}</FieldError>
         </label>
         <div className="flex flex-col gap-1">
-          <span className="text-xs font-semibold text-muted">Metode bayar</span>
+          <span className="font-label-md font-semibold text-label-md text-secondary">Metode bayar</span>
           <div className="flex flex-wrap gap-2">
             {METODE_OPSI.map((metode) => (
-              <label key={metode} className="flex min-h-9 items-center gap-2 text-sm text-ink">
+              <label key={metode} className="flex min-h-9 items-center gap-2 font-body-md text-body-md text-on-surface">
                 <input
                   type="checkbox"
                   checked={form.metode_bayar.includes(metode)}
@@ -456,7 +456,7 @@ export function OrderNewPage() {
           </div>
           <FieldError>{galatField.metode_bayar}</FieldError>
         </div>
-        <div className="flex justify-between border-t border-border pt-2 text-sm font-semibold text-ink">
+        <div className="flex justify-between border-t border-border pt-2 font-label-lg font-semibold text-label-lg text-on-surface">
           <span>Total</span>
           <span className="tabular-nums">{formatRupiah(total)}</span>
         </div>
@@ -467,7 +467,7 @@ export function OrderNewPage() {
       </Button>
 
       {galat ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="text-sm font-medium text-status-danger">
           {galat}
         </p>
       ) : null}

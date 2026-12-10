@@ -68,12 +68,14 @@ function OrderCard({ order }: { order: OrderRecord }) {
     <Card className="flex flex-col gap-2">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col">
-          <p className="truncate text-sm font-semibold tabular-nums text-ink">
+          <p className="truncate font-label-md font-semibold tabular-nums text-on-surface">
             {order.nomor}
           </p>
-          <p className="truncate text-xs text-muted">{order.nama_pelanggan}</p>
+          <p className="truncate font-body-sm text-body-sm text-secondary">{order.nama_pelanggan}</p>
         </div>
-        <Badge variant={variantStatus(order.status)}>{ringkasan.label}</Badge>
+        <Badge variant={variantStatus(order.status)} className="font-label-sm text-label-sm">
+          {ringkasan.label}
+        </Badge>
       </div>
 
       <div className="flex flex-col gap-1">
@@ -84,15 +86,15 @@ function OrderCard({ order }: { order: OrderRecord }) {
               className={
                 "h-1.5 flex-1 rounded-full " +
                 (t.status === "selesai"
-                  ? "bg-primary"
+                  ? "bg-primary-container"
                   : t.status === "aktif"
-                    ? "bg-primary/40"
-                    : "bg-border")
+                    ? "bg-primary-container/50"
+                    : "bg-surface-container")
               }
             />
           ))}
         </div>
-        <p className="text-[11px] text-muted">
+        <p className="font-body-sm text-[11px] text-secondary">
           {order.status === "BATAL"
             ? "Dibatalkan"
             : aktif
@@ -101,59 +103,62 @@ function OrderCard({ order }: { order: OrderRecord }) {
         </p>
       </div>
 
-      <div className="flex items-center gap-2 rounded-control bg-background p-2">
+      <div className="flex items-center gap-2 rounded-xl bg-surface-container-low p-2">
         {order.items[0]?.foto_paths[0] ? (
           <img
             alt={order.items[0].nama_produk ?? "Foto produk"}
-            className="size-10 shrink-0 rounded-control border border-border object-cover"
+            className="size-10 shrink-0 rounded-lg object-cover"
             src={urlGambarPublik(order.items[0].foto_paths[0])}
           />
         ) : (
-          <span className="flex size-10 shrink-0 items-center justify-center rounded-control border border-border bg-surface text-muted">
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-surface-container text-secondary">
             <ImageIcon aria-hidden="true" className="size-4" />
           </span>
         )}
-        <p className="min-w-0 flex-1 truncate text-xs text-muted">
+        <p className="min-w-0 flex-1 truncate font-body-sm text-body-sm text-secondary">
           {order.items.length === 0
             ? "Belum ada item"
             : `${order.items[0]?.nama_produk ?? "Produk"} × ${order.items[0]?.qty ?? 0}${
                 order.items.length > 1 ? ` +${order.items.length - 1} item lain` : ""
               }`}
         </p>
-        <p className="shrink-0 text-sm font-semibold tabular-nums text-ink">
+        <p className="shrink-0 font-label-md font-semibold tabular-nums text-on-surface">
           {formatRupiah(order.total)}
         </p>
       </div>
 
-      <div className="flex items-center justify-between gap-2 rounded-control bg-background p-2 text-xs">
-        <span className="font-medium text-success">
+      <div className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-low p-2 font-body-sm text-body-sm">
+        <span className="font-medium text-status-success">
           {order.sudah_dibayar > 0n
             ? `DP masuk: ${formatRupiah(order.sudah_dibayar)}`
             : "Belum ada pembayaran"}
         </span>
-        <span className="text-muted">
+        <span className="text-secondary">
           Sisa:{" "}
-          <span className="font-semibold tabular-nums text-warning">
+          <span className="font-semibold tabular-nums text-status-warning">
             {formatRupiah(sisa)}
           </span>
         </span>
       </div>
 
       <div className="flex flex-wrap items-center gap-2">
-        <Badge variant={ringkasan.pembayaran === "Lunas" ? "success" : "neutral"}>
+        <Badge
+          variant={ringkasan.pembayaran === "Lunas" ? "success" : "neutral"}
+          className="font-label-sm text-label-sm"
+        >
           {ringkasan.pembayaran}
         </Badge>
-        <span className="text-[11px] text-muted">
+        <span className="font-body-sm text-[11px] text-secondary">
           {new Date(order.created_at).toLocaleDateString("id-ID")}
         </span>
         {ringkasan.aksi.kind !== "TIDAK_ADA" ? (
-          <span className="text-xs text-muted">Langkah: {ringkasan.aksi.label}</span>
+          <span className="font-body-sm text-body-sm text-secondary">Langkah: {ringkasan.aksi.label}</span>
         ) : null}
       </div>
 
       <div className="flex items-center gap-2">
         <Link
-          className="inline-flex min-h-10 flex-1 items-center justify-center rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+          className="inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant"
           to={`/orders/${order.id}`}
         >
           {ringkasan.aksi.kind === "TIDAK_ADA" ? "Lihat pesanan" : ringkasan.aksi.label}
@@ -180,7 +185,7 @@ function OrderCard({ order }: { order: OrderRecord }) {
 
               return (
                 <a
-                  className="inline-flex min-h-10 items-center gap-1.5 rounded-control bg-primary-soft px-3 text-xs font-semibold text-primary"
+                  className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-secondary-container px-3 font-label-md text-label-md text-on-secondary-container"
                   href={`https://wa.me/${nomor}?text=${encodeURIComponent(teks)}`}
                   rel="noopener noreferrer"
                   target="_blank"
@@ -203,12 +208,12 @@ export function OrdersPage() {
   const orders = useOrders(business?.id, { status: "SEMUA" });
 
   if (isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-sm text-body-sm text-secondary">Memuat usaha...</p>;
   }
 
   if (error) {
     return (
-      <p role="alert" className="p-6 text-sm font-medium text-danger">
+      <p role="alert" className="p-6 font-body-md font-medium text-status-danger">
         Gagal memuat data usaha. Coba muat ulang halaman.
       </p>
     );
@@ -229,7 +234,7 @@ export function OrdersPage() {
         kembali={{ to: "/", label: "← Beranda" }}
         aksi={
           <Link
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
             to="/orders/new"
           >
             <Plus aria-hidden="true" className="size-4" />
@@ -241,10 +246,10 @@ export function OrdersPage() {
       <label className="relative block">
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
         />
         <input
-          className="min-h-11 w-full rounded-control border border-border bg-surface pl-9 pr-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          className="min-h-11 w-full rounded-xl bg-surface pl-9 pr-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
           inputMode="search"
           placeholder="Cari nomor pesanan, nama, atau telepon"
           value={cari}
@@ -262,10 +267,10 @@ export function OrdersPage() {
           return (
             <button
               aria-selected={aktif}
-              className={`inline-flex min-h-10 items-center gap-2 rounded-control border px-3 text-xs font-semibold ${
+              className={`inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full font-label-md text-label-md shadow-sm ${
                 aktif
-                  ? "border-primary bg-primary text-white"
-                  : "border-border bg-surface text-ink hover:bg-background"
+                  ? "bg-primary-container px-4 text-on-primary"
+                  : "bg-surface px-3.5 text-on-surface-variant hover:bg-surface-container"
               }`}
               key={opsi}
               onClick={() => setLane(opsi)}
@@ -273,31 +278,37 @@ export function OrdersPage() {
               type="button"
             >
               {labelFilter(opsi)}
-              <span className="tabular-nums">{jumlah}</span>
+              <span
+                className={`px-1.5 py-0.2 rounded-full font-label-sm text-[10px] font-bold ${
+                  aktif ? "bg-white/20" : "bg-surface-container text-primary"
+                }`}
+              >
+                {jumlah}
+              </span>
             </button>
           );
         })}
       </div>
 
       {orders.isPending ? (
-        <p className="text-sm text-muted">Memuat pesanan...</p>
+        <p className="font-body-sm text-body-sm text-secondary">Memuat pesanan...</p>
       ) : null}
 
       {orders.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-status-danger">
           Gagal memuat pesanan. Coba muat ulang halaman.
         </p>
       ) : null}
 
       {!orders.isPending && !orders.error ? (
-        <p className="text-xs text-muted">
+        <p className="font-body-sm text-body-sm text-secondary">
           {daftar.length} pesanan
           {cari.trim() ? ` cocok dengan “${cari.trim()}”` : ""}
         </p>
       ) : null}
 
       {!orders.isPending && !orders.error && daftar.length === 0 ? (
-        <Card className="p-5 text-sm text-muted">
+        <Card className="p-5 font-body-sm text-body-sm text-secondary">
           {cari.trim()
             ? `Tidak ada pesanan yang cocok dengan “${cari.trim()}”.`
             : `Belum ada pesanan di kelompok ${labelFilter(lane).toLowerCase()}.`}
