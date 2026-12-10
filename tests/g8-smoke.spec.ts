@@ -1720,6 +1720,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   );
 
   // CEK35 - tab Rekap Harian: hari ini WIB + per metode + kirim WA + guard Seimbang ABSEN.
+  // 0029: reload dulu — query rekap berjalan saat mount; test sebelumnya
+  // menulis entri kas (jurnal uji permanen #99) → tanpa reload angka stale.
+  await page.goto(`${baseURL}/reports/daily`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   const rentangHari = rentangWib("HARI_INI");
   const kasRest0029 = (await rest(
     "GET",
