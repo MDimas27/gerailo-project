@@ -16,11 +16,22 @@ import {
 
 const SEKARANG = new Date("2026-12-10T09:00:00Z"); // WIB 16:00, 10 Des 2026
 
-const kas = (tanggal: string, debit: bigint | string, kredit: bigint | string): BarisKasWib => ({
+const kas = (
+  tanggal: string,
+  debit: bigint | number,
+  kredit: bigint | number,
+): BarisKasWib => ({
   tanggal,
   debit,
   kredit,
 });
+
+/** Ambil bucket terakhir dengan guard ketat (noUncheckedIndexedAccess). */
+function terakhir(hari: { tanggalIso: string; masuk: bigint; keluar: bigint; selisih: bigint; order: number }[]) {
+  const h = hari[hari.length - 1];
+  if (!h) throw new Error("bucket hari terakhir hilang");
+  return h;
+}
 
 describe("groupingRekapWib (0029 — 7 hari kalender WIB)", () => {
   it("7 bucket termasuk hari ini; angka kas neto per baris (pola G8c)", () => {
@@ -34,7 +45,7 @@ describe("groupingRekapWib (0029 — 7 hari kalender WIB)", () => {
       [],
     );
     expect(hari.length).toBe(7);
-    const hariIni = hari[hari.length - 1];
+    const hariIni = terakhir(hari);
     expect(hariIni.tanggalIso).toBe("2026-12-10");
     expect(hariIni.masuk).toBe(2000000n);
     expect(hariIni.keluar).toBe(655000n);
@@ -71,7 +82,7 @@ describe("groupingRekapWib (0029 — 7 hari kalender WIB)", () => {
       ],
       [],
     );
-    const hariIni = hari[hari.length - 1];
+    const hariIni = terakhir(hari);
     expect(hariIni.masuk).toBe(7000n);
     expect(hariIni.keluar).toBe(5000n);
     expect(hariIni.selisih).toBe(2000n);
@@ -87,8 +98,8 @@ describe("groupingRekapWib (0029 — 7 hari kalender WIB)", () => {
         { tanggal: "2026-12-08T01:00:00Z" },
       ],
     );
-    expect(hari[hari.length - 1].order).toBe(2);
-    expect(hari[hari.length - 3].order).toBe(1);
+    expect(hari[hari.length - 1]?.order).toBe(2);
+    expect(hari[hari.length - 3]?.order).toBe(1);
   });
 });
 

@@ -42,7 +42,7 @@ describe("urutkanProdukTeruntung (sort laba desc — desain Paling Menguntungkan
     ];
     const hasil = urutkanProdukTeruntung(rows);
     expect(hasil.map((r) => r.nama)).toEqual(["A", "B", "C"]);
-    expect(rows[0].nama).toBe("C"); // asal tidak berubah
+    expect(rows[0]?.nama).toBe("C"); // asal tidak berubah
   });
 
   it("laba negatif tetap tampil (jujur), dipindah ke bawah", () => {
