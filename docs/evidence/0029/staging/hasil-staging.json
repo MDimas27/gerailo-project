@@ -1,0 +1,40 @@
+{
+  "stamp": "113000",
+  "shotDir": "docs/evidence/0029/staging/",
+  "bundle": "index-jAjXS8V_.js (staging @ c29b939-UI; CI 48461471640 deploy jAjXS8V_)",
+  "env": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "T4 UI rebuild (309bf87 + fix T4b-T4m)",
+      "lulus": true,
+      "detail": "bar tab grid-cols-4 desain eksak (surface-container-low + chip aktif bg-surface text-primary font-semibold shadow-sm) + 4 komponen tab di folder routes (ruling Q5-ii) + panels MOUNTED hidden + CTA di bawah kartu (founder c) + bottom-sheet riwayat (founder b) + Laba Rugi (produk teruntung v_laba_produk_bulan + CSV pnl) + Piutang (4 filter count live + catatan pemula eksak) + Rekap (tutup kas WIB + per metode tanpa nama bank + kirim WA + riwayat 7 hari TANPA badge Seimbang ruling Q5-i) + spec N2 bukaTab0029 dinyatakan"
+    },
+    {
+      "nama": "smoke g8 staging CEK0-CEK37",
+      "lulus": true,
+      "detail": "42/42 PASS 0 FAIL (bundle index-jAjXS8V_ fresh; CEK30 computed bar rgb(237,244,255)/aktif rgb(255,255,255)+rgb(0,92,85)/600/nonaktif rgb(102,112,133); CEK31 default arus-kas + 4 tab switch; CEK32 Laba Bersih = v_pnl_bulan REST eksak + produk = v_laba_produk_bulan REST (Sambal Uji/77); CEK33 4 filter + ump/piutang = REST eksak; CEK34 bottom-sheet (kejadian/tanggal/akun/nominal + Lihat bukti); CEK35 Rekap masuk=5.760.000/keluar=725.000 = REST eksak + metode + wa.me + Seimbang=0; CEK36 CSV pnl; CEK37 kartu<cta)"
+    },
+    {
+      "nama": "temuan smoke diperbaiki (jejak T4b-T4m)",
+      "lulus": true,
+      "detail": "T4b attr/CEK30-sisi/CEK33 data-angka; T4c embed orders di view = error object (PGRST); T4d-T4e reload+expect.poll (stale #111-4); T4f GUARD KODE — filter embed PostgREST accounts.kode=in.(...) TIDAK menyaring parent (baris 4-4010/6-6010 kembali embed-null) -> groupingRekapWib tanpa guard menghitung semua akun (masuk==keluar) -> guard klien RED dulu (90000n vs 65000n); T4h shape accounts.kode; T4j PAGINASI PGRST limit 1000 (data uji 1.282 baris > limit -> bucket parsial) -> range() di kasRows+orderRows; T4k-T4m scope business_id SEMUA REST pembanding (user >1 usaha; usePrimaryBusiness = created_at ASC) + CEK8 limit 200->1000 (211 baris)"
+    },
+    {
+      "nama": "regresi lengkap --workers=1",
+      "lulus": true,
+      "detail": "5/5 suite PASS 57,9 dtk (beranda + m8-t10 + katalog + m8-p1 + m8) — tab baru tidak merusak alur lama; LaporanShell & komponen shared TIDAK disentuh"
+    },
+    {
+      "nama": "BEFORE/AFTER",
+      "lulus": true,
+      "detail": "before-keuangan-hp.png (era 0028/G8f — satu halaman panjang) vs after/keuangan-hp.png + keuangan-desktop.png (4 tab ala desain); BEFORE/AFTER mekanis = bukti visual founder"
+    },
+    {
+      "nama": "kanonik CI staging",
+      "lulus": true,
+      "detail": "CI 48461471640 @ da82c68 4/4 (quality 491 vitest + db-tests Files=29 Tests=879 + migrate + deploy); log tersimpan docs/evidence/0029/ci-t1-staging.log (T1) + log run lanjutan di review"
+    }
+  ],
+  "kanonik": { "pgtap": "Files=29, Tests=879", "vitest": "491" },
+  "tanpa_pii": true
+}
