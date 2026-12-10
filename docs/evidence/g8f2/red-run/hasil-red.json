@@ -1,0 +1,161 @@
+{
+  "mode": "RED-vs-pra-sweep",
+  "bundleHarap": "index-jAjXS8V_.js",
+  "hasil": [
+    {
+      "nama": "GS0 bundle pra-sweep",
+      "lulus": true,
+      "detail": "aktual=/assets/index-jAjXS8V_.js harap=/assets/index-jAjXS8V_.js"
+    },
+    {
+      "nama": "GS1 CTA bg surface putih",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS1 CTA teks primary-container",
+      "lulus": false,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS1 CTA label-lg 15px",
+      "lulus": false,
+      "detail": "fontSize aktual=16px harap=15px"
+    },
+    {
+      "nama": "GS1 CTA label-lg 600",
+      "lulus": false,
+      "detail": "fontWeight aktual=400 harap=600"
+    },
+    {
+      "nama": "GS2 hero kartu bg-surface",
+      "lulus": false,
+      "detail": "backgroundColor aktual=oklab(0.965072 -0.00299442 -0.0162439 / 0.7) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS2 hero label text-secondary",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS2 hero label label-md 13px",
+      "lulus": false,
+      "detail": "fontSize aktual=12px harap=13px"
+    },
+    {
+      "nama": "GS3 heading on-surface",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS3 heading label-lg 15px",
+      "lulus": false,
+      "detail": "fontSize aktual=16px harap=15px"
+    },
+    {
+      "nama": "GS3 heading label-lg 600",
+      "lulus": true,
+      "detail": "fontWeight aktual=600 harap=600"
+    },
+    {
+      "nama": "GS4 badge angka",
+      "lulus": false,
+      "detail": "(elemen tidak ada — bucket kosong; guard state-kosong #117-7)"
+    },
+    {
+      "nama": "GS5 tab nonaktif bg-surface",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS5 tab nonaktif on-surface-variant",
+      "lulus": false,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS5 tab nonaktif label-md 13px",
+      "lulus": false,
+      "detail": "fontSize aktual=12px harap=13px"
+    },
+    {
+      "nama": "GS5 tab nonaktif rounded-full",
+      "lulus": false,
+      "detail": "borderRadius aktual=12px harap=9999px"
+    },
+    {
+      "nama": "GS6 badge elemen",
+      "lulus": true,
+      "detail": "<span class=\"inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold bg-primary-soft text-success\">Lunas</span>"
+    },
+    {
+      "nama": "GS6 badge teks status-success",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS6 badge latar transparan (teks saja)",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(204, 251, 241) harap=rgba(0, 0, 0, 0)"
+    },
+    {
+      "nama": "GS6 badge label-sm 11px",
+      "lulus": false,
+      "detail": "fontSize aktual=12px harap=11px"
+    },
+    {
+      "nama": "GS7 chip count bg-surface-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgba(0, 0, 0, 0) harap=rgb(228, 239, 253)"
+    },
+    {
+      "nama": "GS7 chip count text-primary",
+      "lulus": false,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS8 chip bg-surface",
+      "lulus": false,
+      "detail": "backgroundColor aktual=oklch(0.979 0.021 166.113) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS8 chip text-status-warning",
+      "lulus": false,
+      "detail": "color aktual=oklch(0.508 0.118 165.612) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS8 chip label-md 13px",
+      "lulus": false,
+      "detail": "fontSize aktual=11px harap=13px"
+    },
+    {
+      "nama": "GS9 chip bg-primary-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgba(0, 0, 0, 0) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS9 chip teks on-primary",
+      "lulus": false,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS9 chip label-sm 11px",
+      "lulus": true,
+      "detail": "fontSize aktual=11px harap=11px"
+    },
+    {
+      "nama": "GS10 textarea bg-background",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(255, 255, 255) harap=rgb(247, 248, 250)"
+    },
+    {
+      "nama": "GS10 textarea on-surface",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS10 textarea body-sm 12px",
+      "lulus": false,
+      "detail": "fontSize aktual=16px harap=12px"
+    }
+  ]
+}

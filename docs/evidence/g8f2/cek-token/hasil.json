@@ -1,0 +1,136 @@
+{
+  "stamp": "2026-12-10T05:55:36.875Z",
+  "kelompok": {
+    "A_seller": 444,
+    "B_publik_auth_admin": 194,
+    "C_keuangan_lama": 18,
+    "total": 656
+  },
+  "perFile": {
+    "admin-billing": {
+      "kelompok": "B",
+      "tokenLama": 17
+    },
+    "admin-parser": {
+      "kelompok": "B",
+      "tokenLama": 24
+    },
+    "auth": {
+      "kelompok": "B",
+      "tokenLama": 11
+    },
+    "auth-callback": {
+      "kelompok": "B",
+      "tokenLama": 4
+    },
+    "customers": {
+      "kelompok": "A",
+      "tokenLama": 15
+    },
+    "customers-detail": {
+      "kelompok": "A",
+      "tokenLama": 21
+    },
+    "home": {
+      "kelompok": "A",
+      "tokenLama": 44
+    },
+    "katalog-toko": {
+      "kelompok": "B",
+      "tokenLama": 16
+    },
+    "legal": {
+      "kelompok": "B",
+      "tokenLama": 6
+    },
+    "mulai": {
+      "kelompok": "B",
+      "tokenLama": 7
+    },
+    "onboarding": {
+      "kelompok": "B",
+      "tokenLama": 44
+    },
+    "orders": {
+      "kelompok": "A",
+      "tokenLama": 26
+    },
+    "orders-detail": {
+      "kelompok": "A",
+      "tokenLama": 90
+    },
+    "orders-new": {
+      "kelompok": "A",
+      "tokenLama": 28
+    },
+    "paste": {
+      "kelompok": "A",
+      "tokenLama": 22
+    },
+    "paste-confirm": {
+      "kelompok": "A",
+      "tokenLama": 34
+    },
+    "product-form": {
+      "kelompok": "A",
+      "tokenLama": 20
+    },
+    "products": {
+      "kelompok": "A",
+      "tokenLama": 22
+    },
+    "reports-cashflow": {
+      "kelompok": "C",
+      "tokenLama": 6
+    },
+    "reports-daily": {
+      "kelompok": "C",
+      "tokenLama": 1
+    },
+    "reports-pnl": {
+      "kelompok": "C",
+      "tokenLama": 4
+    },
+    "reports-receivables": {
+      "kelompok": "C",
+      "tokenLama": 6
+    },
+    "settings": {
+      "kelompok": "A",
+      "tokenLama": 72
+    },
+    "share": {
+      "kelompok": "B",
+      "tokenLama": 3
+    },
+    "stock": {
+      "kelompok": "A",
+      "tokenLama": 33
+    },
+    "stock-adjust": {
+      "kelompok": "A",
+      "tokenLama": 17
+    },
+    "tab-arus-kas": {
+      "kelompok": "C",
+      "tokenLama": 1
+    },
+    "tab-laba-rugi": {
+      "kelompok": "C",
+      "tokenLama": 0
+    },
+    "tab-piutang-ump": {
+      "kelompok": "C",
+      "tokenLama": 0
+    },
+    "tab-rekap-harian": {
+      "kelompok": "C",
+      "tokenLama": 0
+    },
+    "transaction": {
+      "kelompok": "B",
+      "tokenLama": 62
+    }
+  },
+  "lulus": false
+}

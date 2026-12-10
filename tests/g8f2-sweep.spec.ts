@@ -1,0 +1,226 @@
+// G8f-2 T1 — RED computed-style Tahap A (sweep Design System ke halaman seller).
+// GS0 bundle pra-sweep (anti RED-overtake #115-1) + GS1–GS10 computed-style
+// dengan nilai desain eksak (kutip FILE — sampel-desain.json) + fungsi ringan
+// per halaman (presence). RED = catat lulus=false dengan nilai lama eksak.
+// Halaman: Beranda (GS1–GS4) · Pesanan (GS5–GS7) · Produk (GS8) ·
+// Pengaturan (GS9) · Smart Paste (GS10).
+import { chromium, expect, test, type Browser, type Locator, type Page } from "@playwright/test";
+import { mkdirSync, writeFileSync } from "node:fs";
+
+const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
+const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
+const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8f2/red-run";
+
+test.setTimeout(600_000);
+
+let browser: Browser;
+let page: Page;
+const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
+
+function catat(nama: string, lulus: boolean, detail: string) {
+  hasil.push({ nama, lulus, detail });
+}
+
+/** Computed style (kebab-case — #117-4a). */
+async function gaya(sel: Locator, prop: string): Promise<string> {
+  const kebab = prop.replace(/[A-Z]/g, (m) => `-${m.toLowerCase()}`);
+  return sel.evaluate((el, p) => getComputedStyle(el as Element).getPropertyValue(p).trim(), kebab);
+}
+
+/** assert nilai eksak; catat lulus=false + nilai aktual bila beda (RED). */
+async function cekGaya(
+  nama: string,
+  sel: Locator,
+  prop: string,
+  harap: string,
+): Promise<void> {
+  const nilai = await gaya(sel, prop);
+  catat(nama, nilai === harap, `${prop} aktual=${nilai || "(kosong)"} harap=${harap}`);
+}
+
+async function gotoCachebuster(jalur: string): Promise<void> {
+  await page.goto(`${baseURL}${jalur}?b=${Date.now()}`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+}
+
+test.beforeAll(async () => {
+  browser = await chromium.launch();
+  const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  page = await context.newPage();
+  if (process.env.SMOKE_SESSION_JSON) {
+    const sesi = process.env.SMOKE_SESSION_JSON;
+    const ref = supabaseUrl ? new URL(supabaseUrl).hostname.split(".")[0] : "gerailo";
+    await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    await page.evaluate(
+      ({ key, value }) => {
+        localStorage.setItem(key, value);
+      },
+      { key: `sb-${ref}-auth-token`, value: sesi },
+    );
+  }
+  mkdirSync(EVIDENCE, { recursive: true });
+});
+
+test.afterAll(async () => {
+  writeFileSync(
+    `${EVIDENCE}/hasil-red.json`,
+    JSON.stringify({ mode: "RED-vs-pra-sweep", bundleHarap, hasil }, null, 2),
+    "utf8",
+  );
+  await browser?.close();
+});
+
+test("G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep", async () => {
+  // GS0 — bundle HARUS pra-sweep (RED-overtake guard, #115-1).
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) {
+        await r.unregister();
+      }
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page
+    .locator("script[src*='index-']")
+    .first()
+    .getAttribute("src");
+  const bundleOk = bundleAktual === `/assets/${bundleHarap}`;
+  catat("GS0 bundle pra-sweep", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarap}`);
+  if (!bundleOk) {
+    throw new Error(`RED-overtake: bundle bukan pra-sweep (${bundleAktual} != ${bundleHarap})`);
+  }
+
+  // ===== Beranda =====
+  const beranda = () => page.locator("main");
+  await expect(beranda().locator("a[href='/paste']")).toBeVisible({ timeout: 30_000 });
+
+  // GS1 — CTA Smart Paste ala desain: bg-surface + text-primary-container + label-lg 15px/600
+  // (beranda_operasional/code.html:104 — bg-surface text-primary-container font-label-lg).
+  const ctaPaste = page.locator("main a[href='/paste']").first();
+  await cekGaya("GS1 CTA bg surface putih", ctaPaste, "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS1 CTA teks primary-container", ctaPaste, "color", "rgb(15, 118, 110)");
+  await cekGaya("GS1 CTA label-lg 15px", ctaPaste, "fontSize", "15px");
+  await cekGaya("GS1 CTA label-lg 600", ctaPaste, "fontWeight", "600");
+
+  // GS2 — hero "Penjualan Hari Ini": kartu bg-surface putih + label text-secondary 13px
+  // (code.html:24,32 — bg-surface rounded-2xl; font-label-md text-text-secondary).
+  const labelHero = page.getByText("Penjualan Hari Ini", { exact: true });
+  await expect(labelHero).toBeVisible({ timeout: 15_000 });
+  const kartuHero = labelHero.locator("xpath=ancestor::div[contains(@class,'rounded-card')][1]");
+  await cekGaya("GS2 hero kartu bg-surface", kartuHero, "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS2 hero label text-secondary", labelHero, "color", "rgb(102, 112, 133)");
+  await cekGaya("GS2 hero label label-md 13px", labelHero, "fontSize", "13px");
+
+  // GS3 — heading "Perlu Ditangani Segera": text-on-surface + label-lg 15px/600
+  // (code.html:136 — font-label-lg text-label-lg text-on-surface).
+  const headingTugas = page.getByText("Perlu Ditangani Segera", { exact: true });
+  await cekGaya("GS3 heading on-surface", headingTugas, "color", "rgb(18, 28, 38)");
+  await cekGaya("GS3 heading label-lg 15px", headingTugas, "fontSize", "15px");
+  await cekGaya("GS3 heading label-lg 600", headingTugas, "fontWeight", "600");
+
+  // GS4 — badge angka merah: bg-status-danger + text-on-primary + label-sm 11px/600
+  // (code.html:136 — rounded-full bg-status-danger text-on-primary font-label-sm text-[10px]).
+  const badgeAngka = page
+    .locator("div:has(> h2:text('Perlu Ditangani Segera')) > span")
+    .first();
+  if ((await badgeAngka.count()) > 0) {
+    await cekGaya("GS4 badge bg-status-danger", badgeAngka, "backgroundColor", "rgb(220, 38, 38)");
+    await cekGaya("GS4 badge teks on-primary", badgeAngka, "color", "rgb(255, 255, 255)");
+    await cekGaya("GS4 badge label-sm 11px", badgeAngka, "fontSize", "11px");
+    await cekGaya("GS4 badge 600", badgeAngka, "fontWeight", "600");
+  } else {
+    catat("GS4 badge angka", false, "(elemen tidak ada — bucket kosong; guard state-kosong #117-7)");
+  }
+
+  // ===== Pesanan =====
+  await gotoCachebuster("/orders");
+  const tabPertama = page.getByRole("tab").first();
+  await expect(tabPertama).toBeVisible({ timeout: 30_000 });
+
+  // GS5 — tab lane nonaktif: bg-surface + text-on-surface-variant + label-md 13px/500 + rounded-full
+  // (kelola_pesanan/code.html:43 — shrink-0 h-9 rounded-full bg-surface text-on-surface-variant font-label-md).
+  const tabNonaktif = page.getByRole("tab").nth(1);
+  await cekGaya("GS5 tab nonaktif bg-surface", tabNonaktif, "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS5 tab nonaktif on-surface-variant", tabNonaktif, "color", "rgb(62, 73, 71)");
+  await cekGaya("GS5 tab nonaktif label-md 13px", tabNonaktif, "fontSize", "13px");
+  await cekGaya("GS5 tab nonaktif rounded-full", tabNonaktif, "borderRadius", "9999px");
+
+  // GS6 — badge "Lunas" ala desain: teks text-status-success (transparent bg) label-sm 11px/600
+  // (kelola_pesanan/code.html:297 — inline-flex text-status-success font-label-sm).
+  // App saat ini: Badge success = bg-primary-soft text-success (#117-7 fallback
+  // locator: filter teks eksak — data tergantung status order uji).
+  let badgeLunas = page.locator("main span").filter({ hasText: /^Lunas$/i }).first();
+  const badgeFallback = page.locator("main span").filter({ hasText: /^(DP|Belum)/i }).first();
+  // data order async — tunggu badge muncul (guard: bila bucket kosong, catat jujur)
+  await expect
+    .poll(async () => Math.min(await badgeLunas.count(), 1), { timeout: 20_000, intervals: [1_000] })
+    .toBeGreaterThan(0)
+    .catch(() => undefined);
+  if ((await badgeLunas.count()) === 0) {
+    badgeLunas = badgeFallback;
+  }
+  if ((await badgeLunas.count()) > 0) {
+    const htmlGs6 = await badgeLunas.evaluate((e) => e.outerHTML.slice(0, 160));
+    catat("GS6 badge elemen", true, htmlGs6);
+    await cekGaya("GS6 badge teks status-success", badgeLunas, "color", "rgb(21, 128, 61)");
+    await cekGaya("GS6 badge latar transparan (teks saja)", badgeLunas, "backgroundColor", "rgba(0, 0, 0, 0)");
+    await cekGaya("GS6 badge label-sm 11px", badgeLunas, "fontSize", "11px");
+  } else {
+    catat("GS6 badge status", false, "(badge tidak ditemukan)");
+  }
+
+  // GS7 — chip count di tab: bg-surface-container + text-primary label-sm
+  // (kelola_pesanan/code.html:45 — rounded-full bg-surface-container text-primary font-label-sm).
+  const chipCount = tabNonaktif.locator("span").first();
+  if ((await chipCount.count()) > 0) {
+    await cekGaya("GS7 chip count bg-surface-container", chipCount, "backgroundColor", "rgb(228, 239, 253)");
+    await cekGaya("GS7 chip count text-primary", chipCount, "color", "rgb(0, 92, 85)");
+  } else {
+    catat("GS7 chip count", false, "(span count tidak ada)");
+  }
+
+  // ===== Produk =====
+  await gotoCachebuster("/products");
+  const chipStok = page.locator("p", { hasText: /^Stok:/ }).first();
+  await expect(chipStok).toBeVisible({ timeout: 30_000 });
+
+  // GS8 — chip stok menipis ala desain: bg-surface + text-status-warning + label-md 13px
+  // (produk_stok/code.html:92 — rounded-full bg-surface text-status-warning font-label-md).
+  await cekGaya("GS8 chip bg-surface", chipStok, "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS8 chip text-status-warning", chipStok, "color", "rgb(217, 119, 6)");
+  await cekGaya("GS8 chip label-md 13px", chipStok, "fontSize", "13px");
+
+  // ===== Pengaturan =====
+  await gotoCachebuster("/settings");
+  const kartuLangganan = page.getByText("Langganan", { exact: true }).first();
+  await expect(kartuLangganan).toBeVisible({ timeout: 30_000 });
+
+  // GS9 — chip status paket: bg-primary-container + text-on-primary + label-sm 11px/600
+  // (pengaturan_usaha/code.html:99 — rounded-full bg-primary-container text-on-primary font-label-sm).
+  const chipPaket = kartuLangganan.locator("xpath=following-sibling::span[1]");
+  if ((await chipPaket.count()) > 0) {
+    await cekGaya("GS9 chip bg-primary-container", chipPaket, "backgroundColor", "rgb(15, 118, 110)");
+    await cekGaya("GS9 chip teks on-primary", chipPaket, "color", "rgb(255, 255, 255)");
+    await cekGaya("GS9 chip label-sm 11px", chipPaket, "fontSize", "11px");
+  } else {
+    catat("GS9 chip paket", false, "(chip tidak ditemukan)");
+  }
+
+  // ===== Smart Paste =====
+  await gotoCachebuster("/paste");
+  const textareaPaste = page.getByPlaceholder("Tempel chat pembeli di sini...");
+  await expect(textareaPaste).toBeVisible({ timeout: 30_000 });
+
+  // GS10 — textarea ala desain: bg-background + text-on-surface + body-sm 12px
+  // (smart_paste_whatsapp/code.html:44 — rounded-lg bg-background; font-body-sm text-body-sm text-on-surface).
+  await cekGaya("GS10 textarea bg-background", textareaPaste, "backgroundColor", "rgb(247, 248, 250)");
+  await cekGaya("GS10 textarea on-surface", textareaPaste, "color", "rgb(18, 28, 38)");
+  await cekGaya("GS10 textarea body-sm 12px", textareaPaste, "fontSize", "12px");
+});
