@@ -1663,11 +1663,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   // CEK33 - tab Piutang & UMP: filter 4 chip + angka = v_piutang_ump REST.
   const piutangRest = (await rest(
     "GET",
-    "v_piutang_ump?select=piutang,uang_muka,nomor,due_date:orders(due_date)",
+    "v_piutang_ump?select=piutang,uang_muka,nomor",
     jwt,
-  ).catch(async () => {
-    return await rest("GET", "v_piutang_ump?select=piutang,uang_muka,nomor", jwt);
-  })) as { data: { piutang: string; uang_muka: string; nomor: string }[] };
+  )) as { data: { piutang: string; uang_muka: string; nomor: string }[] };
   const piutangRows = Array.isArray(piutangRest.data) ? piutangRest.data : [];
   const umpHarapan = piutangRows.reduce((a, r) => a + Number(r.uang_muka ?? "0"), 0);
   const sisaHarapan = piutangRows.reduce((a, r) => a + Number(r.piutang ?? "0"), 0);
