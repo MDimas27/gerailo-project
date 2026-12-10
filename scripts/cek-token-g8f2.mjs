@@ -21,6 +21,12 @@ const POLA = {
   "status-lama": /\b(?:text|bg|border|ring|divide)-(?:success|warning|danger|info)\b/g,
 };
 
+// Pengecualian terdokumentasi (deviasi plan — desain eksak, bukan sisa lama):
+// textarea Smart Paste memakai `bg-background p-space-sm focus-within:bg-surface`
+// persis smart_paste_whatsapp/code.html:44 (nilai --color-background #F7F8FA =
+// token Stitch terdefinisi).
+const PENGECUALIAN = /bg-background p-space-sm/;
+
 const TAHAP_A = new Set([
   "home", "orders", "orders-detail", "orders-new", "products", "product-form",
   "stock", "stock-adjust", "settings", "paste", "paste-confirm",
@@ -43,7 +49,10 @@ let totalC = 0;
 for (const f of files) {
   const isi = readFileSync("apps/web/src/routes/" + f + ".tsx", "utf8");
   let n = 0;
-  for (const re of Object.values(POLA)) n += (isi.match(re) || []).length;
+  for (const barisIsi of isi.split("\n")) {
+    if (PENGECUALIAN.test(barisIsi)) continue;
+    for (const re of Object.values(POLA)) n += (barisIsi.match(re) || []).length;
+  }
   const kelompok = TAHAP_A.has(f) ? "A" : TAHAP_B.has(f) ? "B" : "C";
   if (kelompok === "A") totalA += n;
   if (kelompok === "B") totalB += n;

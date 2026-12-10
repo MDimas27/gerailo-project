@@ -289,19 +289,19 @@ export function PasteConfirmPage() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
         <Card className="flex flex-col gap-3">
-          <h1 className="text-2xl font-semibold text-ink">Pesanan tersimpan</h1>
-          <p className="text-sm text-muted">
-            Draft pesanan <span className="font-semibold text-ink">{orderId}</span>{" "}
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Pesanan tersimpan</h1>
+          <p className="font-body-md text-body-md text-secondary">
+            Draft pesanan <span className="font-semibold text-on-surface">{orderId}</span>{" "}
             berhasil dibuat. Periksa lalu konfirmasi di halaman pesanan.
           </p>
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white"
+            className="inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
             to={`/orders/${orderId}`}
           >
             Buka detail pesanan
           </Link>
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-control border border-border px-4 text-sm font-semibold text-ink hover:bg-background"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-container px-4 font-label-lg font-semibold text-label-lg text-on-surface-variant"
             to="/orders"
           >
             Ke daftar pesanan
@@ -317,25 +317,25 @@ export function PasteConfirmPage() {
         <Link className="text-xs font-semibold text-primary" to="/paste">
           ← Kembali ke hasil
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">Periksa &amp; simpan pesanan</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Periksa &amp; simpan pesanan</h1>
+        <p className="font-body-md text-body-md text-secondary">
           Koreksi data yang belum tepat. Harga tetap diambil dari katalog.
         </p>
       </div>
 
-      <Card className="flex flex-col gap-1 border-primary/30 bg-primary-soft/40">
-        <p className="text-sm font-semibold text-ink">
+      <Card className="flex flex-col gap-1 border-primary/30 bg-secondary-container/40">
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">
           {verifikasi.cocok} informasi cocok otomatis, {verifikasi.perlu} butir
           perlu diperiksa.
         </p>
-        <p className="text-xs text-muted">
+        <p className="font-body-sm text-body-sm text-secondary">
           Item terpetakan {verifikasi.itemCocok}/{verifikasi.itemTotal} — total
           dihitung server saat disimpan.
         </p>
       </Card>
 
       <Card className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold text-ink">Data pembeli</h2>
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Data pembeli</h2>
         <div className="flex flex-col gap-1">
           <div className="flex items-center justify-between gap-2">
             <Label htmlFor="nama-pembeli">Nama pembeli</Label>
@@ -371,11 +371,11 @@ export function PasteConfirmPage() {
           />
         </div>
         <fieldset className="flex flex-col gap-2">
-          <legend className="text-sm font-medium text-ink">Metode bayar</legend>
+          <legend className="font-body-md font-medium text-body-md text-on-surface">Metode bayar</legend>
           <div className="grid grid-cols-2 gap-2">
             {METODE_BAYAR_OPSI.map((opsi) => (
               <label
-                className="flex min-h-11 items-center gap-2 rounded-control border border-border px-3 text-sm text-ink"
+                className="flex min-h-11 items-center gap-2 rounded-xl bg-surface-container-low px-3 font-body-md text-body-md text-on-surface"
                 key={opsi.value}
               >
                 <input
@@ -388,13 +388,13 @@ export function PasteConfirmPage() {
               </label>
             ))}
           </div>
-          <p className="text-xs text-muted">Bisa pilih lebih dari satu.</p>
+          <p className="font-body-sm text-body-sm text-secondary">Bisa pilih lebih dari satu.</p>
         </fieldset>
       </Card>
 
       <Card className="flex flex-col gap-3">
         <div className="flex items-center justify-between gap-2">
-          <h2 className="text-base font-semibold text-ink">Item pesanan</h2>
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Item pesanan</h2>
           <Button
             size="sm"
             type="button"
@@ -409,29 +409,29 @@ export function PasteConfirmPage() {
         </div>
 
         {form.items.length === 0 ? (
-          <p className="text-sm text-muted">Belum ada item. Tambah produk dulu.</p>
+          <p className="font-body-md text-body-md text-secondary">Belum ada item. Tambah produk dulu.</p>
         ) : (
           form.items.map((item, indeks) => (
             <div
-              className="flex flex-col gap-2 rounded-control border border-border p-3"
+              className="flex flex-col gap-2 rounded-xl bg-surface p-3 shadow-sm"
               key={`${item.product_id || "baru"}-${indeks}`}
             >
               <div className="flex items-start gap-3">
                 {produkFoto(item.product_id) ? (
                   <img
                     alt={produkNama(item.product_id) || "Foto produk"}
-                    className="size-14 shrink-0 rounded-control border border-border object-cover"
+                    className="size-14 shrink-0 rounded-lg object-cover"
                     src={produkFoto(item.product_id) ?? ""}
                   />
                 ) : (
-                  <span className="flex size-14 shrink-0 items-center justify-center rounded-control border border-border bg-background text-muted">
+                  <span className="flex size-14 shrink-0 items-center justify-center rounded-xl bg-surface-container text-secondary">
                     <ImageIcon aria-hidden="true" className="size-5" />
                   </span>
                 )}
-                <label className="flex min-w-0 flex-1 flex-col gap-1 text-xs text-muted">
+                <label className="flex min-w-0 flex-1 flex-col gap-1 font-body-sm text-body-sm text-secondary">
                   Produk
                   <select
-                    className="min-h-11 rounded-control border border-border bg-surface px-3 text-sm text-ink"
+                    className="min-h-11 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
                     value={item.product_id}
                     onChange={(event) => ubahItem(indeks, { product_id: event.target.value })}
                   >
@@ -442,7 +442,7 @@ export function PasteConfirmPage() {
                       </option>
                     ))}
                   </select>
-                  <span className="text-xs text-muted">
+                  <span className="font-body-sm text-body-sm text-secondary">
                     Harga {formatRupiah(hargaProduk(item.product_id))} / item
                   </span>
                 </label>
@@ -476,7 +476,7 @@ export function PasteConfirmPage() {
                   </Button>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-sm font-semibold tabular-nums text-ink">
+                  <span className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                     {formatRupiah(
                       moneyMultiply(hargaProduk(item.product_id), qtyAman(item.qty)),
                     )}
@@ -503,12 +503,12 @@ export function PasteConfirmPage() {
       </Card>
 
       <Card className="flex flex-col gap-3">
-        <h2 className="text-base font-semibold text-ink">Ringkasan</h2>
-        <div className="flex flex-col gap-1 rounded-control bg-warning/10 p-3">
-          <p className="text-sm font-semibold text-warning">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Ringkasan</h2>
+        <div className="flex flex-col gap-1 rounded-xl bg-status-warning/10 p-3">
+          <p className="font-body-md font-semibold text-body-md text-status-warning">
             Butuh konfirmasi ongkos kirim
           </p>
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             Ongkir dari chat sering belum final — pastikan nominalnya.
           </p>
           <Input
@@ -537,30 +537,30 @@ export function PasteConfirmPage() {
             onChange={(event) => ubah("catatan", event.target.value)}
           />
         </div>
-        <div className="flex justify-between text-sm text-muted">
+        <div className="flex justify-between font-body-md text-body-md text-secondary">
           <span>Subtotal produk</span>
           <span className="tabular-nums">{formatRupiah(subtotal)}</span>
         </div>
-        <div className="flex justify-between text-sm text-muted">
+        <div className="flex justify-between font-body-md text-body-md text-secondary">
           <span>Ongkos kirim</span>
           <span className="tabular-nums">{formatRupiah(ongkir)}</span>
         </div>
-        <div className="flex justify-between border-t border-border pt-2 text-base font-semibold text-ink">
+        <div className="flex justify-between border-t border-border pt-2 font-label-lg font-semibold text-label-lg text-on-surface">
           <span>Total</span>
           <span className="tabular-nums">{formatRupiah(total)}</span>
         </div>
         {dp > 0n ? (
-          <div className="flex justify-between text-sm font-medium text-success">
+          <div className="flex justify-between font-body-md font-medium text-body-md text-status-success">
             <span>DP diterima</span>
             <span className="tabular-nums">− {formatRupiah(dp)}</span>
           </div>
         ) : null}
-        <div className="flex justify-between rounded-control bg-warning/10 p-2 text-sm font-semibold text-warning">
+        <div className="flex justify-between rounded-xl bg-status-warning/10 p-2 font-body-md font-semibold text-body-md text-status-warning">
           <span>Sisa tagihan</span>
           <span className="tabular-nums">{formatRupiah(sisa)}</span>
         </div>
         {dp > total ? (
-          <p className="text-xs font-semibold text-danger">
+          <p className="font-label-sm font-semibold text-label-sm text-status-danger">
             DP melebihi total — kurangi nominal DP dulu.
           </p>
         ) : null}
@@ -568,7 +568,7 @@ export function PasteConfirmPage() {
 
       <div className="flex flex-col gap-2">
         {error ? (
-          <p role="alert" className="text-sm font-medium text-danger">
+          <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
             {error}
           </p>
         ) : null}

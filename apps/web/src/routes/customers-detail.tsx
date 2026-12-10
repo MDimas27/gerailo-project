@@ -44,7 +44,7 @@ export function CustomerDetailPage() {
   const [sukses, setSukses] = useState<string | null>(null);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -52,13 +52,13 @@ export function CustomerDetailPage() {
   }
 
   if (customer.isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat pelanggan...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat pelanggan...</p>;
   }
 
   if (customer.error || !customer.data) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-3 px-5 py-8">
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           Pelanggan tidak ditemukan atau bukan milik usahamu.
         </p>
         <Link className="text-sm font-semibold text-primary" to="/customers">
@@ -138,30 +138,30 @@ export function CustomerDetailPage() {
           ← Pelanggan
         </Link>
         <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-semibold text-ink">{data.nama}</h1>
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">{data.nama}</h1>
           <Badge variant={data.aktif ? "success" : "warning"}>
             {labelPelangganArsip(data.aktif)}
           </Badge>
         </div>
-        <p className="text-sm tabular-nums text-muted">{data.telepon}</p>
+        <p className="font-label-md tabular-nums text-label-md text-secondary">{data.telepon}</p>
       </header>
 
       <div className="grid grid-cols-3 gap-2">
         <Card className="p-3">
-          <p className="text-xs text-muted">Total belanja</p>
-          <p className="text-base font-semibold tabular-nums text-ink">
+          <p className="font-label-sm text-label-sm text-secondary">Total belanja</p>
+          <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {formatRupiah(stat.totalBelanja)}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Frekuensi</p>
-          <p className="text-base font-semibold tabular-nums text-ink">
+          <p className="font-label-sm text-label-sm text-secondary">Frekuensi</p>
+          <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {stat.frekuensi}Ã—
           </p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Terakhir</p>
-          <p className="text-base font-semibold tabular-nums text-ink">
+          <p className="font-label-sm text-label-sm text-secondary">Terakhir</p>
+          <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
             {stat.tanggalTerakhir
               ? tanggal.format(new Date(stat.tanggalTerakhir))
               : "-"}
@@ -170,7 +170,7 @@ export function CustomerDetailPage() {
       </div>
 
       <Card className="flex flex-col gap-3">
-        <h2 className="text-sm font-semibold text-ink">Profil</h2>
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Profil</h2>
         <Label>
           Nama
           <Input
@@ -211,12 +211,12 @@ export function CustomerDetailPage() {
           />
         </Label>
         {error ? (
-          <p className="text-sm font-medium text-danger" role="alert">
+          <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
             {error}
           </p>
         ) : null}
         {sukses ? (
-          <p className="text-sm font-medium text-success" role="status">
+          <p className="font-body-md font-medium text-body-md text-status-success" role="status">
             {sukses}
           </p>
         ) : null}
@@ -248,7 +248,7 @@ export function CustomerDetailPage() {
           ) : null}
         </div>
         {punyaOrder ? (
-          <p className="text-xs text-muted">
+          <p className="font-label-sm text-label-sm text-secondary">
             Pelanggan ini punya pesanan, jadi tidak bisa dihapus. Gunakan
             Arsipkan agar riwayat jurnal tetap utuh.
           </p>
@@ -256,20 +256,20 @@ export function CustomerDetailPage() {
       </Card>
 
       <Card className="flex flex-col gap-2">
-        <h2 className="text-sm font-semibold text-ink">Histori pesanan</h2>
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Histori pesanan</h2>
         {orders.isPending ? (
-          <p className="text-sm text-muted">Memuat pesanan...</p>
+          <p className="font-body-md text-body-md text-secondary">Memuat pesanan...</p>
         ) : orders.error ? (
-          <p className="text-sm font-medium text-danger" role="alert">
+          <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
             Gagal memuat pesanan.
           </p>
         ) : (orders.data ?? []).length === 0 ? (
-          <p className="text-sm text-muted">Belum ada pesanan.</p>
+          <p className="font-body-md text-body-md text-secondary">Belum ada pesanan.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {(orders.data ?? []).map((order) => (
               <li
-                className="flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2"
+                className="flex items-center justify-between gap-2 rounded-xl bg-surface-container px-3 py-2"
                 key={order.id}
               >
                 <div className="min-w-0">
@@ -279,12 +279,12 @@ export function CustomerDetailPage() {
                   >
                     {order.nomor}
                   </Link>
-                  <p className="text-xs text-muted">
+                  <p className="font-label-sm text-label-sm text-secondary">
                     {labelStatus(order.status as never)} ·{" "}
                     {tanggal.format(new Date(order.created_at))}
                   </p>
                 </div>
-                <p className="text-sm font-semibold tabular-nums text-ink">
+                <p className="font-label-md font-semibold text-label-md tabular-nums text-on-surface">
                   {formatRupiah(order.total)}
                 </p>
               </li>

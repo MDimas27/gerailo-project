@@ -46,7 +46,7 @@ export function CustomersPage() {
   }, [customers.data, search, tampilkanArsip]);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -83,8 +83,8 @@ export function CustomersPage() {
           <Link className="text-xs font-semibold text-primary" to="/">
             ← Beranda
           </Link>
-          <h1 className="text-2xl font-semibold text-ink">Pelanggan</h1>
-          <p className="text-sm text-muted">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Pelanggan</h1>
+          <p className="font-body-md text-body-md text-secondary">
             Pilih pelanggan lama lebih cepat; histori & statistik otomatis.
           </p>
         </div>
@@ -100,7 +100,7 @@ export function CustomersPage() {
 
       {formTerbuka ? (
         <Card className="flex flex-col gap-3">
-          <h2 className="text-sm font-semibold text-ink">Pelanggan baru</h2>
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Pelanggan baru</h2>
           <Label>
             Nama
             <Input
@@ -141,7 +141,7 @@ export function CustomersPage() {
             />
           </Label>
           {error ? (
-            <p className="text-sm font-medium text-danger" role="alert">
+            <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
               {error}
             </p>
           ) : null}
@@ -170,7 +170,7 @@ export function CustomersPage() {
           <span className="sr-only">Cari pelanggan</span>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
           />
           <Input
             className="pl-9"
@@ -180,7 +180,7 @@ export function CustomersPage() {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
-        <label className="flex items-center gap-2 text-xs text-muted">
+        <label className="flex items-center gap-2 font-body-sm text-body-sm text-secondary">
           <input
             checked={tampilkanArsip}
             className="size-4 rounded border-border text-primary"
@@ -192,17 +192,17 @@ export function CustomersPage() {
       </div>
 
       {customers.isPending ? (
-        <p className="text-sm text-muted">Memuat pelanggan...</p>
+        <p className="font-body-md text-body-md text-secondary">Memuat pelanggan...</p>
       ) : customers.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           Gagal memuat pelanggan.
         </p>
       ) : filtered.length === 0 ? (
         <Card className="border-dashed p-6 text-center">
-          <h2 className="text-base font-semibold text-ink">
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
             {search ? "Pelanggan tidak ditemukan" : "Belum ada pelanggan"}
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 font-body-md text-body-md text-secondary">
             Pelanggan otomatis dibuat saat order/Smart Paste, atau tambah manual.
           </p>
         </Card>
@@ -211,19 +211,19 @@ export function CustomersPage() {
           {filtered.map((row) => (
             <Card className="flex flex-col gap-1" key={row.id}>
               <div className="flex items-start justify-between gap-2">
-                <h2 className="min-w-0 flex-1 truncate text-sm font-semibold text-ink">
+                <h2 className="min-w-0 flex-1 truncate font-label-lg font-semibold text-label-lg text-on-surface">
                   {row.nama}
                 </h2>
                 <Badge variant={row.aktif ? "success" : "warning"}>
                   {labelPelangganArsip(row.aktif)}
                 </Badge>
               </div>
-              <p className="text-xs tabular-nums text-muted">{row.telepon}</p>
+              <p className="font-body-sm tabular-nums text-body-sm text-secondary">{row.telepon}</p>
               {row.alamat ? (
-                <p className="line-clamp-1 text-xs text-muted">{row.alamat}</p>
+                <p className="line-clamp-1 font-body-sm text-body-sm text-secondary">{row.alamat}</p>
               ) : null}
               <Link
-                className="mt-2 inline-flex min-h-9 items-center justify-center rounded-control border border-border px-3 text-xs font-semibold text-ink"
+                className="mt-2 inline-flex min-h-9 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant"
                 to={`/customers/${row.id}`}
               >
                 Lihat profil

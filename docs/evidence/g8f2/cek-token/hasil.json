@@ -1,10 +1,10 @@
 {
-  "stamp": "2026-12-10T06:26:11.982Z",
+  "stamp": "2026-12-10T06:32:13.904Z",
   "kelompok": {
-    "A_seller": 92,
+    "A_seller": 0,
     "B_publik_auth_admin": 194,
     "C_keuangan_lama": 18,
-    "total": 304
+    "total": 212
   },
   "perFile": {
     "admin-billing": {
@@ -25,11 +25,11 @@
     },
     "customers": {
       "kelompok": "A",
-      "tokenLama": 15
+      "tokenLama": 0
     },
     "customers-detail": {
       "kelompok": "A",
-      "tokenLama": 21
+      "tokenLama": 0
     },
     "home": {
       "kelompok": "A",
@@ -65,11 +65,11 @@
     },
     "paste": {
       "kelompok": "A",
-      "tokenLama": 22
+      "tokenLama": 0
     },
     "paste-confirm": {
       "kelompok": "A",
-      "tokenLama": 34
+      "tokenLama": 0
     },
     "product-form": {
       "kelompok": "A",
