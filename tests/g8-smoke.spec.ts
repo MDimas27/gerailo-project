@@ -1745,8 +1745,20 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   await tabChip("rekap-harian").click({ timeout: 15_000 }).catch(() => {});
   const panelRekapSel = page.locator("[data-tab-panel='rekap-harian']");
   if ((await panelRekapSel.count()) > 0) {
-    rekapMasuk = BigInt(await nilaiAman(panelRekapSel.locator("[data-rekap-masuk]").first()));
-    rekapKeluar = BigInt(await nilaiAman(panelRekapSel.locator("[data-rekap-keluar]").first()));
+    // UI async setelah goto (fetch belum settle) — expect.poll sebelum assert (#111-4).
+    const rekapMasukSel = panelRekapSel.locator("[data-rekap-masuk]").first();
+    const rekapKeluarSel = panelRekapSel.locator("[data-rekap-keluar]").first();
+    await expect
+      .poll(async () => Number((await rekapMasukSel.getAttribute("data-nilai", { timeout: 15_000 }).catch(() => null)) ?? "-1"), { timeout: 30_000 })
+      .toBe(Number(masukHari0029));
+    await expect
+      .poll(async () => Number((await rekapKeluarSel.getAttribute("data-nilai", { timeout: 15_000 }).catch(() => null)) ?? "-1"), { timeout: 30_000 })
+      .toBe(Number(keluarHari0029));
+    await expect
+      .poll(async () => (await panelRekapSel.locator("[data-metode-rekap]").count()), { timeout: 30_000 })
+      .toBeGreaterThanOrEqual(0);
+    rekapMasuk = BigInt(await nilaiAman(rekapMasukSel));
+    rekapKeluar = BigInt(await nilaiAman(rekapKeluarSel));
     metodeRows = (await panelRekapSel.locator("[data-metode-rekap]").count()) as number;
     waHref = (await panelRekapSel
       .locator("[data-kirim-wa]")
