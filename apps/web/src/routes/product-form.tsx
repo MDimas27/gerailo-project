@@ -123,7 +123,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
   }, [mode, product.data, reset]);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -131,16 +131,16 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
   }
 
   if (mode === "edit" && product.isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat produk...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat produk...</p>;
   }
 
   if (mode === "edit" && (product.error || !product.data)) {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-xl flex-col gap-3 px-5 py-8">
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Produk tidak ditemukan atau bukan milik usahamu.
         </p>
-        <Link className="text-sm font-semibold text-primary" to="/products">
+        <Link className="font-label-md font-semibold text-label-md text-primary" to="/products">
           Kembali ke daftar produk
         </Link>
       </main>
@@ -446,10 +446,10 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
         <Link className="text-xs font-semibold text-primary" to="/products">
           ← Katalog produk
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">
           {mode === "create" ? "Tambah produk" : "Edit produk"}
         </h1>
-        <p className="text-sm text-muted">
+        <p className="font-body-md text-body-md text-secondary">
           Harga disimpan sebagai rupiah bulat. Stok awal dicatat sebagai pergerakan MASUK.
         </p>
       </header>
@@ -493,7 +493,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           <Label>
             Nama lain yang sering dipakai pembeli (opsional)
             <Input placeholder="daster jmb, DJ bunga" {...register("aliases")} />
-            <p className="text-xs font-normal text-muted">
+            <p className="font-body-sm font-normal text-body-sm text-secondary">
               Isi yang paling sering muncul saja, tidak harus semua. Contoh: daster jmb, DJ
               bunga. Pisahkan dengan koma.
             </p>
@@ -527,9 +527,9 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
               </Label>
             </>
           ) : (
-            <div className="rounded-control bg-background px-3 py-2 text-sm text-muted">
+            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-md text-body-md text-secondary">
               Stok saat ini:{" "}
-              <span className="font-semibold tabular-nums text-ink">
+              <span className="font-semibold tabular-nums text-on-surface">
                 {product.data?.saldo.toString() ?? "0"}
               </span>
               . Perubahan stok lewat penyesuaian stok (M5), bukan edit produk.
@@ -540,8 +540,8 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
         <Card className="flex flex-col gap-3">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <h2 className="text-sm font-semibold text-ink">Varian (opsional)</h2>
-              <p className="text-xs text-muted">
+              <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Varian (opsional)</h2>
+              <p className="font-body-sm text-body-sm text-secondary">
                 Nama varian + selisih harga, mis. "L" +2.000.
               </p>
             </div>
@@ -559,7 +559,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
           </div>
 
           {variants.fields.length === 0 ? (
-            <p className="text-xs text-muted">Belum ada varian.</p>
+            <p className="font-body-sm text-body-sm text-secondary">Belum ada varian.</p>
           ) : (
             <div className="flex flex-col gap-3">
               {variants.fields.map((field, index) => (
@@ -598,17 +598,17 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
 
         <Card className="flex flex-col gap-4">
           <div>
-            <h2 className="text-sm font-semibold text-ink">
+            <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
               Katalog publik (M9)
             </h2>
-            <p className="text-xs text-muted">
+            <p className="font-body-sm text-body-sm text-secondary">
               Produk muncul di /toko/… bila "Tampil di katalog" aktif dan
               katalog toko dinyalakan di Pengaturan.
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
-            <p className="text-xs font-medium text-ink">Foto produk</p>
+            <p className="font-label-md font-semibold text-label-md text-on-surface">Foto produk</p>
             <Controller
               control={control}
               name="foto_paths"
@@ -667,14 +667,14 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
         </Card>
 
         {formError ? (
-          <p role="alert" className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
+          <p role="alert" className="rounded-xl bg-status-danger/10 px-3 py-2 font-body-md font-medium text-body-md text-status-danger">
             {formError}
           </p>
         ) : null}
 
         {createdProductId ? (
           <Link
-            className="text-sm font-semibold text-primary"
+            className="font-label-md font-semibold text-label-md text-primary"
             to={`/products/${createdProductId}/edit`}
           >
             Buka edit produk untuk melengkapi varian
@@ -686,7 +686,7 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
             {busy ? "Menyimpan..." : "Simpan produk"}
           </Button>
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-ink"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-container px-4 font-label-lg font-semibold text-label-lg text-on-surface-variant"
             to="/products"
           >
             Batal
@@ -696,8 +696,8 @@ export function ProductFormPage({ mode }: { mode: "create" | "edit" }) {
 
       {mode === "edit" && product.data ? (
         <Card className="flex flex-col gap-2">
-          <h2 className="text-sm font-semibold text-ink">Status produk</h2>
-          <p className="text-xs text-muted">
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Status produk</h2>
+          <p className="font-body-sm text-body-sm text-secondary">
             {product.data.aktif
               ? "Produk aktif dan bisa dipakai di pesanan."
               : "Produk diarsipkan; histori pesanan tetap menyimpan namanya."}

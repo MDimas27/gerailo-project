@@ -64,7 +64,7 @@ export function StockAdjustPage() {
   }, [overview.data?.movements, selected]);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -127,8 +127,8 @@ export function StockAdjustPage() {
         <Link className="text-xs font-semibold text-primary" to="/stock">
           ← Stok produk
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">Catat stok</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Catat stok</h1>
+        <p className="font-body-md text-body-md text-secondary">
           Tambah pasokan masuk atau sesuaikan stok lewat opname. Stok tidak pernah
           diedit langsung.
         </p>
@@ -153,16 +153,16 @@ export function StockAdjustPage() {
           </Label>
 
           {selected ? (
-            <div className="rounded-control bg-background px-3 py-2 text-xs text-muted">
+            <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-secondary">
               <p>
                 Saldo saat ini:{" "}
-                <span className="font-semibold tabular-nums text-ink">
+                <span className="font-semibold tabular-nums text-on-surface">
                   {selected.saldo.toString()} pcs
                 </span>
               </p>
               <p>
                 HPP rata-rata:{" "}
-                <span className="font-semibold tabular-nums text-ink">
+                <span className="font-semibold tabular-nums text-on-surface">
                   {formatHppLabel(selected.hpp_rata_rata)}
                 </span>
               </p>
@@ -192,7 +192,7 @@ export function StockAdjustPage() {
               value={form.qty}
               onChange={(event) => update({ qty: event.target.value })}
             />
-            <p className="text-xs font-normal text-muted">
+            <p className="font-body-sm font-normal text-body-sm text-secondary">
               {form.jenis === "PENYESUAIAN"
                 ? "Gunakan minus untuk mengurangi stok. Penyesuaian yang membuat saldo minus akan ditolak."
                 : "Jumlah barang yang masuk."}
@@ -209,7 +209,7 @@ export function StockAdjustPage() {
                 value={form.harga_beli}
                 onChange={(event) => update({ harga_beli: event.target.value })}
               />
-              <p className="text-xs font-normal text-muted">
+              <p className="font-body-sm font-normal text-body-sm text-secondary">
                 Kosongkan bila belum tahu harga beli. HPP tidak berubah dan
                 ditampilkan "HPP belum di-set".
               </p>
@@ -234,14 +234,14 @@ export function StockAdjustPage() {
 
         {prefill ? (
           <Card className="flex flex-col gap-1">
-            <h2 className="text-sm font-semibold text-ink">
+            <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
               Data jurnal pembelian (T8)
             </h2>
-            <p className="text-xs tabular-nums text-muted">
+            <p className="font-body-sm tabular-nums text-body-sm text-secondary">
               Masuk terakhir: {prefill.qty.toString()} pcs @{" "}
               {formatRupiah(prefill.hargaBeli)} = {formatRupiah(prefill.total)}
             </p>
-            <p className="text-xs text-muted">
+            <p className="font-body-sm text-body-sm text-secondary">
               Jurnal T8 dicatat manual. Bila tidak dicatat atau diedit, nilai
               persediaan di jurnal bisa berbeda dari stok fisik.
             </p>
@@ -250,7 +250,7 @@ export function StockAdjustPage() {
 
         {formError ? (
           <p
-            className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+            className="rounded-xl bg-status-danger/10 px-3 py-2 font-body-md font-medium text-body-md text-status-danger"
             role="alert"
           >
             {formError}
@@ -259,7 +259,7 @@ export function StockAdjustPage() {
 
         {success ? (
           <p
-            className="rounded-control bg-primary-soft px-3 py-2 text-sm font-medium text-success"
+            className="rounded-xl bg-secondary-container px-3 py-2 font-body-md font-medium text-body-md text-status-success"
             role="status"
           >
             {success}
@@ -275,7 +275,7 @@ export function StockAdjustPage() {
             {recordMove.isPending ? "Menyimpan..." : "Simpan stok"}
           </Button>
           <Link
-            className="inline-flex min-h-11 items-center justify-center rounded-control border border-border bg-surface px-4 text-sm font-semibold text-ink"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl bg-surface-container px-4 font-label-lg font-semibold text-label-lg text-on-surface-variant"
             to="/stock"
           >
             Kembali

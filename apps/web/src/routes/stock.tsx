@@ -56,10 +56,10 @@ function StockCard({
     <Card className="flex flex-col gap-3">
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
-          <h2 className="truncate text-sm font-semibold text-ink">
+          <h2 className="truncate font-label-lg font-semibold text-label-lg text-on-surface">
             {product.nama}
           </h2>
-          <p className="text-xs tabular-nums text-muted">
+          <p className="font-body-sm tabular-nums text-body-sm text-secondary">
             HPP: {formatHppLabel(product.hpp_rata_rata)} · Jual:{" "}
             {formatRupiah(product.harga_jual)}
           </p>
@@ -69,13 +69,13 @@ function StockCard({
 
       <div className="flex items-end justify-between gap-2">
         <div>
-          <p className="text-xs text-muted">Saldo stok</p>
-          <p className="text-xl font-semibold tabular-nums text-ink">
+          <p className="font-body-sm text-body-sm text-secondary">Saldo stok</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
             {product.saldo.toString()}
-            <span className="ml-1 text-xs font-normal text-muted">pcs</span>
+            <span className="ml-1 font-body-sm font-normal text-body-sm text-secondary">pcs</span>
           </p>
         </div>
-        <p className="text-xs tabular-nums text-muted">
+        <p className="font-body-sm tabular-nums text-body-sm text-secondary">
           Minimum: {product.stok_min} pcs
         </p>
       </div>
@@ -84,8 +84,8 @@ function StockCard({
         <p
           className={
             level === "HABIS"
-              ? "rounded-control bg-danger/10 px-3 py-2 text-xs font-medium text-danger"
-              : "rounded-control bg-warning/10 px-3 py-2 text-xs font-medium text-warning"
+              ? "rounded-xl bg-status-danger/10 px-3 py-2 font-label-sm text-label-sm font-medium text-status-danger"
+              : "rounded-xl bg-status-warning/10 px-3 py-2 font-label-sm text-label-sm font-medium text-status-warning"
           }
         >
           {level === "HABIS"
@@ -95,8 +95,8 @@ function StockCard({
       ) : null}
 
       {prefill ? (
-        <div className="rounded-control bg-background px-3 py-2 text-xs text-muted">
-          <p className="font-semibold text-ink">Data jurnal pembelian (T8)</p>
+        <div className="rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-secondary">
+          <p className="font-semibold text-on-surface">Data jurnal pembelian (T8)</p>
           <p className="mt-0.5 tabular-nums">
             Masuk terakhir: {prefill.qty.toString()} pcs @{" "}
             {formatRupiah(prefill.hargaBeli)} = {formatRupiah(prefill.total)}
@@ -110,7 +110,7 @@ function StockCard({
 
       <div className="flex gap-2">
         <Link
-          className="inline-flex min-h-9 flex-1 items-center justify-center rounded-control bg-primary px-3 text-xs font-semibold text-white"
+          className="inline-flex min-h-9 flex-1 items-center justify-center rounded-lg bg-primary px-3 font-label-md text-label-md text-on-primary"
           to={`/stock/adjust?product=${product.id}`}
         >
           Sesuaikan stok
@@ -187,7 +187,7 @@ export function StockPage() {
   }, [products]);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -201,24 +201,24 @@ export function StockPage() {
           <Link className="text-xs font-semibold text-primary" to="/">
             ← Beranda
           </Link>
-          <h1 className="text-2xl font-semibold text-ink">Stok produk</h1>
-          <p className="text-sm text-muted">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Stok produk</h1>
+          <p className="font-body-md text-body-md text-secondary">
             Pantau saldo, HPP rata-rata, dan catat pergerakan stok.
           </p>
         </div>
         <Link
-          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white"
+          className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
           to="/stock/adjust"
         >
           Catat stok
         </Link>
       </div>
 
-      <Card className="flex flex-col gap-1 border-warning/40 bg-warning/5">
-        <h2 className="text-sm font-semibold text-ink">
+      <Card className="flex flex-col gap-1 border-status-warning/40 bg-status-warning/5">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
           Stok minus diblokir
         </h2>
-        <p className="text-xs text-muted">
+        <p className="font-body-sm text-body-sm text-secondary">
           Penyesuaian yang membuat saldo di bawah nol akan ditolak. Kirim pesanan
           juga ditolak bila stok kurang — catat pasokan masuk dulu.
         </p>
@@ -226,26 +226,26 @@ export function StockPage() {
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Card className="p-3">
-          <p className="text-xs text-muted">Produk aktif</p>
-          <p className="text-xl font-semibold tabular-nums text-ink">
+          <p className="font-body-sm text-body-sm text-secondary">Produk aktif</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
             {counts.total}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Tersedia</p>
-          <p className="text-xl font-semibold tabular-nums text-success">
+          <p className="font-body-sm text-body-sm text-secondary">Tersedia</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-success">
             {counts.tersedia}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Menipis</p>
-          <p className="text-xl font-semibold tabular-nums text-warning">
+          <p className="font-body-sm text-body-sm text-secondary">Menipis</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-warning">
             {counts.menipis}
           </p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Habis</p>
-          <p className="text-xl font-semibold tabular-nums text-danger">
+          <p className="font-body-sm text-body-sm text-secondary">Habis</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-danger">
             {counts.habis}
           </p>
         </Card>
@@ -255,7 +255,7 @@ export function StockPage() {
         <span className="sr-only">Cari produk</span>
         <Search
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+          className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
         />
         <Input
           className="pl-9"
@@ -267,24 +267,24 @@ export function StockPage() {
       </label>
 
       {overview.isPending ? (
-        <p className="text-sm text-muted">Memuat stok...</p>
+        <p className="font-body-md text-body-md text-secondary">Memuat stok...</p>
       ) : overview.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           Gagal memuat stok. Coba muat ulang halaman.
         </p>
       ) : filtered.length === 0 ? (
         <Card className="border-dashed p-6 text-center">
-          <h2 className="text-base font-semibold text-ink">
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
             {search ? "Produk tidak ditemukan" : "Belum ada produk aktif"}
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 font-body-md text-body-md text-secondary">
             {search
               ? "Coba kata kunci lain."
               : "Tambah produk dulu supaya stok bisa dicatat."}
           </p>
           {!search ? (
             <Link
-              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
               to="/products/new"
             >
               Tambah produk

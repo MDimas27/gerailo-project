@@ -47,16 +47,16 @@ function ProductCard({ product }: { product: ProductListItem }) {
             src={foto}
           />
         ) : (
-          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-primary-soft text-sm font-semibold text-primary">
+          <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg bg-secondary-container font-body-md font-semibold text-body-md text-primary">
             {product.nama.slice(0, 2).toUpperCase()}
           </span>
         )}
         <div className="min-w-0 flex-1">
           <div className="flex items-start justify-between gap-2">
-            <h2 className="min-w-0 flex-1 text-sm font-semibold leading-tight text-ink">
+            <h2 className="min-w-0 flex-1 font-label-md font-semibold leading-tight text-label-md text-on-surface">
               {product.nama}
             </h2>
-            <Badge variant={status.variant}>{status.label}</Badge>
+            <Badge variant={status.variant} className="font-label-sm text-label-sm">{status.label}</Badge>
           </div>
           {product.tampil_katalog ? (
             <span className="mt-1 inline-flex items-center rounded-full bg-secondary-container px-2 py-0.5 text-[10px] font-semibold text-on-secondary-container">
@@ -66,32 +66,43 @@ function ProductCard({ product }: { product: ProductListItem }) {
         </div>
       </div>
 
-      <p className="text-base font-semibold tabular-nums text-ink">
+      <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
         {formatRupiah(product.harga_jual)}
       </p>
 
       <p
         className={
-          "w-fit rounded-full px-2 py-0.5 text-[11px] font-semibold tabular-nums " +
+          "w-fit flex items-center gap-1.5 rounded-full px-3.5 py-1.5 font-label-md font-semibold text-label-md shadow-sm tabular-nums " +
           (product.saldo <= 0n
-            ? "bg-red-50 text-red-700"
+            ? "bg-surface text-status-danger"
             : product.saldo <= BigInt(product.stok_min)
-              ? "bg-amber-50 text-amber-700"
-              : "bg-emerald-50 text-emerald-700")
+              ? "bg-surface text-status-warning"
+              : "bg-surface text-status-success")
         }
       >
+        <span
+          className={
+            "size-1.5 rounded-full " +
+            (product.saldo <= 0n
+              ? "bg-status-danger"
+              : product.saldo <= BigInt(product.stok_min)
+                ? "bg-status-warning"
+                : "bg-status-success")
+          }
+          aria-hidden
+        />
         Stok: {product.saldo.toString()}
         {product.aktif ? "" : " · Diarsipkan"}
       </p>
 
       {product.aliases.length > 0 ? (
-        <p className="line-clamp-1 text-xs text-muted">
+        <p className="line-clamp-1 font-body-sm text-body-sm text-secondary">
           Alias: {product.aliases.join(", ")}
         </p>
       ) : null}
 
       <Link
-        className="mt-auto inline-flex min-h-9 items-center justify-center rounded-control border border-border px-3 text-xs font-semibold text-ink hover:bg-background"
+        className="mt-auto inline-flex min-h-9 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant"
         to={`/products/${product.id}/edit`}
       >
         Edit produk
@@ -126,12 +137,12 @@ export function ProductsPage() {
   }, [products.data, search, showArchived]);
 
   if (isPending) {
-    return <p className="p-6 text-sm text-muted">Memuat produk...</p>;
+    return <p className="p-6 font-body-md text-body-md text-secondary">Memuat produk...</p>;
   }
 
   if (error) {
     return (
-      <p role="alert" className="p-6 text-sm font-medium text-danger">
+      <p role="alert" className="p-6 font-body-md font-medium text-body-md text-status-danger">
         Gagal memuat data usaha. Coba muat ulang halaman.
       </p>
     );
@@ -154,11 +165,11 @@ export function ProductsPage() {
         kembali={{ to: "/", label: "← Beranda" }}
         aksi={
           <>
-            <Link className="text-xs font-semibold text-primary" to="/stock">
+            <Link className="font-label-md font-semibold text-label-md text-primary" to="/stock">
               Catat stok &amp; HPP →
             </Link>
             <Link
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-control bg-primary px-4 text-sm font-semibold text-white"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
               to="/products/new"
             >
               <Plus aria-hidden="true" className="size-4" />
@@ -170,20 +181,20 @@ export function ProductsPage() {
 
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
         <Card className="p-3">
-          <p className="text-xs text-muted">Produk aktif</p>
-          <p className="text-xl font-semibold tabular-nums text-ink">{activeProducts.length}</p>
+          <p className="font-label-sm text-label-sm text-secondary">Produk aktif</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">{activeProducts.length}</p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Stok aman</p>
-          <p className="text-xl font-semibold tabular-nums text-success">{safeCount}</p>
+          <p className="font-label-sm text-label-sm text-secondary">Stok aman</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-success">{safeCount}</p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Menipis</p>
-          <p className="text-xl font-semibold tabular-nums text-warning">{lowCount}</p>
+          <p className="font-label-sm text-label-sm text-secondary">Menipis</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-warning">{lowCount}</p>
         </Card>
         <Card className="p-3">
-          <p className="text-xs text-muted">Habis</p>
-          <p className="text-xl font-semibold tabular-nums text-danger">{emptyCount}</p>
+          <p className="font-label-sm text-label-sm text-secondary">Habis</p>
+          <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-danger">{emptyCount}</p>
         </Card>
       </div>
 
@@ -192,7 +203,7 @@ export function ProductsPage() {
           <span className="sr-only">Cari produk</span>
           <Search
             aria-hidden="true"
-            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted"
+            className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-secondary"
           />
           <Input
             className="pl-9"
@@ -202,7 +213,7 @@ export function ProductsPage() {
             onChange={(event) => setSearch(event.target.value)}
           />
         </label>
-        <label className="flex items-center gap-2 text-xs text-muted">
+        <label className="flex items-center gap-2 font-body-sm text-body-sm text-secondary">
           <input
             checked={showArchived}
             className="size-4 rounded border-border text-primary"
@@ -214,24 +225,24 @@ export function ProductsPage() {
       </div>
 
       {products.isPending ? (
-        <p className="text-sm text-muted">Memuat produk...</p>
+        <p className="font-body-md text-body-md text-secondary">Memuat produk...</p>
       ) : products.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat produk. Coba muat ulang halaman.
         </p>
       ) : filtered.length === 0 ? (
         <Card className="border-dashed p-6 text-center">
-          <h2 className="text-base font-semibold text-ink">
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">
             {search ? "Produk tidak ditemukan" : "Belum ada produk"}
           </h2>
-          <p className="mt-1 text-sm text-muted">
+          <p className="mt-1 font-body-md text-body-md text-secondary">
             {search
               ? "Coba kata kunci lain atau cek alias produk."
               : "Tambah produk pertama supaya bisa dipakai di Smart Paste dan pesanan."}
           </p>
           {!search ? (
             <Link
-              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control bg-primary px-4 text-sm font-semibold text-white"
+              className="mt-4 inline-flex min-h-11 items-center justify-center rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
               to="/products/new"
             >
               Tambah produk pertama
