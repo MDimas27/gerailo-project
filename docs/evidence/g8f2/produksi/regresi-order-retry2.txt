@@ -1,0 +1,31 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Test timeout of 600000ms exceeded.
+
+    Error: locator.innerText: Target page, context or browser has been closed
+    Call log:
+      - waiting for locator('main')
+
+
+      213 |   await page.goto(`${baseURL}/orders/${state.orderId}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      214 |   await page.waitForTimeout(1200);
+    > 215 |   const hp = await page.locator("main").innerText();
+          |                                         ^
+      216 |   catat("O7c stepper viewport HP", hp.includes("Pesanan dibuat") || hp.includes("Selesai"), "label stepper tampil di 390px");
+      217 |   await page.screenshot({ path: `${EVIDENCE}/after/orders-detail-hp.png` });
+      218 |
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:215:41
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+  Slow test file: tests\order-stitch-smoke.spec.ts (10.0m)
+  Consider running tests from slow files in parallel. See: https://playwright.dev/docs/test-parallel
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ

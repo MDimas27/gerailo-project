@@ -1,0 +1,5 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  1 passed (14.7s)

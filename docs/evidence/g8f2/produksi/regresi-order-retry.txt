@@ -1,0 +1,34 @@
+﻿
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/informasi cocok otomatis/)
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/informasi cocok otomatis/) with timeout 60000ms
+      - waiting for getByText(/informasi cocok otomatis/)
+
+
+      118 |   );
+      119 |   await page.getByRole("button", { name: "Baca pesanan" }).click();
+    > 120 |   await expect(page.getByText(/informasi cocok otomatis/)).toBeVisible({ timeout: 60_000 });
+          |                                                            ^
+      121 |   catat("O2a ringkasan verifikasi (tanpa %)", true, "sentence cocok/perlu tampil");
+      122 |
+      123 |   await page.getByRole("button", { name: "Periksa & konfirmasi" }).click();
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:120:60
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ

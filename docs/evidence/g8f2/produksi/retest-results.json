@@ -1,0 +1,17 @@
+{
+  "stamp": "g8f2-produksi-T8",
+  "shotDir": "docs/evidence/g8f2/produksi/",
+  "bundle": "index-B9llGoe-.js (produksi @ 15a113d)",
+  "ciRun": "48498848924 (Production; approval founder; TANPA migrasi — DB up to date terakhir 0029) · deploy-production sukses",
+  "versionId": "39034d25-881e-47dc-8f99-a3cfe6f71060",
+  "rollback": "f03603f6-29e8-42ad-8ea3-6be3a243da04 (0029)",
+  "ruang_lingkup": "diff 2738ec2..15a113d — MURNI apps/web routes (13 file) + index.css TIDAK disentuh + tests/g8f2-sweep.spec.ts + scripts evidence; worker/shared/money/parser/vite.config/auth/main/routing = NOL (git diff --name-only pola eksplisit)",
+  "results": [
+    { "nama": "health", "lulus": true, "detail": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}" },
+    { "nama": "smoke g8f2 computed GS1-GS10 produksi", "lulus": true, "detail": "29 PASS / 0 FAIL (GS4 badge TERISI di produksi — bucket 102; bundle fresh terverifikasi)" },
+    { "nama": "regresi produksi --workers=1", "lulus": true, "detail": "11/11 suite hijau: beranda + order-stitch (retry: state lama = user staging tanpa business di produksi — data-state; buat state dari user uji smoke-sesi pola #99-6 -> PASS 14,7 dtk; worker TIDAK disentuh sejak 0029) + pengaturan + m8-t10 + katalog + m8 + m8-p1 + legal + billing + m8-sisa (kuitansi print) + g8 (42 CEK incl CEK26)" },
+    { "nama": "tag-before-docs (#75)", "lulus": true, "detail": "tag g8f-2-production-v1 -> 15a113d SEBELUM docs penutup Tahap A; provenance lengkap (CI 48498848924, bundle, Worker Version ID, rollback)" }
+  ],
+  "kanonik": { "pgtap": "Files=29, Tests=879 tetap", "vitest": "491 tetap" },
+  "tanpa_pii": true
+}

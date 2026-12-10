@@ -1,0 +1,45 @@
+﻿
+Running 11 tests using 1 worker
+
+[1/11] tests\beranda-smoke.spec.ts:51:1 ΓÇ║ G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas
+[2/11] tests\billing-smoke.spec.ts:90:1 ΓÇ║ Task Γæú billing: guard admin + aktivasi manual + soft
+[3/11] tests\g8-smoke.spec.ts:229:1 ΓÇ║ G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori
+[4/11] tests\katalog-smoke.spec.ts:104:1 ΓÇ║ Slice B: katalog publik buyer + seller + og + negatif
+[5/11] tests\legal-smoke.spec.ts:76:1 ΓÇ║ Task Γæá legal PDP: halaman + link
+[6/11] tests\m8-p1-smoke.spec.ts:83:1 ΓÇ║ M8 P1 smoke: lapor bayar ΓåÆ menunggu ΓåÆ seller putuskan ΓåÆ uang via record_payment
+[7/11] tests\m8-sisa-smoke.spec.ts:78:1 ΓÇ║ M8 sisa: kuitansi PDF + resi lacak + template WA per status
+[8/11] tests\m8-smoke.spec.ts:95:1 ΓÇ║ M8 smoke penuh: share ΓåÆ status di link sama ΓåÆ rotasi 404
+[9/11] tests\m8-t10-smoke.spec.ts:84:1 ΓÇ║ M8 T10 smoke: Pengaturan ΓåÆ nama toko & rekening berubah di halaman pembeli
+[10/11] tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText(/informasi cocok otomatis/)
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText(/informasi cocok otomatis/) with timeout 60000ms
+      - waiting for getByText(/informasi cocok otomatis/)
+
+
+      118 |   );
+      119 |   await page.getByRole("button", { name: "Baca pesanan" }).click();
+    > 120 |   await expect(page.getByText(/informasi cocok otomatis/)).toBeVisible({ timeout: 60_000 });
+          |                                                            ^
+      121 |   catat("O2a ringkasan verifikasi (tanpa %)", true, "sentence cocok/perlu tampil");
+      122 |
+      123 |   await page.getByRole("button", { name: "Periksa & konfirmasi" }).click();
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:120:60
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+[11/11] tests\pengaturan-smoke.spec.ts:86:1 ΓÇ║ UI-STITCH-4: Pengaturan ΓÇö kartu WA + profil + absensi elemen terlarang
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 ΓÇ║ UI-STITCH-1 order flow ΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇΓöÇ
+  10 passed (3.9m)

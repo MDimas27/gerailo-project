@@ -1,11 +1,15 @@
 # W4-G8F2-SWEEP — Sweep Design System Stitch ke halaman lain (G8f-2)
 
 > W4-G8F2-SWEEP.md · dibuat oleh /ecc-plan pada 10 Des 2026 · status:
-> **SIAP EKSEKUSI — GATE PLAN MENUNGGU ACC (ketukan kedua)** · GATE PREP
-> **ACC founder 10 Des (Q1–Q5 + 2 penetapan)** · label commit `g8f-2: T<n>` ·
-> tag `g8f-2-production-v1` (Tahap A) / `-v2` (Tahap B) / `-v3` (Tahap C) SEBELUM
-> docs (#75) · **Tahap A target ≤14 Des (ikut checkpoint 19 Des)**; Tahap B+C
-> pasca-checkpoint dengan soak masing-masing.
+> **TAHAP A SELESAI — PRODUKSI 10 Des** (tag `g8f-2-production-v1` →
+> `15a113d`, CI `48498848924` + approval founder; bundle `index-B9llGoe-.js`;
+> Worker `39034d25-…`; rollback `f03603f6-…` 0029; 13 file = 0 token lama;
+> RED 22 FAIL → HIJAU computed + regresi 11 suite staging & produksi;
+> kanonik pgTAP 29/879 · Vitest 491 tetap) · GATE PREP **ACC founder 10 Des
+> (Q1–Q5 + 2 penetapan)** · GATE PLAN **ACC final + 3 catatan arsitek
+> (N8 routing GLM penuh / N9 cek-token-0 sebelum hapus @theme / N10 tag hanya
+> setelah tahap hijau penuh)** · **Tahap B+C pasca-checkpoint 19 Des, soak
+> masing-masing**.
 
 ## Tujuan sesi
 
@@ -145,12 +149,12 @@ bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 | 6 | **T5 sweep Pengaturan** — settings.tsx (kartu rounded-2xl surface + chip status dot bg-status-success; chip "Aktif" bg-primary-container text-on-primary label-sm; label-md) → CI hijau → commit | UI | `settings.tsx` | [x] |
 | 7 | **T6 sweep Smart Paste + Pelanggan** — paste.tsx · paste-confirm.tsx (textarea bg-background focus:bg-surface; chip Cocok bg-secondary-container text-status-success; CTA) · customers.tsx · customers-detail.tsx (peta N3 pola kelola_pesanan — N1) → CI hijau → commit | UI | 4 file routes | [x] |
 | 8 | **T7 smoke HIJAU Tahap A + regresi staging** — g8f2-sweep GS hijau (computed eksak) + smoke fungsi 6 halaman + regresi penuh `--workers=1` (beranda · order-stitch · pengaturan · m8-t10 · katalog · m8 · m8-p1 · legal · billing) + kuitansi print + CEK26 halaman publik + `cek-token-g8f2.mjs` Tahap A = 0 + BEFORE/AFTER capture per halaman + `hasil-staging.json` | ops | `docs/evidence/g8f2/staging/` | [x] |
-| 9 | **T8 produksi Tahap A** — dispatch `Production` (`gh workflow run Production --ref main`) → **approval founder** → health + smoke produksi + regresi → **tag `g8f-2-production-v1` SEBELUM docs (#75)** → docs Tahap A (AGENTS status + LESSONS + plan deviasi + verify-manual-founder.md) | ops+docs | tag · `docs/evidence/g8f2/produksi/` | [ ] |
+| 9 | **T8 produksi Tahap A** — dispatch `Production` (`gh workflow run Production --ref main`) → **approval founder** → health + smoke produksi + regresi → **tag `g8f-2-production-v1` SEBELUM docs (#75)** → docs Tahap A (AGENTS status + LESSONS + plan deviasi + verify-manual-founder.md) | ops+docs | tag · `docs/evidence/g8f2/produksi/` | [x] |
 | 10 | **T9 RED Tahap B** (pasca-checkpoint 19 Des) — GS9–GS14 computed katalog//t//auth + baseline cek-token 194 | test | spec yang sama · `docs/evidence/g8f2/red-run-b/` | [ ] |
 | 11 | **T10 sweep publik** — katalog-toko.tsx · transaction.tsx (strip bg-surface-container-low/70; CTA bg-primary text-on-primary active:bg-primary-container; chip kurir bg-secondary-container text-on-secondary-container uppercase DESAIN EKSAK N3; stepper; **buyer readability tidak boleh turun**) → CI + smoke katalog/m8 → commit | UI | 2 file routes | [ ] |
 | 12 | **T11 sweep auth/admin/legal** — auth.tsx · auth-callback.tsx · onboarding.tsx (7 label-md sudah ada — lanjutkan) · mulai.tsx · share.tsx · admin-billing.tsx · admin-parser.tsx · legal.tsx (peta N3; tanpa sentuh guard admin) → CI + smoke legal/billing/g1 → commit | UI | 8 file routes | [ ] |
 | 13 | **T12 produksi Tahap B** — staging smoke + produksi + **tag `g8f-2-production-v2`** sebelum docs + docs Tahap B | ops+docs | tag · `docs/evidence/g8f2/produksi-b/` | [ ] |
-| 14 | **T13 sweep Tahap C** — sisa `tab-*/reports-*` (18; kelas di file route saja, N4) + **hapus 7 token lama dari `@theme`** (primary-soft, ink, muted, success, warning, danger, info — N3 G8f-1) + `cek-token-g8f2.mjs` = **0 di semua 31 file** + grep `@theme` = 7 token absen | CSS | `apps/web/src/index.css` + 6 file routes | [ ] |
+| 14 | **T13 sweep Tahap C** — sisa `tab-*/reports-*` (18; kelas di file route saja, N4) + **hapus 7 token lama dari `@theme`** (primary-soft, ink, muted, success, warning, danger, info — N3 G8f-1) + `cek-token-g8f2.mjs` = **0 di semua 31 file** + grep `@theme` = 7 token absen — **N9: arsip bukti 0 SEBELUM menghapus token** | CSS | `apps/web/src/index.css` + 6 file routes | [ ] |
 | 15 | **T14 produksi Tahap C + penutup** — regresi penuh (18 suite) + staging + produksi + **tag `g8f-2-production-v3`** + **SSoT changelog v2.7 "sweep selesai"** + LESSONS + AGENTS + ROADMAP + review /ecc-review + laporan | ops+docs | tag · `docs/evidence/g8f2/produksi-c/` | [ ] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)

@@ -1,0 +1,44 @@
+{
+  "stamp": "0804",
+  "shotDir": "docs/evidence/g8f2/produksi/regresi/",
+  "bundle": "index-B9llGoe-.js",
+  "env": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-B9llGoe-.js"
+    },
+    {
+      "nama": "CEK1 label seksi tetap",
+      "lulus": true,
+      "detail": "Identitas toko=true · Rekening pembayaran=true"
+    },
+    {
+      "nama": "CEK2 kartu WA usaha",
+      "lulus": true,
+      "detail": "judul=true tautan wa.me/6281299998888=true salin=true"
+    },
+    {
+      "nama": "CEK2b kontak kosong",
+      "lulus": true,
+      "detail": "empty-state \"Belum diisi\"=true · tanpa tautan wa.me=true; kontak fixture di-restore"
+    },
+    {
+      "nama": "CEK3 kartu profil",
+      "lulus": true,
+      "detail": "nama=true status katalog=true"
+    },
+    {
+      "nama": "CEK4 absensi elemen terlarang",
+      "lulus": true,
+      "detail": "nol dari 5 pola"
+    },
+    {
+      "nama": "CEK5 viewport HP",
+      "lulus": true,
+      "detail": "kartu WA=true profil=true"
+    }
+  ],
+  "tanpa_pii": true
+}
