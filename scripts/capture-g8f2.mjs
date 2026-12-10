@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-undef */
 // G8f-2 T7 — capture AFTER 6 halaman Tahap A (beranda/orders/produk/pengaturan/
 // paste/pelanggan) 2 viewport. Pola capture-stitch3-screens (magic link TEST-only).
 // Pemakaian:
