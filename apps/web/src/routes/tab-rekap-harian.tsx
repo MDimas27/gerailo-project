@@ -122,7 +122,6 @@ export function TabRekapHarian({
       return (data ?? []) as unknown as BarisKasWib[];
     },
   });
-
   // Order per hari (created_at) — "N order" jujur (desain "order selesai"
   // tidak bersumber data: tidak ada kolom tanggal_selesai — dinyatakan).
   const orderRows = useQuery({

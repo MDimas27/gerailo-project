@@ -20,10 +20,12 @@ const kas = (
   tanggal: string,
   debit: bigint | number,
   kredit: bigint | number,
+  kode: string = "1-1010",
 ): BarisKasWib => ({
   tanggal,
   debit,
   kredit,
+  kode,
 });
 
 /** Ambil bucket terakhir dengan guard ketat (noUncheckedIndexedAccess). */
@@ -86,6 +88,24 @@ describe("groupingRekapWib (0029 — 7 hari kalender WIB)", () => {
     expect(hariIni.masuk).toBe(7000n);
     expect(hariIni.keluar).toBe(5000n);
     expect(hariIni.selisih).toBe(2000n);
+  });
+
+  it("GUARD KODE: baris bukan Kas/Bank TIDAK dihitung (embed filter PostgREST tidak menyaring parent — temuan smoke 0029)", () => {
+    const hari = groupingRekapWib(
+      SEKARANG,
+      [
+        { tanggal: "2026-12-10T03:00:00Z", debit: 65000, kredit: 0, kode: "1-1010" }, // T1 kas
+        { tanggal: "2026-12-10T03:00:00Z", debit: 0, kredit: 65000, kode: "4-4010" }, // pendapatan (bukan kas!)
+        { tanggal: "2026-12-10T04:00:00Z", debit: 25000, kredit: 0, kode: "6-6010" }, // beban (bukan kas!)
+        { tanggal: "2026-12-10T04:00:00Z", debit: 0, kredit: 25000, kode: "1-1010" }, // T9 kas keluar
+        { tanggal: "2026-12-10T05:00:00Z", debit: 0, kredit: 1000, kode: null }, // embed null
+      ],
+      [],
+    );
+    const hariIni = terakhir(hari);
+    expect(hariIni.masuk).toBe(65000n);
+    expect(hariIni.keluar).toBe(25000n);
+    expect(hariIni.selisih).toBe(40000n);
   });
 
   it("count order per hari dari orders.created_at (WIB)", () => {

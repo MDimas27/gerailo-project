@@ -11,6 +11,11 @@ export type BarisKasWib = {
   tanggal: string;
   debit: MoneyInput;
   kredit: MoneyInput;
+  /** kode akun (embed accounts) — guard klien WAJIB (temuan smoke 0029:
+   * filter embed PostgREST `accounts.kode=in.(...)` TIDAK menyaring baris
+   * parent — baris bukan kas tetap kembali dengan embed null; pola guard
+   * klien useKasRentangWib). */
+  kode?: string | null;
 };
 
 export type BarisOrderHarian = {
@@ -54,6 +59,10 @@ export function groupingRekapWib(
   }
 
   for (const baris of kas) {
+    // Guard klien (temuan smoke 0029): hanya Kas/Bank — baris embed-null /
+    // kode lain (4-4010 pendapatan, 6-6010 beban, dst.) DIBUANG.
+    const kode = baris.kode ?? "";
+    if (kode !== "1-1010" && kode !== "1-1020") continue;
     const iso = tanggalWibIso(new Date(baris.tanggal));
     const wadah = map.get(iso);
     if (!wadah) continue;

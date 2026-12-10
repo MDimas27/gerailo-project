@@ -1731,7 +1731,11 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   )) as { data: { debit: string; kredit: string }[] };
   let masukHari0029 = 0n;
   let keluarHari0029 = 0n;
+  // Guard klien (temuan smoke 0029): filter embed PostgREST tidak menyaring
+  // parent — baris 6-6010/4-4010 tetap kembali dengan embed null → buang.
   for (const row of Array.isArray(kasRest0029.data) ? kasRest0029.data : []) {
+    const kode = row.accounts?.kode ?? "";
+    if (kode !== "1-1010" && kode !== "1-1020") continue;
     const debit = BigInt(row.debit);
     const kredit = BigInt(row.kredit);
     if (debit > kredit) masukHari0029 += debit - kredit;
