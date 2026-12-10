@@ -386,7 +386,12 @@ export function TabArusKas({
 
       {/* Bottom-sheet detail riwayat (usulan founder b — murni UI, data existing). */}
       {sheetRow ? (
-        <div className="fixed inset-0 z-[60] flex items-end" role="dialog" aria-label="Detail transaksi kas">
+        <div
+          className="fixed inset-0 z-[60] flex items-end"
+          data-sheet-riwayat
+          role="dialog"
+          aria-label="Detail transaksi kas"
+        >
           <button
             aria-label="Tutup detail"
             className="absolute inset-0 bg-inverse-surface/40"

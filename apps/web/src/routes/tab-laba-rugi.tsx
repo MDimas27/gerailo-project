@@ -57,7 +57,7 @@ export function TabLabaRugi({ pnlBulan, labaBersih, labelBulanPnl }: TabLabaRugi
       const { data, error } = await supabase
         .from("v_laba_produk_bulan")
         .select("product_id,nama_produk,qty,pendapatan,hpp,laba")
-        .eq("bulan", bulanParam)
+        .eq("bulan", bulanParam.slice(0, 7))
         .order("laba", { ascending: false })
         .limit(10);
       if (error) {

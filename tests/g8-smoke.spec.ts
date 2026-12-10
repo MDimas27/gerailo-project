@@ -654,6 +654,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   // Mask PII: jangan masukkan href/nomor telepon ke log — hanya flag.
   const waPadaUmp = await itemUmp.locator("a[data-wa='tagih']").count();
   // C3 — ikon arah pada kartu masuk/keluar (item piutang tidak berarah).
+  // C3 — ikon arah pada kartu masuk/keluar (item piutang tidak berarah).
+  // 0029: kartu arah + chips periode di tab Arus Kas — ke sana dulu, kembali.
+  await bukaTab0029(page, "arus-kas");
   const arahIcon = (await page.locator("[data-kartu='inflow'] [data-arah]").count()) +
     (await page.locator("[data-kartu='outflow'] [data-arah]").count());
   // Chips tidak mempengaruhi angka piutang (saldo live).
@@ -664,6 +667,7 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
       .getAttribute("data-angka", { timeout: 15_000 })) ?? "-1",
   );
   await page.locator("[data-chip-periode='BULAN_INI']").click({ timeout: 15_000 });
+  await bukaTab0029(page, "piutang-ump");
   catat(
     "CEK8 piutang & UMP (N1/N2 + C2/C7 G8d)",
     angkaPiutang === totalPiutang && angkaUmp === totalUmp && ctaPadaUmp === 0 &&
@@ -1555,11 +1559,12 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   if (barAda) {
     chipCount = (await barTab.locator("[data-tab-chip]").count()) as number;
     barBg = await gaya(barTab, "backgroundColor");
-    const aktif = barTab.locator("[data-tab-chip='laba-rugi']").first();
+    // Default tab = Arus Kas → chip arus-kas AKTIF, laba-rugi non-aktif.
+    const aktif = barTab.locator("[data-tab-chip='arus-kas']").first();
     aktifBg = await gaya(aktif, "backgroundColor");
     aktifWarna = await gaya(aktif, "color");
     aktifBobot = await gaya(aktif, "fontWeight");
-    const nonaktif = barTab.locator("[data-tab-chip='arus-kas']").first();
+    const nonaktif = barTab.locator("[data-tab-chip='laba-rugi']").first();
     nonaktifWarna = await gaya(nonaktif, "color");
     labelChip = ((await barTab.innerText().catch(() => "")) as string).toLowerCase();
   }
@@ -1669,13 +1674,23 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   let filterCount = -1;
   let umpNilai = -1;
   let sisaNilai = -1;
+  let daftarSemua = -1;
   let daftarLewat = -1;
   await tabChip("piutang-ump").click({ timeout: 15_000 }).catch(() => {});
   const panelPiutangSel = page.locator("[data-tab-panel='piutang-ump']");
   if ((await panelPiutangSel.count()) > 0) {
     filterCount = (await panelPiutangSel.locator("[data-filter-piutang]").count()) as number;
-    umpNilai = await nilaiAman(panelPiutangSel.locator("[data-nilai='ump']").first());
-    sisaNilai = await nilaiAman(panelPiutangSel.locator("[data-nilai='piutang']").first());
+    // Nilai kartu ringkasan = data-angka (data-nilai = nama kunci).
+    const angkaAman = async (sel: Locator): Promise<number> => {
+      try {
+        return Number((await sel.getAttribute("data-angka", { timeout: 15_000 })) ?? "-1");
+      } catch {
+        return -1;
+      }
+    };
+    umpNilai = await angkaAman(panelPiutangSel.locator("[data-nilai='ump']").first());
+    sisaNilai = await angkaAman(panelPiutangSel.locator("[data-nilai='piutang']").first());
+    daftarSemua = (await panelPiutangSel.locator("[data-kartu-piutang]").count()) as number;
     await panelPiutangSel
       .locator("[data-filter-piutang='JATUH_TEMPO']")
       .click({ timeout: 15_000 })
@@ -1685,8 +1700,9 @@ test("G8c: keuangan — chips, P&L, piutang+Catat Lunas, ubah kategori", async (
   await tabChip("arus-kas").click({ timeout: 15_000 }).catch(() => {});
   catat(
     "CEK33 Piutang & UMP (2 kartu + 4 filter live + daftar berubah)",
-    filterCount === 4 && umpNilai === umpHarapan && sisaNilai === sisaHarapan && daftarLewat >= 0,
-    `filter=${filterCount} ump=${umpNilai}/${umpHarapan} sisa=${sisaNilai}/${sisaHarapan} daftarJatuhTempo=${daftarLewat}`,
+    filterCount === 4 && umpNilai === umpHarapan && sisaNilai === sisaHarapan &&
+      daftarLewat >= 0 && daftarLewat <= daftarSemua,
+    `filter=${filterCount} ump=${umpNilai}/${umpHarapan} sisa=${sisaNilai}/${sisaHarapan} daftarSemua=${daftarSemua} daftarJatuhTempo=${daftarLewat}`,
   );
 
   // CEK34 - riwayat item tap -> bottom-sheet detail (usulan founder b).
