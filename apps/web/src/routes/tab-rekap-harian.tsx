@@ -105,39 +105,58 @@ export function TabRekapHarian({
   }, []);
 
   // Kas 7 hari (journal_lines WIB — pola G8c; read-only RLS owner).
+  // PAGINASI WAJIB: PGRST default limit 1000 — data uji staging >1000 baris
+  // membuat bucket parsial (temuan smoke 0029: UI masuk ≠ REST).
   const kasRows = useQuery({
     queryKey: ["rekap-kas-7hari", businessId, mulai7Iso],
     enabled: Boolean(businessId),
     queryFn: async (): Promise<BarisKasWib[]> => {
-      const { data, error } = await supabase
-        .from("journal_lines")
-        .select("debit,kredit,tanggal,accounts(kode)")
-        .eq("business_id", businessId as string)
-        .in("accounts.kode", ["1-1010", "1-1020"])
-        .gte("tanggal", mulai7Iso)
-        .lt("tanggal", selesaiIso);
-      if (error) {
-        throw error;
+      const semuanya: BarisKasWib[] = [];
+      const HAL = 1000;
+      for (let dari = 0; dari < 20_000; dari += HAL) {
+        const { data, error } = await supabase
+          .from("journal_lines")
+          .select("debit,kredit,tanggal,accounts(kode)")
+          .eq("business_id", businessId as string)
+          .in("accounts.kode", ["1-1010", "1-1020"])
+          .gte("tanggal", mulai7Iso)
+          .lt("tanggal", selesaiIso)
+          .range(dari, dari + HAL - 1);
+        if (error) {
+          throw error;
+        }
+        const halaman = (data ?? []) as unknown as BarisKasWib[];
+        semuanya.push(...halaman);
+        if (halaman.length < HAL) break;
       }
-      return (data ?? []) as unknown as BarisKasWib[];
+      return semuanya;
     },
   });
   // Order per hari (created_at) — "N order" jujur (desain "order selesai"
   // tidak bersumber data: tidak ada kolom tanggal_selesai — dinyatakan).
+  // PAGINASI sama (bisa >1000 order/7 hari pada data uji).
   const orderRows = useQuery({
     queryKey: ["rekap-order-7hari", businessId, mulai7Iso],
     enabled: Boolean(businessId),
     queryFn: async (): Promise<{ tanggal: string }[]> => {
-      const { data, error } = await supabase
-        .from("orders")
-        .select("created_at")
-        .eq("business_id", businessId as string)
-        .gte("created_at", mulai7Iso)
-        .lt("created_at", selesaiIso);
-      if (error) {
-        throw error;
+      const semuanya: { tanggal: string }[] = [];
+      const HAL = 1000;
+      for (let dari = 0; dari < 20_000; dari += HAL) {
+        const { data, error } = await supabase
+          .from("orders")
+          .select("created_at")
+          .eq("business_id", businessId as string)
+          .gte("created_at", mulai7Iso)
+          .lt("created_at", selesaiIso)
+          .range(dari, dari + HAL - 1);
+        if (error) {
+          throw error;
+        }
+        const halaman = (data ?? []).map((row: { created_at: string }) => ({ tanggal: row.created_at }));
+        semuanya.push(...halaman);
+        if (halaman.length < HAL) break;
       }
-      return (data ?? []).map((row: { created_at: string }) => ({ tanggal: row.created_at }));
+      return semuanya;
     },
   });
 
