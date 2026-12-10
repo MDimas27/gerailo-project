@@ -1,0 +1,57 @@
+{
+  "beranda_cta": [
+    "beranda_operasional::100|</div>",
+    "beranda_operasional::101|</div>",
+    "beranda_operasional::102|</div>",
+    "beranda_operasional::103|<div class=\"relative z-10 flex gap-2\">",
+    "beranda_operasional::104|<button class=\"flex-1 h-11 px-4 rounded-xl bg-surface text-primary-container font-label-lg text-label-lg shadow-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2\" type=\"button\">",
+    "beranda_operasional::105|<span class=\"material-symbols-outlined text-[20px]\">content_paste</span>",
+    "beranda_operasional::106|Tempel Chat Sekarang",
+    "beranda_operasional::107|</button>",
+    "beranda_operasional::108|</div>"
+  ],
+  "kelola_tab": [
+    "kelola_pesanan::40|<span>Menunggu Bayar</span>",
+    "kelola_pesanan::41|<span class=\"px-1.5 py-0.2 rounded-full bg-status-warning/15 text-status-warning font-label-sm text-[10px] font-bold\">4</span>",
+    "kelola_pesanan::42|</button>",
+    "kelola_pesanan::43|<button aria-selected=\"false\" class=\"shrink-0 h-9 px-3.5 rounded-full font-label-md text-label-md bg-surface text-on-surface-variant hover:bg-surface-container shadow-sm flex items-center gap-1.5 transition-colors\" role=\"tab\">",
+    "kelola_pesanan::44|<span>Diproses</span>",
+    "kelola_pesanan::45|<span class=\"px-1.5 py-0.2 rounded-full bg-surface-container text-primary font-label-sm text-[10px] font-bold\">6</span>",
+    "kelola_pesanan::46|</button>",
+    "kelola_pesanan::47|<button aria-selected=\"false\" class=\"shrink-0 h-9 px-3.5 rounded-full font-label-md text-label-md bg-surface text-on-surface-variant hover:bg-surface-container shadow-sm flex items-center gap-1.5 transition-colors\" role=\"tab\">",
+    "kelola_pesanan::48|<span>Siap Dikirim</span>"
+  ],
+  "katalog_cta": [
+    "katalog_produk_publik::118|<div class=\"flex items-center justify-between px-space-md py-2.5 bg-surface-container-low/70\">",
+    "katalog_produk_publik::119|<div class=\"flex items-center gap-1.5 text-status-success font-label-md text-label-md\">",
+    "katalog_produk_publik::120|<span class=\"w-2 h-2 rounded-full bg-status-success\"></span>",
+    "katalog_produk_publik::121|<span>Tersedia</span>",
+    "katalog_produk_publik::122|</div>",
+    "katalog_produk_publik::123|<button class=\"h-9 px-3.5 rounded-lg bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1.5 active:bg-primary-container transition-colors shadow-sm\" onclick=\"orderProductWA(&#39;Sambal Cumi Pedas Juara (200g)&#39;, 45000)\" type=\"button\">",
+    "katalog_produk_publik::124|<span class=\"material-symbols-outlined text-[16px]\" style=\"font-variation-settings: &#39;FILL&#39; 1;\">chat</span>",
+    "katalog_produk_publik::125|<span>Pesan via WA</span>",
+    "katalog_produk_publik::126|</button>",
+    "katalog_produk_publik::127|</div>",
+    "katalog_produk_publik::128|</article>"
+  ],
+  "detail_cta": [
+    "<button aria-label=\"Kembali\" class=\"w-10 h-10 -ml-1.5 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors\" onclick=\"history.back()\">",
+    "<button aria-label=\"Bagikan link WhatsApp\" class=\"w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-secondary-container/50 active:bg-secondary-container transition-colors\">",
+    "<div class=\"absolute -right-6 -bottom-6 w-28 h-28 rounded-full bg-secondary-container/30 pointer-events-none\">",
+    "<div class=\"absolute top-3.5 left-4 right-4 h-0.5 bg-surface-container -z-0\">",
+    "<div class=\"absolute top-3.5 left-4 w-1/2 h-0.5 bg-primary-container -z-0 transition-all duration-500\">",
+    "<div class=\"w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs\">",
+    "<div class=\"w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center shadow-xs\">",
+    "<div class=\"w-7 h-7 rounded-full bg-surface-container text-text-secondary flex items-center justify-center\">"
+  ],
+  "pelacakan_cta": [
+    "<div class=\"w-12 h-12 rounded-full overflow-hidden bg-surface-container flex items-center justify-center relative shrink-0\">",
+    "<div class=\"bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full font-label-sm text-label-sm uppercase font-semibold\">",
+    "<div class=\"mt-3.5 bg-surface-container-low rounded-lg p-3 text-on-surface\">",
+    "<span class=\"animate-ping absolute inline-flex h-full w-full rounded-full bg-primary-container opacity-75\">",
+    "<span class=\"relative inline-flex rounded-full h-2.5 w-2.5 bg-primary-container\">",
+    "<div class=\"bg-surface-container text-primary font-label-sm text-label-sm px-2.5 py-1 rounded-md text-right\">",
+    "<div class=\"bg-surface-container-lowest rounded-lg p-3 mb-4 shadow-xs flex items-center space-x-3\">",
+    "<div class=\"w-9 h-9 rounded-lg bg-secondary-container text-primary-container flex items-center justify-center shrink-0\">"
+  ]
+}

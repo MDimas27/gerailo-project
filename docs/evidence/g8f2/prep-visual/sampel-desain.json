@@ -1,0 +1,225 @@
+{
+  "beranda_operasional": {
+    "Tempel Chat Sekarang": [
+      {
+        "barisKe": 106,
+        "ctx": [
+          "<span class=\"material-symbols-outlined text-[20px]\">content_paste</span>",
+          "Tempel Chat Sekarang",
+          "</button>"
+        ]
+      }
+    ],
+    "Penjualan Hari Ini": [
+      {
+        "barisKe": 24,
+        "ctx": [
+          "<section class=\"flex flex-col gap-space-sm\">",
+          "<!-- Featured Metric: Penjualan Hari Ini -->",
+          "<div class=\"bg-surface rounded-2xl p-space-lg shadow-sm flex flex-col gap-2 relative overflow-hidden\">"
+        ]
+      },
+      {
+        "barisKe": 32,
+        "ctx": [
+          "</div>",
+          "<span class=\"font-label-md text-label-md text-text-secondary\">Penjualan Hari Ini</span>",
+          "</div>"
+        ]
+      }
+    ],
+    "Perlu Ditangani Segera": [
+      {
+        "barisKe": 132,
+        "ctx": [
+          "</section>",
+          "<!-- 4. Perlu Ditangani Segera (Action-Oriented Task Cards) -->",
+          "<section class=\"flex flex-col gap-space-sm\">"
+        ]
+      },
+      {
+        "barisKe": 136,
+        "ctx": [
+          "<div class=\"flex items-center gap-1.5\">",
+          "<h2 class=\"font-label-lg text-label-lg text-on-surface\">Perlu Ditangani Segera</h2>",
+          "<span class=\"px-1.5 py-0.5 rounded-full bg-status-danger text-on-primary font-label-sm text-[10px] font-bold\">4</span>"
+        ]
+      }
+    ]
+  },
+  "kelola_pesanan": {
+    "Lunas": [
+      {
+        "barisKe": 209,
+        "ctx": [
+          "<span class=\"inline-flex items-center gap-1 text-status-success font-label-sm text-label-sm\">",
+          "<span class=\"material-symbols-outlined text-[14px]\">task_alt</span> Lunas (QRIS)",
+          "</span>"
+        ]
+      },
+      {
+        "barisKe": 297,
+        "ctx": [
+          "<span class=\"inline-flex items-center gap-1 text-status-success font-label-sm text-label-sm\">",
+          "<span class=\"material-symbols-outlined text-[14px]\">check_circle</span> Lunas",
+          "</span>"
+        ]
+      }
+    ],
+    "Siap Dikirim": [
+      {
+        "barisKe": 48,
+        "ctx": [
+          "<button aria-selected=\"false\" class=\"shrink-0 h-9 px-3.5 rounded-full font-label-md text-label-md bg-surface text-on-surface-variant hover:bg-surface-container shadow-sm flex items-center gap-1.5 transition-colors\" role=\"tab\">",
+          "<span>Siap Dikirim</span>",
+          "<span class=\"px-1.5 py-0.2 rounded-full bg-surface-container text-status-info font-label-sm text-[10px] font-bold\">5</span>"
+        ]
+      },
+      {
+        "barisKe": 181,
+        "ctx": [
+          "</article>",
+          "<!-- Card 3: Produk — Siap Dikirim -->",
+          "<article class=\"bg-surface rounded-xl p-4 shadow-sm flex flex-col gap-3 transition-all\" data-type=\"order\">"
+        ]
+      }
+    ],
+    "Pesan Baru": []
+  },
+  "detail_order_pembayaran": {
+    "Tagih via WhatsApp": [],
+    "Lacak Paket": [],
+    "Tandai": []
+  },
+  "produk_stok": {
+    "Tersedia": [
+      {
+        "barisKe": 104,
+        "ctx": [
+          "</div>",
+          "<!-- Card 1: Stok Tersedia -->",
+          "<article class=\"bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative\">"
+        ]
+      },
+      {
+        "barisKe": 123,
+        "ctx": [
+          "<span class=\"w-1.5 h-1.5 rounded-full bg-status-success\"></span>",
+          "Tersedia: 48 pcs",
+          "</span>"
+        ]
+      }
+    ],
+    "Stok Menipis": [
+      {
+        "barisKe": 92,
+        "ctx": [
+          "<button class=\"category-chip shrink-0 px-3.5 py-1.5 rounded-full bg-surface text-status-warning font-label-md text-label-md shadow-sm hover:bg-surface-container transition-colors flex items-center gap-1\" type=\"button\">",
+          "<span class=\"w-1.5 h-1.5 rounded-full bg-status-warning\"></span>Stok Menipis",
+          "</button>"
+        ]
+      },
+      {
+        "barisKe": 153,
+        "ctx": [
+          "</article>",
+          "<!-- Card 2: Stok Menipis -->",
+          "<article class=\"bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative\">"
+        ]
+      }
+    ]
+  },
+  "pengaturan_usaha": {
+    "Aktif": [
+      {
+        "barisKe": 37,
+        "ctx": [
+          "<span class=\"w-1.5 h-1.5 rounded-full bg-status-success\"></span>",
+          "Toko Resmi Aktif",
+          "</div>"
+        ]
+      },
+      {
+        "barisKe": 99,
+        "ctx": [
+          "<span class=\"font-label-md text-label-md text-on-surface font-semibold\">Paket STARTER</span>",
+          "<span class=\"px-2 py-0.5 rounded-full bg-primary-container text-on-primary font-label-sm text-[10px] font-semibold\">Aktif</span>",
+          "</div>"
+        ]
+      }
+    ],
+    "Ubah Profil": [
+      {
+        "barisKe": 43,
+        "ctx": [
+          "<span class=\"material-symbols-outlined text-[18px]\">storefront</span>",
+          "Ubah Profil &amp; Katalog Menu",
+          "</button>"
+        ]
+      }
+    ]
+  },
+  "smart_paste_whatsapp": {
+    "Tempel": [
+      {
+        "barisKe": 44,
+        "ctx": [
+          "<div class=\"relative rounded-lg bg-background p-space-sm focus-within:bg-surface focus-within:shadow-md transition-all\">",
+          "<textarea class=\"w-full bg-transparent font-body-sm text-body-sm text-on-surface focus:outline-none resize-none leading-relaxed\" id=\"rawChatInput\" placeholder=\"Tempel chat pembeli di sini...\" rows=\"4\">Halo kak Rena, saya mau pesan Sambal Cumi Pedas 2 toples sa",
+          "<div class=\"flex justify-between items-center pt-2 mt-1\">"
+        ]
+      },
+      {
+        "barisKe": 299,
+        "ctx": [
+          "rawTextarea.value = '';",
+          "rawTextarea.placeholder = 'Tempel chat WhatsApp baru di sini...';",
+          "rawTextarea.focus();"
+        ]
+      }
+    ],
+    "Cocok": [
+      {
+        "barisKe": 82,
+        "ctx": [
+          "<span class=\"material-symbols-outlined text-[13px]\" style=\"font-variation-settings: &#39;FILL&#39; 1;\">check_circle</span>",
+          "Cocok",
+          "</span>"
+        ]
+      },
+      {
+        "barisKe": 138,
+        "ctx": [
+          "<h3 class=\"font-label-lg text-label-lg text-on-surface truncate\">Sambal Cumi Pedas (200gr)</h3>",
+          "<span class=\"px-1.5 py-0.5 rounded bg-secondary-container text-status-success font-label-sm text-[10px] shrink-0 font-semibold\">Cocok</span>",
+          "</div>"
+        ]
+      }
+    ]
+  },
+  "katalog_produk_publik": {
+    "Pesan via WA": [
+      {
+        "barisKe": 125,
+        "ctx": [
+          "<span class=\"material-symbols-outlined text-[16px]\" style=\"font-variation-settings: &#39;FILL&#39; 1;\">chat</span>",
+          "<span>Pesan via WA</span>",
+          "</button>"
+        ]
+      },
+      {
+        "barisKe": 153,
+        "ctx": [
+          "<span class=\"material-symbols-outlined text-[16px]\" style=\"font-variation-settings: &#39;FILL&#39; 1;\">chat</span>",
+          "<span>Pesan via WA</span>",
+          "</button>"
+        ]
+      }
+    ],
+    "Promo": []
+  },
+  "pelacakan_pesanan_pembeli": {
+    "Saya sudah transfer": [],
+    "Status terkini": []
+  }
+}

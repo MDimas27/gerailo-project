@@ -1,0 +1,16 @@
+{
+  "stamp": "PREP-STEP0-G8F2",
+  "sumber": "Code Mode MCP tools.stitch.download_file (projects/9722280792257201400/files/{node})",
+  "metode": "FNV-1a 32-bit UTF-16 code units padStart(8) — DUA metrik: raw EOL-normalized (\\r\\n→\\n) + teks strip-tag (#110-3/#107-1); get_project updateTime 2026-12-09T23:25:02.342418Z = IDENTIK catatan 0029 (AGENTS) — desain tidak berubah sejak cycle 0029",
+  "screens": {
+    "beranda_operasional": { "node": "node_6f3cc2b7ec03438ca924d9abbaa0b28c", "rawLen": 238274, "rawHash": "175cf393", "teksLen": 1739, "teksHash": "22f0702c", "baris": 341 },
+    "kelola_pesanan": { "node": "node_d18ab99fec2a4bdab63508ed9f13de0b", "rawLen": 745819, "rawHash": "167c2ba7", "teksLen": 1815, "teksHash": "8f5305e4", "baris": 402 },
+    "detail_order_pembayaran": { "node": "node_92c0031f95714499a094d4c438ec09d7", "rawLen": 314463, "rawHash": "29c30c9f", "teksLen": 2085, "teksHash": "37953d97", "baris": 529 },
+    "produk_stok": { "node": "node_5ca8605338ee4a778dd828f5ae9818ca", "rawLen": 992745, "rawHash": "30218504", "teksLen": 1342, "teksHash": "7a902f21", "baris": 288 },
+    "smart_paste_whatsapp": { "node": "node_6a006d2641c243479f2ad9452f604fae", "rawLen": 660030, "rawHash": "f9609f54", "teksLen": 1842, "teksHash": "7a1178b6", "baris": 376 },
+    "pengaturan_usaha": { "node": "node_6931a775782c462fb48775f32703dcea", "rawLen": 329878, "rawHash": "0cbaeaf8", "teksLen": 3365, "teksHash": "d5a1848a", "baris": 594 },
+    "katalog_produk_publik": { "node": "node_e18a480682b14452a6de80f304dea853", "rawLen": 1226176, "rawHash": "a14a5110", "teksLen": 1582, "teksHash": "b1326c83", "baris": 363 },
+    "pelacakan_pesanan_pembeli": { "node": "node_5d9ebd43e5fe46969fc036f8d32c2756", "rawLen": 477911, "rawHash": "7e725089", "teksLen": 1864, "teksHash": "974d1f9d", "baris": 310 }
+  },
+  "tanpa_pii": true
+}
