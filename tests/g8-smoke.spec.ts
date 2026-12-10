@@ -106,6 +106,17 @@ async function ambilJwt(): Promise<string> {
   });
 }
 
+/** 0029 — id usaha utama UI (usePrimaryBusiness = order created_at ASC, pertama);
+ * REST CEK baru wajib discope (user bisa punya >1 usaha uji — temuan smoke). */
+async function idUsahaUtama0029(jwt: string): Promise<string> {
+  const res = (await rest(
+    "GET",
+    "businesses?select=id&order=created_at.asc&limit=1",
+    jwt,
+  )) as { data: { id: string }[] };
+  return res.data[0]?.id ?? "";
+}
+
 type BarisJurnal = { debit: string; kredit: string; accounts: { kode: string } };
 
 /** Metrik kas/bank RENTANG WIB — formula dideklarasikan (dipakai UI & spec sama). */
@@ -1626,16 +1637,17 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
 
   // CEK32 - tab Laba Rugi = REST (v_pnl_bulan bulan WIB + v_laba_produk_bulan).
   const bulanWibLaba = hariIniWib().slice(0, 7);
+  const idUsaha = await idUsahaUtama0029(jwt);
   const pnlLaba = (await rest(
     "GET",
-    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWibLaba}-01`,
+    `v_pnl_bulan?select=pendapatan,hpp,beban,laba_kotor&bulan=eq.${bulanWibLaba}-01&business_id=eq.${idUsaha}`,
     jwt,
   )) as { data: { pendapatan: string; hpp: string; beban: string; laba_kotor: string }[] };
   const pnlLabaRow = pnlLaba.data[0];
   const harapanBersih = Number(pnlLabaRow?.laba_kotor ?? "0") - Number(pnlLabaRow?.beban ?? "0");
   const labaProdukRest = (await rest(
     "GET",
-    "v_laba_produk_bulan?select=nama_produk,qty,pendapatan,hpp,laba&order=laba.desc&limit=3",
+    `v_laba_produk_bulan?select=nama_produk,qty,pendapatan,hpp,laba&order=laba.desc&limit=3&business_id=eq.${idUsaha}`,
     jwt,
   )) as { data: { nama_produk: string; qty: string; laba: string }[] };
   const produkRest = Array.isArray(labaProdukRest.data) ? labaProdukRest.data : [];
@@ -1673,7 +1685,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   // CEK33 - tab Piutang & UMP: filter 4 chip + angka = v_piutang_ump REST.
   const piutangRest = (await rest(
     "GET",
-    "v_piutang_ump?select=piutang,uang_muka,nomor",
+    `v_piutang_ump?select=piutang,uang_muka,nomor&business_id=eq.${idUsaha}`,
     jwt,
   )) as { data: { piutang: string; uang_muka: string; nomor: string }[] };
   const piutangRows = Array.isArray(piutangRest.data) ? piutangRest.data : [];
@@ -1736,7 +1748,7 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
   const rentangHari = rentangWib("HARI_INI");
   const kasRest0029 = (await rest(
     "GET",
-    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)&tanggal=gte.${rentangHari.mulai}&tanggal=lt.${rentangHari.selesai}`,
+    `journal_lines?select=debit,kredit,accounts(kode)&accounts.kode=in.(1-1010,1-1020)&business_id=eq.${idUsaha}&tanggal=gte.${rentangHari.mulai}&tanggal=lt.${rentangHari.selesai}`,
     jwt,
   )) as { data: { debit: string; kredit: string }[] };
   let masukHari0029 = 0n;
