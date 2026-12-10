@@ -43,7 +43,7 @@ import { BUCKET_GAMBAR, urlGambarPublik } from "@/lib/katalog-media";
 import { batasDeskripsi, profilUsahaSchema } from "@/lib/profil-usaha";
 
 const fieldClass =
-  "min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
+  "min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all";
 
 // Label jenis usaha (presentasi; pola map lokal sama dengan home.tsx).
 const jenisLabel: Record<string, string> = {
@@ -67,23 +67,23 @@ export function SettingsPage() {
 
       {profil.data?.profil ? (
         <>
-          <section className="flex items-center gap-3 rounded-card border border-border bg-surface p-4">
+          <section className="flex items-center gap-3 rounded-2xl bg-surface p-4 shadow-sm">
             {profil.data.profil.logo_path ? (
               <img
                 alt={`Logo ${profil.data.profil.nama_toko}`}
-                className="size-16 shrink-0 rounded-full border border-border object-cover"
+                className="size-16 shrink-0 rounded-full object-cover"
                 src={urlGambarPublik(profil.data.profil.logo_path)}
               />
             ) : (
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-primary-soft text-lg font-bold text-primary">
+              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-secondary-container font-headline-sm font-bold text-headline-sm text-primary">
                 {(profil.data.profil.nama_toko ?? business?.nama ?? "T").slice(0, 1).toUpperCase()}
               </span>
             )}
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-bold text-ink">
+              <p className="truncate font-label-lg font-bold text-label-lg text-on-surface">
                 {profil.data.profil.nama_toko}
               </p>
-              <p className="truncate text-xs text-muted">
+              <p className="truncate font-body-sm text-body-sm text-secondary">
                 {business ? (jenisLabel[business.jenis] ?? business.jenis) : ""} ·{" "}
                 {profil.data.profil.katalog_aktif
                   ? "Katalog publik aktif"
@@ -99,9 +99,9 @@ export function SettingsPage() {
       <FormProfilUsaha />
 
       {profil.isPending ? (
-        <p className="text-sm text-muted">Memuat pengaturan…</p>
+        <p className="font-body-md font-medium text-body-md text-secondary">Memuat pengaturan…</p>
       ) : profil.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat pengaturan. Coba muat ulang halaman.
         </p>
       ) : (
@@ -127,7 +127,7 @@ export function SettingsPage() {
         </>
       )}
 
-      <p className="border-t border-border pt-4 text-xs text-muted">
+      <p className="border-t border-border pt-4 font-body-sm text-body-sm text-secondary">
         <Link className="underline decoration-dotted" to="/privasi">
           Kebijakan Privasi
         </Link>{" "}
@@ -162,15 +162,15 @@ function KartuWaUsaha({ kontak }: { kontak: string | null }) {
   };
 
   return (
-    <section className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4">
-      <h2 className="text-base font-semibold text-ink">Nomor WhatsApp Usaha</h2>
+    <section className="flex flex-col gap-2 rounded-2xl bg-surface p-4 shadow-sm">
+      <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Nomor WhatsApp Usaha</h2>
       {kontak ? (
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-ink">{kontak}</p>
+            <p className="truncate font-label-lg font-semibold text-label-lg text-on-surface">{kontak}</p>
             {wa ? (
               <a
-                className="text-xs font-medium text-primary underline decoration-dotted"
+                className="font-label-md font-medium text-label-md text-primary underline decoration-dotted"
                 href={wa}
                 rel="noreferrer"
                 target="_blank"
@@ -180,7 +180,7 @@ function KartuWaUsaha({ kontak }: { kontak: string | null }) {
             ) : null}
           </div>
           <button
-            className="shrink-0 rounded-lg border border-border px-3 py-1.5 text-xs font-semibold text-primary hover:bg-secondary-container"
+            className="shrink-0 rounded-xl bg-surface-container px-3 py-1.5 font-label-md text-label-md text-primary"
             onClick={() => void salin()}
             type="button"
           >
@@ -188,11 +188,11 @@ function KartuWaUsaha({ kontak }: { kontak: string | null }) {
           </button>
         </div>
       ) : (
-        <p className="text-sm text-muted">
+        <p className="font-body-md font-medium text-body-md text-secondary">
           Belum diisi — lengkapi nomor WA di bagian <strong>Identitas toko</strong> di bawah.
         </p>
       )}
-      <p className="text-xs text-muted">
+      <p className="font-body-sm text-body-sm text-secondary">
         Digunakan untuk tombol pesan katalog &amp; kirim link pelacakan pelanggan.
       </p>
     </section>
@@ -209,7 +209,7 @@ function FormProfilUsaha() {
   if (businesses.isPending || profil.isPending) {
     return (
       <Card>
-        <p className="text-sm text-muted">Memuat profil usaha…</p>
+        <p className="font-body-md font-medium text-body-md text-secondary">Memuat profil usaha…</p>
       </Card>
     );
   }
@@ -217,7 +217,7 @@ function FormProfilUsaha() {
   if (businesses.error || profil.error || !business) {
     return (
       <Card>
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           Gagal memuat profil usaha. Coba muat ulang halaman.
         </p>
       </Card>
@@ -275,15 +275,15 @@ function FormProfilFields({
   return (
     <Card className="flex flex-col gap-4">
       <div>
-        <h2 className="text-base font-semibold text-ink">Profil usaha</h2>
-        <p className="mt-0.5 text-xs text-muted">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Profil usaha</h2>
+        <p className="mt-0.5 font-body-sm text-body-sm text-secondary">
           Data dasar usaha untuk pencatatan internal. Tidak tampil di halaman
           pembeli maupun katalog.
         </p>
       </div>
 
       <form className="flex flex-col gap-3" onSubmit={(event) => void kirim(event)}>
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        <label className="flex flex-col gap-1 font-body-md font-medium text-body-md text-on-surface">
           Nama usaha
           <input
             className={fieldClass}
@@ -294,7 +294,7 @@ function FormProfilFields({
           />
         </label>
 
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        <label className="flex flex-col gap-1 font-body-md font-medium text-body-md text-on-surface">
           Jenis usaha
           <input
             className={fieldClass}
@@ -305,7 +305,7 @@ function FormProfilFields({
           />
         </label>
 
-        <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+        <label className="flex flex-col gap-1 font-body-md font-medium text-body-md text-on-surface">
           Metode pembayaran utama
           <select
             className={fieldClass}
@@ -323,11 +323,11 @@ function FormProfilFields({
           <Button disabled={sibuk} type="submit">
             {sibuk ? "Menyimpan..." : "Simpan profil usaha"}
           </Button>
-          {sukses ? <p className="text-sm font-medium text-success">{sukses}</p> : null}
+          {sukses ? <p className="font-body-md font-medium text-body-md text-status-success">{sukses}</p> : null}
         </div>
 
         {galat ? (
-          <p className="text-sm font-medium text-danger" role="alert">
+          <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
             {galat}
           </p>
         ) : null}
@@ -365,15 +365,15 @@ function FormIdentitasToko({
   return (
     <Card className="flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold text-ink">Identitas toko</h2>
-        <p className="text-xs text-muted">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Identitas toko</h2>
+        <p className="font-body-sm text-body-sm text-secondary">
           Yang dilihat pembeli di halaman transaksi (/t/…) dan katalog publik
           (/toko/…). Default nama toko: nama usaha (
           {namaUsaha}).
         </p>
       </div>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
         Nama toko (tampil ke pembeli)
         <input
           autoComplete="organization"
@@ -383,7 +383,7 @@ function FormIdentitasToko({
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
         Kontak / nomor WhatsApp toko (opsional)
         <input
           inputMode="tel"
@@ -394,7 +394,7 @@ function FormIdentitasToko({
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
         Alamat singkat (opsional)
         <input
           placeholder="Jl. Sosis 1, Bekasi"
@@ -404,7 +404,7 @@ function FormIdentitasToko({
         />
       </label>
 
-      <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
         Deskripsi singkat toko (maks {batasDeskripsi})
         <textarea
           className={`${fieldClass} min-h-20 py-2`}
@@ -413,7 +413,7 @@ function FormIdentitasToko({
           placeholder="Contoh: Sambal rumahan tanpa pengawet, kirim se-Indonesia."
           value={deskripsi}
         />
-        <span className="text-xs font-normal text-muted">
+        <span className="font-body-sm font-normal text-body-sm text-secondary">
           {deskripsi.length}/{batasDeskripsi} — tampil di header katalog publik.
         </span>
       </label>
@@ -429,12 +429,12 @@ function FormIdentitasToko({
       />
 
       {galat ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           {galat}
         </p>
       ) : null}
       {sukses ? (
-        <p className="text-sm font-medium text-success">{sukses}</p>
+        <p className="font-body-md font-medium text-body-md text-status-success">{sukses}</p>
       ) : null}
 
       <Button
@@ -521,15 +521,15 @@ function DaftarRekening({
   return (
     <Card className="flex flex-col gap-4 p-5">
       <div className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold text-ink">Rekening pembayaran</h2>
-        <p className="text-xs text-muted">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Rekening pembayaran</h2>
+        <p className="font-body-sm text-body-sm text-secondary">
           Rekening aktif tampil sebagai instruksi bayar di halaman pembeli.
           Nonaktifkan bila salah — jangan dihapus.
         </p>
       </div>
 
       {rekening.length === 0 ? (
-        <p className="text-sm text-muted">
+        <p className="font-body-md font-medium text-body-md text-secondary">
           Belum ada rekening. Buyer akan diminta menghubungi toko.
         </p>
       ) : (
@@ -537,19 +537,19 @@ function DaftarRekening({
           {rekening.map((rek) => (
             <li
               key={rek.id}
-              className="flex items-center justify-between gap-2 rounded-control border border-border bg-background p-3"
+              className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-low p-3"
             >
               <div className="min-w-0">
-                <p className="text-sm font-semibold text-ink">
+                <p className="font-label-lg font-semibold text-label-lg text-on-surface">
                   {rek.bank}{" "}
-                  <span className="text-xs font-normal text-muted">
+                  <span className="font-body-sm font-normal text-body-sm text-secondary">
                     ({rek.aktif ? "aktif" : "nonaktif"})
                   </span>
                 </p>
-                <p className="font-mono text-sm text-ink tabular-nums">
+                <p className="font-mono text-sm text-on-surface tabular-nums">
                   {rek.nomor_rekening}
                 </p>
-                <p className="text-xs text-muted">a.n. {rek.atas_nama}</p>
+                <p className="font-body-sm text-body-sm text-secondary">a.n. {rek.atas_nama}</p>
               </div>
               <Button
                 variant={rek.aktif ? "secondary" : "primary"}
@@ -575,7 +575,7 @@ function DaftarRekening({
       )}
 
       <div className="flex flex-col gap-2 border-t border-border pt-3">
-        <p className="text-sm font-medium text-ink">Tambah rekening baru</p>
+        <p className="font-body-md font-medium text-body-md text-on-surface">Tambah rekening baru</p>
         <input
           placeholder="Nama bank (BCA)"
           className={fieldClass}
@@ -596,7 +596,7 @@ function DaftarRekening({
           onChange={(e) => setForm({ ...form, atas_nama: e.target.value })}
         />
         {galat ? (
-          <p role="alert" className="text-xs font-medium text-danger">
+          <p role="alert" className="font-label-sm font-medium text-label-sm text-status-danger">
             {galat}
           </p>
         ) : null}
@@ -667,29 +667,29 @@ function KartuQris() {
   return (
     <Card className="flex flex-col gap-3 p-5">
       <div className="flex flex-col gap-1">
-        <h2 className="text-base font-semibold text-ink">QRIS (opsional)</h2>
-        <p className="text-xs text-muted">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">QRIS (opsional)</h2>
+        <p className="font-body-sm text-body-sm text-secondary">
           Pembeli bisa scan QRIS di halaman pembayaran. Tetap opsional —
           pencatatan uang dilakukan manual oleh Anda.
         </p>
       </div>
 
       {qris.isPending ? (
-        <p className="text-sm text-muted">Memuat QRIS…</p>
+        <p className="font-body-md font-medium text-body-md text-secondary">Memuat QRIS…</p>
       ) : qris.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat QRIS. Coba muat ulang halaman.
         </p>
       ) : data ? (
         <div className="flex flex-col gap-2">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-sm font-medium text-ink">QRIS toko</p>
+            <p className="font-body-md font-medium text-body-md text-on-surface">QRIS toko</p>
             <span
               className={
                 "rounded-full px-2 py-0.5 text-xs font-semibold " +
                 (data.aktif
-                  ? "bg-success/10 text-success"
-                  : "bg-muted/10 text-muted")
+                  ? "bg-status-success/10 text-status-success"
+                  : "bg-surface-container text-secondary")
               }
             >
               {data.aktif ? "Tampil ke pembeli" : "Nonaktif"}
@@ -699,15 +699,15 @@ function KartuQris() {
           {url.data ? (
             <img
               alt="QRIS toko"
-              className="max-h-64 w-auto self-start rounded-control border border-border bg-white p-2"
+              className="max-h-64 w-auto self-start rounded-xl bg-white p-2 shadow-sm"
               src={url.data}
             />
           ) : (
-            <p className="text-xs text-muted">Menyiapkan pratinjau…</p>
+            <p className="font-body-sm text-body-sm text-secondary">Menyiapkan pratinjau…</p>
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            <label className="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-control border border-border bg-surface px-3 text-xs font-semibold text-ink">
+            <label className="inline-flex min-h-9 cursor-pointer items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant">
               Ganti gambar QRIS
               <input
                 accept="image/jpeg,image/png"
@@ -771,11 +771,11 @@ function KartuQris() {
           </div>
         </div>
       ) : (
-        <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-control border border-dashed border-border bg-surface px-4 py-6 text-center">
-          <span className="text-sm font-semibold text-ink">
+        <label className="flex min-h-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-border bg-surface px-4 py-6 text-center">
+          <span className="font-label-lg font-semibold text-label-lg text-on-surface">
             Unggah gambar QRIS
           </span>
-          <span className="text-xs text-muted">
+          <span className="font-body-sm text-body-sm text-secondary">
             JPG atau PNG, maksimal 1 MB. Bisa dihapus kapan saja.
           </span>
           <input
@@ -788,13 +788,13 @@ function KartuQris() {
       )}
 
       {galat ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           {galat}
         </p>
       ) : null}
-      {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
+      {info ? <p className="font-body-md font-medium text-body-md text-status-success">{info}</p> : null}
       {unggah.isPending ? (
-        <p className="text-sm text-muted">Mengunggah QRIS…</p>
+        <p className="font-body-md font-medium text-body-md text-secondary">Mengunggah QRIS…</p>
       ) : null}
     </Card>
   );
@@ -906,8 +906,8 @@ function KartuKatalogPublik({
   return (
     <Card className="flex flex-col gap-3">
       <div>
-        <h2 className="text-base font-semibold text-ink">Katalog publik</h2>
-        <p className="text-xs text-muted">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Katalog publik</h2>
+        <p className="font-body-sm text-body-sm text-secondary">
           Halaman daftar produk untuk dibagikan ke pembeli:{" "}
           <span className="font-mono">/toko/{slug || "slug"}</span>. Produk
           diatur di menu <strong>Produk</strong> (centang "Tampilkan di
@@ -915,7 +915,7 @@ function KartuKatalogPublik({
         </p>
       </div>
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-ink">
+      <label className="flex flex-col gap-1 font-body-md font-medium text-body-md text-on-surface">
         Slug katalog
         <input
           className={fieldClass}
@@ -928,7 +928,7 @@ function KartuKatalogPublik({
           value={slug}
         />
       </label>
-      <p className="break-all text-xs text-muted">Link: {link}</p>
+      <p className="break-all font-body-sm text-body-sm text-secondary">Link: {link}</p>
 
       <div className="flex flex-wrap gap-2">
         <Button
@@ -950,7 +950,7 @@ function KartuKatalogPublik({
           Salin link
         </Button>
         <a
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-surface-container px-3 font-label-lg font-semibold text-label-lg text-on-surface-variant"
           href={`https://wa.me/?text=${encodeURIComponent(
             `Lihat katalog ${namaToko || "toko kami"}: ${link}`,
           )}`}
@@ -961,7 +961,7 @@ function KartuKatalogPublik({
           Share WhatsApp
         </a>
         <a
-          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-control border border-border bg-surface px-3 text-sm font-semibold text-ink"
+          className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-surface-container px-3 font-label-lg font-semibold text-label-lg text-on-surface-variant"
           href={`/toko/${slug}`}
           rel="noreferrer"
           target="_blank"
@@ -980,9 +980,9 @@ function KartuKatalogPublik({
         {aktif ? "Matikan katalog (404)" : "Aktifkan katalog"}
       </Button>
 
-      <div className="flex flex-col gap-2 rounded-control bg-background p-3">
-        <p className="text-sm font-semibold text-ink">QR katalog</p>
-        <p className="text-xs text-muted">
+      <div className="flex flex-col gap-2 rounded-xl bg-surface-container-low p-3">
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">QR katalog</p>
+        <p className="font-body-sm text-body-sm text-secondary">
           Scan untuk membuka katalog. Tempel di kemasan, poster, status WA, atau
           bio sosmed.
         </p>
@@ -992,11 +992,11 @@ function KartuKatalogPublik({
             <div className="flex flex-col items-center gap-2 pt-1">
               <img
                 alt="QR katalog publik"
-                className="h-40 w-40 rounded-lg border border-border bg-white p-1"
+                className="h-40 w-40 rounded-lg bg-white p-1 shadow-sm"
                 src={qr}
               />
               <a
-                className="inline-flex min-h-9 items-center justify-center rounded-control border border-border bg-surface px-3 text-xs font-semibold text-primary"
+                className="inline-flex min-h-9 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md font-semibold text-label-md text-primary"
                 download={`qr-${slug || "katalog"}.png`}
                 href={qr}
               >
@@ -1005,21 +1005,21 @@ function KartuKatalogPublik({
               </a>
             </div>
           ) : (
-            <p className="text-xs text-muted">Membuat QR…</p>
+            <p className="font-body-sm text-body-sm text-secondary">Membuat QR…</p>
           )
         ) : (
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-secondary">
             Isi slug dulu (huruf kecil, angka, tanda hubung) untuk membuat QR.
           </p>
         )}
       </div>
 
       {galat ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="font-body-md font-medium text-body-md text-status-danger" role="alert">
           {galat}
         </p>
       ) : null}
-      {info ? <p className="text-sm font-medium text-success">{info}</p> : null}
+      {info ? <p className="font-body-md font-medium text-body-md text-status-success">{info}</p> : null}
     </Card>
   );
 }
@@ -1031,13 +1031,13 @@ function KartuLangganan({ businessId }: { businessId: string | null | undefined 
   return (
     <Card className="flex flex-col gap-2 p-5">
       <div className="flex items-center justify-between gap-2">
-        <h2 className="text-base font-semibold text-ink">Langganan</h2>
-        <span className="rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-ink">
+        <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Langganan</h2>
+        <span className="rounded-full bg-primary-container px-2 py-0.5 font-label-sm text-[10px] font-semibold text-on-primary">
           {ringkas.label}
         </span>
       </div>
-      <p className="text-sm text-muted">{ringkas.keterangan}</p>
-      <p className="text-xs text-muted">
+      <p className="font-body-md font-medium text-body-md text-secondary">{ringkas.keterangan}</p>
+      <p className="font-body-sm text-body-sm text-secondary">
         Paket STARTER (fase pilot). Status saja — fitur tetap bisa dipakai selama
         pilot; tagihan manual lewat tim Gerailo.
       </p>

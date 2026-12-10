@@ -1,10 +1,10 @@
 {
-  "stamp": "2026-12-10T06:23:02.270Z",
+  "stamp": "2026-12-10T06:26:11.982Z",
   "kelompok": {
-    "A_seller": 164,
+    "A_seller": 92,
     "B_publik_auth_admin": 194,
     "C_keuangan_lama": 18,
-    "total": 376
+    "total": 304
   },
   "perFile": {
     "admin-billing": {
@@ -97,7 +97,7 @@
     },
     "settings": {
       "kelompok": "A",
-      "tokenLama": 72
+      "tokenLama": 0
     },
     "share": {
       "kelompok": "B",
