@@ -62,7 +62,7 @@ function nomorWhatsApp(kontak: string): string | null {
 
 function inisial(nama: string): string {
   const bagian = nama.trim().split(/\s+/).filter(Boolean);
-  const depan = bagian[0]?.[0] ?? "?";
+  const depan = bagian[0]?.[0] ?? "—";
   const belakang = bagian.length > 1 ? bagian[bagian.length - 1]?.[0] ?? "" : "";
 
   return (depan + belakang).toUpperCase();
@@ -715,7 +715,7 @@ export function OrderDetailPage() {
                     {tahap.label}
                   </span>
                   <span className="text-center text-[10px] leading-tight text-text-secondary">
-                    {tahap.detail ?? (selesai || aktif ? jamDibuat : "?")}
+                    {tahap.detail ?? (selesai || aktif ? jamDibuat : "—" )}
                   </span>
                 </li>
               );
@@ -864,7 +864,7 @@ export function OrderDetailPage() {
             <MapPin className="mt-0.5 size-4 shrink-0 text-text-secondary" />
             <div className="min-w-0 flex-1">
               <p className="text-[11px] font-semibold text-text-secondary">Alamat Pengiriman</p>
-              <p className="mt-0.5 text-sm text-on-surface">{order.alamat_pelanggan || "?"}</p>
+              <p className="mt-0.5 text-sm text-on-surface">{order.alamat_pelanggan || "—"}</p>
             </div>
             {order.alamat_pelanggan ? (
               <button className="no-print shrink-0 text-[11px] font-semibold text-primary" type="button" onClick={() => void salinAlamat()}>{tersalinAlamat ? "Tersalin ?" : "Salin"}</button>
@@ -872,7 +872,7 @@ export function OrderDetailPage() {
           </div>
         </div>
         <div className="mt-2 flex items-center justify-between gap-2 border-t border-border pt-2 text-sm">
-          <span className="flex items-center gap-1.5 text-text-secondary"><Truck className="size-4" /> {order.kurir_nama || "Kurir belum diisi"}</span>
+          <span className="flex items-center gap-1.5 text-text-secondary"><Truck className="size-4" /> {order.kurir_nama || "— Kurir belum diisi"}</span>
           <span className="font-semibold tabular-nums text-on-surface">Ongkir {formatRupiah(order.ongkir)}</span>
         </div>
       </Card>
@@ -915,7 +915,7 @@ export function OrderDetailPage() {
         <p className="font-label-lg font-semibold text-label-lg text-on-surface">Rincian Finansial & Audit</p>
         <div className="mt-3 flex flex-col gap-2 text-sm">
           <div className="flex justify-between text-text-secondary"><span>Subtotal Produk ({order.items.length} item)</span><span className="tabular-nums">{formatRupiah(order.total - order.ongkir)}</span></div>
-          <div className="flex justify-between text-text-secondary"><span>Ongkos Kirim ({order.kurir_nama || "?"})</span><span className="tabular-nums">{formatRupiah(order.ongkir)}</span></div>
+          <div className="flex justify-between text-text-secondary"><span>Ongkos Kirim ({order.kurir_nama || "—"} )</span><span className="tabular-nums">{formatRupiah(order.ongkir)}</span></div>
           <div className="flex justify-between border-t border-border pt-2 font-semibold text-on-surface"><span>Total Tagihan</span><span data-g8h="d6-total" className="tabular-nums text-primary-container">{formatRupiah(order.total)}</span></div>
           <div className="flex justify-between text-text-secondary"><span>Sudah dibayar</span><span className="tabular-nums">{formatRupiah(order.sudah_dibayar)}</span></div>
           <div className="flex justify-between font-semibold text-on-surface"><span>Sisa</span><span className="tabular-nums">{formatRupiah(sisa)}</span></div>

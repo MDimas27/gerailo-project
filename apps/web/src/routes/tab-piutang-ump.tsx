@@ -170,7 +170,7 @@ export function TabPiutangUmp({
             const metode = (dueRow?.metode_bayar ?? []).map((m) => m.trim().toUpperCase());
             const info = produkByOrder?.[row.order_id];
             const badge = badgeKondisiPiutang({ jatuhTempo: due ?? null, uangMuka: row.uang_muka, metodeBayar: metode, piutang: row.piutang });
-            const toneCls = badge.tone === "danger" ? "bg-red-50 text-status-danger" : badge.tone === "warning" ? "bg-amber-50 text-status-warning" : "bg-surface-container text-text-secondary";
+            const toneCls = badge.tone === "danger" ? "bg-[#FEE2E2] text-status-danger" : badge.tone === "warning" ? "bg-[#FEF3C7] text-status-warning" : "bg-surface-container text-text-secondary";
             const teksTagih = templateTagihWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang });
             const tautanTagih = row.piutang > 0n ? tautanWaPelanggan(row.customer_telepon ?? "", teksTagih) : null;
             const teksPengingat = row.piutang > 0n && jatuhTempoTanggal ? templatePengingatWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang, jatuhTempo: jatuhTempoTanggal }) : null;
@@ -180,14 +180,14 @@ export function TabPiutangUmp({
               <li className="rounded-card border border-border p-4" data-kartu-piutang data-piutang-item key={row.order_id}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 gap-3">
-                    <span aria-hidden="true" data-g8h="p1-avatar" className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-on-surface">
+                    <span aria-hidden="true" data-g8h="p1-avatar" className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-primary">
                       {info?.foto ? <img src={info.foto} alt="" className="size-full object-cover" /> : ((row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "?")}
                     </span>
                     <div className="min-w-0">
-                      <p data-g8h="p1-nama" className="truncate text-base font-bold text-on-surface">{(row.customer_nama ?? "").trim() || "?"}</p>
+                      <p data-g8h="p1-nama" className="truncate font-label-lg font-semibold text-on-surface">{(row.customer_nama ?? "").trim() || "—"}</p>
                       <p className="mt-0.5 flex items-center gap-1 text-[11px] text-text-secondary" data-g8h="p1-order">
                         <span data-nomor>#{row.nomor}</span>
-                        <span>?</span>
+                        <span>·</span>
                         <span>{labelStatusPesanan(row.status)}</span>
                       </p>
                     </div>
@@ -214,7 +214,7 @@ export function TabPiutangUmp({
                   </div>
                 </div>
                 <div className="mt-2 flex items-center justify-between gap-2 text-xs text-text-secondary">
-                  <span>Total pesanan</span>
+                  <span>Total produk</span>
                   <span data-g8h="p4-total" className="font-semibold tabular-nums text-on-surface">{formatRupiah(total)}</span>
                 </div>
                 {jatuhTempoHariIni(due ?? null) ? (
