@@ -1,0 +1,32 @@
+{
+  "stamp": "g8f2-review-gabungan-A+B",
+  "stamp_tanggal": "11 Des 2026",
+  "shotDir": "docs/evidence/g8f2/",
+  "bundle": "Tahap A: index-B9llGoe-.js @ 15a113d (tag g8f-2-production-v1) · Tahap B: index-B_9SiOxl.js @ 41f3a54 (tag g8f-2-production-v2)",
+  "ciRun": "A: 48498848924 · B: 48696964019 (approval founder) · kanonik pgTAP dari CI 48489491192/48693767477 (4/4)",
+  "versionId": "A: 39034d25-… · B: d13d009c-… (rollback B = A = 39034d25-881e-47dc-8f99-a3cfe6f71060)",
+  "ruang_lingkup": "G8f-2 utuh: de6ae43..41f3a54 — 23 file routes = 0 token lama (656→18; tersisa 18 = Tahap C sisa Keuangan-lama); worker/supabase/shared/money/vite.config/lib-auth(main logika)/main.tsx/routing/components = NOL (git diff --name-only)",
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "A: T0,T1,T2,T3,T4,T5,T6,T7a,T7b,T8-fix,T8 · B: T9,T10a,T10b,T11,T12a,T12-fix,T12b — label g8f-2: T<n>; fix kecil dinyatakan" },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "diff de6ae43..41f3a54: NOL worker/supabase/shared/money/vite.config/lib/auth.tsx(logika)/main/index.html/wrangler/.github/components; routes/auth.tsx = HALAMAN (design file, sesuai plan Tahap B — logika useAuth di lib/ tak disentuh); nol migrasi" },
+    { "nama": "CEK3 angka-kanonik", "lulus": true, "detail": "pgTAP Files=29 Tests=879 tetap · Vitest 491 tetap (log CI) — nol logika/DB; smoke suite TIDAK masuk Vitest (N6)" },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts nol sentuhan; angka buyer /t/ tetap via parseRupiah (string|number BIGINT)" },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "nol DB; masking telepon_masked /t/ terbukti UTUH (regresi m8 2x + capture buyer-hp.png); guard admin is_app_admin utuh (billing smoke hijau); halaman publik tanpa keranjang/angka stok/Estimasi/rating (katalog 22 CEK + CEK26)" },
+    { "nama": "CEK6 secret + PII", "lulus": true, "detail": "secret-scan bersih; token share MASKED di evidence (4c12…/ee1a…); nomor telepon hanya masked; check:mojibake hijau" },
+    { "nama": "CEK7 scope ACC", "lulus": true, "detail": "A+B ditegakkan: sweep kelas SAJA; admin-parser/admin-billing/legal = peta N3 tanpa guard; onboarding = token-sweep 3-langkah live (BUKAN Onboarding Cepat 30 Detik — keputusan checkpoint); mulai konten TIDAK diubah (landing v4 = pascalaunch); label uji smoke TIDAK diubah (Pesan via WhatsApp/Chat Toko — anti drift #105-4)" },
+    { "nama": "CEK8 RED + urutan", "lulus": true, "detail": "A: 22 FAIL vs pra-sweep index-jAjXS8V_.js (CEK0 throw) · B: 6 FAIL vs index-C-EDp8jS.js (GS0b throw) — keduanya SEBELUM sweep di-push (#115-1); HIJAU: A 27+1, A+B 37+2 (data-state #117-7 jujur) + produksi 29/0 dan 39/1" },
+    { "nama": "CEK9 tag-before-docs", "lulus": true, "detail": "g8f-2-production-v1 -> 15a113d & g8f-2-production-v2 -> 41f3a54 keduanya SEBELUM commit docs; provenance lengkap" },
+    { "nama": "CEK10 op-encoding", "lulus": true, "detail": "check:mojibake hijau; edit tool/node mechanical; uppercase desain-eksak (chip kurir) dipertahankan + teks assert toLowerCase; review gabungan A+B = pelunasan utang review (penegasan arsitek #2 — TIDAK ditunda ke Tahap C)" }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "warna", "blokir": false, "detail": "text-secondary = Stitch secondary #3b665f (BUKAN muted) — 186 koreksi text-text-secondary di Tahap A (LESSONS #119-1); pemetaan kelas = NAMA DESAIN EKSAK" },
+    { "id": "F2", "jenis": "skala", "blokir": false, "detail": "elemen dengan dua utility font-size di desain (font-label-sm + text-[10px]) = computed ambigu → skala tidak di-assert (GS4/GS9); badge stepper locator diperbaiki ke badge size-6 (GS14)" },
+    { "id": "F3", "jenis": "infra", "blokir": false, "detail": "2x run produksi dibatalkan oleh lint skrip capture evidence (no-undef Tahap A; ref-unused Tahap B) — fix dulu sebelum dispatch ulang; Node 20 deprecation warning actions = infra GitHub, bukan kode" },
+    { "id": "F4", "jenis": "data", "blokir": false, "detail": "data-state smoke jujur: GS4 bucket kosong, GS13 order tidak dalam pengiriman (guard #117-7); GS13 style terbukti HIJAU staging + capture buyer" },
+    { "id": "F5", "jenis": "scope", "blokir": false, "detail": "sisa 18 token lama = Tahap C (tab-*/reports-*; kelas di file route saja — LaporanShell tak disentuh); cek-token pengecualian desain-eksak terdokumentasi (bg-background katalog & Layar /t/)" }
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "11 Des 2026",
+  "soak": "Tahap A produksi 10 Des + Tahap B produksi 11 Des — keduanya sebelum 13 Des (soak >=2 hari utk checkpoint 14 Des) ✓",
+  "tanpa_pii": true
+}

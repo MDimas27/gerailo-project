@@ -1,15 +1,15 @@
 # W4-G8F2-SWEEP — Sweep Design System Stitch ke halaman lain (G8f-2)
 
 > W4-G8F2-SWEEP.md · dibuat oleh /ecc-plan pada 10 Des 2026 · status:
-> **TAHAP A SELESAI — PRODUKSI 10 Des** (tag `g8f-2-production-v1` →
-> `15a113d`, CI `48498848924` + approval founder; bundle `index-B9llGoe-.js`;
-> Worker `39034d25-…`; rollback `f03603f6-…` 0029; 13 file = 0 token lama;
-> RED 22 FAIL → HIJAU computed + regresi 11 suite staging & produksi;
-> kanonik pgTAP 29/879 · Vitest 491 tetap) · GATE PREP **ACC founder 10 Des
-> (Q1–Q5 + 2 penetapan)** · GATE PLAN **ACC final + 3 catatan arsitek
-> (N8 routing GLM penuh / N9 cek-token-0 sebelum hapus @theme / N10 tag hanya
-> setelah tahap hijau penuh)** · **Tahap B+C pasca-checkpoint 19 Des, soak
-> masing-masing**.
+> **TAHAP A + B SELESAI — PRODUKSI 10 & 11 Des** (A: tag `g8f-2-production-v1` →
+> `15a113d`, CI `48498848924`; B: tag `g8f-2-production-v2` → `41f3a54`, CI
+> `48696964019`; bundle B `index-B_9SiOxl.js`; Worker B `d13d009c-…`; rollback B
+> = A `39034d25-…`; **23 file routes = 0 token lama (656→18)**; RED 22+6 FAIL →
+> HIJAU computed; regresi 11 suite hijau staging & produksi keduanya; review
+> gabungan A+B **MERGE 11 Des** — `docs/evidence/g8f2/review.json`) · GATE PREP
+> **ACC founder 10 Des** · GATE PLAN **ACC + 3 catatan arsitek** · **Tahap C
+> (sisa 18 + hapus 7 token + grep 0 + SSoT v2.7) pasca-checkpoint 19 Des — N9:
+> arsip bukti 0 SEBELUM hapus token.**
 
 ## Tujuan sesi
 
@@ -141,7 +141,7 @@ bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
 | 0 | STEP 0 + plan ini (evidence prep-visual: paritas 8/8 + updateTime + ukuran 31 file + 16 PNG + sampel desain + 5 skrip) | riset+evidence | `docs/evidence/g8f2/prep-visual/*` · `scripts/paritas-g8f2.mjs` · `ukuran-sweep-g8f2.mjs` · `render-desain-g8f2.mjs` · `sampel-desain-g8f2.mjs` · `tarik-baris-g8f2.mjs` | [x] |
-| 1 | **N2 routing ACC via question tool** | gate | — | [ ] |
+| 1 | **N2 routing ACC via question tool** | gate | — | [x] |
 | 2 | **T1 RED Tahap A** — spec baru `tests/g8f2-sweep.spec.ts` (GS1–GS8 computed Beranda/Pesanan/Produk/Pengaturan/Paste + fungsi ringan per halaman) dijalankan **SEBELUM T3 di-push** vs bundle pra-sweep live (CEK0 = hash bundle == pra-sweep; nilai lama eksak dicatat) + skrip `scripts/cek-token-g8f2.mjs` (baseline 444 Tahap A) + arship red-run | test | `tests/g8f2-sweep.spec.ts` · `scripts/cek-token-g8f2.mjs` · `docs/evidence/g8f2/red-run/` | [x] |
 | 3 | **T2 sweep Beranda** — home.tsx (peta N3 + nilai desain §Peta token; hero bg-surface + CTA bg-surface text-primary-container label-lg; heading on-surface label-lg; badge angka bg-status-danger text-on-primary) → CI hijau → commit | UI | `apps/web/src/routes/home.tsx` | [x] |
 | 4 | **T3 sweep Pesanan** — orders.tsx · orders-detail.tsx · orders-new.tsx (tab lane bg-surface text-on-surface-variant label-md + count chip bg-surface-container text-primary; badge status text-status-* label-sm; kartu rounded-xl shadow-sm; stepper ala detail) → CI hijau → commit | UI | 3 file routes | [x] |
@@ -150,10 +150,10 @@ bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 | 7 | **T6 sweep Smart Paste + Pelanggan** — paste.tsx · paste-confirm.tsx (textarea bg-background focus:bg-surface; chip Cocok bg-secondary-container text-status-success; CTA) · customers.tsx · customers-detail.tsx (peta N3 pola kelola_pesanan — N1) → CI hijau → commit | UI | 4 file routes | [x] |
 | 8 | **T7 smoke HIJAU Tahap A + regresi staging** — g8f2-sweep GS hijau (computed eksak) + smoke fungsi 6 halaman + regresi penuh `--workers=1` (beranda · order-stitch · pengaturan · m8-t10 · katalog · m8 · m8-p1 · legal · billing) + kuitansi print + CEK26 halaman publik + `cek-token-g8f2.mjs` Tahap A = 0 + BEFORE/AFTER capture per halaman + `hasil-staging.json` | ops | `docs/evidence/g8f2/staging/` | [x] |
 | 9 | **T8 produksi Tahap A** — dispatch `Production` (`gh workflow run Production --ref main`) → **approval founder** → health + smoke produksi + regresi → **tag `g8f-2-production-v1` SEBELUM docs (#75)** → docs Tahap A (AGENTS status + LESSONS + plan deviasi + verify-manual-founder.md) | ops+docs | tag · `docs/evidence/g8f2/produksi/` | [x] |
-| 10 | **T9 RED Tahap B** (pasca-checkpoint 19 Des) — GS9–GS14 computed katalog//t//auth + baseline cek-token 194 | test | spec yang sama · `docs/evidence/g8f2/red-run-b/` | [ ] |
-| 11 | **T10 sweep publik** — katalog-toko.tsx · transaction.tsx (strip bg-surface-container-low/70; CTA bg-primary text-on-primary active:bg-primary-container; chip kurir bg-secondary-container text-on-secondary-container uppercase DESAIN EKSAK N3; stepper; **buyer readability tidak boleh turun**) → CI + smoke katalog/m8 → commit | UI | 2 file routes | [ ] |
-| 12 | **T11 sweep auth/admin/legal** — auth.tsx · auth-callback.tsx · onboarding.tsx (7 label-md sudah ada — lanjutkan) · mulai.tsx · share.tsx · admin-billing.tsx · admin-parser.tsx · legal.tsx (peta N3; tanpa sentuh guard admin) → CI + smoke legal/billing/g1 → commit | UI | 8 file routes | [ ] |
-| 13 | **T12 produksi Tahap B** — staging smoke + produksi + **tag `g8f-2-production-v2`** sebelum docs + docs Tahap B | ops+docs | tag · `docs/evidence/g8f2/produksi-b/` | [ ] |
+| 10 | **T9 RED Tahap B** (pasca-checkpoint 19 Des) — GS9–GS14 computed katalog//t//auth + baseline cek-token 194 | test | spec yang sama · `docs/evidence/g8f2/red-run-b/` | [x] |
+| 11 | **T10 sweep publik** — katalog-toko.tsx · transaction.tsx (strip bg-surface-container-low/70; CTA bg-primary text-on-primary active:bg-primary-container; chip kurir bg-secondary-container text-on-secondary-container uppercase DESAIN EKSAK N3; stepper; **buyer readability tidak boleh turun**) → CI + smoke katalog/m8 → commit | UI | 2 file routes | [x] |
+| 12 | **T11 sweep auth/admin/legal** — auth.tsx · auth-callback.tsx · onboarding.tsx (7 label-md sudah ada — lanjutkan) · mulai.tsx · share.tsx · admin-billing.tsx · admin-parser.tsx · legal.tsx (peta N3; tanpa sentuh guard admin) → CI + smoke legal/billing/g1 → commit | UI | 8 file routes | [x] |
+| 13 | **T12 produksi Tahap B** — staging smoke + produksi + **tag `g8f-2-production-v2`** sebelum docs + docs Tahap B | ops+docs | tag · `docs/evidence/g8f2/produksi-b/` | [x] |
 | 14 | **T13 sweep Tahap C** — sisa `tab-*/reports-*` (18; kelas di file route saja, N4) + **hapus 7 token lama dari `@theme`** (primary-soft, ink, muted, success, warning, danger, info — N3 G8f-1) + `cek-token-g8f2.mjs` = **0 di semua 31 file** + grep `@theme` = 7 token absen — **N9: arsip bukti 0 SEBELUM menghapus token** | CSS | `apps/web/src/index.css` + 6 file routes | [ ] |
 | 15 | **T14 produksi Tahap C + penutup** — regresi penuh (18 suite) + staging + produksi + **tag `g8f-2-production-v3`** + **SSoT changelog v2.7 "sweep selesai"** + LESSONS + AGENTS + ROADMAP + review /ecc-review + laporan | ops+docs | tag · `docs/evidence/g8f2/produksi-c/` | [ ] |
 
@@ -282,6 +282,16 @@ Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
   smart_paste code.html:44 — token Stitch sah, tidak dihitung sisa lama.
 - **T7 — BEFORE visual tidak di-capture terpisah**: bukti pra-sweep = RED run
   computed values + prep-visual render desain (jujur).
+- **T9 — RED Tahap B slug+token dinamis**: katalog/buyer butuh slug aktif &
+  share_token → diambil via REST jwt (scope business_id #118-5); token MASKED
+  di evidence; urutan status dipilih (DIKIRIM→…→fallback) untuk GS13/GS14.
+- **T12 — GS14 locator diperbaiki setelah sweep**: dot dalam badge jadi
+  `bg-on-primary` sehingga locator `span.bg-primary` basi → assert pindah ke
+  badge `size-6` = rgb(15,118,110) desain eksak (RED dot #005c55 tetap valid —
+  seluruh kelompok stepper berubah warna).
+- **T12 — 2× run produksi dibatalkan oleh lint skrip evidence** (no-undef
+  capture-g8f2; unused `ref` capture-g8f2-b) — fix dulu, dispatch ulang
+  (run `48695089164` → `48696964019`); bukan kode sweep.
 
 ## BACKLOG (temuan sesi ini yang di luar scope — tanpa ACC tidak dibuka)
 
