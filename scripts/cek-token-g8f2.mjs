@@ -22,10 +22,11 @@ const POLA = {
 };
 
 // Pengecualian terdokumentasi (deviasi plan — desain eksak, bukan sisa lama):
-// textarea Smart Paste memakai `bg-background p-space-sm focus-within:bg-surface`
-// persis smart_paste_whatsapp/code.html:44 (nilai --color-background #F7F8FA =
-// token Stitch terdefinisi).
-const PENGECUALIAN = /bg-background p-space-sm/;
+// (1) textarea Smart Paste memakai `bg-background p-space-sm focus-within:bg-surface`
+//     persis smart_paste_whatsapp/code.html:44;
+// (2) body katalog publik memakai `bg-background px-4` (warna latar halaman
+//     desain katalog) — keduanya nilai --color-background #F7F8FA token sah.
+const PENGECUALIAN = /bg-background p-space-sm|bg-background px-4/;
 
 const TAHAP_A = new Set([
   "home", "orders", "orders-detail", "orders-new", "products", "product-form",

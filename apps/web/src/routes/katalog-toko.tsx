@@ -24,9 +24,15 @@ import { urlGambarPublik } from "@/lib/katalog-media";
 import { kirimEventKatalog } from "@/lib/posthog-katalog";
 
 const WARNA_CHIP: Record<string, string> = {
-  Tersedia: "bg-emerald-50 text-emerald-700",
-  Menipis: "bg-amber-50 text-amber-700",
-  Habis: "bg-red-50 text-red-700",
+  Tersedia: "text-status-success",
+  Menipis: "text-status-warning",
+  Habis: "text-status-danger",
+};
+
+const WARNA_DOT: Record<string, string> = {
+  Tersedia: "bg-status-success",
+  Menipis: "bg-status-warning",
+  Habis: "bg-status-danger",
 };
 
 function urlAman(path: string | null): string | null {
@@ -100,7 +106,7 @@ function KartuProduk({
             ) : null}
           </button>
         ) : (
-          <div className="flex h-full w-full items-center justify-center text-2xl font-semibold text-muted">
+          <div className="flex h-full w-full items-center justify-center font-headline-sm font-semibold text-headline-sm text-text-secondary">
             {inisial(produk.nama)}
           </div>
         )}
@@ -173,29 +179,29 @@ function KartuProduk({
       ) : null}
 
       <div className="flex flex-1 flex-col gap-1 p-3">
-        <h3 className="line-clamp-2 text-sm font-semibold text-ink">
+        <h3 className="line-clamp-2 font-label-md font-semibold text-label-md text-on-surface">
           {produk.nama}
         </h3>
         {produk.varian.length > 0 ? (
-          <p className="text-xs text-muted">{produk.varian.join(" · ")}</p>
+          <p className="font-body-sm text-body-sm text-text-secondary">{produk.varian.join(" · ")}</p>
         ) : null}
         {produk.deskripsi_singkat ? (
-          <p className="line-clamp-2 text-xs text-muted">
+          <p className="line-clamp-2 font-body-sm text-body-sm text-text-secondary">
             {produk.deskripsi_singkat}
           </p>
         ) : null}
         <div className="mt-auto flex items-baseline gap-2 pt-1">
           {adaPromo ? (
             <>
-              <span className="text-base font-bold text-primary">
+              <span className="font-label-lg font-bold text-label-lg text-primary">
                 {formatRupiah(produk.harga_promo as number | string)}
               </span>
-              <span className="text-xs text-muted line-through">
+              <span className="font-body-sm text-body-sm text-text-secondary line-through">
                 {formatRupiah(produk.harga_jual)}
               </span>
             </>
           ) : (
-            <span className="text-base font-bold text-primary">
+            <span className="font-label-lg font-bold text-label-lg text-primary">
               {formatRupiah(produk.harga_jual)}
             </span>
           )}
@@ -204,13 +210,14 @@ function KartuProduk({
 
       {/* Strip bawah kartu (komposisi Stitch): chip ketersediaan + CTA ringkas —
           chip TANPA angka stok (rules/00 §14), TANPA keranjang (putusan gate B). */}
-      <div className="flex items-center justify-between gap-2 border-t border-border bg-surface-container-low/60 px-3 py-2">
+      <div className="flex items-center justify-between gap-2 border-t border-border bg-surface-container-low/70 px-space-md py-2">
         {produk.status_stok ? (
           <span
-            className={`inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+            className={`inline-flex items-center gap-1.5 font-label-md text-label-md ${
               WARNA_CHIP[produk.status_stok] ?? ""
             }`}
           >
+            <span className={`size-2 rounded-full ${WARNA_DOT[produk.status_stok] ?? ""}`} aria-hidden />
             {produk.status_stok}
           </span>
         ) : (
@@ -218,7 +225,7 @@ function KartuProduk({
         )}
         {wa ? (
           <a
-            className="flex h-8 items-center justify-center gap-1 rounded-lg bg-primary px-2.5 text-[11px] font-semibold text-white"
+            className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 font-label-md text-label-md text-on-primary shadow-sm"
             href={wa}
             onClick={() =>
               kirimEventKatalog("wa_click", { slug, item_id: produk.id })
@@ -226,11 +233,11 @@ function KartuProduk({
             rel="noreferrer"
             target="_blank"
           >
-            <MessageCircle className="h-3.5 w-3.5" aria-hidden />
+            <MessageCircle className="h-4 w-4" aria-hidden />
             Pesan via WhatsApp
           </a>
         ) : (
-          <span className="flex h-8 items-center justify-center rounded-lg border border-border px-2.5 text-[11px] font-medium text-muted">
+          <span className="flex h-9 items-center justify-center rounded-lg bg-surface-container px-2.5 font-label-md text-label-md text-secondary">
             Hubungi toko
           </span>
         )}
@@ -253,7 +260,7 @@ export function KatalogTokoPage() {
 
   if (kueri.isPending) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center justify-center px-5 text-sm text-muted">
+      <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center justify-center px-5 font-body-md text-body-md text-text-secondary">
         Memuat katalog…
       </main>
     );
@@ -274,7 +281,7 @@ export function KatalogTokoPage() {
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 bg-background px-4 pb-10 pt-4">
-      <section className="rounded-xl border border-border bg-surface p-4 shadow-sm">
+      <section className="rounded-2xl bg-surface p-4 shadow-sm">
         <div className="flex items-start gap-3">
           {logo ? (
             <img
@@ -283,16 +290,16 @@ export function KatalogTokoPage() {
               src={logo}
             />
           ) : (
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-lg font-semibold text-primary">
+            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-secondary-container font-headline-sm font-semibold text-headline-sm text-primary">
               {inisial(toko.nama_toko)}
             </span>
           )}
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-lg font-semibold text-ink">
+            <h1 className="truncate font-headline-sm font-semibold text-headline-sm text-on-surface">
               {toko.nama_toko}
             </h1>
             {toko.alamat_singkat ? (
-              <p className="mt-0.5 flex items-center gap-1 text-xs text-muted">
+              <p className="mt-0.5 flex items-center gap-1 font-body-sm text-body-sm text-text-secondary">
                 <MapPin className="h-3.5 w-3.5" aria-hidden />
                 <span className="truncate">{toko.alamat_singkat}</span>
               </p>
@@ -300,11 +307,11 @@ export function KatalogTokoPage() {
           </div>
         </div>
         {toko.deskripsi_singkat ? (
-          <p className="mt-3 text-sm text-muted">{toko.deskripsi_singkat}</p>
+          <p className="mt-3 font-body-md text-body-md text-text-secondary">{toko.deskripsi_singkat}</p>
         ) : null}
         {waToko ? (
           <a
-            className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-xl bg-primary text-sm font-semibold text-white"
+            className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary font-label-md text-label-md text-on-primary"
             href={waToko}
             rel="noreferrer"
             target="_blank"
@@ -316,13 +323,13 @@ export function KatalogTokoPage() {
       </section>
 
       {produk.length === 0 ? (
-        <p className="rounded-xl border border-border bg-surface p-6 text-center text-sm text-muted">
+        <p className="rounded-xl bg-surface p-6 text-center font-body-md text-body-md text-text-secondary shadow-sm">
           Belum ada produk di katalog ini.
         </p>
       ) : (
         grup.map(({ kategori, items }) => (
           <section className="flex flex-col gap-2" key={kategori}>
-            <h2 className="text-sm font-semibold text-ink">{kategori}</h2>
+            <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">{kategori}</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {items.map((item) => (
                 <KartuProduk
@@ -339,14 +346,14 @@ export function KatalogTokoPage() {
       )}
 
       <footer className="mt-2 flex flex-col items-center gap-2 border-t border-border pt-4 text-center">
-        <p className="text-xs text-muted">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Katalog diterbitkan melalui{" "}
           <Link className="font-semibold text-primary" to="/">
             Gerailo
           </Link>
           .
         </p>
-        <p className="text-xs text-muted">
+        <p className="font-body-sm text-body-sm text-text-secondary">
           <Link className="underline decoration-dotted" to="/privasi">
             Kebijakan Privasi
           </Link>{" "}
