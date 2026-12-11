@@ -4,7 +4,7 @@
 // (chip Tersedia/Menipis/Habis), varian = LABEL, tanpa rating/keranjang;
 // tombol per produk "Pesan via WhatsApp" → teks terstruktur (ter-parse M3).
 // G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
-import { useEffect, useState } from "react";
+import { useEffect, useState, useMemo } from "react";
 import { useParams } from "react-router";
 import { ChevronLeft, ChevronRight, MessageCircle, Share2, X } from "lucide-react";
 import {
@@ -341,6 +341,27 @@ export function KatalogTokoPage() {
     `Halo ${toko.nama_toko}, saya melihat katalog Anda di Gerailo.`,
   );
 
+  // K3 Search State
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  // Filter products based on search + category
+  const filteredGrup = useMemo(() => {
+    let filtered = produk;
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter((p) =>
+        p.nama.toLowerCase().includes(query) ||
+        p.varian.some((v) => v.toLowerCase().includes(query)) ||
+        (p.deskripsi_singkat?.toLowerCase().includes(query) ?? false)
+      );
+    }
+    if (activeCategory !== "all") {
+      filtered = filtered.filter((p) => p.kategori === activeCategory);
+    }
+    return kelompokiKategori(filtered);
+  }, [produk, searchQuery, activeCategory]);
+
   return (
     <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
       <HeaderKatalog slug={slug} onShare={handleShare} />
@@ -420,25 +441,35 @@ export function KatalogTokoPage() {
             </div>
           </section>
 
-          {/* Sticky Search & Filter Header - K3 (placeholder) */}
+          {/* Sticky Search & Filter Header - K3 */}
           <div className="sticky top-14 z-30 pt-1 pb-3 -mx-gutter px-gutter bg-background/95 backdrop-blur-md">
             <div className="relative w-full mb-space-sm">
               <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
               <input
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full h-11 pl-10 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md placeholder:text-outline shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
                 placeholder="Cari produk..."
                 type="text"
               />
-              <button
-                className="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface"
-                type="button"
-              >
-                <span className="material-symbols-outlined text-[16px]">close</span>
-              </button>
+              {searchQuery ? (
+                <button
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface"
+                  onClick={() => setSearchQuery("")}
+                  type="button"
+                >
+                  <span className="material-symbols-outlined text-[16px]">close</span>
+                </button>
+              ) : null}
             </div>
             <div className="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
               <button
-                className="category-tab shrink-0 h-8 px-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all"
+                className={`category-tab shrink-0 h-8 px-3.5 rounded-full font-label-md text-label-md shadow-sm transition-all ${
+                  activeCategory === "all"
+                    ? "bg-primary text-on-primary shadow-sm"
+                    : "bg-surface text-on-surface-variant hover:bg-surface-container"
+                }`}
+                onClick={() => setActiveCategory("all")}
                 type="button"
               >
                 Semua ({produk.length})
@@ -446,7 +477,12 @@ export function KatalogTokoPage() {
               {grup.map(({ kategori, items }) => (
                 <button
                   key={kategori}
-                  className="category-tab shrink-0 h-8 px-3.5 rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shadow-sm transition-all hover:bg-surface-container"
+                  className={`category-tab shrink-0 h-8 px-3.5 rounded-full font-label-md text-label-md shadow-sm transition-all ${
+                    activeCategory === kategori
+                      ? "bg-primary text-on-primary shadow-sm"
+                      : "bg-surface text-on-surface-variant hover:bg-surface-container"
+                  }`}
+                  onClick={() => setActiveCategory(kategori)}
                   type="button"
                 >
                   {kategori} ({items.length})
@@ -479,8 +515,23 @@ export function KatalogTokoPage() {
                   Lihat Semua Produk
                 </button>
               </div>
+            ) : filteredGrup.length === 0 ? (
+              <div className="flex flex-col items-center justify-center p-8 bg-surface rounded-xl shadow-sm text-center" id="noProductsFound">
+                <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-outline mb-3">
+                  <span className="material-symbols-outlined text-[32px]">search_off</span>
+                </div>
+                <p className="font-headline-sm text-headline-sm text-on-surface">Produk Tidak Ditemukan</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Coba gunakan kata kunci lain seperti cumi, roa, atau abon.</p>
+                <button
+                  className="h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md"
+                  onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+                  type="button"
+                >
+                  Lihat Semua Produk
+                </button>
+              </div>
             ) : (
-              grup.map(({ kategori, items }) => (
+              filteredGrup.map(({ kategori, items }) => (
                 <section className="flex flex-col gap-2" key={kategori}>
                   <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">{kategori}</h2>
                   <div className="grid grid-cols-1 gap-3">
