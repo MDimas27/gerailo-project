@@ -34,6 +34,8 @@ export type HariRekapWib = {
   keluar: bigint;
   selisih: bigint;
   order: number;
+  /** Jumlah baris keluar kas (kredit>debit, akun Kas/Bank) — G8h R3. */
+  pengeluaran: number;
 };
 
 /** Offset WIB tetap (Indonesia tidak punya DST) — kalender WIB (#113 N3). */
@@ -61,7 +63,7 @@ export function groupingRekapWib(
   }
   const map = new Map<string, HariRekapWib>();
   for (const iso of daftar) {
-    map.set(iso, { tanggalIso: iso, masuk: 0n, keluar: 0n, selisih: 0n, order: 0 });
+    map.set(iso, { tanggalIso: iso, masuk: 0n, keluar: 0n, selisih: 0n, order: 0, pengeluaran: 0 });
   }
 
   for (const baris of kas) {
@@ -78,6 +80,7 @@ export function groupingRekapWib(
       wadah.masuk += debit - kredit;
     } else if (kredit > debit) {
       wadah.keluar += kredit - debit;
+      wadah.pengeluaran += 1; // G8h R3: count baris keluar kas
     }
   }
 

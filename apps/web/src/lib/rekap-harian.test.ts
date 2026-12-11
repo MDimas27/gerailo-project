@@ -204,3 +204,30 @@ describe("formatRekapWa (template teks — nol PII/token)", () => {
     expect(teks).toContain("Selisih: -Rp4.000");
   });
 });
+
+
+// U3 (G8h) - hitung pengeluaran (kredit>debit, akun Kas/Bank) per hari.
+describe("hitungPengeluaranHarian (G8h U3)", () => {
+  it("2 baris kredit>debit Kas -> pengeluaran=2; non-Kas/embed null diabaikan; reversi (debit>kredit) bukan pengeluaran", () => {
+    const hari = groupingRekapWib(
+      SEKARANG,
+      [
+        { tanggal: "2026-12-10T03:00:00Z", debit: 0, kredit: 50000, accounts: { kode: "1-1010" } }, // keluar
+        { tanggal: "2026-12-10T04:00:00Z", debit: 0, kredit: 25000, accounts: { kode: "1-1010" } }, // keluar
+        { tanggal: "2026-12-10T05:00:00Z", debit: 25000, kredit: 0, accounts: { kode: "1-1010" } }, // reversi (masuk) -> BUKAN pengeluaran
+        { tanggal: "2026-12-10T06:00:00Z", debit: 0, kredit: 9000, accounts: { kode: "4-4010" } }, // non-kas -> abaikan
+        { tanggal: "2026-12-10T07:00:00Z", debit: 0, kredit: 9000, accounts: null }, // embed null -> abaikan
+      ],
+      [],
+    );
+    const h = hari[hari.length - 1];
+    if (!h) throw new Error("hari hilang");
+    expect(h.pengeluaran).toBe(2);
+  });
+  it("tanpa baris kas keluar -> 0", () => {
+    const hari = groupingRekapWib(SEKARANG, [{ tanggal: "2026-12-10T03:00:00Z", debit: 5000, kredit: 0, accounts: { kode: "1-1010" } }], []);
+    const h = hari[hari.length - 1];
+    if (!h) throw new Error("hari hilang");
+    expect(h.pengeluaran).toBe(0);
+  });
+});
