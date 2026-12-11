@@ -45,7 +45,7 @@ export function TransactionPage() {
   if (kueri.isLoading) {
     return (
       <Layar>
-        <p className="text-sm text-muted">Memuat pesanan…</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memuat pesanan…</p>
       </Layar>
     );
   }
@@ -54,7 +54,7 @@ export function TransactionPage() {
     return (
       <Layar>
         <Card className="text-center">
-          <p className="text-sm font-medium text-ink">
+          <p className="font-body-md font-medium text-body-md text-on-surface">
             Gagal memuat halaman transaksi.
           </p>
           <Button
@@ -90,10 +90,10 @@ function HalamanTidakDitemukan() {
   return (
     <Layar>
       <Card className="text-center">
-        <p className="text-base font-semibold text-ink">
+        <p className="text-base font-semibold text-on-surface">
           Halaman transaksi tidak ditemukan
         </p>
-        <p className="mt-2 text-sm text-muted">
+        <p className="mt-2 font-body-md text-body-md text-text-secondary">
           Tautan mungkin salah, sudah dicabut penjual, atau pesanan sudah
           selesai. Silakan hubungi toko untuk mendapatkan tautan terbaru.
         </p>
@@ -138,34 +138,34 @@ function KontenHalamanBuyer({
   return (
     <div className="flex flex-col gap-3">
       <Card className="flex items-center gap-3">
-        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary-soft text-sm font-bold text-primary">
+        <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary-container font-headline-sm font-bold text-headline-sm text-primary">
           {inisial(order.nama_toko)}
         </span>
         <div className="min-w-0">
-          <p className="truncate text-sm font-bold text-ink">
+          <p className="truncate font-label-lg font-bold text-label-lg text-on-surface">
             {order.nama_toko ?? "Toko"}
           </p>
           {order.kontak ? (
-            <p className="truncate text-xs text-muted">{order.kontak}</p>
+            <p className="truncate font-body-sm text-body-sm text-text-secondary">{order.kontak}</p>
           ) : null}
         </div>
-        <Badge variant="success" className="ml-auto shrink-0">
+        <Badge variant="success" className="ml-auto shrink-0 font-label-sm text-label-sm">
           Aman · tanpa login
         </Badge>
       </Card>
 
       <Card>
-        <p className="text-sm text-muted">
+        <p className="font-body-md text-body-md text-text-secondary">
           Terima kasih telah berbelanja. Pantau setiap tahap pesanan di sini.
         </p>
         <div className="mt-2 flex items-start justify-between gap-2">
           <div>
-            <p className="text-xs font-medium text-muted">Nomor pesanan</p>
-            <p className="font-mono text-base font-bold text-ink tabular-nums">
+            <p className="text-xs font-medium text-text-secondary">Nomor pesanan</p>
+            <p className="font-mono font-headline-sm font-bold text-headline-sm text-on-surface tabular-nums">
               {order.nomor}
             </p>
             {tanggal ? (
-              <p className="mt-1 text-xs text-muted">{tanggal}</p>
+              <p className="mt-1 font-body-sm text-body-sm text-text-secondary">{tanggal}</p>
             ) : null}
           </div>
           <Badge
@@ -176,6 +176,7 @@ function KontenHalamanBuyer({
                   ? "danger"
                   : "warning"
             }
+            className="font-label-sm text-label-sm"
           >
             {chip}
           </Badge>
@@ -183,7 +184,7 @@ function KontenHalamanBuyer({
         <button
           type="button"
           onClick={onMuatUlang}
-          className="no-print mt-2 text-xs font-medium text-primary"
+          className="no-print mt-2 font-label-md font-medium text-label-md text-primary"
         >
           Perbarui status
         </button>
@@ -200,15 +201,15 @@ function KontenHalamanBuyer({
       <Card>
         <div className="mb-3 flex items-start justify-between gap-2">
           <div className="min-w-0">
-            <p className="text-xs font-semibold uppercase tracking-wide text-muted">
+            <p className="font-label-md font-semibold text-label-md text-text-secondary uppercase tracking-wide">
               Status terkini
             </p>
-            <p className="mt-0.5 truncate text-base font-bold text-ink">
+            <p className="mt-0.5 truncate font-headline-sm font-bold text-headline-sm text-on-surface">
               {tahapAktif}
             </p>
           </div>
           {dalamPengiriman && order.kurir_nama ? (
-            <span className="shrink-0 rounded-md bg-surface-container px-2.5 py-1 text-xs font-medium text-primary">
+            <span className="shrink-0 rounded-full bg-secondary-container px-2.5 py-1 font-label-sm font-semibold text-label-sm text-on-secondary-container uppercase">
               {order.kurir_nama}
             </span>
           ) : null}
@@ -229,10 +230,10 @@ function KontenHalamanBuyer({
                   className={
                     "relative z-10 flex size-6 shrink-0 items-center justify-center rounded-full " +
                     (t.status === "selesai"
-                      ? "bg-primary text-white"
+                      ? "bg-primary-container text-on-primary"
                       : t.status === "aktif"
-                        ? "bg-primary-soft text-primary ring-2 ring-primary"
-                        : "bg-background ring-1 ring-border")
+                        ? "bg-primary-container text-on-primary ring-2 ring-on-primary/20"
+                        : "bg-surface-container-low ring-1 ring-border")
                   }
                   aria-label={t.status}
                 >
@@ -240,24 +241,24 @@ function KontenHalamanBuyer({
                     <Check aria-hidden="true" className="size-3.5" />
                   ) : null}
                   {t.status === "aktif" ? (
-                    <span className="size-2 rounded-full bg-primary" />
+                    <span className="size-2 rounded-full bg-on-primary" />
                   ) : null}
                 </span>
                 <div className="min-w-0 pt-0.5">
                   <p
                     className={
-                      "text-sm " +
+                      "font-body-md " +
                       (t.status === "aktif"
-                        ? "font-semibold text-ink"
+                        ? "font-semibold text-on-surface"
                         : t.status === "selesai"
-                          ? "font-medium text-ink"
-                          : "text-muted")
+                          ? "font-medium text-on-surface"
+                          : "text-text-secondary")
                     }
                   >
                     {t.label}
                   </p>
                   {t.detail ? (
-                    <p className="text-xs text-muted">{t.detail}</p>
+                    <p className="font-body-sm text-body-sm text-text-secondary">{t.detail}</p>
                   ) : null}
                   {t.status === "aktif" ? (
                     <p className="mt-0.5 text-[11px] font-medium text-primary">
@@ -272,12 +273,12 @@ function KontenHalamanBuyer({
       </Card>
 
       {status === "BATAL" ? (
-        <Card className="border-danger/30 bg-danger/5">
-          <p className="text-sm font-semibold text-danger">
+        <Card className="border-status-danger/30 bg-status-danger/5">
+          <p className="font-body-md font-semibold text-body-md text-status-danger">
             Pesanan dibatalkan
           </p>
           {parseRupiah(sisa) > 0n && parseRupiah(dpDibayar) > 0n ? (
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-1 font-body-sm text-body-sm text-text-secondary">
               Sisa pembayaran {formatRupiah(sisa)} tidak perlu dilunaskan lagi.
               Hubungi toko untuk pengembalian uang muka.
             </p>
@@ -286,19 +287,19 @@ function KontenHalamanBuyer({
       ) : null}
 
       <Card>
-        <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted">
+        <p className="mb-2 font-label-md font-semibold text-label-md text-text-secondary uppercase tracking-wide">
           Detail produk
         </p>
         <ul className="flex flex-col gap-2">
           {(order.items ?? []).map((item, index) => (
             <li key={index} className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-sm font-medium text-ink">{item.nama}</p>
-                <p className="text-xs text-muted">
+                <p className="font-body-md font-medium text-body-md text-on-surface">{item.nama}</p>
+                <p className="font-body-sm text-body-sm text-text-secondary">
                   {item.qty} × {formatRupiah(item.harga_satuan)}
                 </p>
               </div>
-              <span className="text-sm font-semibold text-ink tabular-nums">
+              <span className="font-label-lg font-semibold text-label-lg text-on-surface tabular-nums">
                 {formatRupiah(moneyMultiply(item.harga_satuan, item.qty))}
               </span>
             </li>
@@ -317,8 +318,8 @@ function KontenHalamanBuyer({
       </Card>
 
       {panel.tampilPanelDp ? (
-        <Card className="border-warning/40 bg-warning/5">
-          <p className="text-sm font-semibold text-warning">
+        <Card className="border-status-warning/40 text-status-warning/5">
+          <p className="font-body-md font-semibold text-body-md text-status-warning">
             {panel.chipJatuhTempo}
           </p>
           <div className="mt-2 text-sm">
@@ -326,7 +327,7 @@ function KontenHalamanBuyer({
             <BarisAngka label="DP dibayar" nilai={formatRupiah(dpDibayar)} />
             <BarisAngka label="Sisa" nilai={formatRupiah(sisa)} tebal />
             {order.due_date ? (
-              <p className="mt-1 text-xs text-muted">
+              <p className="mt-1 font-body-sm text-body-sm text-text-secondary">
                 Jatuh tempo: {formatTanggalBuyer(order.due_date)}
               </p>
             ) : null}
@@ -335,11 +336,11 @@ function KontenHalamanBuyer({
       ) : null}
 
       {parseRupiah(dpDibayar) > 0n ? (
-        <Card className="border-primary/30 bg-primary-soft/50">
-          <p className="text-sm font-semibold text-success">
+        <Card className="border-primary/30 bg-secondary-container/50">
+          <p className="font-body-md font-semibold text-body-md text-status-success">
             Pembayaran dikonfirmasi ✓
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 font-body-sm text-body-sm text-text-secondary">
             Uang sebesar {formatRupiah(dpDibayar)} sudah diterima toko.
           </p>
         </Card>
@@ -358,11 +359,11 @@ function KontenHalamanBuyer({
       ) : null}
 
       {adaLaporan ? (
-        <Card className="border-warning/40 bg-warning/5">
-          <p className="text-sm font-semibold text-warning">
+        <Card className="border-status-warning/40 text-status-warning/5">
+          <p className="font-body-md font-semibold text-body-md text-status-warning">
             Menunggu konfirmasi — toko memeriksa pembayaranmu
           </p>
-          <p className="mt-1 text-xs text-muted">
+          <p className="mt-1 font-body-sm text-body-sm text-text-secondary">
             Toko akan mengonfirmasi setelah memeriksa transfer. Halaman ini
             berubah sendiri saat dikonfirmasi.
           </p>
@@ -371,13 +372,13 @@ function KontenHalamanBuyer({
 
       {dalamPengiriman ? (
         <Card>
-          <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-muted">
+          <p className="mb-1 font-label-md font-semibold text-label-md text-text-secondary uppercase tracking-wide">
             Pengiriman
           </p>
-          <p className="text-sm font-medium text-ink">
+          <p className="font-body-md font-medium text-body-md text-on-surface">
             {order.kurir_nama ?? "Kurir"}
           </p>
-          <p className="text-sm text-muted">
+          <p className="font-body-md text-body-md text-text-secondary">
             Resi: {order.nomor_resi ?? "—"}
             {lacak ? (
               <>
@@ -394,7 +395,7 @@ function KontenHalamanBuyer({
             ) : null}
           </p>
           {order.telepon_masked ? (
-            <p className="mt-1 text-xs text-muted">
+            <p className="mt-1 font-body-sm text-body-sm text-text-secondary">
               Penerima: {order.telepon_masked}
             </p>
           ) : null}
@@ -419,14 +420,14 @@ function InstruksiBayar({
 
   return (
     <Card>
-      <p className="mb-2 text-sm font-semibold text-ink">
+      <p className="mb-2 font-label-lg font-semibold text-label-lg text-on-surface">
         Instruksi pembayaran
       </p>
 
       {qrisUrl ? (
         <div className="mb-3 flex flex-col items-start gap-1">
           <button
-            className="rounded-control border border-border bg-white p-2"
+            className="rounded-xl bg-white p-2 shadow-sm"
             onClick={() => setPerbesar(true)}
             type="button"
           >
@@ -436,7 +437,7 @@ function InstruksiBayar({
               src={qrisUrl}
             />
           </button>
-          <p className="text-xs text-muted">
+          <p className="font-body-sm text-body-sm text-text-secondary">
             Scan QRIS dengan aplikasi bank/e-wallet. Ketuk gambar untuk
             memperbesar.
           </p>
@@ -444,7 +445,7 @@ function InstruksiBayar({
       ) : null}
 
       {qrisUrl && rekening.length > 0 ? (
-        <p className="mb-2 text-xs font-semibold text-muted">
+        <p className="mb-2 font-label-md font-semibold text-label-md text-text-secondary">
           atau transfer ke rekening:
         </p>
       ) : null}
@@ -456,11 +457,11 @@ function InstruksiBayar({
           ))}
         </ul>
       ) : (
-        <p className="text-sm text-muted">
+        <p className="font-body-md text-body-md text-text-secondary">
           Hubungi toko untuk mengetahui cara pembayaran.
         </p>
       )}
-      <p className="mt-3 rounded-control bg-background p-2 text-xs text-muted">
+      <p className="mt-3 rounded-xl bg-surface-container-low p-2 font-body-sm text-body-sm text-text-secondary">
         Pastikan nama penerima rekening sesuai dengan informasi toko sebelum
         melakukan transfer.
       </p>
@@ -483,7 +484,7 @@ function InstruksiBayar({
             src={qrisUrl}
           />
           <button
-            className="rounded-control bg-white px-4 py-2 text-sm font-semibold text-ink"
+            className="rounded-lg bg-white px-4 py-2 font-label-md font-semibold text-label-md text-on-surface"
             onClick={() => setPerbesar(false)}
             type="button"
           >
@@ -542,8 +543,8 @@ function FormLaporPembayaran({
 
   return (
     <Card>
-      <p className="text-sm font-semibold text-ink">Sudah transfer?</p>
-      <p className="mt-0.5 text-xs text-muted">
+      <p className="font-label-lg font-semibold text-label-lg text-on-surface">Sudah transfer?</p>
+      <p className="mt-0.5 font-body-sm text-body-sm text-text-secondary">
         Sisa tagihan {formatRupiah(sisa)}. Satu ketukan: toko diberi tahu dan
         WhatsApp terbuka dengan pesan siap kirim.
       </p>
@@ -555,7 +556,7 @@ function FormLaporPembayaran({
         {mut.isPending ? "Mengirim…" : "Saya sudah transfer"}
       </Button>
       {galat ? (
-        <p role="alert" className="mt-2 text-xs font-medium text-danger">
+        <p role="alert" className="mt-2 font-label-md font-medium text-label-md text-status-danger">
           {galat}
         </p>
       ) : null}
@@ -596,13 +597,13 @@ function SalinRekening({
   }
 
   return (
-    <li className="flex items-center justify-between gap-2 rounded-control border border-border bg-background p-2">
+    <li className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-low p-2">
       <div>
-        <p className="text-sm font-semibold text-ink">{rekening.bank}</p>
-        <p className="font-mono text-sm text-ink tabular-nums">
+        <p className="font-label-lg font-semibold text-label-lg text-on-surface">{rekening.bank}</p>
+        <p className="font-mono font-label-md font-semibold text-label-md tabular-nums text-on-surface">
           {rekening.nomor_rekening}
         </p>
-        <p className="text-xs text-muted">a.n. {rekening.atas_nama}</p>
+        <p className="font-body-sm text-body-sm text-text-secondary">a.n. {rekening.atas_nama}</p>
       </div>
       <Button variant="secondary" size="sm" onClick={() => void salin()}>
         {tersalin ? "Tersalin ✓" : "Salin nomor"}
@@ -667,12 +668,12 @@ function BarisAngka({
 }) {
   return (
     <div className="flex items-center justify-between">
-      <span className={tebal ? "font-semibold text-ink" : "text-muted"}>
+      <span className={tebal ? "font-semibold text-on-surface" : "text-text-secondary"}>
         {label}
       </span>
       <span
         className={
-          "tabular-nums " + (tebal ? "font-bold text-ink" : "text-ink")
+          "tabular-nums " + (tebal ? "font-bold text-on-surface" : "text-text-secondary")
         }
       >
         {nilai}
@@ -691,7 +692,7 @@ function Layar({ children }: { children: React.ReactNode }) {
 
 function FooterGerailo() {
   return (
-    <p className="mt-auto pt-4 text-center text-xs text-muted">
+    <p className="mt-auto pt-4 text-center font-body-sm text-body-sm text-text-secondary">
       Halaman transaksi diterbitkan melalui Gerailo.
     </p>
   );
