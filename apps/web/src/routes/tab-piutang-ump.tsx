@@ -181,7 +181,7 @@ export function TabPiutangUmp({
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 gap-3">
                     <span aria-hidden="true" data-g8h="p1-avatar" className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-primary">
-                      {info?.foto ? <img src={info.foto} alt="" className="size-full object-cover" /> : ((row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "?")}
+                      {info?.foto ? <img src={info.foto} alt="" className="size-full object-cover" /> : ((row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "—")}
                     </span>
                     <div className="min-w-0">
                       <p data-g8h="p1-nama" className="truncate font-label-lg font-semibold text-on-surface">{(row.customer_nama ?? "").trim() || "—"}</p>
@@ -234,7 +234,7 @@ export function TabPiutangUmp({
                     ) : null}
                     {konfirmasi === row.order_id ? (
                       <>
-                        <button className="inline-flex min-h-10 items-center gap-1 rounded-xl bg-status-success px-3 text-xs font-semibold text-white" disabled={busyLunas} onClick={() => void catat(row)} type="button">{busyLunas ? "Menyimpan?" : "Ya, catat lunas"}</button>
+                        <button className="inline-flex min-h-10 items-center gap-1 rounded-xl bg-status-success px-3 text-xs font-semibold text-white" disabled={busyLunas} onClick={() => void catat(row)} type="button">{busyLunas ? "Menyimpan…" : "Ya, catat lunas"}</button>
                         <button className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-border px-3 text-xs font-semibold text-text-secondary" disabled={busyLunas} onClick={() => setKonfirmasi(null)} type="button">Batal</button>
                       </>
                     ) : (

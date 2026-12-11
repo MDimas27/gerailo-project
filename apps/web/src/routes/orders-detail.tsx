@@ -867,7 +867,7 @@ export function OrderDetailPage() {
               <p className="mt-0.5 text-sm text-on-surface">{order.alamat_pelanggan || "—"}</p>
             </div>
             {order.alamat_pelanggan ? (
-              <button className="no-print shrink-0 text-[11px] font-semibold text-primary" type="button" onClick={() => void salinAlamat()}>{tersalinAlamat ? "Tersalin ?" : "Salin"}</button>
+              <button className="no-print shrink-0 text-[11px] font-semibold text-primary" type="button" onClick={() => void salinAlamat()}>{tersalinAlamat ? "Tersalin ✓" : "Salin"}</button>
             ) : null}
           </div>
         </div>
