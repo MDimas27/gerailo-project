@@ -12,7 +12,6 @@ for (const line of readFileSync(process.env.ENV_FILE ?? ".env.staging", "utf8").
   const m = /^([A-Z_]+)=(.*)$/.exec(line.trim());
   if (m) env[m[1]] = m[2];
 }
-const ref = new URL(env.VITE_SUPABASE_URL).hostname.split(".")[0];
 const sesiPath = process.env.SMOKE_SESSION_FILE ?? "";
 const out = process.argv.includes("--out") ? process.argv[process.argv.indexOf("--out") + 1] : "docs/evidence/g8f2/staging/after-b";
 mkdirSync(out, { recursive: true });
