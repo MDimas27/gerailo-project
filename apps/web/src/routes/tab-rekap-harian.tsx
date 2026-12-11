@@ -207,25 +207,25 @@ export function TabRekapHarian({
       <section className="mb-3 rounded-card border border-border bg-surface p-4 shadow-sm" data-g8h="r1-hero">
         <div className="flex items-baseline justify-between gap-2 mb-3">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Tutup Kas Hari Ini</p>
+            <p data-g8h="r1-label-kas" className="text-[11px] font-bold uppercase tracking-wider text-[#0f766e]">Tutup Kas Hari Ini</p>
             <p className="mt-0.5 text-headline-sm font-semibold text-on-surface">{LABEL_PENUH.format(sekarang)}</p>
           </div>
-          <span className="shrink-0 inline-flex items-center rounded-full bg-secondary-container px-2.5 py-1 text-[10px] font-semibold text-primary" data-g8h="r1-order-pill">
+          <span data-g8h="r1-chip-order" className="shrink-0 inline-flex items-center rounded-full bg-[#bdecf2] px-2.5 py-1 text-[10px] font-semibold text-[#0f766e]">
             {hariIni.order} Order
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2 mb-3">
           <div className="rounded-control bg-background px-3 py-2.5">
             <p className="text-[11px] font-semibold text-text-secondary">Masuk</p>
-            <p className="mt-0.5 text-sm font-bold text-status-success" data-rekap-masuk data-nilai={hariIni.masuk.toString()}>+{formatRupiah(hariIni.masuk)}</p>
+            <p className="mt-0.5 text-sm font-bold text-[#15803d]" data-rekap-masuk data-nilai={hariIni.masuk.toString()}>+{formatRupiah(hariIni.masuk)}</p>
           </div>
           <div className="rounded-control bg-background px-3 py-2.5">
             <p className="text-[11px] font-semibold text-text-secondary">Keluar</p>
-            <p className="mt-0.5 text-sm font-bold text-status-danger" data-rekap-keluar data-nilai={hariIni.keluar.toString()}>-{formatRupiah(hariIni.keluar)}</p>
+            <p className="mt-0.5 text-sm font-bold text-[#dc2626]" data-rekap-keluar data-nilai={hariIni.keluar.toString()}>-{formatRupiah(hariIni.keluar)}</p>
           </div>
           <div className="rounded-control bg-secondary-container/45 px-3 py-2.5 text-right">
             <p className="text-[11px] font-semibold text-text-secondary">Selisih</p>
-            <p className="mt-0.5 text-sm font-bold text-primary" data-rekap-selisih data-nilai={hariIni.selisih.toString()}>
+            <p data-g8h="r1-selisih" className="mt-0.5 text-sm font-bold text-[#0f766e]" data-rekap-selisih data-nilai={hariIni.selisih.toString()}>
               {hariIni.selisih >= 0n ? "+" : ""}{formatRupiah(hariIni.selisih)}
             </p>
           </div>
@@ -251,7 +251,7 @@ export function TabRekapHarian({
               ))}
             </div>
             {/* Kirim Rekap ke WA DI DALAM kartu */}
-            <a className="mt-3 inline-flex items-center justify-center gap-2 min-h-10 rounded-xl bg-primary-container px-4 font-label-md font-semibold text-label-md text-on-primary-container hover:bg-primary" data-kirim-wa href={tautanWa} rel="noreferrer" target="_blank">
+            <a data-g8h="r1-cta-wa" className="mt-3 inline-flex items-center justify-center gap-2 min-h-10 rounded-xl bg-[#0f766e] px-4 font-label-md font-semibold text-label-md text-white hover:bg-[#0d6b64]" data-kirim-wa href={tautanWa} rel="noreferrer" target="_blank">
               <Share2 className="size-4" /> Kirim Rekap ke WA
             </a>
           </div>
@@ -269,14 +269,14 @@ export function TabRekapHarian({
           <ul className="flex flex-col gap-2">
             {hari.map((h) => (
               <li key={h.tanggalIso} className="rounded-card border border-border bg-surface p-4 shadow-sm" data-rekap-hari={h.tanggalIso}>
-                <div className="flex items-baseline justify-between gap-2 border-b border-border pb-2 mb-2">
+                <div className="flex items-baseline justify-between gap-2 border-b border-[#e6e9ed] pb-2 mb-2">
                   <p className="text-sm font-semibold text-on-surface">{LABEL_HARI.format(new Date(h.tanggalIso + "T00:00:00.000Z"))}</p>
                   <p className="text-[11px] text-text-secondary" data-g8h="r3-label">{h.order} order · {h.pengeluaran} pengeluaran</p>
                 </div>
-                <div className="grid grid-cols-3 gap-1.5 text-[11px]">
-                  <span className="text-status-success" data-hari-masuk={h.masuk.toString()}>Masuk +{formatRupiah(h.masuk)}</span>
-                  <span className="text-status-danger" data-hari-keluar={h.keluar.toString()}>Keluar -{formatRupiah(h.keluar)}</span>
-                  <span className="text-on-surface text-right" data-hari-selisih={h.selisih.toString()}>Selisih {h.selisih >= 0n ? "+" : ""}{formatRupiah(h.selisih)}</span>
+                <div data-g8h="r3-grid" className="grid grid-cols-3 gap-1.5 text-[11px]">
+                  <span data-g8h="r3-masuk" className="text-[#15803d]" data-hari-masuk={h.masuk.toString()}>Masuk +{formatRupiah(h.masuk)}</span>
+                  <span data-g8h="r3-keluar" className="text-[#dc2626]" data-hari-keluar={h.keluar.toString()}>Keluar -{formatRupiah(h.keluar)}</span>
+                  <span className="text-[#333333] text-right" data-hari-selisih={h.selisih.toString()}>Selisih {h.selisih >= 0n ? "+" : ""}{formatRupiah(h.selisih)}</span>
                 </div>
               </li>
             ))}
