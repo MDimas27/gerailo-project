@@ -364,15 +364,14 @@ test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () 
       catat("GS13 chip kurir", false, "(elemen tidak ada — order tidak dalam pengiriman; guard state-kosong #117-7)");
     }
 
-    // GS14 — dot stepper aktif: bg-primary-container (desain pelacakan eksak)
-    // (code.html — animate-ping ... bg-primary-container).
-    const dotAktif = kartuStatus.locator("ol span.bg-primary").first();
-    if ((await dotAktif.count()) > 0) {
-      await cekGaya("GS14 dot aktif bg-primary-container", dotAktif, "backgroundColor", "rgb(15, 118, 110)");
+    // GS14 — badge stepper (selesai/aktif): bg-primary-container (desain
+    // pelacakan eksak); dot dalam badge = bg-on-primary (locator basi
+    // span.bg-primary diganti ke badge size-6).
+    const badgeStep = kartuStatus.locator("ol span.size-6").first();
+    if ((await badgeStep.count()) > 0) {
+      await cekGaya("GS14 badge stepper bg-primary-container", badgeStep, "backgroundColor", "rgb(15, 118, 110)");
     } else {
-      const dotLain = kartuStatus.locator("ol span.rounded-full").first();
-      const warnaDot = (await dotLain.count()) > 0 ? await gaya(dotLain, "backgroundColor") : "(tidak ada)";
-      catat("GS14 dot stepper", false, `(dot bg-primary tidak ada; dot pertama bg=${warnaDot})`);
+      catat("GS14 badge stepper", false, "(elemen tidak ada)");
     }
   } else {
     catat("GS13/GS14 /t/", false, "(token tidak tersedia — tidak ada order aktif; state jujur)");

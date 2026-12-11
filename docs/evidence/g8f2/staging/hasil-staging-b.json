@@ -1,0 +1,17 @@
+{
+  "stamp": "g8f2-staging-b-T12",
+  "shotDir": "docs/evidence/g8f2/staging/",
+  "device": "desktop Chromium 390x844 (SMOKE_DESKTOP=1) + sesi staging fresh",
+  "bundle": "index-D9bh9K52.js (staging @ 086045d; CI 48693767477)",
+  "ciRun": "48693767477 (quality+db-tests+db-migrate-staging+deploy-staging; 4/4 hijau)",
+  "results": [
+    { "nama": "T9 RED computed Tahap B", "lulus": true, "detail": "PASS 6 / FAIL 6 vs bundle pra-sweep index-C-EDp8jS.js SEBELUM sweep (GS0b throw; GS11 fontSize 11px; GS12 alpha /0.6 + chip palet default oklch; GS13 chip kurir surface-container/text-primary; GS14 dot bg-primary #005c55 — nilai lama eksak; arsip terpisah red-run-b/)" },
+    { "nama": "T10+T11 sweep", "lulus": true, "detail": "10 file = 0 token lama (194->0; cek-token terarsip; pengecualian desain-eksak: bg-background p-space-sm + bg-background px-4 katalog & Layar /t/)" },
+    { "nama": "HIJAU computed A+B", "lulus": true, "detail": "37 PASS / 2 data-state (GS4 bucket kosong + GS13 order tidak dalam pengiriman — guard #117-7; GS14 locator diperbaiki ke badge size-6 = rgb(15,118,110) desain eksak; hasil-hijau-b.json)" },
+    { "nama": "regresi penuh --workers=1 staging", "lulus": true, "detail": "11/11 suite hijau 3,2 mnt (beranda/order-stitch/pengaturan/m8-t10/katalog/m8/m8-p1/legal/billing/m8-sisa kuitansi/g8 42 CEK incl CEK26) — katalog 22 CEK + masking m8 UTUH (penegasan arsitek #1/#3)" },
+    { "nama": "typecheck+eslint+build+mojibake", "lulus": true, "detail": "hijau; kanonik pgTAP 29/879 tetap + Vitest 491 tetap" },
+    { "nama": "AFTER capture Tahap B", "lulus": true, "detail": "after-b/katalog-hp.png + buyer-hp.png (buyer dicek visual: avatar sekunder, chip kurir J&T mint uppercase desain eksak, stepper primary-container + dot on-primary, kartu warning/sekunder, masking 0815-****-9999 utuh)" },
+    { "nama": "zona sensitif /t/", "lulus": true, "detail": "kelas SAJA — masking/rotasi/lapor bayar/alur status nol sentuhan (diff per fungsi); guard admin & legal konten tidak diubah" }
+  ],
+  "tanpa_pii": true
+}
