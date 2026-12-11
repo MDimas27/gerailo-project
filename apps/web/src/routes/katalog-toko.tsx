@@ -346,46 +346,78 @@ export function KatalogTokoPage() {
       <HeaderKatalog slug={slug} onShare={handleShare} />
       <main className="flex-1 flex flex-col relative w-full max-w-3xl mx-auto pt-14 pb-safe px-gutter bg-background">
         <div className="flex flex-col w-full pb-28">
-          {/* Profile & Store Showcase Section - K2 (placeholder for now) */}
-          <section className="rounded-2xl bg-surface p-4 shadow-sm mb-4">
-            <div className="flex items-start gap-3">
-              {logo ? (
-                <img
-                  alt={`Logo ${toko.nama_toko}`}
-                  className="h-16 w-16 shrink-0 rounded-xl object-cover"
-                  src={logo}
-                />
-              ) : (
-                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-secondary-container font-headline-sm font-semibold text-headline-sm text-primary">
-                  {inisial(toko.nama_toko)}
+          {/* Profile & Store Showcase Section - K2 Profil Toko Rich */}
+          <section className="flex flex-col bg-surface shadow-sm rounded-xl p-space-lg mb-space-lg">
+            <div className="flex items-start gap-space-md">
+              <div className="relative shrink-0">
+                {logo ? (
+                  <img
+                    className="w-16 h-16 rounded-xl object-cover shadow-sm"
+                    alt={`Logo ${toko.nama_toko}`}
+                    src={logo}
+                  />
+                ) : (
+                  <span className="flex w-16 h-16 shrink-0 items-center justify-center rounded-xl bg-secondary-container font-headline-sm font-semibold text-headline-sm text-primary">
+                    {inisial(toko.nama_toko)}
+                  </span>
+                )}
+                <span className="absolute -bottom-1 -right-1 w-4 h-4 bg-status-success rounded-full flex items-center justify-center ring-2 ring-surface">
+                  <span className="w-2 h-2 rounded-full bg-surface" aria-hidden />
                 </span>
-              )}
-              <div className="min-w-0 flex-1">
-                <h1 className="truncate font-headline-sm font-semibold text-headline-sm text-on-surface">
-                  {toko.nama_toko}
-                </h1>
-                {toko.alamat_singkat ? (
-                  <p className="mt-0.5 flex items-center gap-1 font-body-sm text-body-sm text-text-secondary">
-                    <span className="material-symbols-outlined text-[15px] text-primary">location_on</span>
-                    <span className="truncate">{toko.alamat_singkat}</span>
-                  </p>
-                ) : null}
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-space-xs mb-0.5">
+                  <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">
+                    {toko.nama_toko}
+                  </h2>
+                  <span className="material-symbols-outlined text-[18px] text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                </div>
+                <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/60 mb-2">
+                  <span className="w-1.5 h-1.5 rounded-full bg-status-success" aria-hidden />
+                  <span className="font-label-sm text-label-sm text-on-secondary-container">Buka \u00b7 Respon Cepat di WhatsApp</span>
+                </div>
+                <div className="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
+                  <span className="material-symbols-outlined text-[15px] text-primary">location_on</span>
+                  <span className="truncate">{toko.alamat_singkat ?? "Alamat belum diisi"}</span>
+                </div>
               </div>
             </div>
+            {/* Store Bio */}
             {toko.deskripsi_singkat ? (
-              <p className="mt-3 font-body-md text-body-md text-text-secondary">{toko.deskripsi_singkat}</p>
+              <p className="font-body-md text-body-md text-on-surface-variant mt-3 line-clamp-2">
+                {toko.deskripsi_singkat}
+              </p>
             ) : null}
-            {waToko ? (
+            {/* Logistics Badges */}
+            <div className="flex items-center gap-space-xs flex-wrap mt-3 pt-3 bg-surface-container-low p-2.5 rounded-lg">
+              <div className="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant mr-1">
+                <span className="material-symbols-outlined text-[16px] text-primary">local_shipping</span>
+                <span>Ekspedisi:</span>
+              </div>
+              <span className="px-2 py-0.5 bg-surface text-on-surface rounded font-label-sm text-label-sm shadow-sm">SiCepat</span>
+              <span className="px-2 py-0.5 bg-surface text-on-surface rounded font-label-sm text-label-sm shadow-sm">J&amp;T Express</span>
+              <span className="px-2 py-0.5 bg-surface text-on-surface rounded font-label-sm text-label-sm shadow-sm">Paxel (Frozen/Instant)</span>
+            </div>
+            {/* Quick Action Buttons */}
+            <div className="grid grid-cols-2 gap-space-sm mt-space-md">
               <a
-                className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary font-label-md text-label-md text-on-primary"
-                href={waToko}
+                className="flex items-center justify-center gap-2 h-11 px-3 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg active:bg-primary-container transition-colors shadow-sm"
+                href={waToko ?? "#"}
                 rel="noreferrer"
                 target="_blank"
               >
                 <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
                 <span>Chat Toko</span>
               </a>
-            ) : null}
+              <button
+                className="flex items-center justify-center gap-2 h-11 px-3 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg active:bg-primary-fixed-dim transition-colors"
+                onClick={handleShare}
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[20px]">link</span>
+                <span>Salin Link</span>
+              </button>
+            </div>
           </section>
 
           {/* Sticky Search & Filter Header - K3 (placeholder) */}
