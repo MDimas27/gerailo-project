@@ -164,5 +164,4 @@ test("G8i K1 RED fidelity GS15-GS18 vs bundle pra-K1", async () => {
   const fail = hasil.filter((h) => !h.lulus);
   console.log(`G8i K1 RED: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
   // Jangan throw di sini — biarkan test selesai & hasil dicatat ke hasil-red.json
-});/ /   t r i g g e r   C I  
- 
+});

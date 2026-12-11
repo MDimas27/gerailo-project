@@ -3,9 +3,10 @@
 // hanya produk aktif+tampil_katalog (dijamin RPC), TANPA HPP/stok_min/angka stok
 // (chip Tersedia/Menipis/Habis), varian = LABEL, tanpa rating/keranjang;
 // tombol per produk "Pesan via WhatsApp" → teks terstruktur (ter-parse M3).
+// G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
 import { useEffect, useState } from "react";
-import { Link, useParams } from "react-router";
-import { ChevronLeft, ChevronRight, MapPin, MessageCircle, X } from "lucide-react";
+import { useParams } from "react-router";
+import { ChevronLeft, ChevronRight, MessageCircle, Share2, X } from "lucide-react";
 import {
   formatRupiah,
   parseRupiah,
@@ -22,6 +23,44 @@ import {
 } from "@/hooks/use-katalog";
 import { urlGambarPublik } from "@/lib/katalog-media";
 import { kirimEventKatalog } from "@/lib/posthog-katalog";
+
+// K1 Fixed Header Component
+function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void }) {
+  return (
+    <header className="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe h-14 px-gutter">
+      <div className="h-full flex items-center justify-between gap-space-sm">
+        <div className="flex items-center gap-space-sm min-w-0 flex-1">
+          <button
+            aria-label="Kembali"
+            className="w-10 h-10 -ml-1.5 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors"
+            onClick={() => history.back()}
+            type="button"
+          >
+            <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+          </button>
+          <div className="flex flex-col min-w-0">
+            <h1 className="font-headline-sm text-headline-sm text-on-surface truncate">
+              Katalog Produk
+            </h1>
+            <span className="font-body-sm text-[11px] text-primary truncate">
+              gerailo.com/toko/{slug}
+            </span>
+          </div>
+        </div>
+        <div className="flex items-center gap-space-xs shrink-0">
+          <button
+            aria-label="Bagikan link WhatsApp"
+            className="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-secondary-container/50 active:bg-secondary-container transition-colors"
+            onClick={onShare}
+            type="button"
+          >
+            <Share2 className="h-5 w-5" aria-hidden />
+          </button>
+        </div>
+      </div>
+    </header>
+  );
+}
 
 const WARNA_CHIP: Record<string, string> = {
   Tersedia: "text-status-success",
@@ -258,16 +297,39 @@ export function KatalogTokoPage() {
     }
   }, [katalog]);
 
+  const handleShare = () => {
+    const url = window.location.href;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(url).then(() => {
+        console.log("Link katalog disalin:", url);
+      }).catch(() => {
+        console.log("Link katalog:", url);
+      });
+    } else {
+      console.log("Link katalog:", url);
+    }
+  };
+
   if (kueri.isPending) {
     return (
-      <main className="mx-auto flex min-h-dvh w-full max-w-3xl items-center justify-center px-5 font-body-md text-body-md text-text-secondary">
-        Memuat katalog…
-      </main>
+      <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+        <HeaderKatalog slug={slug} onShare={handleShare} />
+        <main className="flex-1 flex items-center justify-center px-gutter pt-14 pb-safe">
+          Memuat katalog…
+        </main>
+      </div>
     );
   }
 
   if (kueri.isError || !katalog) {
-    return <NotFoundPage />;
+    return (
+      <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+        <HeaderKatalog slug={slug} onShare={handleShare} />
+        <main className="flex-1 flex items-center justify-center px-gutter pt-14 pb-safe">
+          <NotFoundPage />
+        </main>
+      </div>
+    );
   }
 
   const { toko, produk } = katalog;
@@ -280,89 +342,175 @@ export function KatalogTokoPage() {
   );
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 bg-background px-4 pb-10 pt-4">
-      <section className="rounded-2xl bg-surface p-4 shadow-sm">
-        <div className="flex items-start gap-3">
-          {logo ? (
-            <img
-              alt={`Logo ${toko.nama_toko}`}
-              className="h-16 w-16 shrink-0 rounded-xl object-cover"
-              src={logo}
-            />
-          ) : (
-            <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-secondary-container font-headline-sm font-semibold text-headline-sm text-primary">
-              {inisial(toko.nama_toko)}
-            </span>
-          )}
-          <div className="min-w-0 flex-1">
-            <h1 className="truncate font-headline-sm font-semibold text-headline-sm text-on-surface">
-              {toko.nama_toko}
-            </h1>
-            {toko.alamat_singkat ? (
-              <p className="mt-0.5 flex items-center gap-1 font-body-sm text-body-sm text-text-secondary">
-                <MapPin className="h-3.5 w-3.5" aria-hidden />
-                <span className="truncate">{toko.alamat_singkat}</span>
-              </p>
-            ) : null}
-          </div>
-        </div>
-        {toko.deskripsi_singkat ? (
-          <p className="mt-3 font-body-md text-body-md text-text-secondary">{toko.deskripsi_singkat}</p>
-        ) : null}
-        {waToko ? (
-          <a
-            className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary font-label-md text-label-md text-on-primary"
-            href={waToko}
-            rel="noreferrer"
-            target="_blank"
-          >
-            <MessageCircle className="h-4 w-4" aria-hidden />
-            Chat Toko
-          </a>
-        ) : null}
-      </section>
-
-      {produk.length === 0 ? (
-        <p className="rounded-xl bg-surface p-6 text-center font-body-md text-body-md text-text-secondary shadow-sm">
-          Belum ada produk di katalog ini.
-        </p>
-      ) : (
-        grup.map(({ kategori, items }) => (
-          <section className="flex flex-col gap-2" key={kategori}>
-            <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">{kategori}</h2>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-              {items.map((item) => (
-                <KartuProduk
-                  key={item.id}
-                  produk={item}
-                  slug={toko.slug}
-                  toko={toko}
-                  linkKatalog={linkKatalog}
+    <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+      <HeaderKatalog slug={slug} onShare={handleShare} />
+      <main className="flex-1 flex flex-col relative w-full max-w-3xl mx-auto pt-14 pb-safe px-gutter bg-background">
+        <div className="flex flex-col w-full pb-28">
+          {/* Profile & Store Showcase Section - K2 (placeholder for now) */}
+          <section className="rounded-2xl bg-surface p-4 shadow-sm mb-4">
+            <div className="flex items-start gap-3">
+              {logo ? (
+                <img
+                  alt={`Logo ${toko.nama_toko}`}
+                  className="h-16 w-16 shrink-0 rounded-xl object-cover"
+                  src={logo}
                 />
+              ) : (
+                <span className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-secondary-container font-headline-sm font-semibold text-headline-sm text-primary">
+                  {inisial(toko.nama_toko)}
+                </span>
+              )}
+              <div className="min-w-0 flex-1">
+                <h1 className="truncate font-headline-sm font-semibold text-headline-sm text-on-surface">
+                  {toko.nama_toko}
+                </h1>
+                {toko.alamat_singkat ? (
+                  <p className="mt-0.5 flex items-center gap-1 font-body-sm text-body-sm text-text-secondary">
+                    <span className="material-symbols-outlined text-[15px] text-primary">location_on</span>
+                    <span className="truncate">{toko.alamat_singkat}</span>
+                  </p>
+                ) : null}
+              </div>
+            </div>
+            {toko.deskripsi_singkat ? (
+              <p className="mt-3 font-body-md text-body-md text-text-secondary">{toko.deskripsi_singkat}</p>
+            ) : null}
+            {waToko ? (
+              <a
+                className="mt-3 flex min-h-10 items-center justify-center gap-2 rounded-lg bg-primary font-label-md text-label-md text-on-primary"
+                href={waToko}
+                rel="noreferrer"
+                target="_blank"
+              >
+                <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+                <span>Chat Toko</span>
+              </a>
+            ) : null}
+          </section>
+
+          {/* Sticky Search & Filter Header - K3 (placeholder) */}
+          <div className="sticky top-14 z-30 pt-1 pb-3 -mx-gutter px-gutter bg-background/95 backdrop-blur-md">
+            <div className="relative w-full mb-space-sm">
+              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+              <input
+                className="w-full h-11 pl-10 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md placeholder:text-outline shadow-sm focus:outline-none focus:ring-2 focus:ring-primary"
+                placeholder="Cari produk..."
+                type="text"
+              />
+              <button
+                className="hidden absolute right-3 top-1/2 -translate-y-1/2 w-6 h-6 rounded-full bg-surface-container flex items-center justify-center text-outline hover:text-on-surface"
+                type="button"
+              >
+                <span className="material-symbols-outlined text-[16px]">close</span>
+              </button>
+            </div>
+            <div className="flex items-center gap-space-xs overflow-x-auto no-scrollbar py-0.5">
+              <button
+                className="category-tab shrink-0 h-8 px-3.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shadow-sm transition-all"
+                type="button"
+              >
+                Semua ({produk.length})
+              </button>
+              {grup.map(({ kategori, items }) => (
+                <button
+                  key={kategori}
+                  className="category-tab shrink-0 h-8 px-3.5 rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shadow-sm transition-all hover:bg-surface-container"
+                  type="button"
+                >
+                  {kategori} ({items.length})
+                </button>
               ))}
             </div>
-          </section>
-        ))
-      )}
+          </div>
 
-      <footer className="mt-2 flex flex-col items-center gap-2 border-t border-border pt-4 text-center">
-        <p className="font-body-sm text-body-sm text-text-secondary">
-          Katalog diterbitkan melalui{" "}
-          <Link className="font-semibold text-primary" to="/">
-            Gerailo
-          </Link>
-          .
-        </p>
-        <p className="font-body-sm text-body-sm text-text-secondary">
-          <Link className="underline decoration-dotted" to="/privasi">
-            Kebijakan Privasi
-          </Link>{" "}
-          ·{" "}
-          <Link className="underline decoration-dotted" to="/syarat">
-            Syarat Layanan
-          </Link>
-        </p>
-      </footer>
-    </main>
+          {/* Announcement Banner - K4 (placeholder) */}
+          <div className="flex items-center gap-space-sm bg-surface-container-high/60 p-space-sm rounded-xl mb-space-md">
+            <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
+              <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
+            </div>
+            <div className="flex-1 min-w-0">
+              <p className="font-label-md text-label-md text-on-surface font-semibold truncate">Garansi Segar &amp; Masak Tiap Hari</p>
+              <p className="font-body-sm text-body-sm text-on-surface-variant truncate">Order sebelum jam 14.00 dikirim di hari yang sama!</p>
+            </div>
+          </div>
+
+          {/* Product List - K5/K6/K7 (existing KartuProduk for now) */}
+          <div className="flex flex-col gap-space-md" id="productContainer">
+            {produk.length === 0 ? (
+              <div className="hidden flex-col items-center justify-center p-8 bg-surface rounded-xl shadow-sm text-center" id="noProductsFound">
+                <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-outline mb-3">
+                  <span className="material-symbols-outlined text-[32px]">search_off</span>
+                </div>
+                <p className="font-headline-sm text-headline-sm text-on-surface">Produk Tidak Ditemukan</p>
+                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Coba gunakan kata kunci lain seperti cumi, roa, atau abon.</p>
+                <button className="h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md" type="button">
+                  Lihat Semua Produk
+                </button>
+              </div>
+            ) : (
+              grup.map(({ kategori, items }) => (
+                <section className="flex flex-col gap-2" key={kategori}>
+                  <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">{kategori}</h2>
+                  <div className="grid grid-cols-1 gap-3">
+                    {items.map((item) => (
+                      <KartuProduk
+                        key={item.id}
+                        produk={item}
+                        slug={toko.slug}
+                        toko={toko}
+                        linkKatalog={linkKatalog}
+                      />
+                    ))}
+                  </div>
+                </section>
+              ))
+            )}
+          </div>
+
+          {/* Trust & FAQ Section - K9 (placeholder) */}
+          <section className="mt-space-xl p-space-lg bg-surface rounded-xl shadow-sm flex flex-col gap-3">
+            <h4 className="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
+              <span className="material-symbols-outlined text-primary text-[20px]">format_image_left</span>
+              <span>Kenapa Berbelanja di {toko.nama_toko}?</span>
+            </h4>
+            <div className="grid grid-cols-2 gap-2 text-on-surface-variant font-body-sm text-body-sm">
+              <div className="flex items-start gap-2 bg-surface-container-low/60 p-2.5 rounded-lg">
+                <span className="material-symbols-outlined text-status-success text-[18px] shrink-0">check_circle</span>
+                <span>Minyak nabati kualitas prima, tanpa pengawet sintesis</span>
+              </div>
+              <div className="flex items-start gap-2 bg-surface-container-low/60 p-2.5 rounded-lg">
+                <span className="material-symbols-outlined text-status-success text-[18px] shrink-0">check_circle</span>
+                <span>Segel aluminium foil kedap udara &amp; anti-bocor</span>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        {/* Sticky Bottom WhatsApp Contact Bar - K10 */}
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-gutter py-3 pb-safe">
+          <div className="max-w-md mx-auto flex items-center justify-between gap-space-md">
+            <div className="flex flex-col min-w-0">
+              <span className="font-label-sm text-[11px] text-text-secondary">Pesan langsung tanpa daftar</span>
+              <span className="font-label-md text-label-md text-on-surface font-semibold truncate">{toko.nama_toko}</span>
+            </div>
+            <a
+              className="h-11 px-5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shrink-0 active:bg-primary-container transition-all shadow-md"
+              href={waToko ?? "#"}
+              rel="noreferrer"
+              target="_blank"
+            >
+              <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+              <span>Chat Toko via WA</span>
+            </a>
+          </div>
+        </div>
+
+        {/* Toast Notification - K11 */}
+        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-inverse-surface text-inverse-on-surface rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300" id="toastNotification">
+          <span className="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+          <span id="toastMsg">Tersalin ke clipboard!</span>
+        </div>
+      </main>
+    </div>
   );
 }
