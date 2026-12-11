@@ -1,15 +1,15 @@
-// G8i K1 - RED computed-style fidelity Fixed Header + App Shell.
-// GS0 bundle pra-K1 (anti RED-overtake #114-4) + GS15-GS18.
+// G8i K1 - GREEN computed-style fidelity Fixed Header + App Shell (pt-14).
+// GS0 bundle K1 (current staging) + GS15-GS18 verification.
 // Nilai eksak dari design/stitch/katalog_produk_publik/code.html + design-tokens.json.
-// RED = lulus:false dengan nilai aktual. CEK0 throw bila bundle != baseline.
+// GREEN = lulus:true dengan nilai aktual sesuai desain Stitch.
 import { chromium, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
 const anonKey = process.env.SMOKE_ANON_KEY ?? "";
-const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "index-CVFN1mu7.js"; // G8h production bundle (pre-K1 baseline)
-const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8i/red-run";
+const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "index-CvDmRW3M.js"; // K1 staging bundle
+const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8i/green-run";
 const SLUG = process.env.SMOKE_SLUG ?? "smoke-katalog"; // slug toko uji
 
 test.setTimeout(600_000);
@@ -41,6 +41,50 @@ async function cekGayaPrefix(nama: string, sel: Locator, prop: string, prefix: s
 async function cekCount(nama: string, sel: Locator, harap: number): Promise<void> {
   const n = await sel.count();
   catat(nama, n === harap, `count aktual=${n} harap=${harap}`);
+}
+async function cekBorderRadiusLarge(nama: string, sel: Locator): Promise<void> {
+  const n = await sel.count();
+  if (n === 0) { catat(nama, false, `MISSING selector`); return; }
+  const nilai = await gaya(sel.first(), "borderRadius");
+  const num = parseFloat(nilai);
+  catat(nama, num > 1000, `borderRadius aktual=${nilai} (expected > 1000px for rounded-full)`);
+}
+async function cekHoverBg(nama: string, sel: Locator, expectedRgb: string, expectedOklab?: { l: number; a: number; b: number; alpha?: number }): Promise<void> {
+  const n = await sel.count();
+  if (n === 0) { catat(nama, false, `MISSING selector`); return; }
+  await sel.first().hover();
+  await page.waitForTimeout(200);
+  const nilai = await gaya(sel.first(), "backgroundColor");
+  
+  let lulus = false;
+  let detail = `backgroundColor aktual=${nilai || "(kosong)"}`;
+  
+  // Try rgb/rgba format
+  const rgbMatch = nilai.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (rgbMatch) {
+    const rgb = `${rgbMatch[1]},${rgbMatch[2]},${rgbMatch[3]}`;
+    lulus = rgb === expectedRgb;
+    detail += ` harap rgb=${expectedRgb}`;
+  } else if (expectedOklab) {
+    // Try oklab format
+    const oklabMatch = nilai.match(/oklab\(([-\d.]+)\s+([-\d.]+)\s+([-\d.]+)(?:\s*\/\s*([\d.]+))?\)/);
+    if (oklabMatch) {
+      const l = parseFloat(oklabMatch[1]);
+      const a = parseFloat(oklabMatch[2]);
+      const b = parseFloat(oklabMatch[3]);
+      const alpha = oklabMatch[4] ? parseFloat(oklabMatch[4]) : 1;
+      
+      const lOk = Math.abs(l - expectedOklab.l) < 0.01;
+      const aOk = Math.abs(a - expectedOklab.a) < 0.01;
+      const bOk = Math.abs(b - expectedOklab.b) < 0.01;
+      const alphaOk = !expectedOklab.alpha || Math.abs(alpha - expectedOklab.alpha) < 0.05;
+      
+      lulus = lOk && aOk && bOk && alphaOk;
+      detail += ` harap oklab(L=${expectedOklab.l}, a=${expectedOklab.a}, b=${expectedOklab.b}${expectedOklab.alpha ? `, alpha=${expectedOklab.alpha}` : ''})`;
+    }
+  }
+  
+  catat(nama, lulus, detail);
 }
 
 async function gotoCachebuster(jalur: string): Promise<void> {
@@ -74,12 +118,12 @@ test.beforeAll(async () => {
 });
 
 test.afterAll(async () => {
-  writeFileSync(`${EVIDENCE}/hasil-red.json`, JSON.stringify({ mode: "RED-vs-pra-K1", bundleHarap, hasil }, null, 2), "utf8");
+  writeFileSync(`${EVIDENCE}/hasil-green.json`, JSON.stringify({ mode: "GREEN-vs-K1", bundleHarap, hasil }, null, 2), "utf8");
   await browser?.close();
 });
 
-test("G8i K1 RED fidelity GS15-GS18 vs bundle pra-K1", async () => {
-  // GS0 - bundle HARUS pra-K1 (anti RED-overtake #114-4)
+test("G8i K1 GREEN fidelity GS15-GS18 vs bundle K1", async () => {
+  // GS0 - bundle K1 (current staging)
   await gotoCachebuster("/");
   await page.evaluate(async () => {
     if ("serviceWorker" in navigator) {
@@ -92,8 +136,8 @@ test("G8i K1 RED fidelity GS15-GS18 vs bundle pra-K1", async () => {
   await gotoCachebuster("/");
   const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
   const bundleOk = bundleAktual === `/assets/${bundleHarap}`;
-  catat("GS0 bundle pra-K1", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarap}`);
-  if (!bundleOk) throw new Error(`RED-overtake: bundle bukan pra-K1 (${bundleAktual} != ${bundleHarap})`);
+  catat("GS0 bundle K1", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarap}`);
+  if (!bundleOk) throw new Error(`Bundle mismatch: ${bundleAktual} != ${bundleHarap}`);
 
   // Resolve slug toko uji
   const jwt = await page.evaluate((): string => {
@@ -134,16 +178,16 @@ test("G8i K1 RED fidelity GS15-GS18 vs bundle pra-K1", async () => {
   await cekCount("GS16 K1 back button exists", backBtn, 1);
   await cekGaya("GS16 K1 back btn width 40px", backBtn, "width", "40px");
   await cekGaya("GS16 K1 back btn height 40px", backBtn, "height", "40px");
-  await cekGaya("GS16 K1 back btn border-radius 9999px", backBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS16 K1 back btn border-radius large (rounded-full)", backBtn);
   await cekGaya("GS16 K1 back btn color on-surface #121c26", backBtn, "color", "rgb(18, 28, 38)");
-  // hover:bg-surface-container
-  await cekGayaPrefix("GS16 K1 back btn hover bg surface-container (oklab)", backBtn, "backgroundColor", "oklab(");
+  // hover:bg-surface-container (surface-container = #e4effd = rgb(228,239,253))
+  await cekHoverBg("GS16 K1 back btn hover bg surface-container", backBtn, "228,239,253");
 
   // GS17 Header Title + Slug
   const title = page.locator("header h1").first();
   await cekCount("GS17 K1 title exists", title, 1);
-  // font-headline-sm = 14px/20px/600 (Inter)
-  await cekGaya("GS17 K1 title font-size 14px", title, "fontSize", "14px");
+  // font-headline-sm = 18px/24px/600 (Inter) per design-tokens.json
+  await cekGaya("GS17 K1 title font-size 18px", title, "fontSize", "18px");
   await cekGaya("GS17 K1 title font-weight 600", title, "fontWeight", "600");
   await cekGaya("GS17 K1 title color on-surface #121c26", title, "color", "rgb(18, 28, 38)");
   const slugEl = page.locator("header span:has-text('gerailo.com')").first();
@@ -156,12 +200,15 @@ test("G8i K1 RED fidelity GS15-GS18 vs bundle pra-K1", async () => {
   await cekCount("GS18 K1 share button exists", shareBtn, 1);
   await cekGaya("GS18 K1 share btn width 40px", shareBtn, "width", "40px");
   await cekGaya("GS18 K1 share btn height 40px", shareBtn, "height", "40px");
-  await cekGaya("GS18 K1 share btn border-radius 9999px", shareBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS18 K1 share btn border-radius large (rounded-full)", shareBtn);
   await cekGaya("GS18 K1 share btn color primary #005c55", shareBtn, "color", "rgb(0, 92, 85)");
-  // hover:bg-secondary-container/50 (oklab)
-  await cekGayaPrefix("GS18 K1 share btn hover bg secondary-container/50 (oklab)", shareBtn, "backgroundColor", "oklab(");
+  // hover:bg-secondary-container/50 (secondary-container = #bdece2 = rgb(189,236,226), alpha 0.5)
+  // secondary-container in oklab ≈ L=0.907, a=-0.050, b=-0.0006
+  await cekHoverBg("GS18 K1 share btn hover bg secondary-container/50", shareBtn, "189,236,226", { l: 0.907, a: -0.050, b: -0.0006, alpha: 0.5 });
 
   const fail = hasil.filter((h) => !h.lulus);
-  console.log(`G8i K1 RED: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
-  // Jangan throw di sini — biarkan test selesai & hasil dicatat ke hasil-red.json
+  console.log(`G8i K1 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
 });
