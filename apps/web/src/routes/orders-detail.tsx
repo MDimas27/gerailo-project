@@ -972,7 +972,7 @@ export function OrderDetailPage() {
         <div data-g8h="d8-sticky" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur">
           <div className="mx-auto flex w-full max-w-3xl items-center gap-2">
             {nomorWa ? (
-              <a data-g8h="d8-tagih-wa" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#bdecf2] px-4 font-label-md font-semibold text-label-md text-[#415e5b]" href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(templateUpdateWa({ status: order.status, nomor: order.nomor, shareToken: order.share_token, total: order.total, sudahDibayar: order.sudah_dibayar, kurirNama: order.kurir_nama, nomorResi: order.nomor_resi, adaLaporanPending: order.adaLaporanPending }, window.location.origin))}`} rel="noopener noreferrer" target="_blank">
+              <a data-g8h="d8-tagih-wa" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl" style={{ backgroundColor: "#bdecf2", color: "#415e5b" }} href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(templateUpdateWa({ status: order.status, nomor: order.nomor, shareToken: order.share_token, total: order.total, sudahDibayar: order.sudah_dibayar, kurirNama: order.kurir_nama, nomorResi: order.nomor_resi, adaLaporanPending: order.adaLaporanPending }, window.location.origin))}`} rel="noopener noreferrer" target="_blank">
                 <Send className="size-4" /> Tagih via WA
               </a>
             ) : null}
