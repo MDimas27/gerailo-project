@@ -385,3 +385,147 @@ test("G8i K2 GREEN fidelity GS19 Profil Toko Rich vs bundle K2", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K3 RED fidelity GS20-GS21 vs bundle K2 (no K3)", async () => {
+  // GS0 - bundle K2 (pra-K3 baseline)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  const bundleHarapK2 = "index-CtRfOijG.js"; // K2 bundle
+  const bundleOk = bundleAktual === `/assets/${bundleHarapK2}`;
+  catat("GS0 bundle K2 (pra-K3)", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarapK2}`);
+  if (!bundleOk) throw new Error(`RED-overtake: bundle bukan K2 (${bundleAktual} != ${bundleHarapK2})`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K3 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K3 Sticky Search + Category Tabs =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS20 Tab Active Style (should NOT exist in K2)
+  const tabActive = page.locator("button.category-tab:has-text('Semua')").first(); // assuming we add class
+  // In K2, tabs don't exist yet - so this should be 0
+  await cekCount("GS20 K3 tab 'Semua' ABSEN di K2", tabActive, 0);
+
+  // GS20 Tab Inactive Style (should NOT exist in K2)
+  const tabInactive = page.locator("button.category-tab:not(:has-text('Semua'))").first();
+  await cekCount("GS20 K3 tab kategori ABSEN di K2", tabInactive, 0);
+
+  // GS21 Count Live "Semua (N)" (should NOT exist in K2)
+  const countSemua = page.locator("text=/Semua \\(\\d+\\)/").first();
+  await cekCount("GS21 K3 count 'Semua (N)' ABSEN di K2", countSemua, 0);
+
+  // GS21 Count Live Per Kategori (should NOT exist in K2)
+  const countKategori = page.locator("text=/\\w+ \\(\\d+\\)/").first();
+  await cekCount("GS21 K3 count per kategori ABSEN di K2", countKategori, 0);
+
+  // Search bar (should NOT exist in K2)
+  const searchInput = page.locator("input[placeholder='Cari produk...']").first();
+  await cekCount("GS21 K3 search input ABSEN di K2", searchInput, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K3 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected all ABSEN in K2), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K3 elements unexpectedly present in K2 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
+  // GS0 - bundle K3 (current staging)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // We'll accept any bundle for GREEN test - the key is verifying K3 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K3", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K3 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K3 Sticky Search + Category Tabs =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS20 Tab Active Style - "Semua" tab
+  const tabActive = page.locator("button.category-tab:has-text('Semua')").first();
+  await cekCount("GS20 K3 tab 'Semua' exists", tabActive, 1);
+  await cekGaya("GS20 K3 tab active bg primary", tabActive, "backgroundColor", "rgb(0, 92, 85)");
+  await cekGaya("GS20 K3 tab active color on-primary", tabActive, "color", "rgb(255, 255, 255)");
+  await cekGaya("GS20 K3 tab active font-weight 500", tabActive, "fontWeight", "500");
+  await cekGaya("GS20 K3 tab active height 32px (h-8)", tabActive, "height", "32px");
+  await cekGaya("GS20 K3 tab active rounded-full", tabActive, "borderRadius", "9999px");
+  await cekGayaPrefix("GS20 K3 tab active shadow-sm", tabActive, "boxShadow", "rgb");
+
+  // GS20 Tab Inactive Style - first kategori tab
+  const tabInactive = page.locator("button.category-tab:not(:has-text('Semua'))").first();
+  await cekCount("GS20 K3 tab kategori exists", tabInactive, 1);
+  await cekGaya("GS20 K3 tab inactive bg surface", tabInactive, "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS20 K3 tab inactive color on-surface-variant", tabInactive, "color", "rgb(62, 73, 71)");
+  await cekGaya("GS20 K3 tab inactive height 32px (h-8)", tabInactive, "height", "32px");
+  await cekGaya("GS20 K3 tab inactive rounded-full", tabInactive, "borderRadius", "9999px");
+
+  // GS21 Count Live "Semua (N)"
+  const countSemua = page.locator("text=/Semua \\(\\d+\\)/").first();
+  await cekCount("GS21 K3 count 'Semua (N)' exists", countSemua, 1);
+  const countSemuaText = await countSemua.textContent();
+  const totalProduk = countSemuaText?.match(/Semua \((\d+)\)/)?.[1];
+  catat("GS21 K3 count Semua format", !!totalProduk, `text=${countSemuaText}`);
+
+  // GS21 Count Live Per Kategori
+  const countKategori = page.locator("text=/\\w+ \\(\\d+\\)/").first();
+  await cekCount("GS21 K3 count per kategori exists", countKategori, 1);
+  const countKategoriText = await countKategori.textContent();
+  const kategoriMatch = countKategoriText?.match(/(\w+) \((\d+)\)/);
+  catat("GS21 K3 count kategori format", !!kategoriMatch, `text=${countKategoriText}`);
+
+  // Search input
+  const searchInput = page.locator("input[placeholder='Cari produk...']").first();
+  await cekCount("GS21 K3 search input exists", searchInput, 1);
+  await cekGaya("GS21 K3 search input h-11", searchInput, "height", "44px");
+  await cekGaya("GS21 K3 search input rounded-xl", searchInput, "borderRadius", "0.75rem");
+
+  // Clear button visibility
+  await searchInput.fill("test");
+  await page.waitForTimeout(100);
+  const clearBtn = page.locator("button:has(.material-symbols-outlined:text('close'))").first();
+  await cekCount("GS21 K3 clear button visible when input has text", clearBtn, 1);
+  await clearBtn.click();
+  await page.waitForTimeout(100);
+  const searchInputVal = await searchInput.inputValue();
+  catat("GS21 K3 clear button clears input", searchInputVal === "", `value='${searchInputVal}'`);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K3 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
