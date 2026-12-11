@@ -74,6 +74,28 @@ export function labelWorkLane(lane: WorkLane): string {
   }
 }
 
+/**
+ * Langkah operasional 1-4 (turunan status existing, bukan state baru) — G8h D3.
+ * 1=Pesanan masuk/konfirmasi, 2=Siapkan & Kemas, 3=Kirim, 4=Selesai.
+ * BATAL = null (tanpa mengarang langkah).
+ */
+export function langkahOperasional(status: OrderStatus): 1 | 2 | 3 | 4 | null {
+  switch (status) {
+    case "DRAFT":
+    case "DIKONFIRMASI":
+      return 1;
+    case "DP_DITERIMA":
+    case "SIAP_DIKIRIM":
+      return 2;
+    case "DIKIRIM":
+      return 3;
+    case "SELESAI":
+      return 4;
+    case "BATAL":
+      return null;
+  }
+}
+
 export function labelPembayaran(order: OrderView): RingkasanOrder["pembayaran"] {
   if (order.sisa <= 0n) {
     return "Lunas";

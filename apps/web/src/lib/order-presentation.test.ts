@@ -193,3 +193,20 @@ describe("variantStatus — warna badge berbeda per status", () => {
     expect(variantStatus("DRAFT")).toBe("warning");
   });
 });
+
+
+describe("langkahOperasional (G8h U2)", () => {
+  it("memetakan status ke langkah operasional 1-4 (turunan status existing)", async () => {
+    const mod = await import("./order-presentation.js");
+    const lo = (mod as Record<string, unknown>).langkahOperasional as ((s: string) => number | null) | undefined;
+    expect(typeof lo).toBe("function");
+    if (!lo) return;
+    expect(lo("DRAFT")).toBe(1);
+    expect(lo("DIKONFIRMASI")).toBe(1);
+    expect(lo("DP_DITERIMA")).toBe(2);
+    expect(lo("SIAP_DIKIRIM")).toBe(2);
+    expect(lo("DIKIRIM")).toBe(3);
+    expect(lo("SELESAI")).toBe(4);
+    expect(lo("BATAL")).toBeNull();
+  });
+});
