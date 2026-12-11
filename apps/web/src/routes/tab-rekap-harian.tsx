@@ -9,6 +9,7 @@ import { useMemo } from "react";
 
 import { formatRupiah } from "@gerailo/shared";
 import { Input } from "@/components/ui/input";import { TabelLaporan } from "@/components/laporan-shell";
+import { Share2 } from "lucide-react";
 import {
   groupingRekapWib,
   rekapMetodeBayar,
@@ -202,130 +203,86 @@ export function TabRekapHarian({
   return (
     <>
       {/* Tutup Kas Hari Ini (angka = REST — data-nilai bigint). */}
-      <section className="mb-3 rounded-card border border-border bg-surface p-4" data-rekap-hari-ini>
-        <div className="flex items-baseline justify-between gap-2">
-          <h2 className="text-sm font-semibold text-on-surface">Tutup Kas Hari Ini</h2>
-          <span className="text-[11px] text-text-secondary">
-            {LABEL_PENUH.format(sekarang)}
+      {/* R1 Tutup Kas Hari Ini ? SATU kartu (hero strip + 3 kolom + metode bayar di dalam + WA di dalam) */}
+      <section className="mb-3 rounded-card border border-border bg-surface p-4 shadow-sm" data-g8h="r1-hero">
+        <div className="flex items-baseline justify-between gap-2 mb-3">
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-primary">Tutup Kas Hari Ini</p>
+            <p className="mt-0.5 text-headline-sm font-semibold text-on-surface">{LABEL_PENUH.format(sekarang)}</p>
+          </div>
+          <span className="shrink-0 inline-flex items-center rounded-full bg-secondary-container px-2.5 py-1 text-[10px] font-semibold text-primary" data-g8h="r1-order-pill">
+            {hariIni.order} Order
           </span>
         </div>
-        <p className="mt-1 text-[11px] text-text-secondary">
-          <span data-rekap-order={hariIni.order.toString()}>{hariIni.order}</span> order
-        </p>
-        <div className="mt-2 grid grid-cols-2 gap-2">
-          <div className="rounded-control bg-surface-container-low px-3 py-2">
-            <p className="text-[11px] text-text-secondary">Uang Masuk</p>
-            <p
-              className="text-sm font-bold text-status-success"
-              data-rekap-masuk
-              data-nilai={hariIni.masuk.toString()}
-            >
-              +{formatRupiah(hariIni.masuk)}
-            </p>
+        <div className="grid grid-cols-3 gap-2 mb-3">
+          <div className="rounded-control bg-background px-3 py-2.5">
+            <p className="text-[11px] font-semibold text-text-secondary">Masuk</p>
+            <p className="mt-0.5 text-sm font-bold text-status-success" data-rekap-masuk data-nilai={hariIni.masuk.toString()}>+{formatRupiah(hariIni.masuk)}</p>
           </div>
-          <div className="rounded-control bg-surface-container-low px-3 py-2">
-            <p className="text-[11px] text-text-secondary">Uang Keluar</p>
-            <p
-              className="text-sm font-bold text-status-danger"
-              data-rekap-keluar
-              data-nilai={hariIni.keluar.toString()}
-            >
-              -{formatRupiah(hariIni.keluar)}
-            </p>
+          <div className="rounded-control bg-background px-3 py-2.5">
+            <p className="text-[11px] font-semibold text-text-secondary">Keluar</p>
+            <p className="mt-0.5 text-sm font-bold text-status-danger" data-rekap-keluar data-nilai={hariIni.keluar.toString()}>-{formatRupiah(hariIni.keluar)}</p>
           </div>
-          <div className="col-span-2 rounded-control bg-secondary-container/50 px-3 py-2">
-            <p className="text-[11px] text-text-secondary">Selisih Bersih</p>
-            <p className="text-sm font-bold text-on-surface" data-rekap-selisih={hariIni.selisih.toString()}>
-              {hariIni.selisih >= 0n ? "+" : ""}
-              {formatRupiah(hariIni.selisih)}
+          <div className="rounded-control bg-secondary-container/45 px-3 py-2.5 text-right">
+            <p className="text-[11px] font-semibold text-text-secondary">Selisih</p>
+            <p className="mt-0.5 text-sm font-bold text-primary" data-rekap-selisih data-nilai={hariIni.selisih.toString()}>
+              {hariIni.selisih >= 0n ? "+" : ""}{formatRupiah(hariIni.selisih)}
             </p>
           </div>
         </div>
-      </section>
-
-      {/* Penerimaan per Metode Bayar (Σ payments per kanal hari ini). */}
-      <section className="mb-3 rounded-card border border-border bg-surface p-4">
-        <h2 className="text-sm font-semibold text-on-surface">
-          Penerimaan per Metode Bayar
-        </h2>
+        {/* Penerimaan per Metode Bayar DI DALAM kartu */}
         {paymentRows.isPending ? (
-          <p className="mt-2 text-xs text-text-secondary">Memuat penerimaan...</p>
+          <div className="border-t border-border pt-3">
+            <p className="text-xs text-text-secondary">Memuat penerimaan...</p>
+          </div>
         ) : metode.length === 0 ? (
-          <p className="mt-2 text-xs text-text-secondary">
-            Belum ada penerimaan hari ini.
-          </p>
+          <div className="border-t border-border pt-3">
+            <p className="text-xs text-text-secondary">Belum ada penerimaan hari ini.</p>
+          </div>
         ) : (
-          <ul className="mt-2 flex flex-col gap-1.5">
-            {metode.map((m) => (
-              <li
-                className="flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2"
-                data-metode-rekap
-                key={m.label}
-              >
-                <span className="text-sm font-semibold text-on-surface">{m.label}</span>
-                <span
-                  className="text-sm font-bold text-on-surface"
-                  data-metode-jumlah={m.jumlah.toString()}
-                >
-                  {formatRupiah(m.jumlah)}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <div className="border-t border-border pt-3">
+            <p className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary mb-2">Penerimaan per Metode Bayar</p>
+            <div className="flex flex-col gap-1.5">
+              {metode.map((m) => (
+                <div key={m.label} className="flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2" data-metode-rekap>
+                  <span className="text-sm font-semibold text-on-surface">{m.label}</span>
+                  <span className="text-sm font-bold text-on-surface" data-metode-jumlah={m.jumlah.toString()}>{formatRupiah(m.jumlah)}</span>
+                </div>
+              ))}
+            </div>
+            {/* Kirim Rekap ke WA DI DALAM kartu */}
+            <a className="mt-3 inline-flex items-center justify-center gap-2 min-h-10 rounded-xl bg-primary-container px-4 font-label-md font-semibold text-label-md text-on-primary-container hover:bg-primary" data-kirim-wa href={tautanWa} rel="noreferrer" target="_blank">
+              <Share2 className="size-4" /> Kirim Rekap ke WA
+            </a>
+          </div>
         )}
       </section>
 
-      {/* Kirim Rekap ke WA — link template, nol backend (angka dari data nyata). */}
-      <a
-        className="mb-3 flex min-h-12 items-center justify-center gap-2 rounded-card bg-primary px-4 font-label-lg text-label-lg text-on-primary hover:bg-primary-container"
-        data-kirim-wa
-        href={tautanWa}
-        rel="noreferrer"
-        target="_blank"
-      >
-        Kirim Rekap Tutup Kas ke WA
-      </a>
-
-      {/* Riwayat Rekap Per Hari (7 hari WIB — TANPA badge "Seimbang", ruling Q5-i). */}
-      <section className="mb-3 rounded-card border border-border bg-surface p-4">
-        <h2 className="text-sm font-semibold text-on-surface">Riwayat Rekap Per Hari</h2>
-        <p className="text-[11px] text-text-secondary">7 hari terakhir</p>
+      {/* R3 Riwayat Rekap 7 Hari ? kartu p-4 shadow-sm, tanggal dengan tahun, sub "N order ? N pengeluaran", Selisih text-right */}
+      <section className="mb-3" data-g8h="r3-section">
+        <p className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary mb-2">Riwayat Rekap 7 Hari</p>
         {kasRows.isPending || orderRows.isPending ? (
-          <p className="mt-2 text-xs text-text-secondary">Memuat rekap...</p>
+          <div className="rounded-card border border-border bg-surface p-4 shadow-sm">
+            <p className="text-xs text-text-secondary">Memuat rekap...</p>
+          </div>
         ) : (
-          <ul className="mt-2 flex flex-col gap-2">
+          <ul className="flex flex-col gap-2">
             {hari.map((h) => (
-              <li
-                className="rounded-control border border-border p-2.5"
-                data-rekap-hari={h.tanggalIso}
-                key={h.tanggalIso}
-              >
-                <div className="flex items-baseline justify-between gap-2">
-                  <p className="text-sm font-semibold text-on-surface">
-                    {LABEL_HARI.format(new Date(`${h.tanggalIso}T00:00:00.000Z`))}
-                  </p>
-                  <p className="text-[11px] text-text-secondary">
-                    {h.order} order
-                  </p>
+              <li key={h.tanggalIso} className="rounded-card border border-border bg-surface p-4 shadow-sm" data-rekap-hari={h.tanggalIso}>
+                <div className="flex items-baseline justify-between gap-2 border-b border-border pb-2 mb-2">
+                  <p className="text-sm font-semibold text-on-surface">{LABEL_HARI.format(new Date(h.tanggalIso + "T00:00:00.000Z"))}</p>
+                  <p className="text-[11px] text-text-secondary" data-g8h="r3-label">{h.order} order · {h.pengeluaran} pengeluaran</p>
                 </div>
-                <div className="mt-1 grid grid-cols-3 gap-1.5 text-[11px]">
-                  <span className="text-status-success" data-hari-masuk={h.masuk.toString()}>
-                    Masuk +{formatRupiah(h.masuk)}
-                  </span>
-                  <span className="text-status-danger" data-hari-keluar={h.keluar.toString()}>
-                    Keluar -{formatRupiah(h.keluar)}
-                  </span>
-                  <span className="text-on-surface" data-hari-selisih={h.selisih.toString()}>
-                    Selisih {h.selisih >= 0n ? "+" : ""}
-                    {formatRupiah(h.selisih)}
-                  </span>
+                <div className="grid grid-cols-3 gap-1.5 text-[11px]">
+                  <span className="text-status-success" data-hari-masuk={h.masuk.toString()}>Masuk +{formatRupiah(h.masuk)}</span>
+                  <span className="text-status-danger" data-hari-keluar={h.keluar.toString()}>Keluar -{formatRupiah(h.keluar)}</span>
+                  <span className="text-on-surface text-right" data-hari-selisih={h.selisih.toString()}>Selisih {h.selisih >= 0n ? "+" : ""}{formatRupiah(h.selisih)}</span>
                 </div>
               </li>
             ))}
           </ul>
         )}
       </section>
-
       {/* Tabel rekap bulanan lama (utility tetap — collapsible). */}
       <section className="no-print">
         <button
