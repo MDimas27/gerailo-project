@@ -1,0 +1,18 @@
+{
+  "stamp": "g8f2-produksi-b-T12",
+  "shotDir": "docs/evidence/g8f2/produksi/",
+  "bundle": "index-B_9SiOxl.js (produksi @ 41f3a54)",
+  "ciRun": "48696964019 (Production; approval founder; TANPA migrasi — DB up to date) · run pertama 48695089164 dibatalkan oleh lint capture-script (ref unused) — fix dulu",
+  "versionId": "d13d009c-1dd5-47bd-95d6-0a8f53eaa15a",
+  "rollback": "39034d25-881e-47dc-8f99-a3cfe6f71060 (g8f-2-production-v1 Tahap A)",
+  "ruang_lingkup": "diff e7a3ac3..41f3a54 — murni apps/web routes (10 file Tahap B) + tests + scripts evidence; worker/supabase/shared/money/vite.config/auth.tsx(logika)/main/routing/components = NOL",
+  "results": [
+    { "nama": "health", "lulus": true, "detail": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}" },
+    { "nama": "smoke g8f2 computed A+B produksi", "lulus": true, "detail": "39 PASS / 1 data-state (GS13 order terpilih tidak dalam pengiriman — guard #117-7; chip kurir style terbukti HIJAU staging + buyer-hp.png capture)" },
+    { "nama": "regresi produksi --workers=1", "lulus": true, "detail": "11/11 suite hijau 2,6 mnt (beranda/order-stitch/pengaturan/m8-t10/katalog/m8/m8-p1/legal/billing/m8-sisa kuitansi/g8 42 CEK incl CEK26) — masking m8 + katalog 22 CEK UTUH (penegasan arsitek #1/#3)" },
+    { "nama": "zona sensitif /t/", "lulus": true, "detail": "kelas SAJA; masking/rotasi/lapor bayar nol sentuhan; guard admin utuh; legal konten tidak berubah" },
+    { "nama": "tag-before-docs (#75)", "lulus": true, "detail": "tag g8f-2-production-v2 -> 41f3a54 SEBELUM docs penutup Tahap B; provenance lengkap" }
+  ],
+  "kanonik": { "pgtap": "Files=29, Tests=879 tetap", "vitest": "491 tetap" },
+  "tanpa_pii": true
+}

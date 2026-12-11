@@ -1,11 +1,11 @@
 {
   "mode": "RED-vs-pra-sweep",
-  "bundleHarap": "index-B9llGoe-.js",
+  "bundleHarap": "index-B_9SiOxl.js",
   "hasil": [
     {
       "nama": "GS0 bundle pra-sweep",
       "lulus": true,
-      "detail": "aktual=/assets/index-B9llGoe-.js harap=/assets/index-B9llGoe-.js"
+      "detail": "aktual=/assets/index-B_9SiOxl.js harap=/assets/index-B_9SiOxl.js"
     },
     {
       "nama": "GS1 CTA bg surface putih",
@@ -146,6 +146,61 @@
       "nama": "GS10 textarea wrapper bg-background (desain eksak)",
       "lulus": true,
       "detail": "backgroundColor aktual=rgb(247, 248, 250) harap=rgb(247, 248, 250)"
+    },
+    {
+      "nama": "GS0b bundle pra-sweep Tahap B",
+      "lulus": true,
+      "detail": "aktual=/assets/index-B_9SiOxl.js harap=/assets/index-B_9SiOxl.js"
+    },
+    {
+      "nama": "GS-b data (slug/token)",
+      "lulus": true,
+      "detail": "slug=test-ui-mxcohejx token=7805…(masked)"
+    },
+    {
+      "nama": "GS11 katalog CTA bg-primary",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS11 katalog CTA teks on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS11 katalog CTA label-md 13px",
+      "lulus": true,
+      "detail": "fontSize aktual=13px harap=13px"
+    },
+    {
+      "nama": "GS12 strip prefix oklab + alpha 0.7",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.965072 -0.00299442 -0.0162439 / 0.7) harap=oklab(... / 0.7)"
+    },
+    {
+      "nama": "GS12 chip ketersediaan teks status-success",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=status-success/warning/danger (bukan palet default)"
+    },
+    {
+      "nama": "GS13 chip kurir",
+      "lulus": false,
+      "detail": "(elemen tidak ada — order tidak dalam pengiriman; guard state-kosong #117-7)"
+    },
+    {
+      "nama": "GS14 badge stepper bg-primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-b auth halaman render",
+      "lulus": true,
+      "detail": "panjang teks=47"
+    },
+    {
+      "nama": "GS-b mulai halaman render",
+      "lulus": true,
+      "detail": "panjang teks=624"
     }
   ]
 }
