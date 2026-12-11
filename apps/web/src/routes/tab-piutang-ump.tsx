@@ -12,11 +12,14 @@ import { Link } from "react-router";
 import { formatRupiah, templatePengingatWa, templateTagihWa, tautanWaPelanggan } from "@gerailo/shared";
 import { labelStatusPesanan } from "@/lib/keuangan-ui";
 import { tanggalWib } from "@/lib/beranda";
-import { cocokFilterPiutang, hitungFilterPiutang, type FilterPiutang } from "@/lib/piutang-filter";
+import { MessageCircle, Package } from "lucide-react";
+import { badgeKondisiPiutang, cocokFilterPiutang, hitungFilterPiutang, type FilterPiutang } from "@/lib/piutang-filter";
 import type { PiutangUmpRow } from "@/hooks/use-reports";
 
 export type TabPiutangUmpProps = {
   piutangItems: PiutangUmpRow[];
+  /** Info produk ringkas per order (A1) ? opsional, fallback aman. */
+  produkByOrder?: Record<string, { nama: string; foto: string | null; total: bigint } | undefined>;
   dueDateOrders:
     | {
         data:
@@ -46,6 +49,7 @@ const LABEL_FILTER: [FilterPiutang, string][] = [
 
 export function TabPiutangUmp({
   piutangItems,
+  produkByOrder,
   dueDateOrders,
   totalPiutang,
   totalUmp,
@@ -57,6 +61,9 @@ export function TabPiutangUmp({
   setGalatBayar,
 }: TabPiutangUmpProps) {
   const [filter, setFilter] = useState<FilterPiutang>("SEMUA");
+  const busyLunas = lunasi.isPending;
+  const catat = (row: PiutangUmpRow) => lunasi.mutate(row);
+  void setGalatBayar;
   const sekarang = new Date();
   const counts = hitungFilterPiutang(
     piutangItems.map((row) => ({
@@ -155,138 +162,83 @@ export function TabPiutangUmp({
       ) : tampil.length === 0 ? (
         <p className="mb-3 text-xs text-text-secondary">Tidak ada pesanan pada filter ini.</p>
       ) : (
-        <ul className="mb-3 flex flex-col gap-2">
+        <ul className="mb-3 flex flex-col gap-3">
           {tampil.map((row) => {
-            const due = dueDateOrders.data?.find((d) => d.id === row.order_id)?.due_date;
+            const dueRow = dueDateOrders.data?.find((d) => d.id === row.order_id);
+            const due = dueRow?.due_date;
             const jatuhTempoTanggal = due ? tanggalWib(due) : null;
-            const teksTagih = templateTagihWa({
-              namaPelanggan: row.customer_nama,
-              nomorOrder: row.nomor,
-              sisa: row.piutang,
-            });
-            const tautanTagih =
-              row.piutang > 0n
-                ? tautanWaPelanggan(row.customer_telepon ?? "", teksTagih)
-                : null;
-            const teksPengingat =
-              row.piutang > 0n && jatuhTempoTanggal
-                ? templatePengingatWa({
-                    namaPelanggan: row.customer_nama,
-                    nomorOrder: row.nomor,
-                    sisa: row.piutang,
-                    jatuhTempo: jatuhTempoTanggal,
-                  })
-                : null;
-            const tautanPengingat = teksPengingat
-              ? tautanWaPelanggan(row.customer_telepon ?? "", teksPengingat)
-              : null;
+            const metode = (dueRow?.metode_bayar ?? []).map((m) => m.trim().toUpperCase());
+            const info = produkByOrder?.[row.order_id];
+            const badge = badgeKondisiPiutang({ jatuhTempo: due ?? null, uangMuka: row.uang_muka, metodeBayar: metode, piutang: row.piutang });
+            const toneCls = badge.tone === "danger" ? "bg-red-50 text-status-danger" : badge.tone === "warning" ? "bg-amber-50 text-status-warning" : "bg-surface-container text-text-secondary";
+            const teksTagih = templateTagihWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang });
+            const tautanTagih = row.piutang > 0n ? tautanWaPelanggan(row.customer_telepon ?? "", teksTagih) : null;
+            const teksPengingat = row.piutang > 0n && jatuhTempoTanggal ? templatePengingatWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang, jatuhTempo: jatuhTempoTanggal }) : null;
+            const tautanPengingat = teksPengingat ? tautanWaPelanggan(row.customer_telepon ?? "", teksPengingat) : null;
+            const total = info?.total ?? (row.piutang + row.uang_muka);
             return (
-              <li
-                className="rounded-card border border-border p-3"
-                data-kartu-piutang
-                data-piutang-item
-                key={row.order_id}
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="flex min-w-0 gap-2">
-                    <span
-                      aria-hidden="true"
-                      className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-secondary-container font-bold text-on-surface"
-                    >
-                      {(row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "•"}
+              <li className="rounded-card border border-border p-4" data-kartu-piutang data-piutang-item key={row.order_id}>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex min-w-0 gap-3">
+                    <span aria-hidden="true" data-g8h="p1-avatar" className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-on-surface">
+                      {info?.foto ? <img src={info.foto} alt="" className="size-full object-cover" /> : ((row.customer_nama ?? "").trim().slice(0, 1).toUpperCase() || "?")}
                     </span>
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-on-surface">
-                        {(row.customer_nama ?? "").trim() || "•"}
-                      </p>
-                      <p className="text-[11px] text-text-secondary" data-nomor>
-                        {row.nomor}
+                      <p data-g8h="p1-nama" className="truncate text-base font-bold text-on-surface">{(row.customer_nama ?? "").trim() || "?"}</p>
+                      <p className="mt-0.5 flex items-center gap-1 text-[11px] text-text-secondary" data-g8h="p1-order">
+                        <span data-nomor>#{row.nomor}</span>
+                        <span>?</span>
+                        <span>{labelStatusPesanan(row.status)}</span>
                       </p>
                     </div>
                   </div>
-                  <span
-                    className="shrink-0 rounded-full bg-primary/10 px-2 py-0.5 text-[10px] font-bold text-primary"
-                    data-badge-status
-                  >
-                    {labelStatusPesanan(row.status)}
-                  </span>
+                  <span data-g8h="p3-badge" className={"shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold " + toneCls}>{badge.label}</span>
                 </div>
-                <div className="mt-2 grid grid-cols-2 gap-2">
-                  <div className="rounded-control bg-surface-container-low px-3 py-1.5">
+                <div className="mt-3 flex items-center gap-3 rounded-xl bg-surface-container-low p-2.5" data-g8h="p2-produk">
+                  <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container">
+                    {info?.foto ? <img src={info.foto} alt="" className="size-full object-cover" /> : <Package className="size-4 text-text-secondary" />}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-on-surface">{info?.nama ?? ("Order #" + row.nomor)}</p>
+                    <p className="text-[11px] text-text-secondary">{row.uang_muka > 0n ? "DP Diterima" : "Terima barang + bayar"}</p>
+                  </div>
+                </div>
+                <div className="mt-3 grid grid-cols-2 gap-2">
+                  <div className="rounded-control bg-surface-container-low px-3 py-2">
                     <p className="text-[11px] text-text-secondary">DP diterima</p>
-                    <p className="text-sm font-semibold text-on-surface">
-                      {formatRupiah(row.uang_muka)}
-                    </p>
+                    <p className="text-sm font-semibold text-on-surface">{formatRupiah(row.uang_muka)}</p>
                   </div>
-                  <div className="rounded-control bg-surface-container-low px-3 py-1.5">
+                  <div className="rounded-control bg-surface-container-low px-3 py-2">
                     <p className="text-[11px] text-text-secondary">Sisa tagihan</p>
-                    <p className="text-sm font-semibold text-status-danger" data-sisa={row.piutang.toString()}>
-                      {formatRupiah(row.piutang)}
-                    </p>
+                    <p className="text-sm font-semibold text-status-danger" data-sisa={row.piutang.toString()}>{formatRupiah(row.piutang)}</p>
                   </div>
                 </div>
-                {jatuhTempoHariIni(due) ? (
-                  <span
-                    className="mt-2 inline-block rounded-full bg-status-danger/10 px-2 py-0.5 text-[10px] font-bold text-status-danger"
-                    data-jatuh-tempo="HARI_INI"
-                  >
-                    Jatuh Tempo Hari Ini
-                  </span>
+                <div className="mt-2 flex items-center justify-between gap-2 text-xs text-text-secondary">
+                  <span>Total pesanan</span>
+                  <span data-g8h="p4-total" className="font-semibold tabular-nums text-on-surface">{formatRupiah(total)}</span>
+                </div>
+                {jatuhTempoHariIni(due ?? null) ? (
+                  <span className="mt-2 inline-block rounded-full bg-status-danger/10 px-2 py-0.5 text-[10px] font-bold text-status-danger" data-jatuh-tempo="HARI_INI">Jatuh Tempo Hari Ini</span>
                 ) : null}
                 {row.piutang > 0n ? (
-                  <div className="mt-2 flex flex-wrap gap-2">
+                  <div className="mt-3 flex flex-wrap gap-2">
                     {tautanTagih ? (
-                      <a
-                        className="flex min-h-9 items-center gap-1 rounded-control bg-primary px-3 text-xs font-semibold text-white"
-                        data-wa="tagih"
-                        href={tautanTagih}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        Tagih via WA
+                      <a className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-secondary-container px-3 text-xs font-semibold text-on-secondary-container" data-wa="tagih" href={tautanTagih} rel="noreferrer" target="_blank">
+                        <MessageCircle className="size-3.5" /> Tagih WA
                       </a>
                     ) : null}
                     {tautanPengingat ? (
-                      <a
-                        className="flex min-h-9 items-center gap-1 rounded-control border border-primary px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
-                        data-wa="pengingat"
-                        href={tautanPengingat}
-                        rel="noreferrer"
-                        target="_blank"
-                      >
-                        Kirim Pengingat WA
+                      <a className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-xl border border-border px-3 text-xs font-semibold text-primary hover:bg-surface-container" data-wa="pengingat" href={tautanPengingat} rel="noreferrer" target="_blank">
+                        Kirim Pengingat
                       </a>
                     ) : null}
                     {konfirmasi === row.order_id ? (
                       <>
-                        <button
-                          className="min-h-9 rounded-control bg-status-success px-3 text-xs font-semibold text-white disabled:opacity-60"
-                          data-konfirmasi="lunas"
-                          disabled={lunasi.isPending}
-                          onClick={() => lunasi.mutate(row)}
-                          type="button"
-                        >
-                          {lunasi.isPending ? "Menyimpan..." : "Ya, catat lunas"}
-                        </button>
-                        <button
-                          className="min-h-9 rounded-control border border-border px-2 text-xs font-semibold text-on-surface"
-                          onClick={() => setKonfirmasi(null)}
-                          type="button"
-                        >
-                          Batal
-                        </button>
+                        <button className="inline-flex min-h-10 items-center gap-1 rounded-xl bg-status-success px-3 text-xs font-semibold text-white" disabled={busyLunas} onClick={() => void catat(row)} type="button">{busyLunas ? "Menyimpan?" : "Ya, catat lunas"}</button>
+                        <button className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-border px-3 text-xs font-semibold text-text-secondary" disabled={busyLunas} onClick={() => setKonfirmasi(null)} type="button">Batal</button>
                       </>
                     ) : (
-                      <button
-                        className="min-h-9 shrink-0 rounded-control border border-primary px-3 text-xs font-semibold text-primary hover:bg-secondary-container"
-                        onClick={() => {
-                          setGalatBayar(null);
-                          setKonfirmasi(row.order_id);
-                        }}
-                        type="button"
-                      >
-                        Catat Lunas
-                      </button>
+                      <button className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-border px-3 text-xs font-semibold text-on-surface hover:bg-surface-container" data-aksi="catat-lunas" disabled={busyLunas} onClick={() => setKonfirmasi(row.order_id)} type="button">Catat Lunas</button>
                     )}
                   </div>
                 ) : null}
@@ -295,7 +247,6 @@ export function TabPiutangUmp({
           })}
         </ul>
       )}
-
       {/* Catatan pemula (mikrocopy eksak desain). */}
       <p className="mb-3 rounded-control bg-secondary-container/50 px-3 py-2 text-xs text-on-surface">
         Catatan: UMP adalah uang muka (DP) yang sudah Anda terima, sedangkan

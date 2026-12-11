@@ -19,6 +19,33 @@ export type BarisPiutang = {
   piutang: bigint;
 };
 
+export type BadgeKondisiTone = "danger" | "warning" | "neutral";
+export type BadgeKondisi = { label: string; tone: BadgeKondisiTone };
+
+/**
+ * Badge kondisi piutang (G8h P3) — turunan data nyata, bukan karangan.
+ * Prioritas: jatuh tempo (lewat/hari ini/N hari) > DP Masuk (UMP>0) > COD > fallback.
+ */
+export function badgeKondisiPiutang(
+  b: Pick<BarisPiutang, "jatuhTempo" | "uangMuka" | "metodeBayar" | "piutang">,
+  sekarang: Date = new Date(),
+): BadgeKondisi {
+  if (b.jatuhTempo) {
+    const due = new Date(b.jatuhTempo);
+    // bandingkan per hari kalender WIB (UTC+7, tanpa DST)
+    const OFFSET = 7 * 60 * 60 * 1000;
+    const hariWib = (d: Date) => Math.floor((d.getTime() + OFFSET) / 86_400_000);
+    const sisaHari = hariWib(due) - hariWib(sekarang);
+    if (sisaHari < 0) return { label: "Jatuh Tempo", tone: "danger" };
+    if (sisaHari === 0) return { label: "Jatuh Tempo Hari Ini", tone: "danger" };
+    return { label: `Tempo ${sisaHari} Hari`, tone: "neutral" };
+  }
+  if (b.uangMuka > 0n) return { label: "DP Masuk", tone: "warning" };
+  const cod = b.metodeBayar.some((m) => m.trim().toUpperCase() === "COD");
+  if (cod) return { label: "COD", tone: "neutral" };
+  return { label: "Belum Lunas", tone: "neutral" };
+}
+
 function jatuhTempoLewat(b: BarisPiutang, sekarang: Date): boolean {
   if (!b.jatuhTempo) return false;
   return new Date(b.jatuhTempo).getTime() < sekarang.getTime();

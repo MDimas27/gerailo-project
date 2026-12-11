@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Navigate } from "react-router";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Camera, PiggyBank, TrendingUp, X } from "lucide-react";
 
 import {
@@ -36,6 +36,7 @@ import { unduhCsv } from "@/lib/unduh-csv";
 import { pesanAksi } from "@/lib/form-error";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { supabase } from "@/lib/supabase";
+import { urlGambarPublik } from "@/lib/katalog-media";
 import {
   bulanBerjalan,
   useDueDateOrders,
@@ -96,6 +97,34 @@ export function ReportsDailyPage() {
     business?.id,
     piutangItems.map((row) => row.order_id),
   );
+
+  // G8h A1: info produk ringkas per order piutang (read-only, scope business_id).
+  const produkPiutang = useQuery({
+    queryKey: ["piutang-produk", business?.id, piutangItems.map((r) => r.order_id).join(",")],
+    enabled: Boolean(business?.id) && piutangItems.length > 0,
+    queryFn: async (): Promise<Record<string, { nama: string; foto: string | null; total: bigint }>> => {
+      const ids = piutangItems.map((r) => r.order_id);
+      const { data, error } = await supabase
+        .from("order_items")
+        .select("order_id,nama_produk,subtotal,products(foto_paths),orders!inner(business_id)")
+        .in("order_id", ids)
+        .eq("orders.business_id", business?.id as string);
+      if (error) throw error;
+      const map: Record<string, { nama: string; foto: string | null; total: bigint; n: number }> = {};
+      for (const row of (data ?? []) as unknown as { order_id: string; nama_produk: string | null; subtotal: string | number; products: { foto_paths: string[] | null } | null }[]) {
+        const prev = map[row.order_id];
+        const nama = (row.nama_produk ?? "").trim() || "Produk";
+        const fotoPath = (row.products?.foto_paths?.[0] as string | undefined) ?? null;
+        const foto = fotoPath ? urlGambarPublik(fotoPath) : null;
+        const sub = parseRupiah(row.subtotal ?? "0");
+        if (!prev) map[row.order_id] = { nama, foto, total: sub, n: 1 };
+        else { prev.total += sub; prev.n += 1; if (prev.n === 2) prev.nama = prev.nama + " +" + String(prev.n - 1) + " lainnya"; if (prev.n > 2) prev.nama = prev.nama.replace(/ \+\d+ lainnya$/, " +" + String(prev.n - 1) + " lainnya"); if (!prev.foto && foto) prev.foto = foto; }
+      }
+      const out: Record<string, { nama: string; foto: string | null; total: bigint }> = {};
+      for (const [k,v] of Object.entries(map)) out[k] = { nama: v.nama, foto: v.foto, total: v.total };
+      return out;
+    },
+  });
 
   const lunasi = useMutation({
     mutationFn: async (row: PiutangUmpRow) => {
@@ -280,6 +309,7 @@ export function ReportsDailyPage() {
           konfirmasi={konfirmasi}
           lunasi={lunasi}
           piutangItems={piutangItems}
+          produkByOrder={produkPiutang.data}
           setGalatBayar={setGalatBayar}
           setKonfirmasi={setKonfirmasi}
           totalPiutang={totalPiutang}

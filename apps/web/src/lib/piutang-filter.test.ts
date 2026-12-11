@@ -8,6 +8,7 @@ import {
   hitungFilterPiutang,
   saringPiutang,
   type BarisPiutang,
+  badgeKondisiPiutang,
 } from "./piutang-filter.js";
 
 const SEKARANG = new Date("2026-12-10T09:00:00Z"); // WIB 16:00, 10 Des 2026
@@ -96,5 +97,29 @@ describe("hitungFilterPiutang (angka chip desain — hitung live, bukan karangan
     expect(counts.DP_MASUK).toBe(1);
     expect(counts.JATUH_TEMPO).toBe(0);
     expect(counts.COD).toBe(0);
+  });
+});
+
+
+// U1 (G8h) - badge kondisi piutang (RED dulu). Sumber: desain P3 + due_date M4.
+describe("badgeKondisiPiutang (G8h U1)", () => {
+  const SEKARANG_WIB = new Date("2026-12-10T09:00:00Z"); // WIB 16:00
+  it("due lewat -> Jatuh Tempo (danger)", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: "2026-12-08T00:00:00Z", uangMuka: 0n, metodeBayar: ["TRANSFER"], piutang: 50000n }, SEKARANG_WIB)).toEqual({ label: "Jatuh Tempo", tone: "danger" });
+  });
+  it("due hari ini (WIB) -> Jatuh Tempo Hari Ini (danger)", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: "2026-12-10T02:00:00Z", uangMuka: 0n, metodeBayar: ["TRANSFER"], piutang: 50000n }, SEKARANG_WIB)).toEqual({ label: "Jatuh Tempo Hari Ini", tone: "danger" });
+  });
+  it("due N hari lagi -> Tempo N Hari (neutral)", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: "2026-12-13T00:00:00Z", uangMuka: 0n, metodeBayar: ["TRANSFER"], piutang: 50000n }, SEKARANG_WIB)).toEqual({ label: "Tempo 3 Hari", tone: "neutral" });
+  });
+  it("tanpa due + UMP>0 -> DP Masuk (warning)", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: null, uangMuka: 200000n, metodeBayar: ["TRANSFER"], piutang: 120000n }, SEKARANG_WIB)).toEqual({ label: "DP Masuk", tone: "warning" });
+  });
+  it("tanpa due + COD -> COD (neutral)", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: null, uangMuka: 0n, metodeBayar: ["COD"], piutang: 85000n }, SEKARANG_WIB)).toEqual({ label: "COD", tone: "neutral" });
+  });
+  it("tanpa nama/jatuh tempo + tanpa DP + non-COD -> fallback aman", () => {
+    expect(badgeKondisiPiutang({ jatuhTempo: null, uangMuka: 0n, metodeBayar: ["TRANSFER"], piutang: 10000n }, SEKARANG_WIB)).toEqual({ label: "Belum Lunas", tone: "neutral" });
   });
 });
