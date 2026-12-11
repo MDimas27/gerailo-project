@@ -9,6 +9,7 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
+const anonKey = process.env.SMOKE_ANON_KEY ?? "";
 const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
 const EVIDENCE = process.env.SMOKE_EVIDENCE ?? "docs/evidence/g8f2/red-run";
 
@@ -237,4 +238,151 @@ test("G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep", async () 
   await cekGaya("GS10 textarea wrapper bg-background (desain eksak)", wrapperPaste, "backgroundColor", "rgb(247, 248, 250)");
   // fontSize tidak di-assert: Textarea shared + font-body-sm instance = dua
   // utility font-size (urutan CSS ambigu); dinyatakan jujur di evidence.
+});
+
+/** T9 — RED Tahap B (publik + auth) vs bundle pra-sweep Tahap B.
+ * GS11 katalog CTA · GS12 katalog strip · GS13 /t/ chip kurir (kondisional
+ * dalamPengiriman — guard state-kosong #117-7) · GS14 /t/ dot stepper aktif ·
+ * auth/mulai fungsi ringan. Token & slug diambil dinamis via REST jwt (scope
+ * business_id — #118-5); token TIDAK ditulis utuh ke evidence (mask PII). */
+async function restTahapB(metode: string, path: string, jwt: string): Promise<{ status: number; data: unknown }> {
+  const res = (await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    method: metode,
+    headers: { apikey: anonKey, Authorization: `Bearer ${jwt}`, "Content-Type": "application/json" },
+  })) as Response;
+  const teks = await res.text();
+  return { status: res.status, data: teks.length > 0 ? JSON.parse(teks) : null };
+}
+
+test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () => {
+  // GS0b — bundle HARUS pra-sweep Tahap B (anti RED-overtake).
+  await gotoCachebuster("/");
+  const bundleAktualB = await page.locator("script[src*='index-']").first().getAttribute("src");
+  const bundleOkB = bundleAktualB === `/assets/${bundleHarap}`;
+  catat("GS0b bundle pra-sweep Tahap B", bundleOkB, `aktual=${bundleAktualB} harap=/assets/${bundleHarap}`);
+  if (!bundleOkB) {
+    throw new Error(`RED-overtake Tahap B: bundle bukan pra-sweep (${bundleAktualB} != ${bundleHarap})`);
+  }
+
+  // jwt + slug + token (dinamis; scope business_id #118-5)
+  const jwt = await page.evaluate((): string => {
+    for (const kunci of Object.keys(localStorage)) {
+      if (kunci.includes("-auth-token")) {
+        const nilai = JSON.parse(localStorage.getItem(kunci) ?? "{}");
+        return nilai?.currentSession?.access_token ?? nilai?.access_token ?? "";
+      }
+    }
+    return "";
+  });
+  let slug = "";
+  let tokenMask = "";
+  if (jwt) {
+    const biz = (await restTahapB("GET", "businesses?select=id&order=created_at.asc", jwt)) as { status: number; data: { id: string }[] };
+    if (!Array.isArray(biz.data)) {
+      catat("GS-b REST businesses", false, `status=${biz.status} body=${JSON.stringify(biz.data).slice(0, 120)}`);
+    }
+    const ids = (Array.isArray(biz.data) ? biz.data : []).map((b) => b.id);
+    for (const id of ids) {
+      const prof = (await restTahapB("GET", `store_profiles?business_id=eq.${id}&select=slug,katalog_aktif`, jwt)) as {
+        data: { slug: string | null; katalog_aktif: boolean | null }[];
+      };
+      const baris = (prof.data ?? [])[0];
+      if (baris?.slug && baris.katalog_aktif) {
+        slug = baris.slug;
+        break;
+      }
+    }
+    for (const status of ["DIKIRIM", "SIAP_DIKIRIM", "DP_DITERIMA", "DIKONFIRMASI"]) {
+      if (!ids.length) break;
+      const inList = `(${ids.join(",")})`;
+      const o = (await restTahapB(
+        "GET",
+        `orders?select=share_token,kurir_nama&business_id=in.${inList}&status=eq.${status}&share_token=not.is.null&order=created_at.desc&limit=1`,
+        jwt,
+      )) as { data: { share_token: string; kurir_nama: string | null }[] };
+      const ord = (o.data ?? [])[0];
+      if (ord?.share_token) {
+        tokenMask = ord.share_token.slice(0, 4) + "…(masked)";
+        void ord;
+        (page as unknown as { __tokenG8f2?: string }).__tokenG8f2 = ord.share_token;
+        break;
+      }
+    }
+  }
+  catat("GS-b data (slug/token)", slug !== "" && tokenMask !== "", `slug=${slug || "-"} token=${tokenMask || "-"}`);
+
+  // ===== Katalog publik /toko/:slug =====
+  if (slug) {
+    await gotoCachebuster(`/toko/${slug}`);
+    const ctaKatalog = page.locator("div[class*='bg-surface-container-low'] a, div[class*='bg-surface-container-low'] button").first();
+    await expect(ctaKatalog).toBeVisible({ timeout: 30_000 });
+
+    // GS11 — CTA ringkas kartu: bg-primary text-on-primary font-label-md 13px
+    // (katalog_produk_publik/code.html:123 — h-9 px-3.5 rounded-lg bg-primary text-on-primary).
+    await cekGaya("GS11 katalog CTA bg-primary", ctaKatalog, "backgroundColor", "rgb(0, 92, 85)");
+    await cekGaya("GS11 katalog CTA teks on-primary", ctaKatalog, "color", "rgb(255, 255, 255)");
+    await cekGaya("GS11 katalog CTA label-md 13px", ctaKatalog, "fontSize", "13px");
+
+    // GS12 — strip kartu: bg-surface-container-low/70 (oklab prefix) + chip
+    // ketersediaan teks status-success (palet default = RED)
+    // (code.html:118 — px-space-md py-2.5 bg-surface-container-low/70; chip teks status).
+    const strip = ctaKatalog.locator("xpath=ancestor::div[contains(@class,'justify-between')][1]");
+    const warnaStrip = await gaya(strip, "backgroundColor");
+    catat(
+      "GS12 strip prefix oklab + alpha 0.7",
+      warnaStrip.startsWith("oklab(") && warnaStrip.includes("/ 0.7"),
+      `backgroundColor aktual=${warnaStrip} harap=oklab(... / 0.7)`,
+    );
+    const chipStokKatalog = strip.locator("span").first();
+    if ((await chipStokKatalog.count()) > 0) {
+      const warnaChipK = await gaya(chipStokKatalog, "color");
+      catat(
+        "GS12 chip ketersediaan teks status-success",
+        warnaChipK === "rgb(21, 128, 61)" || warnaChipK === "rgb(217, 119, 6)" || warnaChipK === "rgb(220, 38, 38)",
+        `color aktual=${warnaChipK} harap=status-success/warning/danger (bukan palet default)`,
+      );
+    }
+  } else {
+    catat("GS11/GS12 katalog", false, "(slug tidak tersedia — katalog_aktif false; state jujur)");
+  }
+
+  // ===== Halaman pembeli /t/:token =====
+  const tokenG = (page as unknown as { __tokenG8f2?: string }).__tokenG8f2;
+  if (tokenG) {
+    await gotoCachebuster(`/t/${tokenG}`);
+    const kartuStatus = page.locator("div:has(p:text('Status terkini'))").first();
+    await expect(kartuStatus).toBeVisible({ timeout: 30_000 });
+
+    // GS13 — chip kurir (kondisional): bg-secondary-container text-on-secondary-container
+    // (pelacakan_pesanan_pembeli/code.html — bg-secondary-container ... uppercase font-semibold).
+    const chipKurir = kartuStatus.locator("span.rounded-md").first();
+    if ((await chipKurir.count()) > 0) {
+      await cekGaya("GS13 chip kurir bg-secondary-container", chipKurir, "backgroundColor", "rgb(189, 236, 226)");
+      await cekGaya("GS13 chip kurir teks on-secondary-container", chipKurir, "color", "rgb(65, 108, 101)");
+      // uppercase = desain eksak (N3); teks assert tetap toLowerCase (#115-5)
+    } else {
+      catat("GS13 chip kurir", false, "(elemen tidak ada — order tidak dalam pengiriman; guard state-kosong #117-7)");
+    }
+
+    // GS14 — dot stepper aktif: bg-primary-container (desain pelacakan eksak)
+    // (code.html — animate-ping ... bg-primary-container).
+    const dotAktif = kartuStatus.locator("ol span.bg-primary").first();
+    if ((await dotAktif.count()) > 0) {
+      await cekGaya("GS14 dot aktif bg-primary-container", dotAktif, "backgroundColor", "rgb(15, 118, 110)");
+    } else {
+      const dotLain = kartuStatus.locator("ol span.rounded-full").first();
+      const warnaDot = (await dotLain.count()) > 0 ? await gaya(dotLain, "backgroundColor") : "(tidak ada)";
+      catat("GS14 dot stepper", false, `(dot bg-primary tidak ada; dot pertama bg=${warnaDot})`);
+    }
+  } else {
+    catat("GS13/GS14 /t/", false, "(token tidak tersedia — tidak ada order aktif; state jujur)");
+  }
+
+  // ===== Auth + mulai (fungsi ringan, halaman publik) =====
+  await gotoCachebuster("/auth");
+  const authTeks = (await page.locator("main, body").first().innerText({ timeout: 20_000 }).catch(() => "")) || "";
+  catat("GS-b auth halaman render", authTeks.trim().length > 40, `panjang teks=${authTeks.length}`);
+  await gotoCachebuster("/mulai");
+  const mulaiTeks = (await page.locator("main, body").first().innerText({ timeout: 20_000 }).catch(() => "")) || "";
+  catat("GS-b mulai halaman render", mulaiTeks.trim().length > 20, `panjang teks=${mulaiTeks.length}`);
 });

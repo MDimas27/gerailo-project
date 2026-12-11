@@ -1,0 +1,66 @@
+{
+  "mode": "RED-vs-pra-sweep",
+  "bundleHarap": "index-C-EDp8jS.js",
+  "hasil": [
+    {
+      "nama": "GS0b bundle pra-sweep Tahap B",
+      "lulus": true,
+      "detail": "aktual=/assets/index-C-EDp8jS.js harap=/assets/index-C-EDp8jS.js"
+    },
+    {
+      "nama": "GS-b data (slug/token)",
+      "lulus": true,
+      "detail": "slug=test-ui-mxckjjl0 token=4c12…(masked)"
+    },
+    {
+      "nama": "GS11 katalog CTA bg-primary",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS11 katalog CTA teks on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS11 katalog CTA label-md 13px",
+      "lulus": false,
+      "detail": "fontSize aktual=11px harap=13px"
+    },
+    {
+      "nama": "GS12 strip prefix oklab + alpha 0.7",
+      "lulus": false,
+      "detail": "backgroundColor aktual=oklab(0.965072 -0.00299442 -0.0162439 / 0.6) harap=oklab(... / 0.7)"
+    },
+    {
+      "nama": "GS12 chip ketersediaan teks status-success",
+      "lulus": false,
+      "detail": "color aktual=oklch(0.508 0.118 165.612) harap=status-success/warning/danger (bukan palet default)"
+    },
+    {
+      "nama": "GS13 chip kurir bg-secondary-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(228, 239, 253) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS13 chip kurir teks on-secondary-container",
+      "lulus": false,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS14 dot aktif bg-primary-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-b auth halaman render",
+      "lulus": true,
+      "detail": "panjang teks=47"
+    },
+    {
+      "nama": "GS-b mulai halaman render",
+      "lulus": true,
+      "detail": "panjang teks=624"
+    }
+  ]
+}
