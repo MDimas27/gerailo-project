@@ -22,17 +22,17 @@ export function AdminParserPage() {
         <Link className="text-xs font-semibold text-primary" to="/">
           ← Beranda
         </Link>
-        <h1 className="text-2xl font-semibold text-ink">Metrik Smart Paste</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Metrik Smart Paste</h1>
+        <p className="font-body-md text-body-md text-text-secondary">
           Ringkasan internal akurasi parser dan pemakaian AI. Teks chat tidak ditampilkan.
         </p>
       </div>
 
       {metrik.isPending ? (
-        <p className="text-sm text-muted">Memuat metrik...</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memuat metrik...</p>
       ) : metrik.error ? (
         <Card role="alert">
-          <p className="text-sm font-medium text-danger">
+          <p className="font-body-md font-medium text-body-md text-status-danger">
             {metrik.error instanceof Error
               ? metrik.error.message
               : "Gagal memuat metrik."}
@@ -42,70 +42,70 @@ export function AdminParserPage() {
         <>
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
             <Card className="p-3">
-              <p className="text-xs text-muted">Total ekstraksi</p>
-              <p className="text-xl font-semibold tabular-nums text-ink">
+              <p className="font-body-sm text-body-sm text-text-secondary">Total ekstraksi</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                 {metrik.data.total}
               </p>
             </Card>
             <Card className="p-3">
-              <p className="text-xs text-muted">Parser</p>
-              <p className="text-xl font-semibold tabular-nums text-ink">
+              <p className="font-body-sm text-body-sm text-text-secondary">Parser</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                 {metrik.data.parser}
               </p>
             </Card>
             <Card className="p-3">
-              <p className="text-xs text-muted">AI</p>
-              <p className="text-xl font-semibold tabular-nums text-ink">
+              <p className="font-body-sm text-body-sm text-text-secondary">AI</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                 {metrik.data.ai}
               </p>
             </Card>
             <Card className="p-3">
-              <p className="text-xs text-muted">Koreksi</p>
-              <p className="text-xl font-semibold tabular-nums text-ink">
+              <p className="font-body-sm text-body-sm text-text-secondary">Koreksi</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                 {metrik.data.dikoreksi}
               </p>
             </Card>
             <Card className="p-3">
-              <p className="text-xs text-muted">Hit rate</p>
-              <p className="text-xl font-semibold tabular-nums text-success">
+              <p className="font-body-sm text-body-sm text-text-secondary">Hit rate</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-status-success">
                 {persentase(metrik.data.hitRateParser)}
               </p>
             </Card>
             <Card className="p-3">
-              <p className="text-xs text-muted">Token AI</p>
-              <p className="text-xl font-semibold tabular-nums text-ink">
+              <p className="font-body-sm text-body-sm text-text-secondary">Token AI</p>
+              <p className="font-label-lg font-semibold text-label-lg tabular-nums text-on-surface">
                 {metrik.data.tokenAi}
               </p>
             </Card>
           </div>
 
           <Card className="flex flex-col gap-2">
-            <p className="text-sm text-muted">
+            <p className="font-body-md text-body-md text-text-secondary">
               Akurasi final {persentase(metrik.data.akurasiFinal)}
             </p>
-            <p className="text-xs text-muted">
+            <p className="font-body-sm text-body-sm text-text-secondary">
               Diambil {new Date(metrik.data.diambilPada).toLocaleString("id-ID")}
             </p>
           </Card>
 
           <Card className="flex flex-col gap-2">
-            <h2 className="text-base font-semibold text-ink">Aktivitas terbaru</h2>
+            <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Aktivitas terbaru</h2>
             {metrik.data.terbaru.length === 0 ? (
-              <p className="text-sm text-muted">Belum ada ekstraksi.</p>
+              <p className="font-body-md text-body-md text-text-secondary">Belum ada ekstraksi.</p>
             ) : (
               <div className="flex flex-col gap-2">
                 {metrik.data.terbaru.map((log, indeks) => (
                   <div
-                    className="flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2"
+                    className="flex items-center justify-between gap-2 rounded-xl bg-surface-container-low px-3 py-2"
                     key={`${log.created_at}-${indeks}`}
                   >
                     <div className="min-w-0">
-                      <p className="text-sm font-medium text-ink">{log.sumber}</p>
-                      <p className="text-xs text-muted">
+                      <p className="font-body-md font-medium text-body-md text-on-surface">{log.sumber}</p>
+                      <p className="font-body-sm text-body-sm text-text-secondary">
                         {new Date(log.created_at).toLocaleString("id-ID")} · skor{" "}
                         {persentase(Number(log.skor))}
                       </p>
-                      <p className="break-all text-xs text-muted">
+                      <p className="break-all font-body-sm text-body-sm text-text-secondary">
                         {log.sumber === "AI"
                           ? (log.model ?? "model tidak tercatat")
                           : "parser pola"}
@@ -117,7 +117,7 @@ export function AdminParserPage() {
                       ) : (
                         <Badge variant="success">Asli</Badge>
                       )}
-                      <span className="text-xs tabular-nums text-muted">
+                      <span className="font-body-sm tabular-nums text-body-sm text-text-secondary">
                         {log.token} token
                       </span>
                     </div>

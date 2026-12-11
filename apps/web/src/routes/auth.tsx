@@ -127,8 +127,8 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           Gerailo
         </p>
-        <h1 className="text-2xl font-semibold text-ink">{title}</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">{title}</h1>
+        <p className="font-body-md text-body-md text-text-secondary">
           {stage === "email"
             ? "Kami mengirim kode 6 digit ke emailmu, tanpa password."
             : "Masukkan kode 6 digit dari email, atau klik tautan masuk di email."}
@@ -144,7 +144,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
       >
         {stage === "email" ? (
           <>
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Email
             <input
               type="email"
@@ -154,11 +154,11 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               placeholder="nama@email.com"
-              className="min-h-12 rounded-control border border-border bg-surface px-3 text-base font-normal outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+              className="min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
             />
           </label>
           {stage === "email" ? (
-            <label className="flex items-start gap-2 text-xs text-muted">
+            <label className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary">
               <input
                 type="checkbox"
                 required
@@ -188,7 +188,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
           </>
         ) : (
           <>
-            <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+            <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
               Kode verifikasi
               <input
                 type="text"
@@ -200,7 +200,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
                 value={code}
                 onChange={(event) => setCode(event.target.value)}
                 placeholder="123456"
-                className="min-h-12 rounded-control border border-border bg-surface px-3 text-base font-normal tracking-[0.3em] outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+                className="min-h-12 rounded-xl bg-surface px-3 font-body-md font-normal text-body-md tracking-[0.3em] shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
               />
             </label>
             <button
@@ -218,13 +218,13 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         )}
 
         {notice ? (
-          <p className="rounded-control bg-primary-soft px-3 py-2 text-sm text-ink">
+          <p className="rounded-xl bg-secondary-container px-3 py-2 font-body-md text-body-md text-on-surface">
             {notice}
           </p>
         ) : null}
 
         {error ? (
-          <p role="alert" className="text-sm font-medium text-danger">
+          <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
             {error}
           </p>
         ) : null}
@@ -232,7 +232,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 rounded-control bg-primary px-4 text-base font-semibold text-white disabled:opacity-60"
+          className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
         >
           {busy
             ? "Memproses..."
@@ -242,7 +242,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         </button>
       </form>
 
-      <p className="text-center text-sm text-muted">
+      <p className="text-center font-body-md text-body-md text-text-secondary">
         {mode === "login" ? (
           <>
             Belum punya akun?{" "}

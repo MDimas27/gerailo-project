@@ -28,22 +28,22 @@ export function LegalPage({ route }: { route: keyof typeof HALAMAN }) {
         Kembali
       </Link>
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-ink">{judul}</h1>
-        <p className="text-xs text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">{judul}</h1>
+        <p className="font-body-sm text-body-sm text-text-secondary">
           Berlaku sejak {TANGGAL_BERLAKU} · Terakhir diperbarui: {TANGGAL_PERBARUAN}
         </p>
       </div>
       {bagian.map((b: BagianLegal) => (
         <section key={b.judul} className="flex flex-col gap-2">
-          <h2 className="text-base font-semibold text-ink">{b.judul}</h2>
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">{b.judul}</h2>
           {b.isi.map((p, i) => (
-            <p key={`${b.judul}-${i}`} className="text-sm leading-relaxed text-muted">
+            <p key={`${b.judul}-${i}`} className="font-body-md leading-relaxed text-body-md text-text-secondary">
               {p}
             </p>
           ))}
         </section>
       ))}
-      <p className="border-t border-border pt-4 text-sm text-muted">
+      <p className="border-t border-border pt-4 font-body-md text-body-md text-text-secondary">
         Baca juga:{" "}
         <Link className="font-semibold text-primary" to={lainnya.href}>
           {lainnya.label}
@@ -59,7 +59,7 @@ export function NotFoundPage() {
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">
         404
       </p>
-      <h1 className="text-2xl font-semibold text-ink">Halaman tidak ditemukan</h1>
+      <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Halaman tidak ditemukan</h1>
       <Link className="text-sm font-semibold text-primary" to="/">
         Kembali ke beranda
       </Link>

@@ -1,27 +1,27 @@
 {
-  "stamp": "2026-12-11T01:46:06.601Z",
+  "stamp": "2026-12-11T01:50:26.269Z",
   "kelompok": {
     "A_seller": 0,
-    "B_publik_auth_admin": 116,
+    "B_publik_auth_admin": 0,
     "C_keuangan_lama": 18,
-    "total": 134
+    "total": 18
   },
   "perFile": {
     "admin-billing": {
       "kelompok": "B",
-      "tokenLama": 17
+      "tokenLama": 0
     },
     "admin-parser": {
       "kelompok": "B",
-      "tokenLama": 24
+      "tokenLama": 0
     },
     "auth": {
       "kelompok": "B",
-      "tokenLama": 11
+      "tokenLama": 0
     },
     "auth-callback": {
       "kelompok": "B",
-      "tokenLama": 4
+      "tokenLama": 0
     },
     "customers": {
       "kelompok": "A",
@@ -41,15 +41,15 @@
     },
     "legal": {
       "kelompok": "B",
-      "tokenLama": 6
+      "tokenLama": 0
     },
     "mulai": {
       "kelompok": "B",
-      "tokenLama": 7
+      "tokenLama": 0
     },
     "onboarding": {
       "kelompok": "B",
-      "tokenLama": 44
+      "tokenLama": 0
     },
     "orders": {
       "kelompok": "A",
@@ -101,7 +101,7 @@
     },
     "share": {
       "kelompok": "B",
-      "tokenLama": 3
+      "tokenLama": 0
     },
     "stock": {
       "kelompok": "A",

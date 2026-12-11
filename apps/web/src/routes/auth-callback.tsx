@@ -65,27 +65,27 @@ export function AuthCallbackPage() {
       <p className="text-sm font-semibold uppercase tracking-wide text-primary">
         Gerailo
       </p>
-      <h1 className="text-2xl font-semibold text-ink">
+      <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">
         {error ? "Tautan tidak bisa dipakai" : "Memproses tautan masuk..."}
       </h1>
       {error ? (
         <>
-          <p role="alert" className="text-sm text-danger">
+          <p role="alert" className="font-body-md text-body-md text-status-danger">
             {error}
           </p>
-          <p className="text-sm text-muted">
+          <p className="font-body-md text-body-md text-text-secondary">
             Tautan masuk hanya bisa dipakai sekali dan harus dibuka di browser
             yang sama dengan tempat kamu memintanya.
           </p>
           <Link
-            className="min-h-12 rounded-control bg-primary px-4 text-center text-base font-semibold leading-[3rem] text-white"
+            className="min-h-12 rounded-lg bg-primary px-4 text-center font-label-md font-semibold text-label-md leading-[3rem] text-on-primary"
             to="/auth/login"
           >
             Kembali ke halaman masuk
           </Link>
         </>
       ) : (
-        <p className="text-sm text-muted">
+        <p className="font-body-md text-body-md text-text-secondary">
           {loading ? "Memuat sesi..." : "Menyiapkan sesi dan buku usaha..."}
         </p>
       )}

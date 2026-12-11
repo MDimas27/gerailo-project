@@ -6,7 +6,7 @@ import { useAdminPelanggan, useAktifkanLangganan, useIsAppAdmin, type AdminPelan
 import { formatBerakhir, labelStatus, validasiDurasi } from "@/lib/langganan";
 
 const fieldClass =
-  "min-h-10 rounded-control border border-border bg-surface px-3 text-sm text-ink outline-none focus:border-primary";
+  "min-h-10 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all focus:border-primary";
 
 function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
   const aktifkan = useAktifkanLangganan();
@@ -34,10 +34,10 @@ function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
       <Card className="flex flex-col gap-2 p-4">
         <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 flex-col">
-          <span className="truncate text-sm font-semibold text-ink">{pelanggan.nama}</span>
-          <span className="text-xs text-muted">{pelanggan.jenis}</span>
+          <span className="truncate font-label-md font-semibold text-label-md text-on-surface">{pelanggan.nama}</span>
+          <span className="font-body-sm text-body-sm text-text-secondary">{pelanggan.jenis}</span>
         </div>
-        <span className="shrink-0 rounded-full border border-border px-2 py-0.5 text-[11px] font-medium text-ink">
+        <span className="shrink-0 rounded-full bg-surface-container px-2 py-0.5 font-label-sm font-medium text-label-sm text-on-surface">
           {pelanggan.langganan_status
             ? `${labelStatus(pelanggan.langganan_status)} · ${
                 pelanggan.langganan_berakhir
@@ -49,7 +49,7 @@ function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
       </div>
 
       <div className="grid grid-cols-2 gap-2">
-        <label className="flex flex-col gap-1 text-xs font-medium text-ink">
+        <label className="flex flex-col gap-1 font-label-md font-medium text-label-md text-on-surface">
           Status
           <select
             className={fieldClass}
@@ -60,7 +60,7 @@ function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
             <option value="AKTIF">Aktif</option>
           </select>
         </label>
-        <label className="flex flex-col gap-1 text-xs font-medium text-ink">
+        <label className="flex flex-col gap-1 font-label-md font-medium text-label-md text-on-surface">
           Durasi (hari)
           <input
             inputMode="numeric"
@@ -71,7 +71,7 @@ function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
         </label>
       </div>
 
-      <label className="flex flex-col gap-1 text-xs font-medium text-ink">
+      <label className="flex flex-col gap-1 font-label-md font-medium text-label-md text-on-surface">
         Catatan (opsional)
         <input
           className={fieldClass}
@@ -82,19 +82,19 @@ function BarisPelanggan({ pelanggan }: { pelanggan: AdminPelanggan }) {
       </label>
 
       {!valid.valid && durasi.length > 0 ? (
-        <p role="alert" className="text-xs font-medium text-danger">
+        <p role="alert" className="font-label-md font-medium text-label-md text-status-danger">
           Durasi harus 1–366 hari.
         </p>
       ) : null}
 
       {aktifkan.error ? (
-        <p role="alert" className="text-xs font-medium text-danger">
+        <p role="alert" className="font-label-md font-medium text-label-md text-status-danger">
           Gagal: {aktifkan.error.message}
         </p>
       ) : null}
 
         <button
-          className="min-h-10 rounded-control bg-primary px-4 text-sm font-semibold text-white disabled:opacity-60"
+          className="min-h-10 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
           disabled={!valid.valid || sedang}
           onClick={kirim}
           type="button"
@@ -119,27 +119,27 @@ export function AdminBillingPage() {
       />
 
       {admin.isPending ? (
-        <p className="text-sm text-muted">Memeriksa akses…</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memeriksa akses…</p>
       ) : admin.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memeriksa akses. Coba muat ulang.
         </p>
       ) : !admin.data ? (
         <Card className="p-5">
-          <h2 className="text-base font-semibold text-ink">Tidak berwenang</h2>
-          <p className="mt-1 text-sm text-muted">
+          <h2 className="font-label-lg font-semibold text-label-lg text-on-surface">Tidak berwenang</h2>
+          <p className="mt-1 font-body-md text-body-md text-text-secondary">
             Halaman ini hanya untuk admin Gerailo. Hubungi tim bila kamu perlu
             aktivasi langganan.
           </p>
         </Card>
       ) : pelanggan.isPending ? (
-        <p className="text-sm text-muted">Memuat pelanggan…</p>
+        <p className="font-body-md text-body-md text-text-secondary">Memuat pelanggan…</p>
       ) : pelanggan.error ? (
-        <p role="alert" className="text-sm font-medium text-danger">
+        <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
           Gagal memuat pelanggan: {pelanggan.error.message}
         </p>
       ) : (pelanggan.data ?? []).length === 0 ? (
-        <p className="text-sm text-muted">Belum ada usaha terdaftar.</p>
+        <p className="font-body-md text-body-md text-text-secondary">Belum ada usaha terdaftar.</p>
       ) : (
         <div className="flex flex-col gap-3">
           {(pelanggan.data ?? []).map((satu) => (
@@ -148,7 +148,7 @@ export function AdminBillingPage() {
         </div>
       )}
 
-      <p className="text-xs text-muted">
+      <p className="font-body-sm text-body-sm text-text-secondary">
         Slice launch: aktivasi manual, tanpa gateway/invoice. Fitur tidak diblokir
         saat trial habis (soft) — tagihan manual lewat tim Gerailo.
       </p>

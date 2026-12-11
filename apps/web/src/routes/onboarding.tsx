@@ -10,7 +10,7 @@ import { supabase } from "@/lib/supabase";
 import { timestampSekarang } from "@/lib/consent-pdp.js";
 
 const fieldClass =
-  "min-h-12 rounded-control border border-border bg-surface px-3 text-base outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
+  "min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all focus:border-primary";
 
 export function OnboardingPage() {
   const navigate = useNavigate();
@@ -259,15 +259,15 @@ export function OnboardingPage() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+          <div className="flex items-center justify-between font-label-sm font-semibold text-label-sm text-text-secondary uppercase tracking-wide">
             <span>Langkah 1 dari 3</span>
             <span className="text-primary">Profil usaha</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
             <div className="h-full w-1/3 rounded-full bg-primary" />
           </div>
-          <h1 className="text-2xl font-semibold text-ink">Kenalkan usahamu</h1>
-          <p className="text-sm text-muted">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Kenalkan usahamu</h1>
+          <p className="font-body-md text-body-md text-text-secondary">
             Data ini dipakai untuk menyiapkan buku usaha dan laporanmu. Bisa
             diubah nanti di Pengaturan.
           </p>
@@ -287,7 +287,7 @@ export function OnboardingPage() {
             void createBusiness.mutate(input);
           }}
         >
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Nama usaha
             <input
               type="text"
@@ -297,13 +297,13 @@ export function OnboardingPage() {
               {...register1("nama")}
             />
             {errors1.nama ? (
-              <span className="text-xs font-medium text-danger">
+              <span className="font-label-md font-medium text-label-md text-status-danger">
                 {errors1.nama.message}
               </span>
             ) : null}
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Jenis usaha
             <select className={fieldClass} {...register1("jenis")}>
               <option value="makanan">Makanan / minuman</option>
@@ -312,13 +312,13 @@ export function OnboardingPage() {
               <option value="lainnya">Lainnya</option>
             </select>
             {errors1.jenis ? (
-              <span className="text-xs font-medium text-danger">
+              <span className="font-label-md font-medium text-label-md text-status-danger">
                 {errors1.jenis.message}
               </span>
             ) : null}
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Metode pembayaran utama
             <select className={fieldClass} {...register1("metode_bayar")}>
               <option value="TRANSFER">Transfer bank</option>
@@ -327,13 +327,13 @@ export function OnboardingPage() {
               <option value="LAINNYA">Lainnya</option>
             </select>
             {errors1.metode_bayar ? (
-              <span className="text-xs font-medium text-danger">
+              <span className="font-label-md font-medium text-label-md text-status-danger">
                 {errors1.metode_bayar.message}
               </span>
             ) : null}
           </label>
 
-          <label className="flex items-start gap-3 text-sm text-ink">
+          <label className="flex items-start gap-3 font-body-md text-body-md text-on-surface">
             <input
               type="checkbox"
               className="mt-0.5 size-5 rounded border-border text-primary"
@@ -352,13 +352,13 @@ export function OnboardingPage() {
             </span>
           </label>
           {errors1.consent ? (
-            <span className="text-xs font-medium text-danger">
+            <span className="font-label-md font-medium text-label-md text-status-danger">
               {errors1.consent.message}
             </span>
           ) : null}
 
           {createBusiness.error ? (
-            <p role="alert" className="text-sm font-medium text-danger">
+            <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
               Gagal membuat usaha. Coba lagi sebentar.
             </p>
           ) : null}
@@ -366,7 +366,7 @@ export function OnboardingPage() {
           <button
             type="submit"
             disabled={isSubmitting1 || createBusiness.isPending}
-            className="min-h-12 rounded-control bg-primary px-4 text-base font-semibold text-white disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
           >
             {createBusiness.isPending ? "Menyiapkan buku usaha..." : "Simpan dan lanjut"}
           </button>
@@ -379,15 +379,15 @@ export function OnboardingPage() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+          <div className="flex items-center justify-between font-label-sm font-semibold text-label-sm text-text-secondary uppercase tracking-wide">
             <span>Langkah 2 dari 3</span>
             <span className="text-primary">Produk pertama</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
             <div className="h-full w-2/3 rounded-full bg-primary" />
           </div>
-          <h1 className="text-2xl font-semibold text-ink">Tambah produk pertama</h1>
-          <p className="text-sm text-muted">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Tambah produk pertama</h1>
+          <p className="font-body-md text-body-md text-text-secondary">
             Produk ini akan tersedia di katalog dan bisa dipakai saat pelanggan
             memesan melalui WhatsApp.
           </p>
@@ -400,7 +400,7 @@ export function OnboardingPage() {
             void onSubmitStep2(form2);
           }}
         >
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Nama produk
             <input
               autoComplete="off"
@@ -411,7 +411,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Harga jual
             <input
               inputMode="numeric"
@@ -422,7 +422,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Stok minimum (untuk peringatan menipis)
             <input
               inputMode="numeric"
@@ -435,7 +435,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Nama lain yang sering dipakai pembeli (opsional)
             <input
               placeholder="daster jmb, DJ bunga"
@@ -443,13 +443,13 @@ export function OnboardingPage() {
               value={form2.aliases}
               onChange={(e) => setForm2({ ...form2, aliases: e.target.value })}
             />
-            <p className="text-xs font-normal text-muted">
+            <p className="font-body-sm font-normal text-body-sm text-text-secondary">
               Isi yang paling sering muncul saja, tidak harus semua. Contoh: daster jmb, DJ
               bunga. Pisahkan dengan koma.
             </p>
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Stok awal (opsional)
             <input
               inputMode="numeric"
@@ -462,7 +462,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Harga beli per unit (opsional, untuk HPP nanti)
             <input
               inputMode="numeric"
@@ -474,21 +474,21 @@ export function OnboardingPage() {
           </label>
 
           {stepError ? (
-            <p role="alert" className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger">
+            <p role="alert" className="rounded-xl bg-status-danger/10 px-3 py-2 font-body-md font-medium text-body-md text-status-danger">
               {stepError}
             </p>
           ) : null}
 
           <button
             type="submit"
-            className="min-h-12 rounded-control bg-primary px-4 text-base font-semibold text-white disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
           >
             Simpan produk dan lanjut
           </button>
 
           <button
             onClick={() => setStep(1)}
-            className="min-h-12 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink disabled:opacity-60"
+            className="min-h-12 rounded-xl bg-surface-container px-4 font-body-md font-medium text-body-md text-on-surface disabled:opacity-60"
           >
             Kembali
           </button>
@@ -501,17 +501,17 @@ export function OnboardingPage() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+          <div className="flex items-center justify-between font-label-sm font-semibold text-label-sm text-text-secondary uppercase tracking-wide">
             <span>Langkah opsional</span>
             <span className="text-primary">Identitas toko</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
             <div className="h-full w-2/3 rounded-full bg-primary" />
           </div>
-          <h1 className="text-2xl font-semibold text-ink">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">
             Identitas toko &amp; rekening (opsional)
           </h1>
-          <p className="text-sm text-muted">
+          <p className="font-body-md text-body-md text-text-secondary">
             Dipakai di halaman transaksi pembeli: nama toko tampil di header dan
             rekening menjadi instruksi pembayaran. Bisa dilewati dan diisi
             nanti.
@@ -525,7 +525,7 @@ export function OnboardingPage() {
             void onSubmitIdentitas(false);
           }}
         >
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Nama toko
             <input
               autoComplete="organization"
@@ -538,7 +538,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Kontak / nomor WhatsApp toko (opsional)
             <input
               inputMode="tel"
@@ -551,7 +551,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <label className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             Alamat singkat (opsional)
             <input
               placeholder="Jl. Sosis 1, Bekasi"
@@ -566,7 +566,7 @@ export function OnboardingPage() {
             />
           </label>
 
-          <div className="flex flex-col gap-1.5 text-sm font-medium text-ink">
+          <div className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
             <span>Rekening pembayaran (opsional)</span>
             <div className="grid grid-cols-2 gap-2">
               <input
@@ -606,7 +606,7 @@ export function OnboardingPage() {
           {stepError ? (
             <p
               role="alert"
-              className="rounded-control bg-danger/10 px-3 py-2 text-sm font-medium text-danger"
+              className="rounded-xl bg-status-danger/10 px-3 py-2 font-body-md font-medium text-body-md text-status-danger"
             >
               {stepError}
             </p>
@@ -614,7 +614,7 @@ export function OnboardingPage() {
 
           <button
             type="submit"
-            className="min-h-12 rounded-control bg-primary px-4 text-base font-semibold text-white disabled:opacity-60"
+            className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
           >
             Simpan dan lanjut
           </button>
@@ -622,7 +622,7 @@ export function OnboardingPage() {
           <button
             type="button"
             onClick={() => void onSubmitIdentitas(true)}
-            className="min-h-12 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink"
+            className="min-h-12 rounded-xl bg-surface-container px-4 font-body-md font-medium text-body-md text-on-surface"
           >
             Lewati dulu
           </button>
@@ -635,15 +635,15 @@ export function OnboardingPage() {
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
         <div className="flex flex-col gap-2">
-          <div className="flex items-center justify-between text-xs font-semibold uppercase tracking-wide text-muted">
+          <div className="flex items-center justify-between font-label-sm font-semibold text-label-sm text-text-secondary uppercase tracking-wide">
             <span>Langkah 3 dari 3</span>
-            <span className="text-success">Smart Paste</span>
+            <span className="text-status-success">Smart Paste</span>
           </div>
           <div className="h-1.5 overflow-hidden rounded-full bg-border">
             <div className="h-full w-full rounded-full bg-primary" />
           </div>
-          <h1 className="text-2xl font-semibold text-ink">Demo Smart Paste</h1>
-          <p className="text-sm text-muted">
+          <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Demo Smart Paste</h1>
+          <p className="font-body-md text-body-md text-text-secondary">
             Salin teks order dari chat WhatsApp pelanggan untuk membuat draf pesanan
             otomatis.
           </p>
@@ -654,7 +654,7 @@ export function OnboardingPage() {
             Contoh chat pembeli
           </h2>
 
-          <div className="bg-background rounded-lg p-4 mb-4">
+          <div className="bg-surface-container-low rounded-lg p-4 mb-4">
             <textarea
               className="w-full bg-transparent font-body-sm text-body-sm text-on-surface focus:outline-none resize-none leading-relaxed"
               rows={3}
@@ -688,7 +688,7 @@ export function OnboardingPage() {
                 <div className="flex items-center gap-3">
                   <CheckCircle2
                     aria-hidden="true"
-                    className="size-5 shrink-0 text-success"
+                    className="size-5 shrink-0 text-status-success"
                   />
                   <div>
                     <span className="font-label-md text-label-md text-on-surface">
@@ -704,7 +704,7 @@ export function OnboardingPage() {
                   <div key={idx} className="bg-surface-bright rounded-xl p-3 flex items-start gap-3">
                     <div
                       aria-hidden="true"
-                      className="w-10 h-10 rounded-lg shrink-0 bg-primary-soft"
+                      className="w-10 h-10 rounded-lg shrink-0 bg-secondary-container"
                     />
                     <div className="flex-1 min-w-0">
                       <h4 className="font-label-lg text-label-lg text-on-surface truncate">
@@ -769,7 +769,7 @@ export function OnboardingPage() {
 
         <button
           onClick={() => setStep(2)}
-          className="my-4 min-h-12 rounded-control border border-border bg-surface px-4 text-sm font-medium text-ink transition-all"
+          className="my-4 min-h-12 rounded-xl bg-surface-container px-4 font-body-md font-medium text-body-md text-on-surface transition-all"
         >
           Kembali ke produk
         </button>

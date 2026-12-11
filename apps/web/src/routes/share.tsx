@@ -42,8 +42,8 @@ export function SharePage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
       <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-semibold text-ink">Bagikan chat ke Gerailo</h1>
-        <p className="text-sm text-muted">
+        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">Bagikan chat ke Gerailo</h1>
+        <p className="font-body-md text-body-md text-text-secondary">
           Kirim pesanan dari WhatsApp lewat Berbagi, atau salin-tempel manual di sini.
         </p>
       </div>
@@ -61,7 +61,7 @@ export function SharePage() {
         />
 
         {pesan ? (
-          <p role="alert" className="text-sm font-medium text-warning">
+          <p role="alert" className="font-body-md font-medium text-body-md text-status-warning">
             {pesan}
           </p>
         ) : null}
