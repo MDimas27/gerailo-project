@@ -537,7 +537,7 @@ export function KatalogTokoPage() {
             </div>
           </div>
 
-          {/* Product List - K5/K6/K7 (existing KartuProduk for now) */}
+          {/* Product List - K5/K6/K7 */}
           <div className="flex flex-col gap-space-md" id="productContainer">
             {produk.length === 0 ? (
               <div className="hidden flex-col items-center justify-center p-8 bg-surface rounded-xl shadow-sm text-center" id="noProductsFound">
@@ -546,7 +546,11 @@ export function KatalogTokoPage() {
                 </div>
                 <p className="font-headline-sm text-headline-sm text-on-surface">Produk Tidak Ditemukan</p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Coba gunakan kata kunci lain seperti cumi, roa, atau abon.</p>
-                <button className="h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md" type="button">
+                <button
+                  className="h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container font-label-md text-label-md"
+                  onClick={() => { setSearchQuery(""); setActiveCategory("all"); }}
+                  type="button"
+                >
                   Lihat Semua Produk
                 </button>
               </div>
