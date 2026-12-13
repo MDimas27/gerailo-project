@@ -609,14 +609,14 @@ export function KatalogTokoPage() {
         </div>
 
         {/* Sticky Bottom WhatsApp Contact Bar - K10 */}
-        <div className="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-gutter py-3 pb-safe">
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-[#FFFFFF]/95 backdrop-blur-xl border-t border-[#E6E9ED] shadow-[0_-4px_20px_rgba(0,0,0,0.08)] px-gutter py-3 pb-safe">
           <div className="max-w-md mx-auto flex items-center justify-between gap-space-md">
             <div className="flex flex-col min-w-0">
-              <span className="font-label-sm text-[11px] text-text-secondary">Pesan langsung tanpa daftar</span>
-              <span className="font-label-md text-label-md text-on-surface font-semibold truncate">{toko.nama_toko}</span>
+              <span className="font-label-sm text-[11px] text-[#667085]">Pesan langsung tanpa daftar</span>
+              <span className="font-label-md text-label-md text-[#121c26] font-semibold truncate">{toko.nama_toko}</span>
             </div>
             <a
-              className="h-11 px-5 rounded-xl bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shrink-0 active:bg-primary-container transition-all shadow-md"
+              className="h-11 px-5 rounded-xl bg-[#005c55] text-white font-label-lg text-label-lg flex items-center justify-center gap-2 shrink-0 active:bg-[#0f766e] transition-all shadow-md"
               href={waToko ?? "#"}
               rel="noreferrer"
               target="_blank"
