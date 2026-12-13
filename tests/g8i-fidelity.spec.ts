@@ -529,3 +529,57 @@ test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K5 RED fidelity GS23-GS24 vs bundle K3 (current staging)", async () => {
+  // GS0 - bundle K3 (current staging baseline - has K1-K3, NOT K5)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  const bundleHarapK3 = "index-CtRfOijG.js"; // Current staging bundle (has K1-K3)
+  const bundleOk = bundleAktual === `/assets/${bundleHarapK3}`;
+  catat("GS0 bundle K3 (current staging)", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarapK3}`);
+  if (!bundleOk) throw new Error(`RED-overtake: bundle bukan K3 (${bundleAktual} != ${bundleHarapK3})`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K5 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K5 Product Card Horizontal - should NOT exist in K3 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS23 Horizontal Layout - product card should be flex row, not vertical
+  const productCard = page.locator("article:has-text('Pesan via WA')").first();
+  await cekCount("GS23 K5 product card ABSEN di K3", productCard, 0);
+
+  // GS23 Image 96x96 (w-24 h-24) - should NOT exist in K3 (K3 has vertical cards with aspect-square)
+  const productImage = page.locator("article img").first();
+  await cekCount("GS23 K5 image 96x96 ABSEN di K3", productImage, 0);
+
+  // GS23 Price typography currency-body headline-sm text-primary - should NOT exist in K3
+  // In K3, price uses font-label-lg text-label-lg, not currency-body headline-sm
+  await cekCount("GS23 K5 price currency-body headline-sm ABSEN di K3", page.locator("span.font-currency-body"), 0);
+
+  // GS24 Strip bawah bg-surface-container-low/70 - should NOT exist in K3
+  const stripBawah = page.locator("div.bg-surface-container-low\\/70").first();
+  await cekCount("GS24 K5 strip bg-surface-container-low/70 ABSEN di K3", stripBawah, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K5 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected all ABSEN in K3), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K5 elements unexpectedly present in K3 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});

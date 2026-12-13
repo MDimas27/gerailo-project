@@ -6,7 +6,7 @@
 // G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
 import { useEffect, useState, useMemo } from "react";
 import { useParams } from "react-router";
-import { ChevronLeft, ChevronRight, MessageCircle, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, Share2, X } from "lucide-react";
 import {
   formatRupiah,
   parseRupiah,
@@ -62,16 +62,10 @@ function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void })
   );
 }
 
-const WARNA_CHIP: Record<string, string> = {
-  Tersedia: "text-status-success",
-  Menipis: "text-status-warning",
-  Habis: "text-status-danger",
-};
-
 const WARNA_DOT: Record<string, string> = {
-  Tersedia: "bg-status-success",
-  Menipis: "bg-status-warning",
-  Habis: "bg-status-danger",
+  Tersedia: "#15803D",
+  Menipis: "#D97706",
+  Habis: "#DC2626",
 };
 
 function urlAman(path: string | null): string | null {
@@ -122,35 +116,95 @@ function KartuProduk({
     produk.harga_promo !== null &&
     parseRupiah(produk.harga_promo) < parseRupiah(produk.harga_jual);
 
+  // K5: Horizontal layout - flex row with image left, content right
+  // K6: Bundle variant detection (by kategori or nama)
+  const isBundle = produk.kategori === "bundle" || 
+    produk.nama.toLowerCase().includes("paket") || 
+    produk.nama.toLowerCase().includes("bundling");
+
   return (
-    <article className="flex flex-col overflow-hidden rounded-xl border border-border bg-surface">
-      <div className="aspect-square w-full bg-surface-container">
-        {foto.length > 0 ? (
-          <button
-            aria-label={`Lihat foto ${produk.nama}`}
-            className="relative h-full w-full"
-            onClick={() => setGaleri(0)}
-            type="button"
-          >
-            <img
-              alt={produk.nama}
-              className="h-full w-full object-cover"
-              loading="lazy"
-              src={foto[0]}
-            />
-            {foto.length > 1 ? (
-              <span className="absolute bottom-1 right-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                {foto.length} foto
+    <article className={`flex flex-col overflow-hidden rounded-xl shadow-sm bg-surface ${isBundle ? "ring-1 ring-[#005c55]/20" : ""}`}>
+      {/* Top row: Image (96x96) + Content */}
+      <div className="flex p-space-md gap-space-md">
+        {/* Image: w-24 h-24 shrink-0 rounded-lg bg-surface-container object-cover */}
+        <div className="relative w-24 h-24 shrink-0 rounded-lg overflow-hidden bg-surface-container">
+          {foto.length > 0 ? (
+            <button
+              aria-label={`Lihat foto ${produk.nama}`}
+              className="relative h-full w-full"
+              onClick={() => setGaleri(0)}
+              type="button"
+            >
+              <img
+                alt={produk.nama}
+                className="h-full w-full object-cover"
+                loading="lazy"
+                src={foto[0]}
+              />
+              {foto.length > 1 ? (
+                <span className="absolute bottom-1 right-1 rounded bg-black/60 px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                  {foto.length} foto
+                </span>
+              ) : null}
+            </button>
+          ) : (
+            <div className="flex h-full w-full items-center justify-center font-headline-sm font-semibold text-headline-sm text-text-secondary">
+              {inisial(produk.nama)}
+            </div>
+          )}
+        </div>
+
+        {/* Content: flex-1 min-w-0 flex flex-col justify-between */}
+        <div className="flex-1 min-w-0 flex flex-col justify-between">
+          <div>
+            {/* Category label: font-label-sm text-[11px] text-text-secondary */}
+            <span className="font-label-sm text-[11px] text-text-secondary">
+              {produk.kategori ?? "Produk"}
+            </span>
+            {/* Name: font-headline-sm text-body-lg font-semibold text-on-surface truncate */}
+            <h3 className="font-headline-sm text-body-lg font-semibold text-on-surface truncate mt-0.5">
+              {produk.nama}
+            </h3>
+            {/* Desc: font-body-sm text-body-sm text-on-surface-variant line-clamp-2 */}
+            {produk.deskripsi_singkat ? (
+              <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                {produk.deskripsi_singkat}
+              </p>
+            ) : null}
+            {/* Variants */}
+            {produk.varian.length > 0 ? (
+              <p className="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">
+                {produk.varian.join(" · ")}
+              </p>
+            ) : null}
+          </div>
+          {/* Price: font-currency-body text-headline-sm text-primary (+ coret jika promo) */}
+          <div className="flex items-baseline gap-2 mt-2">
+            {adaPromo ? (
+              <>
+                <span className="font-currency-body text-headline-sm text-[#005c55]">
+                  {formatRupiah(produk.harga_promo as number | string)}
+                </span>
+                <span className="font-body-sm text-body-sm text-[#667085] line-through">
+                  {formatRupiah(produk.harga_jual)}
+                </span>
+              </>
+            ) : (
+              <span className="font-currency-body text-headline-sm text-[#005c55]">
+                {formatRupiah(produk.harga_jual)}
+              </span>
+            )}
+            {/* K6: Bundle badge "Paket Hemat" */}
+            {isBundle ? (
+              <span className="font-label-sm text-[11px] text-[#005c55] font-semibold ml-auto">
+                Paket Hemat
               </span>
             ) : null}
-          </button>
-        ) : (
-          <div className="flex h-full w-full items-center justify-center font-headline-sm font-semibold text-headline-sm text-text-secondary">
-            {inisial(produk.nama)}
           </div>
-        )}
+        </div>
       </div>
 
+      {/* Gallery modal (existing) */}
       {galeri !== null && foto.length > 0 ? (
         <div
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
@@ -217,54 +271,23 @@ function KartuProduk({
         </div>
       ) : null}
 
-      <div className="flex flex-1 flex-col gap-1 p-3">
-        <h3 className="line-clamp-2 font-label-md font-semibold text-label-md text-on-surface">
-          {produk.nama}
-        </h3>
-        {produk.varian.length > 0 ? (
-          <p className="font-body-sm text-body-sm text-text-secondary">{produk.varian.join(" · ")}</p>
-        ) : null}
-        {produk.deskripsi_singkat ? (
-          <p className="line-clamp-2 font-body-sm text-body-sm text-text-secondary">
-            {produk.deskripsi_singkat}
-          </p>
-        ) : null}
-        <div className="mt-auto flex items-baseline gap-2 pt-1">
-          {adaPromo ? (
-            <>
-              <span className="font-label-lg font-bold text-label-lg text-primary">
-                {formatRupiah(produk.harga_promo as number | string)}
-              </span>
-              <span className="font-body-sm text-body-sm text-text-secondary line-through">
-                {formatRupiah(produk.harga_jual)}
-              </span>
-            </>
-          ) : (
-            <span className="font-label-lg font-bold text-label-lg text-primary">
-              {formatRupiah(produk.harga_jual)}
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Strip bawah kartu (komposisi Stitch): chip ketersediaan + CTA ringkas —
-          chip TANPA angka stok (rules/00 §14), TANPA keranjang (putusan gate B). */}
-      <div className="flex items-center justify-between gap-2 border-t border-border bg-surface-container-low/70 px-space-md py-2">
+      {/* Strip bawah: flex items-center justify-between px-space-md py-2.5 bg-surface-container-low/70 */}
+      <div className="flex items-center justify-between px-space-md py-2.5 bg-[#edf4ff]/70">
+        {/* Availability chip + dot - K7 will update colors to status-* */}
         {produk.status_stok ? (
-          <span
-            className={`inline-flex items-center gap-1.5 font-label-md text-label-md ${
-              WARNA_CHIP[produk.status_stok] ?? ""
-            }`}
-          >
-            <span className={`size-2 rounded-full ${WARNA_DOT[produk.status_stok] ?? ""}`} aria-hidden />
+          <span className="inline-flex items-center gap-1.5 font-label-md text-label-md">
+            <span className="w-2 h-2 rounded-full" style={{ 
+              backgroundColor: WARNA_DOT[produk.status_stok] ?? "#15803D" 
+            }} aria-hidden />
             {produk.status_stok}
           </span>
         ) : (
           <span aria-hidden="true" />
         )}
+        {/* CTA: h-9 px-3.5 rounded-lg bg-primary text-on-primary font-label-md shadow-sm + chat icon FILL=1 */}
         {wa ? (
           <a
-            className="flex h-9 items-center justify-center gap-1.5 rounded-lg bg-primary px-3.5 font-label-md text-label-md text-on-primary shadow-sm"
+            className="flex h-9 px-3.5 rounded-lg bg-[#005c55] text-white font-label-md items-center justify-center gap-1.5 shadow-sm"
             href={wa}
             onClick={() =>
               kirimEventKatalog("wa_click", { slug, item_id: produk.id })
@@ -272,11 +295,11 @@ function KartuProduk({
             rel="noreferrer"
             target="_blank"
           >
-            <MessageCircle className="h-4 w-4" aria-hidden />
-            Pesan via WhatsApp
+            <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+            Pesan via WA
           </a>
         ) : (
-          <span className="flex h-9 items-center justify-center rounded-lg bg-surface-container px-2.5 font-label-md text-label-md text-secondary">
+          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md items-center justify-center">
             Hubungi toko
           </span>
         )}
