@@ -6,7 +6,7 @@
 // G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
 import { useEffect, useState, useMemo, useRef } from "react";
 import { useParams } from "react-router";
-import { ChevronLeft, ChevronRight, Share2, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   formatRupiah,
   parseRupiah,
@@ -50,11 +50,11 @@ function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void })
         <div className="flex items-center gap-space-xs shrink-0">
           <button
             aria-label="Bagikan link WhatsApp"
-            className="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-secondary-container/50 active:bg-secondary-container transition-colors"
+            className="w-10 h-10 flex items-center justify-center rounded-full text-[#005c55] hover:bg-[#bdece2]/50 active:bg-[#bdece2] transition-colors"
             onClick={onShare}
             type="button"
           >
-            <Share2 className="h-5 w-5" aria-hidden />
+            <span className="material-symbols-outlined text-[22px]">share</span>
           </button>
         </div>
       </div>
@@ -479,7 +479,7 @@ export function KatalogTokoPage() {
                 <span>Chat Toko</span>
               </a>
               <button
-                className="flex items-center justify-center gap-2 h-11 px-3 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg active:bg-primary-fixed-dim transition-colors"
+                className="flex items-center justify-center gap-2 h-11 px-3.5 rounded-full bg-[#bdece2] text-[#416c65] font-label-lg text-label-lg active:bg-[#9cf2e8] transition-colors"
                 onClick={handleShare}
                 type="button"
               >
