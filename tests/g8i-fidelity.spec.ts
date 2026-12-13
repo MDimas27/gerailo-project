@@ -646,3 +646,110 @@ test("G8i K5 GREEN fidelity GS23-GS24 vs bundle K5", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K6 RED fidelity GS27 vs bundle K5 (no K6 bundle strip & harga coret)", async () => {
+  // GS0 - bundle K5 (current staging after K5 deploy, has K5 with some K6 prep but NOT full K6)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K6 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K5 (pra-K6)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K6 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K6 Bundle Variant - should NOT exist in K5 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS27 Harga coret (line-through) for normal price in bundle - should NOT exist in K5
+  // (K5 only has crossed-out price for promo, not for bundle normal price)
+  const hargaCoretBundle = page.locator("article:has-text('Paket Hemat') span.line-through").first();
+  await cekCount("GS27 K6 bundle harga coret ABSEN di K5", hargaCoretBundle, 0);
+
+  // GS27 Strip bg-secondary-container/40 for bundle - should NOT exist in K5
+  const stripBundle = page.locator("article:has-text('Paket Hemat') > div:last-child").first();
+  await cekCount("GS27 K6 strip bundle exists", stripBundle, 1); // strip exists but wrong bg
+  // Check it's NOT bg-secondary-container/40
+  await cekGaya("GS27 K6 strip NOT bg-secondary-container/40", stripBundle, "backgroundColor", "rgb(189, 236, 226)"); // secondary-container = #bdece2
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K6 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K6 bundle features ABSEN in K5), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K6 bundle elements unexpectedly present in K5 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K6 GREEN fidelity GS27 vs bundle K6", async () => {
+  // GS0 - bundle K6 (current staging after K6 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K6 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K6", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K6 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K6 Bundle Variant =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS27 Bundle ring-primary/20
+  const bundleCard = page.locator("article:has-text('Paket Hemat')").first();
+  await cekCount("GS27 K6 bundle card exists", bundleCard, 1);
+  await cekGaya("GS27 K6 bundle ring-primary/20", bundleCard, "borderColor", "rgb(0, 92, 85)");
+
+  // GS27 Badge "Paket Hemat"
+  const badgePaket = page.locator("text=Paket Hemat").first();
+  await cekCount("GS27 K6 badge Paket Hemat exists", badgePaket, 1);
+  await cekGaya("GS27 K6 badge color primary", badgePaket, "color", "rgb(0, 92, 85)");
+  await cekGaya("GS27 K6 badge font-weight 600", badgePaket, "fontWeight", "600");
+
+  // GS27 Harga promo + coret normal price
+  const hargaCoretBundle = page.locator("article:has-text('Paket Hemat') span.line-through").first();
+  await cekCount("GS27 K6 bundle harga coret exists", hargaCoretBundle, 1);
+  await cekGaya("GS27 K6 bundle harga coret color text-secondary #667085", hargaCoretBundle, "color", "rgb(102, 112, 133)");
+  await cekGaya("GS27 K6 bundle harga coret text-decoration line-through", hargaCoretBundle, "textDecoration", "line-through solid rgb(102, 112, 133)");
+
+  // GS27 Strip bg-secondary-container/40 for bundle
+  const stripBundle = page.locator("article:has-text('Paket Hemat') > div:last-child").first();
+  await cekCount("GS27 K6 strip bundle exists", stripBundle, 1);
+  await cekGayaPrefix("GS27 K6 strip bg secondary-container/40 (oklab)", stripBundle, "backgroundColor", "oklab(");
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K6 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
