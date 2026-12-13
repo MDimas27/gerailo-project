@@ -121,6 +121,9 @@ function KartuProduk({
   const isBundle = produk.kategori === "bundle" || 
     produk.nama.toLowerCase().includes("paket") || 
     produk.nama.toLowerCase().includes("bundling");
+  
+  // K6: Bundle pricing - show crossed-out normal price for bundles
+  const isBundlePricing = isBundle && produk.harga_promo !== null && produk.harga_promo !== produk.harga_jual;
 
   return (
     <article className={`flex flex-col overflow-hidden rounded-xl shadow-sm bg-surface ${isBundle ? "ring-1 ring-[#005c55]/20" : ""}`}>
@@ -178,12 +181,12 @@ function KartuProduk({
               </p>
             ) : null}
           </div>
-          {/* Price: font-currency-body text-headline-sm text-primary (+ coret jika promo) */}
+          {/* Price: font-currency-body text-headline-sm text-primary (+ coret jika promo/bundle) */}
           <div className="flex items-baseline gap-2 mt-2">
-            {adaPromo ? (
+            {(adaPromo || isBundlePricing) ? (
               <>
                 <span className="font-currency-body text-headline-sm text-[#005c55]">
-                  {formatRupiah(produk.harga_promo as number | string)}
+                  {formatRupiah((isBundlePricing ? produk.harga_promo : produk.harga_promo) as number | string)}
                 </span>
                 <span className="font-body-sm text-body-sm text-[#667085] line-through">
                   {formatRupiah(produk.harga_jual)}
@@ -271,8 +274,10 @@ function KartuProduk({
         </div>
       ) : null}
 
-      {/* Strip bawah: flex items-center justify-between px-space-md py-2.5 bg-surface-container-low/70 */}
-      <div className="flex items-center justify-between px-space-md py-2.5 bg-[#edf4ff]/70">
+      {/* Strip bawah: flex items-center justify-between px-space-md py-2.5 
+          Regular: bg-surface-container-low/70 (#edf4ff/70)
+          Bundle: bg-secondary-container/40 (#bdece2/40) */}
+      <div className={`flex items-center justify-between px-space-md py-2.5 ${isBundle ? "bg-[#bdece2]/40" : "bg-[#edf4ff]/70"}`}>
         {/* Availability chip + dot - K7 will update colors to status-* */}
         {produk.status_stok ? (
           <span className="inline-flex items-center gap-1.5 font-label-md text-label-md">
