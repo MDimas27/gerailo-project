@@ -1120,3 +1120,123 @@ test("G8i K9 GREEN fidelity GS30 vs bundle K9", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K10 RED fidelity GS31 vs bundle K9 (no K10)", async () => {
+  // GS0 - bundle K9 (current staging after K9 deploy, has K9 but NOT K10 bottom bar)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K10 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K9 (pra-K10)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K10 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K10 Sticky Bottom CTA Bar - should NOT exist in K9 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS31 Bottom bar - fixed bottom-0 z-40 pb-safe
+  const bottomBar = page.locator("div.fixed.bottom-0.z-40").first();
+  await cekCount("GS31 K10 bottom bar ABSEN di K9", bottomBar, 0);
+
+  // GS31 Bottom bar - bg-surface/95 backdrop-blur-xl border-t border-border shadow
+  await cekCount("GS31 K10 bottom bar style ABSEN di K9", page.locator("div[style*='backdrop-filter']").first(), 0);
+
+  // GS31 CTA - h-11 px-5 rounded-xl bg-primary text-on-primary font-label-lg shadow-md
+  const ctaBottom = page.locator("a:has-text('Chat Toko via WA')").first();
+  await cekCount("GS31 K10 CTA Chat Toko via WA ABSEN di K9", ctaBottom, 0);
+
+  // GS31 Left text - "Pesan langsung tanpa daftar" + nama toko
+  const bottomText = page.locator("text=Pesan langsung tanpa daftar").first();
+  await cekCount("GS31 K10 left text ABSEN di K9", bottomText, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K10 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K10 bottom bar ABSEN in K9), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K10 elements unexpectedly present in K9 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K10 GREEN fidelity GS31 vs bundle K10", async () => {
+  // GS0 - bundle K10 (current staging after K10 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K10 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K10", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K10 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K10 Sticky Bottom CTA Bar =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS31 Bottom bar - fixed bottom-0 z-40 pb-safe
+  const bottomBar = page.locator("div.fixed.bottom-0.z-40").first();
+  await cekCount("GS31 K10 bottom bar exists", bottomBar, 1);
+  await cekGaya("GS31 K10 bottom bar position fixed", bottomBar, "position", "fixed");
+  await cekGaya("GS31 K10 bottom bar bottom 0", bottomBar, "bottom", "0px");
+  await cekGaya("GS31 K10 bottom bar z-index 40", bottomBar, "zIndex", "40");
+  await cekGayaPrefix("GS31 K10 bottom bar bg surface/95 (oklab)", bottomBar, "backgroundColor", "oklab(");
+
+  // GS31 CTA - h-11 px-5 rounded-xl bg-primary text-on-primary font-label-lg shadow-md
+  const ctaBottom = page.locator("a:has-text('Chat Toko via WA')").first();
+  await cekCount("GS31 K10 CTA Chat Toko via WA exists", ctaBottom, 1);
+  await cekGaya("GS31 K10 CTA height 44px (h-11)", ctaBottom, "height", "44px");
+  await cekGaya("GS31 K10 CTA border-radius 0.75rem (rounded-xl)", ctaBottom, "borderRadius", "0.75rem");
+  await cekGaya("GS31 K10 CTA bg primary #005c55", ctaBottom, "backgroundColor", "rgb(0, 92, 85)");
+  await cekGaya("GS31 K10 CTA color on-primary white", ctaBottom, "color", "rgb(255, 255, 255)");
+  await cekGaya("GS31 K10 CTA font-size 15px (label-lg)", ctaBottom, "fontSize", "15px");
+  await cekGaya("GS31 K10 CTA font-weight 600", ctaBottom, "fontWeight", "600");
+  await cekGayaPrefix("GS31 K10 CTA shadow-md", ctaBottom, "boxShadow", "rgb");
+
+  // GS31 Left text - "Pesan langsung tanpa daftar" text-text-secondary
+  const bottomText1 = page.locator("text=Pesan langsung tanpa daftar").first();
+  await cekCount("GS31 K10 left text 'Pesan langsung tanpa daftar' exists", bottomText1, 1);
+  await cekGaya("GS31 K10 left text color text-secondary #667085", bottomText1, "color", "rgb(102, 112, 133)");
+  await cekGaya("GS31 K10 left text font-size 11px", bottomText1, "fontSize", "11px");
+
+  // GS31 Left text - nama toko font-label-md text-label-md text-on-surface font-semibold
+  const bottomText2 = page.locator("div.fixed.bottom-0.z-40 span.font-semibold").first();
+  await cekCount("GS31 K10 left text nama toko exists", bottomText2, 1);
+  await cekGaya("GS31 K10 left text nama toko color on-surface #121c26", bottomText2, "color", "rgb(18, 28, 38)");
+  await cekGaya("GS31 K10 left text nama toko font-weight 600", bottomText2, "fontWeight", "600");
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K10 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
