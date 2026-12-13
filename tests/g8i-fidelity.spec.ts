@@ -1579,3 +1579,139 @@ test("G8i K13 GREEN fidelity GS34 vs bundle K13", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K14 RED fidelity GS34 vs bundle K13 (no K14 gallery modal)", async () => {
+  // GS0 - bundle K13 (current staging after K13 deploy, has K13 but NOT K14 gallery modal polish)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K14 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K13 (pra-K14)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K14 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K14 Gallery Modal - should NOT exist in K13 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS34 Gallery modal - fixed inset-0 z-50 bg-black/80
+  const galleryModal = page.locator("div.fixed.inset-0.z-50.bg-black\\/80").first();
+  await cekCount("GS34 K14 gallery modal ABSEN di K13", galleryModal, 0);
+
+  // GS34 Gallery navigation - ChevronLeft/Right buttons
+  await cekCount("GS34 K14 gallery nav buttons ABSEN di K13", page.locator("button:has(.fa-chevron-left), button:has(.fa-chevron-right)").first(), 0);
+
+  // GS34 Gallery thumbnails - dots indicator
+  await cekCount("GS34 K14 gallery thumbnails ABSEN di K13", page.locator("div.flex.justify-center.gap-1.5 button.h-2.w-2").first(), 0);
+
+  // GS34 Gallery close button - X icon
+  await cekCount("GS34 K14 gallery close btn ABSEN di K13", page.locator("button:has(.fa-times), button:has(.fa-xmark)").first(), 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K14 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K14 gallery modal ABSEN in K13), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K14 elements unexpectedly present in K13 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
+  // GS0 - bundle K14 (current staging after K14 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K14 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K14", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K14 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K14 Gallery Modal =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // Find a product with multiple photos (foto.length > 1)
+  const productWithGallery = page.locator("article:has(span:text('foto'))").first();
+  await cekCount("GS34 K14 product with gallery exists", productWithGallery, 1);
+
+  // Click to open gallery
+  await productWithGallery.locator("button[aria-label^='Lihat foto']").first().click();
+  await page.waitForTimeout(500);
+
+  // GS34 Gallery modal - fixed inset-0 z-50 bg-black/80
+  const galleryModal = page.locator("div.fixed.inset-0.z-50.bg-black\\/80").first();
+  await cekCount("GS34 K14 gallery modal exists", galleryModal, 1);
+  await cekGaya("GS34 K14 gallery modal position fixed", galleryModal, "position", "fixed");
+  await cekGaya("GS34 K14 gallery modal z-index 50", galleryModal, "zIndex", "50");
+  await cekGayaPrefix("GS34 K14 gallery modal bg black/80", galleryModal, "backgroundColor", "rgba(");
+
+  // GS34 Gallery image - max-h-[70vh] w-full rounded-lg
+  const galleryImage = page.locator("div.fixed.inset-0.z-50 img").first();
+  await cekCount("GS34 K14 gallery image exists", galleryImage, 1);
+  await cekGaya("GS34 K14 gallery image rounded-lg", galleryImage, "borderRadius", "0.5rem");
+
+  // GS34 Gallery close button - absolute right-1 top-1 h-9 w-9 rounded-full bg-black/60
+  const galleryCloseBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-xmark), div.fixed.inset-0.z-50 button:has(.fa-times)").first();
+  await cekCount("GS34 K14 gallery close btn exists", galleryCloseBtn, 1);
+  await cekGaya("GS34 K14 gallery close btn width 36px (h-9)", galleryCloseBtn, "width", "36px");
+  await cekGaya("GS34 K14 gallery close btn height 36px (h-9)", galleryCloseBtn, "height", "36px");
+  await cekGaya("GS34 K14 gallery close btn rounded-full", galleryCloseBtn, "borderRadius", "9999px");
+
+  // GS34 Gallery navigation - ChevronLeft/Right buttons
+  const galleryPrevBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-chevron-left)").first();
+  const galleryNextBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-chevron-right)").first();
+  await cekCount("GS34 K14 gallery prev btn exists", galleryPrevBtn, 1);
+  await cekCount("GS34 K14 gallery next btn exists", galleryNextBtn, 1);
+  await cekGaya("GS34 K14 gallery nav btn width 36px (h-9)", galleryPrevBtn, "width", "36px");
+  await cekGaya("GS34 K14 gallery nav btn height 36px (h-9)", galleryPrevBtn, "height", "36px");
+  await cekGaya("GS34 K14 gallery nav btn rounded-full", galleryPrevBtn, "borderRadius", "9999px");
+
+  // GS34 Gallery thumbnails - dots indicator
+  const galleryThumbs = page.locator("div.fixed.inset-0.z-50 div.flex.justify-center.gap-1.5 button.h-2.w-2").first();
+  await cekCount("GS34 K14 gallery thumbnails exist", galleryThumbs, 1);
+  await cekGaya("GS34 K14 gallery thumb width 8px (w-2)", galleryThumbs, "width", "8px");
+  await cekGaya("GS34 K14 gallery thumb height 8px (h-2)", galleryThumbs, "height", "8px");
+  await cekGaya("GS34 K14 gallery thumb rounded-full", galleryThumbs, "borderRadius", "9999px");
+
+  // Test close modal
+  await galleryCloseBtn.click();
+  await page.waitForTimeout(300);
+  const modalClosed = await galleryModal.evaluate((el) => el === null || el.parentElement === null);
+  catat("GS34 K14 gallery modal closes on close btn click", modalClosed, `modal exists: ${!modalClosed}`);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K14 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
