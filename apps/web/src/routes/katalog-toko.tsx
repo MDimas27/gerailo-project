@@ -4,7 +4,7 @@
 // (chip Tersedia/Menipis/Habis), varian = LABEL, tanpa rating/keranjang;
 // tombol per produk "Pesan via WhatsApp" → teks terstruktur (ter-parse M3).
 // G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
-import { useEffect, useState, useMemo } from "react";
+import { useEffect, useState, useMemo, useRef } from "react";
 import { useParams } from "react-router";
 import { ChevronLeft, ChevronRight, Share2, X } from "lucide-react";
 import {
@@ -325,6 +325,7 @@ export function KatalogTokoPage() {
   const slug = params.slug ?? "";
   const kueri = useKatalog(slug);
   const katalog = kueri.data ?? null;
+  const toastRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (katalog) {
@@ -332,16 +333,28 @@ export function KatalogTokoPage() {
     }
   }, [katalog]);
 
+  const showToast = (message: string) => {
+    if (toastRef.current) {
+      toastRef.current.textContent = message;
+      toastRef.current.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
+      toastRef.current.classList.add("opacity-100", "translate-y-0");
+      setTimeout(() => {
+        toastRef.current?.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
+        toastRef.current?.classList.remove("opacity-100", "translate-y-0");
+      }, 2200);
+    }
+  };
+
   const handleShare = () => {
     const url = window.location.href;
     if (navigator.clipboard) {
       navigator.clipboard.writeText(url).then(() => {
-        console.log("Link katalog disalin:", url);
+        showToast("Link katalog berhasil disalin!");
       }).catch(() => {
-        console.log("Link katalog:", url);
+        showToast("Link: " + url);
       });
     } else {
-      console.log("Link katalog:", url);
+      showToast("Link katalog siap dibagikan!");
     }
   };
 
@@ -628,8 +641,12 @@ export function KatalogTokoPage() {
         </div>
 
         {/* Toast Notification - K11 */}
-        <div className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-inverse-surface text-inverse-on-surface rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300" id="toastNotification">
-          <span className="material-symbols-outlined text-[18px] text-primary-fixed">check_circle</span>
+        <div
+          ref={toastRef}
+          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#27313c] text-[#e8f2ff] rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"
+          id="toastNotification"
+        >
+          <span className="material-symbols-outlined text-[18px] text-[#9cf2e8]">check_circle</span>
           <span id="toastMsg">Tersalin ke clipboard!</span>
         </div>
       </main>
