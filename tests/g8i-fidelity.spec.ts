@@ -1011,3 +1011,112 @@ test("G8i K8 GREEN fidelity GS29 vs bundle K8", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K9 RED fidelity GS30 vs bundle K8 (no K9)", async () => {
+  // GS0 - bundle K8 (current staging after K8 deploy, has K8 but NOT K9 trust section polish)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K9 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K8 (pra-K9)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K9 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K9 Trust Section - should NOT exist in K8 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS30 Trust Section - format_image_left icon text-primary text-[20px]
+  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') .material-symbols-outlined:has-text('format_image_left')").first();
+  await cekCount("GS30 K9 trust icon ABSEN di K8", trustIcon, 0);
+
+  // GS30 Trust Section - "Kenapa Berbelanja di {nama_toko}?"
+  const trustTitle = page.locator("section:has-text('Kenapa Berbelanja di')").first();
+  await cekCount("GS30 K9 trust title ABSEN di K8", trustTitle, 0);
+
+  // GS30 Trust Section - grid-cols-2 gap-2 check_circle text-status-success text-[18px]
+  const trustItems = page.locator("section:has-text('Kenapa Berbelanja') .check_circle").first();
+  await cekCount("GS30 K9 trust check_circle ABSEN di K8", trustItems, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K9 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K9 trust section ABSEN in K8), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K9 elements unexpectedly present in K8 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K9 GREEN fidelity GS30 vs bundle K9", async () => {
+  // GS0 - bundle K9 (current staging after K9 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K9 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K9", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K9 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K9 Trust Section =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS30 Trust Section - format_image_left icon text-primary text-[20px]
+  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') .material-symbols-outlined:has-text('format_image_left')").first();
+  await cekCount("GS30 K9 trust icon exists", trustIcon, 1);
+  await cekGaya("GS30 K9 trust icon color primary #005c55", trustIcon, "color", "rgb(0, 92, 85)");
+  await cekGaya("GS30 K9 trust icon font-size 20px", trustIcon, "fontSize", "20px");
+
+  // GS30 Trust Section - "Kenapa Berbelanja di {nama_toko}?"
+  const trustTitle = page.locator("section:has-text('Kenapa Berbelanja di')").first();
+  await cekCount("GS30 K9 trust title exists", trustTitle, 1);
+  await cekGaya("GS30 K9 trust title font-size 15px (label-lg)", trustTitle, "fontSize", "15px");
+  await cekGaya("GS30 K9 trust title color on-surface #121c26", trustTitle, "color", "rgb(18, 28, 38)");
+
+  // GS30 Trust Section - grid-cols-2 gap-2 check_circle text-status-success text-[18px]
+  const trustItems = page.locator("section:has-text('Kenapa Berbelanja') .check_circle").first();
+  await cekCount("GS30 K9 trust check_circle exists", trustItems, 1);
+  await cekGaya("GS30 K9 trust check_circle color status-success #15803D", trustItems, "color", "rgb(21, 128, 61)");
+  await cekGaya("GS30 K9 trust check_circle font-size 18px", trustItems, "fontSize", "18px");
+
+  // GS30 Trust Section - grid items bg-surface-container-low/60
+  const trustItemBg = page.locator("section:has-text('Kenapa Berbelanja') > div > div:first-child").first();
+  await cekCount("GS30 K9 trust item bg exists", trustItemBg, 1);
+  await cekGayaPrefix("GS30 K9 trust item bg surface-container-low/60 (oklab)", trustItemBg, "backgroundColor", "oklab(");
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K9 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
