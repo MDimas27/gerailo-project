@@ -62,10 +62,10 @@ function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void })
   );
 }
 
-const WARNA_DOT: Record<string, string> = {
-  Tersedia: "#15803D",
-  Menipis: "#D97706",
-  Habis: "#DC2626",
+const WARNA_CHIP_STATUS: Record<string, string> = {
+  Tersedia: "#15803D",   // status-success
+  Menipis: "#D97706",    // status-warning
+  Habis: "#DC2626",      // status-danger
 };
 
 function urlAman(path: string | null): string | null {
@@ -278,19 +278,26 @@ function KartuProduk({
           Regular: bg-surface-container-low/70 (#edf4ff/70)
           Bundle: bg-secondary-container/40 (#bdece2/40) */}
       <div className={`flex items-center justify-between px-space-md py-2.5 ${isBundle ? "bg-[#bdece2]/40" : "bg-[#edf4ff]/70"}`}>
-        {/* Availability chip + dot - K7 will update colors to status-* */}
+        {/* Availability chip + dot - K7: status-* colors */}
         {produk.status_stok ? (
-          <span className="inline-flex items-center gap-1.5 font-label-md text-label-md">
+          <span className="inline-flex items-center gap-1.5 font-label-md text-label-md" style={{ 
+            color: WARNA_CHIP_STATUS[produk.status_stok] ?? "#15803D" 
+          }}>
             <span className="w-2 h-2 rounded-full" style={{ 
-              backgroundColor: WARNA_DOT[produk.status_stok] ?? "#15803D" 
+              backgroundColor: WARNA_CHIP_STATUS[produk.status_stok] ?? "#15803D" 
             }} aria-hidden />
             {produk.status_stok}
           </span>
         ) : (
           <span aria-hidden="true" />
         )}
-        {/* CTA: h-9 px-3.5 rounded-lg bg-primary text-on-primary font-label-md shadow-sm + chat icon FILL=1 */}
-        {wa ? (
+        {/* CTA: h-9 px-3.5 rounded-lg bg-primary text-on-primary font-label-md shadow-sm + chat icon FILL=1
+            K7: Disabled saat Habis → span bg-surface-container text-secondary "Hubungi toko" */}
+        {produk.status_stok === "Habis" ? (
+          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md items-center justify-center">
+            Hubungi toko
+          </span>
+        ) : wa ? (
           <a
             className="flex h-9 px-3.5 rounded-lg bg-[#005c55] text-white font-label-md items-center justify-center gap-1.5 shadow-sm"
             href={wa}
