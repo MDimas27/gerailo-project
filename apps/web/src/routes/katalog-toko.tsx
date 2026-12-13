@@ -327,6 +327,27 @@ export function KatalogTokoPage() {
   const katalog = kueri.data ?? null;
   const toastRef = useRef<HTMLDivElement>(null);
 
+  // K3 Search State - hooks must be at top level before early returns
+  const [searchQuery, setSearchQuery] = useState("");
+  const [activeCategory, setActiveCategory] = useState<string>("all");
+
+  // Filter products based on search + category
+  const filteredGrup = useMemo(() => {
+    let filtered = katalog?.produk ?? [];
+    if (searchQuery.trim()) {
+      const query = searchQuery.toLowerCase().trim();
+      filtered = filtered.filter((p) =>
+        p.nama.toLowerCase().includes(query) ||
+        p.varian.some((v) => v.toLowerCase().includes(query)) ||
+        (p.deskripsi_singkat?.toLowerCase().includes(query) ?? false)
+      );
+    }
+    if (activeCategory !== "all") {
+      filtered = filtered.filter((p) => p.kategori === activeCategory);
+    }
+    return kelompokiKategori(filtered);
+  }, [katalog?.produk, searchQuery, activeCategory]);
+
   useEffect(() => {
     if (katalog) {
       kirimEventKatalog("katalog_view", { slug: katalog.toko.slug });
@@ -388,27 +409,6 @@ export function KatalogTokoPage() {
     toko.kontak ?? "",
     `Halo ${toko.nama_toko}, saya melihat katalog Anda di Gerailo.`,
   );
-
-  // K3 Search State
-  const [searchQuery, setSearchQuery] = useState("");
-  const [activeCategory, setActiveCategory] = useState<string>("all");
-
-  // Filter products based on search + category
-  const filteredGrup = useMemo(() => {
-    let filtered = produk;
-    if (searchQuery.trim()) {
-      const query = searchQuery.toLowerCase().trim();
-      filtered = filtered.filter((p) =>
-        p.nama.toLowerCase().includes(query) ||
-        p.varian.some((v) => v.toLowerCase().includes(query)) ||
-        (p.deskripsi_singkat?.toLowerCase().includes(query) ?? false)
-      );
-    }
-    if (activeCategory !== "all") {
-      filtered = filtered.filter((p) => p.kategori === activeCategory);
-    }
-    return kelompokiKategori(filtered);
-  }, [produk, searchQuery, activeCategory]);
 
   return (
     <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">

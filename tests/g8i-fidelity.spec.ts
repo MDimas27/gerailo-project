@@ -406,7 +406,7 @@ test("G8i K3 RED fidelity GS20-GS21 vs bundle K2 (no K3)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K3 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -464,7 +464,7 @@ test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K3 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -550,7 +550,7 @@ test("G8i K5 RED fidelity GS23-GS24 vs bundle K3 (current staging)", async () =>
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K5 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -603,7 +603,7 @@ test("G8i K5 GREEN fidelity GS23-GS24 vs bundle K5", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K5 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -666,7 +666,7 @@ test("G8i K6 RED fidelity GS27 vs bundle K5 (no K6 bundle strip & harga coret)",
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K6 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -714,7 +714,7 @@ test("G8i K6 GREEN fidelity GS27 vs bundle K6", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K6 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -773,7 +773,7 @@ test("G8i K7 RED fidelity GS25-GS26, GS28 vs bundle K6 (no K7)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K7 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -830,7 +830,7 @@ test("G8i K7 GREEN fidelity GS25-GS26, GS28 vs bundle K7", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K7 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -901,7 +901,7 @@ test("G8i K8 RED fidelity GS29 vs bundle K7 (no K8)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K8 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -954,7 +954,7 @@ test("G8i K8 GREEN fidelity GS29 vs bundle K8", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K8 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1031,7 +1031,7 @@ test("G8i K9 RED fidelity GS30 vs bundle K8 (no K9)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K9 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1080,7 +1080,7 @@ test("G8i K9 GREEN fidelity GS30 vs bundle K9", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K9 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1140,7 +1140,7 @@ test("G8i K10 RED fidelity GS31 vs bundle K9 (no K10)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K10 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1192,7 +1192,7 @@ test("G8i K10 GREEN fidelity GS31 vs bundle K10", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K10 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1260,7 +1260,7 @@ test("G8i K11 RED fidelity GS32 vs bundle K10 (no K11)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K11 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1310,7 +1310,7 @@ test("G8i K11 GREEN fidelity GS32 vs bundle K11", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K11 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1382,7 +1382,7 @@ test("G8i K12 RED fidelity GS33 vs bundle K11 (no K12)", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K12 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1433,7 +1433,7 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K12 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1503,7 +1503,7 @@ test("G8i K13 RED fidelity GS34 vs bundle K12 (no K13 WA template)", async () =>
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K13 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1547,7 +1547,7 @@ test("G8i K13 GREEN fidelity GS34 vs bundle K13", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K13 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1599,7 +1599,7 @@ test("G8i K14 RED fidelity GS34 vs bundle K13 (no K14 gallery modal)", async () 
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K14 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
@@ -1649,7 +1649,7 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
 
   // Resolve slug toko uji
   const jwt = jwtGlobal;
-  let slug = slugGlobal;
+  const slug = slugGlobal;
   if (!jwt) {
     console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
     catat("G8i K14 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
