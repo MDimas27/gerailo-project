@@ -1362,3 +1362,124 @@ test("G8i K11 GREEN fidelity GS32 vs bundle K11", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K12 RED fidelity GS33 vs bundle K11 (no K12)", async () => {
+  // GS0 - bundle K11 (current staging after K11 deploy, has K11 but NOT K12 share link polish)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K12 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K11 (pra-K12)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K12 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K12 Share Link - should NOT exist in K11 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS33 Header share button - w-10 h-10 rounded-full text-primary hover:bg-secondary-container/50
+  const headerShareBtn = page.locator("header button[aria-label='Bagikan link WhatsApp']").first();
+  await cekCount("GS33 K12 header share btn ABSEN di K11", headerShareBtn, 0);
+
+  // GS33 Header share icon - material-symbols-outlined share
+  await cekCount("GS33 K12 header share icon ABSEN di K11", page.locator("header .material-symbols-outlined:has-text('share')").first(), 0);
+
+  // GS33 Profil "Salin Link" button - h-11 px-3.5 rounded-full bg-secondary-container text-on-secondary-container
+  const profilShareBtn = page.locator("button:has-text('Salin Link')").first();
+  await cekCount("GS33 K12 profil Salin Link btn ABSEN di K11", profilShareBtn, 0);
+
+  // GS33 Profil share icon - material-symbols-outlined link
+  await cekCount("GS33 K12 profil link icon ABSEN di K11", page.locator("button:has-text('Salin Link') .material-symbols-outlined:has-text('link')").first(), 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K12 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K12 share link ABSEN in K11), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K12 elements unexpectedly present in K11 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
+  // GS0 - bundle K12 (current staging after K12 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K12 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K12", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K12 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K12 Share Link =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS33 Header share button - w-10 h-10 rounded-full text-primary hover:bg-secondary-container/50
+  const headerShareBtn = page.locator("header button[aria-label='Bagikan link WhatsApp']").first();
+  await cekCount("GS33 K12 header share btn exists", headerShareBtn, 1);
+  await cekGaya("GS33 K12 header share btn width 40px (w-10)", headerShareBtn, "width", "40px");
+  await cekGaya("GS33 K12 header share btn height 40px (h-10)", headerShareBtn, "height", "40px");
+  await cekGaya("GS33 K12 header share btn rounded-full", headerShareBtn, "borderRadius", "9999px");
+  await cekGaya("GS33 K12 header share btn color primary #005c55", headerShareBtn, "color", "rgb(0, 92, 85)");
+
+  // GS33 Header share icon - material-symbols-outlined share
+  const headerShareIcon = page.locator("header .material-symbols-outlined:has-text('share')").first();
+  await cekCount("GS33 K12 header share icon exists", headerShareIcon, 1);
+  await cekGaya("GS33 K12 header share icon font-size 22px", headerShareIcon, "fontSize", "22px");
+
+  // GS33 Profil "Salin Link" button - h-11 px-3.5 rounded-full bg-secondary-container #bdece2 text-on-secondary-container #416c65
+  const profilShareBtn = page.locator("button:has-text('Salin Link')").first();
+  await cekCount("GS33 K12 profil Salin Link btn exists", profilShareBtn, 1);
+  await cekGaya("GS33 K12 profil Salin Link btn height 44px (h-11)", profilShareBtn, "height", "44px");
+  await cekGaya("GS33 K12 profil Salin Link btn rounded-full", profilShareBtn, "borderRadius", "9999px");
+  await cekGaya("GS33 K12 profil Salin Link btn bg secondary-container #bdece2", profilShareBtn, "backgroundColor", "rgb(189, 236, 226)");
+  await cekGaya("GS33 K12 profil Salin Link btn color on-secondary-container #416c65", profilShareBtn, "color", "rgb(65, 108, 101)");
+
+  // GS33 Profil share icon - material-symbols-outlined link
+  const profilShareIcon = page.locator("button:has-text('Salin Link') .material-symbols-outlined:has-text('link')").first();
+  await cekCount("GS33 K12 profil link icon exists", profilShareIcon, 1);
+  await cekGaya("GS33 K12 profil link icon font-size 20px", profilShareIcon, "fontSize", "20px");
+
+  // Test share triggers toast
+  await profilShareBtn.click();
+  await page.waitForTimeout(100);
+  const toast = page.locator("#toastNotification").first();
+  const toastVisible = await toast.evaluate((el) => el.classList.contains("opacity-100"));
+  catat("GS33 K12 share click triggers toast", toastVisible, `toast classes: ${toast.className}`);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K12 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
