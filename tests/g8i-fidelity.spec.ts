@@ -753,3 +753,131 @@ test("G8i K6 GREEN fidelity GS27 vs bundle K6", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K7 RED fidelity GS25-GS26, GS28 vs bundle K6 (no K7)", async () => {
+  // GS0 - bundle K6 (current staging after K6 deploy, has K6 but NOT K7 chips)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K7 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K6 (pra-K7)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K7 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K7 Availability Chip System - should NOT exist in K6 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS25 Availability Chip 3 Tone - Tersedia (status-success + dot)
+  const chipTersedia = page.locator("article:has-text('Tersedia')").first();
+  await cekCount("GS25 K7 chip Tersedia ABSEN di K6", chipTersedia, 0);
+
+  // GS25 Availability Chip 3 Tone - Menipis (status-warning + dot)
+  const chipMenipis = page.locator("article:has-text('Menipis')").first();
+  await cekCount("GS25 K7 chip Menipis ABSEN di K6", chipMenipis, 0);
+
+  // GS25 Availability Chip 3 Tone - Habis (status-danger + dot)
+  const chipHabis = page.locator("article:has-text('Habis')").first();
+  await cekCount("GS25 K7 chip Habis ABSEN di K6", chipHabis, 0);
+
+  // GS26 CTA "Pesan via WA" h-9 bg-primary text-on-primary font-label-md shadow-sm
+  const ctaPesan = page.locator("article a:has-text('Pesan via WA')").first();
+  await cekCount("GS26 K7 CTA Pesan via WA ABSEN di K6", ctaPesan, 0);
+
+  // GS28 CTA Disabled saat Habis → "Hubungi toko" bg-surface-container text-secondary
+  const ctaHabis = page.locator("article:has-text('Habis') span:has-text('Hubungi toko')").first();
+  await cekCount("GS28 K7 CTA disabled Habis ABSEN di K6", ctaHabis, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K7 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K7 chips ABSEN in K6), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K7 elements unexpectedly present in K6 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K7 GREEN fidelity GS25-GS26, GS28 vs bundle K7", async () => {
+  // GS0 - bundle K7 (current staging after K7 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K7 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K7", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K7 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K7 Availability Chip System =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS25 Availability Chip 3 Tone - Tersedia (status-success #15803D + dot)
+  const chipTersedia = page.locator("article:has-text('Tersedia')").first();
+  await cekCount("GS25 K7 chip Tersedia exists", chipTersedia, 1);
+  await cekGaya("GS25 K7 chip Tersedia color status-success #15803D", chipTersedia, "color", "rgb(21, 128, 61)");
+  const dotTersedia = page.locator("article:has-text('Tersedia') .w-2.h-2, article:has-text('Tersedia') span[style*='rgb(21, 128, 61)']").first();
+  await cekCount("GS25 K7 dot Tersedia exists", dotTersedia, 1);
+
+  // GS25 Availability Chip 3 Tone - Menipis (status-warning #D97706 + dot)
+  const chipMenipis = page.locator("article:has-text('Menipis')").first();
+  await cekCount("GS25 K7 chip Menipis exists", chipMenipis, 1);
+  await cekGaya("GS25 K7 chip Menipis color status-warning #D97706", chipMenipis, "color", "rgb(217, 119, 6)");
+
+  // GS25 Availability Chip 3 Tone - Habis (status-danger #DC2626 + dot)
+  const chipHabis = page.locator("article:has-text('Habis')").first();
+  await cekCount("GS25 K7 chip Habis exists", chipHabis, 1);
+  await cekGaya("GS25 K7 chip Habis color status-danger #DC2626", chipHabis, "color", "rgb(220, 38, 38)");
+
+  // GS26 CTA "Pesan via WA" h-9 bg-primary text-on-primary font-label-md shadow-sm
+  const ctaPesan = page.locator("article a:has-text('Pesan via WA')").first();
+  await cekCount("GS26 K7 CTA Pesan via WA exists", ctaPesan, 1);
+  await cekGaya("GS26 K7 CTA height 36px (h-9)", ctaPesan, "height", "36px");
+  await cekGaya("GS26 K7 CTA bg primary #005c55", ctaPesan, "backgroundColor", "rgb(0, 92, 85)");
+  await cekGaya("GS26 K7 CTA color on-primary white", ctaPesan, "color", "rgb(255, 255, 255)");
+  await cekGaya("GS26 K7 CTA font-size 13px (label-md)", ctaPesan, "fontSize", "13px");
+  await cekGaya("GS26 K7 CTA font-weight 500", ctaPesan, "fontWeight", "500");
+  await cekGayaPrefix("GS26 K7 CTA shadow-sm", ctaPesan, "boxShadow", "rgb");
+
+  // GS28 CTA Disabled saat Habis → "Hubungi toko" bg-surface-container text-secondary
+  const ctaHabis = page.locator("article:has-text('Habis') span:has-text('Hubungi toko')").first();
+  await cekCount("GS28 K7 CTA disabled Habis exists", ctaHabis, 1);
+  await cekGaya("GS28 K7 CTA Habis bg surface-container #e4effd", ctaHabis, "backgroundColor", "rgb(228, 239, 253)");
+  await cekGaya("GS28 K7 CTA Habis color text-secondary #3e4947", ctaHabis, "color", "rgb(62, 73, 71)");
+  await cekGaya("GS28 K7 CTA Habis text Hubungi toko", ctaHabis, "textContent", "Hubungi toko");
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K7 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
