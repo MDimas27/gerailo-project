@@ -589,19 +589,19 @@ export function KatalogTokoPage() {
             )}
           </div>
 
-          {/* Trust & FAQ Section - K9 (placeholder) */}
-          <section className="mt-space-xl p-space-lg bg-surface rounded-xl shadow-sm flex flex-col gap-3">
-            <h4 className="font-label-lg text-label-lg text-on-surface flex items-center gap-2">
-              <span className="material-symbols-outlined text-primary text-[20px]">format_image_left</span>
+          {/* Trust & FAQ Section - K9 */}
+          <section className="mt-space-xl p-space-lg bg-white rounded-xl shadow-sm flex flex-col gap-3">
+            <h4 className="font-label-lg text-label-lg text-[#121c26] flex items-center gap-2">
+              <span className="material-symbols-outlined text-[#005c55] text-[20px]">format_image_left</span>
               <span>Kenapa Berbelanja di {toko.nama_toko}?</span>
             </h4>
-            <div className="grid grid-cols-2 gap-2 text-on-surface-variant font-body-sm text-body-sm">
-              <div className="flex items-start gap-2 bg-surface-container-low/60 p-2.5 rounded-lg">
-                <span className="material-symbols-outlined text-status-success text-[18px] shrink-0">check_circle</span>
+            <div className="grid grid-cols-2 gap-2 text-[#3e4947] font-body-sm text-body-sm">
+              <div className="flex items-start gap-2 bg-[#edf4ff]/60 p-2.5 rounded-lg">
+                <span className="material-symbols-outlined text-[#15803D] text-[18px] shrink-0">check_circle</span>
                 <span>Minyak nabati kualitas prima, tanpa pengawet sintesis</span>
               </div>
-              <div className="flex items-start gap-2 bg-surface-container-low/60 p-2.5 rounded-lg">
-                <span className="material-symbols-outlined text-status-success text-[18px] shrink-0">check_circle</span>
+              <div className="flex items-start gap-2 bg-[#edf4ff]/60 p-2.5 rounded-lg">
+                <span className="material-symbols-outlined text-[#15803D] text-[18px] shrink-0">check_circle</span>
                 <span>Segel aluminium foil kedap udara &amp; anti-bocor</span>
               </div>
             </div>
