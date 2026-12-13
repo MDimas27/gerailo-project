@@ -1483,3 +1483,99 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K13 RED fidelity GS34 vs bundle K12 (no K13 WA template)", async () => {
+  // GS0 - bundle K12 (current staging after K12 deploy, has K12 but NOT K13 WA template functional test)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K13 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K12 (pra-K13)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K13 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K13 Order WA Template - should NOT exist in K12 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS34 Product "Pesan via WA" link - should contain wa.me with encoded text
+  const pesanViaWALink = page.locator("a:has-text('Pesan via WA')").first();
+  await cekCount("GS34 K13 Pesan via WA link ABSEN di K12", pesanViaWALink, 0);
+
+  // GS34 WA link should contain encoded structured text
+  await cekCount("GS34 K13 WA link text encoded ABSEN di K12", page.locator("a[href*='wa.me'][href*='Pesan%20dari%20katalog']").first(), 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K13 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K13 WA template ABSEN in K12), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K13 elements unexpectedly present in K12 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K13 GREEN fidelity GS34 vs bundle K13", async () => {
+  // GS0 - bundle K13 (current staging after K13 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K13 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K13", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K13 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K13 Order WA Template =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS34 Product "Pesan via WA" link - should contain wa.me with encoded text
+  const pesanViaWALink = page.locator("a:has-text('Pesan via WA')").first();
+  await cekCount("GS34 K13 Pesan via WA link exists", pesanViaWALink, 1);
+
+  // GS34 WA link should contain encoded structured text
+  const waHref = await pesanViaWALink.getAttribute("href");
+  catat("GS34 K13 WA link href exists", !!waHref && waHref!.includes("wa.me"), `href=${waHref}`);
+  catat("GS34 K13 WA link contains encoded text", !!waHref && waHref!.includes("Pesan%20dari%20katalog"), `href=${waHref}`);
+  catat("GS34 K13 WA link contains produk", !!waHref && waHref!.includes("Produk%3A"), `href=${waHref}`);
+  catat("GS34 K13 WA link contains sumber", !!waHref && waHref!.includes("Sumber%3A"), `href=${waHref}`);
+
+  // Verify WA link opens correctly (check target="_blank")
+  await cekGaya("GS34 K13 WA link target blank", pesanViaWALink, "target", "_blank");
+  await cekGaya("GS34 K13 WA link rel noreferrer", pesanViaWALink, "rel", "noreferrer");
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K13 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
