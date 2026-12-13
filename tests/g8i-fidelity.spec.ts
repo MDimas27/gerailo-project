@@ -881,3 +881,133 @@ test("G8i K7 GREEN fidelity GS25-GS26, GS28 vs bundle K7", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K8 RED fidelity GS29 vs bundle K7 (no K8)", async () => {
+  // GS0 - bundle K7 (current staging after K7 deploy, has K7 but NOT K8 empty state polish)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K8 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K7 (pra-K8)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K8 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K8 Empty State Search - should NOT exist in K7 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS29 Empty State - search_off icon w-14 h-14 rounded-full bg-surface-container text-outline
+  const emptyIcon = page.locator("#noProductsFound .w-14.h-14").first();
+  await cekCount("GS29 K8 empty icon ABSEN di K7", emptyIcon, 0);
+
+  // GS29 Empty State - headline-sm "Produk Tidak Ditemukan"
+  const emptyTitle = page.locator("#noProductsFound:has-text('Produk Tidak Ditemukan')").first();
+  await cekCount("GS29 K8 empty title ABSEN di K7", emptyTitle, 0);
+
+  // GS29 Empty State - body-sm saran kata kunci
+  const emptyDesc = page.locator("#noProductsFound:has-text('Coba gunakan kata kunci lain')").first();
+  await cekCount("GS29 K8 empty desc ABSEN di K7", emptyDesc, 0);
+
+  // GS29 Empty State - button "Lihat Semua Produk" h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container
+  const emptyBtn = page.locator("#noProductsFound button:has-text('Lihat Semua Produk')").first();
+  await cekCount("GS29 K8 empty button ABSEN di K7", emptyBtn, 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K8 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K8 empty state ABSEN in K7), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K8 elements unexpectedly present in K7 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K8 GREEN fidelity GS29 vs bundle K8", async () => {
+  // GS0 - bundle K8 (current staging after K8 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K8 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K8", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K8 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K8 Empty State Search =====
+  // Trigger empty state by searching for non-existent term
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  const searchInput = page.locator("input[placeholder='Cari produk...']").first();
+  await searchInput.fill("nonexistentproductxyz");
+  await page.waitForTimeout(500);
+
+  // GS29 Empty State - search_off icon w-14 h-14 rounded-full bg-surface-container text-outline
+  const emptyIcon = page.locator("#noProductsFound .w-14.h-14, #noProductsFound [class*='w-14'][class*='h-14']").first();
+  await cekCount("GS29 K8 empty icon exists", emptyIcon, 1);
+  await cekGaya("GS29 K8 empty icon width 56px (w-14)", emptyIcon, "width", "56px");
+  await cekGaya("GS29 K8 empty icon height 56px (h-14)", emptyIcon, "height", "56px");
+  await cekGaya("GS29 K8 empty icon rounded-full", emptyIcon, "borderRadius", "9999px");
+  await cekGaya("GS29 K8 empty icon bg surface-container #e4effd", emptyIcon, "backgroundColor", "rgb(228, 239, 253)");
+  await cekGaya("GS29 K8 empty icon color outline #6e7977", emptyIcon, "color", "rgb(110, 121, 119)");
+
+  // GS29 Empty State - headline-sm "Produk Tidak Ditemukan"
+  const emptyTitle = page.locator("#noProductsFound:has-text('Produk Tidak Ditemukan')").first();
+  await cekCount("GS29 K8 empty title exists", emptyTitle, 1);
+  await cekGaya("GS29 K8 empty title font-size 18px (headline-sm)", emptyTitle, "fontSize", "18px");
+  await cekGaya("GS29 K8 empty title color on-surface #121c26", emptyTitle, "color", "rgb(18, 28, 38)");
+
+  // GS29 Empty State - body-sm saran kata kunci
+  const emptyDesc = page.locator("#noProductsFound:has-text('Coba gunakan kata kunci lain')").first();
+  await cekCount("GS29 K8 empty desc exists", emptyDesc, 1);
+  await cekGaya("GS29 K8 empty desc font-size 13px (body-sm)", emptyDesc, "fontSize", "13px");
+  await cekGaya("GS29 K8 empty desc color on-surface-variant #3e4947", emptyDesc, "color", "rgb(62, 73, 71)");
+
+  // GS29 Empty State - button "Lihat Semua Produk" h-10 px-4 rounded-lg bg-secondary-container text-on-secondary-container
+  const emptyBtn = page.locator("#noProductsFound button:has-text('Lihat Semua Produk')").first();
+  await cekCount("GS29 K8 empty button exists", emptyBtn, 1);
+  await cekGaya("GS29 K8 empty button height 40px (h-10)", emptyBtn, "height", "40px");
+  await cekGaya("GS29 K8 empty button rounded-lg", emptyBtn, "borderRadius", "0.5rem");
+  await cekGaya("GS29 K8 empty button bg secondary-container #bdece2", emptyBtn, "backgroundColor", "rgb(189, 236, 226)");
+  await cekGaya("GS29 K8 empty button color on-secondary-container #416c65", emptyBtn, "color", "rgb(65, 108, 101)");
+
+  // Verify button resets search
+  await emptyBtn.click();
+  await page.waitForTimeout(500);
+  const searchInputVal = await searchInput.inputValue();
+  catat("GS29 K8 empty button resets search", searchInputVal === "", `value='${searchInputVal}'`);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K8 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
