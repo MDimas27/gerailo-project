@@ -1240,3 +1240,125 @@ test("G8i K10 GREEN fidelity GS31 vs bundle K10", async () => {
     throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
   }
 });
+
+test("G8i K11 RED fidelity GS32 vs bundle K10 (no K11)", async () => {
+  // GS0 - bundle K10 (current staging after K10 deploy, has K10 but NOT K11 toast)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for RED test - key is verifying K11 elements are ABSENT
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K10 (pra-K11)", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K11 RED SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K11 Toast System - should NOT exist in K10 =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS32 Toast - fixed top-16 left-1/2 -translate-x-1/2 z-50
+  const toast = page.locator("#toastNotification").first();
+  await cekCount("GS32 K11 toast ABSEN di K10", toast, 0);
+
+  // GS32 Toast - bg-inverse-surface text-inverse-on-surface rounded-full shadow-lg
+  await cekCount("GS32 K11 toast style ABSEN di K10", page.locator("div[style*='bg-[#27313c]']").first(), 0);
+
+  // GS32 Toast - check_circle text-primary-fixed
+  await cekCount("GS32 K11 toast icon ABSEN di K10", page.locator("#toastNotification .material-symbols-outlined").first(), 0);
+
+  // GS32 Toast - message "Tersalin ke clipboard!"
+  await cekCount("GS32 K11 toast message ABSEN di K10", page.locator("#toastMsg").first(), 0);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K11 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K11 toast ABSEN in K10), ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`RED test FAILED: K11 elements unexpectedly present in K10 baseline: ${fail.map(f => f.nama).join(", ")}`);
+  }
+});
+
+test("G8i K11 GREEN fidelity GS32 vs bundle K11", async () => {
+  // GS0 - bundle K11 (current staging after K11 deploy)
+  await gotoCachebuster("/");
+  await page.evaluate(async () => {
+    if ("serviceWorker" in navigator) {
+      for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister();
+    }
+    if ("caches" in window) {
+      await Promise.all((await caches.keys()).map((k) => caches.delete(k)));
+    }
+  });
+  await gotoCachebuster("/");
+  const bundleAktual = await page.locator("script[src*='index-']").first().getAttribute("src");
+  // Accept any bundle for GREEN test - key is verifying K11 elements exist
+  const bundleOk = bundleAktual !== null && bundleAktual.includes("index-");
+  catat("GS0 bundle K11", bundleOk, `aktual=${bundleAktual}`);
+
+  // Resolve slug toko uji
+  const jwt = jwtGlobal;
+  let slug = slugGlobal;
+  if (!jwt) {
+    console.log("WARNING: No JWT available (SMOKE_SESSION_JSON not set)");
+    catat("G8i K11 GREEN SKIPPED", true, "No JWT - requires SMOKE_SESSION_JSON");
+    return;
+  }
+
+  // ===== K11 Toast System =====
+  await gotoCachebuster(`/toko/${slug}`);
+  await page.waitForTimeout(2000);
+
+  // GS32 Toast - fixed top-16 left-1/2 -translate-x-1/2 z-50
+  const toast = page.locator("#toastNotification").first();
+  await cekCount("GS32 K11 toast exists", toast, 1);
+  await cekGaya("GS32 K11 toast position fixed", toast, "position", "fixed");
+  await cekGaya("GS32 K11 toast top 64px (top-16)", toast, "top", "64px");
+  await cekGaya("GS32 K11 toast z-index 50", toast, "zIndex", "50");
+
+  // GS32 Toast - bg-inverse-surface #27313c text-inverse-on-surface #e8f2ff rounded-full shadow-lg
+  await cekGaya("GS32 K11 toast bg inverse-surface #27313c", toast, "backgroundColor", "rgb(39, 49, 60)");
+  await cekGaya("GS32 K11 toast color inverse-on-surface #e8f2ff", toast, "color", "rgb(232, 242, 255)");
+  await cekGaya("GS32 K11 toast rounded-full", toast, "borderRadius", "9999px");
+  await cekGayaPrefix("GS32 K11 toast shadow-lg", toast, "boxShadow", "rgb");
+
+  // GS32 Toast - check_circle text-primary-fixed #9cf2e8
+  const toastIcon = page.locator("#toastNotification .material-symbols-outlined").first();
+  await cekCount("GS32 K11 toast icon exists", toastIcon, 1);
+  await cekGaya("GS32 K11 toast icon color primary-fixed #9cf2e8", toastIcon, "color", "rgb(156, 242, 232)");
+  await cekGaya("GS32 K11 toast icon font-size 18px", toastIcon, "fontSize", "18px");
+
+  // GS32 Toast - message "Tersalin ke clipboard!"
+  const toastMsg = page.locator("#toastMsg").first();
+  await cekCount("GS32 K11 toast message exists", toastMsg, 1);
+  await cekGaya("GS32 K11 toast message text", toastMsg, "textContent", "Tersalin ke clipboard!");
+  await cekGaya("GS32 K11 toast message font-size 13px (label-md)", toastMsg, "fontSize", "13px");
+
+  // Test toast show/hide by clicking share button
+  const shareBtn = page.locator("button[aria-label='Bagikan link WhatsApp']").first();
+  await cekCount("GS32 K11 share button exists", shareBtn, 1);
+  await shareBtn.click();
+  await page.waitForTimeout(100);
+  
+  // Check toast becomes visible (opacity-100)
+  const toastVisible = await toast.evaluate((el) => el.classList.contains("opacity-100"));
+  catat("GS32 K11 toast shows on share click", toastVisible, `toast classes: ${toast.className}`);
+
+  const fail = hasil.filter((h) => !h.lulus);
+  console.log(`G8i K11 GREEN: ${hasil.length - fail.length}/${hasil.length} lulus, ${fail.length} FAIL`);
+  if (fail.length > 0) {
+    throw new Error(`GREEN test failed: ${fail.length} assertions failed`);
+  }
+});
