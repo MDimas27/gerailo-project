@@ -1,0 +1,54 @@
+{
+  "url": "https://gerailo-staging.mdimas-jobs.workers.dev/toko/trendy-shop",
+  "bundle": "/assets/index-BbwIo2A7.js",
+  "total": 9,
+  "lulus": 5,
+  "gagal": 4,
+  "hasil": [
+    {
+      "nama": "galeri tertutup awal",
+      "lulus": true,
+      "detail": "modal=0"
+    },
+    {
+      "nama": "trigger galeri ada",
+      "lulus": false,
+      "detail": "hasil=no-trigger"
+    },
+    {
+      "nama": "galeri terbuka",
+      "lulus": false,
+      "detail": "null"
+    },
+    {
+      "nama": "toast tersembunyi awal",
+      "lulus": false,
+      "detail": "opacity-100=null"
+    },
+    {
+      "nama": "share button diklik",
+      "lulus": true,
+      "detail": "hasil=clicked"
+    },
+    {
+      "nama": "toast tampil setelah share",
+      "lulus": false,
+      "detail": "{\"visible\":false,\"text\":\"Tersalin ke clipboard!\",\"bg\":\"rgb(39, 49, 60)\",\"radius\":\"1.11848e+07px\",\"top\":\"64px\"}"
+    },
+    {
+      "nama": "search input diisi",
+      "lulus": true,
+      "detail": "hasil=filled"
+    },
+    {
+      "nama": "empty state muncul",
+      "lulus": true,
+      "detail": "{\"display\":\"flex\",\"judul\":\"Produk Tidak Ditemukan\",\"adaTombol\":true,\"tombolTeks\":\"Lihat Semua Produk\"}"
+    },
+    {
+      "nama": "tombol Lihat Semua Produk mereset",
+      "lulus": true,
+      "detail": "{\"value\":\"\",\"cards\":1,\"emptyHidden\":true}"
+    }
+  ]
+}

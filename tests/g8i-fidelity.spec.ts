@@ -482,7 +482,7 @@ test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
   await cekGaya("GS20 K3 tab active color on-primary", tabActive, "color", "rgb(255, 255, 255)");
   await cekGaya("GS20 K3 tab active font-weight 500", tabActive, "fontWeight", "500");
   await cekGaya("GS20 K3 tab active height 32px (h-8)", tabActive, "height", "32px");
-  await cekGaya("GS20 K3 tab active rounded-full", tabActive, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS20 K3 tab active rounded-full", tabActive);
   await cekGayaPrefix("GS20 K3 tab active shadow-sm", tabActive, "boxShadow", "rgb");
 
   // GS20 Tab Inactive Style - first kategori tab
@@ -491,7 +491,7 @@ test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
   await cekGaya("GS20 K3 tab inactive bg surface", tabInactive, "backgroundColor", "rgb(255, 255, 255)");
   await cekGaya("GS20 K3 tab inactive color on-surface-variant", tabInactive, "color", "rgb(62, 73, 71)");
   await cekGaya("GS20 K3 tab inactive height 32px (h-8)", tabInactive, "height", "32px");
-  await cekGaya("GS20 K3 tab inactive rounded-full", tabInactive, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS20 K3 tab inactive rounded-full", tabInactive);
 
   // GS21 Count Live "Semua (N)"
   const countSemua = page.locator("text=/Semua \\(\\d+\\)/").first();
@@ -975,7 +975,7 @@ test("G8i K8 GREEN fidelity GS29 vs bundle K8", async () => {
   await cekCount("GS29 K8 empty icon exists", emptyIcon, 1);
   await cekGaya("GS29 K8 empty icon width 56px (w-14)", emptyIcon, "width", "56px");
   await cekGaya("GS29 K8 empty icon height 56px (h-14)", emptyIcon, "height", "56px");
-  await cekGaya("GS29 K8 empty icon rounded-full", emptyIcon, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS29 K8 empty icon rounded-full", emptyIcon);
   await cekGaya("GS29 K8 empty icon bg surface-container #e4effd", emptyIcon, "backgroundColor", "rgb(228, 239, 253)");
   await cekGaya("GS29 K8 empty icon color outline #6e7977", emptyIcon, "color", "rgb(110, 121, 119)");
 
@@ -1331,7 +1331,7 @@ test("G8i K11 GREEN fidelity GS32 vs bundle K11", async () => {
   // GS32 Toast - bg-inverse-surface #27313c text-inverse-on-surface #e8f2ff rounded-full shadow-lg
   await cekGaya("GS32 K11 toast bg inverse-surface #27313c", toast, "backgroundColor", "rgb(39, 49, 60)");
   await cekGaya("GS32 K11 toast color inverse-on-surface #e8f2ff", toast, "color", "rgb(232, 242, 255)");
-  await cekGaya("GS32 K11 toast rounded-full", toast, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS32 K11 toast rounded-full", toast);
   await cekGayaPrefix("GS32 K11 toast shadow-lg", toast, "boxShadow", "rgb");
 
   // GS32 Toast - check_circle text-primary-fixed #9cf2e8
@@ -1449,7 +1449,7 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
   await cekCount("GS33 K12 header share btn exists", headerShareBtn, 1);
   await cekGaya("GS33 K12 header share btn width 40px (w-10)", headerShareBtn, "width", "40px");
   await cekGaya("GS33 K12 header share btn height 40px (h-10)", headerShareBtn, "height", "40px");
-  await cekGaya("GS33 K12 header share btn rounded-full", headerShareBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS33 K12 header share btn rounded-full", headerShareBtn);
   await cekGaya("GS33 K12 header share btn color primary #005c55", headerShareBtn, "color", "rgb(0, 92, 85)");
 
   // GS33 Header share icon - Lucide share
@@ -1461,7 +1461,7 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
   const profilShareBtn = page.locator("button:has-text('Salin Link')").first();
   await cekCount("GS33 K12 profil Salin Link btn exists", profilShareBtn, 1);
   await cekGaya("GS33 K12 profil Salin Link btn height 44px (h-11)", profilShareBtn, "height", "44px");
-  await cekGaya("GS33 K12 profil Salin Link btn rounded-full", profilShareBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS33 K12 profil Salin Link btn rounded-full", profilShareBtn);
   await cekGaya("GS33 K12 profil Salin Link btn bg secondary-container #bdece2", profilShareBtn, "backgroundColor", "rgb(189, 236, 226)");
   await cekGaya("GS33 K12 profil Salin Link btn color on-secondary-container #416c65", profilShareBtn, "color", "rgb(65, 108, 101)");
 
@@ -1685,7 +1685,7 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
   await cekCount("GS34 K14 gallery close btn exists", galleryCloseBtn, 1);
   await cekGaya("GS34 K14 gallery close btn width 36px (h-9)", galleryCloseBtn, "width", "36px");
   await cekGaya("GS34 K14 gallery close btn height 36px (h-9)", galleryCloseBtn, "height", "36px");
-  await cekGaya("GS34 K14 gallery close btn rounded-full", galleryCloseBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS34 K14 gallery close btn rounded-full", galleryCloseBtn);
 
   // GS34 Gallery navigation - ChevronLeft/Right buttons
   const galleryPrevBtn = page.locator("div.fixed.inset-0.z-50 button[aria-label='Foto sebelumnya']").first();
@@ -1694,14 +1694,14 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
   await cekCount("GS34 K14 gallery next btn exists", galleryNextBtn, 1);
   await cekGaya("GS34 K14 gallery nav btn width 36px (h-9)", galleryPrevBtn, "width", "36px");
   await cekGaya("GS34 K14 gallery nav btn height 36px (h-9)", galleryPrevBtn, "height", "36px");
-  await cekGaya("GS34 K14 gallery nav btn rounded-full", galleryPrevBtn, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS34 K14 gallery nav btn rounded-full", galleryPrevBtn);
 
   // GS34 Gallery thumbnails - dots indicator
   const galleryThumbs = page.locator("div.fixed.inset-0.z-50 div.flex.justify-center.gap-1.5 button.h-2.w-2").first();
   await cekCount("GS34 K14 gallery thumbnails exist", galleryThumbs, 1);
   await cekGaya("GS34 K14 gallery thumb width 8px (w-2)", galleryThumbs, "width", "8px");
   await cekGaya("GS34 K14 gallery thumb height 8px (h-2)", galleryThumbs, "height", "8px");
-  await cekGaya("GS34 K14 gallery thumb rounded-full", galleryThumbs, "borderRadius", "9999px");
+  await cekBorderRadiusLarge("GS34 K14 gallery thumb rounded-full", galleryThumbs);
 
   // Test close modal
   await galleryCloseBtn.click();

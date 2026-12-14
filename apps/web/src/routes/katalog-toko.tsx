@@ -341,7 +341,8 @@ export function KatalogTokoPage() {
   const slug = params.slug ?? "";
   const kueri = useKatalog(slug);
   const katalog = kueri.data ?? null;
-  const toastRef = useRef<HTMLDivElement>(null);
+  const toastTimerRef = useRef<number | null>(null);
+  const [toastPesan, setToastPesan] = useState<string | null>(null);
 
   // K3 Search State - hooks must be at top level before early returns
   const [searchQuery, setSearchQuery] = useState("");
@@ -370,16 +371,17 @@ export function KatalogTokoPage() {
     }
   }, [katalog]);
 
+  // K11 Toast — state React (JANGAN manipulasi textContent: akan menghapus ikon
+  // & span #toastMsg). Temuan device test 14 Des 2026.
   const showToast = (message: string) => {
-    if (toastRef.current) {
-      toastRef.current.textContent = message;
-      toastRef.current.classList.remove("opacity-0", "pointer-events-none", "-translate-y-2");
-      toastRef.current.classList.add("opacity-100", "translate-y-0");
-      setTimeout(() => {
-        toastRef.current?.classList.add("opacity-0", "pointer-events-none", "-translate-y-2");
-        toastRef.current?.classList.remove("opacity-100", "translate-y-0");
-      }, 2200);
+    setToastPesan(message);
+    if (toastTimerRef.current !== null) {
+      window.clearTimeout(toastTimerRef.current);
     }
+    toastTimerRef.current = window.setTimeout(() => {
+      setToastPesan(null);
+      toastTimerRef.current = null;
+    }, 2200);
   };
 
   const handleShare = () => {
@@ -658,12 +660,15 @@ export function KatalogTokoPage() {
 
         {/* Toast Notification - K11 */}
         <div
-          ref={toastRef}
-          className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#27313c] text-[#e8f2ff] rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"
+          className={`fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#27313c] text-[#e8f2ff] rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 transition-all duration-300 ${
+            toastPesan !== null
+              ? "opacity-100 translate-y-0"
+              : "opacity-0 pointer-events-none -translate-y-2"
+          }`}
           id="toastNotification"
         >
           <CheckCircle2 className="h-[18px] w-[18px] text-[#9cf2e8]" data-icon="check_circle" aria-hidden />
-          <span id="toastMsg">Tersalin ke clipboard!</span>
+          <span id="toastMsg">{toastPesan ?? "Tersalin ke clipboard!"}</span>
         </div>
       </main>
     </div>
