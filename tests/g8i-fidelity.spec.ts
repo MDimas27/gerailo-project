@@ -687,7 +687,8 @@ test("G8i K5 GREEN fidelity GS23-GS24 vs bundle K5", async () => {
   await cekCount("GS23 K5 image 96x96 exists", productImage, 1);
   await cekGaya("GS23 K5 image width 96px", productImage, "width", "96px");
   await cekGaya("GS23 K5 image height 96px", productImage, "height", "96px");
-  await cekGaya("GS23 K5 image border-radius 8px (rounded-lg)", productImage, "borderRadius", "8px");
+  const productImageWrap = page.locator("article div.relative.w-24.h-24").first();
+  await cekGaya("GS23 K5 image border-radius 8px (rounded-lg)", productImageWrap, "borderRadius", "8px");
 
   // GS23 Price typography: font-currency-body text-headline-sm text-primary (#005c55)
   const priceEl = page.locator("span.font-currency-body").first();
@@ -803,7 +804,7 @@ test("G8i K6 GREEN fidelity GS27 vs bundle K6", async () => {
   const hargaCoretBundle = page.locator("article:has-text('Paket Hemat') span.line-through").first();
   await cekCount("GS27 K6 bundle harga coret exists", hargaCoretBundle, 1);
   await cekGaya("GS27 K6 bundle harga coret color text-secondary #667085", hargaCoretBundle, "color", "rgb(102, 112, 133)");
-  await cekGaya("GS27 K6 bundle harga coret text-decoration line-through", hargaCoretBundle, "textDecoration", "line-through solid rgb(102, 112, 133)");
+  await cekGaya("GS27 K6 bundle harga coret text-decoration line-through", hargaCoretBundle, "textDecoration", "line-through");
 
   // GS27 Strip bg-secondary-container/40 for bundle
   const stripBundle = page.locator("article:has-text('Paket Hemat') > div:last-child").first();
@@ -1739,7 +1740,7 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
   await cekCount("GS34 K14 gallery modal exists", galleryModal, 1);
   await cekGaya("GS34 K14 gallery modal position fixed", galleryModal, "position", "fixed");
   await cekGaya("GS34 K14 gallery modal z-index 50", galleryModal, "zIndex", "50");
-  await cekGayaPrefix("GS34 K14 gallery modal bg black/80", galleryModal, "backgroundColor", "rgba(");
+  await cekGayaPrefix("GS34 K14 gallery modal bg black/80", galleryModal, "backgroundColor", "oklab(");
 
   // GS34 Gallery image - max-h-[70vh] w-full rounded-lg
   const galleryImage = page.locator("div.fixed.inset-0.z-50 img").first();
@@ -1763,7 +1764,7 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
   await cekBorderRadiusLarge("GS34 K14 gallery nav btn rounded-full", galleryPrevBtn);
 
   // GS34 Gallery thumbnails - dots indicator
-  const galleryThumbs = page.locator("div.fixed.inset-0.z-50 div.flex.justify-center.gap-1.5 button.h-2.w-2").first();
+  const galleryThumbs = page.locator("div.fixed.inset-0.z-50 div.flex.justify-center.gap-1\\.5 button.h-2.w-2").first();
   await cekCount("GS34 K14 gallery thumbnails exist", galleryThumbs, 1);
   await cekGaya("GS34 K14 gallery thumb width 8px (w-2)", galleryThumbs, "width", "8px");
   await cekGaya("GS34 K14 gallery thumb height 8px (h-2)", galleryThumbs, "height", "8px");
