@@ -30,6 +30,8 @@ Screenshot pertama (`after/katalog-hp-device.png`) memperlihatkan **ikon Materia
 
 **Bukti visual**: `after/buyer-hp-device-fullpage.png`, `after/buyer-hp-device-token-baru.png`, `after/buyer-hp-device-belum-bayar.png`.
 
+**Ruling founder (15 Des 2026) — OPSI 1: TERIMA N/A, LANJUT TAG.** Alasan: (1) bukan regresi G8i — perilaku `get_public_order` + `jsonb_strip_nulls` + `store_profiles.kontak` = M8 pre-existing (produksi 1 Des); (2) data toko uji memang tanpa kontak; (3) CTA WA sudah ada di Katalog & Seller; (4) perbaikan = cycle DB terpisah (stop condition HARD-RULES §2). Dicatat sebagai temuan + **backlog M8**. Tag `g8i-production-v1` dibuat atas dasar ruling ini.
+
 ## PII
 
 Token pembeli di-mask (`63ca…5219`), telepon pembeli masked; tidak ada nama/alamat/telepon pembeli nyata di evidence.

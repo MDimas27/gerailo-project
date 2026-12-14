@@ -178,7 +178,7 @@ staging, (5) status di file ini diperbarui, (6) LESSONS-LEARNED diperbarui,
 
 ## Status proyek (perbarui tiap sesi)
 
-- **14 Des 2026 — G8i K1–K14 (poles fidelity katalog publik) = SELESAI DI STAGING, REVIEW `FIX` (BELUM MERGE/PRODUKSI).**
+- **15 Des 2026 — G8i K1–K14 (poles fidelity katalog publik) = SELESAI PRODUKSI (tag `g8i-production-v1` → `9ee5851`).**
   K1–K14 terimplementasi; CI **4/4 hijau** run `49197466334` @ `5684151`, bundle staging **`index-DjrtZpCv.js`**, Worker
   `04e60c8c-8fad-4024-9e0f-d633448841a0`; device Android `e8c955c3` (raw CDP 9223) **13/13 CEK katalog PASS**
   (`docs/evidence/g8i/retest-results.json`). Vitest **504** (67 file), pgTAP **29/879** tetap (nol DB), lint/typecheck/
@@ -190,13 +190,17 @@ staging, (5) status di file ini diperbarui, (6) LESSONS-LEARNED diperbarui,
   desain 13px/500). AFTER evidence HP+desktop+device di `docs/evidence/g8i/after/`. **Temuan device penting**: HP
   menyajikan bundle LAMA dari SW/cache (ikon Material + `\u00b7` literal muncul lagi) sampai `Muat ulang`; setelah
   reload via raw CDP (`scripts/device-cdp-reload.mjs`) ikon Lucide & teks benar → device buyer test WAJIB reload dulu.
-  **Tag `g8i-production-v1` masih DIBATALKAN** sampai device buyer `/t/:token` PASS (`e8c955c3` terpasang 14 Des).
   **Device buyer 14 Des = 7/8** (`docs/evidence/g8i/verify-device-buyer.md`): masking `0812-****-0001`, stepper 5 tahap,
-  chip kurir uppercase + resi/lacak, rotasi token lama 404 → baru 200, semua PASS; **CEK-B7 share WA GAGAL** karena
-  `get_public_order` memakai `jsonb_strip_nulls` dan bisnis uji tanpa `store_profiles.kontak` → tombol WA tidak dirender
-  (pre-existing M8; perbaikan = cycle DB terpisah = stop condition). **Tag menunggu ruling founder atas CEK-B7.**
-  Evidence G8h pasca-tag di-commit (`674776f`, 33 file) → tree bersih. LESSONS belum ditambah (menunggu penutupan
-  G8i). Rencana lengkap + Review: `plans/W4-G8I-KATALOG-FIDELITY.md`.
+  chip kurir uppercase + resi/lacak, rotasi token lama 404 → baru 200, semua PASS; **CEK-B7 share WA = N/A**
+  (ruling founder 15 Des Opsi 1: `get_public_order` `jsonb_strip_nulls` + bisnis uji tanpa `store_profiles.kontak` =
+  pre-existing M8, bukan regresi; dicatat temuan + backlog M8). **Produksi 15 Des**: tag `g8i-production-v1` → `9ee5851`
+  (SEBELUM docs #75), production.yml run `49347234255` (quality+deploy success, approval founder), bundle
+  `index-D46-o4_2.js`, Worker **`93e4bac6-2dd6-4a8a-9093-27cbe6f168f4`**, rollback `4b56045f-77b5-4e96-9f3f-d8ccc66f6ac9`
+  (G8h), **nol migrasi** (remote up to date). Review final **MERGE** (`docs/evidence/g8i/review.json`).
+  Evidence G8h pasca-tag di-commit (`674776f`, 33 file). LESSONS belum ditambah (menunggu `/ecc-laporan`).
+  15 Des: `design/stitch/` diperbarui founder (17 code.html + layar baru termasuk **halaman_masuk_login,
+  halaman_daftar_akun_register, verifikasi_kode_otp_email, empty_state_toko_baru**) — BELUM di-commit, menunggu ACC
+  (mengubah SSoT visual + bisa memengaruhi paritas G8i). Rencana lengkap + Review: `plans/W4-G8I-KATALOG-FIDELITY.md`.
 
 - **Cycle G8f-2 Tahap B — Sweep Design System halaman publik+auth+admin SELESAI PRODUKSI 11 Des** (tag `g8f-2-production-v2` → `41f3a54`; CI `48696964019` + approval founder; **TANPA migrasi**; bundle `index-B_9SiOxl.js`, Worker **`d13d009c-1dd5-47bd-95d6-0a8f53eaa15a`**, rollback `39034d25-…` Tahap A): **10 file routes = 0 token lama** (194→0; cek-token terarsip) — **katalog /toko/:slug** (strip `bg-surface-container-low/70` + chip ketersediaan teks `status-*` + dot — palet default red/amber/emerald dibuang; CTA `bg-primary text-on-primary` label-md; **TANPA keranjang/angka stok/Estimasi/rating — guard utuh**), **/t/:token ZONA SENSITIF kelas SAJA** (chip kurir `bg-secondary-container text-on-secondary-container` uppercase desain eksak; stepper `bg-primary-container` + dot `on-primary`; kartu status warning/sekunder; **masking/rotasi/lapor bayar NOL sentuhan — mask `0815-****-9999` terbukti utuh**), auth/OTP (field shadow-sm `focus:bg-surface-bright`), onboarding (token-sweep 3-langkah live — **BUKAN** Onboarding Cepat 30 Detik), mulai (konten tidak diubah — landing v4 pascalaunch), share, admin-billing (**guard admin utuh**), admin-parser, legal (konten tetap). **RED dulu**: 6 FAIL vs pra-sweep `index-C-EDp8jS.js` (GS0b throw) → HIJAU 37+2 data-state staging (`index-D9bh9K52.js`, CI `48693767477`) → **produksi 39 PASS/1 data-state**; **regresi penuh 11 suite hijau keduanya** (katalog 22 CEK + masking m8 + CEK26 + kuitansi); **kanonik tetap pgTAP `29/879` · Vitest `491`**; run produksi pertama dibatalkan lint skrip capture (ref-unused — fix dulu); **review gabungan A+B MERGE** (CEK1–CEK10, 5 temuan non-blokir — `docs/evidence/g8f2/review.json`; utang review Tahap A dilunasi, penegasan arsitek #2); LESSONS **#120**. **G8f-2 utuh = 23 file 0 token (656→18)**. Berikutnya: verify manual founder (V-b) → **checkpoint 19 Des (Track D + putusan desain terselip: Onboarding Cepat/Landing v4/Work Mode/gateway billing)** → **Tahap C** (sisa 18 + hapus 7 token lama + grep 0 + **SSoT changelog v2.7**) pasca-checkpoint. Lihat `plans/W4-G8F2-SWEEP.md`.
 
