@@ -54,7 +54,16 @@ const shot = async (nama) => {
 
 // navigate fresh
 await send("Page.navigate", { url: `${URL_KATALOG}?t=${Date.now()}` });
-await new Promise((r) => setTimeout(r, 6000));
+await new Promise((r) => setTimeout(r, 4000));
+
+// tunggu sampai artikel produk benar-benar ter-render (hindari race loading state)
+let siap = false;
+for (let i = 0; i < 20; i++) {
+  const n = await evaluate(`document.querySelectorAll("article").length`);
+  if (n > 0) { siap = true; break; }
+  await new Promise((r) => setTimeout(r, 1000));
+}
+catat("halaman katalog siap (artikel ter-render)", siap, `artikel=${await evaluate(`document.querySelectorAll("article").length`)}`);
 
 // ---------- 1. Galeri (buka modal foto) ----------
 const galeriBefore = await evaluate(`document.querySelectorAll("div.fixed.inset-0.z-50").length`);
@@ -113,9 +122,15 @@ const shareClick = await evaluate(`(() => {
   return "clicked";
 })()`);
 await new Promise((r) => setTimeout(r, 700));
-const toastAfter = await evaluate(`(() => { const t = document.getElementById('toastNotification'); return t ? { visible: t.className.includes('opacity-100'), text: t.textContent.trim(), bg: getComputedStyle(t).backgroundColor, radius: getComputedStyle(t).borderRadius, top: getComputedStyle(t).top } : null; })()`);
+let toastAfter = null;
+for (let i = 0; i < 10; i++) {
+  toastAfter = await evaluate(`(() => { const t = document.getElementById('toastNotification'); if (!t) return null; return { visible: t.className.includes('opacity-100'), text: t.textContent.trim(), bg: getComputedStyle(t).backgroundColor, radius: getComputedStyle(t).borderRadius, top: getComputedStyle(t).top, ikon: !!t.querySelector("[data-icon='check_circle']") }; })()`);
+  if (toastAfter?.visible) break;
+  await new Promise((r) => setTimeout(r, 300));
+}
 catat("share button diklik", shareClick === "clicked", `hasil=${shareClick}`);
 catat("toast tampil setelah share", !!toastAfter && toastAfter.visible, JSON.stringify(toastAfter));
+catat("ikon toast utuh setelah share", !!toastAfter && toastAfter.ikon, `ikon=${toastAfter?.ikon}`);
 await shot("02-toast-share");
 
 // ---------- 3. Search + empty state ----------

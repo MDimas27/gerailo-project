@@ -1,10 +1,15 @@
 {
   "url": "https://gerailo-staging.mdimas-jobs.workers.dev/toko/trendy-shop",
-  "bundle": "/assets/index-BbwIo2A7.js",
-  "total": 9,
-  "lulus": 5,
-  "gagal": 4,
+  "bundle": "/assets/index-DjrtZpCv.js",
+  "total": 13,
+  "lulus": 13,
+  "gagal": 0,
   "hasil": [
+    {
+      "nama": "halaman katalog siap (artikel ter-render)",
+      "lulus": true,
+      "detail": "artikel=1"
+    },
     {
       "nama": "galeri tertutup awal",
       "lulus": true,
@@ -12,18 +17,28 @@
     },
     {
       "nama": "trigger galeri ada",
-      "lulus": false,
-      "detail": "hasil=no-trigger"
+      "lulus": true,
+      "detail": "hasil=clicked"
     },
     {
       "nama": "galeri terbuka",
-      "lulus": false,
-      "detail": "null"
+      "lulus": true,
+      "detail": "{\"foto\":1,\"prev\":true,\"next\":true,\"close\":true,\"dots\":3}"
+    },
+    {
+      "nama": "galeri navigasi berikutnya",
+      "lulus": true,
+      "detail": "hasil=next-clicked"
+    },
+    {
+      "nama": "galeri tertutup via tombol",
+      "lulus": true,
+      "detail": "modal=0 close=closed"
     },
     {
       "nama": "toast tersembunyi awal",
-      "lulus": false,
-      "detail": "opacity-100=null"
+      "lulus": true,
+      "detail": "opacity-100=false"
     },
     {
       "nama": "share button diklik",
@@ -32,8 +47,13 @@
     },
     {
       "nama": "toast tampil setelah share",
-      "lulus": false,
-      "detail": "{\"visible\":false,\"text\":\"Tersalin ke clipboard!\",\"bg\":\"rgb(39, 49, 60)\",\"radius\":\"1.11848e+07px\",\"top\":\"64px\"}"
+      "lulus": true,
+      "detail": "{\"visible\":true,\"text\":\"Link katalog berhasil disalin!\",\"bg\":\"rgb(39, 49, 60)\",\"radius\":\"1.11848e+07px\",\"top\":\"64px\",\"ikon\":true}"
+    },
+    {
+      "nama": "ikon toast utuh setelah share",
+      "lulus": true,
+      "detail": "ikon=true"
     },
     {
       "nama": "search input diisi",
