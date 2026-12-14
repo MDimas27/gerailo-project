@@ -5,6 +5,7 @@ import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { TEKS_CONSENT, butuhPersetujuan, timestampSekarang } from "@/lib/consent-pdp.js";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
+import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 
 type AuthMode = "login" | "register";
 
@@ -125,6 +126,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
   return (
     <AuthLayout header={<AuthHeader />} footer={<AuthFooter />}>
       <div className="flex flex-col gap-6">
+        <AuthModeTabs mode={mode} />
       <div className="flex flex-col gap-2">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           Gerailo
