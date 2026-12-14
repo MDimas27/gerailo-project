@@ -4,6 +4,7 @@ import { Link, Navigate, useNavigate } from "react-router";
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { TEKS_CONSENT, butuhPersetujuan, timestampSekarang } from "@/lib/consent-pdp.js";
+import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 
 type AuthMode = "login" | "register";
 
@@ -122,7 +123,8 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
   const title = mode === "login" ? "Masuk ke Gerailo" : "Buat akun Gerailo";
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col justify-center gap-6 px-5 py-10">
+    <AuthLayout header={<AuthHeader />} footer={<AuthFooter />}>
+      <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-2">
         <p className="text-sm font-semibold uppercase tracking-wide text-primary">
           Gerailo
@@ -259,6 +261,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
           </>
         )}
       </p>
-    </main>
+      </div>
+    </AuthLayout>
   );
 }
