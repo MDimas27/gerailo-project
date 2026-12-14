@@ -1,0 +1,16 @@
+{
+  "mode": "GREEN-vs-K1",
+  "bundleHarap": "index-DjrtZpCv.js",
+  "hasil": [
+    {
+      "nama": "GS0 bundle K14",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DjrtZpCv.js"
+    },
+    {
+      "nama": "GS34 K14 product with gallery exists",
+      "lulus": false,
+      "detail": "count aktual=0 harap=1"
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{"nama":"GS0 bundle K1","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js harap=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:30:45.287Z"}
+{"nama":"GS0b fixture slug resolved","lulus":true,"detail":"slug=test-ui-mxckjjl0","at":"2026-12-14T07:30:45.722Z"}
+{"nama":"GS15 K1 header position fixed","lulus":true,"detail":"position aktual=fixed harap=fixed","at":"2026-12-14T07:30:48.562Z"}
+{"nama":"GS15 K1 header top 0","lulus":true,"detail":"top aktual=0px harap=0px","at":"2026-12-14T07:30:48.584Z"}
+{"nama":"GS15 K1 header z-index 50","lulus":true,"detail":"zIndex aktual=50 harap=50","at":"2026-12-14T07:30:48.606Z"}
+{"nama":"GS15 K1 header bg surface/90 (oklab)","lulus":true,"detail":"backgroundColor aktual=oklab(0.999994 0.0000455678 0.0000200868 / 0.9) harap-prefix=oklab(","at":"2026-12-14T07:30:48.629Z"}
+{"nama":"GS15 K1 header height 56px (h-14)","lulus":true,"detail":"height aktual=56px harap=56px","at":"2026-12-14T07:30:48.685Z"}
+{"nama":"GS15 K1 header pt-safe","lulus":true,"detail":"paddingTop=0px (env-safe)","at":"2026-12-14T07:30:48.700Z"}
+{"nama":"GS16 K1 back button exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:48.707Z"}
+{"nama":"GS16 K1 back btn width 40px","lulus":true,"detail":"width aktual=40px harap=40px","at":"2026-12-14T07:30:48.733Z"}
+{"nama":"GS16 K1 back btn height 40px","lulus":true,"detail":"height aktual=40px harap=40px","at":"2026-12-14T07:30:48.764Z"}
+{"nama":"GS16 K1 back btn border-radius large (rounded-full)","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:30:48.786Z"}
+{"nama":"GS16 K1 back btn color on-surface #121c26","lulus":true,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)","at":"2026-12-14T07:30:48.811Z"}
+{"nama":"GS16 K1 back btn hover bg surface-container","lulus":true,"detail":"backgroundColor aktual=rgb(228, 239, 253) harap rgb=228,239,253","at":"2026-12-14T07:30:49.110Z"}
+{"nama":"GS17 K1 title exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:49.116Z"}
+{"nama":"GS17 K1 title font-size 18px","lulus":true,"detail":"fontSize aktual=18px harap=18px","at":"2026-12-14T07:30:49.139Z"}
+{"nama":"GS17 K1 title font-weight 600","lulus":true,"detail":"fontWeight aktual=600 harap=600","at":"2026-12-14T07:30:49.167Z"}
+{"nama":"GS17 K1 title color on-surface #121c26","lulus":true,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)","at":"2026-12-14T07:30:49.189Z"}
+{"nama":"GS17 K1 slug exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:49.196Z"}
+{"nama":"GS17 K1 slug font-size 11px","lulus":true,"detail":"fontSize aktual=11px harap=11px","at":"2026-12-14T07:30:49.219Z"}
+{"nama":"GS17 K1 slug color primary #005c55","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:30:49.246Z"}
+{"nama":"GS18 K1 share button exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:49.252Z"}
+{"nama":"GS18 K1 share btn width 40px","lulus":true,"detail":"width aktual=40px harap=40px","at":"2026-12-14T07:30:49.275Z"}
+{"nama":"GS18 K1 share btn height 40px","lulus":true,"detail":"height aktual=40px harap=40px","at":"2026-12-14T07:30:49.296Z"}
+{"nama":"GS18 K1 share btn border-radius large (rounded-full)","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:30:49.320Z"}
+{"nama":"GS18 K1 share btn color primary #005c55","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:30:49.342Z"}
+{"nama":"GS18 K1 share btn hover bg secondary-container/50","lulus":true,"detail":"backgroundColor aktual=oklab(0.907431 -0.0502413 -0.00061667 / 0.5) harap oklab(L=0.907, a=-0.05, b=-0.0006, alpha=0.5)","at":"2026-12-14T07:30:49.626Z"}
+{"nama":"GS0 bundle K2","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js harap=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:30:50.100Z"}
+{"nama":"GS0b fixture slug resolved & data setup (from beforeAll)","lulus":true,"detail":"slug=test-ui-mxckjjl0","at":"2026-12-14T07:30:50.101Z"}
+{"nama":"GS19 K2 verified badge","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.592Z"}
+{"nama":"GS19 K2 logo image","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:30:52.599Z"}
+{"nama":"GS19 K2 status chip text","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.607Z"}
+{"nama":"GS19 K2 bio line-clamp-2","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.614Z"}
+{"nama":"GS19 K2 ekspedisi SiCepat","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.622Z"}
+{"nama":"GS19 K2 CTA Chat Toko","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.628Z"}
+{"nama":"GS19 K2 CTA Salin Link","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:30:52.635Z"}
+{"nama":"GS19 K2 profil section bg surface","lulus":true,"detail":"backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:30:52.683Z"}
+{"nama":"GS19 K2 logo width 64px","lulus":false,"detail":"MISSING selector; harap width=64px","at":"2026-12-14T07:30:52.689Z"}
+{"nama":"GS19 K2 logo height 64px","lulus":false,"detail":"MISSING selector; harap height=64px","at":"2026-12-14T07:30:52.694Z"}
+{"nama":"GS19 K2 logo rounded-xl","lulus":false,"detail":"MISSING selector; harap borderRadius=0.75rem","at":"2026-12-14T07:30:52.703Z"}
+{"nama":"GS19 K2 status chip bg secondary-container/60 (oklab)","lulus":false,"detail":"backgroundColor aktual=rgba(0, 0, 0, 0) harap-prefix=oklab(","at":"2026-12-14T07:30:52.726Z"}
+{"nama":"GS19 K2 CTA Chat Toko height 44px (h-11)","lulus":true,"detail":"height aktual=44px harap=44px","at":"2026-12-14T07:30:52.748Z"}
+{"nama":"GS19 K2 CTA Chat Toko bg primary","lulus":true,"detail":"backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:30:52.769Z"}
+{"nama":"GS19 K2 CTA Chat Toko color on-primary","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:30:52.791Z"}
+{"nama":"GS19 K2 CTA Salin Link height 44px (h-11)","lulus":true,"detail":"height aktual=44px harap=44px","at":"2026-12-14T07:30:52.813Z"}
+{"nama":"GS19 K2 CTA Salin Link bg secondary-container (oklab)","lulus":false,"detail":"backgroundColor aktual=rgb(189, 236, 226) harap-prefix=oklab(","at":"2026-12-14T07:30:52.834Z"}
+{"nama":"GS19 K2 CTA Salin Link color on-secondary-container","lulus":true,"detail":"color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)","at":"2026-12-14T07:30:52.855Z"}
+{"nama":"GS0 bundle K3","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:30:59.925Z"}
+{"nama":"GS20 K3 tab 'Semua' exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:02.636Z"}
+{"nama":"GS20 K3 tab active bg primary","lulus":true,"detail":"backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:31:02.695Z"}
+{"nama":"GS20 K3 tab active color on-primary","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:31:02.739Z"}
+{"nama":"GS20 K3 tab active font-weight 500","lulus":true,"detail":"fontWeight aktual=500 harap=500","at":"2026-12-14T07:31:02.762Z"}
+{"nama":"GS20 K3 tab active height 32px (h-8)","lulus":true,"detail":"height aktual=32px harap=32px","at":"2026-12-14T07:31:02.783Z"}
+{"nama":"GS20 K3 tab active rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:31:02.804Z"}
+{"nama":"GS20 K3 tab active shadow-sm","lulus":true,"detail":"boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px harap-prefix=rgb","at":"2026-12-14T07:31:02.825Z"}
+{"nama":"GS20 K3 tab kategori exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:02.833Z"}
+{"nama":"GS20 K3 tab inactive bg surface","lulus":true,"detail":"backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:31:02.854Z"}
+{"nama":"GS20 K3 tab inactive color on-surface-variant","lulus":true,"detail":"color aktual=rgb(62, 73, 71) harap=rgb(62, 73, 71)","at":"2026-12-14T07:31:02.882Z"}
+{"nama":"GS20 K3 tab inactive height 32px (h-8)","lulus":true,"detail":"height aktual=32px harap=32px","at":"2026-12-14T07:31:02.905Z"}
+{"nama":"GS20 K3 tab inactive rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:31:02.927Z"}
+{"nama":"GS21 K3 count 'Semua (N)' exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:02.934Z"}
+{"nama":"GS21 K3 count Semua format","lulus":true,"detail":"text=Semua (2)","at":"2026-12-14T07:31:02.942Z"}
+{"nama":"GS21 K3 count per kategori exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:02.948Z"}
+{"nama":"GS21 K3 count kategori format","lulus":true,"detail":"text=Semua (2)","at":"2026-12-14T07:31:02.955Z"}
+{"nama":"GS21 K3 search input exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:02.961Z"}
+{"nama":"GS21 K3 search input h-11","lulus":true,"detail":"height aktual=44px harap=44px","at":"2026-12-14T07:31:02.982Z"}
+{"nama":"GS21 K3 search input rounded-xl","lulus":false,"detail":"borderRadius aktual=12px harap=0.75rem","at":"2026-12-14T07:31:03.002Z"}
+{"nama":"GS21 K3 clear button visible when input has text","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:03.148Z"}
+{"nama":"GS21 K3 clear button clears input","lulus":true,"detail":"value=''","at":"2026-12-14T07:31:03.320Z"}
+{"nama":"GS0 bundle K5","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:31:10.087Z"}
+{"nama":"GS23 K5 product card exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:12.862Z"}
+{"nama":"GS23 K5 card display flex","lulus":true,"detail":"display aktual=flex harap=flex","at":"2026-12-14T07:31:12.924Z"}
+{"nama":"GS23 K5 image 96x96 exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:12.930Z"}
+{"nama":"GS23 K5 image width 96px","lulus":false,"detail":"MISSING selector; harap width=96px","at":"2026-12-14T07:31:12.936Z"}
+{"nama":"GS23 K5 image height 96px","lulus":false,"detail":"MISSING selector; harap height=96px","at":"2026-12-14T07:31:12.942Z"}
+{"nama":"GS23 K5 image border-radius 0.5rem (rounded-lg)","lulus":false,"detail":"MISSING selector; harap borderRadius=0.5rem","at":"2026-12-14T07:31:12.948Z"}
+{"nama":"GS23 K5 price currency-body exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:12.955Z"}
+{"nama":"GS23 K5 price font-family currency (tabular-nums)","lulus":false,"detail":"fontFamily aktual=Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif harap=ui-monospace, SFMono-Regular, Menlo, Consolas","at":"2026-12-14T07:31:12.979Z"}
+{"nama":"GS23 K5 price font-size 14px (headline-sm)","lulus":false,"detail":"fontSize aktual=18px harap=14px","at":"2026-12-14T07:31:13.003Z"}
+{"nama":"GS23 K5 price color primary #005c55","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:31:13.026Z"}
+{"nama":"GS24 K5 strip bawah exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:13.034Z"}
+{"nama":"GS24 K5 strip bg surface-container-low/70 (oklab)","lulus":true,"detail":"backgroundColor aktual=oklab(0.965079 -0.0030385 -0.0162634 / 0.7) harap-prefix=oklab(","at":"2026-12-14T07:31:13.054Z"}
+{"nama":"GS0 bundle K6","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:31:19.911Z"}
+{"nama":"GS27 K6 bundle card exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:22.652Z"}
+{"nama":"GS27 K6 bundle ring-primary/20","lulus":false,"detail":"MISSING selector; harap borderColor=rgb(0, 92, 85)","at":"2026-12-14T07:31:22.659Z"}
+{"nama":"GS27 K6 badge Paket Hemat exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:22.667Z"}
+{"nama":"GS27 K6 badge color primary","lulus":false,"detail":"MISSING selector; harap color=rgb(0, 92, 85)","at":"2026-12-14T07:31:22.673Z"}
+{"nama":"GS27 K6 badge font-weight 600","lulus":false,"detail":"MISSING selector; harap fontWeight=600","at":"2026-12-14T07:31:22.684Z"}
+{"nama":"GS27 K6 bundle harga coret exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:22.691Z"}
+{"nama":"GS27 K6 bundle harga coret color text-secondary #667085","lulus":false,"detail":"MISSING selector; harap color=rgb(102, 112, 133)","at":"2026-12-14T07:31:22.697Z"}
+{"nama":"GS27 K6 bundle harga coret text-decoration line-through","lulus":false,"detail":"MISSING selector; harap textDecoration=line-through solid rgb(102, 112, 133)","at":"2026-12-14T07:31:22.704Z"}
+{"nama":"GS27 K6 strip bundle exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:22.712Z"}
+{"nama":"GS27 K6 strip bg secondary-container/40 (oklab)","lulus":false,"detail":"MISSING selector; harap prefix oklab(","at":"2026-12-14T07:31:22.719Z"}
+{"nama":"GS0 bundle K7","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:31:30.066Z"}
+{"nama":"GS25 K7 chip Tersedia exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:32.619Z"}
+{"nama":"GS25 K7 chip Tersedia color status-success #15803D","lulus":false,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(21, 128, 61)","at":"2026-12-14T07:31:32.679Z"}
+{"nama":"GS25 K7 dot Tersedia exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:32.695Z"}
+{"nama":"GS25 K7 chip Menipis exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:32.703Z"}
+{"nama":"GS25 K7 chip Menipis color status-warning #D97706","lulus":false,"detail":"MISSING selector; harap color=rgb(217, 119, 6)","at":"2026-12-14T07:31:32.710Z"}
+{"nama":"GS25 K7 chip Habis exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:32.717Z"}
+{"nama":"GS25 K7 chip Habis color status-danger #DC2626","lulus":false,"detail":"MISSING selector; harap color=rgb(220, 38, 38)","at":"2026-12-14T07:31:32.723Z"}
+{"nama":"GS26 K7 CTA Pesan via WA exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:32.729Z"}
+{"nama":"GS26 K7 CTA height 36px (h-9)","lulus":true,"detail":"height aktual=36px harap=36px","at":"2026-12-14T07:31:32.751Z"}
+{"nama":"GS26 K7 CTA bg primary #005c55","lulus":true,"detail":"backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:31:32.775Z"}
+{"nama":"GS26 K7 CTA color on-primary white","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:31:32.799Z"}
+{"nama":"GS26 K7 CTA font-size 13px (label-md)","lulus":false,"detail":"fontSize aktual=14px harap=13px","at":"2026-12-14T07:31:32.819Z"}
+{"nama":"GS26 K7 CTA font-weight 500","lulus":false,"detail":"fontWeight aktual=400 harap=500","at":"2026-12-14T07:31:32.840Z"}
+{"nama":"GS26 K7 CTA shadow-sm","lulus":true,"detail":"boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px harap-prefix=rgb","at":"2026-12-14T07:31:32.872Z"}
+{"nama":"GS28 K7 CTA disabled Habis exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:32.880Z"}
+{"nama":"GS28 K7 CTA Habis bg surface-container #e4effd","lulus":false,"detail":"MISSING selector; harap backgroundColor=rgb(228, 239, 253)","at":"2026-12-14T07:31:32.886Z"}
+{"nama":"GS28 K7 CTA Habis color text-secondary #3e4947","lulus":false,"detail":"MISSING selector; harap color=rgb(62, 73, 71)","at":"2026-12-14T07:31:32.892Z"}
+{"nama":"GS28 K7 CTA Habis text Hubungi toko","lulus":false,"detail":"MISSING selector; harap textContent=Hubungi toko","at":"2026-12-14T07:31:32.899Z"}
+{"nama":"GS0 bundle K8","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:31:39.814Z"}
+{"nama":"GS29 K8 empty icon exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:43.186Z"}
+{"nama":"GS29 K8 empty icon width 56px (w-14)","lulus":true,"detail":"width aktual=56px harap=56px","at":"2026-12-14T07:31:43.244Z"}
+{"nama":"GS29 K8 empty icon height 56px (h-14)","lulus":true,"detail":"height aktual=56px harap=56px","at":"2026-12-14T07:31:43.272Z"}
+{"nama":"GS29 K8 empty icon rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:31:43.300Z"}
+{"nama":"GS29 K8 empty icon bg surface-container #e4effd","lulus":true,"detail":"backgroundColor aktual=rgb(228, 239, 253) harap=rgb(228, 239, 253)","at":"2026-12-14T07:31:43.327Z"}
+{"nama":"GS29 K8 empty icon color outline #6e7977","lulus":true,"detail":"color aktual=rgb(110, 121, 119) harap=rgb(110, 121, 119)","at":"2026-12-14T07:31:43.350Z"}
+{"nama":"GS29 K8 empty title exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:43.359Z"}
+{"nama":"GS29 K8 empty title font-size 18px (headline-sm)","lulus":false,"detail":"fontSize aktual=14px harap=18px","at":"2026-12-14T07:31:43.384Z"}
+{"nama":"GS29 K8 empty title color on-surface #121c26","lulus":true,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)","at":"2026-12-14T07:31:43.421Z"}
+{"nama":"GS29 K8 empty desc exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:43.428Z"}
+{"nama":"GS29 K8 empty desc font-size 13px (body-sm)","lulus":false,"detail":"fontSize aktual=14px harap=13px","at":"2026-12-14T07:31:43.451Z"}
+{"nama":"GS29 K8 empty desc color on-surface-variant #3e4947","lulus":false,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(62, 73, 71)","at":"2026-12-14T07:31:43.479Z"}
+{"nama":"GS29 K8 empty button exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:43.486Z"}
+{"nama":"GS29 K8 empty button height 40px (h-10)","lulus":true,"detail":"height aktual=40px harap=40px","at":"2026-12-14T07:31:43.515Z"}
+{"nama":"GS29 K8 empty button rounded-lg","lulus":false,"detail":"borderRadius aktual=8px harap=0.5rem","at":"2026-12-14T07:31:43.541Z"}
+{"nama":"GS29 K8 empty button bg secondary-container #bdece2","lulus":true,"detail":"backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)","at":"2026-12-14T07:31:43.570Z"}
+{"nama":"GS29 K8 empty button color on-secondary-container #416c65","lulus":true,"detail":"color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)","at":"2026-12-14T07:31:43.606Z"}
+{"nama":"GS29 K8 empty button resets search","lulus":true,"detail":"value=''","at":"2026-12-14T07:31:44.195Z"}
+{"nama":"GS0 bundle K9","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:31:50.952Z"}
+{"nama":"GS30 K9 trust icon exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:53.403Z"}
+{"nama":"GS30 K9 trust icon color primary #005c55","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:31:53.463Z"}
+{"nama":"GS30 K9 trust icon font-size 20px","lulus":false,"detail":"fontSize aktual=15px harap=20px","at":"2026-12-14T07:31:53.495Z"}
+{"nama":"GS30 K9 trust title exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:53.502Z"}
+{"nama":"GS30 K9 trust title font-size 15px (label-lg)","lulus":false,"detail":"fontSize aktual=14px harap=15px","at":"2026-12-14T07:31:53.526Z"}
+{"nama":"GS30 K9 trust title color on-surface #121c26","lulus":true,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)","at":"2026-12-14T07:31:53.548Z"}
+{"nama":"GS30 K9 trust check_circle exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:31:53.555Z"}
+{"nama":"GS30 K9 trust check_circle color status-success #15803D","lulus":false,"detail":"MISSING selector; harap color=rgb(21, 128, 61)","at":"2026-12-14T07:31:53.560Z"}
+{"nama":"GS30 K9 trust check_circle font-size 18px","lulus":false,"detail":"MISSING selector; harap fontSize=18px","at":"2026-12-14T07:31:53.568Z"}
+{"nama":"GS30 K9 trust item bg exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:31:53.575Z"}
+{"nama":"GS30 K9 trust item bg surface-container-low/60 (oklab)","lulus":true,"detail":"backgroundColor aktual=oklab(0.965079 -0.0030385 -0.0162634 / 0.6) harap-prefix=oklab(","at":"2026-12-14T07:31:53.598Z"}
+{"nama":"GS0 bundle K10","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:32:00.663Z"}
+{"nama":"GS31 K10 bottom bar exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:03.109Z"}
+{"nama":"GS31 K10 bottom bar position fixed","lulus":true,"detail":"position aktual=fixed harap=fixed","at":"2026-12-14T07:32:03.168Z"}
+{"nama":"GS31 K10 bottom bar bottom 0","lulus":true,"detail":"bottom aktual=0px harap=0px","at":"2026-12-14T07:32:03.196Z"}
+{"nama":"GS31 K10 bottom bar z-index 40","lulus":true,"detail":"zIndex aktual=40 harap=40","at":"2026-12-14T07:32:03.218Z"}
+{"nama":"GS31 K10 bottom bar bg surface/95 (oklab)","lulus":true,"detail":"backgroundColor aktual=oklab(1 0 5.96046e-8 / 0.95) harap-prefix=oklab(","at":"2026-12-14T07:32:03.240Z"}
+{"nama":"GS31 K10 CTA Chat Toko via WA exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:03.249Z"}
+{"nama":"GS31 K10 CTA height 44px (h-11)","lulus":true,"detail":"height aktual=44px harap=44px","at":"2026-12-14T07:32:03.272Z"}
+{"nama":"GS31 K10 CTA border-radius 0.75rem (rounded-xl)","lulus":false,"detail":"borderRadius aktual=12px harap=0.75rem","at":"2026-12-14T07:32:03.356Z"}
+{"nama":"GS31 K10 CTA bg primary #005c55","lulus":true,"detail":"backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:32:03.377Z"}
+{"nama":"GS31 K10 CTA color on-primary white","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)","at":"2026-12-14T07:32:03.406Z"}
+{"nama":"GS31 K10 CTA font-size 15px (label-lg)","lulus":true,"detail":"fontSize aktual=15px harap=15px","at":"2026-12-14T07:32:03.428Z"}
+{"nama":"GS31 K10 CTA font-weight 600","lulus":true,"detail":"fontWeight aktual=600 harap=600","at":"2026-12-14T07:32:03.449Z"}
+{"nama":"GS31 K10 CTA shadow-md","lulus":true,"detail":"boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px harap-prefix=rgb","at":"2026-12-14T07:32:03.472Z"}
+{"nama":"GS31 K10 left text 'Pesan langsung tanpa daftar' exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:03.478Z"}
+{"nama":"GS31 K10 left text color text-secondary #667085","lulus":true,"detail":"color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)","at":"2026-12-14T07:32:03.499Z"}
+{"nama":"GS31 K10 left text font-size 11px","lulus":true,"detail":"fontSize aktual=11px harap=11px","at":"2026-12-14T07:32:03.518Z"}
+{"nama":"GS31 K10 left text nama toko exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:03.526Z"}
+{"nama":"GS31 K10 left text nama toko color on-surface #121c26","lulus":true,"detail":"color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)","at":"2026-12-14T07:32:03.550Z"}
+{"nama":"GS31 K10 left text nama toko font-weight 600","lulus":true,"detail":"fontWeight aktual=600 harap=600","at":"2026-12-14T07:32:03.579Z"}
+{"nama":"GS0 bundle K11","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:32:10.645Z"}
+{"nama":"GS32 K11 toast exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:13.398Z"}
+{"nama":"GS32 K11 toast position fixed","lulus":true,"detail":"position aktual=fixed harap=fixed","at":"2026-12-14T07:32:13.454Z"}
+{"nama":"GS32 K11 toast top 64px (top-16)","lulus":true,"detail":"top aktual=64px harap=64px","at":"2026-12-14T07:32:13.485Z"}
+{"nama":"GS32 K11 toast z-index 50","lulus":true,"detail":"zIndex aktual=50 harap=50","at":"2026-12-14T07:32:13.505Z"}
+{"nama":"GS32 K11 toast bg inverse-surface #27313c","lulus":true,"detail":"backgroundColor aktual=rgb(39, 49, 60) harap=rgb(39, 49, 60)","at":"2026-12-14T07:32:13.527Z"}
+{"nama":"GS32 K11 toast color inverse-on-surface #e8f2ff","lulus":true,"detail":"color aktual=rgb(232, 242, 255) harap=rgb(232, 242, 255)","at":"2026-12-14T07:32:13.549Z"}
+{"nama":"GS32 K11 toast rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:32:13.571Z"}
+{"nama":"GS32 K11 toast shadow-lg","lulus":true,"detail":"boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px harap-prefix=rgb","at":"2026-12-14T07:32:13.593Z"}
+{"nama":"GS32 K11 toast icon exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:13.600Z"}
+{"nama":"GS32 K11 toast icon color primary-fixed #9cf2e8","lulus":true,"detail":"color aktual=rgb(156, 242, 232) harap=rgb(156, 242, 232)","at":"2026-12-14T07:32:13.630Z"}
+{"nama":"GS32 K11 toast icon font-size 18px","lulus":false,"detail":"fontSize aktual=13px harap=18px","at":"2026-12-14T07:32:13.652Z"}
+{"nama":"GS32 K11 toast message exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:13.658Z"}
+{"nama":"GS32 K11 toast message text","lulus":false,"detail":"textContent aktual=(kosong) harap=Tersalin ke clipboard!","at":"2026-12-14T07:32:13.708Z"}
+{"nama":"GS32 K11 toast message font-size 13px (label-md)","lulus":true,"detail":"fontSize aktual=13px harap=13px","at":"2026-12-14T07:32:13.729Z"}
+{"nama":"GS32 K11 share button exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:13.735Z"}
+{"nama":"GS32 K11 toast shows on share click","lulus":true,"detail":"toast classes: undefined","at":"2026-12-14T07:32:13.905Z"}
+{"nama":"GS0 bundle K12","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:32:20.783Z"}
+{"nama":"GS33 K12 header share btn exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:23.545Z"}
+{"nama":"GS33 K12 header share btn width 40px (w-10)","lulus":true,"detail":"width aktual=40px harap=40px","at":"2026-12-14T07:32:23.604Z"}
+{"nama":"GS33 K12 header share btn height 40px (h-10)","lulus":true,"detail":"height aktual=40px harap=40px","at":"2026-12-14T07:32:23.630Z"}
+{"nama":"GS33 K12 header share btn rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:32:23.653Z"}
+{"nama":"GS33 K12 header share btn color primary #005c55","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)","at":"2026-12-14T07:32:23.676Z"}
+{"nama":"GS33 K12 header share icon exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:23.683Z"}
+{"nama":"GS33 K12 header share icon width 22px","lulus":true,"detail":"width aktual=22px harap=22px","at":"2026-12-14T07:32:23.703Z"}
+{"nama":"GS33 K12 profil Salin Link btn exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:23.711Z"}
+{"nama":"GS33 K12 profil Salin Link btn height 44px (h-11)","lulus":true,"detail":"height aktual=44px harap=44px","at":"2026-12-14T07:32:23.734Z"}
+{"nama":"GS33 K12 profil Salin Link btn rounded-full","lulus":true,"detail":"borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)","at":"2026-12-14T07:32:23.756Z"}
+{"nama":"GS33 K12 profil Salin Link btn bg secondary-container #bdece2","lulus":true,"detail":"backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)","at":"2026-12-14T07:32:23.785Z"}
+{"nama":"GS33 K12 profil Salin Link btn color on-secondary-container #416c65","lulus":true,"detail":"color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)","at":"2026-12-14T07:32:23.807Z"}
+{"nama":"GS33 K12 profil link icon exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:23.813Z"}
+{"nama":"GS33 K12 profil link icon width 20px","lulus":true,"detail":"width aktual=20px harap=20px","at":"2026-12-14T07:32:23.836Z"}
+{"nama":"GS33 K12 share click triggers toast","lulus":true,"detail":"toast classes: undefined","at":"2026-12-14T07:32:24.011Z"}
+{"nama":"GS0 bundle K13","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:32:24.412Z"}
+{"nama":"GS34 K13 Pesan via WA link exists","lulus":true,"detail":"count aktual=1 harap=1","at":"2026-12-14T07:32:26.758Z"}
+{"nama":"GS34 K13 WA link href exists","lulus":true,"detail":"href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0","at":"2026-12-14T07:32:26.766Z"}
+{"nama":"GS34 K13 WA link contains encoded text","lulus":false,"detail":"href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0","at":"2026-12-14T07:32:26.767Z"}
+{"nama":"GS34 K13 WA link contains produk","lulus":true,"detail":"href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0","at":"2026-12-14T07:32:26.768Z"}
+{"nama":"GS34 K13 WA link contains sumber","lulus":true,"detail":"href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0","at":"2026-12-14T07:32:26.769Z"}
+{"nama":"GS34 K13 WA link target blank","lulus":false,"detail":"target aktual=(kosong) harap=_blank","at":"2026-12-14T07:32:26.818Z"}
+{"nama":"GS34 K13 WA link rel noreferrer","lulus":false,"detail":"rel aktual=(kosong) harap=noreferrer","at":"2026-12-14T07:32:26.853Z"}
+{"nama":"GS0 bundle K14","lulus":true,"detail":"aktual=/assets/index-DjrtZpCv.js","at":"2026-12-14T07:32:33.602Z"}
+{"nama":"GS34 K14 product with gallery exists","lulus":false,"detail":"count aktual=0 harap=1","at":"2026-12-14T07:32:36.490Z"}

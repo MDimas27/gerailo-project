@@ -172,3 +172,22 @@
 **GATE PLAN: MENUNGGU ACC**  
 
 > Plan ini komprehensif, trace-to-blueprint v2.6 + Stitch project `9722280792257201400`, RED-first GS15–GS34 dengan fixture dari `code.html` + `design-tokens.json`, lane suci serial, evidence kanonik, stop condition jelas. Jika founder meminta perubahan, perbarui plan dulu, minta ACC ulang.
+
+---
+
+## Review — 14 Des 2026 (verdict: FIX)
+
+**Prasyarat diperiksa ulang**: CI hijau 4/4 di HEAD `5684151` (run `49197466334`), bundle staging `index-DjrtZpCv.js`, Worker `04e60c8c-8fad-4024-9e0f-d633448841a0`; pgTAP `Files=29, Tests=879`, Vitest `504` (dibaca dari log CI).
+
+**Temuan blokir**:
+1. **T15 (GS15–GS34) belum pernah HIJAU vs bundle final.** Dijalankan 14 Des dengan sesi staging (`SMOKE_SESSION_JSON`, bisnis uji order=235): **2/13 PASS** (K1, K12), 11 FAIL. Rincian + klasifikasi di `docs/evidence/g8i/review.json` blok `t15`.
+2. Mayoritas kegagalan = **spek T15 ditulis pra-final**: harapan ikon font Material (bertentangan ruling Lucide #122), border-radius dibandingkan string `0.75rem/0.5rem` (computed = px), `target`/`rel` diukur via `getComputedStyle` (atribut, bukan CSS), locator mengukur container (`article`, `#noProductsFound`, `#toastNotification`).
+3. Sebagian = **data-state**: bisnis uji tanpa `logo_path`, produk tanpa `foto_paths`, hanya satu status stok, tanpa paket bundle.
+4. **RED evidence lemah**: `red-run/hasil-red.json` hanya GS0 bundle mismatch; dua bug device (#122/#123) lolos dari computed-style.
+5. **Device buyer `/t/:token` belum diuji** — `adb devices` kosong; tidak ada bukti G8i untuk masking/stepper/rotasi.
+
+**Diperbaiki sesi ini**: bug harness T15 — `rest(path, "PATCH", body)` salah signature + GET produk tanpa JWT (`dfd3ed5`). Tanpa perbaikan ini T15 tidak bisa berjalan sama sekali.
+
+**Verdict: FIX.** Tag `g8i-production-v1` **DIBATALKAN** sampai T15 HIJAU (spek diperbaiki + fixture disiapkan) dan device buyer PASS. Perbaikan spek wajib diverifikasi ke `design/stitch/katalog_produk_publik/code.html` + `design-tokens.json`, bukan sekadar dibuat lulus.
+
+**Temuan non-blokir**: penomoran LESSONS melompat (#120 → #122) sementara plan ini merujuk `#121` yang tidak ada; commit M11/M12 sempat memakai Material Symbols/textContent lalu diperbaiki; guard `katalog-icons.test.ts` masih 1 file (utang untuk M1 K8).
