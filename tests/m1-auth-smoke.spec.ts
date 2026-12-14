@@ -35,11 +35,6 @@ async function cekGaya(nama: string, sel: Locator, prop: string, harap: string) 
   const nilai = await gaya(sel.first(), prop);
   catat(nama, nilai === harap, `${prop} aktual=${nilai || "(kosong)"} harap=${harap}`);
 }
-async function cekGayaPrefix(nama: string, sel: Locator, prop: string, prefix: string) {
-  if ((await sel.count()) === 0) return catat(nama, false, `MISSING selector; harap prefix ${prefix}`);
-  const nilai = await gaya(sel.first(), prop);
-  catat(nama, nilai.startsWith(prefix), `${prop} aktual=${nilai || "(kosong)"} harap-prefix=${prefix}`);
-}
 async function cekTeks(nama: string, sel: Locator, pola: RegExp | string) {
   if ((await sel.count()) === 0) return catat(nama, false, `MISSING selector; harap teks ${pola}`);
   const teks = ((await sel.first().textContent()) ?? "").trim();
