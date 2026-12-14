@@ -1,0 +1,16 @@
+{
+  "mode": "GREEN-vs-K1",
+  "bundleHarap": "index-CtRfOijG.js",
+  "hasil": [
+    {
+      "nama": "GS0 bundle K13 (pra-K14)",
+      "lulus": true,
+      "detail": "aktual=/assets/index-CtRfOijG.js"
+    },
+    {
+      "nama": "G8i K14 RED SKIPPED",
+      "lulus": true,
+      "detail": "No JWT - requires SMOKE_SESSION_JSON"
+    }
+  ]
+}

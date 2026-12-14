@@ -1,0 +1,40 @@
+{
+  "stamp": "14DEC0834",
+  "shotDir": "docs/evidence/g8i/device-diagnosis/interaksi",
+  "device": "e8c955c3 (23122PCD1G, Android 10, Chrome 158)",
+  "cdp": "http://127.0.0.1:9223 (raw CDP; Playwright connectOverCDP hang — LESSONS #61)",
+  "bundle": "index-DjrtZpCv.js",
+  "ciRun": "49192625057",
+  "ciRunCommit": "1659e3e",
+  "ciJobs": "quality=success, db-tests=success, db-migrate-staging=success, deploy-staging=success (4/4)",
+  "url": "https://gerailo-staging.mdimas-jobs.workers.dev/toko/trendy-shop",
+  "scope": "G8i K1-K14 katalog publik /toko/:slug — device test pasca-fix ikon (bukan review penuh)",
+  "results": [
+    { "nama": "CEK-G8i-01 ikon ter-render", "lulus": true, "detail": "materialSymbolsLeft=0, data-icon(Lucide)=14 (sebelum fix: 18 teks ikon)" },
+    { "nama": "CEK-G8i-02 overflow horizontal", "lulus": true, "detail": "overflowCount=0 (sebelum fix: 2 — arrow_back & local_fire_department)" },
+    { "nama": "CEK-G8i-03 garis tengah status chip", "lulus": true, "detail": "teks 'Buka · Respon Cepat di WhatsApp' (sebelum: literal '\\u00b7')" },
+    { "nama": "CEK-G8i-04 kartu produk horizontal", "lulus": true, "detail": "article 375x177, img 96x96 (K5)" },
+    { "nama": "CEK-G8i-05 galeri buka", "lulus": true, "detail": "modal z-50, foto=1, prev/next/close=true, dots=3" },
+    { "nama": "CEK-G8i-06 galeri navigasi", "lulus": true, "detail": "next-clicked, indikator pindah" },
+    { "nama": "CEK-G8i-07 galeri tutup", "lulus": true, "detail": "modal=0 setelah tombol Tutup galeri" },
+    { "nama": "CEK-G8i-08 toast share tampil", "lulus": true, "detail": "visible=true, teks='Link katalog berhasil disalin!', bg=rgb(39,49,60), top=64px" },
+    { "nama": "CEK-G8i-09 ikon toast utuh", "lulus": true, "detail": "ikon=true (sebelum fix: ikon hancur oleh textContent)" },
+    { "nama": "CEK-G8i-10 search isi", "lulus": true, "detail": "input filled 'zzznotfound'" },
+    { "nama": "CEK-G8i-11 empty state", "lulus": true, "detail": "display=flex, judul='Produk Tidak Ditemukan', tombol='Lihat Semua Produk'" },
+    { "nama": "CEK-G8i-12 reset filter", "lulus": true, "detail": "value='', cards=1, emptyHidden=true" },
+    { "nama": "CEK-G8i-13 halaman katalog siap", "lulus": true, "detail": "artikel=1 setelah polling" }
+  ],
+  "ringkasan": { "total": 13, "lulus": 13, "gagal": 0 },
+  "belumDiverifikasi": [
+    "GS15-GS34 computed-style Playwright vs staging (butuh SMOKE_SESSION_JSON; tidak dijalankan sesi ini)",
+    "chip Tersedia/Menipis + CTA 'Pesan via WA' — produk uji staging (Sosis Smoke M8) berstatus Habis sehingga CTA='Hubungi toko'",
+    "Device test buyer /t/:token (masking telepon, stepper 5 tahap, rotasi token)",
+    "/toko/toko-bu-siti = HTTP 404 (katalog tidak aktif di staging) — perilaku benar, bukan bug"
+  ],
+  "catatanPii": "Tidak ada telepon/alamat pembeli nyata; nama toko & produk adalah data uji staging.",
+  "readme": {
+    "sumberAngka": "hasil-interaksi.json (13/13) + diagnosa Runtime.evaluate (materialSymbols/overflow)",
+    "polaSebelumSesudah": "docs/evidence/g8i/device-diagnosis/trendy-shop-viewport.png (rusak) vs after-fix-viewport.png (benar)",
+    "guardSumber": "apps/web/src/routes/katalog-icons.test.ts (4 test: material-symbols, escape \\u00b7, fa-*, .textContent=)"
+  }
+}
