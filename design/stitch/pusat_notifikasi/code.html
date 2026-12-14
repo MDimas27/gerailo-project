@@ -1,0 +1,152 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>Pusat Notifikasi — Gerailo</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005c55",
+            "primary-container": "#0f766e",
+            "on-primary": "#ffffff",
+            "secondary-container": "#bdece2",
+            "tertiary": "#7f4025",
+            "tertiary-fixed": "#ffdbce",
+            "background": "#F7F8FA",
+            "surface": "#FFFFFF",
+            "surface-container-low": "#edf4ff",
+            "surface-container": "#e4effd",
+            "on-surface": "#121c26",
+            "text-secondary": "#667085",
+            "border": "#E6E9ED",
+            "status-success": "#15803D",
+            "status-warning": "#D97706",
+            "status-danger": "#DC2626"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style data-stitch-css-vh="83def3f85d9e9b8e===
+    html, body { font-family: &#39;Inter&#39;, sans-serif; background-color: #F7F8FA; color: #121c26; min-height: max(884px, 100dvh); }
+    .material-symbols-outlined { font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 24; display: inline-block; vertical-align: middle; line-height: 1; }
+  ">
+    html, body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; color: #121c26; min-height: max(884px, 884px); }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; line-height: 1; }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="sticky top-0 z-50 bg-surface/95 backdrop-blur-xl border-b border-border px-4 h-16 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <button type="button" aria-label="Kembali" class="w-9 h-9 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface">
+        <span class="material-symbols-outlined text-[20px]">arrow_back</span>
+      </button>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-base font-bold text-on-surface">Notifikasi</h1>
+          <span class="px-2 py-0.5 rounded-full bg-status-danger text-on-primary text-[10px] font-bold">3 Baru</span>
+        </div>
+        <p class="text-[11px] text-text-secondary">Order, pembayaran &amp; pengingat piutang</p>
+      </div>
+    </div>
+    <button type="button" class="text-xs font-semibold text-primary hover:underline">Tandai dibaca</button>
+  </header>
+
+  <main class="flex-1 px-4 py-4 space-y-4">
+    <!-- Filter Chips -->
+    <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+      <button type="button" class="px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary text-xs font-semibold shrink-0">Semua</button>
+      <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-border text-text-secondary text-xs font-medium shrink-0">Order Baru</button>
+      <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-border text-text-secondary text-xs font-medium shrink-0">Pembayaran</button>
+      <button type="button" class="px-3.5 py-1.5 rounded-full bg-surface border border-border text-text-secondary text-xs font-medium shrink-0">Jatuh Tempo</button>
+    </div>
+
+    <!-- Unread Section -->
+    <div class="space-y-2.5">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Terbaru</span>
+
+      <!-- Notif 1: Order Baru -->
+      <div class="rounded-2xl bg-surface border-l-4 border-primary p-4 shadow-xs flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-secondary-container text-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">shopping_bag</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-on-surface truncate">Order Baru dari Katalog Publik</p>
+            <span class="text-[10px] text-text-secondary shrink-0">2 mnt lalu</span>
+          </div>
+          <p class="text-xs text-text-secondary mt-1 leading-relaxed">
+            <strong class="text-on-surface">Sari Rahma (#ORD-1055)</strong> memesan 2x Hampers Lebaran • Bisa COD (Rp350.000).
+          </p>
+          <span class="inline-block mt-2 text-[11px] font-bold text-primary">Lihat Detail Order →</span>
+        </div>
+      </div>
+
+      <!-- Notif 2: DP Masuk -->
+      <div class="rounded-2xl bg-surface border-l-4 border-status-success p-4 shadow-xs flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-secondary-container/70 text-status-success flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">payments</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-on-surface truncate">Konfirmasi Transfer DP Masuk</p>
+            <span class="text-[10px] text-text-secondary shrink-0">18 mnt lalu</span>
+          </div>
+          <p class="text-xs text-text-secondary mt-1 leading-relaxed">
+            <strong class="text-on-surface">Ibu Dewi (#ORD-1052)</strong> melaporkan transfer DP Rp200.000 lewat link tracking.
+          </p>
+          <span class="inline-block mt-2 text-[11px] font-bold text-status-success">Verifikasi &amp; Catat →</span>
+        </div>
+      </div>
+
+      <!-- Notif 3: Jatuh Tempo -->
+      <div class="rounded-2xl bg-surface border-l-4 border-status-danger p-4 shadow-xs flex items-start gap-3">
+        <div class="w-10 h-10 rounded-full bg-[#FEE2E2] text-status-danger flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">alarm</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-on-surface truncate">Piutang Jatuh Tempo Hari Ini</p>
+            <span class="text-[10px] text-text-secondary shrink-0">1 jam lalu</span>
+          </div>
+          <p class="text-xs text-text-secondary mt-1 leading-relaxed">
+            Sisa tagihan <strong class="text-on-surface">Rina Sasmita (#ORD-1048)</strong> sebesar Rp120.000 jatuh tempo hari ini.
+          </p>
+          <span class="inline-block mt-2 text-[11px] font-bold text-status-danger">Kirim Pengingat WA →</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Earlier Section -->
+    <div class="space-y-2.5 pt-2">
+      <span class="text-[11px] font-bold uppercase tracking-wider text-text-secondary">Sebelumnya</span>
+
+      <div class="rounded-2xl bg-surface border border-border p-4 flex items-start gap-3 opacity-85">
+        <div class="w-10 h-10 rounded-full bg-tertiary-fixed text-tertiary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]">engineering</span>
+        </div>
+        <div class="flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <p class="text-xs font-bold text-on-surface truncate">Progres Pekerjaan Diperbarui</p>
+            <span class="text-[10px] text-text-secondary shrink-0">Kemarin</span>
+          </div>
+          <p class="text-xs text-text-secondary mt-1 leading-relaxed">
+            Teknisi Hendra mengunggah foto hasil Servis AC (#WRK-2041) &amp; kartu garansi 30 hari aktif.
+          </p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+
+</body></html>

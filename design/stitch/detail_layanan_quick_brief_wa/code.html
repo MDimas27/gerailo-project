@@ -1,0 +1,148 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <title>Detail Layanan &amp; Jadwal — Gerailo</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#005c55",
+            "primary-container": "#0f766e",
+            "primary-fixed": "#9cf2e8",
+            "on-primary": "#ffffff",
+            "secondary-container": "#bdece2",
+            "on-secondary-container": "#416c65",
+            "background": "#F7F8FA",
+            "surface": "#FFFFFF",
+            "surface-container-low": "#edf4ff",
+            "surface-container": "#e4effd",
+            "on-surface": "#121c26",
+            "on-surface-variant": "#3e4947",
+            "text-secondary": "#667085",
+            "border": "#E6E9ED",
+            "status-success": "#15803D"
+          },
+          fontFamily: { sans: ["Inter", "sans-serif"] }
+        }
+      }
+    };
+  </script>
+  <style data-stitch-css-vh="d1f683c168b9f545===
+    html, body { font-family: &#39;Inter&#39;, sans-serif; background-color: #F7F8FA; color: #121c26; min-height: max(844px, 100dvh); }
+    .material-symbols-outlined { font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 24; display: inline-block; vertical-align: middle; line-height: 1; }
+  ">
+    html, body { font-family: 'Inter', sans-serif; background-color: #F7F8FA; color: #121c26; min-height: max(844px, 884px); }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; display: inline-block; vertical-align: middle; line-height: 1; }
+  </style>
+</head>
+<body class="antialiased flex flex-col min-h-[884px] pb-28" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- Header -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-border px-4 h-14 flex items-center justify-between">
+    <a href="../work-mode-catalog/index.html" class="flex items-center gap-1.5 text-sm font-semibold text-on-surface hover:text-primary">
+      <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      <span>Katalog Layanan</span>
+    </a>
+    <span class="text-xs font-semibold text-text-secondary truncate max-w-[170px]">Gerailo Studio &amp; Jasa</span>
+  </header>
+
+  <main class="pt-14 max-w-md mx-auto w-full space-y-3">
+    <!-- Service Photo -->
+    <div class="relative aspect-[16/10] w-full bg-surface-container overflow-hidden">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1A_0UwDIAFwBhGAlS9rZqhQUhU999gYMFX4fhpw9g5DeEZ1SlOEiXcoDwZjXz64E1uRDV_lPyGk5vEbtGEBdY7XFgnRP1Y8AAS05_7nuwwIYrmg4vHiXpIOAl-NTlThqc_5J-stouem-vvHIgsrmhehlWLe7ckt_vUoQ21x_QErp5EPmVgu78M5_l5t75YUD14APlH1DULMqiTUWr1-zOb8V5ira9wfn1RK7JHlZBPLcWVeEs5CvpbrwvgeE" alt="Cuci AC Split Reguler" class="w-full h-full object-cover">
+      <div class="absolute bottom-3 left-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface/95 text-primary text-xs font-bold shadow-sm">
+        <span class="material-symbols-outlined text-[15px]">verified_user</span>
+        <span>Garansi Kerja 14 Hari</span>
+      </div>
+    </div>
+
+    <!-- Title & Pricing -->
+    <section class="bg-surface px-4 py-4 border-y border-border space-y-2">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 py-0.5 rounded-full bg-secondary-container text-primary text-[11px] font-bold">Servis Rutin</span>
+        <span class="text-xs font-semibold text-text-secondary">Estimasi 45–60 menit / unit</span>
+      </div>
+      <h1 class="text-xl font-extrabold text-on-surface">Cuci AC Split Reguler</h1>
+      <p class="text-2xl font-extrabold text-primary tabular-nums">Mulai Rp75.000 <span class="text-xs font-medium text-text-secondary">/ unit</span></p>
+    </section>
+
+    <!-- Scope of Work Checklist -->
+    <section class="bg-surface px-4 py-4 border-y border-border space-y-2.5">
+      <h2 class="text-sm font-bold text-on-surface">Yang Anda Dapatkan</h2>
+      <ul class="space-y-2 text-xs text-on-surface-variant">
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-status-success text-[17px]">check_circle</span> Cuci unit indoor (evaporator, filter, cover) &amp; outdoor</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-status-success text-[17px]">check_circle</span> Pembersihan saluran pembuangan air anti-bocor</li>
+        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-status-success text-[17px]">check_circle</span> Cek suhu &amp; tekanan freon + laporan foto progres</li>
+      </ul>
+    </section>
+
+    <!-- Quick-Brief Before Opening WA (No shopping cart for services) -->
+    <section class="bg-surface px-4 py-4 border-y border-border space-y-3.5">
+      <div>
+        <h2 class="text-sm font-bold text-on-surface">Info Singkat Sebelum Chat Admin</h2>
+        <p class="text-[11px] text-text-secondary mt-0.5">Isi singkat agar teknisi bisa langsung cek jadwal &amp; estimasi.</p>
+      </div>
+
+      <div class="flex items-center justify-between p-3 rounded-xl bg-surface-container-low border border-border">
+        <span class="text-xs font-bold text-on-surface">Jumlah Unit AC</span>
+        <div class="flex items-center gap-1.5 bg-surface rounded-lg border border-border p-0.5">
+          <button type="button" onclick="changeUnits(-1)" class="w-7 h-7 rounded flex items-center justify-center text-primary font-bold">−</button>
+          <span id="unitCount" class="w-6 text-center text-xs font-extrabold">2</span>
+          <button type="button" onclick="changeUnits(1)" class="w-7 h-7 rounded flex items-center justify-center bg-primary text-on-primary font-bold">+</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-on-surface block mb-1" for="svc-area">Area / Kecamatan</label>
+        <input id="svc-area" type="text" value="Kemang, Jakarta Selatan" class="w-full h-10 px-3 rounded-xl bg-surface-container-low border border-border text-sm font-medium text-on-surface focus:outline-none focus:border-primary">
+      </div>
+
+      <div>
+        <span class="text-xs font-bold text-on-surface block mb-1.5">Preferensi Waktu Kunjungan</span>
+        <div class="grid grid-cols-3 gap-1.5 text-xs font-semibold">
+          <button type="button" onclick="selectSlot(this)" class="slot-btn py-2 rounded-xl border-2 border-primary bg-secondary-container/40 text-primary">Hari Ini Siang</button>
+          <button type="button" onclick="selectSlot(this)" class="slot-btn py-2 rounded-xl border border-border bg-background text-on-surface">Besok Pagi</button>
+          <button type="button" onclick="selectSlot(this)" class="slot-btn py-2 rounded-xl border border-border bg-background text-on-surface">Akhir Pekan</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="text-xs font-bold text-on-surface block mb-1" for="svc-note">Keluhan / Catatan (Opsional)</label>
+        <input id="svc-note" type="text" placeholder="Misal: AC kamar utama kurang dingin &amp; menetes" class="w-full h-10 px-3 rounded-xl bg-background border border-border text-xs text-on-surface focus:outline-none focus:border-primary">
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Bottom WA CTA -->
+  <div class="fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-xl border-t border-border px-4 py-3 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="max-w-md mx-auto">
+      <a href="https://wa.me/6281234567890?text=Halo%20Gerailo%20Studio%2C%20saya%20mau%20jadwal%20servis%3A%0ALayanan%3A%20Cuci%20AC%20Split%20Reguler%0AJumlah%3A%202%20unit%0AArea%3A%20Kemang%2C%20Jakarta%20Selatan%0AWaktu%3A%20Hari%20Ini%20Siang" target="_blank" class="w-full h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.98] transition-all">
+        <span class="material-symbols-outlined text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">chat</span>
+        <span>Kirim Permintaan Jadwal via WA</span>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    let units = 2;
+    function changeUnits(d) {
+      units = Math.max(1, units + d);
+      document.getElementById('unitCount').textContent = units;
+    }
+    function selectSlot(btn) {
+      document.querySelectorAll('.slot-btn').forEach(b => {
+        b.className = 'slot-btn py-2 rounded-xl border border-border bg-background text-on-surface';
+      });
+      btn.className = 'slot-btn py-2 rounded-xl border-2 border-primary bg-secondary-container/40 text-primary';
+    }
+  </script>
+
+
+</body></html>

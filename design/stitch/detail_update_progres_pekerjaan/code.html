@@ -1,0 +1,618 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport">
+  <meta content="mobile_stack" name="shell-type">
+  <title>Detail &amp; Update Progres Pekerjaan — Gerailo</title>
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link crossorigin href="https://fonts.gstatic.com" rel="preconnect">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-container": "#9c573a",
+            "on-surface-variant": "#3e4947",
+            "status-warning": "#D97706",
+            "on-background": "#121c26",
+            "on-tertiary-fixed-variant": "#72361b",
+            "on-secondary-fixed": "#00201c",
+            "inverse-on-surface": "#e8f2ff",
+            "on-tertiary-fixed": "#370e00",
+            "error-container": "#ffdad6",
+            "surface-container": "#e4effd",
+            "on-secondary-container": "#416c65",
+            "inverse-surface": "#27313c",
+            "outline-variant": "#bdc9c6",
+            "outline": "#6e7977",
+            "status-danger": "#DC2626",
+            "on-primary-fixed": "#00201d",
+            "on-primary": "#ffffff",
+            "text-secondary": "#667085",
+            "status-success": "#15803D",
+            "surface-dim": "#d1dbe9",
+            "surface-container-high": "#dfe9f7",
+            "primary-fixed": "#9cf2e8",
+            "status-info": "#2563EB",
+            "on-secondary-fixed-variant": "#224e47",
+            "secondary-container": "#bdece2",
+            "surface-tint": "#006a63",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#bdece2",
+            "surface": "#FFFFFF",
+            "surface-bright": "#f7f9ff",
+            "on-error-container": "#93000a",
+            "on-secondary": "#ffffff",
+            "tertiary-fixed-dim": "#ffb598",
+            "on-primary-container": "#a3faef",
+            "on-error": "#ffffff",
+            "primary": "#005c55",
+            "border": "#E6E9ED",
+            "inverse-primary": "#80d5cb",
+            "primary-fixed-dim": "#80d5cb",
+            "secondary": "#3b665f",
+            "primary-container": "#0f766e",
+            "surface-variant": "#d9e3f1",
+            "background": "#F7F8FA",
+            "on-primary-fixed-variant": "#00504a",
+            "tertiary": "#7f4025",
+            "tertiary-fixed": "#ffdbce",
+            "on-tertiary-container": "#ffe5db",
+            "surface-container-highest": "#d9e3f1",
+            "error": "#ba1a1a",
+            "surface-container-low": "#edf4ff",
+            "on-surface": "#121c26",
+            "surface-container-lowest": "#ffffff",
+            "secondary-fixed-dim": "#a2d0c6"
+          },
+          borderRadius: {
+            DEFAULT: "0.25rem",
+            lg: "0.5rem",
+            xl: "0.75rem",
+            full: "9999px"
+          },
+          spacing: {
+            "space-xs": "0.25rem",
+            "space-md": "0.75rem",
+            "gutter": "1rem",
+            "margin-desktop": "2rem",
+            "space-lg": "1rem",
+            "space-xl": "1.5rem",
+            "margin": "1rem",
+            "space-sm": "0.5rem"
+          },
+          fontFamily: {
+            "currency-body": ["Inter"],
+            "headline-sm": ["Inter"],
+            "headline-md": ["Inter"],
+            "headline-lg": ["Inter"],
+            "body-md": ["Inter"],
+            "currency-display": ["Inter"],
+            "label-md": ["Inter"],
+            "label-lg": ["Inter"],
+            "body-sm": ["Inter"],
+            "label-sm": ["Inter"],
+            "body-lg": ["Inter"]
+          },
+          fontSize: {
+            "currency-body": ["14px", { lineHeight: "20px", fontWeight: "600" }],
+            "headline-sm": ["18px", { lineHeight: "24px", fontWeight: "600" }],
+            "headline-md": ["22px", { lineHeight: "28px", letterSpacing: "-0.01em", fontWeight: "600" }],
+            "body-md": ["14px", { lineHeight: "20px", fontWeight: "400" }],
+            "currency-display": ["24px", { lineHeight: "32px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "headline-lg": ["30px", { lineHeight: "38px", letterSpacing: "-0.02em", fontWeight: "700" }],
+            "label-md": ["13px", { lineHeight: "18px", fontWeight: "500" }],
+            "label-lg": ["15px", { lineHeight: "20px", fontWeight: "600" }],
+            "body-sm": ["12px", { lineHeight: "16px", fontWeight: "400" }],
+            "label-sm": ["11px", { lineHeight: "14px", letterSpacing: "0.02em", fontWeight: "600" }],
+            "body-lg": ["16px", { lineHeight: "24px", fontWeight: "400" }]
+          }
+        }
+      }
+    };
+  </script>
+  <style data-stitch-css-vh="8c2882db710f6a13===
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; background-color: #F7F8FA; }
+      body { overscroll-behavior: none; min-height: max(884px, 100dvh); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      .material-symbols-outlined {
+        font-variation-settings: &#39;FILL&#39; 0, &#39;wght&#39; 400, &#39;GRAD&#39; 0, &#39;opsz&#39; 24;
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1;
+      }
+      main &gt; :first-child { margin-top: 0 !important; }
+      main &gt; :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  ">
+    @layer base {
+      html, body { width: 100%; margin: 0; padding: 0; background-color: #F7F8FA; }
+      body { overscroll-behavior: none; min-height: max(884px, 884px); }
+      .pb-safe { padding-bottom: env(safe-area-inset-bottom, 0px); }
+      .pt-safe { padding-top: env(safe-area-inset-top, 0px); }
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        display: inline-block;
+        vertical-align: middle;
+        line-height: 1;
+      }
+      main > :first-child { margin-top: 0 !important; }
+      main > :last-child { margin-bottom: 0 !important; }
+    }
+    ::-webkit-scrollbar { display: none; }
+  </style>
+</head>
+<body class="bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+  <!-- Contextual Header (Identical Parity with Detail Order & Pembayaran) -->
+  <header class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe">
+    <div class="h-14 px-gutter flex items-center justify-between gap-space-sm">
+      <div class="flex items-center gap-space-sm min-w-0 flex-1">
+        <button aria-label="Kembali" class="w-10 h-10 -ml-1.5 flex items-center justify-center rounded-full text-on-surface hover:bg-surface-container active:bg-surface-container-high transition-colors" onclick="history.back()">
+          <span class="material-symbols-outlined text-[24px]">arrow_back</span>
+        </button>
+        <h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Detail Pekerjaan</h1>
+      </div>
+      <div class="flex items-center gap-space-xs shrink-0">
+        <button aria-label="Salin Link Pelacakan Klien" class="w-10 h-10 flex items-center justify-center rounded-full text-primary hover:bg-secondary-container/50 active:bg-secondary-container transition-colors" onclick="showToast(&#39;Link pelacakan klien disalin!&#39;)">
+          <span class="material-symbols-outlined text-[22px]">share</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 flex flex-col relative w-full pt-14 pb-safe px-gutter bg-background">
+    <div class="flex flex-col w-full max-w-md mx-auto pb-28 pt-2 space-y-space-lg">
+
+      <!-- Toast Notification -->
+      <div class="fixed top-16 left-4 right-4 z-50 transform -translate-y-24 opacity-0 transition-all duration-300 pointer-events-none flex items-center justify-between p-3.5 rounded-xl bg-inverse-surface text-inverse-on-surface shadow-xl max-w-md mx-auto" id="toast">
+        <div class="flex items-center gap-space-sm">
+          <span class="material-symbols-outlined text-primary-fixed text-[20px]" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+          <span class="font-body-md text-body-md text-inverse-on-surface" id="toast-text">Progres diperbarui</span>
+        </div>
+      </div>
+
+      <!-- 1. Header Ringkas Status Pekerjaan -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-sm">
+        <div class="flex items-center justify-between gap-space-sm">
+          <div class="flex items-center gap-2">
+            <span class="font-currency-display text-headline-sm text-on-surface tracking-tight tabular-nums">#WRK-2041</span>
+            <button aria-label="Salin Nomor Pekerjaan" class="text-text-secondary hover:text-primary transition-colors p-1 rounded-md" onclick="showToast(&#39;Nomor pekerjaan #WRK-2041 disalin!&#39;)">
+              <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            </button>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-fixed font-label-sm text-label-sm font-semibold">
+            <span class="material-symbols-outlined text-[14px]">build</span>
+            Dikerjakan (75%)
+          </span>
+        </div>
+        <div class="flex items-center gap-space-xs text-text-secondary font-body-sm text-body-sm flex-wrap">
+          <span class="material-symbols-outlined text-[16px]">schedule</span>
+          <span>Target Selesai: <strong class="text-on-surface">Hari ini, 17:00 WIB</strong></span>
+        </div>
+      </section>
+
+      <!-- 2. Stepper Alur Proses Pekerjaan -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm">
+        <div class="flex items-center justify-between mb-space-md">
+          <h2 class="font-label-lg text-label-lg text-on-surface">Alur Pengerjaan</h2>
+          <span class="font-label-sm text-label-sm text-primary bg-surface-container px-2 py-0.5 rounded font-semibold">Tahap 3 dari 4</span>
+        </div>
+        <div class="relative flex items-center justify-between">
+          <div class="absolute top-3.5 left-4 right-4 h-0.5 bg-surface-container -z-0"></div>
+          <div class="absolute top-3.5 left-4 w-2/3 h-0.5 bg-primary-container -z-0"></div>
+
+          <div class="flex flex-col items-center gap-1 z-10">
+            <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-on-surface font-semibold">Survei</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1 z-10">
+            <div class="w-7 h-7 rounded-full bg-primary-container text-on-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">check</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-on-surface font-semibold">DP Masuk</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1 z-10">
+            <div class="w-7 h-7 rounded-full bg-primary text-on-primary flex items-center justify-center shadow-md">
+              <span class="material-symbols-outlined text-[15px]">build</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-primary font-semibold">Dikerjakan</span>
+          </div>
+
+          <div class="flex flex-col items-center gap-1 z-10">
+            <div class="w-7 h-7 rounded-full bg-surface-container text-on-surface-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-[16px]">verified</span>
+            </div>
+            <span class="font-label-sm text-label-sm text-text-secondary">Serah Terima</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2b. Panel Progres Operasional & Status Pembayaran Terpisah -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="font-label-lg text-label-lg text-on-surface">Kelola Status Pekerjaan</h2>
+            <p class="font-body-sm text-body-sm text-text-secondary">Tahap utama berurutan, pembayaran &amp; sub-progres fleksibel</p>
+          </div>
+          <span class="px-2 py-0.5 rounded bg-surface-container text-primary font-label-sm text-label-sm font-semibold shrink-0">Step 3 / 4</span>
+        </div>
+
+        <!-- Jalur 1: Status Pembayaran Independen -->
+        <div class="p-3 rounded-xl bg-surface-container-low space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-label-sm text-label-sm uppercase tracking-wider text-text-secondary font-semibold">Status Pembayaran (Terpisah)</span>
+            <span class="font-body-sm text-[11px] text-primary font-medium" id="work-pay-label">DP Masuk (60%)</span>
+          </div>
+          <div class="grid grid-cols-2 gap-1.5">
+            <button type="button" onclick="setWorkPayStatus(this)" data-pay="Belum Bayar" class="work-pay-pill h-9 px-2.5 rounded-lg border border-border bg-surface text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">schedule</span>
+              <span>Belum Bayar</span>
+            </button>
+            <button type="button" onclick="setWorkPayStatus(this)" data-pay="DP Masuk (60%)" class="work-pay-pill h-9 px-2.5 rounded-lg border border-primary-container bg-secondary-container/60 text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">payments</span>
+              <span>DP Masuk</span>
+            </button>
+            <button type="button" onclick="setWorkPayStatus(this)" data-pay="Bayar Setelah Selesai" class="work-pay-pill h-9 px-2.5 rounded-lg border border-border bg-surface text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">handshake</span>
+              <span>Bayar Nanti</span>
+            </button>
+            <button type="button" onclick="setWorkPayStatus(this)" data-pay="Lunas" class="work-pay-pill h-9 px-2.5 rounded-lg border border-border bg-surface text-on-surface-variant font-label-sm text-label-sm flex items-center gap-1.5 transition-all">
+              <span class="material-symbols-outlined text-[15px]">check_circle</span>
+              <span>Lunas</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Jalur 2: Alur Operasional Step-by-Step -->
+        <div class="space-y-2" id="work-step-list">
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low opacity-75">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-status-success text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span>
+              <span class="font-label-md text-label-md text-on-surface">1. Survei &amp; Penawaran</span>
+            </div>
+            <span class="font-label-sm text-[10px] text-status-success font-semibold">Terkunci</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low opacity-75">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-status-success text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">check</span></span>
+              <span class="font-label-md text-label-md text-on-surface">2. Dijadwalkan</span>
+            </div>
+            <span class="font-label-sm text-[10px] text-status-success font-semibold">Terkunci</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-surface-container-low">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0"><span class="material-symbols-outlined text-[14px]">build</span></span>
+              <span class="font-label-md text-label-md text-on-surface font-semibold">3. Dikerjakan (Checklist Fleksibel)</span>
+            </div>
+            <span class="font-label-sm text-[10px] text-primary font-semibold">Aktif</span>
+          </div>
+
+          <div class="flex items-center justify-between p-2.5 rounded-lg bg-secondary-container/50 border border-primary-container">
+            <div class="flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-full bg-primary-container text-on-primary flex items-center justify-center shrink-0 font-label-sm text-xs font-bold">4</span>
+              <span class="font-label-md text-label-md text-primary font-semibold">Selesai &amp; Serah Terima</span>
+            </div>
+            <span class="font-label-sm text-[10px] text-primary font-semibold">Tahap Berikutnya</span>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-xl bg-surface-container-low space-y-2.5">
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block font-label-sm text-label-sm text-text-secondary mb-1">Teknisi Bertugas</label>
+              <select id="tech-select" class="w-full h-10 px-2.5 rounded-lg bg-surface border border-border font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+                <option selected value="Mas Rian &amp; Tim">Mas Rian &amp; Tim</option>
+                <option value="Mas Budi (Teknisi 2)">Mas Budi (Teknisi 2)</option>
+                <option value="Tim Instalasi A">Tim Instalasi A</option>
+              </select>
+            </div>
+            <div>
+              <label class="block font-label-sm text-label-sm text-text-secondary mb-1">Target Selesai</label>
+              <input id="target-time-input" type="text" value="Hari ini, 17:00 WIB" class="w-full h-10 px-2.5 rounded-lg bg-surface border border-border font-body-sm text-body-sm text-on-surface focus:outline-none focus:ring-2 focus:ring-primary-container">
+            </div>
+          </div>
+          <input id="work-note-input" type="text" placeholder="Catatan lapangan untuk klien (mis: pipa tambah 2m)" class="w-full h-10 px-3 rounded-lg bg-surface border border-border font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container">
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button type="button" id="advance-work-btn" onclick="advanceWorkStep()" class="flex-1 h-11 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all">
+            <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+            <span>Lanjut ke: Selesai &amp; Serah Terima</span>
+          </button>
+          <button type="button" onclick="showToast(&#39;Form penjadwalan ulang (Reschedule) dibuka&#39;)" class="h-11 px-3 rounded-xl bg-amber-50 hover:bg-amber-100 text-status-warning font-label-md text-label-md font-semibold flex items-center justify-center gap-1 transition-colors">
+            <span class="material-symbols-outlined text-[18px]">schedule</span>
+            <span>Tunda</span>
+          </button>
+        </div>
+
+        <button type="button" onclick="showToast(&#39;Konfirmasi koreksi ke tahap sebelumnya&#39;)" class="self-start font-label-sm text-label-sm text-text-secondary hover:text-primary flex items-center gap-1 transition-colors">
+          <span class="material-symbols-outlined text-[14px]">undo</span>
+          <span>Salah klik? Koreksi ke tahap sebelumnya</span>
+        </button>
+      </section>
+
+      <!-- 3. Klien, Lokasi & Penugasan Teknisi -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-space-sm min-w-0">
+            <div class="w-11 h-11 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-headline-sm text-headline-sm shrink-0">
+              KS
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-label-lg text-label-lg text-on-surface truncate">Klinik Sehat Sentosa</h3>
+              <span class="font-body-sm text-body-sm text-text-secondary">PIC: Ibu Ratna • 0812-8890-4410</span>
+            </div>
+          </div>
+          <span class="px-2 py-0.5 bg-surface-container text-primary font-label-sm text-label-sm rounded font-semibold shrink-0">Klien Aktif</span>
+        </div>
+
+        <div class="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1.5 font-body-sm text-body-sm">
+          <div class="flex items-start gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary mt-0.5 shrink-0">location_on</span>
+            <span>Jl. Melati No. 14, Tebet, Jakarta Selatan</span>
+          </div>
+          <div class="flex items-center gap-2 text-on-surface-variant">
+            <span class="material-symbols-outlined text-[16px] text-primary shrink-0">engineering</span>
+            <span>Teknisi: <strong class="text-on-surface">Mas Rian &amp; Tim</strong></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-space-sm">
+          <a class="flex items-center justify-center gap-2 h-11 px-3 rounded-lg bg-secondary-container text-on-secondary-fixed hover:bg-primary-fixed transition-colors font-label-md text-label-md font-semibold" href="https://wa.me/6281288904410" target="_blank" rel="noopener noreferrer">
+            <span class="material-symbols-outlined text-[20px]">chat</span>
+            <span>Chat WA Klien</span>
+          </a>
+          <a class="flex items-center justify-center gap-2 h-11 px-3 rounded-lg bg-surface-container text-on-surface hover:bg-surface-container-high transition-colors font-label-md text-label-md font-semibold" href="tel:081288904410">
+            <span class="material-symbols-outlined text-[20px]">call</span>
+            <span>Telepon</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 4. Update Checklist Pekerjaan (Interaktif) -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Update Checklist Kerja</h3>
+          <span class="font-label-sm text-label-sm text-primary font-semibold tabular-nums" id="checklist-counter">3 / 4 selesai</span>
+        </div>
+        <p class="font-body-sm text-body-sm text-text-secondary text-balance">Tap tahap di bawah untuk memperbarui progres di link klien.</p>
+
+        <div class="space-y-2" id="checklist-items">
+          <button type="button" onclick="toggleCheck(this)" data-checked="true" class="check-row w-full flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-lowest border border-border text-left transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="check-icon material-symbols-outlined text-status-success text-xl shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span class="font-body-md text-body-md text-on-surface truncate">Bongkar 2 unit AC lama</span>
+            </div>
+            <span class="check-badge font-label-sm text-label-sm text-primary font-semibold shrink-0">Selesai</span>
+          </button>
+
+          <button type="button" onclick="toggleCheck(this)" data-checked="true" class="check-row w-full flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-lowest border border-border text-left transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="check-icon material-symbols-outlined text-status-success text-xl shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span class="font-body-md text-body-md text-on-surface truncate">Pasang bracket &amp; pipa 10m</span>
+            </div>
+            <span class="check-badge font-label-sm text-label-sm text-primary font-semibold shrink-0">Selesai</span>
+          </button>
+
+          <button type="button" onclick="toggleCheck(this)" data-checked="true" class="check-row w-full flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-lowest border border-border text-left transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="check-icon material-symbols-outlined text-status-success text-xl shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;">check_circle</span>
+              <span class="font-body-md text-body-md text-on-surface truncate">Pasang unit indoor &amp; outdoor</span>
+            </div>
+            <span class="check-badge font-label-sm text-label-sm text-primary font-semibold shrink-0">Selesai</span>
+          </button>
+
+          <button type="button" onclick="toggleCheck(this)" data-checked="false" class="check-row w-full flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-low border border-transparent text-left transition-colors">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="check-icon material-symbols-outlined text-on-surface-variant text-xl shrink-0">radio_button_unchecked</span>
+              <span class="font-body-md text-body-md text-on-surface truncate">Vakum, tes dingin &amp; serah terima</span>
+            </div>
+            <span class="check-badge font-label-sm text-label-sm text-tertiary font-semibold shrink-0">Belum</span>
+          </button>
+        </div>
+
+        <!-- Input Tambah Progres Kustom (Fleksibel sesuai jenis servis/proyek) -->
+        <div class="flex items-center gap-2 pt-1">
+          <input id="custom-check-input" type="text" placeholder="Ketik progres kustom (mis: Ganti kapasitor)..." class="flex-1 h-10 px-3 rounded-lg bg-surface-container-low border border-border font-body-sm text-body-sm text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container">
+          <button type="button" onclick="addCustomCheck()" class="h-10 px-3 rounded-lg bg-secondary-container text-primary font-label-md text-label-md font-semibold flex items-center gap-1 hover:bg-primary-fixed active:scale-95 transition-all shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+            <span>Tambah</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 5. Dokumentasi Foto Lapangan -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface truncate">Foto Lapangan</h3>
+          <button type="button" onclick="showToast(&#39;Kamera / galeri siap unggah foto!&#39;)" class="font-label-md text-label-md text-primary font-semibold flex items-center gap-1 hover:underline">
+            <span class="material-symbols-outlined text-[18px]">add_a_photo</span>
+            <span>Tambah Foto</span>
+          </button>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1.5">
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+              <img alt="Kondisi sebelum pemasangan" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrAaj6e2SwvndCV6z_ZWWz9m4WfcSaH4xPztp5HVqHmst-U85XLRNZ4kfnDf0_HfqDypgXx6R8R-I5cB0vB6M1866uOG4sDIY4Z1qmp2YWp4m4DVh-8uY8AvS4n7VXELJgBUKVaXvfM34oZ6ohWQaOO9k_wVxqovJfo3FCfyAWDb6wzbFZWpkP2qSSV3i5x5vqXZ76IJxMtZWmsKM78RH2q49vd0qVbcyzdJCWrSUjygkMnfQbGdcMjJw1k">
+            </div>
+            <span class="font-label-sm text-label-sm text-on-surface-variant">Sebelum • 10:15</span>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <div class="aspect-[4/3] rounded-lg overflow-hidden bg-surface-container">
+              <img alt="Progres unit terpasang" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida/ALJJyrDngM2O45DzbmR-2Csgwz-AhHsw9Y-v5Dxfrn4aTA4mDpMQY5t_zzYdvoj5zwnLZahWhLMeOcDVEnsfkUFv3JnRXefWGHeupYlW5XFDxBXZ6AWF2cp7FDtjywsJ3Vt5vPqV8wEbafvVZ1kAzieIYflncmt6LKgyQP42DZpUoOE-0v05K4WmCNhUfc_tJ-hNa9XJMCrGOsg7RI4Me4jvC0bNhjdB-wQLVjWHRd56JDagu1AnUbocYpiV8l0">
+            </div>
+            <span class="font-label-sm text-label-sm text-primary font-semibold">Terpasang • 14:40</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Rincian Tagihan & Pelunasan -->
+      <section class="bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline-sm text-headline-sm text-on-surface">Rincian Pembayaran</h3>
+          <span class="px-2.5 py-0.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant font-label-sm text-label-sm font-semibold">DP 60% Masuk</span>
+        </div>
+        <div class="space-y-2 font-body-md text-body-md text-on-surface-variant">
+          <div class="flex justify-between">
+            <span>Total Nilai Pekerjaan</span>
+            <span class="text-on-surface font-semibold tabular-nums">Rp2.500.000</span>
+          </div>
+          <div class="flex justify-between">
+            <span>DP Diterima (Transfer BCA)</span>
+            <span class="text-primary font-semibold tabular-nums">- Rp1.500.000</span>
+          </div>
+          <div class="flex justify-between items-center p-2.5 rounded-lg bg-surface-container-low">
+            <span class="font-label-lg text-label-lg text-on-surface">Sisa Tagihan</span>
+            <span class="font-currency-display text-currency-display text-tertiary tabular-nums">Rp1.000.000</span>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-space-sm pt-1">
+          <button type="button" onclick="showToast(&#39;Form catat pelunasan dibuka&#39;)" class="h-11 px-3 rounded-lg bg-secondary-container text-on-secondary-fixed font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 hover:bg-primary-fixed transition-colors">
+            <span class="material-symbols-outlined text-[18px]">payments</span>
+            <span>Catat Pelunasan</span>
+          </button>
+          <button type="button" onclick="showToast(&#39;Link pelacakan dikirim ke WhatsApp klien!&#39;)" class="h-11 px-3 rounded-lg bg-surface-container text-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined text-[18px]">send</span>
+            <span>Kirim Link WA</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Sticky Bottom Primary Action -->
+      <div class="fixed bottom-0 left-0 right-0 p-3 bg-surface/90 backdrop-blur-md shadow-lg z-40 max-w-md mx-auto">
+        <button type="button" onclick="showToast(&#39;Pekerjaan ditandai siap serah terima!&#39;)" class="w-full h-12 bg-primary text-on-primary hover:bg-primary-container rounded-xl font-label-lg text-label-lg flex items-center justify-center space-x-2 shadow-md transition-all active:scale-95">
+          <span class="material-symbols-outlined text-xl">verified</span>
+          <span>Selesaikan &amp; Serah Terima</span>
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <script>
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const toastText = document.getElementById('toast-text');
+      if (!toast || !toastText) return;
+      toastText.textContent = msg;
+      toast.classList.remove('-translate-y-24', 'opacity-0', 'pointer-events-none');
+      toast.classList.add('translate-y-0', 'opacity-100');
+      setTimeout(() => {
+        toast.classList.add('-translate-y-24', 'opacity-0', 'pointer-events-none');
+        toast.classList.remove('translate-y-0', 'opacity-100');
+      }, 2400);
+    }
+
+    function toggleCheck(btn) {
+      const isChecked = btn.getAttribute('data-checked') === 'true';
+      const next = !isChecked;
+      btn.setAttribute('data-checked', String(next));
+      const icon = btn.querySelector('.check-icon');
+      const badge = btn.querySelector('.check-badge');
+      if (next) {
+        icon.textContent = 'check_circle';
+        icon.style.fontVariationSettings = "'FILL' 1";
+        icon.classList.remove('text-on-surface-variant');
+        icon.classList.add('text-status-success');
+        badge.textContent = 'Selesai';
+        badge.classList.remove('text-tertiary');
+        badge.classList.add('text-primary');
+        btn.classList.remove('bg-surface-container-low', 'border-transparent');
+        btn.classList.add('bg-surface-container-lowest', 'border-border');
+      } else {
+        icon.textContent = 'radio_button_unchecked';
+        icon.style.fontVariationSettings = "'FILL' 0";
+        icon.classList.remove('text-status-success');
+        icon.classList.add('text-on-surface-variant');
+        badge.textContent = 'Belum';
+        badge.classList.remove('text-primary');
+        badge.classList.add('text-tertiary');
+        btn.classList.remove('bg-surface-container-lowest', 'border-border');
+        btn.classList.add('bg-surface-container-low', 'border-transparent');
+      }
+      const total = document.querySelectorAll('.check-row').length;
+      const done = document.querySelectorAll('.check-row[data-checked="true"]').length;
+      document.getElementById('checklist-counter').textContent = done + ' / ' + total + ' selesai';
+      showToast('Progres checklist diperbarui (' + done + '/' + total + ')');
+    }
+
+    function setWorkPayStatus(btn) {
+      const val = btn.getAttribute('data-pay');
+      document.querySelectorAll('.work-pay-pill').forEach(p => {
+        p.classList.remove('border-primary-container', 'bg-secondary-container/60', 'text-primary', 'font-semibold');
+        p.classList.add('border-border', 'bg-surface', 'text-on-surface-variant');
+      });
+      btn.classList.remove('border-border', 'bg-surface', 'text-on-surface-variant');
+      btn.classList.add('border-primary-container', 'bg-secondary-container/60', 'text-primary', 'font-semibold');
+      const lbl = document.getElementById('work-pay-label');
+      if (lbl) lbl.textContent = val;
+      showToast('Status pembayaran: ' + val);
+    }
+
+    function addCustomCheck() {
+      const input = document.getElementById('custom-check-input');
+      const text = input ? input.value.trim() : '';
+      if (!text) {
+        showToast('Ketik nama progres terlebih dahulu');
+        return;
+      }
+      const list = document.getElementById('checklist-items');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('onclick', 'toggleCheck(this)');
+      btn.setAttribute('data-checked', 'false');
+      btn.className = 'check-row w-full flex items-center justify-between gap-2 p-3 rounded-lg bg-surface-container-low border border-transparent text-left transition-colors';
+      btn.innerHTML = `<div class="flex items-center gap-2.5 min-w-0"><span class="check-icon material-symbols-outlined text-on-surface-variant text-xl shrink-0">radio_button_unchecked</span><span class="font-body-md text-body-md text-on-surface truncate"></span></div><span class="check-badge font-label-sm text-label-sm text-tertiary font-semibold shrink-0">Belum</span>`;
+      btn.querySelector('.truncate').textContent = text;
+      list.appendChild(btn);
+      input.value = '';
+      const total = document.querySelectorAll('.check-row').length;
+      const done = document.querySelectorAll('.check-row[data-checked="true"]').length;
+      document.getElementById('checklist-counter').textContent = done + ' / ' + total + ' selesai';
+      showToast('Progres "' + text + '" ditambahkan');
+    }
+
+    const workSteps = [
+      'Survei & Penawaran',
+      'Dijadwalkan',
+      'Dikerjakan',
+      'Selesai & Serah Terima'
+    ];
+    let currentWorkStep = 2; // index 2 = Dikerjakan
+
+    function advanceWorkStep() {
+      if (currentWorkStep >= workSteps.length - 1) return;
+      currentWorkStep++;
+      const nextLabel = workSteps[currentWorkStep];
+      const badge = document.querySelector('section:nth-of-type(1) span.inline-flex');
+      if (badge) {
+        badge.innerHTML = '<span class="material-symbols-outlined text-[14px]">build</span> ' + nextLabel;
+      }
+      const btn = document.getElementById('advance-work-btn');
+      if (btn) {
+        if (currentWorkStep >= workSteps.length - 1) {
+          btn.disabled = true;
+          btn.classList.add('opacity-60', 'cursor-not-allowed');
+          btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">verified</span><span>Pekerjaan Selesai</span>';
+        } else {
+          btn.innerHTML = '<span class="material-symbols-outlined text-[18px]">arrow_forward</span><span>Lanjut ke: ' + workSteps[currentWorkStep + 1] + '</span>';
+        }
+      }
+      showToast('Progres maju ke tahap: ' + nextLabel);
+    }
+  </script>
+
+
+</body></html>
