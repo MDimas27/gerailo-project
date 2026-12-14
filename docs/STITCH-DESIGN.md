@@ -57,6 +57,48 @@ hanya menyentuh lapisan presentasi.
 | landing_page_v4 | **BACKLOG C — pascalaunch** | Landing marketing desktop (hero, sebelum-sesudah, 3 pilar, harga Starter/Pro Rp49rb) — pengganti/penyempurna `/mulai` minimal; konten harga = kandidat review legal/billing |
 | design system | **BACKLOG C — tokens** | Instance Design System (DESIGN_V2) tidak terekspor otomatis via MCP (htmlCode n/a); token terbaca dari `code.html` per layar (identik §2 UI-UX) |
 
+### Layar & aset hasil ekspor 15 Des 2026 (re-baseline lokal founder; M1 K11)
+
+| Folder `design/stitch/` | Status / modul | Catatan |
+|---|---|---|
+| halaman_masuk_login | **M1 K3 — diimplementasi** | Desain menampilkan tombol Google → **tidak dibuat** (ruling Q1); teks "Buat Toko Gratis (30 Detik)" + trust footer dipakai |
+| halaman_daftar_akun_register | **M1 K4 — diimplementasi** | Checkbox consent di desain `checked` → **tidak diikuti** (tidak pre-checked, Q2); tombol Google tidak dibuat; teks marketing "Gratis 100%", "Setup 30 Detik", "Tanpa kartu kredit • 0% komisi transaksi" dipakai + flag `FOUNDER-REVIEW` |
+| verifikasi_kode_otp_email | **M1 K5 — diimplementasi** (`/auth/verify`) | Email penuh sesuai desain (keputusan K1); 6 kotak 48px, timer resend 60 dtk |
+| empty_state_toko_baru | **M1 K9a — diimplementasi** (Beranda saat belum ada pesanan) | Dipotong: kata "Layanan", "Muat Contoh Order untuk Belajar", tombol Notifikasi (Q4) |
+| keuangan_tab_laba_rugi · keuangan_tab_piutang_ump · keuangan_tab_rekap_harian | Selaras 0029 (sudah live) | Desain lokal = acuan tab Keuangan |
+| detail_produk_publik | Backlog/poles M9 (belum layar rute) | Kandidat cycle berikut |
+| pusat_notifikasi | **BACKLOG C** (FITUR-BARU, belum ada sumber data) | Tidak diimplementasi |
+| konfirmasi_pesanan_ke_whatsapp | Selaras M8/M4 (template WA existing) | Backlog poles |
+| konfirmasi_selesai_update_keuangan | **BACKLOG C** (interstitial dampak pembukuan) | Tidak diimplementasi |
+| form_tambah_produk_layanan_hpp · detail_layanan_quick_brief_wa · detail_update_progres_pekerjaan | **BACKLOG C** (Work Mode §5.2) | Tidak diimplementasi; form produk M2 existing tetap |
+| landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm | **BACKLOG C pascalaunch** | `/mulai` minimal tetap |
+| template_pesan_whatsapp_operasional | **BACKLOG C** | Template per-status sudah ada di `wa-update.ts` |
+| logo_splash_screen_gerailo · favicon_address_bar_gerailo_64x64 · icon_pwa_homescreen_gerailo_512x512 · image_2f71fc.png · screen_e68d36.png | Aset brand (sudah terpasang 23 Nov/7 Des) | Sumber ekspor; tidak memicu perubahan kode |
+| design_system.md · panduan_desain_ui_ux_umkm_whatsapp.md · gerailo_blueprint.md | Dokumen referensi (bukan layar) | Token final = `apps/web/src/index.css @theme` |
+
+### Mapping ikon Material Symbols → Lucide (M1 K11 — dokumentasi, bukan file runtime)
+
+Ruling #11/#122: implementasi **Lucide only**; `material-symbols-outlined` dilarang (guard global `apps/web/src/lib/ikon-guard.ts`). **Tidak ada** `src/lib/icon-map.ts` runtime (dead code — ACC PREP M1). Mapping nama ikon desain → komponen Lucide (atribut `data-icon` menjaga nama desain untuk selector smoke):
+
+| Material Symbols (desain) | Lucide | Catatan pemakaian |
+|---|---|---|
+| verified_user / verified | BadgeCheck | badge hero login, badge profil toko |
+| mail | Mail | field email login/register |
+| mark_email_read / mark_email_unread | MailCheck | info kode 6 digit, ikon OTP |
+| arrow_forward | ArrowRight | CTA submit auth |
+| arrow_back | ChevronLeft | tombol kembali / ganti email |
+| lock | Lock | trust footer auth |
+| bolt | Zap | badge daftar "Buka Toko Pertama" |
+| storefront | Store | pill "Katalog Rapi" |
+| local_shipping | Truck | pill "Tracking Klien" |
+| calculate | Calculator | pill "Hitung HPP" |
+| chevron_right | ChevronRight | checklist empty state |
+| check_circle | CheckCircle2 | toast, trust item katalog |
+| search_off | SearchX | empty state katalog |
+| link / chat | Link2 / MessageCircle | share & WA katalog |
+| format_image_left | Sparkles (pengganti visual) | trust section katalog |
+| settings · notifications | Settings · Bell | **notifikasi tidak diimplementasi** (backlog) |
+
 ## Divergensi & keputusan (mengikat)
 
 | Temuan di Stitch (project aktif `9722280792257201400`, re-baseline 7 Des) | Keputusan |
