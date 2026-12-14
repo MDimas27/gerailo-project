@@ -1,5 +1,5 @@
 import { Link, Navigate } from "react-router";
-import { Boxes, ClipboardList, PackagePlus, Sparkles } from "lucide-react";
+import { Boxes, ChevronRight, ClipboardList, PackagePlus, Sparkles } from "lucide-react";
 
 import { formatRupiah, pilihBarisBulan } from "@gerailo/shared";
 
@@ -110,6 +110,119 @@ export function HomePage() {
           : undefined,
     },
   ];
+
+  // M1 — Beranda Toko Baru (design/stitch/empty_state_toko_baru/code.html; Q4:
+  // kata "Layanan", "Muat Contoh Order", dan tombol Notifikasi DIPOTONG).
+  if (!adaOrder) {
+    const langkahMemulai = [
+      {
+        ke: "/products/new",
+        nomor: 1,
+        judul: "Tambah Produk Pertama",
+        ket: "Isi harga jual & modal (HPP) biar untung otomatis",
+      },
+      {
+        ke: "/paste",
+        nomor: 2,
+        judul: "Catat Order Pertama via Smart Paste",
+        ket: "Tempel chat WhatsApp pembeli, jadi order 3 detik",
+      },
+      {
+        ke: "/settings",
+        nomor: 3,
+        judul: "Bagikan Link Katalog ke Bio / Status WA",
+        ket: "Biar pembeli lihat katalog rapi & percaya",
+      },
+    ];
+    return (
+      <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 py-6">
+        <HeaderToko
+          judul="Beranda"
+          deskripsi={`${jenisLabel[business.jenis] ?? business.jenis} · ${
+            metodeLabel[business.metode_bayar] ?? business.metode_bayar
+          }`}
+        />
+
+        <section
+          data-m1="empty-hero"
+          className="rounded-2xl bg-primary-container text-on-primary p-5 shadow-md space-y-3"
+        >
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-semibold text-secondary-container">Toko Anda Sudah Siap!</span>
+            <span className="px-2 py-0.5 rounded-full bg-on-primary/15 text-[11px] font-semibold">
+              0/3 Langkah
+            </span>
+          </div>
+          <h1 className="text-lg font-extrabold leading-snug">Mulai Rapikan Order &amp; Laba Hari Ini</h1>
+          <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+            <div className="p-2 rounded-xl bg-on-primary/10">
+              <span className="text-[10px] text-secondary-container block">Order Aktif</span>
+              <span className="text-sm font-bold">0</span>
+            </div>
+            <div className="p-2 rounded-xl bg-on-primary/10">
+              <span className="text-[10px] text-secondary-container block">Omzet</span>
+              <span className="text-sm font-bold">Rp0</span>
+            </div>
+            <div className="p-2 rounded-xl bg-on-primary/10">
+              <span className="text-[10px] text-secondary-container block">Laba Bersih</span>
+              <span className="text-sm font-bold">Rp0</span>
+            </div>
+          </div>
+        </section>
+
+        <section
+          data-m1="empty-checklist"
+          className="bg-surface rounded-2xl border border-border p-4 shadow-xs space-y-3"
+        >
+          <div>
+            <h2 className="text-sm font-bold text-on-surface">3 Langkah Cepat Memulai</h2>
+            <p className="text-xs text-text-secondary mt-0.5">
+              Kerjakan pelan-pelan, tidak perlu sekaligus.
+            </p>
+          </div>
+          <div className="space-y-2.5">
+            {langkahMemulai.map((item, index) => (
+              <Link
+                key={item.ke}
+                to={item.ke}
+                data-m1="step"
+                className={`p-3.5 rounded-xl flex items-center justify-between gap-3 ${
+                  index === 0
+                    ? "bg-surface-container-low border border-primary/20"
+                    : "bg-background border border-border"
+                }`}
+              >
+                <div className="flex items-center gap-3">
+                  <div
+                    className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
+                      index === 0
+                        ? "bg-primary-container text-on-primary"
+                        : "bg-surface border border-border text-text-secondary"
+                    }`}
+                  >
+                    {item.nomor}
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-on-surface">{item.judul}</p>
+                    <p className="text-[11px] text-text-secondary">{item.ket}</p>
+                  </div>
+                </div>
+                <ChevronRight className="h-5 w-5 text-primary shrink-0" aria-hidden data-icon="chevron_right" />
+              </Link>
+            ))}
+          </div>
+        </section>
+
+        <section className="bg-surface rounded-2xl border border-dashed border-border p-5 text-center">
+          <p className="text-sm font-bold text-on-surface">Belum Ada Pesanan Hari Ini</p>
+          <p className="mt-1 text-xs text-text-secondary">
+            Pesanan yang Anda catat lewat tombol Paste di bawah atau dari Katalog Publik akan
+            muncul otomatis di sini.
+          </p>
+        </section>
+      </main>
+    );
+  }
 
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-6 px-5 py-10">
