@@ -191,3 +191,5 @@
 **Verdict: FIX.** Tag `g8i-production-v1` **DIBATALKAN** sampai T15 HIJAU (spek diperbaiki + fixture disiapkan) dan device buyer PASS. Perbaikan spek wajib diverifikasi ke `design/stitch/katalog_produk_publik/code.html` + `design-tokens.json`, bukan sekadar dibuat lulus.
 
 **Temuan non-blokir**: penomoran LESSONS melompat (#120 → #122) sementara plan ini merujuk `#121` yang tidak ada; commit M11/M12 sempat memakai Material Symbols/textContent lalu diperbaiki; guard `katalog-icons.test.ts` masih 1 file (utang untuk M1 K8).
+
+**Penutup 15 Des 2026**: T15 13/13 GREEN (229 assertion) → tag `g8i-production-v1` → `9ee5851` → produksi run `49347234255` (bundle `index-D46-o4_2.js`, Worker `93e4bac6-…`, rollback `4b56045f-…`) → review final MERGE (`review.json`), device buyer 7/8 (CEK-B7 N/A ruling Opsi 1), LESSONS #124, `docs/evidence/g8i/laporan-penutup.md`.

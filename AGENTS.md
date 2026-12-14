@@ -197,7 +197,7 @@ staging, (5) status di file ini diperbarui, (6) LESSONS-LEARNED diperbarui,
   (SEBELUM docs #75), production.yml run `49347234255` (quality+deploy success, approval founder), bundle
   `index-D46-o4_2.js`, Worker **`93e4bac6-2dd6-4a8a-9093-27cbe6f168f4`**, rollback `4b56045f-77b5-4e96-9f3f-d8ccc66f6ac9`
   (G8h), **nol migrasi** (remote up to date). Review final **MERGE** (`docs/evidence/g8i/review.json`).
-  Evidence G8h pasca-tag di-commit (`674776f`, 33 file). LESSONS belum ditambah (menunggu `/ecc-laporan`).
+  Evidence G8h pasca-tag di-commit (`674776f`, 33 file). LESSONS **#124**; laporan penutup `docs/evidence/g8i/laporan-penutup.md`.
   15 Des: `design/stitch/` diperbarui founder (17 code.html + layar baru termasuk **halaman_masuk_login,
   halaman_daftar_akun_register, verifikasi_kode_otp_email, empty_state_toko_baru**) — BELUM di-commit, menunggu ACC
   (mengubah SSoT visual + bisa memengaruhi paritas G8i). Rencana lengkap + Review: `plans/W4-G8I-KATALOG-FIDELITY.md`.
