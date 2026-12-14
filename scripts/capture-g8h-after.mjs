@@ -1,5 +1,6 @@
+/* eslint-disable no-undef */
 import { chromium } from "playwright";
-import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
+import { mkdirSync, readFileSync } from "node:fs";
 
 const baseURL = "https://gerailo-production.mdimas-jobs.workers.dev";
 const EVIDENCE = "docs/evidence/g8h/after";
