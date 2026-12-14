@@ -2,9 +2,10 @@ import { useQuery } from "@tanstack/react-query";
 
 import { supabase } from "@/lib/supabase";
 
-export function useBusinesses() {
+export function useBusinesses(options: { enabled?: boolean } = {}) {
   return useQuery({
     queryKey: ["businesses"],
+    enabled: options.enabled ?? true,
     queryFn: async () => {
       const { data, error } = await supabase
         .from("businesses")

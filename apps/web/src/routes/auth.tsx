@@ -5,7 +5,9 @@ import { ArrowRight, BadgeCheck, Calculator, Mail, MailCheck, Store, Truck, Zap 
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { loginSchema, registerSchema } from "@/lib/auth-schema";
+import { tujuanSetelahMasuk } from "@/lib/auth-redirect";
 import { KUNCI_OTP_EMAIL } from "@/lib/otp";
+import { useBusinesses } from "@/hooks/use-businesses";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 
@@ -262,9 +264,22 @@ function RegisterScreen() {
 
 export function AuthPage({ mode }: { mode: AuthMode }) {
   const { session } = useAuth();
+  const businesses = useBusinesses({ enabled: !!session });
 
   if (session) {
-    return <Navigate to="/" replace />;
+    if (businesses.isLoading) {
+      return <p className="p-6 text-sm text-muted">Memuat sesi...</p>;
+    }
+    const b = businesses.data?.[0];
+    return (
+      <Navigate
+        to={tujuanSetelahMasuk({
+          punyaUsaha: !!b,
+          onboardingSelesai: b?.onboarding_selesai ?? false,
+        })}
+        replace
+      />
+    );
   }
 
   return (

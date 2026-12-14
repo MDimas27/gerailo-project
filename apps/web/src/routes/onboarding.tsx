@@ -66,9 +66,9 @@ export function OnboardingPage() {
         // SUDAH_PUNYA_LANGGANAN dibiarkan (idempoten untuk re-onboarding).
       }
 
+      setStep(2);
       await queryClient.invalidateQueries({ queryKey: ["businesses"] });
       await queryClient.invalidateQueries({ queryKey: ["products"] });
-      setStep(2);
     },
   });
 
@@ -243,14 +243,27 @@ export function OnboardingPage() {
     total: 240000,
   };
 
-  const onSubmitStep3 = () => {
+  const onSubmitStep3 = async () => {
+    // Tandai onboarding selesai (kolom sudah ter-grant update 0002:19) supaya
+    // redirect login (K6, tujuanSetelahMasuk) tidak mengembalikan pengguna ke wizard.
+    try {
+      const businessId = businesses.data?.[0]?.id;
+      if (businessId) {
+        await supabase
+          .from("businesses")
+          .update({ onboarding_selesai: true })
+          .eq("id", businessId);
+        await queryClient.invalidateQueries({ queryKey: ["businesses"] });
+      }
+    } catch {
+      // best effort — jangan halangi pengguna masuk beranda
+    }
     navigate("/", { replace: true });
   };
 
   // Check for existing business
   if (businesses.data && businesses.data.length > 0) {
-    const firstBusiness = businesses.data[0];
-    if (firstBusiness && step === 1 && firstBusiness.onboarding_selesai) {
+    if (step === 1) {
       return <Navigate to="/" replace />;
     }
   }
