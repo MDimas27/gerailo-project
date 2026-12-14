@@ -191,6 +191,10 @@ staging, (5) status di file ini diperbarui, (6) LESSONS-LEARNED diperbarui,
   menyajikan bundle LAMA dari SW/cache (ikon Material + `\u00b7` literal muncul lagi) sampai `Muat ulang`; setelah
   reload via raw CDP (`scripts/device-cdp-reload.mjs`) ikon Lucide & teks benar → device buyer test WAJIB reload dulu.
   **Tag `g8i-production-v1` masih DIBATALKAN** sampai device buyer `/t/:token` PASS (`e8c955c3` terpasang 14 Des).
+  **Device buyer 14 Des = 7/8** (`docs/evidence/g8i/verify-device-buyer.md`): masking `0812-****-0001`, stepper 5 tahap,
+  chip kurir uppercase + resi/lacak, rotasi token lama 404 → baru 200, semua PASS; **CEK-B7 share WA GAGAL** karena
+  `get_public_order` memakai `jsonb_strip_nulls` dan bisnis uji tanpa `store_profiles.kontak` → tombol WA tidak dirender
+  (pre-existing M8; perbaikan = cycle DB terpisah = stop condition). **Tag menunggu ruling founder atas CEK-B7.**
   Evidence G8h pasca-tag di-commit (`674776f`, 33 file) → tree bersih. LESSONS belum ditambah (menunggu penutupan
   G8i). Rencana lengkap + Review: `plans/W4-G8I-KATALOG-FIDELITY.md`.
 

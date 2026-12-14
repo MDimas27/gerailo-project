@@ -1,0 +1,53 @@
+{
+  "stamp": "g8i-device-buyer-14dec",
+  "tanggal": "14 Des 2026",
+  "device": "e8c955c3 (23122PCD1G, Android 10, Chrome 158)",
+  "metode": "raw CDP 9223 (adb forward localabstract:chrome_devtools_remote) + am start VIEW; TANPA adb input",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundleStaging": "index-DBCTLfqT.js (CI 49334199755 @ c10b41c; Worker 72a185b4-…)",
+  "hasil": [
+    {
+      "nama": "CEK-B0 device terpasang",
+      "lulus": true,
+      "detail": "adb devices = e8c955c3 device; /json/version Android-Package=com.android.chrome"
+    },
+    {
+      "nama": "CEK-B1 halaman /t/:token render",
+      "lulus": true,
+      "detail": "order ORD-20261207-005 (DIKIRIM) tampil lengkap; screenshot after/buyer-hp-device-fullpage.png"
+    },
+    {
+      "nama": "CEK-B2 masking telepon pembeli",
+      "lulus": true,
+      "detail": "API telepon_masked=0812-****-0001; DOM 'Penerima: MASK-OK'; TIDAK ada telepon pembeli terbuka"
+    },
+    {
+      "nama": "CEK-B3 stepper 5 tahap",
+      "lulus": true,
+      "detail": "Pesanan dibuat → Pembayaran dikonfirmasi → Diproses → Dikirim → Selesai; label status manusiawi"
+    },
+    {
+      "nama": "CEK-B4 chip kurir uppercase + resi + lacak",
+      "lulus": true,
+      "detail": "text-transform=uppercase pada chip 'J&T'; resi JP 123/456; tautan Lacak paket ada"
+    },
+    {
+      "nama": "CEK-B5 rotasi token pembeli",
+      "lulus": true,
+      "detail": "rotate_share_token (owner RPC): token lama 404, token baru 200 (order ORD-20261207-005)"
+    },
+    {
+      "nama": "CEK-B6 cache PWA device",
+      "lulus": true,
+      "detail": "device menyajikan bundle LAMA (ikon Material + literal \\u00b7) sampai reload; setelah unregister SW+clear cache via CDP → ikon Lucide + teks benar (before/after screenshot)"
+    },
+    {
+      "nama": "CEK-B7 share WA di /t/:token",
+      "lulus": false,
+      "detail": "TIDAK ADA CTA WA: get_public_order mengembalikan kontak hanya jika store_profiles.kontak ada (jsonb_strip_nulls). Bisnis uji tanpa store_profiles/kontak. Pre-existing M8, bukan regresi G8i; butuh ruling founder (cycle M8 terpisah bila wajib)."
+    }
+  ],
+  "pii": "Token dibuang/masked; telepon pembeli masked; satu-satunya nomor terbuka = kontak toko (data toko uji)",
+  "ringkasan": { "total": 8, "lulus": 7, "gagal": 1 },
+  "catatan": "CEK-B7 tidak dapat diperbaiki di G8i: menyentuh RPC get_public_order/store_profiles = cycle DB terpisah (stop condition)."
+}
