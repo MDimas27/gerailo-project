@@ -5,14 +5,11 @@ import { ArrowRight, BadgeCheck, Calculator, Mail, MailCheck, Store, Truck, Zap 
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
 import { loginSchema, registerSchema } from "@/lib/auth-schema";
+import { KUNCI_OTP_EMAIL } from "@/lib/otp";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 
 type AuthMode = "login" | "register";
-
-// Kunci sessionStorage email OTP — diisi di sini, dibaca /auth/verify (K5).
-// Email penuh dibawa lewat sessionStorage (bukan URL) untuk menghindari PII di log.
-export const KUNCI_OTP_EMAIL = "m1-otp-email";
 
 function pesanGalatKirim(pesan: string): string {
   const m = pesan.toLowerCase();

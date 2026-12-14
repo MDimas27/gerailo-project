@@ -10,6 +10,7 @@ import { CustomerDetailPage } from "./routes/customers-detail.js";
 import { CustomersPage } from "./routes/customers.js";
 import { AuthPage } from "./routes/auth.js";
 import { AuthCallbackPage } from "./routes/auth-callback.js";
+import { AuthVerifyPage } from "./routes/auth-verify.js";
 import { HomePage } from "./routes/home.js";
 import { KatalogTokoPage } from "./routes/katalog-toko.js";
 import { LegalPage, NotFoundPage } from "./routes/legal.js";
@@ -89,6 +90,7 @@ const router = createBrowserRouter([
   },
   { path: "/auth/login", element: <AuthPage mode="login" /> },
   { path: "/auth/register", element: <AuthPage mode="register" /> },
+  { path: "/auth/verify", element: <AuthVerifyPage /> },
   { path: "/auth/callback", element: <AuthCallbackPage /> },
   {
     // Landing minimal (Task ④; statis, publik, tanpa query) + alias /daftar.
