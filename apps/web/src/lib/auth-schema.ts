@@ -12,4 +12,12 @@ export const loginSchema = z.object({
   email: emailSchema,
 });
 
+export const registerSchema = z.object({
+  email: emailSchema,
+  privacyConsent: z.literal(true, {
+    error: "Wajib menyetujui Kebijakan Privasi & Syarat Layanan",
+  }),
+});
+
 export type LoginInput = z.infer<typeof loginSchema>;
+export type RegisterInput = z.infer<typeof registerSchema>;

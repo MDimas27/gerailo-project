@@ -1,11 +1,10 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { ArrowRight, BadgeCheck, Mail, MailCheck } from "lucide-react";
+import { ArrowRight, BadgeCheck, Calculator, Mail, MailCheck, Store, Truck, Zap } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
-import { TEKS_CONSENT, butuhPersetujuan } from "@/lib/consent-pdp.js";
-import { loginSchema } from "@/lib/auth-schema";
+import { loginSchema, registerSchema } from "@/lib/auth-schema";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 
@@ -137,14 +136,15 @@ function RegisterScreen() {
   const [error, setError] = useState<string | null>(null);
 
   const kirim = async () => {
-    if (butuhPersetujuan(setuju)) {
-      setError(TEKS_CONSENT);
+    const parsed = registerSchema.safeParse({ email, privacyConsent: setuju });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Periksa data pendaftaran Anda.");
       return;
     }
     setBusy(true);
     setError(null);
     const { error: sendError } = await supabase.auth.signInWithOtp({
-      email: email.trim(),
+      email: parsed.data.email,
       options: {
         shouldCreateUser: true,
         emailRedirectTo: `${window.location.origin}/auth/callback`,
@@ -155,7 +155,7 @@ function RegisterScreen() {
       setBusy(false);
       return;
     }
-    sessionStorage.setItem(KUNCI_OTP_EMAIL, email.trim());
+    sessionStorage.setItem(KUNCI_OTP_EMAIL, parsed.data.email);
     setBusy(false);
     navigate("/auth/verify");
   };
@@ -163,56 +163,100 @@ function RegisterScreen() {
   return (
     <>
       <AuthModeTabs mode="register" />
+      <div className="space-y-2.5" data-m1="register-hero">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-primary text-[11px] font-bold">
+          <Zap className="h-3.5 w-3.5" aria-hidden data-icon="bolt" />
+          <span>Buka Toko Pertama • Setup 30 Detik</span>
+        </div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-on-surface">
+          Buat Akun Gerailo Gratis
+        </h1>
+        <p className="text-sm text-text-secondary leading-relaxed">
+          Satu tempat untuk katalog produk, link tracking order profesional, dan hitung HPP
+          otomatis.
+        </p>
+        <div className="flex flex-wrap gap-1.5 pt-0.5">
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface border border-border text-[11px] font-semibold text-on-surface">
+            <Store className="h-3.5 w-3.5 text-primary" aria-hidden data-icon="storefront" />
+            <span>Katalog Rapi</span>
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface border border-border text-[11px] font-semibold text-on-surface">
+            <Truck className="h-3.5 w-3.5 text-primary" aria-hidden data-icon="local_shipping" />
+            <span>Tracking Klien</span>
+          </span>
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface border border-border text-[11px] font-semibold text-on-surface">
+            <Calculator className="h-3.5 w-3.5 text-primary" aria-hidden data-icon="calculate" />
+            <span>Hitung HPP</span>
+          </span>
+        </div>
+      </div>
+
       <form
-        className="bg-surface rounded-card border border-border p-5 flex flex-col gap-4"
+        noValidate
+        className="bg-surface rounded-2xl border border-border p-5 shadow-sm space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
           void kirim();
         }}
       >
-        <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
-          Email
-          <input
-            type="email"
-            name="email"
-            autoComplete="email"
-            required
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            className="min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none"
-          />
-        </label>
-        <label className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary">
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-on-surface block" htmlFor="reg-email">
+            Alamat Email Anda
+          </label>
+          <div className="flex items-center h-12 rounded-xl bg-surface-container-low border border-border px-3.5 gap-2.5 focus-within:border-primary focus-within:bg-surface transition-colors">
+            <Mail className="h-[18px] w-[18px] text-text-secondary shrink-0" aria-hidden data-icon="mail" />
+            <input
+              id="reg-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="nama@email.com"
+              value={email}
+              disabled={busy}
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-text-secondary/70 focus:outline-none"
+            />
+          </div>
+          <p className="text-[11px] text-text-secondary">
+            Kami akan kirim kode verifikasi 6 digit ke email ini — tanpa perlu buat password.
+          </p>
+        </div>
+
+        {/* Consent PDP: TIDAK pre-checked (ruling K2/Q2); wajib aktif opt-in. */}
+        <label className="flex items-start gap-2.5 cursor-pointer select-none pt-0.5">
           <input
             type="checkbox"
             required
             checked={setuju}
             onChange={(event) => setSetuju(event.target.checked)}
-            className="mt-0.5 size-4 accent-primary"
+            className="mt-0.5 w-4 h-4 rounded border-border text-primary accent-[#005c55] shrink-0"
           />
-          <span>
+          <span className="text-xs text-on-surface-variant leading-relaxed">
             Saya menyetujui{" "}
-            <Link className="font-semibold text-primary underline-offset-4 hover:underline" to="/privasi">
+            <Link to="/privasi" className="font-semibold text-primary hover:underline">
               Kebijakan Privasi
             </Link>{" "}
             dan{" "}
-            <Link className="font-semibold text-primary underline-offset-4 hover:underline" to="/syarat">
+            <Link to="/syarat" className="font-semibold text-primary hover:underline">
               Syarat Layanan
-            </Link>
-            .
+            </Link>{" "}
+            Gerailo.
           </span>
         </label>
+
         {error ? (
-          <p role="alert" className="font-body-md font-medium text-status-danger">
+          <p role="alert" className="text-xs font-medium text-status-danger">
             {error}
           </p>
         ) : null}
+
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
+          className="w-full h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all disabled:opacity-60"
         >
-          {busy ? "Memproses..." : "Kirim kode"}
+          <span>{busy ? "Memproses..." : "Daftar & Kirim Kode Verifikasi"}</span>
+          <ArrowRight className="h-[18px] w-[18px]" aria-hidden data-icon="arrow_forward" />
         </button>
       </form>
     </>
@@ -247,6 +291,10 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
               <Link className="font-bold text-primary hover:underline" to="/auth/login">
                 Masuk di sini
               </Link>
+            </p>
+            {/* FOUNDER-REVIEW: teks desain (K2) — perlu ACC sebelum produksi */}
+            <p className="text-[11px] text-text-secondary">
+              Tanpa kartu kredit • 0% komisi transaksi
             </p>
           </AuthFooter>
         )
