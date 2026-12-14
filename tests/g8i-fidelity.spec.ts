@@ -3,7 +3,7 @@
 // Nilai eksak dari design/stitch/katalog_produk_publik/code.html + design-tokens.json.
 // GREEN = lulus:true dengan nilai aktual sesuai desain Stitch.
 import { chromium, test, type Browser, type Locator, type Page } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { appendFileSync, mkdirSync, writeFileSync } from "node:fs";
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
@@ -20,8 +20,19 @@ const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
-  // T15: jejak per-assertion ke stdout supaya kegagalan bisa diaudit tanpa membuka DOM.
+  // T15: jejak per-assertion ke stdout + NDJSON append-only supaya seluruh cek
+  // (lintas test) bisa diaudit; hasil-green.json hanya menangkap test terakhir
+  // karena Playwright memuat ulang modul per test.
   console.log(`${lulus ? "PASS" : "FAIL"} ${nama} :: ${detail}`);
+  try {
+    appendFileSync(
+      `${EVIDENCE}/hasil-assertions.ndjson`,
+      `${JSON.stringify({ nama, lulus, detail, at: new Date().toISOString() })}\n`,
+      "utf8",
+    );
+  } catch {
+    // direktori belum ada (beforeAll belum jalan) — abaikan, bukan kegagalan cek
+  }
 }
 
 async function gaya(sel: Locator, prop: string): Promise<string> {
