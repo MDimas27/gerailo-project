@@ -1,16 +1,1151 @@
 {
   "mode": "GREEN-vs-K1",
-  "bundleHarap": "index-DjrtZpCv.js",
+  "bundleHarap": "index-DBCTLfqT.js",
   "hasil": [
+    {
+      "nama": "GS0 bundle K1",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js harap=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS0b fixture slug resolved",
+      "lulus": true,
+      "detail": "slug=test-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS15 K1 header position fixed",
+      "lulus": true,
+      "detail": "position aktual=fixed harap=fixed"
+    },
+    {
+      "nama": "GS15 K1 header top 0",
+      "lulus": true,
+      "detail": "top aktual=0px harap=0px"
+    },
+    {
+      "nama": "GS15 K1 header z-index 50",
+      "lulus": true,
+      "detail": "zIndex aktual=50 harap=50"
+    },
+    {
+      "nama": "GS15 K1 header bg surface/90 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.999994 0.0000455678 0.0000200868 / 0.9) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS15 K1 header height 56px (h-14)",
+      "lulus": true,
+      "detail": "height aktual=56px harap=56px"
+    },
+    {
+      "nama": "GS15 K1 header pt-safe",
+      "lulus": true,
+      "detail": "paddingTop=0px (env-safe)"
+    },
+    {
+      "nama": "GS16 K1 back button exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS16 K1 back btn width 40px",
+      "lulus": true,
+      "detail": "width aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS16 K1 back btn height 40px",
+      "lulus": true,
+      "detail": "height aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS16 K1 back btn border-radius large (rounded-full)",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS16 K1 back btn color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS16 K1 back btn hover bg surface-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(228, 239, 253) harap rgb=228,239,253"
+    },
+    {
+      "nama": "GS17 K1 title exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS17 K1 title font-size 18px",
+      "lulus": true,
+      "detail": "fontSize aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS17 K1 title font-weight 600",
+      "lulus": true,
+      "detail": "fontWeight aktual=600 harap=600"
+    },
+    {
+      "nama": "GS17 K1 title color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS17 K1 slug exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS17 K1 slug font-size 11px",
+      "lulus": true,
+      "detail": "fontSize aktual=11px harap=11px"
+    },
+    {
+      "nama": "GS17 K1 slug color primary #005c55",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS18 K1 share button exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS18 K1 share btn width 40px",
+      "lulus": true,
+      "detail": "width aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS18 K1 share btn height 40px",
+      "lulus": true,
+      "detail": "height aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS18 K1 share btn border-radius large (rounded-full)",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS18 K1 share btn color primary #005c55",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS18 K1 share btn hover bg secondary-container/50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.907431 -0.0502413 -0.00061667 / 0.5) harap oklab(L=0.907, a=-0.05, b=-0.0006, alpha=0.5)"
+    },
+    {
+      "nama": "GS0 bundle K2",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js harap=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS0b fixture slug resolved & data setup (from beforeAll)",
+      "lulus": true,
+      "detail": "slug=test-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS19 K2 verified badge",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 logo image",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 status chip text",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 bio line-clamp-2",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 ekspedisi SiCepat",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 CTA Chat Toko",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 CTA Salin Link",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS19 K2 profil section bg surface",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS19 K2 logo width 64px",
+      "lulus": true,
+      "detail": "width aktual=64px harap=64px"
+    },
+    {
+      "nama": "GS19 K2 logo height 64px",
+      "lulus": true,
+      "detail": "height aktual=64px harap=64px"
+    },
+    {
+      "nama": "GS19 K2 logo rounded-xl",
+      "lulus": true,
+      "detail": "borderRadius aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS19 K2 status chip bg secondary-container/60 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.907423 -0.0501994 -0.000599623 / 0.6) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS19 K2 CTA Chat Toko height 44px (h-11)",
+      "lulus": true,
+      "detail": "height aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS19 K2 CTA Chat Toko bg primary",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS19 K2 CTA Chat Toko color on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS19 K2 CTA Salin Link height 44px (h-11)",
+      "lulus": true,
+      "detail": "height aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS19 K2 CTA Salin Link bg secondary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS19 K2 CTA Salin Link color on-secondary-container",
+      "lulus": true,
+      "detail": "color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS0 bundle K3",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS20 K3 tab 'Semua' exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS20 K3 tab active bg primary",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS20 K3 tab active color on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS20 K3 tab active font-weight 500",
+      "lulus": true,
+      "detail": "fontWeight aktual=500 harap=500"
+    },
+    {
+      "nama": "GS20 K3 tab active height 32px (h-8)",
+      "lulus": true,
+      "detail": "height aktual=32px harap=32px"
+    },
+    {
+      "nama": "GS20 K3 tab active rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS20 K3 tab active shadow-sm",
+      "lulus": true,
+      "detail": "boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px harap-prefix=rgb"
+    },
+    {
+      "nama": "GS20 K3 tab kategori exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS20 K3 tab inactive bg surface",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS20 K3 tab inactive color on-surface-variant",
+      "lulus": true,
+      "detail": "color aktual=rgb(62, 73, 71) harap=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS20 K3 tab inactive height 32px (h-8)",
+      "lulus": true,
+      "detail": "height aktual=32px harap=32px"
+    },
+    {
+      "nama": "GS20 K3 tab inactive rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS21 K3 count 'Semua (N)' exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS21 K3 count Semua format",
+      "lulus": true,
+      "detail": "text=Semua (6)"
+    },
+    {
+      "nama": "GS21 K3 count per kategori exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS21 K3 count kategori format",
+      "lulus": true,
+      "detail": "text=Semua (6)"
+    },
+    {
+      "nama": "GS21 K3 search input exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS21 K3 search input h-11",
+      "lulus": true,
+      "detail": "height aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS21 K3 search input rounded-xl",
+      "lulus": true,
+      "detail": "borderRadius aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS21 K3 clear button visible when input has text",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS21 K3 clear button clears input",
+      "lulus": true,
+      "detail": "value=''"
+    },
+    {
+      "nama": "GS0 bundle K5",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS23 K5 product card exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS23 K5 card display flex",
+      "lulus": true,
+      "detail": "display aktual=flex harap=flex"
+    },
+    {
+      "nama": "GS23 K5 image 96x96 exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS23 K5 image width 96px",
+      "lulus": true,
+      "detail": "width aktual=96px harap=96px"
+    },
+    {
+      "nama": "GS23 K5 image height 96px",
+      "lulus": true,
+      "detail": "height aktual=96px harap=96px"
+    },
+    {
+      "nama": "GS23 K5 image border-radius 8px (rounded-lg)",
+      "lulus": true,
+      "detail": "borderRadius aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS23 K5 price currency-body exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS23 K5 price font-family Inter (bukan monospace)",
+      "lulus": true,
+      "detail": "fontFamily aktual=Inter, ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif harap-prefix=Inter"
+    },
+    {
+      "nama": "GS23 K5 price font-size 18px (headline-sm)",
+      "lulus": true,
+      "detail": "fontSize aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS23 K5 price color primary #005c55",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS24 K5 strip bawah exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS24 K5 strip bg surface-container-low/70 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.965079 -0.0030385 -0.0162634 / 0.7) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS0 bundle K6",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS27 K6 bundle card exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS27 K6 bundle ring-primary/20",
+      "lulus": true,
+      "detail": "kelas aktual=flex flex-col overflow-hidden rounded-xl shadow-sm bg-surface ring-1 ring-[#005c55]/20 harap-mengandung=ring-[#005c55]/20"
+    },
+    {
+      "nama": "GS27 K6 badge Paket Hemat exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS27 K6 badge color primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS27 K6 badge font-weight 600",
+      "lulus": true,
+      "detail": "fontWeight aktual=600 harap=600"
+    },
+    {
+      "nama": "GS27 K6 bundle harga coret exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS27 K6 bundle harga coret color text-secondary #667085",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS27 K6 bundle harga coret text-decoration line-through",
+      "lulus": true,
+      "detail": "textDecoration aktual=line-through harap=line-through"
+    },
+    {
+      "nama": "GS27 K6 strip bundle exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS27 K6 strip bg secondary-container/40 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.907431 -0.0502413 -0.00061667 / 0.4) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS0 bundle K7",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS25 K7 chip Tersedia exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS25 K7 chip Tersedia color status-success #15803D",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS25 K7 dot Tersedia exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS25 K7 chip Menipis exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS25 K7 chip Menipis color status-warning #D97706",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS25 K7 chip Habis exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS25 K7 chip Habis color status-danger #DC2626",
+      "lulus": true,
+      "detail": "color aktual=rgb(220, 38, 38) harap=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS26 K7 CTA Pesan via WA exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS26 K7 CTA height 36px (h-9)",
+      "lulus": true,
+      "detail": "height aktual=36px harap=36px"
+    },
+    {
+      "nama": "GS26 K7 CTA bg primary #005c55",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS26 K7 CTA color on-primary white",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS26 K7 CTA font-size 13px (label-md)",
+      "lulus": true,
+      "detail": "fontSize aktual=13px harap=13px"
+    },
+    {
+      "nama": "GS26 K7 CTA font-weight 500",
+      "lulus": true,
+      "detail": "fontWeight aktual=500 harap=500"
+    },
+    {
+      "nama": "GS26 K7 CTA shadow-sm",
+      "lulus": true,
+      "detail": "boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 1px 3px 0px, rgba(0, 0, 0, 0.1) 0px 1px 2px -1px harap-prefix=rgb"
+    },
+    {
+      "nama": "GS28 K7 CTA disabled Habis exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS28 K7 CTA Habis bg surface-container #e4effd",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(228, 239, 253) harap=rgb(228, 239, 253)"
+    },
+    {
+      "nama": "GS28 K7 CTA Habis color text-secondary #3e4947",
+      "lulus": true,
+      "detail": "color aktual=rgb(62, 73, 71) harap=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS28 K7 CTA Habis text Hubungi toko",
+      "lulus": true,
+      "detail": "teks aktual=Hubungi toko harap=Hubungi toko"
+    },
+    {
+      "nama": "GS0 bundle K8",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS29 K8 empty icon exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS29 K8 empty icon width 56px (w-14)",
+      "lulus": true,
+      "detail": "width aktual=56px harap=56px"
+    },
+    {
+      "nama": "GS29 K8 empty icon height 56px (h-14)",
+      "lulus": true,
+      "detail": "height aktual=56px harap=56px"
+    },
+    {
+      "nama": "GS29 K8 empty icon rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS29 K8 empty icon bg surface-container #e4effd",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(228, 239, 253) harap=rgb(228, 239, 253)"
+    },
+    {
+      "nama": "GS29 K8 empty icon color outline #6e7977",
+      "lulus": true,
+      "detail": "color aktual=rgb(110, 121, 119) harap=rgb(110, 121, 119)"
+    },
+    {
+      "nama": "GS29 K8 empty title exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS29 K8 empty title font-size 18px (headline-sm)",
+      "lulus": true,
+      "detail": "fontSize aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS29 K8 empty title color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS29 K8 empty desc exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS29 K8 empty desc font-size 12px (body-sm)",
+      "lulus": true,
+      "detail": "fontSize aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS29 K8 empty desc color on-surface-variant #3e4947",
+      "lulus": true,
+      "detail": "color aktual=rgb(62, 73, 71) harap=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS29 K8 empty button exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS29 K8 empty button height 40px (h-10)",
+      "lulus": true,
+      "detail": "height aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS29 K8 empty button rounded-lg",
+      "lulus": true,
+      "detail": "borderRadius aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS29 K8 empty button bg secondary-container #bdece2",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS29 K8 empty button color on-secondary-container #416c65",
+      "lulus": true,
+      "detail": "color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS29 K8 empty button resets search",
+      "lulus": true,
+      "detail": "value=''"
+    },
+    {
+      "nama": "GS0 bundle K9",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS30 K9 trust icon exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS30 K9 trust icon color primary #005c55",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS30 K9 trust icon width 20px (Lucide h-5)",
+      "lulus": true,
+      "detail": "width aktual=20px harap=20px"
+    },
+    {
+      "nama": "GS30 K9 trust icon height 20px (Lucide h-5)",
+      "lulus": true,
+      "detail": "height aktual=20px harap=20px"
+    },
+    {
+      "nama": "GS30 K9 trust title exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS30 K9 trust title font-size 15px (label-lg)",
+      "lulus": true,
+      "detail": "fontSize aktual=15px harap=15px"
+    },
+    {
+      "nama": "GS30 K9 trust title color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS30 K9 trust check_circle exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS30 K9 trust check_circle color status-success #15803D",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS30 K9 trust check_circle width 18px (Lucide)",
+      "lulus": true,
+      "detail": "width aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS30 K9 trust check_circle height 18px (Lucide)",
+      "lulus": true,
+      "detail": "height aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS30 K9 trust item bg exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS30 K9 trust item bg surface-container-low/60 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.965079 -0.0030385 -0.0162634 / 0.6) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS0 bundle K10",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS31 K10 bottom bar exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS31 K10 bottom bar position fixed",
+      "lulus": true,
+      "detail": "position aktual=fixed harap=fixed"
+    },
+    {
+      "nama": "GS31 K10 bottom bar bottom 0",
+      "lulus": true,
+      "detail": "bottom aktual=0px harap=0px"
+    },
+    {
+      "nama": "GS31 K10 bottom bar z-index 40",
+      "lulus": true,
+      "detail": "zIndex aktual=40 harap=40"
+    },
+    {
+      "nama": "GS31 K10 bottom bar bg surface/95 (oklab)",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(1 0 5.96046e-8 / 0.95) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS31 K10 CTA Chat Toko via WA exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS31 K10 CTA height 44px (h-11)",
+      "lulus": true,
+      "detail": "height aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS31 K10 CTA border-radius 12px (rounded-xl)",
+      "lulus": true,
+      "detail": "borderRadius aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS31 K10 CTA bg primary #005c55",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS31 K10 CTA color on-primary white",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS31 K10 CTA font-size 15px (label-lg)",
+      "lulus": true,
+      "detail": "fontSize aktual=15px harap=15px"
+    },
+    {
+      "nama": "GS31 K10 CTA font-weight 600",
+      "lulus": true,
+      "detail": "fontWeight aktual=600 harap=600"
+    },
+    {
+      "nama": "GS31 K10 CTA shadow-md",
+      "lulus": true,
+      "detail": "boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px harap-prefix=rgb"
+    },
+    {
+      "nama": "GS31 K10 left text 'Pesan langsung tanpa daftar' exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS31 K10 left text color text-secondary #667085",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS31 K10 left text font-size 11px",
+      "lulus": true,
+      "detail": "fontSize aktual=11px harap=11px"
+    },
+    {
+      "nama": "GS31 K10 left text nama toko exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS31 K10 left text nama toko color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS31 K10 left text nama toko font-weight 600",
+      "lulus": true,
+      "detail": "fontWeight aktual=600 harap=600"
+    },
+    {
+      "nama": "GS0 bundle K11",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS32 K11 toast exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS32 K11 toast position fixed",
+      "lulus": true,
+      "detail": "position aktual=fixed harap=fixed"
+    },
+    {
+      "nama": "GS32 K11 toast top 64px (top-16)",
+      "lulus": true,
+      "detail": "top aktual=64px harap=64px"
+    },
+    {
+      "nama": "GS32 K11 toast z-index 50",
+      "lulus": true,
+      "detail": "zIndex aktual=50 harap=50"
+    },
+    {
+      "nama": "GS32 K11 toast bg inverse-surface #27313c",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(39, 49, 60) harap=rgb(39, 49, 60)"
+    },
+    {
+      "nama": "GS32 K11 toast color inverse-on-surface #e8f2ff",
+      "lulus": true,
+      "detail": "color aktual=rgb(232, 242, 255) harap=rgb(232, 242, 255)"
+    },
+    {
+      "nama": "GS32 K11 toast rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS32 K11 toast shadow-lg",
+      "lulus": true,
+      "detail": "boxShadow aktual=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.1) 0px 10px 15px -3px, rgba(0, 0, 0, 0.1) 0px 4px 6px -4px harap-prefix=rgb"
+    },
+    {
+      "nama": "GS32 K11 toast icon exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS32 K11 toast icon color primary-fixed #9cf2e8",
+      "lulus": true,
+      "detail": "color aktual=rgb(156, 242, 232) harap=rgb(156, 242, 232)"
+    },
+    {
+      "nama": "GS32 K11 toast icon width 18px (Lucide)",
+      "lulus": true,
+      "detail": "width aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS32 K11 toast icon height 18px (Lucide)",
+      "lulus": true,
+      "detail": "height aktual=18px harap=18px"
+    },
+    {
+      "nama": "GS32 K11 toast message exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS32 K11 toast message text",
+      "lulus": true,
+      "detail": "teks aktual=Tersalin ke clipboard! harap=/disalin|Tersalin/i"
+    },
+    {
+      "nama": "GS32 K11 toast message font-size 13px (label-md)",
+      "lulus": true,
+      "detail": "fontSize aktual=13px harap=13px"
+    },
+    {
+      "nama": "GS32 K11 share button exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS32 K11 toast shows on share click",
+      "lulus": true,
+      "detail": "toast classes: undefined"
+    },
+    {
+      "nama": "GS0 bundle K12",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS33 K12 header share btn exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS33 K12 header share btn width 40px (w-10)",
+      "lulus": true,
+      "detail": "width aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS33 K12 header share btn height 40px (h-10)",
+      "lulus": true,
+      "detail": "height aktual=40px harap=40px"
+    },
+    {
+      "nama": "GS33 K12 header share btn rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS33 K12 header share btn color primary #005c55",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS33 K12 header share icon exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS33 K12 header share icon width 22px",
+      "lulus": true,
+      "detail": "width aktual=22px harap=22px"
+    },
+    {
+      "nama": "GS33 K12 profil Salin Link btn exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS33 K12 profil Salin Link btn height 44px (h-11)",
+      "lulus": true,
+      "detail": "height aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS33 K12 profil Salin Link btn rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS33 K12 profil Salin Link btn bg secondary-container #bdece2",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS33 K12 profil Salin Link btn color on-secondary-container #416c65",
+      "lulus": true,
+      "detail": "color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS33 K12 profil link icon exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS33 K12 profil link icon width 20px",
+      "lulus": true,
+      "detail": "width aktual=20px harap=20px"
+    },
+    {
+      "nama": "GS33 K12 share click triggers toast",
+      "lulus": true,
+      "detail": "toast classes: undefined"
+    },
+    {
+      "nama": "GS0 bundle K13",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
+    },
+    {
+      "nama": "GS34 K13 Pesan via WA link exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K13 WA link href exists",
+      "lulus": true,
+      "detail": "href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS34 K13 WA link contains encoded text",
+      "lulus": true,
+      "detail": "href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS34 K13 WA link contains produk",
+      "lulus": true,
+      "detail": "href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS34 K13 WA link contains sumber",
+      "lulus": true,
+      "detail": "href=https://wa.me/6281299998888?text=Pesanan%20dari%20katalog%20Warung%20Smoke%20M8%0AProduk%3A%20Sambal%20Uji%0AQty%3A%201%0ASumber%3A%20https%3A%2F%2Fgerailo-staging.mdimas-jobs.workers.dev%2Ftoko%2Ftest-ui-mxckjjl0"
+    },
+    {
+      "nama": "GS34 K13 WA link target blank",
+      "lulus": true,
+      "detail": "target aktual=_blank harap=_blank"
+    },
+    {
+      "nama": "GS34 K13 WA link rel noreferrer",
+      "lulus": true,
+      "detail": "rel aktual=noreferrer harap=noreferrer"
+    },
     {
       "nama": "GS0 bundle K14",
       "lulus": true,
-      "detail": "aktual=/assets/index-DjrtZpCv.js"
+      "detail": "aktual=/assets/index-DBCTLfqT.js"
     },
     {
       "nama": "GS34 K14 product with gallery exists",
-      "lulus": false,
-      "detail": "count aktual=0 harap=1"
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery modal exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery modal position fixed",
+      "lulus": true,
+      "detail": "position aktual=fixed harap=fixed"
+    },
+    {
+      "nama": "GS34 K14 gallery modal z-index 50",
+      "lulus": true,
+      "detail": "zIndex aktual=50 harap=50"
+    },
+    {
+      "nama": "GS34 K14 gallery modal bg black/80",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0 0 0 / 0.8) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS34 K14 gallery image exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery image rounded-lg",
+      "lulus": true,
+      "detail": "borderRadius aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS34 K14 gallery close btn exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery close btn width 36px (h-9)",
+      "lulus": true,
+      "detail": "width aktual=36px harap=36px"
+    },
+    {
+      "nama": "GS34 K14 gallery close btn height 36px (h-9)",
+      "lulus": true,
+      "detail": "height aktual=36px harap=36px"
+    },
+    {
+      "nama": "GS34 K14 gallery close btn rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS34 K14 gallery prev btn exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery next btn exists",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery nav btn width 36px (h-9)",
+      "lulus": true,
+      "detail": "width aktual=36px harap=36px"
+    },
+    {
+      "nama": "GS34 K14 gallery nav btn height 36px (h-9)",
+      "lulus": true,
+      "detail": "height aktual=36px harap=36px"
+    },
+    {
+      "nama": "GS34 K14 gallery nav btn rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS34 K14 gallery thumbnails exist",
+      "lulus": true,
+      "detail": "count aktual=1 harap=1"
+    },
+    {
+      "nama": "GS34 K14 gallery thumb width 8px (w-2)",
+      "lulus": true,
+      "detail": "width aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS34 K14 gallery thumb height 8px (h-2)",
+      "lulus": true,
+      "detail": "height aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS34 K14 gallery thumb rounded-full",
+      "lulus": true,
+      "detail": "borderRadius aktual=3.35544e+07px (expected > 1000px for rounded-full)"
+    },
+    {
+      "nama": "GS34 K14 gallery modal closes on close btn click",
+      "lulus": true,
+      "detail": "count aktual=0 harap=0"
     }
   ]
 }
