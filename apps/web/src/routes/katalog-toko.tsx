@@ -310,12 +310,12 @@ function KartuProduk({
         {/* CTA: h-9 px-3.5 rounded-lg bg-primary text-on-primary font-label-md shadow-sm + chat icon FILL=1
             K7: Disabled saat Habis → span bg-surface-container text-secondary "Hubungi toko" */}
         {produk.status_stok === "Habis" ? (
-          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md items-center justify-center">
+          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md text-label-md items-center justify-center">
             Hubungi toko
           </span>
         ) : wa ? (
           <a
-            className="flex h-9 px-3.5 rounded-lg bg-[#005c55] text-white font-label-md items-center justify-center gap-1.5 shadow-sm"
+            className="flex h-9 px-3.5 rounded-lg bg-[#005c55] text-white font-label-md text-label-md items-center justify-center gap-1.5 shadow-sm"
             href={wa}
             onClick={() =>
               kirimEventKatalog("wa_click", { slug, item_id: produk.id })
@@ -327,7 +327,7 @@ function KartuProduk({
             Pesan via WA
           </a>
         ) : (
-          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md items-center justify-center">
+          <span className="flex h-9 px-3.5 rounded-lg bg-[#e4effd] text-[#3e4947] font-label-md text-label-md items-center justify-center">
             Hubungi toko
           </span>
         )}
