@@ -1,0 +1,56 @@
+{
+  "stamp": "m1-review-15dec",
+  "stamp_tanggal": "15 Des 2026",
+  "shotDir": "docs/evidence/m1/after/",
+  "bundle": "staging index-R8-MHMBy.js @ 695ce50 (CI 49419222990); job quality membangun index-DwlxPXwv.js (beda env, HARD-RULES §6)",
+  "ciRun": "49419222990 (quality=success, db-tests=success, db-migrate-staging=success, deploy-staging=success = 4/4)",
+  "versionId": "44c33003-0052-48d0-a3ed-5e325811fbf7",
+  "produksi": "TIDAK ADA — staging saja; tag produksi menunggu ACC founder atas teks marketing (K2) + verify manual ≤24 jam",
+  "ruang_lingkup": "M1 Phase 1 (9ee5851..695ce50): apps/web/src/components/auth/**, components/ui/input.tsx, hooks/use-businesses.ts, lib/{auth-schema,auth-redirect,otp,ikon-guard}.ts + tests, routes/{auth,auth-verify,home,onboarding}.tsx, main.tsx, tests/, scripts/. Area terlarang NOL: packages/ · supabase/ · apps/worker/ · money.ts · vite.config.ts · apps/web/index.html · routes/transaction.tsx. Nol migrasi/RPC/RLS/jurnal.",
+  "angka_test": {
+    "pgTAP": "Files=29, Tests=879 (nol DB)",
+    "vitest": "524 passed (73 file) — 504 + 20 test baru; target >=524 TERCAPAI",
+    "smoke": "tests/m1-auth-smoke.spec.ts: 72/72 assertion lulus (11 test, 23.6 dtk) vs staging index-R8-MHMBy.js",
+    "smokeScript": "scripts/smoke-auth.mjs 4/4 PASS",
+    "lint_typecheck_build": "hijau (CI quality success)",
+    "mojibake": "check:mojibake OK"
+  },
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "M1.1-K1..M1.8-K8 + K9a (empty state, deviasi PLAN), K9; ada commit kecil 'test(m1): hapus helper tak terpakai' (fix lint)." },
+    { "nama": "CEK2 area terlarang", "lulus": true, "detail": "Nol sentuhan packages/supabase/worker/money/vite.config/index.html/transaction.tsx (git diff --name-only)." },
+    { "nama": "CEK3 angka kanonik", "lulus": true, "detail": "pgTAP 879 tetap (nol DB) & Vitest 524 dari log CI hijau terakhir." },
+    { "nama": "CEK4 money", "lulus": true, "detail": "money.ts nol sentuhan; tidak ada Number() untuk uang di berkas M1." },
+    { "nama": "CEK5 jurnal-RLS", "lulus": true, "detail": "Nol DB/RPC/RLS; RLS tidak berubah." },
+    { "nama": "CEK6 secret+PII", "lulus": true, "detail": "Tidak ada secret; evidence bebas PII (email uji smoke-m1@test.local; token tidak ada)." },
+    { "nama": "CEK7 scope ACC", "lulus": true, "detail": "Google OAuth absen (G7 + GS-M1-07); Layanan/Sample Order/Notifikasi dipotong (GS-M1-10); consent tidak pre-checked (GS-M1-04); teks marketing desain dipakai + komentar FOUNDER-REVIEW; onboarding 30 detik tidak disentuh; Material Symbols diadopsi 0 (guard global G6)." },
+    { "nama": "CEK8 bukti RED", "lulus": true, "detail": "Smoke RED vs bundle pra-M1 index-DBCTLfqT.js = 15/21 FAIL (docs/evidence/m1/red-run/hasil.json); RED unit: auth-schema (module belum ada), otp (module belum ada), ikon-guard (module belum ada)." },
+    { "nama": "CEK9 tanpa produksi/tag", "lulus": true, "detail": "Tidak ada tag/deploy produksi; sesuai gate K2 (ACC teks marketing) + verify founder." },
+    { "nama": "CEK10 op-encoding-guard", "lulus": true, "detail": "check:mojibake hijau; ikon-guard global (detektor G5 + scan G6) menolak material-symbols, \\u00b7 literal, fa-*, .textContent=; katalog-icons.test.ts tetap ada." },
+    { "nama": "CEK11 consent gate register", "lulus": true, "detail": "Checkbox tidak pre-checked + atribut required (GS-M1-04); registerSchema privacyConsent z.literal(true) (G2); submit tanpa consent ditolak zod dengan pesan 'Wajib menyetujui...'; login tidak mewajibkan consent (G2)." }
+  ],
+  "smoke": {
+    "PASS": "72/72 assertion (11 test)",
+    "cakupan": "GS-M1-01..12 (login/register/OTP/empty state/guard/Input a11y) + regresi /products pemakai Input (inputs=2, 0 pageerror)",
+    "tidak_teruji_otomatis": "OTP nyata (email 6 digit) = founder-manual device — staging produksi masih magic-link default; halaman OTP diuji dengan pending email di sessionStorage."
+  },
+  "temuan": [
+    { "id": "F1", "jenis": "proses", "blokir": false, "detail": "Daftar 11 task PLAN tidak memuat implementasi layar empty_state_toko_baru padahal golden test GS-M1-08..10 ada → ditambahkan commit M1: K9a (deviasi PLAN dicatat)." },
+    { "id": "F2", "jenis": "scope", "blokir": false, "detail": "K6 menyentuh routes/onboarding.tsx (set onboarding_selesai=true saat selesai + redirect bila bisnis sudah ada) agar tujuanSetelahMasuk aman dipakai; tanpa ini semua bisnis pasca-0002 akan dipaksa ke wizard." },
+    { "id": "F3", "jenis": "marketing", "blokir": true, "detail": "Teks 'Gratis 100%', 'Buat Toko Gratis (30 Detik)', 'Setup 30 Detik', 'Tanpa kartu kredit', '0% komisi transaksi' = teks desain + komentar // FOUNDER-REVIEW; menunggu ACC founder sebelum produksi (K2)." },
+    { "id": "F4", "jenis": "regresi", "blokir": false, "detail": "components/ui/input.tsx diubah backward-compatible; smoke /products OK; suite regresi 11 halaman lain belum dijalankan di sesi ini." },
+    { "id": "F5", "jenis": "ui", "blokir": false, "detail": "Input error state awalnya diukur di <input> (border ada di wrapper) → spek smoke dikoreksi mengukur wrapper (bukan bug aplikasi)." },
+    { "id": "F6", "jenis": "docs", "blokir": false, "detail": "Mapping ikon Material→Lucide hanya dokumentasi di STITCH-DESIGN (K11); tidak ada file runtime icon-map.ts (keputusan ACC)." }
+  ],
+  "deviasi_plan": [
+    "Tidak ada task implementasi empty state di 11 task → M1: K9a (layar M1 ke-4).",
+    "K6 juga mengubah routes/onboarding.tsx (flag onboarding_selesai + guard bisnis existing).",
+    "auth.tsx dipecah: /auth/login + /auth/register (AuthPage) dan /auth/verify (AuthVerifyPage) dengan pending email di sessionStorage.",
+    "Ikon trust footer auth memakai Lucide Lock (Material Symbols tidak diadopsi)."
+  ],
+  "verdict": "MERGE",
+  "verdict_tanggal": "15 Des 2026",
+  "before": "docs/evidence/m1/red-run/hasil.json (bundle index-DBCTLfqT.js pra-M1)",
+  "after": "docs/evidence/m1/after/{login,register,otp,empty}-{hp,desktop}.png (staging index-R8-MHMBy.js)",
+  "prepVisual": "design/stitch/{halaman_masuk_login,halaman_daftar_akun_register,verifikasi_kode_otp_email,empty_state_toko_baru}/code.html (SSoT visual lokal; tanpa PNG)",
+  "tanpa_pii": true
+}

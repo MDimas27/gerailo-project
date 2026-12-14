@@ -178,6 +178,21 @@ staging, (5) status di file ini diperbarui, (6) LESSONS-LEARNED diperbarui,
 
 ## Status proyek (perbarui tiap sesi)
 
+- **15 Des 2026 — M1 Auth & Onboarding Phase 1 (K1–K11) = SELESAI STAGING, REVIEW `MERGE`, BELUM PRODUKSI.** 4 layar
+  desain Stitch lokal 15 Des terpasang: `/auth/login`, `/auth/register` (consent TIDAK pre-checked, tanpa tombol Google),
+  `/auth/verify` (OTP 6 kotak 48px, auto-advance/paste, email penuh via sessionStorage, timer 60 dtk), Beranda Toko Baru
+  (hero `primary-container` + 0/3 langkah + 3 langkah tanpa "Layanan"/Sample Order/Notifikasi). `components/ui/input.tsx`
+  backward-compatible (label/error/ikon + a11y; pemakai 11 file). Guard ikon global (`lib/ikon-guard.ts` detektor +
+  scan semua `routes/`+`components/`). Guard redirect `tujuanSetelahMasuk` + onboarding menandai `onboarding_selesai`
+  saat selesai. **CI `49419222990` @ `695ce50` 4/4**, staging `index-R8-MHMBy.js`, Worker `44c33003-…`; Vitest
+  **524** (73 file), pgTAP **29/879** tetap (nol DB); smoke `tests/m1-auth-smoke.spec.ts` **72/72 assertion** +
+  `scripts/smoke-auth.mjs` 4/4; RED vs bundle pra-M1 15/21 FAIL (`docs/evidence/m1/red-run/`); evidence AFTER
+  HP+desktop `docs/evidence/m1/after/`. **Deviasi**: empty state (layar M1 ke-4) tidak ada di daftar 11 task → commit
+  `M1: K9a`; K6 menyentuh `routes/onboarding.tsx`. **Menunggu**: ACC founder atas teks marketing desain ("Gratis 100%",
+  "Buat Toko Gratis (30 Detik)", "Setup 30 Detik", "Tanpa kartu kredit", "0% komisi transaksi" — komentar
+  `FOUNDER-REVIEW`) + verify manual founder (OTP nyata device) sebelum tag/deploy produksi. LESSONS **#125**. Lihat
+  `plans/W4-M1-AUTH-ONBOARDING.md` + `docs/evidence/m1/review.json`.
+
 - **15 Des 2026 — G8i K1–K14 (poles fidelity katalog publik) = SELESAI PRODUKSI (tag `g8i-production-v1` → `9ee5851`).**
   K1–K14 terimplementasi; CI **4/4 hijau** run `49197466334` @ `5684151`, bundle staging **`index-DjrtZpCv.js`**, Worker
   `04e60c8c-8fad-4024-9e0f-d633448841a0`; device Android `e8c955c3` (raw CDP 9223) **13/13 CEK katalog PASS**
