@@ -1,234 +1,117 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
+import { ArrowRight, BadgeCheck, Mail, MailCheck } from "lucide-react";
 
 import { useAuth } from "@/lib/auth";
 import { supabase } from "@/lib/supabase";
-import { TEKS_CONSENT, butuhPersetujuan, timestampSekarang } from "@/lib/consent-pdp.js";
+import { TEKS_CONSENT, butuhPersetujuan } from "@/lib/consent-pdp.js";
+import { loginSchema } from "@/lib/auth-schema";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
 
 type AuthMode = "login" | "register";
 
-export function AuthPage({ mode }: { mode: AuthMode }) {
-  const { session } = useAuth();
+// Kunci sessionStorage email OTP — diisi di sini, dibaca /auth/verify (K5).
+// Email penuh dibawa lewat sessionStorage (bukan URL) untuk menghindari PII di log.
+export const KUNCI_OTP_EMAIL = "m1-otp-email";
+
+function pesanGalatKirim(pesan: string): string {
+  const m = pesan.toLowerCase();
+  if (m.includes("signups not allowed") || m.includes("user not found")) {
+    return "Email belum terdaftar. Silakan daftar dulu.";
+  }
+  if (m.includes("rate limit") || m.includes("too many")) {
+    return "Terlalu banyak percobaan. Coba lagi beberapa saat.";
+  }
+  return "Gagal mengirim kode. Periksa email lalu coba lagi.";
+}
+
+function LoginScreen() {
   const navigate = useNavigate();
-  const [stage, setStage] = useState<"email" | "code">("email");
   const [email, setEmail] = useState("");
-  const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [setuju, setSetuju] = useState(false);
 
-  useEffect(() => {
-    if (stage !== "code") {
+  const kirim = async () => {
+    const parsed = loginSchema.safeParse({ email });
+    if (!parsed.success) {
+      setError(parsed.error.issues[0]?.message ?? "Periksa email Anda.");
       return;
     }
-
-    const timer = window.setInterval(() => {
-      void supabase.auth.getSession().then(({ data }) => {
-        if (data.session) {
-          navigate("/", { replace: true });
-        }
-      });
-    }, 3000);
-
-    return () => window.clearInterval(timer);
-  }, [navigate, stage]);
-
-  if (session) {
-    return <Navigate to="/" replace />;
-  }
-
-  const sendCode = async () => {
-    const trimmed = email.trim();
-
-    if (!trimmed) {
-      setError("Email wajib diisi.");
-      return;
-    }
-
-    if (butuhPersetujuan(setuju)) {
-      setError(TEKS_CONSENT);
-      return;
-    }
-
     setBusy(true);
     setError(null);
-    setNotice(null);
-
     const { error: sendError } = await supabase.auth.signInWithOtp({
-      email: trimmed,
+      email: parsed.data.email,
       options: {
-        shouldCreateUser: mode === "register",
+        shouldCreateUser: false,
         emailRedirectTo: `${window.location.origin}/auth/callback`,
       },
     });
-
     if (sendError) {
-      const message = sendError.message.toLowerCase();
-      setError(
-        message.includes("signups not allowed") || message.includes("user not found")
-          ? "Email belum terdaftar. Silakan daftar dulu."
-          : message.includes("rate limit") || message.includes("too many")
-            ? "Terlalu banyak percobaan. Coba lagi beberapa saat."
-            : "Gagal mengirim kode. Periksa email lalu coba lagi.",
-      );
-    } else {
-      setStage("code");
-      setNotice(`Kode dikirim ke ${trimmed}. Cek inbox (Mailpit saat lokal).`);
-    }
-
-    setBusy(false);
-  };
-
-  const verifyCode = async () => {
-    const token = code.trim();
-
-    if (token.length < 6) {
-      setError("Masukkan 6 digit kode dari email.");
-      return;
-    }
-
-    setBusy(true);
-    setError(null);
-
-    const { error: verifyError } = await supabase.auth.verifyOtp({
-      email: email.trim(),
-      token,
-      type: "email",
-    });
-
-    if (verifyError) {
-      setError("Kode tidak valid atau kedaluwarsa. Coba kirim ulang.");
+      setError(pesanGalatKirim(sendError.message));
       setBusy(false);
       return;
     }
-
-    // Consent PDP (Task ③): kolom sudah ter-grant update (0003:17); timestamp saja.
-    try {
-      await supabase
-        .from("businesses")
-        .update({ pdpr_consent_at: timestampSekarang() })
-        .in(
-          "id",
-          (await supabase.from("businesses").select("id")).data?.map((b) => b.id) ?? [],
-        );
-    } catch {
-      // best effort — jangan halangi login
-    }
-
-    navigate("/", { replace: true });
+    sessionStorage.setItem(KUNCI_OTP_EMAIL, parsed.data.email);
+    setBusy(false);
+    navigate("/auth/verify");
   };
 
-  const title = mode === "login" ? "Masuk ke Gerailo" : "Buat akun Gerailo";
-
   return (
-    <AuthLayout header={<AuthHeader />} footer={<AuthFooter />}>
-      <div className="flex flex-col gap-6">
-        <AuthModeTabs mode={mode} />
-      <div className="flex flex-col gap-2">
-        <p className="text-sm font-semibold uppercase tracking-wide text-primary">
-          Gerailo
-        </p>
-        <h1 className="font-headline-md font-semibold text-headline-md text-on-surface">{title}</h1>
-        <p className="font-body-md text-body-md text-text-secondary">
-          {stage === "email"
-            ? "Kami mengirim kode 6 digit ke emailmu, tanpa password."
-            : "Masukkan kode 6 digit dari email, atau klik tautan masuk di email."}
+    <>
+      <AuthModeTabs mode="login" />
+      <div className="space-y-2" data-m1="login-hero">
+        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-container-low text-primary text-[11px] font-bold">
+          <BadgeCheck className="h-3.5 w-3.5" aria-hidden data-icon="verified_user" />
+          <span>Akses Toko Terdaftar</span>
+        </div>
+        <h1 className="text-2xl font-extrabold tracking-tight text-on-surface">
+          Selamat Datang Kembali
+        </h1>
+        <p className="text-sm text-text-secondary leading-relaxed">
+          Masuk dengan email terdaftar untuk cek pesanan, progres kerja, dan laporan laba
+          bersih hari ini.
         </p>
       </div>
 
       <form
-        className="flex flex-col gap-4 rounded-card border border-border bg-surface p-5"
+        noValidate
+        className="bg-surface rounded-2xl border border-border p-5 shadow-sm space-y-4"
         onSubmit={(event) => {
           event.preventDefault();
-          void (stage === "email" ? sendCode() : verifyCode());
+          void kirim();
         }}
       >
-        {stage === "email" ? (
-          <>
-          <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
-            Email
-            <input
-              type="email"
-              name="email"
-              autoComplete="email"
-              required
-              value={email}
-              onChange={(event) => setEmail(event.target.value)}
-              placeholder="nama@email.com"
-              className="min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
-            />
+        <div className="space-y-1.5">
+          <label className="text-xs font-bold text-on-surface block" htmlFor="login-email">
+            Alamat Email Terdaftar
           </label>
-          {stage === "email" ? (
-            <label className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary">
-              <input
-                type="checkbox"
-                required
-                checked={setuju}
-                onChange={(event) => setSetuju(event.target.checked)}
-                className="mt-0.5 size-4 accent-primary"
-              />
-              <span>
-                Saya menyetujui{" "}
-                <Link
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
-                  to="/privasi"
-                >
-                  Kebijakan Privasi
-                </Link>{" "}
-                dan{" "}
-                <Link
-                  className="font-semibold text-primary underline-offset-4 hover:underline"
-                  to="/syarat"
-                >
-                  Syarat Layanan
-                </Link>
-                .
-              </span>
-            </label>
-          ) : null}
-          </>
-        ) : (
-          <>
-            <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
-              Kode verifikasi
-              <input
-                type="text"
-                name="code"
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={6}
-                required
-                value={code}
-                onChange={(event) => setCode(event.target.value)}
-                placeholder="123456"
-                className="min-h-12 rounded-xl bg-surface px-3 font-body-md font-normal text-body-md tracking-[0.3em] shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all"
-              />
-            </label>
-            <button
-              type="button"
-              className="self-start text-sm font-semibold text-primary underline-offset-4 hover:underline"
-              onClick={() => {
-                setStage("email");
-                setCode("");
-                setError(null);
-              }}
-            >
-              Ganti email
-            </button>
-          </>
-        )}
+          <div className="flex items-center h-12 rounded-xl bg-surface-container-low border border-border px-3.5 gap-2.5 focus-within:border-primary focus-within:bg-surface transition-colors">
+            <Mail className="h-[18px] w-[18px] text-text-secondary shrink-0" aria-hidden data-icon="mail" />
+            <input
+              id="login-email"
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              placeholder="nama@email.com"
+              value={email}
+              disabled={busy}
+              onChange={(event) => setEmail(event.target.value)}
+              className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-text-secondary/70 focus:outline-none"
+            />
+          </div>
+        </div>
 
-        {notice ? (
-          <p className="rounded-xl bg-secondary-container px-3 py-2 font-body-md text-body-md text-on-surface">
-            {notice}
-          </p>
-        ) : null}
+        <div className="p-3 rounded-xl bg-secondary-container/40 flex items-start gap-2.5 text-xs text-on-surface-variant leading-relaxed">
+          <MailCheck className="h-[18px] w-[18px] text-primary shrink-0 mt-0.5" aria-hidden data-icon="mark_email_read" />
+          <span>
+            Kami mengirim <strong>kode 6 digit</strong> ke email Anda. Aman tanpa perlu
+            mengingat password.
+          </span>
+        </div>
 
         {error ? (
-          <p role="alert" className="font-body-md font-medium text-body-md text-status-danger">
+          <p role="alert" className="text-xs font-medium text-status-danger">
             {error}
           </p>
         ) : null}
@@ -236,34 +119,140 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         <button
           type="submit"
           disabled={busy}
-          className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
+          className="w-full h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-bold text-sm flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all disabled:opacity-60"
         >
-          {busy
-            ? "Memproses..."
-            : stage === "email"
-              ? "Kirim kode"
-              : "Verifikasi dan masuk"}
+          <span>{busy ? "Memproses..." : "Kirim Kode Masuk (6 Digit)"}</span>
+          <ArrowRight className="h-[18px] w-[18px]" aria-hidden data-icon="arrow_forward" />
         </button>
       </form>
+    </>
+  );
+}
 
-      <p className="text-center font-body-md text-body-md text-text-secondary">
-        {mode === "login" ? (
-          <>
-            Belum punya akun?{" "}
-            <Link className="font-semibold text-primary" to="/auth/register">
-              Daftar
+function RegisterScreen() {
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [setuju, setSetuju] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  const kirim = async () => {
+    if (butuhPersetujuan(setuju)) {
+      setError(TEKS_CONSENT);
+      return;
+    }
+    setBusy(true);
+    setError(null);
+    const { error: sendError } = await supabase.auth.signInWithOtp({
+      email: email.trim(),
+      options: {
+        shouldCreateUser: true,
+        emailRedirectTo: `${window.location.origin}/auth/callback`,
+      },
+    });
+    if (sendError) {
+      setError(pesanGalatKirim(sendError.message));
+      setBusy(false);
+      return;
+    }
+    sessionStorage.setItem(KUNCI_OTP_EMAIL, email.trim());
+    setBusy(false);
+    navigate("/auth/verify");
+  };
+
+  return (
+    <>
+      <AuthModeTabs mode="register" />
+      <form
+        className="bg-surface rounded-card border border-border p-5 flex flex-col gap-4"
+        onSubmit={(event) => {
+          event.preventDefault();
+          void kirim();
+        }}
+      >
+        <label className="flex flex-col gap-1.5 font-body-md font-medium text-body-md text-on-surface">
+          Email
+          <input
+            type="email"
+            name="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            className="min-h-12 rounded-xl bg-surface px-3 font-body-md text-body-md shadow-sm outline-none"
+          />
+        </label>
+        <label className="flex items-start gap-2 font-body-sm text-body-sm text-text-secondary">
+          <input
+            type="checkbox"
+            required
+            checked={setuju}
+            onChange={(event) => setSetuju(event.target.checked)}
+            className="mt-0.5 size-4 accent-primary"
+          />
+          <span>
+            Saya menyetujui{" "}
+            <Link className="font-semibold text-primary underline-offset-4 hover:underline" to="/privasi">
+              Kebijakan Privasi
+            </Link>{" "}
+            dan{" "}
+            <Link className="font-semibold text-primary underline-offset-4 hover:underline" to="/syarat">
+              Syarat Layanan
             </Link>
-          </>
+            .
+          </span>
+        </label>
+        {error ? (
+          <p role="alert" className="font-body-md font-medium text-status-danger">
+            {error}
+          </p>
+        ) : null}
+        <button
+          type="submit"
+          disabled={busy}
+          className="min-h-12 rounded-lg bg-primary px-4 font-label-md font-semibold text-label-md text-on-primary disabled:opacity-60"
+        >
+          {busy ? "Memproses..." : "Kirim kode"}
+        </button>
+      </form>
+    </>
+  );
+}
+
+export function AuthPage({ mode }: { mode: AuthMode }) {
+  const { session } = useAuth();
+
+  if (session) {
+    return <Navigate to="/" replace />;
+  }
+
+  return (
+    <AuthLayout
+      header={<AuthHeader badge={mode === "register" ? "Gratis 100%" : undefined} />}
+      footer={
+        mode === "login" ? (
+          <AuthFooter>
+            <p className="text-xs text-text-secondary">
+              Belum punya toko di Gerailo?{" "}
+              {/* FOUNDER-REVIEW: teks desain (K2) — perlu ACC sebelum produksi */}
+              <Link className="font-bold text-primary hover:underline" to="/auth/register">
+                Buat Toko Gratis (30 Detik)
+              </Link>
+            </p>
+          </AuthFooter>
         ) : (
-          <>
-            Sudah punya akun?{" "}
-            <Link className="font-semibold text-primary" to="/auth/login">
-              Masuk
-            </Link>
-          </>
-        )}
-      </p>
-      </div>
+          <AuthFooter>
+            <p className="text-xs text-text-secondary">
+              Sudah punya toko di Gerailo?{" "}
+              <Link className="font-bold text-primary hover:underline" to="/auth/login">
+                Masuk di sini
+              </Link>
+            </p>
+          </AuthFooter>
+        )
+      }
+    >
+      {mode === "login" ? <LoginScreen /> : <RegisterScreen />}
     </AuthLayout>
   );
 }
