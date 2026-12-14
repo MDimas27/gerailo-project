@@ -161,7 +161,7 @@ test("GS-M1-11 Input error a11y (register email invalid)", async () => {
   const described = await input.getAttribute("aria-describedby");
   catat("GS-M1-11 aria-describedby error", !!described, `aria-describedby=${described}`);
   await cekTeks("GS-M1-11 pesan error tampil", pageAnon.locator("form"), /Format email tidak valid|email tidak valid/i);
-  const border = await gaya(input, "borderColor");
+  const border = await gaya(input.locator("xpath=.."), "borderColor");
   catat("GS-M1-11 border error status-danger", border === "rgb(220, 38, 38)", `borderColor=${border}`);
 });
 

@@ -1,0 +1,111 @@
+{
+  "mode": "RED",
+  "bundleHarap": "index-DBCTLfqT.js",
+  "hasil": [
+    {
+      "nama": "GS-M1-12 /auth/verify tanpa email → /auth/login",
+      "lulus": false,
+      "detail": "path=/auth/verify"
+    },
+    {
+      "nama": "GS-M1-12 tanpa sesi → /auth/login",
+      "lulus": true,
+      "detail": "path=/auth/login"
+    },
+    {
+      "nama": "GS-M1-12 sesi → / atau /onboarding",
+      "lulus": true,
+      "detail": "path=/"
+    },
+    {
+      "nama": "GS-M1-08 hero empty state ada",
+      "lulus": false,
+      "detail": "count=0 harap=1"
+    },
+    {
+      "nama": "GS-M1-08 hero bg primary-container #0f766e",
+      "lulus": false,
+      "detail": "MISSING selector; harap backgroundColor=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-M1-08 hero color on-primary",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS-M1-08 badge 0/3 langkah",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /0\\/3 Langkah/"
+    },
+    {
+      "nama": "GS-M1-08 h1 empty state",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks Mulai Rapikan Order & Laba Hari Ini"
+    },
+    {
+      "nama": "GS-M1-08 metrik Order Aktif 0",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Order Aktif/"
+    },
+    {
+      "nama": "GS-M1-08 metrik Omzet Rp0",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Omzet/"
+    },
+    {
+      "nama": "GS-M1-08 metrik Laba Bersih Rp0",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Laba Bersih/"
+    },
+    {
+      "nama": "GS-M1-09 checklist ada",
+      "lulus": false,
+      "detail": "count=0 harap=1"
+    },
+    {
+      "nama": "GS-M1-09 langkah 1 tanpa Layanan",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Tambah Produk Pertama/"
+    },
+    {
+      "nama": "GS-M1-09 langkah 2 Smart Paste",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Catat Order Pertama via Smart Paste/"
+    },
+    {
+      "nama": "GS-M1-09 langkah 3 bagikan katalog",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Bagikan Link Katalog/"
+    },
+    {
+      "nama": "GS-M1-09 3 item langkah",
+      "lulus": false,
+      "detail": "count=0 harap=3"
+    },
+    {
+      "nama": "GS-M1-10 absensi kata Layanan",
+      "lulus": false,
+      "detail": "count=1 harap=0"
+    },
+    {
+      "nama": "GS-M1-10 absensi Sample Order",
+      "lulus": true,
+      "detail": "0 teks sample order"
+    },
+    {
+      "nama": "GS-M1-10 absensi tombol Notifikasi",
+      "lulus": true,
+      "detail": "count=0 harap=0"
+    },
+    {
+      "nama": "Regresi /products termuat + ada input",
+      "lulus": true,
+      "detail": "inputs=2"
+    },
+    {
+      "nama": "Regresi /products tanpa pageerror",
+      "lulus": true,
+      "detail": "0 error"
+    }
+  ]
+}
