@@ -1,0 +1,436 @@
+{
+  "mode": "RED-vs-pra-sweep",
+  "bundleHarap": "index-CVFN1mu7.js",
+  "hasil": [
+    {
+      "nama": "GS0 bundle pra-sweep",
+      "lulus": true,
+      "detail": "aktual=/assets/index-CVFN1mu7.js harap=/assets/index-CVFN1mu7.js"
+    },
+    {
+      "nama": "GS0b fixture order resolved",
+      "lulus": true,
+      "detail": "orderId=1e722229…"
+    },
+    {
+      "nama": "GS15 D1 pill bg amber-50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 251, 235) harap=rgb(255, 251, 235)"
+    },
+    {
+      "nama": "GS15 D1 pill color warning",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS15 D1 header card bg surface",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS15 D1 tombol salin nomor ada",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "GS16 D2 dot selesai bg primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS16 D2 dot selesai color white",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS16 D2 dot aktif bg warning",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(245, 158, 11) harap=rgb(245, 158, 11)"
+    },
+    {
+      "nama": "GS16 D2 badge bg amber-50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 251, 235) harap=rgb(255, 251, 235)"
+    },
+    {
+      "nama": "GS16 D2 badge color warning",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS17 D3 pill aktif border primary-container",
+      "lulus": true,
+      "detail": "borderColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS17 D3 pill aktif text primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS17 D3 tahap aktif bg oklab",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.510931 -0.0854972 -0.00957102 / 0.05) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS17 D3 CTA lanjut bg primary-container",
+      "lulus": false,
+      "detail": "MISSING selector; harap backgroundColor=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS17 D3 CTA lanjut color white",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS18 D4 avatar bg secondary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS18 D4 avatar color on-secondary",
+      "lulus": true,
+      "detail": "color aktual=rgb(65, 108, 101) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS18 D4 avatar width 44px",
+      "lulus": true,
+      "detail": "width aktual=44px harap=44px"
+    },
+    {
+      "nama": "GS18 D4 WA bg emerald-50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(236, 253, 245) harap=rgb(236, 253, 245)"
+    },
+    {
+      "nama": "GS18 D4 WA color success",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS18 D4 alamat bg background",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(247, 248, 250) harap=rgb(247, 248, 250)"
+    },
+    {
+      "nama": "GS19 D5 foto 64x64",
+      "lulus": true,
+      "detail": "aktual=64pxx64px harap=64pxx64px"
+    },
+    {
+      "nama": "GS19 D5 chip varian bg surface-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(228, 239, 253) harap=rgb(228, 239, 253)"
+    },
+    {
+      "nama": "GS19 D5 chip varian color on-surface-variant",
+      "lulus": true,
+      "detail": "color aktual=rgb(62, 73, 71) harap=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS19 D5 badge stok bg emerald-50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(236, 253, 245) harap=rgb(236, 253, 245)"
+    },
+    {
+      "nama": "GS19 D5 badge stok color success",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS20 D6 audit bg surface-container-low",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(237, 244, 255) harap=rgb(237, 244, 255)"
+    },
+    {
+      "nama": "GS20 D6 total color primary-container",
+      "lulus": true,
+      "detail": "color aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS20 D6 absen 'gajian'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS20 D6 absen '#trx-'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS20 D6 absen 'divalidasi oleh'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS20 D6 absen 'diverifikasi'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS21 D7 callout bg amber-50",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(255, 251, 235) harap=rgb(255, 251, 235)"
+    },
+    {
+      "nama": "GS21 D7 angka color warning",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS22 D8 sticky fixed/sticky",
+      "lulus": true,
+      "detail": "position=fixed"
+    },
+    {
+      "nama": "GS22 D8 tagih bg secondary-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(189, 236, 242) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS22 D8 tagih color on-secondary",
+      "lulus": false,
+      "detail": "color aktual=rgb(65, 94, 91) harap=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS22 D8 catat bg primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS22 D8 catat color white",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS23 D9 sheet radius 16px",
+      "lulus": true,
+      "detail": "borderTopLeftRadius=16px"
+    },
+    {
+      "nama": "GS23 D9 panel sisa bg surface-container-low",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(237, 244, 255) harap=rgb(237, 244, 255)"
+    },
+    {
+      "nama": "GS23 D9 badge bg amber-100",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(254, 243, 199) harap=rgb(254, 243, 199)"
+    },
+    {
+      "nama": "GS23 D9 badge color warning",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS23 D9 ref transfer absen",
+      "lulus": true,
+      "detail": "adaRef=false"
+    },
+    {
+      "nama": "GS31 sticky tampil saat sisa>0",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "GS24 P1 border-left 4px",
+      "lulus": false,
+      "detail": "borderLeftWidth=MISSING"
+    },
+    {
+      "nama": "GS24 P1 border-left amber",
+      "lulus": false,
+      "detail": "MISSING selector; harap borderLeftColor=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS24 P1 angka warning",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS24 P1 UMP border primary",
+      "lulus": false,
+      "detail": "MISSING selector; harap borderLeftColor=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS25 P2 chip aktif bg primary-container",
+      "lulus": false,
+      "detail": "MISSING selector; harap backgroundColor=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS25 P2 chip aktif color white",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS25 P2 chip nonaktif bg surface",
+      "lulus": false,
+      "detail": "MISSING selector; harap backgroundColor=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS25 P2 chip nonaktif color on-surface-variant",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS26 P3 avatar 40px",
+      "lulus": true,
+      "detail": "width=40px"
+    },
+    {
+      "nama": "GS26 P3 avatar bg secondary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS26 P3 badge DP bg amber-100",
+      "lulus": false,
+      "detail": "MISSING selector; harap backgroundColor=rgb(254, 243, 199)"
+    },
+    {
+      "nama": "GS26 P3 badge DP color warning",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS26 P3 strip bg surface-container-low",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(237, 244, 255) harap=rgb(237, 244, 255)"
+    },
+    {
+      "nama": "GS26 P4 Tagih bg primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS26 P4 Tagih minHeight>=42",
+      "lulus": false,
+      "detail": "minHeight=40"
+    },
+    {
+      "nama": "GS26 P4 Catat bg surface-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(228, 235, 245) harap=rgb(228, 239, 253)"
+    },
+    {
+      "nama": "GS26 P4 Catat color primary",
+      "lulus": false,
+      "detail": "color aktual=rgb(15, 118, 110) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS27 P5 info bg oklab alpha",
+      "lulus": false,
+      "detail": "MISSING selector; harap prefix oklab("
+    },
+    {
+      "nama": "GS27 P5 ikon color primary",
+      "lulus": false,
+      "detail": "MISSING selector; harap color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS28 R1 label uppercase",
+      "lulus": true,
+      "detail": "textTransform aktual=uppercase harap=uppercase"
+    },
+    {
+      "nama": "GS28 R1 label color primary",
+      "lulus": false,
+      "detail": "color aktual=rgb(15, 118, 110) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS28 R1 chip bg secondary-container",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgb(189, 236, 242) harap=rgb(189, 236, 226)"
+    },
+    {
+      "nama": "GS28 R1 chip color primary",
+      "lulus": false,
+      "detail": "color aktual=rgb(15, 118, 110) harap=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS28 R1 selisih bg oklab",
+      "lulus": false,
+      "detail": "backgroundColor aktual=rgba(0, 0, 0, 0) harap-prefix=oklab("
+    },
+    {
+      "nama": "GS28 R1 CTA bg primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS28 R1 CTA minHeight>=44",
+      "lulus": false,
+      "detail": "minHeight=40"
+    },
+    {
+      "nama": "GS29 R3 subbaris order+pengeluaran",
+      "lulus": false,
+      "detail": "teks=MISSING"
+    },
+    {
+      "nama": "GS29 R3 masuk color success",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS29 R3 keluar color danger",
+      "lulus": true,
+      "detail": "color aktual=rgb(220, 38, 38) harap=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS29 R3 grid border-top",
+      "lulus": false,
+      "detail": "borderTopColor aktual=rgb(18, 28, 38) harap=rgb(230, 233, 237)"
+    },
+    {
+      "nama": "GS29 R3 absen 'seimbang'",
+      "lulus": true,
+      "detail": "adaSeimbang=false"
+    },
+    {
+      "nama": "GS30 absen 'gajian'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen '#trx-'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'divalidasi oleh'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'diverifikasi'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'loyal'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'order ke-'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'catatan tahap ini'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'koreksi ke tahap sebelumnya'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    },
+    {
+      "nama": "GS30 absen 'pesanan via whatsapp'",
+      "lulus": true,
+      "detail": "ditemukan=false"
+    }
+  ]
+}

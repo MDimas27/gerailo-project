@@ -1,0 +1,8 @@
+{
+  "perangkat": "e8c955c3 (CDP 9223, Android-Package com.android.chrome)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-BaRkLtrN.js",
+  "tanggal": "2026-12-11T10:25:25.930Z",
+  "catatan": "Pengaturan identitas = UI-only (RLS owner, tanpa RPC baru); halaman pembeli mengikuti perubahan di LINK SAMA. Data uji dikembalikan ke kondisi awal.",
+  "hasil": []
+}

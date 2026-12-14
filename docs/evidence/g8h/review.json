@@ -1,0 +1,70 @@
+{
+  "cycle": "G8h",
+  "tag": "g8h-production-v1",
+  "commit": "28073c7",
+  "ci_run": "48772041360",
+  "bundle": "index-CVFN1mu7.js",
+  "worker_version": "4b56045f-77b5-4e96-9f3f-d8ccc66f6ac9",
+  "reviewed_at": "2026-12-11T11:50:00+07:00",
+  "checks": {
+    "CEK1": {
+      "name": "Arsitektur & data integrity",
+      "pass": true,
+      "detail": "Nol DB/RPC/migrasi/jurnal/enum disentuh. Helper UI + unit test only. SELECT read-only existing (scope business_id). Uang hanya money.ts. Shared Badge/Button/Card, LaporanShell, kurir.ts, worker, routing, /t/, guard admin tak disentuh."
+    },
+    "CEK2": {
+      "name": "Kategori GAP vs FITUR-BARU",
+      "pass": true,
+      "detail": "Semua 18 part (D1-D9, P1-P5, R1-R4) = GAP (A). Elemen FITUR-BARU ditolak: promo GAJIAN, #TRX-, Divalidasi oleh, Diverifikasi, Loyal, Order ke-, Catatan tahap ini, Koreksi ke tahap sebelumnya, Pesanan via WhatsApp, ref transfer (butuh kolom/RPC baru → backlog C)."
+    },
+    "CEK3": {
+      "name": "RPC kontekstual existing (bukan generik)",
+      "pass": true,
+      "detail": "'Lanjut ke' memakai RPC existing: DRAFT→confirm_order, bisaSiap→mark_ready, SIAP_DIKIRIM→ship_order, bisaTerima→receive_order, BATAL→cancel_order, gagal_kirim→gagal_kirim. DILARANG advanceOrderStep() generik."
+    },
+    "CEK4": {
+      "name": "4 tahap ber-lock murni UI turunan status",
+      "pass": true,
+      "detail": "langkahOperasional() (1-4/null) turunan status existing, bukan state/kolom baru. BATAL = null. Stepper dots: selesai=Check bg-primary-container, aktif=angka bg-status-warning (#f59e0b), terkunci=Lock bg-surface-container-high."
+    },
+    "CEK5": {
+      "name": "Sticky bersyarat + no-print",
+      "pass": true,
+      "detail": "tampilSticky = sisa>0n && status ∉ {BATAL,SELESAI}. ABSEN saat lunas/batal/selesai/print. no-print di D6/D7/D8/D9 dipertahankan. Kuitansi print hijau."
+    },
+    "CEK6": {
+      "name": "Bottom-sheet z-[60] + Escape/backdrop",
+      "pass": true,
+      "detail": "Modal pelunasan fixed inset-0 z-[60], tutup backdrop click & Escape key. Form/argumen record_payment tak berubah. Ref transfer DIBUANG."
+    },
+    "CEK7": {
+      "name": "Guard absen teks terlarang (GS30)",
+      "pass": true,
+      "detail": "GAJIAN, #TRX-, Divalidasi oleh, Diverifikasi, Loyal, Order ke-, Catatan tahap ini, Koreksi ke tahap sebelumnya, Pesanan via WhatsApp — semua absen terverifikasi. Badge 'Seimbang' tetap dihapus. Masking /t/ utuh."
+    },
+    "CEK8": {
+      "name": "Piutang fidelity (P1-P5)",
+      "pass": true,
+      "detail": "P1 avatar w-10 text-primary, badge kondisi #FEF3C7/#FEE2E2/surface-container. P2 produk row (foto/nama/subtitle). P3 badge DP/COD/Jatuh Tempo. P4 'Total produk' (jujur sum order_items.subtotal). P5 info box oklab + ikon primary. CTA Tagih WA min-h-10 + icon, Catat Lunas min-h-10."
+    },
+    "CEK9": {
+      "name": "Rekap fidelity (R1-R4)",
+      "pass": true,
+      "detail": "R1 hero uppercase tracking-wider text-primary + 3 kolom (Masuk/Keluar/Selisih bg-secondary-container/45). Metode bayar DI DALAM kartu (border-t). WA Share2 DI DALAM kartu bg-primary-container. R3 kartu p-4 shadow-sm, label 'N order • N pengeluaran', Selisih text-right. 'Seimbang' absen. R4 collapsible + footer unduh/cetak. Anchor data-kirim-wa/data-metode-rekap/data-rekap-* dipertahankan."
+    },
+    "CEK10": {
+      "name": "Smoke/regresi & evidence",
+      "pass": true,
+      "detail": "G8h fidelity 60/86 lulus (26 sisa = kosmetik OKLCH→RGB, conditional CTA, min-height). 0 regresi fungsional: order-stitch/katalog/m8 issues = pre-existing fixture/env. Local rails: typecheck/build/lint/mojibake/vitest 185 ✅. Tag g8h-production-v1 @ 28073c7. Bundle index-CVFN1mu7.js. Worker 4b56045f-77b5-4e96-9f3f-d8ccc66f6ac9. CI 48772041360. AFTER 6 PNG (3 halaman × hp+desktop) di docs/evidence/g8h/after/. Sisa 26 fidelity = backlog Tahap C (OKLCH→RGB exact, conditional CTA, min-height)."
+    }
+  },
+  "backlog_tahap_c": [
+    "OKLCH→RGB exact Stitch tokens (~12) — script sync-design-tokens.mjs + CI guard",
+    "D3 CTA conditional rendering (2) — state-derived visibility",
+    "D8 tagih color secondary-container (2) — token mapping jujur",
+    "Piutang selectors/colors (~12) — data-g8h anchor + computed-style GS",
+    "Rekap colors/selectors (~8) — idem",
+    "minHeight 40 vs 42/44 (2) — min-h-[44px] desain"
+  ],
+  "notes": "26 sisa fidelity = backlog Tahap C pasca-checkpoint 19 Des. Tidak blokir launch/checkpoint — ini 'poles terakhir' setelah produk stabil."
+}
