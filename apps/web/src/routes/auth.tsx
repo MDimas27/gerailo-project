@@ -10,6 +10,7 @@ import { KUNCI_OTP_EMAIL } from "@/lib/otp";
 import { useBusinesses } from "@/hooks/use-businesses";
 import { AuthFooter, AuthHeader, AuthLayout } from "@/components/auth/auth-layout";
 import { AuthModeTabs } from "@/components/auth/auth-mode-tabs";
+import { Input } from "@/components/ui/input";
 
 type AuthMode = "login" | "register";
 
@@ -29,13 +30,15 @@ function LoginScreen() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorEmail, setErrorEmail] = useState<string | undefined>(undefined);
 
   const kirim = async () => {
     const parsed = loginSchema.safeParse({ email });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Periksa email Anda.");
+      setErrorEmail(parsed.error.issues[0]?.message ?? "Periksa email Anda.");
       return;
     }
+    setErrorEmail(undefined);
     setBusy(true);
     setError(null);
     const { error: sendError } = await supabase.auth.signInWithOtp({
@@ -80,25 +83,22 @@ function LoginScreen() {
           void kirim();
         }}
       >
-        <div className="space-y-1.5">
-          <label className="text-xs font-bold text-on-surface block" htmlFor="login-email">
-            Alamat Email Terdaftar
-          </label>
-          <div className="flex items-center h-12 rounded-xl bg-surface-container-low border border-border px-3.5 gap-2.5 focus-within:border-primary focus-within:bg-surface transition-colors">
-            <Mail className="h-[18px] w-[18px] text-text-secondary shrink-0" aria-hidden data-icon="mail" />
-            <input
-              id="login-email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="nama@email.com"
-              value={email}
-              disabled={busy}
-              onChange={(event) => setEmail(event.target.value)}
-              className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-text-secondary/70 focus:outline-none"
-            />
-          </div>
-        </div>
+        <Input
+          id="login-email"
+          label="Alamat Email Terdaftar"
+          type="email"
+          inputMode="email"
+          autoComplete="email"
+          placeholder="nama@email.com"
+          value={email}
+          disabled={busy}
+          error={errorEmail}
+          ikon={<Mail className="h-[18px] w-[18px]" aria-hidden data-icon="mail" />}
+          onChange={(event) => {
+            setEmail(event.target.value);
+            if (errorEmail) setErrorEmail(undefined);
+          }}
+        />
 
         <div className="p-3 rounded-xl bg-secondary-container/40 flex items-start gap-2.5 text-xs text-on-surface-variant leading-relaxed">
           <MailCheck className="h-[18px] w-[18px] text-primary shrink-0 mt-0.5" aria-hidden data-icon="mark_email_read" />
@@ -133,13 +133,21 @@ function RegisterScreen() {
   const [setuju, setSetuju] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [errorEmail, setErrorEmail] = useState<string | undefined>(undefined);
 
   const kirim = async () => {
     const parsed = registerSchema.safeParse({ email, privacyConsent: setuju });
     if (!parsed.success) {
-      setError(parsed.error.issues[0]?.message ?? "Periksa data pendaftaran Anda.");
+      const issueEmail = parsed.error.issues.find((i) => i.path[0] === "email");
+      const issueConsent = parsed.error.issues.find((i) => i.path[0] === "privacyConsent");
+      setErrorEmail(issueEmail?.message);
+      setError(
+        issueConsent?.message ??
+          (issueEmail ? null : (parsed.error.issues[0]?.message ?? "Periksa data pendaftaran Anda.")),
+      );
       return;
     }
+    setErrorEmail(undefined);
     setBusy(true);
     setError(null);
     const { error: sendError } = await supabase.auth.signInWithOtp({
@@ -199,23 +207,22 @@ function RegisterScreen() {
         }}
       >
         <div className="space-y-1.5">
-          <label className="text-xs font-bold text-on-surface block" htmlFor="reg-email">
-            Alamat Email Anda
-          </label>
-          <div className="flex items-center h-12 rounded-xl bg-surface-container-low border border-border px-3.5 gap-2.5 focus-within:border-primary focus-within:bg-surface transition-colors">
-            <Mail className="h-[18px] w-[18px] text-text-secondary shrink-0" aria-hidden data-icon="mail" />
-            <input
-              id="reg-email"
-              type="email"
-              inputMode="email"
-              autoComplete="email"
-              placeholder="nama@email.com"
-              value={email}
-              disabled={busy}
-              onChange={(event) => setEmail(event.target.value)}
-              className="w-full bg-transparent text-sm font-semibold text-on-surface placeholder:text-text-secondary/70 focus:outline-none"
-            />
-          </div>
+          <Input
+            id="reg-email"
+            label="Alamat Email Anda"
+            type="email"
+            inputMode="email"
+            autoComplete="email"
+            placeholder="nama@email.com"
+            value={email}
+            disabled={busy}
+            error={errorEmail}
+            ikon={<Mail className="h-[18px] w-[18px]" aria-hidden data-icon="mail" />}
+            onChange={(event) => {
+              setEmail(event.target.value);
+              if (errorEmail) setErrorEmail(undefined);
+            }}
+          />
           <p className="text-[11px] text-text-secondary">
             Kami akan kirim kode verifikasi 6 digit ke email ini — tanpa perlu buat password.
           </p>
