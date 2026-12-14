@@ -20,6 +20,8 @@ const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
+  // T15: jejak per-assertion ke stdout supaya kegagalan bisa diaudit tanpa membuka DOM.
+  console.log(`${lulus ? "PASS" : "FAIL"} ${nama} :: ${detail}`);
 }
 
 async function gaya(sel: Locator, prop: string): Promise<string> {
@@ -103,11 +105,34 @@ async function rest(metode: string, path: string, jwt: string): Promise<{ status
   return { status: res.status, data: teks.length > 0 ? JSON.parse(teks) : null };
 }
 
+// T15 fix: pemanggilan PATCH di fixture dulu menulis (path, "PATCH", body) padahal
+// signature rest() = (metode, path, jwt) → TypeError "not a valid HTTP method".
+// Helper terpisah supaya fixture staging bisa menulis (pola #105-4 spec-only fix).
+async function restWrite(
+  path: string,
+  body: unknown,
+  jwt: string,
+): Promise<{ status: number; data: unknown }> {
+  const res = await fetch(`${supabaseUrl}/rest/v1/${path}`, {
+    method: "PATCH",
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${jwt}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal",
+    },
+    body: JSON.stringify(body),
+  });
+  const teks = await res.text();
+  return { status: res.status, data: teks.length > 0 ? JSON.parse(teks) : null };
+}
+
 let jwtGlobal = "";
 let businessIdGlobal = "";
 let slugGlobal = "";
 
 test.beforeAll(async () => {
+  mkdirSync(EVIDENCE, { recursive: true });
   browser = await chromium.launch();
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   page = await context.newPage();
@@ -149,9 +174,9 @@ test.beforeAll(async () => {
     if (!rows[0]?.slug) {
       const slugUji = `smoke-katalog-${Date.now().toString(36).slice(-5)}`;
       console.log("Setting slug:", slugUji);
-      const patchResult = await rest(`store_profiles?business_id=eq.${businessIdGlobal}`, "PATCH", {
+      const patchResult = await restWrite(`store_profiles?business_id=eq.${businessIdGlobal}`, {
         slug: slugUji,
-      });
+      }, jwtGlobal);
       console.log("Patch slug result:", patchResult);
       slugGlobal = slugUji;
       await page.reload({ waitUntil: "domcontentloaded" });
@@ -159,26 +184,28 @@ test.beforeAll(async () => {
     
     // Pastikan katalog aktif + produk tampil (setup via REST)
     console.log("Setting katalog_aktif=true");
-    const katalogAktifResult = await rest(`store_profiles?business_id=eq.${businessIdGlobal}`, "PATCH", { katalog_aktif: true });
+    const katalogAktifResult = await restWrite(`store_profiles?business_id=eq.${businessIdGlobal}`, { katalog_aktif: true }, jwtGlobal);
     console.log("katalog_aktif result:", katalogAktifResult);
     
     // Ambil produk pertama dan set tampil_katalog: true
     const produk = (await rest(
+      "GET",
       `products?business_id=eq.${businessIdGlobal}&select=id,nama,tampil_katalog,aktif,foto_paths,kategori,deskripsi_singkat,harga_promo&order=created_at&limit=1`,
+      jwtGlobal,
     )) as { data: { id: string; nama: string; tampil_katalog: boolean; aktif: boolean; foto_paths: string[]; kategori: string | null; deskripsi_singkat: string | null; harga_promo: string | number | null }[] };
     console.log("Produk data:", JSON.stringify(produk.data));
     
     if (produk.data?.[0]?.id) {
       console.log("Setting tampil_katalog=true for product:", produk.data[0].id);
-      const productPatchResult = await rest(`products?id=eq.${produk.data[0].id}`, "PATCH", { tampil_katalog: true, aktif: true });
+      const productPatchResult = await restWrite(`products?id=eq.${produk.data[0].id}`, { tampil_katalog: true, aktif: true }, jwtGlobal);
       console.log("Product patch result:", productPatchResult);
       // Also set deskripsi_singkat if null
       if (!produk.data[0].deskripsi_singkat) {
-        await rest(`products?id=eq.${produk.data[0].id}`, "PATCH", { deskripsi_singkat: "Deskripsi produk uji untuk katalog." });
+        await restWrite(`products?id=eq.${produk.data[0].id}`, { deskripsi_singkat: "Deskripsi produk uji untuk katalog." }, jwtGlobal);
       }
       // Set kategori if null
       if (!produk.data[0].kategori) {
-        await rest(`products?id=eq.${produk.data[0].id}`, "PATCH", { kategori: "Makanan" });
+        await restWrite(`products?id=eq.${produk.data[0].id}`, { kategori: "Makanan" }, jwtGlobal);
       }
     }
     
