@@ -6,7 +6,23 @@
 // G8i K1–K14: layout ulang total mengikuti Stitch katalog_produk_publik/code.html
 import { useEffect, useState, useMemo, useRef } from "react";
 import { useParams } from "react-router";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import {
+  ArrowLeft,
+  BadgeCheck,
+  CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
+  Flame,
+  Link2,
+  MapPin,
+  MessageCircle,
+  Search,
+  SearchX,
+  Share2,
+  Sparkles,
+  Truck,
+  X,
+} from "lucide-react";
 import {
   formatRupiah,
   parseRupiah,
@@ -36,7 +52,7 @@ function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void })
             onClick={() => history.back()}
             type="button"
           >
-            <span className="material-symbols-outlined text-[24px]">arrow_back</span>
+            <ArrowLeft className="h-6 w-6" data-icon="arrow_back" aria-hidden />
           </button>
           <div className="flex flex-col min-w-0">
             <h1 className="font-headline-sm text-headline-sm text-on-surface truncate">
@@ -54,7 +70,7 @@ function HeaderKatalog({ slug, onShare }: { slug: string; onShare: () => void })
             onClick={onShare}
             type="button"
           >
-            <span className="material-symbols-outlined text-[22px]">share</span>
+            <Share2 className="h-[22px] w-[22px]" data-icon="share" aria-hidden />
           </button>
         </div>
       </div>
@@ -307,7 +323,7 @@ function KartuProduk({
             rel="noreferrer"
             target="_blank"
           >
-            <span className="material-symbols-outlined text-[16px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+            <MessageCircle className="h-4 w-4" data-icon="chat" aria-hidden />
             Pesan via WA
           </a>
         ) : (
@@ -439,14 +455,14 @@ export function KatalogTokoPage() {
                   <h2 className="font-headline-sm text-headline-sm text-on-surface truncate">
                     {toko.nama_toko}
                   </h2>
-                  <span className="material-symbols-outlined text-[18px] text-primary" style={{ fontVariationSettings: "'FILL' 1" }}>verified</span>
+                  <BadgeCheck className="h-[18px] w-[18px] text-primary shrink-0" data-icon="verified" aria-hidden />
                 </div>
                 <div className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/60 mb-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-status-success" aria-hidden />
-                  <span className="font-label-sm text-label-sm text-on-secondary-container">Buka \u00b7 Respon Cepat di WhatsApp</span>
+                  <span className="font-label-sm text-label-sm text-on-secondary-container">Buka · Respon Cepat di WhatsApp</span>
                 </div>
                 <div className="flex items-center gap-1 text-on-surface-variant font-body-sm text-body-sm">
-                  <span className="material-symbols-outlined text-[15px] text-primary">location_on</span>
+                  <MapPin className="h-[15px] w-[15px] text-primary shrink-0" data-icon="location_on" aria-hidden />
                   <span className="truncate">{toko.alamat_singkat ?? "Alamat belum diisi"}</span>
                 </div>
               </div>
@@ -460,7 +476,7 @@ export function KatalogTokoPage() {
             {/* Logistics Badges */}
             <div className="flex items-center gap-space-xs flex-wrap mt-3 pt-3 bg-surface-container-low p-2.5 rounded-lg">
               <div className="flex items-center gap-1 font-label-sm text-label-sm text-on-surface-variant mr-1">
-                <span className="material-symbols-outlined text-[16px] text-primary">local_shipping</span>
+                <Truck className="h-4 w-4 text-primary shrink-0" data-icon="local_shipping" aria-hidden />
                 <span>Ekspedisi:</span>
               </div>
               <span className="px-2 py-0.5 bg-surface text-on-surface rounded font-label-sm text-label-sm shadow-sm">SiCepat</span>
@@ -475,7 +491,7 @@ export function KatalogTokoPage() {
                 rel="noreferrer"
                 target="_blank"
               >
-                <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+                <MessageCircle className="h-5 w-5" data-icon="chat" aria-hidden />
                 <span>Chat Toko</span>
               </a>
               <button
@@ -483,7 +499,7 @@ export function KatalogTokoPage() {
                 onClick={handleShare}
                 type="button"
               >
-                <span className="material-symbols-outlined text-[20px]">link</span>
+                <Link2 className="h-5 w-5" data-icon="link" aria-hidden />
                 <span>Salin Link</span>
               </button>
             </div>
@@ -492,7 +508,7 @@ export function KatalogTokoPage() {
           {/* Sticky Search & Filter Header - K3 */}
           <div className="sticky top-14 z-30 pt-1 pb-3 -mx-gutter px-gutter bg-background/95 backdrop-blur-md">
             <div className="relative w-full mb-space-sm">
-              <span className="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-[20px]">search</span>
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-outline" data-icon="search" aria-hidden />
               <input
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
@@ -506,7 +522,7 @@ export function KatalogTokoPage() {
                   onClick={() => setSearchQuery("")}
                   type="button"
                 >
-                  <span className="material-symbols-outlined text-[16px]">close</span>
+                  <X className="h-4 w-4" data-icon="close" aria-hidden />
                 </button>
               ) : null}
             </div>
@@ -542,7 +558,7 @@ export function KatalogTokoPage() {
           {/* Announcement Banner - K4 (placeholder) */}
           <div className="flex items-center gap-space-sm bg-surface-container-high/60 p-space-sm rounded-xl mb-space-md">
             <div className="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary shrink-0">
-              <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>local_fire_department</span>
+              <Flame className="h-5 w-5" data-icon="local_fire_department" aria-hidden />
             </div>
             <div className="flex-1 min-w-0">
               <p className="font-label-md text-label-md text-on-surface font-semibold truncate">Garansi Segar &amp; Masak Tiap Hari</p>
@@ -555,7 +571,7 @@ export function KatalogTokoPage() {
             {produk.length === 0 ? (
               <div className="hidden flex-col items-center justify-center p-8 bg-surface rounded-xl shadow-sm text-center" id="noProductsFound">
                 <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-outline mb-3">
-                  <span className="material-symbols-outlined text-[32px]">search_off</span>
+                  <SearchX className="h-8 w-8" data-icon="search_off" aria-hidden />
                 </div>
                 <p className="font-headline-sm text-headline-sm text-on-surface">Produk Tidak Ditemukan</p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Coba gunakan kata kunci lain seperti cumi, roa, atau abon.</p>
@@ -570,7 +586,7 @@ export function KatalogTokoPage() {
             ) : filteredGrup.length === 0 ? (
               <div className="flex flex-col items-center justify-center p-8 bg-surface rounded-xl shadow-sm text-center" id="noProductsFound">
                 <div className="w-14 h-14 rounded-full bg-surface-container flex items-center justify-center text-outline mb-3">
-                  <span className="material-symbols-outlined text-[32px]">search_off</span>
+                  <SearchX className="h-8 w-8" data-icon="search_off" aria-hidden />
                 </div>
                 <p className="font-headline-sm text-headline-sm text-on-surface">Produk Tidak Ditemukan</p>
                 <p className="font-body-sm text-body-sm text-on-surface-variant mt-1 mb-4">Coba gunakan kata kunci lain seperti cumi, roa, atau abon.</p>
@@ -605,16 +621,16 @@ export function KatalogTokoPage() {
           {/* Trust & FAQ Section - K9 */}
           <section className="mt-space-xl p-space-lg bg-white rounded-xl shadow-sm flex flex-col gap-3">
             <h4 className="font-label-lg text-label-lg text-[#121c26] flex items-center gap-2">
-              <span className="material-symbols-outlined text-[#005c55] text-[20px]">format_image_left</span>
+              <Sparkles className="h-5 w-5 text-[#005c55]" data-icon="format_image_left" aria-hidden />
               <span>Kenapa Berbelanja di {toko.nama_toko}?</span>
             </h4>
             <div className="grid grid-cols-2 gap-2 text-[#3e4947] font-body-sm text-body-sm">
               <div className="flex items-start gap-2 bg-[#edf4ff]/60 p-2.5 rounded-lg">
-                <span className="material-symbols-outlined text-[#15803D] text-[18px] shrink-0">check_circle</span>
+                <CheckCircle2 className="h-[18px] w-[18px] text-[#15803D] shrink-0" data-icon="check_circle" aria-hidden />
                 <span>Minyak nabati kualitas prima, tanpa pengawet sintesis</span>
               </div>
               <div className="flex items-start gap-2 bg-[#edf4ff]/60 p-2.5 rounded-lg">
-                <span className="material-symbols-outlined text-[#15803D] text-[18px] shrink-0">check_circle</span>
+                <CheckCircle2 className="h-[18px] w-[18px] text-[#15803D] shrink-0" data-icon="check_circle" aria-hidden />
                 <span>Segel aluminium foil kedap udara &amp; anti-bocor</span>
               </div>
             </div>
@@ -634,7 +650,7 @@ export function KatalogTokoPage() {
               rel="noreferrer"
               target="_blank"
             >
-              <span className="material-symbols-outlined text-[20px]" style={{ fontVariationSettings: "'FILL' 1" }}>chat</span>
+              <MessageCircle className="h-5 w-5" data-icon="chat" aria-hidden />
               <span>Chat Toko via WA</span>
             </a>
           </div>
@@ -646,7 +662,7 @@ export function KatalogTokoPage() {
           className="fixed top-16 left-1/2 -translate-x-1/2 z-50 px-4 py-2 bg-[#27313c] text-[#e8f2ff] rounded-full shadow-lg font-label-md text-label-md flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"
           id="toastNotification"
         >
-          <span className="material-symbols-outlined text-[18px] text-[#9cf2e8]">check_circle</span>
+          <CheckCircle2 className="h-[18px] w-[18px] text-[#9cf2e8]" data-icon="check_circle" aria-hidden />
           <span id="toastMsg">Tersalin ke clipboard!</span>
         </div>
       </main>

@@ -325,8 +325,8 @@ test("G8i K2 GREEN fidelity GS19 Profil Toko Rich vs bundle K2", async () => {
   console.log("Page text sample:", pageText.substring(0, 500));
 
   // Simple presence checks using text content - more reliable than class selectors
-  // Verified badge (material-symbols-outlined with text 'verified')
-  const verifiedBadge = page.locator(".material-symbols-outlined:has-text('verified')").first();
+  // Verified badge (Lucide BadgeCheck, data-icon="verified")
+  const verifiedBadge = page.locator("[data-icon='verified']").first();
   await cekCount("GS19 K2 verified badge", verifiedBadge, 1);
   
   // Logo image
@@ -355,7 +355,7 @@ test("G8i K2 GREEN fidelity GS19 Profil Toko Rich vs bundle K2", async () => {
 
   // GS19 computed-style assertions - simplified to avoid XPath issues
   // Find profile section via verified badge ancestor using CSS selector
-  await cekGaya("GS19 K2 profil section bg surface", page.locator(".material-symbols-outlined:has-text('verified')").first().locator("xpath=ancestor::section[1]"), "backgroundColor", "rgb(255, 255, 255)");
+  await cekGaya("GS19 K2 profil section bg surface", page.locator("[data-icon='verified']").first().locator("xpath=ancestor::section[1]"), "backgroundColor", "rgb(255, 255, 255)");
   
   // Logo computed styles
   const logoEl = page.locator("img[alt^='Logo ']").first();
@@ -516,7 +516,7 @@ test("G8i K3 GREEN fidelity GS20-GS21 vs bundle K3", async () => {
   // Clear button visibility
   await searchInput.fill("test");
   await page.waitForTimeout(100);
-  const clearBtn = page.locator("button:has(.material-symbols-outlined:text('close'))").first();
+  const clearBtn = page.locator("button:has([data-icon='close'])").first();
   await cekCount("GS21 K3 clear button visible when input has text", clearBtn, 1);
   await clearBtn.click();
   await page.waitForTimeout(100);
@@ -1043,7 +1043,7 @@ test("G8i K9 RED fidelity GS30 vs bundle K8 (no K9)", async () => {
   await page.waitForTimeout(2000);
 
   // GS30 Trust Section - format_image_left icon text-primary text-[20px]
-  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') .material-symbols-outlined:has-text('format_image_left')").first();
+  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') [data-icon='format_image_left']").first();
   await cekCount("GS30 K9 trust icon ABSEN di K8", trustIcon, 0);
 
   // GS30 Trust Section - "Kenapa Berbelanja di {nama_toko}?"
@@ -1092,7 +1092,7 @@ test("G8i K9 GREEN fidelity GS30 vs bundle K9", async () => {
   await page.waitForTimeout(2000);
 
   // GS30 Trust Section - format_image_left icon text-primary text-[20px]
-  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') .material-symbols-outlined:has-text('format_image_left')").first();
+  const trustIcon = page.locator("section:has-text('Kenapa Berbelanja') [data-icon='format_image_left']").first();
   await cekCount("GS30 K9 trust icon exists", trustIcon, 1);
   await cekGaya("GS30 K9 trust icon color primary #005c55", trustIcon, "color", "rgb(0, 92, 85)");
   await cekGaya("GS30 K9 trust icon font-size 20px", trustIcon, "fontSize", "20px");
@@ -1279,7 +1279,7 @@ test("G8i K11 RED fidelity GS32 vs bundle K10 (no K11)", async () => {
   await cekCount("GS32 K11 toast style ABSEN di K10", page.locator("div[style*='bg-[#27313c]']").first(), 0);
 
   // GS32 Toast - check_circle text-primary-fixed
-  await cekCount("GS32 K11 toast icon ABSEN di K10", page.locator("#toastNotification .material-symbols-outlined").first(), 0);
+  await cekCount("GS32 K11 toast icon ABSEN di K10", page.locator("#toastNotification [data-icon='check_circle']").first(), 0);
 
   // GS32 Toast - message "Tersalin ke clipboard!"
   await cekCount("GS32 K11 toast message ABSEN di K10", page.locator("#toastMsg").first(), 0);
@@ -1335,7 +1335,7 @@ test("G8i K11 GREEN fidelity GS32 vs bundle K11", async () => {
   await cekGayaPrefix("GS32 K11 toast shadow-lg", toast, "boxShadow", "rgb");
 
   // GS32 Toast - check_circle text-primary-fixed #9cf2e8
-  const toastIcon = page.locator("#toastNotification .material-symbols-outlined").first();
+  const toastIcon = page.locator("#toastNotification [data-icon='check_circle']").first();
   await cekCount("GS32 K11 toast icon exists", toastIcon, 1);
   await cekGaya("GS32 K11 toast icon color primary-fixed #9cf2e8", toastIcon, "color", "rgb(156, 242, 232)");
   await cekGaya("GS32 K11 toast icon font-size 18px", toastIcon, "fontSize", "18px");
@@ -1397,15 +1397,15 @@ test("G8i K12 RED fidelity GS33 vs bundle K11 (no K12)", async () => {
   const headerShareBtn = page.locator("header button[aria-label='Bagikan link WhatsApp']").first();
   await cekCount("GS33 K12 header share btn ABSEN di K11", headerShareBtn, 0);
 
-  // GS33 Header share icon - material-symbols-outlined share
-  await cekCount("GS33 K12 header share icon ABSEN di K11", page.locator("header .material-symbols-outlined:has-text('share')").first(), 0);
+  // GS33 Header share icon - Lucide share
+  await cekCount("GS33 K12 header share icon ABSEN di K11", page.locator("header [data-icon='share']").first(), 0);
 
   // GS33 Profil "Salin Link" button - h-11 px-3.5 rounded-full bg-secondary-container text-on-secondary-container
   const profilShareBtn = page.locator("button:has-text('Salin Link')").first();
   await cekCount("GS33 K12 profil Salin Link btn ABSEN di K11", profilShareBtn, 0);
 
-  // GS33 Profil share icon - material-symbols-outlined link
-  await cekCount("GS33 K12 profil link icon ABSEN di K11", page.locator("button:has-text('Salin Link') .material-symbols-outlined:has-text('link')").first(), 0);
+  // GS33 Profil share icon - Lucide link
+  await cekCount("GS33 K12 profil link icon ABSEN di K11", page.locator("button:has-text('Salin Link') [data-icon='link']").first(), 0);
 
   const fail = hasil.filter((h) => !h.lulus);
   console.log(`G8i K12 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K12 share link ABSEN in K11), ${fail.length} FAIL`);
@@ -1452,10 +1452,10 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
   await cekGaya("GS33 K12 header share btn rounded-full", headerShareBtn, "borderRadius", "9999px");
   await cekGaya("GS33 K12 header share btn color primary #005c55", headerShareBtn, "color", "rgb(0, 92, 85)");
 
-  // GS33 Header share icon - material-symbols-outlined share
-  const headerShareIcon = page.locator("header .material-symbols-outlined:has-text('share')").first();
+  // GS33 Header share icon - Lucide share
+  const headerShareIcon = page.locator("header [data-icon='share']").first();
   await cekCount("GS33 K12 header share icon exists", headerShareIcon, 1);
-  await cekGaya("GS33 K12 header share icon font-size 22px", headerShareIcon, "fontSize", "22px");
+  await cekGaya("GS33 K12 header share icon width 22px", headerShareIcon, "width", "22px");
 
   // GS33 Profil "Salin Link" button - h-11 px-3.5 rounded-full bg-secondary-container #bdece2 text-on-secondary-container #416c65
   const profilShareBtn = page.locator("button:has-text('Salin Link')").first();
@@ -1465,10 +1465,10 @@ test("G8i K12 GREEN fidelity GS33 vs bundle K12", async () => {
   await cekGaya("GS33 K12 profil Salin Link btn bg secondary-container #bdece2", profilShareBtn, "backgroundColor", "rgb(189, 236, 226)");
   await cekGaya("GS33 K12 profil Salin Link btn color on-secondary-container #416c65", profilShareBtn, "color", "rgb(65, 108, 101)");
 
-  // GS33 Profil share icon - material-symbols-outlined link
-  const profilShareIcon = page.locator("button:has-text('Salin Link') .material-symbols-outlined:has-text('link')").first();
+  // GS33 Profil share icon - Lucide link
+  const profilShareIcon = page.locator("button:has-text('Salin Link') [data-icon='link']").first();
   await cekCount("GS33 K12 profil link icon exists", profilShareIcon, 1);
-  await cekGaya("GS33 K12 profil link icon font-size 20px", profilShareIcon, "fontSize", "20px");
+  await cekGaya("GS33 K12 profil link icon width 20px", profilShareIcon, "width", "20px");
 
   // Test share triggers toast
   await profilShareBtn.click();
@@ -1615,13 +1615,13 @@ test("G8i K14 RED fidelity GS34 vs bundle K13 (no K14 gallery modal)", async () 
   await cekCount("GS34 K14 gallery modal ABSEN di K13", galleryModal, 0);
 
   // GS34 Gallery navigation - ChevronLeft/Right buttons
-  await cekCount("GS34 K14 gallery nav buttons ABSEN di K13", page.locator("button:has(.fa-chevron-left), button:has(.fa-chevron-right)").first(), 0);
+  await cekCount("GS34 K14 gallery nav buttons ABSEN di K13", page.locator("button[aria-label='Foto sebelumnya'], button[aria-label='Foto berikutnya']").first(), 0);
 
   // GS34 Gallery thumbnails - dots indicator
   await cekCount("GS34 K14 gallery thumbnails ABSEN di K13", page.locator("div.flex.justify-center.gap-1.5 button.h-2.w-2").first(), 0);
 
   // GS34 Gallery close button - X icon
-  await cekCount("GS34 K14 gallery close btn ABSEN di K13", page.locator("button:has(.fa-times), button:has(.fa-xmark)").first(), 0);
+  await cekCount("GS34 K14 gallery close btn ABSEN di K13", page.locator("button[aria-label='Tutup galeri']").first(), 0);
 
   const fail = hasil.filter((h) => !h.lulus);
   console.log(`G8i K14 RED: ${hasil.length - fail.length}/${hasil.length} lulus (expected K14 gallery modal ABSEN in K13), ${fail.length} FAIL`);
@@ -1681,15 +1681,15 @@ test("G8i K14 GREEN fidelity GS34 vs bundle K14", async () => {
   await cekGaya("GS34 K14 gallery image rounded-lg", galleryImage, "borderRadius", "0.5rem");
 
   // GS34 Gallery close button - absolute right-1 top-1 h-9 w-9 rounded-full bg-black/60
-  const galleryCloseBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-xmark), div.fixed.inset-0.z-50 button:has(.fa-times)").first();
+  const galleryCloseBtn = page.locator("div.fixed.inset-0.z-50 button[aria-label='Tutup galeri']").first();
   await cekCount("GS34 K14 gallery close btn exists", galleryCloseBtn, 1);
   await cekGaya("GS34 K14 gallery close btn width 36px (h-9)", galleryCloseBtn, "width", "36px");
   await cekGaya("GS34 K14 gallery close btn height 36px (h-9)", galleryCloseBtn, "height", "36px");
   await cekGaya("GS34 K14 gallery close btn rounded-full", galleryCloseBtn, "borderRadius", "9999px");
 
   // GS34 Gallery navigation - ChevronLeft/Right buttons
-  const galleryPrevBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-chevron-left)").first();
-  const galleryNextBtn = page.locator("div.fixed.inset-0.z-50 button:has(.fa-chevron-right)").first();
+  const galleryPrevBtn = page.locator("div.fixed.inset-0.z-50 button[aria-label='Foto sebelumnya']").first();
+  const galleryNextBtn = page.locator("div.fixed.inset-0.z-50 button[aria-label='Foto berikutnya']").first();
   await cekCount("GS34 K14 gallery prev btn exists", galleryPrevBtn, 1);
   await cekCount("GS34 K14 gallery next btn exists", galleryNextBtn, 1);
   await cekGaya("GS34 K14 gallery nav btn width 36px (h-9)", galleryPrevBtn, "width", "36px");
