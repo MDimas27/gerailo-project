@@ -3,7 +3,7 @@
 // Flow submit diuji dengan route intercept (tidak menulis data staging);
 // RPC nyata diuji pgTAP/CI. RED: dijalankan vs bundle pra-E6 (rute belum ada).
 import { chromium, test, type Browser, type BrowserContext, type Locator, type Page } from "@playwright/test";
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, appendFileSync, writeFileSync } from "node:fs";
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
@@ -23,6 +23,15 @@ const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 function catat(nama: string, lulus: boolean, detail: string) {
   hasil.push({ nama, lulus, detail });
   console.log(`${lulus ? "PASS" : "FAIL"} ${nama} :: ${detail}`);
+  try {
+    appendFileSync(
+      `${EVIDENCE}/hasil-assertions.ndjson`,
+      `${JSON.stringify({ nama, lulus, detail })}\n`,
+      "utf8",
+    );
+  } catch {
+    // direktori belum ada
+  }
 }
 
 async function gaya(sel: Locator, prop: string): Promise<string> {
@@ -44,6 +53,7 @@ async function cekAda(nama: string, sel: Locator, harap: number) {
   catat(nama, n === harap, `count=${n} harap=${harap}`);
 }
 async function buka(jalur: string, pageArg: Page = page) {
+  sudahBuat = false;
   await pageArg.goto(`${baseURL}${jalur}${jalur.includes("?") ? "&" : "?"}b=${Date.now()}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
