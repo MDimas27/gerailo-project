@@ -1,0 +1,21 @@
+{
+  "mode": "RED",
+  "bundleHarap": "index-CsiGWkou.js",
+  "hasil": [
+    {
+      "nama": "GS-M1-12 step 0 → /onboarding-cepat",
+      "lulus": false,
+      "detail": "path=/onboarding harap=/onboarding-cepat"
+    },
+    {
+      "nama": "GS-M1-12 step 1 → /onboarding",
+      "lulus": true,
+      "detail": "path=/onboarding harap=/onboarding"
+    },
+    {
+      "nama": "GS-M1-12 selesai → /",
+      "lulus": true,
+      "detail": "path=/ harap=/"
+    }
+  ]
+}

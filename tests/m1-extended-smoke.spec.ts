@@ -17,6 +17,8 @@ let browser: Browser;
 let ctx: BrowserContext;
 let page: Page;
 let sudahBuat = false;
+let bisnisVerify: Array<Record<string, unknown>> = [];
+let bisnisFull: Array<Record<string, unknown>> = [];
 const panggilan: { path: string; method: string; body: unknown }[] = [];
 const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 
@@ -54,6 +56,8 @@ async function cekAda(nama: string, sel: Locator, harap: number) {
 }
 async function buka(jalur: string, pageArg: Page = page) {
   sudahBuat = false;
+  bisnisVerify = [];
+  bisnisFull = [];
   await pageArg.goto(`${baseURL}${jalur}${jalur.includes("?") ? "&" : "?"}b=${Date.now()}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
@@ -91,14 +95,32 @@ test.beforeAll(async () => {
     }
     if (path.startsWith("businesses") && method === "GET") {
       const select = url.searchParams.get("select") ?? "";
+      if (select.includes("onboarding_selesai") && !select.includes("nama")) {
+        return route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(bisnisVerify),
+        });
+      }
       if (select.includes("onboarding_selesai")) {
         return route.fulfill({
           status: 200,
           contentType: "application/json",
           body: JSON.stringify(
-            sudahBuat
-              ? [{ id: MOCK_BIZ, nama: "Warung Uji M1x", jenis: "lainnya", metode_bayar: "TRANSFER", onboarding_selesai: true }]
-              : [],
+            bisnisFull.length > 0
+              ? bisnisFull
+              : sudahBuat
+                ? [
+                    {
+                      id: MOCK_BIZ,
+                      nama: "Warung Uji M1x",
+                      jenis: "lainnya",
+                      metode_bayar: "TRANSFER",
+                      onboarding_selesai: true,
+                      onboarding_step: 1,
+                    },
+                  ]
+                : [],
           ),
         });
       }
@@ -130,6 +152,27 @@ test.beforeAll(async () => {
     }
     return route.continue();
   });
+
+  // Mock verifyOtp (POST /auth/v1/verify) untuk uji redirect pasca-OTP (GS-M1-12).
+  await ctx.route("**/auth/v1/verify**", (route) =>
+    route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        access_token: "token-uji",
+        token_type: "bearer",
+        expires_in: 3600,
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+        refresh_token: "refresh-uji",
+        user: {
+          id: "00000000-0000-0000-0000-000000000001",
+          email: "smoke-m1@test.local",
+          aud: "authenticated",
+          role: "authenticated",
+        },
+      }),
+    }),
+  );
 });
 
 test.afterAll(async () => {
@@ -265,6 +308,71 @@ test("GS-E7 Lewati dulu → /onboarding (wizard lama)", async () => {
     await page.waitForTimeout(1000);
     catat("GS-E7 klik Lewati → /onboarding", new URL(page.url()).pathname === "/onboarding", new URL(page.url()).pathname);
   }
+});
+
+async function cekRedirectOtp(
+  nama: string,
+  verify: { onboarding_selesai: boolean; onboarding_step: number },
+  full: Array<Record<string, unknown>>,
+  harap: string,
+) {
+  // Buka halaman publik dulu untuk set sessionStorage (pending email OTP) di origin yang sama.
+  await page.goto(`${baseURL}/privasi?b=${Date.now()}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.evaluate(() => sessionStorage.setItem("m1-otp-email", "smoke-m1@test.local"));
+  bisnisVerify = [{ id: MOCK_BIZ, ...verify }];
+  bisnisFull = full;
+  sudahBuat = false;
+  await page.goto(`${baseURL}/auth/verify?b=${Date.now()}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.waitForTimeout(1200);
+  const kotak = page.locator("[data-m1='otp-grid'] input");
+  if ((await kotak.count()) !== 6) {
+    catat(nama, false, `otp grid tidak ada (count=${await kotak.count()})`);
+    return;
+  }
+  const kode = "482917";
+  for (let i = 0; i < 6; i += 1) {
+    await kotak.nth(i).fill(kode[i] ?? "");
+  }
+  await page.locator("form button[type='submit']").click();
+  await page.waitForTimeout(1800);
+  const path = new URL(page.url()).pathname;
+  catat(nama, path === harap, `path=${path} harap=${harap}`);
+}
+
+test("GS-M1-12 redirect post-OTP: step 0 belum setup → /onboarding-cepat", async () => {
+  await cekRedirectOtp(
+    "GS-M1-12 step 0 → /onboarding-cepat",
+    { onboarding_selesai: false, onboarding_step: 0 },
+    [],
+    "/onboarding-cepat",
+  );
+});
+
+test("GS-M1-12 redirect post-OTP: legacy step 1/2 belum selesai → /onboarding", async () => {
+  await cekRedirectOtp(
+    "GS-M1-12 step 1 → /onboarding",
+    { onboarding_selesai: false, onboarding_step: 1 },
+    [],
+    "/onboarding",
+  );
+});
+
+test("GS-M1-12 redirect post-OTP: onboarding selesai → /", async () => {
+  await cekRedirectOtp(
+    "GS-M1-12 selesai → /",
+    { onboarding_selesai: true, onboarding_step: 1 },
+    [
+      {
+        id: MOCK_BIZ,
+        nama: "Warung Uji M1x",
+        jenis: "lainnya",
+        metode_bayar: "TRANSFER",
+        onboarding_selesai: true,
+        onboarding_step: 1,
+      },
+    ],
+    "/",
+  );
 });
 
 test("Ringkasan", async () => {

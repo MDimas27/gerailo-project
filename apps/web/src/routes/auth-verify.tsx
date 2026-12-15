@@ -5,7 +5,38 @@ import { ChevronLeft, MailCheck } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { timestampSekarang } from "@/lib/consent-pdp.js";
 import { KUNCI_OTP_EMAIL, normalisasiOtp, otpLengkap, sisaDetikResend } from "@/lib/otp";
+import { tujuanSetelahMasuk } from "@/lib/auth-redirect";
 import { AuthFooter, AuthLayout } from "@/components/auth/auth-layout";
+
+// M1 Extended E7 — hitung tujuan pasca-verifikasi OTP dari state businesses.
+async function tujuanPascaVerifikasi(): Promise<"/" | "/onboarding" | "/onboarding-cepat"> {
+  try {
+    const { data: bisnis } = await supabase
+      .from("businesses")
+      .select("id,onboarding_selesai,onboarding_step")
+      .order("created_at", { ascending: true })
+      .limit(1);
+    const b = bisnis?.[0];
+    // Consent PDP (Task ③): timestamp best-effort pada usaha utama.
+    if (b) {
+      try {
+        await supabase
+          .from("businesses")
+          .update({ pdpr_consent_at: timestampSekarang() })
+          .eq("id", b.id);
+      } catch {
+        // best effort
+      }
+    }
+    return tujuanSetelahMasuk({
+      punyaUsaha: !!b,
+      onboardingSelesai: b?.onboarding_selesai ?? false,
+      onboardingStep: b?.onboarding_step ?? 0,
+    });
+  } catch {
+    return "/onboarding-cepat";
+  }
+}
 
 // M1 K5 — layar Verifikasi Kode Email (design/stitch/verifikasi_kode_otp_email).
 // Email penuh (keputusan K1) dibawa via sessionStorage — bukan URL (hindari PII di log).
@@ -108,18 +139,9 @@ export function AuthVerifyPage() {
     } catch {
       // abaikan storage tidak tersedia
     }
-    // Consent PDP (Task ③): timestamp best-effort (kolom sudah ter-grant update 0003:17).
-    try {
-      const { data: bisnis } = await supabase.from("businesses").select("id");
-      await supabase
-        .from("businesses")
-        .update({ pdpr_consent_at: timestampSekarang() })
-        .in("id", bisnis?.map((b) => b.id) ?? []);
-    } catch {
-      // best effort — jangan halangi login
-    }
+    const tujuan = await tujuanPascaVerifikasi();
     setBusy(false);
-    navigate("/", { replace: true });
+    navigate(tujuan, { replace: true });
   };
 
   const kirimUlang = async () => {

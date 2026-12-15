@@ -283,6 +283,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
         to={tujuanSetelahMasuk({
           punyaUsaha: !!b,
           onboardingSelesai: b?.onboarding_selesai ?? false,
+          onboardingStep: b?.onboarding_step ?? 0,
         })}
         replace
       />

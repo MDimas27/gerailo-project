@@ -249,10 +249,18 @@ export function OnboardingPage() {
     try {
       const businessId = businesses.data?.[0]?.id;
       if (businessId) {
-        await supabase
-          .from("businesses")
-          .update({ onboarding_selesai: true })
-          .eq("id", businessId);
+        try {
+          const { error: eStep } = await supabase.rpc("set_onboarding_step", {
+            p_business_id: businessId,
+            p_step: 2,
+          });
+          if (eStep) throw eStep;
+        } catch {
+          await supabase
+            .from("businesses")
+            .update({ onboarding_selesai: true })
+            .eq("id", businessId);
+        }
         await queryClient.invalidateQueries({ queryKey: ["businesses"] });
       }
     } catch {

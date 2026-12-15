@@ -9,7 +9,7 @@ export function useBusinesses(options: { enabled?: boolean } = {}) {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("businesses")
-        .select("id,nama,jenis,metode_bayar,onboarding_selesai")
+        .select("id,nama,jenis,metode_bayar,onboarding_selesai,onboarding_step")
         .order("created_at", { ascending: true });
 
       if (error) {
