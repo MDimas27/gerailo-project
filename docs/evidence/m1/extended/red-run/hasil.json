@@ -1,0 +1,36 @@
+{
+  "mode": "RED",
+  "bundleHarap": "index-R8-MHMBy.js",
+  "hasil": [
+    {
+      "nama": "GS-E4 kartu Jual Produk ada",
+      "lulus": false,
+      "detail": "count=0 harap=1"
+    },
+    {
+      "nama": "GS-E4 teks Jual Produk",
+      "lulus": false,
+      "detail": "MISSING selector; harap teks /Jual Produk/"
+    },
+    {
+      "nama": "GS-E4 absensi Jasa & Proyek",
+      "lulus": true,
+      "detail": "0 teks Jasa & Proyek"
+    },
+    {
+      "nama": "GS-E4 absensi Keduanya",
+      "lulus": true,
+      "detail": "0 teks Keduanya"
+    },
+    {
+      "nama": "GS-E4 absensi Layanan",
+      "lulus": true,
+      "detail": "0 teks Layanan"
+    },
+    {
+      "nama": "GS-E5 checkbox ada",
+      "lulus": false,
+      "detail": "count=0 harap=1"
+    }
+  ]
+}

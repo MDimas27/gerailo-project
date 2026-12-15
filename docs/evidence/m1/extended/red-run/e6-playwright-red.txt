@@ -1,0 +1,18 @@
+M1 Extended E6 — RED Playwright vs bundle pra-E6 (15 Des 2026)
+Perintah: playwright test tests/m1-extended-smoke.spec.ts --workers=1
+Lingkungan: staging, bundle index-R8-MHMBy.js (SEBELUM E6).
+
+Hasil utama: rute /onboarding-cepat belum ada → halaman 404
+("Halaman tidak ditemukan — Kembali ke beranda").
+Semua GS-E1..GS-E7 FAIL:
+- GS-E1: h1 onboarding cepat tidak ada; tombol "Lewati dulu" tidak ada.
+- GS-E2: #biz-name count=0; label "1. Nama Usaha / Toko" tidak ada.
+- GS-E3: #biz-wa count=0; teks +62 tidak ada (body 404).
+- GS-E4: [data-m1='mode-produk'] count=0.
+- GS-E5: checkbox count=0.
+- GS-E6: form onboarding tidak ada (rute belum ada).
+- GS-E7: link "Lewati dulu" tidak ada.
+
+Artefak: docs/evidence/m1/extended/red-run/hasil.json (entri hasil per test
+yang selesai terakhir; modul diisolasi per test sehingga file berisi subset
+assertion terakhir — log lengkap ada di riwayat sesi).

@@ -11,6 +11,7 @@ import { CustomersPage } from "./routes/customers.js";
 import { AuthPage } from "./routes/auth.js";
 import { AuthCallbackPage } from "./routes/auth-callback.js";
 import { AuthVerifyPage } from "./routes/auth-verify.js";
+import { OnboardingCepatPage } from "./routes/onboarding-cepat.js";
 import { HomePage } from "./routes/home.js";
 import { KatalogTokoPage } from "./routes/katalog-toko.js";
 import { LegalPage, NotFoundPage } from "./routes/legal.js";
@@ -72,6 +73,7 @@ const router = createBrowserRouter([
     ),
     children: [
       { path: "/onboarding", element: <OnboardingPage /> },
+      { path: "/onboarding-cepat", element: <OnboardingCepatPage /> },
       { path: "/admin/parser", element: <AdminParserPage /> },
       { path: "/admin/billing", element: <AdminBillingPage /> },
       { path: "/share", element: <SharePage /> },
