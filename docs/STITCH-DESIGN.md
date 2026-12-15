@@ -53,7 +53,7 @@ hanya menyentuh lapisan presentasi.
 | katalog_layanan_work_mode | **BACKLOG C — blueprint §5.2** | Katalog layanan/"mulai dari" untuk bisnis jasa; TIDAK di scope launch |
 | detail_progres_pekerjaan | **BACKLOG C — blueprint §5.2** | Update progres + foto lapangan untuk Work Mode |
 | pekerjaan_selesai_serah_terima | **BACKLOG C — blueprint §5.2** | Serah terima + POD pekerjaan untuk Work Mode |
-| onboarding_cepat_30_detik | **BACKLOG C** | Onboarding 1 layar "30 detik" + pilihan mode Produk/Jasa/Keduanya; M1 saat ini 3 langkah produksi — desain = kandidat poles M1 pasca-launch |
+| onboarding_cepat_30_detik | **M1 Extended E6 — diimplementasi** (`/onboarding-cepat`, 15 Des) | 1 layar "Setup Cepat • Cuma 30 Detik" (C1); Work Mode dipotong → hanya kartu "Jual Produk", `jenis='lainnya'` (C2); tanpa multi metode bayar (C3); checkbox contoh order tidak pre-check; "Lewati dulu" → `/onboarding` (C7); teks marketing `FOUNDER-REVIEW` |
 | landing_page_v4 | **BACKLOG C — pascalaunch** | Landing marketing desktop (hero, sebelum-sesudah, 3 pilar, harga Starter/Pro Rp49rb) — pengganti/penyempurna `/mulai` minimal; konten harga = kandidat review legal/billing |
 | design system | **BACKLOG C — tokens** | Instance Design System (DESIGN_V2) tidak terekspor otomatis via MCP (htmlCode n/a); token terbaca dari `code.html` per layar (identik §2 UI-UX) |
 
@@ -63,8 +63,8 @@ hanya menyentuh lapisan presentasi.
 |---|---|---|
 | halaman_masuk_login | **M1 K3 — diimplementasi** | Desain menampilkan tombol Google → **tidak dibuat** (ruling Q1); teks "Buat Toko Gratis (30 Detik)" + trust footer dipakai |
 | halaman_daftar_akun_register | **M1 K4 — diimplementasi** | Checkbox consent di desain `checked` → **tidak diikuti** (tidak pre-checked, Q2); tombol Google tidak dibuat; teks marketing "Gratis 100%", "Setup 30 Detik", "Tanpa kartu kredit • 0% komisi transaksi" dipakai + flag `FOUNDER-REVIEW` |
-| verifikasi_kode_otp_email | **M1 K5 — diimplementasi** (`/auth/verify`) | Email penuh sesuai desain (keputusan K1); 6 kotak 48px, timer resend 60 dtk |
-| empty_state_toko_baru | **M1 K9a — diimplementasi** (Beranda saat belum ada pesanan) | Dipotong: kata "Layanan", "Muat Contoh Order untuk Belajar", tombol Notifikasi (Q4) |
+| verifikasi_kode_otp_email | **M1 K5 + Extended E9 — diimplementasi** (`/auth/verify`) | Email penuh sesuai desain (keputusan K1); 6 kotak 48px, timer resend 60 dtk; kartu Promosi/Spam `p-3 rounded-xl bg-background border border-border` + ikon Info Lucide + `<strong>Promosi</strong>/<strong>Spam</strong>` dipisah `border-t` (di atas baris resend — deviasi urutan di-ACC) |
+| empty_state_toko_baru | **M1 K9a + Extended E8 — diimplementasi** (Beranda saat belum ada pesanan nyata; `SAMPLE-*` dikecualikan C8) | Progressive checklist dari DB (aktif `bg-primary-container`, selesai `CheckCircle2` hijau + line-through); tombol **"Muat Contoh Order untuk Belajar"** DIPAKAI (ACC C4/E8 — membalik potong Q4); tetap dipotong: kata "Layanan", tombol Notifikasi |
 | keuangan_tab_laba_rugi · keuangan_tab_piutang_ump · keuangan_tab_rekap_harian | Selaras 0029 (sudah live) | Desain lokal = acuan tab Keuangan |
 | detail_produk_publik | Backlog/poles M9 (belum layar rute) | Kandidat cycle berikut |
 | pusat_notifikasi | **BACKLOG C** (FITUR-BARU, belum ada sumber data) | Tidak diimplementasi |
@@ -93,7 +93,12 @@ Ruling #11/#122: implementasi **Lucide only**; `material-symbols-outlined` dilar
 | local_shipping | Truck | pill "Tracking Klien" |
 | calculate | Calculator | pill "Hitung HPP" |
 | chevron_right | ChevronRight | checklist empty state |
-| check_circle | CheckCircle2 | toast, trust item katalog |
+| check_circle | CheckCircle2 | toast, trust item katalog, step selesai checklist |
+| info | Info | kartu Promosi/Spam OTP (E9) |
+| auto_awesome | Sparkles | tombol "Muat Contoh Order untuk Belajar" (E8) |
+| inbox | Inbox | empty orders placeholder Beranda Toko Baru (E8) |
+| shopping_bag | ShoppingBag | ikon metode `businesses.metode_bayar` (M1 base) |
+| delete | Trash2 | tombol hapus bukti / hapus contoh order |
 | search_off | SearchX | empty state katalog |
 | link / chat | Link2 / MessageCircle | share & WA katalog |
 | format_image_left | Sparkles (pengganti visual) | trust section katalog |

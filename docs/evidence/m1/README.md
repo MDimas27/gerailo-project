@@ -11,3 +11,4 @@
 - Perintah smoke: `playwright test tests/m1-auth-smoke.spec.ts --workers=1` (env `SMOKE_SESSION_JSON`, `SMOKE_EXPECT_BUNDLE`, `PWA_BASE_URL`); script ringkas: `node scripts/smoke-auth.mjs --env .env.staging --session <file>`.
 - **Tidak ada PII**: email uji `smoke-m1@test.local`; token/sesi tidak disimpan di evidence.
 - **OTP nyata (email 6 digit) belum diuji otomatis** — staging produksi masih magic-link default; halaman OTP diuji dengan pending email di `sessionStorage`; verifikasi OTP nyata = founder-manual device (sebelum produksi).
+- **M1 Extended** (Onboarding Cepat + Empty State Progressive + Contoh Order + OTP Polish, 15 Des) punya evidence sendiri: lihat `docs/evidence/m1/extended/README.md` + `review.json` (verdict MERGE, staging).

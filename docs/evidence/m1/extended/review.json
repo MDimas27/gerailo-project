@@ -1,0 +1,81 @@
+{
+  "stamp": "m1x-review-15dec",
+  "stamp_tanggal": "15 Des 2026",
+  "shotDir": "docs/evidence/m1/extended/after/",
+  "bundle": "staging index-DPBp0YpP.js @ 8a49fd2 (CI 49454519342); CI 49457381898 @ 7596094 4/4 (bundle staging sama)",
+  "ciRun": "49457381898 @ 7596094 (quality=success, db-tests=success, db-migrate-staging=success, deploy-staging=success = 4/4)",
+  "versionId": "staging 969e39ef-ae02-481f-80f8-f455dde3b962 (wrangler membuat versi baru walau source tidak berubah sejak 8a49fd2 — dicatat)",
+  "produksi": "TIDAK ADA - staging saja; E12 gate terpisah: tag m1-extended-production-v1 SETELAH ACC teks marketing (FOUNDER-REVIEW) + verify manual founder device + approval production.yml",
+  "ruang_lingkup": "M1 Extended (8d0eadb..7596094): migrasi 0030_onboarding_step.sql + 0031_create_sample_order.sql + tests + types/db.ts; packages/shared schema/onboarding-cepat + lib onboarding-progress/onboarding-redirect; apps/web routes/{auth,auth-verify,home,onboarding,onboarding-cepat}.tsx + components/auth/{empty-state-checklist,sample-order-button}.tsx + lib/{auth-redirect,use-businesses} + main.tsx; tests/{m1-extended-smoke,m1-auth-smoke}.spec.ts; scripts/{smoke-auth-extended,capture-m1-extended-after,probe-guard-publik-m1x}.mjs; docs/evidence/m1/extended/**; plans; docs STITCH/DATA-MODEL/API-CONTRACTS. Area terlarang NOL: apps/worker/, money.ts, vite.config.ts, apps/web/index.html, routes/transaction.tsx, supabase selain 0030/0031 + test + types (diizinkan plan).",
+  "angka_test": {
+    "pgTAP": "Files=31, Tests=929 (879 + 20 file 0030 + 30 file 0031) — dari log CI 49432710671 & 49457381898",
+    "vitest": "546 passed (76 file) — dari log CI 49457381898",
+    "smokeExtended": "tests/m1-extended-smoke.spec.ts: 88/88 assertion PASS (16 test, 50.9 dtk, --workers=1) vs bundle index-DPBp0YpP.js",
+    "smokeM1Base": "tests/m1-auth-smoke.spec.ts: 73/73 assertion PASS (11 test, 25.3 dtk)",
+    "smokeScript": "scripts/smoke-auth-extended.mjs: 30/30 assertion PASS (retest-results.json verdict PASS)",
+    "probeGuard": "scripts/probe-guard-publik-m1x.mjs: 10/10 assertion PASS",
+    "lint_typecheck_build": "hijau (CI quality success)",
+    "mojibake": "check:mojibake OK"
+  },
+  "results": [
+    { "nama": "CEK1 area terlarang nol", "lulus": true, "detail": "git diff --name-only 8d0eadb..HEAD: nol sentuhan apps/worker/ · money.ts · vite.config.ts · apps/web/index.html · routes/transaction.tsx · packages/supabase di luar 0030/0031 + tests + types/db.ts (semua diizinkan plan). packages/shared changes = lane E5 (schema onboarding-cepat + lib progress/redirect)." },
+    { "nama": "CEK2 angka kanonik dari log CI", "lulus": true, "detail": "pgTAP Files=31, Tests=929; Vitest 546 (76 file); smoke extended 88/88; regresi M1 base 73/73; script 30/30; probe guard 10/10 — semuanya dari log CI hijau terakhir & run staging aktual." },
+    { "nama": "CEK3 tag sebelum docs (#75)", "lulus": true, "detail": "BELUM di tahap review (sesuai gate C10): tag m1-extended-production-v1 akan dibuat di E12 SEBELUM commit docs penutup, setelah ACC teks marketing + verify founder + approval production.yml." },
+    { "nama": "CEK4 RED-first terbukti", "lulus": true, "detail": "Arsip lengkap red-run/: e1-local-probe.txt (kolom/RPC belum ada → 42883/kolom absen via transaksi ROLLBACK psql), e5-vitest-red.txt (modul belum ada), e6/e7/e8/e9-playwright-red.txt vs bundle pra-task (rute/atribut/kartu belum ada) + red-run-e{7,8,9}/hasil*.json." },
+    { "nama": "CEK5 PII masking", "lulus": true, "detail": "Grep evidence: hanya email uji smoke-m1@test.local dan nomor WA sintetis 6281234567890 (assert body GS-E6); token/sesi tidak ada di evidence; PNG visual dicek (tanpa PII)." },
+    { "nama": "CEK6 guard absensi halaman publik", "lulus": true, "detail": "Probe read-only 10/10 PASS (regresi-guard/): anon products & journal_bukti 401; /toko/:slug tanpa keranjang/angka stok/rating/Estimasi Tiba/HPP/Bukti; /t/:token masking **** + tanpa Bukti. CATATAN JUJUR: tests/katalog-smoke.spec.ts (22 CEK) dan tests/g8-smoke.spec.ts (CEK26) TIDAK hijau karena basi sejak redesign G8h (11–12 Des, pra-M1 Extended) — bukti & analisis di regresi-catatan.md, temuan F2/F3 (non-blokir untuk M1 Extended, backlog test-refresh)." },
+    { "nama": "CEK7 regresi penuh", "lulus": true, "detail": "Extended 88/88 + M1 base 73/73 + script 30/30 PASS vs bundle staging index-DPBp0YpP.js (final setelah E10, CI 49457381898)." },
+    { "nama": "CEK8 evidence kanonik", "lulus": true, "detail": "green-run/{hasil.json,hasil-assertions.ndjson (88)}; green-run-regresi/hasil.json (73); green-run-script/{retest-results.json,hasil-assertions.ndjson (30)}; regresi-guard/{hasil.json,hasil-assertions.ndjson (10)}; after/ 8 PNG; red-run/ arsip; retest-results.json + review.json root; README.md." },
+    { "nama": "CEK9 STITCH-DESIGN updated", "lulus": true, "detail": "Peta layar: onboarding_cepat_30_detik → M1 Extended E6 diimplementasi (C1/C2/C3/C7); verifikasi_kode_otp_email → + E9 kartu Promosi/Spam; empty_state_toko_baru → E8 progressive + tombol contoh order (membalik potong Q4 oleh ACC C4/E8); mapping ikon ditambah info→Info, auto_awesome→Sparkles, inbox→Inbox, shopping_bag→ShoppingBag, delete→Trash2." },
+    { "nama": "CEK10 FOUNDER-REVIEW flag teks marketing", "lulus": true, "detail": "Komentar // FOUNDER-REVIEW ada di blok teks marketing: auth.tsx:301 ('Buat Toko Gratis (30 Detik)'), auth.tsx:315 ('Tanpa kartu kredit • 0% komisi transaksi'), onboarding-cepat.tsx:168 ('Gratis selamanya untuk mulai • Tanpa kartu kredit'). Teks lain dari desain ('Gratis 100%', 'Setup Cepat • Cuma 30 Detik', 'Buka Toko Pertama • Setup 30 Detik') tercakup daftar ACC teks marketing founder — catatan F12." },
+    { "nama": "CEK11 consent gate tidak hilang", "lulus": true, "detail": "registerSchema privacyConsent z.literal(true) (apps/web/src/lib/auth-schema.ts:17); checkbox required tidak pre-checked (GS-M1-04 + script 'register consent tidak pre-checked' PASS)." },
+    { "nama": "CEK12 onboarding cepat 1 layar", "lulus": true, "detail": "routes/onboarding-cepat.tsx = SATU layar 'Siapkan Toko WhatsApp Anda' (C1, bukan wizard 3 langkah); GS-E1..E7 + script PASS; 'Lewati dulu' → /onboarding (C7); guard sudah punya bisnis → / (existing)." },
+    { "nama": "CEK13 sample order DRAFT tanpa jurnal (C4)", "lulus": true, "detail": "0031_create_sample_order.sql: create_sample_order() tanpa parameter via create_product + create_manual_order → order DRAFT SAMPLE-001, idempoten; pgTAP 0031 (30 assertion) membuktikan 0 journal_entries/journal_lines/payments/stock_movements, IDOR ditolak, hapus_sample_order hanya DRAFT sample tanpa jejak akuntansi." },
+    { "nama": "CEK14 progressive empty state", "lulus": true, "detail": "empty-state-checklist.tsx 3 langkah dihitung dari DB (C8 — tanpa localStorage); GS-E8/E9: badge 0/3 & 1/3, step aktif bg primary-container border primary, step selesai CheckCircle2 rgb(21,128,61) + line-through; SAMPLE-* tidak dihitung order nyata." },
+    { "nama": "CEK15 OTP Promosi/Spam card match desain", "lulus": true, "detail": "GS-E11..E15 + script: kartu p-3 rounded-xl bg-background border border-border flex items-start gap-2, ikon Info Lucide data-icon=info 16px primary, teks 11px text-text-secondary rgb(102,112,133) dengan <strong>Promosi</strong>/<strong>Spam</strong>, posisi di bawah OTP boxes & di atas tombol Kirim ulang, wrapper border-t 1px solid; Chrome 158 align-items flex-start→flow-start diterima spek (bukan bug)." }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "proses", "blokir": false, "detail": "Regroup E1/E2 sesuai ACC founder: migrasi 0030+0031 (+types+docs) satu commit; pgTAP 0030+0031 satu commit; baris E3/E4 plan dianggap superseded." },
+    { "id": "F2", "jenis": "regresi-basi", "blokir": false, "detail": "tests/katalog-smoke.spec.ts (22 CEK) basi sejak redesign katalog G8h (12 Des): h1 kini 'Katalog Produk' (katalog-toko.tsx:58), footer diganti trust section, CTA produk 'Pesan via WA'/'Hubungi toko' — bukan regresi M1 Extended (nol berkas katalog tersentuh). Backlog test-refresh terpisah." },
+    { "id": "F3", "jenis": "regresi-basi", "blokir": false, "detail": "tests/g8-smoke.spec.ts (CEK26) basi sejak G8h (11 Des): badge piutang kini data-g8h='p3-badge' (tab-piutang-ump.tsx:195), spec mencari [data-badge-status]. Guard publik diuji ulang via probe read-only 10/10 PASS. Backlog test-refresh terpisah." },
+    { "id": "F4", "jenis": "scope", "blokir": false, "detail": "E7 juga mengubah apps/web/src/routes/onboarding.tsx (set onboarding_step=2 saat wizard lama selesai) dan hooks/use-businesses.ts (select onboarding_step) agar kontrak redirect konsisten — di luar daftar file E7 di plan, dicatat & di-ACC di gate E7." },
+    { "id": "F5", "jenis": "teks", "blokir": false, "detail": "E8 label step 1 'Tambah Produk Pertama' (tanpa '/ Layanan') — konsisten ruling Q4 & helper E5; GS-E8/E9 assert 0 kata 'Layanan'." },
+    { "id": "F6", "jenis": "test", "blokir": false, "detail": "Unit test komponen sample-order-button.tsx tidak dibuat (Vitest apps/web = node tanpa DOM/testing-library); perilaku klik→RPC→pesan→hapus diuji Playwright GS-E10 + script mandiri (RPC di-intercept)." },
+    { "id": "F7", "jenis": "ui", "blokir": false, "detail": "E9 urutan kartu info Promosi/Spam di ATAS baris Kirim ulang (instruksi E9) berbeda dari desain Stitch (resend dulu) — keputusan ACC E9; GS-E14 mengunci posisi." },
+    { "id": "F8", "jenis": "spek", "blokir": false, "detail": "Chrome 158 men-serialisasi align-items: flex-start sebagai flow-start; assert smoke menerima keduanya (bukan bug aplikasi)." },
+    { "id": "F9", "jenis": "kontrak-db", "blokir": false, "detail": "onboarding_step dibatasi 0..2 (0=belum, 1=cepat selesai, 2=legacy selesai) dan set_onboarding_step memakai p_step integer (bukan smallint) — ACC pada E1; DATA-MODEL + API-CONTRACTS + types/db.ts sudah sinkron." },
+    { "id": "F10", "jenis": "ruang-uji", "blokir": false, "detail": "Smoke extended & script mandiri memakai route intercept untuk RPC submit/sample (tidak menulis data staging); kebenaran RPC/RLS diuji pgTAP 0030/0031 di CI db-tests — dinyatakan jujur." },
+    { "id": "F11", "jenis": "e2e", "blokir": false, "detail": "Alur nyata buat toko via UI (create_business→store_profiles→trial_start→sample order) belum diuji otomatis end-to-end di staging — RPC di-intercept; verifikasi nyata = founder-manual device E12 (OTP nyata + buat toko)." },
+    { "id": "F12", "jenis": "marketing", "blokir": true, "detail": "Teks marketing desain ('Gratis 100%', 'Buat Toko Gratis (30 Detik)', 'Setup Cepat • Cuma 30 Detik', 'Gratis selamanya untuk mulai • Tanpa kartu kredit', 'Tanpa kartu kredit • 0% komisi transaksi') = teks desain + komentar // FOUNDER-REVIEW; menunggu ACC founder SEBELUM produksi (E12). Tidak memblokir MERGE staging." },
+    { "id": "F13", "jenis": "provenance", "blokir": false, "detail": "Worker staging Version ID berubah tiap deploy walau source tidak berubah (7a4c6b8a → 969e39ef); dicatat sebagai versi baru wrangler, bukan klaim source unchanged." },
+    { "id": "F14", "jenis": "evidence", "blokir": false, "detail": "Script mandiri menulis retest-results.json di green-run-script/; root retest-results.json kanonik sesi disusun reviewer dari log CI + run staging (format docs/evidence/README.md)." },
+    { "id": "F15", "jenis": "target", "blokir": false, "detail": "DoD plan menyebut target smoke 15/15; aktual final 16 test / 88 assertion (GS0 + 15 test GS-E/GS-M1-12) — melebihi target; regresi M1 base tumbuh 72→73 assertion (assert tombol contoh baru)." }
+  ],
+  "deviasi_plan": [
+    "Regroup E1/E2 (ACC): 0030+0031 satu commit migrasi+types+docs, pgTAP keduanya satu commit; E3/E4 superseded.",
+    "onboarding_step 0..2 (bukan 0..3) + RPC p_step integer (bukan smallint) — ACC.",
+    "E7 menyentuh routes/onboarding.tsx (legacy finish set step 2) & hooks/use-businesses.ts (select onboarding_step).",
+    "E8 teks step 1 tanpa kata Layanan; unit test komponen tidak dibuat (dibuktikan Playwright).",
+    "E9 kartu info di atas baris resend (instruksi) vs desain; align-items flow-start alias diterima.",
+    "E10 menambah scripts/capture-m1-extended-after.mjs (capture evidence, pola capture-m1-after.mjs); E11 menambah scripts/probe-guard-publik-m1x.mjs (probe guard publik read-only pengganti katalog-smoke/g8-smoke yang basi).",
+    "Katalog-smoke & g8-smoke tidak di-refresh di sesi ini (lane docs-only E11 + di luar scope M1 Extended)."
+  ],
+  "smoke": {
+    "extended": "88/88 assertion PASS (16 test, 50.9 dtk, --workers=1) vs staging index-DPBp0YpP.js",
+    "m1Base": "73/73 assertion PASS (11 test, 25.3 dtk)",
+    "script": "30/30 assertion PASS (verdict PASS, exit 0)",
+    "probeGuard": "10/10 assertion PASS",
+    "tidak_teruji_otomatis": "OTP nyata (email 6 digit), buat toko nyata via UI, sample order nyata di staging = founder-manual device E12 (HP e8c955c3, reload CDP dulu #124 + incognito + refresh ×2)"
+  },
+  "verdict": "MERGE",
+  "verdict_tanggal": "15 Des 2026",
+  "before": "docs/evidence/m1/extended/red-run/ (bundle pra-task: E6 index-R8-MHMBy.js · E7 index-CsiGWkou.js · E8 index-Dnk1AcgJ.js · E9 index-C3pDwVuK.js)",
+  "after": "docs/evidence/m1/extended/after/{onboarding-cepat,otp,empty-state,sample-order}-{hp,desktop}.png (staging index-DPBp0YpP.js)",
+  "prepVisual": "design/stitch/{onboarding_cepat_30_detik,empty_state_toko_baru,verifikasi_kode_otp_email}/code.html + apps/web/src/index.css @theme",
+  "prasyarat_e12": [
+    "ACC founder atas teks marketing // FOUNDER-REVIEW (auth.tsx, onboarding-cepat.tsx)",
+    "Verify manual founder device HP e8c955c3: reload CDP dulu → OTP nyata → register → login → OTP verify → onboarding cepat → empty state → sample order (+ hapus contoh)",
+    "Tag m1-extended-production-v1 SEBELUM commit docs penutup → production.yml (approval founder) → catat bundle/Worker/rollback; soak >=2 hari sebelum checkpoint 19 Des"
+  ],
+  "tanpa_pii": true
+}

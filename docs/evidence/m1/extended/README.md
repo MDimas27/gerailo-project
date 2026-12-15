@@ -6,7 +6,9 @@
 | `green-run/hasil.json` + `hasil-assertions.ndjson` | **KANONIK FINAL** — `tests/m1-extended-smoke.spec.ts` (GS-E1..GS-E15 + GS-M1-12, 16 test) vs staging bundle **`index-DPBp0YpP.js`** (CI `49454519342` @ `8a49fd2`): **88/88 assertion PASS**, `--workers=1`, 50.9 dtk. |
 | `green-run-regresi/hasil.json` | Regresi M1 base `tests/m1-auth-smoke.spec.ts`: **73/73 assertion PASS** (11 test, 25.3 dtk) vs bundle sama. |
 | `green-run-script/retest-results.json` + `hasil-assertions.ndjson` | Smoke mandiri `scripts/smoke-auth-extended.mjs`: **30/30 assertion PASS** — anon (login/register/OTP kartu Promosi/Spam) → inject sesi → redirect `/onboarding-cepat` → form → empty-state progressive → Muat Contoh Order → `hapus_sample_order`. |
+| `regresi-guard/` + `regresi-catatan.md` | Probe guard halaman publik read-only (CEK6): **10/10 PASS** — anon `products`/`journal_bukti` 401; `/toko/:slug` tanpa keranjang/angka stok/rating/Estimasi/HPP/Bukti; `/t/:token` masking + tanpa Bukti. Catatan: `tests/katalog-smoke.spec.ts` & `tests/g8-smoke.spec.ts` basi sejak redesign G8h (bukti + backlog di `regresi-catatan.md`). |
 | `after/{onboarding-cepat,otp,empty-state,sample-order}-{hp,desktop}.png` | Screenshot 4 layar M1 Extended (390×844 & 1280×800) dari staging, data staging tidak ditulis (REST/RPC di-intercept). |
+| `retest-results.json` + `review.json` | Retest kanonik sesi (E11) + review CEK1–CEK15 verdict **MERGE** (temuan non-blokir, produksi E12 pending). |
 | `green-run-e{6,7,8,9}/` + `-regresi/` | Evidence green per task selama sesi (E6 36/36 → E7 39/39 → E8 67/67 → E9 88/88). |
 
 - Perintah:

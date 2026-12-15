@@ -1,0 +1,104 @@
+{
+  "stamp": "1215m1x-e11",
+  "shotDir": "docs/evidence/m1/extended/",
+  "device": "staging Chromium (Playwright) 390x844 + desktop 1280x800; device HP e8c955c3 = E12 founder-manual (belum)",
+  "bundle_staging": "index-DPBp0YpP.js (CI 49454519342 @ 8a49fd2); CI 49457381898 @ 7596094 4/4 (bundle sama, Worker 969e39ef-ae02-481f-80f8-f455dde3b962)",
+  "ci": {
+    "terakhir": "49457381898 @ 7596094 (quality=success, db-tests=success, db-migrate-staging=success, deploy-staging=success = 4/4)",
+    "riwayat": [
+      "49432710671 @ 118e351 4/4 (E1-E2 migrasi 0030/0031 + pgTAP)",
+      "49438668187 @ a84ffd9 4/4 (E5 schema/helper)",
+      "49442690940 @ e317886 4/4 (E6 onboarding cepat)",
+      "49446745531 @ 2dcb673 4/4 (E7 redirect)",
+      "49450495465 @ 93d785f 4/4 (E8 empty state + contoh order)",
+      "49454519342 @ 8a49fd2 4/4 (E9 OTP polish)",
+      "49457381898 @ 7596094 4/4 (E10 smoke final + script)"
+    ],
+    "kanonik": "pgTAP Files=31, Tests=929 (dari log CI 49432710671 + 49457381898); Vitest 546 passed (76 file, dari log CI 49457381898)"
+  },
+  "produksi": "TIDAK ADA - E12 gate terpisah: menunggu ACC teks marketing (FOUNDER-REVIEW) + verify manual founder device (OTP nyata) + approval production.yml",
+  "results": [
+    {
+      "nama": "E1-E2 migrasi 0030/0031 + pgTAP",
+      "lulus": true,
+      "detail": "onboarding_step (0..2) + set_onboarding_step(p_business_id uuid, p_step integer); create_sample_order() TANPA parameter (DRAFT SAMPLE-001 via create_product + create_manual_order, 0 jurnal/stok/payment, idempoten) + hapus_sample_order(uuid) guard DRAFT sample; pgTAP Files=31 Tests=929 (879+20+30)"
+    },
+    {
+      "nama": "E5 schema/helper shared",
+      "lulus": true,
+      "detail": "onboardingCepatSchema + slugDariNama + normalisasiNomorWhatsapp; langkahChecklistProgresif; tujuanSetelahMasuk (/onboarding-cepat untuk step 0/belum usaha, / untuk selesai, /onboarding untuk legacy step>=1); Vitest 546"
+    },
+    {
+      "nama": "E6 onboarding-cepat 1 layar",
+      "lulus": true,
+      "detail": "GS-E1..E7 PASS (layout, slug preview, WA +62, hanya Jual Produk — Work Mode absen, checkbox contoh default false, submit flow intercept create_business/store_profiles/trial_start/set_onboarding_step(1)/create_sample_order, Lewati dulu -> /onboarding)"
+    },
+    {
+      "nama": "E7 redirect post-OTP",
+      "lulus": true,
+      "detail": "GS-M1-12: step 0 -> /onboarding-cepat; legacy step>=1 -> /onboarding; selesai -> /; unit auth-redirect diperbarui; onboarding lama set step 2 saat selesai"
+    },
+    {
+      "nama": "E8 empty state progressive + contoh order",
+      "lulus": true,
+      "detail": "GS-E8/E9/E10 PASS: hero primary-container + badge 0/3..3/3 dari DB; step selesai CheckCircle2 hijau + line-through; step aktif bg primary-container; tombol Muat Contoh Order (create_sample_order) -> status -> Hapus Contoh (hapus_sample_order) -> status; SAMPLE-* dikecualikan dari gating"
+    },
+    {
+      "nama": "E9 OTP polish kartu Promosi/Spam",
+      "lulus": true,
+      "detail": "GS-E11..E15 PASS: kartu p-3 rounded-xl bg-background border border-border flex items-start gap-2; ikon Info Lucide data-icon=info 16px primary; teks 11px text-text-secondary + strong Promosi/Spam; posisi di bawah OTP boxes & di atas tombol Kirim ulang; border-t wrapper 1px solid"
+    },
+    {
+      "nama": "E10 smoke extended final (staging)",
+      "lulus": true,
+      "detail": "tests/m1-extended-smoke.spec.ts --workers=1: 88/88 assertion PASS, 16 test, 50.9 dtk vs bundle index-DPBp0YpP.js (green-run/)"
+    },
+    {
+      "nama": "E10 regresi M1 base (staging)",
+      "lulus": true,
+      "detail": "tests/m1-auth-smoke.spec.ts: 73/73 assertion PASS, 11 test, 25.3 dtk vs bundle sama (green-run-regresi/)"
+    },
+    {
+      "nama": "E10 script mandiri",
+      "lulus": true,
+      "detail": "scripts/smoke-auth-extended.mjs: 30/30 PASS (registration/login/OTP -> inject sesi -> onboarding-cepat -> empty-state -> contoh order create+hapus) (green-run-script/)"
+    },
+    {
+      "nama": "E10 evidence visual",
+      "lulus": true,
+      "detail": "after/ 8 PNG (onboarding-cepat/otp/empty-state/sample-order x hp/desktop) staging bundle index-DPBp0YpP.js; visual diperiksa"
+    },
+    {
+      "nama": "E11 CEK6 guard halaman publik",
+      "lulus": true,
+      "detail": "scripts/probe-guard-publik-m1x.mjs: 10/10 PASS read-only (anon products/journal_bukti 401; /toko/:slug tanpa keranjang/angka stok/rating/Estimasi/HPP/Bukti; /t/:token masking + tanpa Bukti). CATATAN: katalog-smoke 22 CEK & g8-smoke CEK26 basi sejak G8h (pra-existing) — lihat regresi-catatan.md + review.json F2/F3"
+    },
+    {
+      "nama": "E11 RED-first archive",
+      "lulus": true,
+      "detail": "red-run/: e1-local-probe.txt (pgTAP 42883/kolom belum ada), e5-vitest-red.txt (modul belum ada), e6/e7/e8/e9-playwright-red.txt + red-run-e{7,8,9}/hasil*.json"
+    },
+    {
+      "nama": "E11 PII masking",
+      "lulus": true,
+      "detail": "Evidence bebas PII: hanya email uji smoke-m1@test.local dan nomor WA sintetis 6281234567890 (body assert GS-E6); token/sesi tidak disimpan di evidence"
+    }
+  ],
+  "ringkasan": {
+    "total": 13,
+    "lulus": 13,
+    "gagal": 0
+  },
+  "angka_test": {
+    "pgTAP": "Files=31, Tests=929",
+    "vitest": "546 passed (76 file)",
+    "smokeExtended": "88/88 assertion (16 test)",
+    "smokeM1Base": "73/73 assertion (11 test)",
+    "smokeScript": "30/30 assertion",
+    "probeGuard": "10/10 assertion",
+    "lint_typecheck_build": "hijau (CI quality success)",
+    "mojibake": "check:mojibake OK"
+  },
+  "review": "MERGE (docs/evidence/m1/extended/review.json)",
+  "tanpa_pii": true
+}
