@@ -1,0 +1,20 @@
+# Evidence M1 Extended — Onboarding Cepat 30 Detik + Empty State Progressive + Contoh Order + OTP Polish (15 Des 2026)
+
+| Berkas | Isi |
+|---|---|
+| `red-run/` | Arsip bukti MERAH: `e1-local-probe.txt` (pgTAP 0030/0031 sebelum migrasi), `e5-vitest-red.txt` (schema/helper belum ada), `e6/e7/e8/e9-playwright-red.txt` (smoke vs bundle pra-task: rute/atribut/kartu belum ada) + `red-run-e{7,8,9}/hasil*.json`. |
+| `green-run/hasil.json` + `hasil-assertions.ndjson` | **KANONIK FINAL** — `tests/m1-extended-smoke.spec.ts` (GS-E1..GS-E15 + GS-M1-12, 16 test) vs staging bundle **`index-DPBp0YpP.js`** (CI `49454519342` @ `8a49fd2`): **88/88 assertion PASS**, `--workers=1`, 50.9 dtk. |
+| `green-run-regresi/hasil.json` | Regresi M1 base `tests/m1-auth-smoke.spec.ts`: **73/73 assertion PASS** (11 test, 25.3 dtk) vs bundle sama. |
+| `green-run-script/retest-results.json` + `hasil-assertions.ndjson` | Smoke mandiri `scripts/smoke-auth-extended.mjs`: **30/30 assertion PASS** — anon (login/register/OTP kartu Promosi/Spam) → inject sesi → redirect `/onboarding-cepat` → form → empty-state progressive → Muat Contoh Order → `hapus_sample_order`. |
+| `after/{onboarding-cepat,otp,empty-state,sample-order}-{hp,desktop}.png` | Screenshot 4 layar M1 Extended (390×844 & 1280×800) dari staging, data staging tidak ditulis (REST/RPC di-intercept). |
+| `green-run-e{6,7,8,9}/` + `-regresi/` | Evidence green per task selama sesi (E6 36/36 → E7 39/39 → E8 67/67 → E9 88/88). |
+
+- Perintah:
+  - `playwright test tests/m1-extended-smoke.spec.ts --workers=1 --timeout=60000` (env `SMOKE_SUPABASE_URL`, `SMOKE_SESSION_JSON`, `SMOKE_EVIDENCE`, `PWA_BASE_URL`, `SMOKE_EXPECT_BUNDLE`; sesi via `node scripts/smoke-sesi.mjs --env .env.staging --out <file>`).
+  - Regresi: `playwright test tests/m1-auth-smoke.spec.ts --workers=1`.
+  - Mandiri: `node scripts/smoke-auth-extended.mjs --env .env.staging --session <file> --out docs/evidence/m1/extended/green-run-script --bundle <bundle.js>`.
+  - Screenshot: `node scripts/capture-m1-extended-after.mjs --env .env.staging --session <file>`.
+- **Tidak ada PII**: email uji `smoke-m1@test.local`; sesi/token tidak disimpan di evidence.
+- Semua RPC (create_business, trial_start, set_onboarding_step, create_sample_order, hapus_sample_order) diuji dengan **route intercept** di Playwright/script (tidak menulis data staging); kebenaran RPC/RLS diuji pgTAP (CI `db-tests`) — kanonik **pgTAP Files=31, Tests=929**; Vitest **546**.
+- OTP nyata (email 6 digit) + alur buat toko end-to-end = founder-manual device (E12).
+- Review + `review.json` + retest-results kanonik final sesi = E11.

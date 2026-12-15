@@ -1,4 +1,4 @@
-{"nama":"GS0 bundle staging","lulus":true,"detail":"aktual=/assets/index-CsiGWkou.js harap=/assets/index-CsiGWkou.js"}
+{"nama":"GS0 bundle staging","lulus":true,"detail":"aktual=/assets/index-DPBp0YpP.js harap=/assets/index-DPBp0YpP.js"}
 {"nama":"GS-E1 h1 onboarding cepat","lulus":true,"detail":"teks=Siapkan Toko WhatsApp Anda"}
 {"nama":"GS-E1 badge setup cepat","lulus":true,"detail":"teks=Gerailoapp.gerailo.comLewati duluSetup Cepat • Cuma 30 DetikSiapkan Toko WhatsAp"}
 {"nama":"GS-E1 tombol Lewati dulu ada","lulus":true,"detail":"count=1 harap=1"}
@@ -28,9 +28,61 @@
 {"nama":"GS-E6 CTA bg primary-container","lulus":true,"detail":"backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"}
 {"nama":"GS-E6 create_business dipanggil payload benar","lulus":true,"detail":"{\"p_nama\":\"Warung Uji M1x\",\"p_jenis\":\"lainnya\",\"p_metode_bayar\":\"TRANSFER\"}"}
 {"nama":"GS-E6 store_profiles body (nama/kontak/slug)","lulus":true,"detail":"{\"business_id\":\"11111111-1111-1111-1111-111111111111\",\"nama_toko\":\"Warung Uji M1x\",\"kontak\":\"6281234567890\",\"slug\":\"warung-uji-m1x\"}"}
-{"nama":"GS-E6 trial_start dipanggil","lulus":true,"detail":"6 panggilan"}
+{"nama":"GS-E6 trial_start dipanggil","lulus":true,"detail":"5 panggilan"}
 {"nama":"GS-E6 set_onboarding_step(1) dipanggil","lulus":true,"detail":"{\"p_business_id\":\"11111111-1111-1111-1111-111111111111\",\"p_step\":1}"}
 {"nama":"GS-E6 create_sample_order dipanggil (checkbox dicentang)","lulus":true,"detail":"sample order"}
 {"nama":"GS-E6 selesai → kembali ke /","lulus":true,"detail":"path=/"}
 {"nama":"GS-E7 href Lewati dulu = /onboarding","lulus":true,"detail":"href=/onboarding"}
 {"nama":"GS-E7 klik Lewati → /onboarding","lulus":true,"detail":"/onboarding"}
+{"nama":"GS-M1-12 step 0 → /onboarding-cepat","lulus":true,"detail":"path=/onboarding-cepat harap=/onboarding-cepat"}
+{"nama":"GS-M1-12 step 1 → /onboarding","lulus":true,"detail":"path=/onboarding harap=/onboarding"}
+{"nama":"GS-M1-12 selesai → /","lulus":true,"detail":"path=/ harap=/"}
+{"nama":"GS-E8 hero ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E8 hero bg primary-container","lulus":true,"detail":"backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"}
+{"nama":"GS-E8 hero color on-primary","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"}
+{"nama":"GS-E8 badge 0/3 langkah","lulus":true,"detail":"teks=0/3 Langkah"}
+{"nama":"GS-E8 h1 empty state","lulus":true,"detail":"teks=Mulai Rapikan Order & Laba Hari Ini"}
+{"nama":"GS-E8 metrik nol","lulus":true,"detail":"teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0O"}
+{"nama":"GS-E9 checklist ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E9 3 langkah","lulus":true,"detail":"count=3 harap=3"}
+{"nama":"GS-E9 badge 1/3 langkah","lulus":true,"detail":"teks=1/3 Langkah"}
+{"nama":"GS-E9 step1 selesai","lulus":true,"detail":"status=selesai"}
+{"nama":"GS-E9 step2 aktif","lulus":true,"detail":"status=aktif"}
+{"nama":"GS-E9 step aktif bg primary-container","lulus":true,"detail":"backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"}
+{"nama":"GS-E9 step aktif border primary","lulus":true,"detail":"borderColor aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"}
+{"nama":"GS-E9 ceklis hijau step selesai","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E9 ceklis warna status-success","lulus":true,"detail":"color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"}
+{"nama":"GS-E9 judul selesai line-through","lulus":true,"detail":"textDecoration=line-through"}
+{"nama":"GS-E9 tanpa kata Layanan","lulus":true,"detail":"0 kata Layanan"}
+{"nama":"GS-E10 tombol muat contoh ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E10 teks tombol","lulus":true,"detail":"teks=Muat Contoh Order untuk Belajar"}
+{"nama":"GS-E10 bg secondary-container","lulus":true,"detail":"backgroundColor aktual=rgb(189, 236, 226) harap=rgb(189, 236, 226)"}
+{"nama":"GS-E10 color primary","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"}
+{"nama":"GS-E10 ikon auto_awesome","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E10 create_sample_order dipanggil","lulus":true,"detail":"1 panggilan"}
+{"nama":"GS-E10 pesan sukses dimuat","lulus":true,"detail":"teks=Contoh order berhasil dimuat. Lihat di menu Pesanan."}
+{"nama":"GS-E10 tombol Hapus Contoh muncul","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E10 hapus_sample_order dipanggil","lulus":true,"detail":"{\"p_order_id\":\"33333333-3333-3333-3333-333333333333\"}"}
+{"nama":"GS-E10 pesan sukses hapus","lulus":true,"detail":"teks=Contoh order dihapus."}
+{"nama":"GS-E10 tombol muat kembali muncul","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E11 kartu info OTP ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E11 kartu radius 12px (rounded-xl)","lulus":true,"detail":"borderRadius aktual=12px harap=12px"}
+{"nama":"GS-E11 kartu bg background","lulus":true,"detail":"backgroundColor aktual=rgb(247, 248, 250) harap=rgb(247, 248, 250)"}
+{"nama":"GS-E11 kartu border","lulus":true,"detail":"borderTopColor aktual=rgb(230, 233, 237) harap=rgb(230, 233, 237)"}
+{"nama":"GS-E11 kartu padding 12px (p-3)","lulus":true,"detail":"paddingTop aktual=12px harap=12px"}
+{"nama":"GS-E11 kartu display flex","lulus":true,"detail":"display aktual=flex harap=flex"}
+{"nama":"GS-E11 kartu align-items flex-start","lulus":true,"detail":"alignItems=flow-start"}
+{"nama":"GS-E11 kartu gap 8px (gap-2)","lulus":true,"detail":"rowGap aktual=8px harap=8px"}
+{"nama":"GS-E12 ikon info Lucide ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E12 ikon lebar 16px","lulus":true,"detail":"width aktual=16px harap=16px"}
+{"nama":"GS-E12 ikon tinggi 16px","lulus":true,"detail":"height aktual=16px harap=16px"}
+{"nama":"GS-E12 ikon color primary","lulus":true,"detail":"color aktual=rgb(0, 92, 85) harap=rgb(0, 92, 85)"}
+{"nama":"GS-E13 teks font-size 11px","lulus":true,"detail":"fontSize aktual=11px harap=11px"}
+{"nama":"GS-E13 teks color text-secondary #667085","lulus":true,"detail":"color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"}
+{"nama":"GS-E13 teks info lengkap","lulus":true,"detail":"Jika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda."}
+{"nama":"GS-E13 strong Promosi & Spam","lulus":true,"detail":"[\"Promosi\",\"Spam\"]"}
+{"nama":"GS-E14 kartu di bawah OTP boxes","lulus":true,"detail":"gridY=420 cardY=561"}
+{"nama":"GS-E14 kartu di atas tombol Kirim ulang","lulus":true,"detail":"cardBottom=622.75 resendY=632.75"}
+{"nama":"GS-E15 border-top width 1px","lulus":true,"detail":"borderTopWidth aktual=1px harap=1px"}
+{"nama":"GS-E15 border-top style solid","lulus":true,"detail":"borderTopStyle aktual=solid harap=solid"}
+{"nama":"GS-E15 border-top color border","lulus":true,"detail":"borderTopColor aktual=rgb(230, 233, 237) harap=rgb(230, 233, 237)"}

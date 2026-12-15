@@ -1,0 +1,164 @@
+{
+  "stamp": "202612150343",
+  "skrip": "scripts/smoke-auth-extended.mjs",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundleHarap": "index-DPBp0YpP.js",
+  "hasil": [
+    {
+      "nama": "anon buka / → /auth/login",
+      "lulus": true,
+      "detail": "https://gerailo-staging.mdimas-jobs.workers.dev/auth/login"
+    },
+    {
+      "nama": "bundle staging cocok",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DPBp0YpP.js harap=/assets/index-DPBp0YpP.js"
+    },
+    {
+      "nama": "login hero tampil",
+      "lulus": true,
+      "detail": "Selamat Datang Kembali"
+    },
+    {
+      "nama": "register hero tampil",
+      "lulus": true,
+      "detail": "Buat Akun Gerailo Gratis"
+    },
+    {
+      "nama": "register consent tidak pre-checked",
+      "lulus": true,
+      "detail": "checked=false"
+    },
+    {
+      "nama": "OTP 6 kotak tampil",
+      "lulus": true,
+      "detail": "count=6"
+    },
+    {
+      "nama": "OTP kartu Promosi/Spam tampil",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "OTP teks Promosi/Spam benar",
+      "lulus": true,
+      "detail": "Jika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda."
+    },
+    {
+      "nama": "OTP ikon info Lucide",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "OTP border-t pemisah",
+      "lulus": true,
+      "detail": "borderTopWidth=1px"
+    },
+    {
+      "nama": "inject sesi + belum punya usaha → /onboarding-cepat",
+      "lulus": true,
+      "detail": "/onboarding-cepat"
+    },
+    {
+      "nama": "onboarding-cepat h1",
+      "lulus": true,
+      "detail": "Siapkan Toko WhatsApp Anda"
+    },
+    {
+      "nama": "onboarding-cepat badge 30 detik",
+      "lulus": true,
+      "detail": "badge"
+    },
+    {
+      "nama": "onboarding-cepat input nama ada",
+      "lulus": true,
+      "detail": "#biz-name"
+    },
+    {
+      "nama": "onboarding-cepat input WA ada",
+      "lulus": true,
+      "detail": "#biz-wa"
+    },
+    {
+      "nama": "onboarding-cepat kartu Jual Produk",
+      "lulus": true,
+      "detail": "mode"
+    },
+    {
+      "nama": "onboarding-cepat absensi Work Mode",
+      "lulus": true,
+      "detail": "0 teks"
+    },
+    {
+      "nama": "onboarding-cepat checkbox contoh default false",
+      "lulus": true,
+      "detail": "checked=false"
+    },
+    {
+      "nama": "onboarding-cepat CTA submit",
+      "lulus": true,
+      "detail": "Buat Toko & Mulai Sekarang"
+    },
+    {
+      "nama": "onboarding-cepat tombol Lewati dulu",
+      "lulus": true,
+      "detail": "1 tombol"
+    },
+    {
+      "nama": "empty-state hero tampil",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "empty-state badge 0/3 Langkah",
+      "lulus": true,
+      "detail": "0/3 Langkah"
+    },
+    {
+      "nama": "empty-state checklist 3 langkah",
+      "lulus": true,
+      "detail": "count=3"
+    },
+    {
+      "nama": "tombol Muat Contoh Order tampil",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "klik Muat Contoh → create_sample_order dipanggil",
+      "lulus": true,
+      "detail": "1 panggilan"
+    },
+    {
+      "nama": "pesan sukses contoh dimuat",
+      "lulus": true,
+      "detail": "Contoh order berhasil dimuat. Lihat di menu Pesanan."
+    },
+    {
+      "nama": "tombol Hapus Contoh muncul",
+      "lulus": true,
+      "detail": "count=1"
+    },
+    {
+      "nama": "klik Hapus Contoh → hapus_sample_order dipanggil",
+      "lulus": true,
+      "detail": "{\"p_order_id\":\"33333333-3333-3333-3333-333333333333\"}"
+    },
+    {
+      "nama": "pesan sukses contoh dihapus",
+      "lulus": true,
+      "detail": "Contoh order dihapus."
+    },
+    {
+      "nama": "tombol Muat Contoh kembali muncul",
+      "lulus": true,
+      "detail": "1 tombol"
+    }
+  ],
+  "ringkasan": {
+    "total": 30,
+    "lulus": 30,
+    "gagal": 0
+  },
+  "verdict": "PASS"
+}

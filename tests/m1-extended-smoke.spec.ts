@@ -1,7 +1,8 @@
-// M1 Extended — smoke golden test GS-E1..GS-E7 (Onboarding Cepat 30 Detik).
-// Basis: design/stitch/onboarding_cepat_30_detik/code.html + index.css @theme.
-// Flow submit diuji dengan route intercept (tidak menulis data staging);
-// RPC nyata diuji pgTAP/CI. RED: dijalankan vs bundle pra-E6 (rute belum ada).
+// M1 Extended — smoke golden test GS-E1..GS-E15 + GS-M1-12 (Onboarding Cepat 30 Detik,
+// Empty State Progressive + Contoh Order, OTP Polish).
+// Basis: design/stitch/{onboarding_cepat_30_detik,empty_state_toko_baru,verifikasi_kode_otp_email}/code.html
+// + index.css @theme. Flow RPC diuji dengan route intercept (tidak menulis data staging);
+// RPC nyata diuji pgTAP/CI. Jalankan serial: --workers=1.
 import { chromium, test, type Browser, type BrowserContext, type Locator, type Page } from "@playwright/test";
 import { mkdirSync, appendFileSync, writeFileSync } from "node:fs";
 
@@ -490,6 +491,7 @@ test("GS-E9 checklist progressive highlight", async () => {
 });
 
 test("GS-E10 Muat Contoh Order → create_sample_order → hapus_sample_order", async () => {
+  panggilan.length = 0;
   await bukaBeranda([], []);
   const btn = page.locator("[data-m1='muat-contoh']");
   await cekAda("GS-E10 tombol muat contoh ada", btn, 1);
