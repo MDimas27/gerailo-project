@@ -1,0 +1,59 @@
+{
+  "stamp": "202612151046",
+  "device": "e8c955c3 (Android Chrome 158) via raw CDP 127.0.0.1:9223",
+  "metode": "preview build lokal main (env .env.staging) via adb reverse tcp:4173; HP tidak dapat menjangkau host staging saat capture (ERR_CONNECTION_TIMED_OUT, ping OK); SW di-bypass; REST/auth di-intercept read-only (nol tulis staging); M1 Extended UI + mock state sama dengan smoke",
+  "bundle": "/assets/index-BcnWysZO.js",
+  "catatan": "Founder sudah verify manual device di staging (OK); capture ini melengkapi bukti screenshot HP.",
+  "hasil": [
+    {
+      "nama": "device preview build termuat",
+      "lulus": true,
+      "detail": "bundle=/assets/index-BcnWysZO.js"
+    },
+    {
+      "nama": "device OTP 6 kotak",
+      "lulus": true,
+      "detail": "count=6"
+    },
+    {
+      "nama": "device OTP kartu Promosi/Spam",
+      "lulus": true,
+      "detail": "Jika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda."
+    },
+    {
+      "nama": "device onboarding-cepat 1 layar",
+      "lulus": true,
+      "detail": "h1=Siapkan Toko WhatsApp Anda"
+    },
+    {
+      "nama": "device onboarding-cepat checkbox default false",
+      "lulus": true,
+      "detail": "checked=false"
+    },
+    {
+      "nama": "device empty-state hero 0/3",
+      "lulus": true,
+      "detail": "badge=0/3 Langkah langkah=3"
+    },
+    {
+      "nama": "device empty-state progressive 1/3",
+      "lulus": true,
+      "detail": "badge=1/3 Langkah step2=aktif"
+    },
+    {
+      "nama": "device contoh order dimuat (create_sample_order)",
+      "lulus": true,
+      "detail": "rpc=create_sample_order status=Contoh order berhasil dimuat. Lihat di menu Pesanan. hapus=1"
+    },
+    {
+      "nama": "device contoh order dihapus (hapus_sample_order)",
+      "lulus": true,
+      "detail": "rpc=create_sample_order,hapus_sample_order status=Contoh order dihapus. muat=1"
+    }
+  ],
+  "ringkasan": {
+    "total": 9,
+    "lulus": 9,
+    "gagal": 0
+  }
+}
