@@ -1,5 +1,5 @@
 import { Link, Navigate } from "react-router";
-import { Boxes, ChevronRight, ClipboardList, PackagePlus, Sparkles } from "lucide-react";
+import { Boxes, ClipboardList, Inbox, PackagePlus, Sparkles } from "lucide-react";
 
 import { formatRupiah, pilihBarisBulan } from "@gerailo/shared";
 
@@ -16,6 +16,10 @@ import { dashboardLaporan } from "@gerailo/shared";
 import { aktivitasTerkini, bucketBeranda, type JenisTugas } from "@/lib/beranda";
 
 import { HeaderToko } from "@/components/header-toko";
+import { EmptyStateChecklist } from "@/components/auth/empty-state-checklist";
+import { SampleOrderButton } from "@/components/auth/sample-order-button";
+import { useProducts } from "@/hooks/use-products";
+import { useProfilToko } from "@/hooks/use-store-profile";
 
 const jenisLabel: Record<string, string> = {
   makanan: "Makanan / minuman",
@@ -57,6 +61,8 @@ export function HomePage() {
   const persediaan = usePersediaan(business?.id);
   const orders = useOrders(business?.id);
   const pendapatanHariIni = usePendapatanHariIni(business?.id);
+  const products = useProducts(business?.id);
+  const profilToko = useProfilToko();
 
   const pnlRow = pilihBarisBulan(pnl.data ?? [], bulan) ?? {
     bulan,
@@ -88,13 +94,17 @@ export function HomePage() {
   }
 
   if (!business) {
-    return <Navigate to="/onboarding" replace />;
+    return <Navigate to="/onboarding-cepat" replace />;
   }
 
   const daftarOrder = orders.data ?? [];
-  const bucket = bucketBeranda(daftarOrder, new Date());
-  const aktivitas = aktivitasTerkini(daftarOrder);
-  const adaOrder = daftarOrder.length > 0;
+  const sampleOrder = daftarOrder.find((o) => (o.nomor ?? "").startsWith("SAMPLE-"));
+  // Order contoh (SAMPLE-001) tidak dihitung sebagai order nyata (ACC C8):
+  // Beranda tetap menampilkan Empty State progressive sampai ada order non-sample.
+  const adaOrderNyata = daftarOrder.some((o) => !(o.nomor ?? "").startsWith("SAMPLE-"));
+  const bucket = bucketBeranda(daftarOrder.filter((o) => !o.nomor.startsWith("SAMPLE-")), new Date());
+  const aktivitas = aktivitasTerkini(daftarOrder.filter((o) => !o.nomor.startsWith("SAMPLE-")));
+  const adaOrder = adaOrderNyata;
 
   const kartu = [
     { label: "Penjualan bulan ini", nilai: angka.penjualanBulan, warna: "text-on-surface" },
@@ -111,29 +121,15 @@ export function HomePage() {
     },
   ];
 
-  // M1 — Beranda Toko Baru (design/stitch/empty_state_toko_baru/code.html; Q4:
-  // kata "Layanan", "Muat Contoh Order", dan tombol Notifikasi DIPOTONG).
+  // M1 Extended E8 — Beranda Toko Baru progressive (design/stitch/empty_state_toko_baru;
+  // "Layanan" & tombol Notifikasi dipotong Q4; "Muat Contoh Order" DIPAKAI sesuai ACC C4/E8).
   if (!adaOrder) {
-    const langkahMemulai = [
-      {
-        ke: "/products/new",
-        nomor: 1,
-        judul: "Tambah Produk Pertama",
-        ket: "Isi harga jual & modal (HPP) biar untung otomatis",
-      },
-      {
-        ke: "/paste",
-        nomor: 2,
-        judul: "Catat Order Pertama via Smart Paste",
-        ket: "Tempel chat WhatsApp pembeli, jadi order 3 detik",
-      },
-      {
-        ke: "/settings",
-        nomor: 3,
-        judul: "Bagikan Link Katalog ke Bio / Status WA",
-        ket: "Biar pembeli lihat katalog rapi & percaya",
-      },
-    ];
+    const progres = {
+      adaProduk: (products.data ?? []).some((p) => p.aktif),
+      adaOrder: adaOrderNyata,
+      katalogAktif: Boolean(profilToko.data?.profil?.slug && profilToko.data?.profil?.katalog_aktif),
+    };
+    const selesai = [progres.adaProduk, progres.adaOrder, progres.katalogAktif].filter(Boolean).length;
     return (
       <main className="mx-auto flex min-h-dvh w-full max-w-md flex-col gap-5 px-4 py-6">
         <HeaderToko
@@ -149,8 +145,11 @@ export function HomePage() {
         >
           <div className="flex items-center justify-between">
             <span className="text-xs font-semibold text-secondary-container">Toko Anda Sudah Siap!</span>
-            <span className="px-2 py-0.5 rounded-full bg-on-primary/15 text-[11px] font-semibold">
-              0/3 Langkah
+            <span
+              className="px-2 py-0.5 rounded-full bg-on-primary/15 text-[11px] font-semibold"
+              data-m1="empty-step-badge"
+            >
+              {selesai}/3 Langkah
             </span>
           </div>
           <h1 className="text-lg font-extrabold leading-snug">Mulai Rapikan Order &amp; Laba Hari Ini</h1>
@@ -170,55 +169,20 @@ export function HomePage() {
           </div>
         </section>
 
-        <section
-          data-m1="empty-checklist"
-          className="bg-surface rounded-2xl border border-border p-4 shadow-xs space-y-3"
-        >
-          <div>
-            <h2 className="text-sm font-bold text-on-surface">3 Langkah Cepat Memulai</h2>
-            <p className="text-xs text-text-secondary mt-0.5">
-              Kerjakan pelan-pelan, tidak perlu sekaligus.
+        <EmptyStateChecklist progres={progres} />
+
+        <section className="bg-surface rounded-2xl border border-dashed border-border p-6 text-center space-y-3">
+          <div className="w-12 h-12 rounded-full bg-surface-container-low text-primary flex items-center justify-center mx-auto">
+            <Inbox className="h-6 w-6" aria-hidden data-icon="inbox" />
+          </div>
+          <div className="space-y-1">
+            <p className="text-sm font-bold text-on-surface">Belum Ada Pesanan Hari Ini</p>
+            <p className="text-xs text-text-secondary leading-relaxed">
+              Pesanan yang Anda catat lewat tombol <strong>Paste</strong> di bawah atau dari Katalog Publik
+              akan muncul otomatis di sini.
             </p>
           </div>
-          <div className="space-y-2.5">
-            {langkahMemulai.map((item, index) => (
-              <Link
-                key={item.ke}
-                to={item.ke}
-                data-m1="step"
-                className={`p-3.5 rounded-xl flex items-center justify-between gap-3 ${
-                  index === 0
-                    ? "bg-surface-container-low border border-primary/20"
-                    : "bg-background border border-border"
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-8 h-8 rounded-full text-xs font-bold flex items-center justify-center shrink-0 ${
-                      index === 0
-                        ? "bg-primary-container text-on-primary"
-                        : "bg-surface border border-border text-text-secondary"
-                    }`}
-                  >
-                    {item.nomor}
-                  </div>
-                  <div>
-                    <p className="text-xs font-bold text-on-surface">{item.judul}</p>
-                    <p className="text-[11px] text-text-secondary">{item.ket}</p>
-                  </div>
-                </div>
-                <ChevronRight className="h-5 w-5 text-primary shrink-0" aria-hidden data-icon="chevron_right" />
-              </Link>
-            ))}
-          </div>
-        </section>
-
-        <section className="bg-surface rounded-2xl border border-dashed border-border p-5 text-center">
-          <p className="text-sm font-bold text-on-surface">Belum Ada Pesanan Hari Ini</p>
-          <p className="mt-1 text-xs text-text-secondary">
-            Pesanan yang Anda catat lewat tombol Paste di bawah atau dari Katalog Publik akan
-            muncul otomatis di sini.
-          </p>
+          <SampleOrderButton sampleId={sampleOrder?.id ?? null} />
         </section>
       </main>
     );

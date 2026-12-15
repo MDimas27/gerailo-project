@@ -1,0 +1,22 @@
+{"nama":"GS-E8 hero ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E8 hero bg primary-container","lulus":true,"detail":"backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"}
+{"nama":"GS-E8 hero color on-primary","lulus":true,"detail":"color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"}
+{"nama":"GS-E8 badge 0/3 langkah","lulus":false,"detail":"MISSING selector; harap teks 0/3 Langkah"}
+{"nama":"GS-E8 h1 empty state","lulus":true,"detail":"teks=Mulai Rapikan Order & Laba Hari Ini"}
+{"nama":"GS-E8 metrik nol","lulus":true,"detail":"teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0O"}
+{"nama":"GS-E9 checklist ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-E9 3 langkah","lulus":true,"detail":"count=3 harap=3"}
+{"nama":"GS-E9 badge 1/3 langkah","lulus":false,"detail":"MISSING selector; harap teks 1/3 Langkah"}
+{"nama":"GS-E9 step1 selesai","lulus":false,"detail":"status=null"}
+{"nama":"GS-E9 step2 aktif","lulus":false,"detail":"status=null"}
+{"nama":"GS-E9 step aktif bg primary-container","lulus":false,"detail":"backgroundColor aktual=rgb(247, 248, 250) harap=rgb(15, 118, 110)"}
+{"nama":"GS-E9 step aktif border primary","lulus":false,"detail":"borderColor aktual=rgb(230, 233, 237) harap=rgb(0, 92, 85)"}
+{"nama":"GS-E9 ceklis hijau step selesai","lulus":false,"detail":"count=0 harap=1"}
+{"nama":"GS-E9 ceklis warna status-success","lulus":false,"detail":"MISSING selector; harap color=rgb(21, 128, 61)"}
+{"nama":"GS-E9 judul selesai line-through","lulus":false,"detail":"textDecoration=none"}
+{"nama":"GS-E9 tanpa kata Layanan","lulus":true,"detail":"0 kata Layanan"}
+{"nama":"GS-E10 tombol muat contoh ada","lulus":false,"detail":"count=0 harap=1"}
+{"nama":"GS-E10 teks tombol","lulus":false,"detail":"MISSING selector; harap teks /Muat Contoh Order untuk Belajar/"}
+{"nama":"GS-E10 bg secondary-container","lulus":false,"detail":"MISSING selector; harap backgroundColor=rgb(189, 236, 226)"}
+{"nama":"GS-E10 color primary","lulus":false,"detail":"MISSING selector; harap color=rgb(0, 92, 85)"}
+{"nama":"GS-E10 ikon auto_awesome","lulus":false,"detail":"count=0 harap=1"}

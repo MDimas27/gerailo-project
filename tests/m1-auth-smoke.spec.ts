@@ -67,8 +67,17 @@ test.beforeAll(async () => {
       { key: `sb-${ref}-auth-token`, value: process.env.SMOKE_SESSION_JSON },
     );
   }
-  // Empty state: paksa daftar pesanan kosong (tanpa menulis data staging).
+  // Empty state: paksa daftar pesanan/produk/profil kosong (tanpa menulis data staging).
   await ctxAuth.route("**/rest/v1/orders*", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+  );
+  await ctxAuth.route("**/rest/v1/products*", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+  );
+  await ctxAuth.route("**/rest/v1/v_stock_balance*", (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
+  );
+  await ctxAuth.route("**/rest/v1/store_profiles*", (route) =>
     route.fulfill({ status: 200, contentType: "application/json", body: "[]" }),
   );
 });
@@ -252,8 +261,9 @@ test("GS-M1-08/09/10 empty state toko baru (order kosong)", async () => {
   await cekAda("GS-M1-09 3 item langkah", list.locator("[data-m1='step']"), 3);
   const teksList = await list.innerText();
   catat("GS-M1-10 absensi kata Layanan di checklist", !/Layanan/i.test(teksList), "0 kata Layanan di checklist");
-  const bodyText = await pageAuth.locator("body").innerText();
-  catat("GS-M1-10 absensi Sample Order", !/Muat Contoh Order/i.test(bodyText), "0 teks sample order");
+  const tombolContoh = pageAuth.locator("[data-m1='muat-contoh']");
+  await cekAda("GS-M1-10 tombol Muat Contoh Order ada (ACC C4/E8)", tombolContoh, 1);
+  await cekTeks("GS-M1-10 teks tombol contoh", tombolContoh, /Muat Contoh Order untuk Belajar/);
   const notif = pageAuth.locator("[aria-label='Notifikasi']");
   await cekAda("GS-M1-10 absensi tombol Notifikasi", notif, 0);
 });

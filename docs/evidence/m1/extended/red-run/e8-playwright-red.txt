@@ -1,0 +1,14 @@
+M1 Extended E8 — RED Playwright vs bundle pra-E8 (15 Des 2026)
+Perintah: playwright test tests/m1-extended-smoke.spec.ts --grep "GS-E8|GS-E9|GS-E10"
+Lingkungan: staging bundle index-Dnk1AcgJ.js (SEBELUM E8).
+
+FAIL (ringkas):
+- GS-E8 badge 0/3 langkah: MISSING [data-m1='empty-step-badge'].
+- GS-E9 badge 1/3: MISSING; step1 selesai/step2 aktif status=null;
+  step aktif bg actual rgb(247,248,250) harap rgb(15,118,110);
+  step aktif border actual rgb(230,233,237) harap rgb(0,92,85);
+  ceklis hijau CheckCircle2 count=0; judul line-through textDecoration=none.
+- GS-E10 tombol Muat Contoh Order count=0 (teks, bg, color, ikon auto_awesome tidak ada).
+PASS sebagian: hero bg/color, h1, 3 langkah ada, tanpa kata Layanan.
+
+Artifak: docs/evidence/m1/extended/red-run-e8/hasil*.json + log sesi.

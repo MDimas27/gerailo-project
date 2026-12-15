@@ -19,6 +19,30 @@ let page: Page;
 let sudahBuat = false;
 let bisnisVerify: Array<Record<string, unknown>> = [];
 let bisnisFull: Array<Record<string, unknown>> = [];
+let produkMock: Array<Record<string, unknown>> = [];
+let orderMock: Array<Record<string, unknown>> = [];
+const BIZ_ROW = {
+  id: MOCK_BIZ,
+  nama: "Warung Uji M1x",
+  jenis: "lainnya",
+  metode_bayar: "TRANSFER",
+  onboarding_selesai: true,
+  onboarding_step: 1,
+};
+const SAMPLE_ROW = {
+  id: "33333333-3333-3333-3333-333333333333",
+  nomor: "SAMPLE-001",
+  share_token: "a".repeat(32),
+  status: "DRAFT",
+  created_at: new Date().toISOString(),
+  due_date: null,
+  customer_id: "44444444-4444-4444-4444-444444444444",
+  ongkir: "0",
+  dp: "0",
+  metode_bayar: ["COD"],
+  kurir_nama: null,
+  nomor_resi: null,
+};
 const panggilan: { path: string; method: string; body: unknown }[] = [];
 const hasil: { nama: string; lulus: boolean; detail: string }[] = [];
 
@@ -58,11 +82,26 @@ async function buka(jalur: string, pageArg: Page = page) {
   sudahBuat = false;
   bisnisVerify = [];
   bisnisFull = [];
+  produkMock = [];
+  orderMock = [];
   await pageArg.goto(`${baseURL}${jalur}${jalur.includes("?") ? "&" : "?"}b=${Date.now()}`, {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
   await pageArg.waitForTimeout(1200);
+}
+
+async function bukaBeranda(
+  produk: Array<Record<string, unknown>>,
+  order: Array<Record<string, unknown>>,
+  bisnis: Array<Record<string, unknown>> = [BIZ_ROW],
+) {
+  await buka("/privasi");
+  bisnisFull = bisnis;
+  produkMock = produk;
+  orderMock = order;
+  await page.goto(`${baseURL}/?b=${Date.now()}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.waitForTimeout(1800);
 }
 
 test.beforeAll(async () => {
@@ -141,11 +180,32 @@ test.beforeAll(async () => {
     }
     if (path.startsWith("rpc/create_sample_order")) {
       panggilan.push({ path: "rpc/create_sample_order", method, body });
-      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify("22222222-2222-2222-2222-222222222222") });
+      orderMock = [SAMPLE_ROW];
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(SAMPLE_ROW.id) });
+    }
+    if (path.startsWith("rpc/hapus_sample_order")) {
+      panggilan.push({ path: "rpc/hapus_sample_order", method, body });
+      orderMock = [];
+      return route.fulfill({ status: 204, body: "" });
     }
     if (path.startsWith("store_profiles")) {
+      if (method === "GET") {
+        return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
+      }
       panggilan.push({ path: "store_profiles", method, body });
       return route.fulfill({ status: 201, contentType: "application/json", body: "[]" });
+    }
+    if (path === "orders" && method === "GET") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(orderMock) });
+    }
+    if (path === "products" && method === "GET") {
+      return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(produkMock) });
+    }
+    if (
+      ["customers", "order_items", "payments", "payment_reports", "v_stock_balance"].includes(path) &&
+      method === "GET"
+    ) {
+      return route.fulfill({ status: 200, contentType: "application/json", body: "[]" });
     }
     if (path.startsWith("businesses") && method === "PATCH") {
       return route.fulfill({ status: 204, body: "" });
@@ -373,6 +433,83 @@ test("GS-M1-12 redirect post-OTP: onboarding selesai → /", async () => {
     ],
     "/",
   );
+});
+
+test("GS-E8 empty state hero", async () => {
+  await bukaBeranda([], []);
+  const hero = page.locator("[data-m1='empty-hero']");
+  await cekAda("GS-E8 hero ada", hero, 1);
+  await cekGaya("GS-E8 hero bg primary-container", hero, "backgroundColor", "rgb(15, 118, 110)");
+  await cekGaya("GS-E8 hero color on-primary", hero, "color", "rgb(255, 255, 255)");
+  await cekTeks("GS-E8 badge 0/3 langkah", hero.locator("[data-m1='empty-step-badge']"), "0/3 Langkah");
+  await cekTeks("GS-E8 h1 empty state", hero.locator("h1"), "Mulai Rapikan Order & Laba Hari Ini");
+  await cekTeks("GS-E8 metrik nol", hero, /Order Aktif[\s\S]*Omzet[\s\S]*Laba Bersih/);
+});
+
+test("GS-E9 checklist progressive highlight", async () => {
+  const PRODUK_ROW = {
+    id: "55555555-5555-5555-5555-555555555555",
+    nama: "Produk Uji",
+    harga_jual: "10000",
+    harga_promo: null,
+    stok_min: 0,
+    aktif: true,
+    tampil_katalog: false,
+    foto_paths: [],
+    created_at: new Date().toISOString(),
+    product_aliases: [],
+  };
+  await bukaBeranda([PRODUK_ROW], []);
+  const list = page.locator("[data-m1='empty-checklist']");
+  await cekAda("GS-E9 checklist ada", list, 1);
+  await cekAda("GS-E9 3 langkah", list.locator("[data-m1='step']"), 3);
+  await cekTeks("GS-E9 badge 1/3 langkah", page.locator("[data-m1='empty-step-badge']"), "1/3 Langkah");
+  const step1 = list.locator("[data-m1='step']").nth(0);
+  const step2 = list.locator("[data-m1='step']").nth(1);
+  const st1 = await step1.getAttribute("data-status");
+  const st2 = await step2.getAttribute("data-status");
+  catat("GS-E9 step1 selesai", st1 === "selesai", `status=${st1}`);
+  catat("GS-E9 step2 aktif", st2 === "aktif", `status=${st2}`);
+  await cekGaya("GS-E9 step aktif bg primary-container", step2, "backgroundColor", "rgb(15, 118, 110)");
+  await cekGaya("GS-E9 step aktif border primary", step2, "borderColor", "rgb(0, 92, 85)");
+  const ceklis = step1.locator("[data-icon='check_circle']");
+  await cekAda("GS-E9 ceklis hijau step selesai", ceklis, 1);
+  await cekGaya("GS-E9 ceklis warna status-success", ceklis, "color", "rgb(21, 128, 61)");
+  const judul1 = step1.locator("p").first();
+  const deco = await gaya(judul1, "textDecoration");
+  catat("GS-E9 judul selesai line-through", deco.includes("line-through"), `textDecoration=${deco}`);
+  const listText = await list.innerText();
+  catat("GS-E9 tanpa kata Layanan", !/Layanan/i.test(listText), "0 kata Layanan");
+});
+
+test("GS-E10 Muat Contoh Order → create_sample_order → hapus_sample_order", async () => {
+  await bukaBeranda([], []);
+  const btn = page.locator("[data-m1='muat-contoh']");
+  await cekAda("GS-E10 tombol muat contoh ada", btn, 1);
+  await cekTeks("GS-E10 teks tombol", btn, /Muat Contoh Order untuk Belajar/);
+  await cekGaya("GS-E10 bg secondary-container", btn, "backgroundColor", "rgb(189, 236, 226)");
+  await cekGaya("GS-E10 color primary", btn, "color", "rgb(0, 92, 85)");
+  await cekAda("GS-E10 ikon auto_awesome", btn.locator("[data-icon='auto_awesome']"), 1);
+  await btn.click();
+  await page.waitForTimeout(1600);
+  catat(
+    "GS-E10 create_sample_order dipanggil",
+    panggilan.some((p) => p.path === "rpc/create_sample_order"),
+    `${panggilan.length} panggilan`,
+  );
+  await cekTeks("GS-E10 pesan sukses dimuat", page.locator("[role='status']"), /berhasil dimuat/);
+  const hapus = page.locator("[data-m1='hapus-contoh']");
+  await cekAda("GS-E10 tombol Hapus Contoh muncul", hapus, 1);
+  await hapus.click();
+  await page.waitForTimeout(1600);
+  const h = panggilan.find((p) => p.path === "rpc/hapus_sample_order");
+  catat(
+    "GS-E10 hapus_sample_order dipanggil",
+    !!h && JSON.stringify(h.body) === JSON.stringify({ p_order_id: SAMPLE_ROW.id }),
+    JSON.stringify(h?.body ?? null),
+  );
+  await cekTeks("GS-E10 pesan sukses hapus", page.locator("[role='status']"), /dihapus/);
+  await cekAda("GS-E10 tombol muat kembali muncul", page.locator("[data-m1='muat-contoh']"), 1);
 });
 
 test("Ringkasan", async () => {
