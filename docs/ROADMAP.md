@@ -148,3 +148,15 @@ Track D (bisnis + security) + Uji Penerimaan — lihat ROADMAP L2. **#13 freeze*
 - Bulan 3: AI Business Assistant (premium), WhatsApp Cloud API opsional berbayar
   (termasuk evaluasi sinkronisasi katalog WA Business — ADR-12), integrasi sesuai
   permintaan pilot.
+
+## Monetisasi — putusan pasca-pilot (tertunda data pilot)
+
+> ACC founder 15 Des 2026 (penutupan E12). Menunggu data pilot; bukan komitmen harga publik.
+
+- **Jalur C terkunci**: teks marketing model-agnostic; pricing diputuskan pasca-pilot dengan data 10 chat.
+- **Kandidat model**: freemium free-tier permanen + Pro Rp 29.000/bln atau Rp 299.000/thn (efektif ~Rp 24.742/bln, diskon 14%).
+- **Angka kunci** (kalkulasi 15 Des 2026, kurs asumsi Rp 16.000/USD): fixed produksi ~Rp 547.000/bln — Supabase Pro Rp 400.000 WAJIB sebelum launch publik (free tier Supabase pause otomatis setelah 7 hari idle), Cloudflare $5, domain, buffer.
+- **Break-even** (fee QRIS 0,7%): 19 user bayar @Rp29rb, 16 user @Rp35rb. Hindari VA (Rp 4.000 = 13,8% dari paket Rp 29rb).
+- **Anchor pasar**: Majoo Starter Rp 249rb, Moka Basic Rp 299rb.
+- **Margin @Rp35rb**: 37% (25 user), 69% (50 user), 84% (100 user).
+- **Anchor kompetitif Gerailo**: 0% komisi + nol biaya marginal WA (seller chat dari nomor sendiri, tanpa API gateway).

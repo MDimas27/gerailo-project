@@ -1,6 +1,6 @@
 # W4-M1-EXTENDED-ONBOARDING — Onboarding Cepat + Empty State Progressive + Contoh Order + OTP Polish
 
-> Dibuat oleh /ecc-plan 15 Des 2026 · status: **DISETUJUI — E1–E11 SELESAI (REVIEW MERGE), E12 MENUNGGU GATE PRODUKSI**
+> Dibuat oleh /ecc-plan 15 Des 2026 · status: **CLOSED — E1–E12 SELESAI; tag `m1-extended-production-v1` dibuat (production.yml belum dijalankan)**
 > Prasyarat: GATE PREP ACC D1–D3 (Onboarding Cepat dibangun, migrasi+RPC boleh, persistensi DB).
 > SSoT visual: **folder lokal `design/stitch/` (15 Des)**; SSoT fungsional: `docs/SSOT/Gerailo_Blueprint.md` **v2.4** (repo), `docs/MODULES/M1-ONBOARDING.md`.
 
@@ -57,7 +57,7 @@ Melengkapi layar M1 yang belum dibangun sesuai **desain lokal 15 Des**: (a) `/on
 | 9 | **E9 — OTP Polish kartu Promosi/Spam** — ganti teks info OTP dengan kartu eksak desain: `p-3 rounded-xl bg-background border border-border flex items-start gap-2 text-[11px] text-text-secondary leading-relaxed`, ikon `Info` Lucide `data-icon="info"` `text-primary`, teks "Jika belum terlihat di kotak masuk utama, cek folder <strong>Promosi</strong> atau <strong>Spam</strong> Anda."; pisahkan baris resend (border-t). | UI | `routes/auth-verify.tsx` | `M1x: E9 OTP polish kartu promosi spam` | [x] |
 | 10 | **E10 — Smoke extended Playwright + script + RED** — `tests/m1-extended-smoke.spec.ts` (GS-E1…EF, computed + alur RPC contoh order pada bisnis TEST- + cleanup `hapus_sample_order`), dijalankan **MERAH vs bundle pra-sesi** (`index-R8-MHMBy.js`) sebelum push UI; `scripts/smoke-auth-extended.mjs`; update `tests/m1-auth-smoke.spec.ts` bila rute redirect berubah. | test/smoke | `tests/m1-extended-smoke.spec.ts`, `scripts/smoke-auth-extended.mjs`, `tests/m1-auth-smoke.spec.ts` | `M1x: E10 smoke extended (RED→GREEN)` | [x] |
 | 11 | **E11 — Review + Docs + Evidence** — `/ecc-review` CEK1–CEK15; `docs/evidence/m1/extended/` (red-run, after PNG HP+desktop, retest-results.json kanonik, review.json); update AGENTS + LESSONS (#126) + plan `[x]`/deviasi; **pgTAP kanonik baru dicatat dari log CI** (Files=31, Tests exact); DATA-MODEL/API-CONTRACTS sinkron. | review/docs | evidence, docs, plans | `M1x: E11 review docs evidence` | [x] |
-| 12 | **E12 — Device test + tag produksi (gate terpisah)** — founder-manual HP (`e8c955c3`): OTP nyata → Onboarding Cepat → Empty State progressive → Contoh Order; setelah **ACC teks marketing M1 base** + verify: tag `m1-extended-production-v1` → `production.yml` (approval founder) → catat bundle/Worker/rollback; soak ≥2 hari. | ops/device | `docs/evidence/m1/extended/device-*.png`, tag | `M1x: E12 device test + tag produksi` | [ ] |
+| 12 | **E12 — Device test + tag produksi (gate terpisah)** — founder-manual HP (`e8c955c3`): OTP nyata → Onboarding Cepat → Empty State progressive → Contoh Order; setelah **ACC teks marketing M1 base** + verify: tag `m1-extended-production-v1` → `production.yml` (approval founder) → catat bundle/Worker/rollback; soak ≥2 hari. | ops/device | `docs/evidence/m1/extended/device-*.png`, tag | `M1x: E12 device test + tag produksi` | [x] |
 
 > Urutan beku; satu task satu commit. Migrasi = penulis tunggal serial (agent ini). **Nol migrasi lain** di luar 0030/0031 (stop condition).
 
@@ -113,7 +113,7 @@ Regresi M1 base: **G1–G7 tetap dipertahankan** (auth-schema, OTP helper, auth-
 - [x] **Verify manual founder ≤24 jam**: founder konfirmasi **"verify device OK"** (15 Des, HP `e8c955c3`; staging) + screenshot HP `device-*.png` 9/9 assertion PASS (preview lokal env staging via raw CDP — catatan metode di `docs/evidence/m1/extended/README.md`).
 - [x] **Review MERGE**: `/ecc-review` CEK1–CEK15 — verdict **MERGE** (`docs/evidence/m1/extended/review.json`, CEK6 memakai probe guard publik 10/10 + catatan basi katalog-smoke/g8-smoke pra-G8h).
 - [x] **Evidence** `docs/evidence/m1/extended/`: `red-run/`, `after/` (HP+desktop per layar), `retest-results.json` (format kanonik), `review.json`, device founder (`device-*.png` + `device-results.json`).
-- [ ] **Provenance**: CI run, commit, bundle staging, Worker Version ID, rollback; **tag `m1-extended-production-v1` SEBELUM docs (#75)** hanya setelah ACC teks marketing + verify + approval founder; soak ≥2 hari → checkpoint 19 Des. **Menunggu ACC teks marketing `FOUNDER-REVIEW`** (verify founder OK 15 Des).
+- [x] **Provenance**: CI `49527707761` @ `0c3911d` 4/4; bundle staging `index-D-gWl3oB.js`; Worker `59992b26-cf42-46a3-bbc1-c4e7a36ab704`; **tag `m1-extended-production-v1`** (annotated `249a02ae…` → commit `0c3911d`) dibuat SEBELUM commit docs penutup (#75) setelah ACC teks marketing + verify founder OK. **`production.yml` belum dijalankan** (workflow_dispatch; menunggu perintah + approval environment production founder) — soak ≥2 hari mengikuti dispatch tersebut.
 - [x] **Dokumen**: DATA-MODEL + API-CONTRACTS (commit sama migrasi), STITCH-DESIGN (status onboarding cepat/empty state/OTP + mapping ikon), M1-ONBOARDING, AGENTS + LESSONS #126/#127.
 
 ## Risiko & mitigasi
@@ -151,7 +151,7 @@ Regresi M1 base: **G1–G7 tetap dipertahankan** (auth-schema, OTP helper, auth-
 
 - **Verdict: `MERGE`** — `/ecc-review` CEK1–CEK15 lulus (`docs/evidence/m1/extended/review.json`); temuan F1–F15 non-blokir + F12 (teks marketing `FOUNDER-REVIEW`, blocker produksi — bukan staging).
 - Bukti: CI `49457381898` @ `7596094` 4/4; staging bundle `index-DPBp0YpP.js`, Worker `969e39ef-ae02-481f-80f8-f455dde3b962`; pgTAP **31/929**, Vitest **546**; smoke extended **88/88**, regresi M1 base **73/73**, script mandiri **30/30**, probe guard publik **10/10**.
-- **E12 belum dibuka**: menunggu ACC founder atas teks marketing (`// FOUNDER-REVIEW`) + verify manual founder device HP `e8c955c3` (reload CDP dulu #124) → tag `m1-extended-production-v1` SEBELUM commit docs penutup (#75) → `production.yml` (approval founder) → soak ≥2 hari sebelum checkpoint 19 Des.
+- **E12 penutupan (15 Des)**: verify manual founder device HP OK + device evidence 9/9; **teks marketing ACC dengan edit** (`Gratis 100%`→`Mulai Gratis`, `Buat Toko Gratis (30 Detik)`→`Buat Toko dalam 30 Detik`, `Gratis selamanya untuk mulai • Tanpa kartu kredit`→`Mulai gratis • Tanpa kartu kredit`; lainnya tetap); benchmark "30 Detik" median **1.76 dtk LOLOS** (3 run, cleanup 9→9); CEK enforcement trial day-15 **TIDAK LIVE** (klaim durasi trial terkunci); commit `0c3911d` (`chore(m1-extended): ACC copy marketing E12 + benchmark 30 detik`) → tag **`m1-extended-production-v1`** (SEBELUM docs penutup #75) → docs penutup. Smoke: M1 base 73/73, M1 extended 88/88, probe guard 10/10; **S1–S20 gagal di S3 (basi pra-existing redesign G8h — kartu 358px 1 kolom; bukan regresi copy edits)** → backlog refresh suite. `production.yml` **belum dijalankan** (menunggu perintah + approval founder); titik tetap pilot 17 Des & launch 19 Des tidak berubah. Evidence: `docs/evidence/m1-extended/marketing-benchmark.md`.
 
 ## BACKLOG (temuan sesi ini di luar scope)
 

@@ -51,7 +51,24 @@ Grep kode untuk enforcement trial (`now() > trial_start + 14 hari` / paywall / l
 
 **Hasil: TIDAK LIVE.** Konsekuensi sesuai instruksi: **klaim durasi trial ("Gratis 14 Hari") terkunci sampai enforcement live**; klaim **"Mulai Gratis" tetap sah**. Tidak ada teks "Gratis 14 Hari" di copy aplikasi saat ini.
 
-## 5. Hasil cek lokal & CI
+## 5. Hasil cek lokal & CI + smoke
 
-- `pnpm lint` / `pnpm test` / `pnpm build` / `pnpm check:mojibake` — hasil dicatat di laporan akhir; angka kanonik hanya dari log CI.
-- Status smoke & provenance (commit, tag, CI run, bundle, Worker Version ID) dicatat pada bagian penutup setelah tag `m1-extended-production-v1` dibuat (commit docs-only setelah tag, #75).
+Lokal (sebelum commit `0c3911d`): `pnpm lint` 0 error (9 warning lama), `pnpm test` **546 passed (76 file)**, `pnpm build` sukses, `pnpm check:mojibake` OK.
+
+**CI `49527707761` @ `0c3911d` — 4/4 SUCCESS** (quality, db-tests, db-migrate-staging, deploy-staging):
+- pgTAP kanonik: **Files=31, Tests=929** (log CI)
+- Vitest: **546 passed** (log CI)
+- staging bundle: **`index-D-gWl3oB.js`** · Worker Version ID: **`59992b26-cf42-46a3-bbc1-c4e7a36ab704`**
+
+Smoke/regresi pasca-deploy staging (run lokal Playwright vs `index-D-gWl3oB.js`; angka kanonik pgTAP/Vitest tetap dari log CI):
+- `tests/m1-auth-smoke.spec.ts`: **73/73 assertion PASS** (11 test, 27.5 dtk) — `regresi-m1-base/hasil.json`
+- `tests/m1-extended-smoke.spec.ts`: **88/88 assertion PASS** (16 test, 45.5 dtk) — `regresi-m1-extended/`
+- `scripts/probe-guard-publik-m1x.mjs`: **10/10 PASS** — `regresi-guard-publik/`
+- `tests/katalog-pelacakan-smoke.spec.ts` (S1–S20): **GAGAL di S3** — `S3 grid 2 kolom HP: lebar kartu 358px` (S1, S1b, S2 PASS; eksekusi berhenti di S3). **Basi pra-existing** sejak redesign katalog G8h/G8i (kartu horizontal 1 kolom; CTA "Pesan via WA"; footer trust) — bukan regresi copy edits (nol berkas katalog disentuh; temuan F2/F3 review M1 Extended). Detail: `s1-s20/smoke-results.json`; backlog test-refresh.
+
+## 6. Provenance tag (sebelum docs penutup #75)
+
+- Commit copy edits + evidence: **`0c3911d454cdc6666157f916ba3e6b6ed1f2fc04`** (`0c3911d`) — `chore(m1-extended): ACC copy marketing E12 + benchmark 30 detik`
+- Tag annotated: **`m1-extended-production-v1`** → object **`249a02ae6a3a7dd67bdf87ec7c4839c3c6fd302b`** → commit **`0c3911d`** (dibuat & di-push 15 Des 2026 SEBELUM commit docs penutup)
+- `production.yml`: **belum dijalankan** (trigger `workflow_dispatch`; menunggu perintah + approval environment production founder)
+- Titik tetap tidak berubah: pilot 17 Des, launch 19 Des 2026.

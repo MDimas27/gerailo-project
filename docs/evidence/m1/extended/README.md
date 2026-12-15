@@ -10,6 +10,7 @@
 | `after/{onboarding-cepat,otp,empty-state,sample-order}-{hp,desktop}.png` | Screenshot 4 layar M1 Extended (390×844 & 1280×800) dari staging, data staging tidak ditulis (REST/RPC di-intercept). |
 | `device-*.png` + `device-results.json` | **E12 device evidence HP `e8c955c3`** (Android Chrome 158, raw CDP 9223) — **9/9 assertion PASS**: OTP 6 kotak + kartu Promosi/Spam, onboarding-cepat 1 layar + checkbox default false, empty-state progressive 0/3, 1/3 (checklist step1 selesai + step2 aktif), Muat Contoh Order → `create_sample_order` → Hapus Contoh Order → `hapus_sample_order`; 8 screenshot viewport device (406×807). Founder konfirmasi verify manual staging OK (15 Des). **Catatan jujur**: saat capture HP tidak dapat menjangkau host staging (`ERR_CONNECTION_TIMED_OUT`; ping/DNS OK), sehingga screenshot diambil dari **preview build lokal main env `.env.staging`** (`index-BcnWysZO.js`) via `adb reverse tcp:4173` + Fetch intercept REST/auth read-only (SW bypass; nol tulis staging; mock state identik smoke). |
 | `retest-results.json` + `review.json` | Retest kanonik sesi (E11) + review CEK1–CEK15 verdict **MERGE** (temuan non-blokir, produksi E12 pending). |
+| `../m1-extended/marketing-benchmark.md` (+ `regresi-*`, `s1-s20`) | **E12 penutupan (15 Des)**: copy marketing ACC dengan edit (`Mulai Gratis`, `Buat Toko dalam 30 Detik`, `Mulai gratis • Tanpa kartu kredit`); benchmark 3 run "30 Detik" median **1.76 dtk LOLOS**; CEK enforcement trial day-15 **TIDAK LIVE**; smoke pasca-deploy M1 base 73/73, extended 88/88, probe guard 10/10; S1–S20 gagal S3 (basi pra-existing G8h); provenance commit `0c3911d` + tag `m1-extended-production-v1`. |
 | `green-run-e{6,7,8,9}/` + `-regresi/` | Evidence green per task selama sesi (E6 36/36 → E7 39/39 → E8 67/67 → E9 88/88). |
 
 - Perintah:
@@ -19,5 +20,5 @@
   - Screenshot: `node scripts/capture-m1-extended-after.mjs --env .env.staging --session <file>`.
 - **Tidak ada PII**: email uji `smoke-m1@test.local`; sesi/token tidak disimpan di evidence.
 - Semua RPC (create_business, trial_start, set_onboarding_step, create_sample_order, hapus_sample_order) diuji dengan **route intercept** di Playwright/script (tidak menulis data staging); kebenaran RPC/RLS diuji pgTAP (CI `db-tests`) — kanonik **pgTAP Files=31, Tests=929**; Vitest **546**.
-- OTP nyata (email 6 digit) + alur buat toko end-to-end = founder-manual device (E12).
+- OTP nyata (email 6 digit) + alur buat toko end-to-end = founder-manual device (E12 — founder konfirmasi verify OK 15 Des; screenshot `device-*.png` 9/9 PASS).
 - Review + `review.json` + retest-results kanonik final sesi = E11.
