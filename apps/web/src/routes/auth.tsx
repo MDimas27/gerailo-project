@@ -292,15 +292,15 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
   return (
     <AuthLayout
-      header={<AuthHeader badge={mode === "register" ? "Gratis 100%" : undefined} />}
+      header={<AuthHeader badge={mode === "register" ? "Mulai Gratis" : undefined} />}
       footer={
         mode === "login" ? (
           <AuthFooter>
             <p className="text-xs text-text-secondary">
               Belum punya toko di Gerailo?{" "}
-              {/* FOUNDER-REVIEW: teks desain (K2) — perlu ACC sebelum produksi */}
+              {/* ACC founder 15 Des 2026 (E12): copy edit marketing */}
               <Link className="font-bold text-primary hover:underline" to="/auth/register">
-                Buat Toko Gratis (30 Detik)
+                Buat Toko dalam 30 Detik
               </Link>
             </p>
           </AuthFooter>
@@ -312,7 +312,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
                 Masuk di sini
               </Link>
             </p>
-            {/* FOUNDER-REVIEW: teks desain (K2) — perlu ACC sebelum produksi */}
+            {/* ACC founder 15 Des 2026 (E12): tetap */}
             <p className="text-[11px] text-text-secondary">
               Tanpa kartu kredit • 0% komisi transaksi
             </p>

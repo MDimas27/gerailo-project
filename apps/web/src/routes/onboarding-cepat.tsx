@@ -165,8 +165,8 @@ export function OnboardingCepatPage() {
       }
       footer={
         <p className="text-center font-body-sm text-[11px] text-text-secondary">
-          {/* FOUNDER-REVIEW: teks desain (K2) — perlu ACC sebelum produksi */}
-          Gratis selamanya untuk mulai • Tanpa kartu kredit
+          {/* ACC founder 15 Des 2026 (E12): copy edit marketing */}
+          Mulai gratis • Tanpa kartu kredit
         </p>
       }
     >

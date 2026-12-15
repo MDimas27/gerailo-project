@@ -124,7 +124,7 @@ test("GS-M1-01/02/03 Login: shell, tabs, hero, CTA", async () => {
   await cekGaya("GS-M1-03 CTA radius 12px (rounded-xl)", cta, "borderRadius", "12px");
 
   await cekTeks("GS-M1-02 footer trust", pageAnon.locator("footer"), /Terenkripsi & aman/);
-  await cekTeks("GS-M1-05 teks login footer", pageAnon.locator("footer"), /Buat Toko Gratis \(30 Detik\)/);
+  await cekTeks("GS-M1-05 teks login footer", pageAnon.locator("footer"), /Buat Toko dalam 30 Detik/);
   await cekAda("GS-M1-07 absensi Google login", pageAnon.locator("text=Masuk dengan Akun Google"), 0);
 });
 
@@ -154,7 +154,7 @@ test("GS-M1-04/05 Register: tabs, hero, pills, consent, CTA", async () => {
   await cekGaya("GS-M1-04 CTA height 48px", cta, "height", "48px");
   await cekAda("GS-M1-07 absensi Google register", pageAnon.locator("text=Daftar dengan Akun Google"), 0);
   await cekTeks("GS-M1-05 teks marketing register", pageAnon.locator("footer"), /Tanpa kartu kredit/);
-  await cekTeks("GS-M1-05 badge header register", pageAnon.locator("header"), /Gratis 100%/);
+  await cekTeks("GS-M1-05 badge header register", pageAnon.locator("header"), /Mulai Gratis/);
 });
 
 test("GS-M1-11 Input error a11y (register email invalid)", async () => {

@@ -1,0 +1,43 @@
+{
+  "stamp": "151114",
+  "base": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "prosedur": "Akun baru via Admin API + password grant (menggantikan OTP email); t0 = navigasi ke /onboarding-cepat; isi nama+WA; klik Buat Toko & Mulai Sekarang; t1 = Beranda [data-m1=empty-hero] visible",
+  "runs": [
+    {
+      "run": 1,
+      "nama": "Benchmark 30s 151114 1",
+      "durasiMs": 2566,
+      "detik": 2.57,
+      "badge": "0/3 Langkah",
+      "bundle": "/assets/index-DPBp0YpP.js",
+      "halamanUtama": "/"
+    },
+    {
+      "run": 2,
+      "nama": "Benchmark 30s 151114 2",
+      "durasiMs": 1760,
+      "detik": 1.76,
+      "badge": "0/3 Langkah",
+      "bundle": "/assets/index-DPBp0YpP.js",
+      "halamanUtama": "/"
+    },
+    {
+      "run": 3,
+      "nama": "Benchmark 30s 151114 3",
+      "durasiMs": 1741,
+      "detik": 1.74,
+      "badge": "0/3 Langkah",
+      "bundle": "/assets/index-DPBp0YpP.js",
+      "halamanUtama": "/"
+    }
+  ],
+  "medianMs": 1760,
+  "medianDetik": 1.76,
+  "klaim30Detik": "LOLOS",
+  "cleanup": {
+    "akunDibuat": 3,
+    "bisnisSebelum": 9,
+    "bisnisSesudah": 9,
+    "bisnisBersih": true
+  }
+}
