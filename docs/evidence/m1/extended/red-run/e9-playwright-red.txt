@@ -1,0 +1,10 @@
+M1 Extended E9 — RED Playwright vs bundle pra-E9 (15 Des 2026)
+Perintah: playwright test tests/m1-extended-smoke.spec.ts --grep "GS-E11"
+Lingkungan: staging bundle index-C3pDwVuK.js (SEBELUM E9).
+
+FAIL GS-E11 kartu info OTP ada :: count=0 harap=1
+(halaman /auth/verify pra-E9 menampilkan teks info polos di dalam
+<div class="text-center text-xs ..."> — tanpa kartu p-3 rounded-xl,
+tanpa ikon Info Lucide, tanpa border-t, dan posisi setelah link Kirim ulang.)
+
+Artifak: docs/evidence/m1/extended/red-run-e9/hasil*.json + log sesi.

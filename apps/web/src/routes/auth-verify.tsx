@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ClipboardEvent, type KeyboardEvent } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
-import { ChevronLeft, MailCheck } from "lucide-react";
+import { ChevronLeft, Info, MailCheck } from "lucide-react";
 
 import { supabase } from "@/lib/supabase";
 import { timestampSekarang } from "@/lib/consent-pdp.js";
@@ -276,23 +276,30 @@ export function AuthVerifyPage() {
           <span>{busy ? "Memverifikasi..." : "Verifikasi & Masuk ke Toko"}</span>
         </button>
 
-        <div className="text-center text-xs text-text-secondary space-y-1">
-          <p>
-            Belum menerima kode?{" "}
+        {/* M1 Extended E9 — kartu Promosi/Spam (design/stitch/verifikasi_kode_otp_email):
+            border-t memisahkan dari OTP boxes; kartu info di atas link Kirim ulang. */}
+        <div className="pt-1 space-y-2.5 border-t border-border">
+          <div
+            data-m1="otp-info-card"
+            className="p-3 rounded-xl bg-background border border-border flex items-start gap-2 text-[11px] text-text-secondary leading-relaxed"
+          >
+            <Info className="h-4 w-4 text-primary shrink-0 mt-0.5" aria-hidden data-icon="info" />
+            <span>
+              Jika belum terlihat di kotak masuk utama, cek folder <strong>Promosi</strong> atau{" "}
+              <strong>Spam</strong> Anda.
+            </span>
+          </div>
+          <div className="flex items-center justify-between text-xs">
+            <span className="text-text-secondary">Belum menerima kode?</span>
             <button
               type="button"
               disabled={sisa > 0 || busy}
               onClick={() => void kirimUlang()}
               className="font-bold text-primary hover:underline disabled:text-text-secondary disabled:no-underline disabled:cursor-not-allowed"
             >
-              {sisa > 0
-                ? `Kirim ulang (00:${String(sisa).padStart(2, "0")})`
-                : "Kirim ulang"}
+              {sisa > 0 ? `Kirim ulang (00:${String(sisa).padStart(2, "0")})` : "Kirim ulang"}
             </button>
-          </p>
-          <p className="text-[11px]">
-            Jika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda.
-          </p>
+          </div>
         </div>
       </form>
     </AuthLayout>

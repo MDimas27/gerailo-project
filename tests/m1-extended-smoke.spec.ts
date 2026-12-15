@@ -91,6 +91,13 @@ async function buka(jalur: string, pageArg: Page = page) {
   await pageArg.waitForTimeout(1200);
 }
 
+async function bukaOtp() {
+  await buka("/privasi");
+  await page.evaluate(() => sessionStorage.setItem("m1-otp-email", "smoke-m1@test.local"));
+  await page.goto(`${baseURL}/auth/verify?b=${Date.now()}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+  await page.waitForTimeout(1200);
+}
+
 async function bukaBeranda(
   produk: Array<Record<string, unknown>>,
   order: Array<Record<string, unknown>>,
@@ -510,6 +517,69 @@ test("GS-E10 Muat Contoh Order → create_sample_order → hapus_sample_order", 
   );
   await cekTeks("GS-E10 pesan sukses hapus", page.locator("[role='status']"), /dihapus/);
   await cekAda("GS-E10 tombol muat kembali muncul", page.locator("[data-m1='muat-contoh']"), 1);
+});
+
+test("GS-E11..E15 OTP polish kartu Promosi/Spam", async () => {
+  await bukaOtp();
+  const kartu = page.locator("[data-m1='otp-info-card']");
+  await cekAda("GS-E11 kartu info OTP ada", kartu, 1);
+
+  if ((await kartu.count()) === 0) return;
+
+  // GS-E11 container: p-3 rounded-xl bg-background border border-border flex items-start gap-2
+  await cekGaya("GS-E11 kartu radius 12px (rounded-xl)", kartu, "borderRadius", "12px");
+  await cekGaya("GS-E11 kartu bg background", kartu, "backgroundColor", "rgb(247, 248, 250)");
+  await cekGaya("GS-E11 kartu border", kartu, "borderTopColor", "rgb(230, 233, 237)");
+  await cekGaya("GS-E11 kartu padding 12px (p-3)", kartu, "paddingTop", "12px");
+  await cekGaya("GS-E11 kartu display flex", kartu, "display", "flex");
+  await cekGaya("GS-E11 kartu align-items flex-start", kartu, "alignItems", "flex-start");
+  await cekGaya("GS-E11 kartu gap 8px (gap-2)", kartu, "rowGap", "8px");
+
+  // GS-E12 ikon Info Lucide data-icon="info" 16px primary
+  const ikon = kartu.locator("[data-icon='info']");
+  await cekAda("GS-E12 ikon info Lucide ada", ikon, 1);
+  await cekGaya("GS-E12 ikon lebar 16px", ikon, "width", "16px");
+  await cekGaya("GS-E12 ikon tinggi 16px", ikon, "height", "16px");
+  await cekGaya("GS-E12 ikon color primary", ikon, "color", "rgb(0, 92, 85)");
+
+  // GS-E13 teks 11px text-text-secondary + strong Promosi/Spam
+  await cekGaya("GS-E13 teks font-size 11px", kartu, "fontSize", "11px");
+  await cekGaya("GS-E13 teks color text-secondary #667085", kartu, "color", "rgb(102, 112, 133)");
+  const teksKartu = (await kartu.innerText()).replace(/\s+/g, " ").trim();
+  catat(
+    "GS-E13 teks info lengkap",
+    teksKartu ===
+      "Jika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda.",
+    teksKartu,
+  );
+  const strongs = await kartu.locator("strong").allTextContents();
+  catat(
+    "GS-E13 strong Promosi & Spam",
+    JSON.stringify(strongs) === JSON.stringify(["Promosi", "Spam"]),
+    JSON.stringify(strongs),
+  );
+
+  // GS-E14 posisi: di bawah OTP boxes, di atas tombol Kirim ulang
+  const gridBox = await page.locator("[data-m1='otp-grid']").boundingBox();
+  const kartuBox = await kartu.boundingBox();
+  const resendBtn = page.locator("button:has-text('Kirim ulang')").first();
+  const resendBox = await resendBtn.boundingBox();
+  catat(
+    "GS-E14 kartu di bawah OTP boxes",
+    !!gridBox && !!kartuBox && kartuBox.y >= gridBox.y + gridBox.height - 2,
+    `gridY=${gridBox?.y} cardY=${kartuBox?.y}`,
+  );
+  catat(
+    "GS-E14 kartu di atas tombol Kirim ulang",
+    !!kartuBox && !!resendBox && kartuBox.y + kartuBox.height <= resendBox.y + 2,
+    `cardBottom=${kartuBox ? kartuBox.y + kartuBox.height : null} resendY=${resendBox?.y}`,
+  );
+
+  // GS-E15 border-t border-border memisahkan dari OTP boxes (parent wrapper)
+  const pembungkus = kartu.locator("xpath=..");
+  await cekGaya("GS-E15 border-top width 1px", pembungkus, "borderTopWidth", "1px");
+  await cekGaya("GS-E15 border-top style solid", pembungkus, "borderTopStyle", "solid");
+  await cekGaya("GS-E15 border-top color border", pembungkus, "borderTopColor", "rgb(230, 233, 237)");
 });
 
 test("Ringkasan", async () => {
