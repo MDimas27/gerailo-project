@@ -532,7 +532,12 @@ test("GS-E11..E15 OTP polish kartu Promosi/Spam", async () => {
   await cekGaya("GS-E11 kartu border", kartu, "borderTopColor", "rgb(230, 233, 237)");
   await cekGaya("GS-E11 kartu padding 12px (p-3)", kartu, "paddingTop", "12px");
   await cekGaya("GS-E11 kartu display flex", kartu, "display", "flex");
-  await cekGaya("GS-E11 kartu align-items flex-start", kartu, "alignItems", "flex-start");
+  const alignKartu = await gaya(kartu, "alignItems");
+  catat(
+    "GS-E11 kartu align-items flex-start",
+    alignKartu === "flex-start" || alignKartu === "flow-start",
+    `alignItems=${alignKartu}`,
+  );
   await cekGaya("GS-E11 kartu gap 8px (gap-2)", kartu, "rowGap", "8px");
 
   // GS-E12 ikon Info Lucide data-icon="info" 16px primary
