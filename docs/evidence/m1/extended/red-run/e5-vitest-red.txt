@@ -1,0 +1,9 @@
+M1 Extended E5 — RED Vitest sebelum implementasi (15 Des 2026)
+Perintah: pnpm exec vitest run packages/shared/src/schemas/onboarding-cepat.test.ts packages/shared/src/lib/onboarding-progress.test.ts packages/shared/src/lib/onboarding-redirect.test.ts
+
+Hasil: Test Files 3 failed (3) — Tests: no tests
+Caused by: Error: Failed to load url ./onboarding-cepat (resolved id: ./onboarding-cepat)
+  in packages/shared/src/schemas/onboarding-cepat.test.ts. Does the file exist?
+(modul onboarding-cepat, onboarding-progress, onboarding-redirect belum ada)
+
+Setelah implementasi: 3 file lulus, 20 test PASS (9 schema, 7 progress, 4 redirect).
