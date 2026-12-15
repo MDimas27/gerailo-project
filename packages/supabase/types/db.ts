@@ -119,14 +119,14 @@ isOneToOne: false
                   ]
                 },"businesses": {
                   Row: {
-                    "created_at": string,"id": string,"jenis": string,"metode_bayar": string,"nama": string,"onboarding_selesai": boolean,"owner_id": string,"pdpr_consent_at": string | null,"plan": string,"updated_at": string
+                    "created_at": string,"id": string,"jenis": string,"metode_bayar": string,"nama": string,"onboarding_selesai": boolean,"onboarding_step": number,"owner_id": string,"pdpr_consent_at": string | null,"plan": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"id"?: string,"jenis": string,"metode_bayar"?: string,"nama": string,"onboarding_selesai"?: boolean,"owner_id": string,"pdpr_consent_at"?: string | null,"plan"?: string,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"jenis": string,"metode_bayar"?: string,"nama": string,"onboarding_selesai"?: boolean,"onboarding_step"?: number,"owner_id": string,"pdpr_consent_at"?: string | null,"plan"?: string,"updated_at"?: string
                   }
                   Update: {
-                    "created_at"?: string,"id"?: string,"jenis"?: string,"metode_bayar"?: string,"nama"?: string,"onboarding_selesai"?: boolean,"owner_id"?: string,"pdpr_consent_at"?: string | null,"plan"?: string,"updated_at"?: string
+                    "created_at"?: string,"id"?: string,"jenis"?: string,"metode_bayar"?: string,"nama"?: string,"onboarding_selesai"?: boolean,"onboarding_step"?: number,"owner_id"?: string,"pdpr_consent_at"?: string | null,"plan"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     
@@ -839,6 +839,9 @@ isOneToOne: false
 "create_product":
 { Args: { "p_aliases"?: (string)[],"p_business_id": string,"p_harga_beli"?: number,"p_harga_jual": number,"p_nama": string,"p_stok_awal"?: number,"p_stok_min"?: number }; Returns: string
                            },
+"create_sample_order":
+{ Args: Record<PropertyKey, never>; Returns: string
+                           },
 "gagal_kirim":
 { Args: { "p_order_id": string }; Returns: undefined
                            },
@@ -855,6 +858,9 @@ isOneToOne: false
                            },
 "hapus_customer":
 { Args: { "p_customer_id": string }; Returns: undefined
+                           },
+"hapus_sample_order":
+{ Args: { "p_order_id": string }; Returns: undefined
                            },
 "is_app_admin":
 { Args: Record<PropertyKey, never>; Returns: boolean
@@ -900,6 +906,9 @@ isOneToOne: false
                            },
 "set_customer_aktif":
 { Args: { "p_aktif": boolean,"p_customer_id": string }; Returns: undefined
+                           },
+"set_onboarding_step":
+{ Args: { "p_business_id": string,"p_step": number }; Returns: undefined
                            },
 "set_shipping":
 { Args: { "p_kurir": string,"p_order_id": string,"p_resi": string }; Returns: undefined

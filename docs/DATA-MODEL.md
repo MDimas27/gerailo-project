@@ -9,7 +9,7 @@
 
 | Tabel | Fungsi | Kolom/relasi kunci |
 |---|---|---|
-| businesses | Profil usaha | id, owner_id (auth.users), nama, jenis, metode_bayar, plan, onboarding_selesai, pdpr_consent_at (izin simpan teks chat) |
+| businesses | Profil usaha | id, owner_id (auth.users), nama, jenis, metode_bayar, plan, onboarding_selesai, onboarding_step (0030: 0=belum, 1=cepat, 2=legacy), pdpr_consent_at (izin simpan teks chat) |
 | store_profiles | Identitas toko: halaman pembeli (M8) & katalog publik (M9) | business_id unique, nama_toko, logo_path, kontak, alamat_singkat, slug (unique, katalog), katalog_aktif |
 | bank_accounts | Rekening tampil di instruksi pembayaran (M8) | id, business_id, bank, nomor_rekening, atas_nama, aktif |
 | payment_qris | QRIS opsional seller (M8, ACC 1 Des) | id, business_id unique (FK cascade), image_path (bucket privat `qris-seller`, JPG/PNG ≤1 MB), aktif; RLS owner; baca publik via RPC `get_public_qris` |

@@ -1,0 +1,16 @@
+M1 Extended E1 — RED probe lokal (15 Des 2026, sebelum migrasi 0030/0031)
+Sumber: staging DB (psql), read-only — tanpa menerapkan migrasi.
+
+SQL> select onboarding_step from public.businesses limit 1;
+  ERROR:  column "onboarding_step" does not exist
+SQL> select public.set_onboarding_step('00000000-0000-0000-0000-000000000000'::uuid, 1);
+  ERROR:  function public.set_onboarding_step(uuid, integer) does not exist
+SQL> select public.create_sample_order();
+  ERROR:  function public.create_sample_order() does not exist
+SQL> select public.hapus_sample_order('00000000-0000-0000-0000-000000000000'::uuid);
+  ERROR:  function public.hapus_sample_order(uuid) does not exist
+
+Catatan: pgTAP RED resmi berjalan di CI lokal (tests/0030, 0031 ditulis sebelum
+migrasi); karena Docker tidak tersedia di mesin lokal, validasi perilaku SQL
+dijalankan dalam transaksi ROLLBACK terhadap staging (hasil: VALIDASI-LOKAL-OK;
+staging tidak berubah — kolom/fungsi terverifikasi 0 setelah rollback).
