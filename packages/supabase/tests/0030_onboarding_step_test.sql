@@ -121,12 +121,15 @@ select throws_ok(
   'select public.set_onboarding_step((select id from test_ids where key = ''biz_a''), 1)',
   '42501', null, 'owner B ditolak set step biz A (IDOR 42501)'
 );
+-- Cek sebagai superuser: owner B tidak bisa melihat baris biz A (RLS).
+reset role;
 select is(
   (select onboarding_step::int from public.businesses
    where id = (select id from test_ids where key = 'biz_a')),
   0,
   'biz A onboarding_step tidak berubah oleh owner B'
 );
+set local role authenticated;
 
 -- ============ T16: user tanpa bisnis ditolak ============
 set local request.jwt.claims =

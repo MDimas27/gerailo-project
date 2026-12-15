@@ -174,6 +174,8 @@ select throws_ok(
   'select public.hapus_sample_order((select id from test_ids where key = ''sampel''))',
   '42501', null, 'owner B ditolak hapus sample A (IDOR 42501)'
 );
+-- Cek sebagai superuser: owner B tidak bisa melihat baris order A (RLS).
+reset role;
 select is(
   (select count(*)::int from public.orders
    where id = (select id from test_ids where key = 'sampel')),
@@ -182,6 +184,7 @@ select is(
 );
 
 -- ============ T25-T26: hapus order non-sample ditolak HANYA_SAMPEL ============
+set local role authenticated;
 set local request.jwt.claims =
   '{"sub":"d2e00000-0000-0000-0000-000000000001","role":"authenticated"}';
 insert into test_ids select 'order_biasa', public.create_manual_order(
