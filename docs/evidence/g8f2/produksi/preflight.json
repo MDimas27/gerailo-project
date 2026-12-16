@@ -1,0 +1,37 @@
+{
+  "stamp": "g8f2-t15-preflight-16dec",
+  "stamp_tanggal": "16 Des 2026",
+  "status": "MENUNGGU verify manual founder + ACC eksplisit 'ACC production T15' — production.yml BELUM di-dispatch, tag BELUM dibuat",
+  "checklist": "docs/evidence/g8f2/produksi/verify-manual-founder-c.md",
+  "staging": {
+    "url": "https://gerailo-staging.mdimas-jobs.workers.dev",
+    "bundle": "index-D_nHq2_U.js",
+    "css": "index-luIZDu4S.css",
+    "ciRunKode": "49737397233 @ 485d40c 4/4",
+    "ciRunDocsTerakhir": "49776325416 @ 0dc2c7a 4/4",
+    "workerVersionIdKode": "457d75a3-91a0-4779-9bdc-04818fcbf00c",
+    "angkaKanonik": {
+      "pgTAP": "Files=32, Tests=942",
+      "vitest": "548 passed (76 file)"
+    },
+    "review": "docs/evidence/g8f2/review-tahap-c.json — MERGE (CEK1–CEK10)"
+  },
+  "produksiSebelumT15": {
+    "url": "https://app.gerailo.com + https://gerailo-production.mdimas-jobs.workers.dev",
+    "health": "200 {\"status\":\"ok\",\"service\":\"gerailo-worker\"} (kedua host dicek read-only 16 Des 2026)",
+    "bundleAktif": "index-CUgQdm5P.js",
+    "workerVersionId": "e9b9ac9b-9df8-477d-89ab-1fb3efb518a5",
+    "catatan": "Deploy produksi terakhir = M1 Extended (run 49704751029 @ 1cbe2c3); belum ada Tahap C."
+  },
+  "rollbackTargetProduksi": "e9b9ac9b-9df8-477d-89ab-1fb3efb518a5",
+  "migrasi": "TIDAK ADA — Tahap C = murni kelas UI (nol DDL/RPC/RLS)",
+  "langkahBerikut": [
+    "Founder verify checklist V-c1..V-c10 di staging (incognito + refresh ×2)",
+    "Founder beri 'ACC production T15' eksplisit",
+    "Dispatch production.yml (environment production, approval founder)",
+    "Health check + smoke produksi area terdampak",
+    "Tag g8f-2-production-v3 SEBELUM commit docs penutup produksi (#75)",
+    "Commit docs penutup produksi: evidence docs/evidence/g8f2/produksi/ + AGENTS update PRODUKSI + LESSONS note",
+    "Go-Publish = gate Track D terpisah (tidak diblokir)"
+  ]
+}
