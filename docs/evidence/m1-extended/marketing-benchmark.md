@@ -70,5 +70,5 @@ Smoke/regresi pasca-deploy staging (run lokal Playwright vs `index-D-gWl3oB.js`;
 
 - Commit copy edits + evidence: **`0c3911d454cdc6666157f916ba3e6b6ed1f2fc04`** (`0c3911d`) — `chore(m1-extended): ACC copy marketing E12 + benchmark 30 detik`
 - Tag annotated: **`m1-extended-production-v1`** → object **`249a02ae6a3a7dd67bdf87ec7c4839c3c6fd302b`** → commit **`0c3911d`** (dibuat & di-push 15 Des 2026 SEBELUM commit docs penutup)
-- `production.yml`: **belum dijalankan** (trigger `workflow_dispatch`; menunggu perintah + approval environment production founder)
+- `production.yml`: **dijalankan 16 Des 2026** — run `49704751029` @ `1cbe2c3` (2/2 job success; dikelola lewat approval environment `production`), migrasi `0030`+`0031` ter-apply production, bundle production `index-CUgQdm5P.js`, Worker `e9b9ac9b-9df8-477d-89ab-1fb3efb518a5`, rollback `93e4bac6-…`; detail & smoke production di `produksi-deploy.md`.
 - Titik tetap tidak berubah: pilot 17 Des, launch 19 Des 2026.
