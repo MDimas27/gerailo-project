@@ -3,8 +3,8 @@
   "stamp_tanggal": "16 Des 2026",
   "cycle": "fase-3-audit",
   "plan": "plans/W4-FASE3-AUDIT.md",
-  "tahap": "T1 — verifikasi project Stitch aktif + rekonsiliasi inventaris route + kerangka audit-map",
-  "status_sesi": "READ-ONLY AUDIT — T1 selesai; T2 mengisi elemen per route",
+  "tahap": "T2 — audit elemen per route in-scope (21 seller + 2 admin status-saja; 10 dipotong tetap tercatat)",
+  "status_sesi": "READ-ONLY AUDIT — T2 selesai; T3 menyusun delta-vs-stitch.json",
   "scope": {
     "keputusan": "ACC PREP 16 Des 2026 + ACC PLAN 16 Des 2026",
     "jenis": "audit read-only, tanpa implementasi/kode/migrasi/test/DB",
@@ -310,7 +310,9 @@
       "kelompok": "admin-internal",
       "alasan": "Internal/admin — status-saja, tanpa usulan gap (pola audit UI/UX 1 Des)",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "screen_status": "status-saja",
+      "audit_note": "Internal/admin — status-saja, tanpa usulan gap (pola audit UI/UX 1 Des)."
     },
     {
       "file": "apps/web/src/routes/admin-parser.tsx",
@@ -319,7 +321,9 @@
       "kelompok": "admin-internal",
       "alasan": "Internal/admin — status-saja, tanpa usulan gap (pola audit UI/UX 1 Des)",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "screen_status": "status-saja",
+      "audit_note": "Internal/admin — status-saja, tanpa usulan gap (pola audit UI/UX 1 Des)."
     },
     {
       "file": "apps/web/src/routes/auth-callback.tsx",
@@ -328,7 +332,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman auth — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/auth-verify.tsx",
@@ -337,7 +342,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman auth/OTP — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/auth.tsx",
@@ -346,7 +352,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman auth — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/customers-detail.tsx",
@@ -355,7 +362,65 @@
       "kelompok": "seller",
       "alasan": null,
       "stitch_screen": null,
-      "elements": []
+      "elements": [
+        {
+          "selector": "h1.page-title",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 83,
+          "design_class": "font-label-lg text-label-lg text-on-surface truncate",
+          "impl_file": "apps/web/src/routes/customers-detail.tsx",
+          "impl_line": 141,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Tidak ada layar khusus; skala judul headline-md vs label-lg pola kartu."
+        },
+        {
+          "selector": ".stats-cards",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 54,
+          "design_class": "rounded-xl bg-surface p-4 shadow-sm border-l-4 border-status-warning",
+          "impl_file": "apps/web/src/routes/customers-detail.tsx",
+          "impl_line": 150,
+          "impl_class": "p-3",
+          "classification": "GAP",
+          "note": "3 kartu statistik custom; border-l-4 desain tidak ada; Card shared tidak dibuka."
+        },
+        {
+          "selector": ".profil-card",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 77,
+          "design_class": "rounded-xl bg-surface p-space-lg shadow-sm flex flex-col space-y-3",
+          "impl_file": "apps/web/src/routes/customers-detail.tsx",
+          "impl_line": 172,
+          "impl_class": "flex flex-col gap-3",
+          "classification": "GAP",
+          "note": "Card shared; rounded-xl/shadow-sm pola kartu tidak terbukti."
+        },
+        {
+          "selector": ".mojibake-frekuensi",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 83,
+          "design_class": "n/a (copy)",
+          "impl_file": "apps/web/src/routes/customers-detail.tsx",
+          "impl_line": 159,
+          "impl_class": "n/a (teks literal 'Ã—' setelah {stat.frekuensi})",
+          "classification": "GAP",
+          "note": "Mojibake 'Ã—' tampil di UI (seharusnya '×') — defect copy; read-only audit."
+        },
+        {
+          "selector": ".order-history-row",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 91,
+          "design_class": "p-2.5 rounded-lg bg-surface-container-low flex items-center justify-between text-xs",
+          "impl_file": "apps/web/src/routes/customers-detail.tsx",
+          "impl_line": 272,
+          "impl_class": "flex items-center justify-between gap-2 rounded-xl bg-surface-container px-3 py-2",
+          "classification": "GAP",
+          "note": "Radius/padding baris riwayat berbeda dari pola strip Stitch."
+        }
+      ],
+      "screen_status": "tidak_ada_layar_stitch",
+      "screen_note": "Tidak ada layar Stitch khusus (STITCH-DESIGN §gap-list: pelanggan). Dinilai terhadap pola kartu produk/piutang Stitch."
     },
     {
       "file": "apps/web/src/routes/customers.tsx",
@@ -364,7 +429,65 @@
       "kelompok": "seller",
       "alasan": null,
       "stitch_screen": null,
-      "elements": []
+      "elements": [
+        {
+          "selector": "h1.page-title",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 16,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface tracking-tight",
+          "impl_file": "apps/web/src/routes/customers.tsx",
+          "impl_line": 86,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Tidak ada layar khusus; skala headline-md vs pola headline-sm."
+        },
+        {
+          "selector": ".tambah-button",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 19,
+          "design_class": "shrink-0 flex items-center justify-center gap-1.5 h-11 px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm active:scale-95 transition-transform",
+          "impl_file": "apps/web/src/routes/customers.tsx",
+          "impl_line": 91,
+          "impl_class": "n/a (<Button className='shrink-0'> shared)",
+          "classification": "GAP",
+          "note": "Tombol Tambah memakai Button shared; kelas desain tidak terbukti di route."
+        },
+        {
+          "selector": ".search-input",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 84,
+          "design_class": "w-full h-12 pl-11 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md placeholder:text-text-secondary shadow-sm focus:outline-none focus:bg-surface-bright transition-colors",
+          "impl_file": "apps/web/src/routes/customers.tsx",
+          "impl_line": 176,
+          "impl_class": "className=\"pl-9\"",
+          "classification": "GAP",
+          "note": "Input shared; padding/ikon desain tidak terverifikasi."
+        },
+        {
+          "selector": ".form-card",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 109,
+          "design_class": "bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative",
+          "impl_file": "apps/web/src/routes/customers.tsx",
+          "impl_line": 102,
+          "impl_class": "flex flex-col gap-3",
+          "classification": "GAP",
+          "note": "Card shared; border/rounded-2xl/shadow-xs pola form tidak terbukti."
+        },
+        {
+          "selector": ".customer-card",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 109,
+          "design_class": "bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md relative",
+          "impl_file": "apps/web/src/routes/customers.tsx",
+          "impl_line": 212,
+          "impl_class": "flex flex-col gap-1",
+          "classification": "GAP",
+          "note": "Kartu pelanggan lebih ringkas (gap-1) dibanding pola kartu Stitch (p-space-lg gap-space-md)."
+        }
+      ],
+      "screen_status": "tidak_ada_layar_stitch",
+      "screen_note": "Tidak ada layar Stitch khusus (STITCH-DESIGN §gap-list: pelanggan). Dinilai terhadap pola produk_stok/daftar Stitch."
     },
     {
       "file": "apps/web/src/routes/home.tsx",
@@ -372,8 +495,139 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "beranda_operasional",
+      "elements": [
+        {
+          "selector": "h1.hero-sapaan",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 22,
+          "design_class": "font-headline-md text-headline-md text-on-surface tracking-tight",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 206,
+          "impl_class": "font-headline-md text-headline-md tracking-tight text-on-surface",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".hero-chip-buka",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 11,
+          "design_class": "px-1.5 py-0.5 rounded-full bg-secondary-container text-status-success font-label-sm text-label-sm inline-flex items-center gap-1 shrink-0",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 202,
+          "impl_class": "inline-flex w-fit items-center gap-1.5 rounded-full bg-secondary-container px-2.5 py-1 font-label-sm text-label-sm font-semibold text-on-secondary-container",
+          "classification": "GAP",
+          "note": "Warna teks (status-success vs on-secondary-container), padding, dan posisi (header desain vs hero implementasi) berbeda."
+        },
+        {
+          "selector": ".pulse-card-penjualan",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 29,
+          "design_class": "bg-surface rounded-2xl p-space-lg shadow-sm flex flex-col gap-2 relative overflow-hidden",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 216,
+          "impl_class": "rounded-2xl bg-surface p-space-lg shadow-sm",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".pulse-badge-trend",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 38,
+          "design_class": "inline-flex items-center gap-0.5 px-2 py-0.5 rounded-full bg-secondary-container text-status-success font-label-sm text-label-sm",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 219,
+          "impl_class": "rounded-full bg-surface-container px-2 py-0.5 font-label-sm text-[10px] font-semibold text-primary",
+          "classification": "GAP",
+          "note": "Desain memakai badge tren (+18%); implementasi memakai label jujur 'dari jurnal · WIB' (no-fabrication) — visual berbeda."
+        },
+        {
+          "selector": ".micro-metric-card",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 51,
+          "design_class": "bg-surface rounded-2xl p-3 shadow-sm flex flex-col justify-between",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 231,
+          "impl_class": "rounded-2xl bg-surface px-2.5 py-2 shadow-sm",
+          "classification": "GAP",
+          "note": "Desain memuat ikon + sublabel; implementasi hanya label + angka."
+        },
+        {
+          "selector": ".cta-smart-paste",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 108,
+          "design_class": "flex-1 h-11 px-4 rounded-xl bg-surface text-primary-container font-label-lg text-label-lg shadow-sm active:scale-[0.98] transition-transform flex items-center justify-center gap-2",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 266,
+          "impl_class": "flex h-11 items-center justify-center gap-2 rounded-xl bg-surface px-4 font-label-lg text-label-lg text-primary-container shadow-sm",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".quick-action-card",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 116,
+          "design_class": "bg-surface rounded-2xl p-3 shadow-sm flex flex-col items-center justify-center text-center gap-2 active:bg-surface-container transition-colors",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 274,
+          "impl_class": "flex min-h-12 items-center justify-center gap-1.5 rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant",
+          "classification": "GAP",
+          "note": "Desain 3 kartu ikon vertikal bg-surface rounded-2xl; implementasi 2 tombol horizontal bg-surface-container rounded-xl."
+        },
+        {
+          "selector": ".quick-action-catat-kas",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 122,
+          "design_class": "bg-surface rounded-2xl p-3 shadow-sm flex flex-col items-center justify-center text-center gap-2 active:bg-surface-container transition-colors",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Aksi cepat Catat Kas tidak ada (TOLAK di G2 — backlog G8/keuangan; bukan blueprint Beranda)."
+        },
+        {
+          "selector": ".badge-perlu-ditangani",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 141,
+          "design_class": "px-1.5 py-0.5 rounded-full bg-status-danger text-on-primary font-label-sm text-[10px] font-bold",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 294,
+          "impl_class": "rounded-full bg-status-danger px-1.5 py-0.5 font-label-sm text-[10px] font-bold text-on-primary",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".task-card-work-mode",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 150,
+          "design_class": "bg-surface rounded-2xl p-space-lg shadow-sm flex flex-col gap-3",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Jadwal Pekerjaan Hari Ini/Work Mode = backlog blueprint §5.2."
+        },
+        {
+          "selector": ".task-inline-actions",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 171,
+          "design_class": "flex-1 h-10 rounded-xl bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 active:scale-[0.98] transition-transform",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 316,
+          "impl_class": "flex flex-col gap-1 rounded-xl bg-surface p-4 shadow-sm",
+          "classification": "GAP",
+          "note": "Fungsi inline action (Pengingat WA/Lunas/Resi) ada di sistem tetapi tidak ditampilkan di kartu tugas Beranda — backlog B."
+        },
+        {
+          "selector": ".ringkasan-link-chip",
+          "design_file": "design/stitch/beranda_operasional/code.html",
+          "design_line": 288,
+          "design_class": "px-2.5 py-1.5 rounded-lg bg-surface-container-low text-on-surface-variant font-label-sm text-label-sm hover:bg-surface-container transition-colors",
+          "impl_file": "apps/web/src/routes/home.tsx",
+          "impl_line": 397,
+          "impl_class": "inline-flex min-h-8 items-center justify-center rounded-lg bg-surface-container px-2 font-label-md text-label-md text-on-surface-variant",
+          "classification": "GAP",
+          "note": "Token latar & skala label berbeda (surface-container-low/label-sm vs surface-container/label-md)."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar utama seller — komponen shared (HeaderToko/AppShell/bottom-nav) tidak dibuka sesuai batas T2."
     },
     {
       "file": "apps/web/src/routes/katalog-toko.tsx",
@@ -382,7 +636,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman publik katalog — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/legal.tsx",
@@ -391,7 +646,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman publik legal — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/mulai.tsx",
@@ -400,7 +656,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman publik landing minimal — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/onboarding-cepat.tsx",
@@ -409,7 +666,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman onboarding — sudah di-sweep G8f-2 Tahap A+B / M1 Extended (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/onboarding.tsx",
@@ -418,7 +676,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman onboarding — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/orders-detail.tsx",
@@ -426,8 +685,197 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "detail_order_pembayaran",
+      "elements": [
+        {
+          "selector": ".detail-header-title",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 34,
+          "design_class": "font-currency-display text-headline-sm text-on-surface tracking-tight",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 656,
+          "impl_class": "font-headline-md font-bold tabular-nums text-headline-md tracking-tight text-on-surface",
+          "classification": "GAP",
+          "note": "Skala typography nomor order berbeda (headline-sm currency vs headline-md)."
+        },
+        {
+          "selector": ".detail-status-pill",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 39,
+          "design_class": "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-amber-50 text-status-warning font-label-sm text-label-sm",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 666,
+          "impl_class": "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold",
+          "classification": "GAP",
+          "note": "Bentuk rounded-full vs rounded-md; warna memakai bg-emerald-50/bg-red-50/bg-[#fffbeb] text-[#d97706]."
+        },
+        {
+          "selector": ".stepper-heading",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 54,
+          "design_class": "font-label-lg text-label-lg text-on-surface",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 685,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".stepper-dot-active",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 79,
+          "design_class": "w-7 h-7 rounded-full bg-amber-500 text-on-primary flex items-center justify-center shadow-md animate-bounce",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 704,
+          "impl_class": "flex size-9 items-center justify-center rounded-full",
+          "classification": "GAP",
+          "note": "Ukuran 28 vs 36, warna hex bg-[#f59e0b]/text-white, tanpa shadow/bounce."
+        },
+        {
+          "selector": ".pay-pill-active",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 123,
+          "design_class": "pay-pill h-9 px-2.5 rounded-lg border border-primary-container bg-secondary-container/60 text-primary font-label-sm text-label-sm font-semibold flex items-center gap-1.5 transition-all",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 759,
+          "impl_class": "min-h-9 rounded-lg border px-3 text-sm font-semibold transition-colors",
+          "classification": "GAP",
+          "note": "Pill aktif memakai bg-white/text-primary (bukan bg-secondary-container/60) dan text-sm vs label-sm."
+        },
+        {
+          "selector": ".advance-order-cta",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 187,
+          "design_class": "flex-1 h-11 rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:scale-98 transition-all",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 818,
+          "impl_class": "bg-primary-container text-white hover:bg-primary",
+          "classification": "visual_parity",
+          "note": "Komponen Button shared; token warna setara (text-white = on-primary), dimensi dari komponen."
+        },
+        {
+          "selector": ".cancel-order-button",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 191,
+          "design_class": "h-11 px-3 rounded-xl bg-error-container/50 hover:bg-error-container text-status-danger font-label-md text-label-md font-semibold flex items-center justify-center gap-1 transition-colors",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 832,
+          "impl_class": "text-status-danger",
+          "classification": "GAP",
+          "note": "Tombol batal varian ghost tanpa latar error-container/50 desain."
+        },
+        {
+          "selector": ".customer-avatar",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 205,
+          "design_class": "w-11 h-11 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-headline-sm",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 842,
+          "impl_class": "flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label-lg font-semibold text-on-secondary-container",
+          "classification": "GAP",
+          "note": "Skala font headline-sm desain vs label-lg implementasi."
+        },
+        {
+          "selector": ".customer-wa-link",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 220,
+          "design_class": "flex items-center justify-center gap-2 h-11 px-3 rounded-lg bg-emerald-50 text-status-success active:bg-emerald-100 transition-colors font-label-md text-label-md",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 852,
+          "impl_class": "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#ecfdf5] px-3 font-label-md font-semibold text-label-md text-[#15803d]",
+          "classification": "GAP",
+          "note": "Warna hex hardcoded (#ecfdf5/#15803d) dan tinggi 36 vs 44."
+        },
+        {
+          "selector": ".shipping-address-box",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 229,
+          "design_class": "p-space-md bg-background rounded-lg flex flex-col gap-space-sm mt-1",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 862,
+          "impl_class": "mt-3 rounded-xl bg-background p-3",
+          "classification": "GAP",
+          "note": "Radius & spacing berbeda (rounded-lg/p-space-md vs rounded-xl/p-3)."
+        },
+        {
+          "selector": ".total-row",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 319,
+          "design_class": "pt-2 flex justify-between items-center font-headline-sm text-headline-sm text-on-surface",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 919,
+          "impl_class": "flex justify-between border-t border-border pt-2 font-semibold text-on-surface",
+          "classification": "GAP",
+          "note": "Skala headline-sm desain vs text-sm semibold implementasi."
+        },
+        {
+          "selector": ".piutang-callout",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 348,
+          "design_class": "bg-amber-50 rounded-xl p-space-md flex flex-col gap-1.5",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 953,
+          "impl_class": "no-print border border-[#fcd6a5] bg-[#fffbeb] p-4",
+          "classification": "GAP",
+          "note": "Warna hex hardcoded (#fcd6a5/#fffbeb) dan border tambahan."
+        },
+        {
+          "selector": ".bottom-sticky-bar",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 373,
+          "design_class": "fixed bottom-0 left-0 right-0 z-40 bg-surface/95 backdrop-blur-lg p-space-md shadow-[0_-4px_20px_rgba(0,0,0,0.08)]",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 972,
+          "impl_class": "no-print fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur",
+          "classification": "GAP",
+          "note": "Bayangan atas desain tidak ada; diganti border-t; blur-lg vs blur."
+        },
+        {
+          "selector": ".bottom-tagih-wa",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 376,
+          "design_class": "flex-1 h-12 rounded-xl bg-secondary-container active:bg-secondary-fixed-dim text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-1.5 transition-all shadow-sm",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 975,
+          "impl_class": "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl",
+          "classification": "GAP",
+          "note": "Warna memakai inline style hex (#bdecf2/#415e5b), tinggi 44 vs 48, skala label-md."
+        },
+        {
+          "selector": ".bottom-catat-lunas",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 381,
+          "design_class": "flex-[1.4] h-12 rounded-xl bg-primary-container active:bg-primary text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 transition-all shadow-md",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 979,
+          "impl_class": "inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-4 font-label-md font-semibold text-label-md text-white",
+          "classification": "GAP",
+          "note": "Hex bg-[#0f766e], proporsi flex-1 vs 1.4, label-md vs label-lg, tinggi 44 vs 48."
+        },
+        {
+          "selector": ".payment-sheet",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 389,
+          "design_class": "bg-surface w-full max-w-lg rounded-t-2xl p-space-lg shadow-2xl flex flex-col gap-space-md animate-in slide-in-from-bottom duration-200",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 989,
+          "impl_class": "w-full max-w-lg rounded-t-2xl bg-surface p-5 shadow-xl sm:rounded-2xl",
+          "classification": "visual_parity",
+          "note": "Shadow/spacing/animation berbeda tipis; token surface & radius sama."
+        },
+        {
+          "selector": ".copy-literal-question",
+          "design_file": "design/stitch/detail_order_pembayaran/code.html",
+          "design_line": 47,
+          "design_class": "n/a (desain memakai pemisah '•'; lihat baris 47)",
+          "impl_file": "apps/web/src/routes/orders-detail.tsx",
+          "impl_line": 646,
+          "impl_class": "n/a (teks literal '? Daftar pesanan'; juga L435, L444, L662, L678, L726, L730)",
+          "classification": "GAP",
+          "note": "Karakter '?' literal menggantikan panah/pemisah di beberapa teks (defect copy/mojibake) — tidak ada di desain."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar detail order; beberapa elemen memakai komponen shared (Button/Input/Card) yang tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/orders-new.tsx",
@@ -436,7 +884,76 @@
       "kelompok": "seller",
       "alasan": null,
       "stitch_screen": null,
-      "elements": []
+      "elements": [
+        {
+          "selector": "h1.page-title",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 54,
+          "design_class": "text-base font-bold text-on-surface leading-tight",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 227,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Tidak ada layar khusus; skala judul berbeda dari pola form."
+        },
+        {
+          "selector": ".form-card",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 117,
+          "design_class": "bg-surface rounded-2xl border border-border p-4 shadow-xs space-y-4",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 233,
+          "impl_class": "flex flex-col gap-3 p-4",
+          "classification": "GAP",
+          "note": "Kelas route hanya spacing; Card shared (tidak dibuka) — border/rounded-2xl/shadow-xs desain tidak terbukti di route."
+        },
+        {
+          "selector": ".field-label",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 82,
+          "design_class": "text-xs font-bold text-on-surface block",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 237,
+          "impl_class": "font-label-md font-semibold text-label-md text-text-secondary",
+          "classification": "GAP",
+          "note": "Label memakai label-md/text-text-secondary; desain text-xs bold text-on-surface."
+        },
+        {
+          "selector": ".customer-suggestion-box",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 99,
+          "design_class": "flex items-center h-11 rounded-xl bg-surface-container-low border border-border px-3 gap-2",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 255,
+          "impl_class": "rounded-xl bg-surface-container-low p-2",
+          "classification": "GAP",
+          "note": "Padding/border/tinggi berbeda."
+        },
+        {
+          "selector": ".item-card",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 117,
+          "design_class": "bg-surface rounded-2xl border border-border p-4 shadow-xs space-y-4",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 347,
+          "impl_class": "flex flex-col gap-2 rounded-xl bg-surface p-3 shadow-sm",
+          "classification": "GAP",
+          "note": "Pola kartu form (rounded-2xl border shadow-xs) vs kartu item p-3/gap-2."
+        },
+        {
+          "selector": ".submit-button",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 168,
+          "design_class": "flex-1 h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-sm font-bold flex items-center justify-center gap-2 shadow-sm",
+          "impl_file": "apps/web/src/routes/orders-new.tsx",
+          "impl_line": 465,
+          "impl_class": "n/a (<Button> shared tanpa className)",
+          "classification": "GAP",
+          "note": "Variant default Button shared tidak dibuka; kelas CTA desain tidak muncul di route."
+        }
+      ],
+      "screen_status": "tidak_ada_layar_stitch",
+      "screen_note": "Tidak ada layar Stitch khusus (STITCH-DESIGN §gap-list: form pesanan manual). Elemen dinilai terhadap pola form Stitch (form_tambah_produk_layanan_hpp)."
     },
     {
       "file": "apps/web/src/routes/orders.tsx",
@@ -444,8 +961,77 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "kelola_pesanan",
+      "elements": [
+        {
+          "selector": ".mode-switch-operasional",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 15,
+          "design_class": "bg-surface p-1 rounded-xl shadow-sm grid grid-cols-3 gap-1",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Mode Operasional (Semua/Order/Work) belum diimplementasi — Work Mode backlog."
+        },
+        {
+          "selector": ".search-input",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 32,
+          "design_class": "w-full h-12 pl-11 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md shadow-sm placeholder:text-outline focus:outline-none focus:bg-surface-bright transition-all",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": 255,
+          "impl_class": "min-h-11 w-full rounded-xl bg-surface pl-9 pr-3 font-body-md text-body-md shadow-sm outline-none placeholder:text-outline focus:bg-surface-bright transition-all",
+          "classification": "GAP",
+          "note": "Tinggi/padding/ikon berbeda; tombol filter lanjutan desain tidak ada."
+        },
+        {
+          "selector": ".lane-chip-active",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 39,
+          "design_class": "shrink-0 h-9 px-4 rounded-full font-label-md text-label-md bg-primary-container text-on-primary shadow-sm flex items-center gap-1.5 transition-transform active:scale-95",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": 273,
+          "impl_class": "inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full font-label-md text-label-md shadow-sm",
+          "classification": "visual_parity",
+          "note": "Warna/token pill sama; tinggi 40 vs 36 dan gap 8 vs 6."
+        },
+        {
+          "selector": ".header-cta-order-baru",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 352,
+          "design_class": "flex-1 min-h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg font-semibold flex items-center justify-center gap-2 active:scale-98 transition-transform shadow-sm",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": 240,
+          "impl_class": "inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary",
+          "classification": "GAP",
+          "note": "Token CTA berbeda: bg-primary/rounded-lg/label-md vs bg-primary-container/rounded-xl/label-lg."
+        },
+        {
+          "selector": ".order-card-primary-action",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 127,
+          "design_class": "flex-1 min-h-[44px] px-3 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-1.5 shadow-sm active:bg-primary transition-colors",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": 164,
+          "impl_class": "inline-flex min-h-10 flex-1 items-center justify-center rounded-xl bg-surface-container px-3 font-label-md text-label-md text-on-surface-variant",
+          "classification": "GAP",
+          "note": "Aksi utama kartu desain memakai bg-primary-container; implementasi memakai bg-surface-container untuk semua aksi."
+        },
+        {
+          "selector": ".order-card-wa-action",
+          "design_file": "design/stitch/kelola_pesanan/code.html",
+          "design_line": 131,
+          "design_class": "min-h-[44px] px-3.5 rounded-lg bg-secondary-container text-primary font-label-md text-label-md flex items-center justify-center gap-1.5 hover:bg-primary-fixed transition-colors active:scale-95",
+          "impl_file": "apps/web/src/routes/orders.tsx",
+          "impl_line": 191,
+          "impl_class": "inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-secondary-container px-3 font-label-md text-label-md text-on-secondary-container",
+          "classification": "GAP",
+          "note": "Warna teks (primary vs on-secondary-container), radius, dan tinggi berbeda."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar daftar pesanan; header/nav shared tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/paste-confirm.tsx",
@@ -454,7 +1040,87 @@
       "kelompok": "seller",
       "alasan": null,
       "stitch_screen": null,
-      "elements": []
+      "elements": [
+        {
+          "selector": "h1.page-title",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 18,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 320,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Tidak ada layar khusus; skala judul headline-md vs pola headline-sm."
+        },
+        {
+          "selector": ".card-data-pembeli",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 36,
+          "design_class": "bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md mb-4 transition-all duration-200",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 337,
+          "impl_class": "flex flex-col gap-3",
+          "classification": "GAP",
+          "note": "Card shared (tidak dibuka); kelas route hanya flex/gap — pola kartu desain tidak terbukti."
+        },
+        {
+          "selector": ".heading-data-pembeli",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 82,
+          "design_class": "font-headline-sm text-[16px] text-on-surface",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 338,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "GAP",
+          "note": "Label-lg vs headline-sm pola desain."
+        },
+        {
+          "selector": ".item-row-card",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 36,
+          "design_class": "bg-surface rounded-xl p-space-lg shadow-sm flex flex-col gap-space-md mb-4 transition-all duration-200",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 416,
+          "impl_class": "flex flex-col gap-2 rounded-xl bg-surface p-3 shadow-sm",
+          "classification": "GAP",
+          "note": "Pola spacing/radius berbeda (p-3 gap-2 vs p-space-lg gap-space-md)."
+        },
+        {
+          "selector": ".ongkir-warning-box",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 63,
+          "design_class": "bg-secondary-container/60 rounded-xl p-space-md flex items-start gap-space-sm mb-4 shadow-sm",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 507,
+          "impl_class": "flex flex-col gap-1 rounded-xl bg-status-warning/10 p-3",
+          "classification": "GAP",
+          "note": "Banner peringatan ongkir memakai bg-status-warning/10; pola banner desain bg-secondary-container/60."
+        },
+        {
+          "selector": ".summary-heading",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 215,
+          "design_class": "font-headline-sm text-[16px] text-on-surface",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 506,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "GAP",
+          "note": "Label-lg vs headline-sm pola desain."
+        },
+        {
+          "selector": ".submit-cta",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 254,
+          "design_class": "w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:bg-primary transition-all active:scale-[0.99]",
+          "impl_file": "apps/web/src/routes/paste-confirm.tsx",
+          "impl_line": 576,
+          "impl_class": "w-full",
+          "classification": "GAP",
+          "note": "CTA konfirmasi memakai Button default shared; kelas desain tidak terbukti di route."
+        }
+      ],
+      "screen_status": "tidak_ada_layar_stitch",
+      "screen_note": "Tidak ada layar Stitch khusus (STITCH-DESIGN §gap-list). Elemen dinilai terhadap pola Smart Paste & form Stitch."
     },
     {
       "file": "apps/web/src/routes/paste.tsx",
@@ -462,8 +1128,87 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "smart_paste_whatsapp",
+      "elements": [
+        {
+          "selector": ".page-title",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 18,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 201,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Skala headline-md vs headline-sm desain."
+        },
+        {
+          "selector": ".mode-switch-order-work",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 25,
+          "design_class": "bg-surface p-1 rounded-xl shadow-sm grid grid-cols-2 gap-1 mb-4",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Switch mode order/work tidak diimplementasi — Work Mode backlog."
+        },
+        {
+          "selector": ".textarea-wrapper",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 47,
+          "design_class": "relative rounded-lg bg-background p-space-sm focus-within:bg-surface focus-within:shadow-md transition-all",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 227,
+          "impl_class": "rounded-lg bg-background p-space-sm transition-all focus-within:bg-surface focus-within:shadow-md",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".parse-button",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 57,
+          "design_class": "w-full min-h-[46px] rounded-lg bg-secondary-container hover:bg-secondary-fixed-dim text-on-secondary-container font-label-lg text-label-lg flex items-center justify-center gap-2 active:scale-[0.98] transition-all shadow-sm",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 243,
+          "impl_class": "w-full",
+          "classification": "GAP",
+          "note": "Desain memakai bg-secondary-container; route memakai Button default shared (tidak dibuka) — varian tidak dapat diverifikasi sama."
+        },
+        {
+          "selector": ".data-pembeli-heading",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 82,
+          "design_class": "font-headline-sm text-[16px] text-on-surface",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 283,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "GAP",
+          "note": "Heading label-lg vs headline-sm desain."
+        },
+        {
+          "selector": ".item-terdeteksi-heading",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 128,
+          "design_class": "font-headline-sm text-[16px] text-on-surface",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 307,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "GAP",
+          "note": "Heading label-lg vs headline-sm desain."
+        },
+        {
+          "selector": ".confirm-cta",
+          "design_file": "design/stitch/smart_paste_whatsapp/code.html",
+          "design_line": 254,
+          "design_class": "w-full h-12 rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg flex items-center justify-center gap-2 shadow-md active:bg-primary transition-all active:scale-[0.99]",
+          "impl_file": "apps/web/src/routes/paste.tsx",
+          "impl_line": 371,
+          "impl_class": "n/a (<Button> shared tanpa className)",
+          "classification": "GAP",
+          "note": "CTA bawah tanpa kelas desain di route; Button shared tidak dibuka."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar Smart Paste seller; komponen Button/Textarea/Card shared tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/product-form.tsx",
@@ -471,8 +1216,110 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "form_tambah_produk_layanan_hpp",
+      "elements": [
+        {
+          "selector": ".page-title",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 54,
+          "design_class": "text-base font-bold text-on-surface leading-tight",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": 449,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Judul desain 'Tambah Produk / Layanan' vs 'Tambah produk'/'Edit produk'; skala berbeda."
+        },
+        {
+          "selector": ".type-switch-produk-jasa",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 64,
+          "design_class": "py-2.5 px-3 rounded-xl bg-primary-container text-on-primary text-xs font-bold flex items-center justify-center gap-1.5 shadow-xs",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Type switch Produk Fisik / Jasa & Proyek = Work Mode §5.2 backlog C."
+        },
+        {
+          "selector": ".field-nama",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 83,
+          "design_class": "w-full h-11 rounded-xl bg-surface-container-low border border-border px-3 text-sm font-semibold text-on-surface focus:outline-none focus:border-primary",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": 461,
+          "impl_class": "n/a (Input shared; placeholder L463)",
+          "classification": "GAP",
+          "note": "Field ada (GAP visual parity); Input shared tidak dibuka sehingga kelas desain tidak terverifikasi."
+        },
+        {
+          "selector": ".field-harga-hpp",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 133,
+          "design_class": "flex items-center h-11 rounded-xl bg-surface-container-low border border-border px-3 gap-1.5",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": 518,
+          "impl_class": "n/a (Input shared; placeholder L520)",
+          "classification": "GAP",
+          "note": "Input HPP ada (harga_beli); pola field desain berbeda."
+        },
+        {
+          "selector": ".field-garansi",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 106,
+          "design_class": "w-full h-11 rounded-xl bg-surface-container-low border border-border px-3 text-xs font-semibold text-on-surface focus:outline-none",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Field Garansi Kerja tidak ada — backlog C."
+        },
+        {
+          "selector": ".live-margin-calculator",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 141,
+          "design_class": "p-3.5 rounded-xl bg-secondary-container/45 border border-primary/15 flex items-center justify-between",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Estimasi Untung Kotor / Item + badge Margin live tidak ada — backlog C."
+        },
+        {
+          "selector": ".badge-hpp-aktif",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 58,
+          "design_class": "px-2.5 py-1 rounded-full bg-secondary-container text-primary text-[11px] font-bold",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Badge HPP Aktif tidak ada — backlog C."
+        },
+        {
+          "selector": ".toggle-katalog",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 159,
+          "design_class": "w-11 h-6 rounded-full bg-primary-container p-0.5 flex justify-end items-center shrink-0",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": 657,
+          "impl_class": "n/a (<Button aria-pressed> shared; teks L663)",
+          "classification": "GAP",
+          "note": "Fungsi tampil_katalog ada tetapi berupa tombol, bukan switch desain."
+        },
+        {
+          "selector": ".sticky-save-bar",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 168,
+          "design_class": "flex-1 h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-sm font-bold flex items-center justify-center gap-2 shadow-sm",
+          "impl_file": "apps/web/src/routes/product-form.tsx",
+          "impl_line": 685,
+          "impl_class": "className=\"flex-1\"",
+          "classification": "GAP",
+          "note": "Label 'Simpan produk' vs 'Simpan ke Daftar'; tidak sticky; Button shared tidak dibuka."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar form produk/layanan — sudah diklasifikasi Audit Fase 2; T2 mengutip ulang elemen dengan bukti baris. Komponen Input/Label/Button shared tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/products.tsx",
@@ -480,8 +1327,110 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "produk_stok",
+      "elements": [
+        {
+          "selector": ".page-heading",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 16,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface tracking-tight",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": 163,
+          "impl_class": "n/a (HeaderToko shared; judul='Katalog & Stok Produk')",
+          "classification": "GAP",
+          "note": "Judul desain 'Produk & Stok' vs 'Katalog & Stok Produk'; HeaderToko shared tidak dibuka."
+        },
+        {
+          "selector": ".cta-tambah",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 19,
+          "design_class": "shrink-0 flex items-center justify-center gap-1.5 h-11 px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm active:scale-95 transition-transform",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": 172,
+          "impl_class": "inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary",
+          "classification": "GAP",
+          "note": "Token & skala berbeda (bg-primary-container/rounded-xl/label-lg vs bg-primary/rounded-lg/label-md)."
+        },
+        {
+          "selector": ".summary-cards",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 26,
+          "design_class": "bg-surface rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": 183,
+          "impl_class": "p-3",
+          "classification": "GAP",
+          "note": "Desain 3 kartu dengan ikon + progress bar; implementasi 4 kartu angka tanpa ikon/progress."
+        },
+        {
+          "selector": ".katalog-quick-bar",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 67,
+          "design_class": "bg-surface rounded-xl px-3.5 py-2.5 shadow-sm flex items-center justify-between gap-2",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Quick bar katalog publik (slug/bagikan) belum ada di produk — fungsi ada di Pengaturan; backlog B."
+        },
+        {
+          "selector": ".search-input",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 84,
+          "design_class": "w-full h-12 pl-11 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md placeholder:text-text-secondary shadow-sm focus:outline-none focus:bg-surface-bright transition-colors",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": 209,
+          "impl_class": "pl-9",
+          "classification": "GAP",
+          "note": "Tinggi/padding/ikon/filter button desain berbeda; Input shared tidak dibuka."
+        },
+        {
+          "selector": ".category-chips-urutkan",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 91,
+          "design_class": "category-chip shrink-0 px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shadow-sm",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Chip kategori + Urutkan + hitungan 'Menampilkan x dari y' belum ada — backlog B (state/filter baru)."
+        },
+        {
+          "selector": ".hpp-row",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 122,
+          "design_class": "font-body-sm text-body-sm text-text-secondary",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Baris HPP di kartu produk tidak ada di products.tsx — data HPP ada di stok; backlog B."
+        },
+        {
+          "selector": ".quick-stock-buttons",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 139,
+          "design_class": "w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-on-surface shadow-sm active:bg-surface-container transition-colors",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Tombol +/- stok cepat belum ada — backlog B."
+        },
+        {
+          "selector": ".bundle-paket-hemat",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 237,
+          "design_class": "font-label-lg text-label-lg text-on-surface truncate",
+          "impl_file": "apps/web/src/routes/products.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Bundle Paket Hemat/SKU majemuk tidak ada di blueprint/skema — backlog C."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Layar produk & stok; HeaderToko/Card/Input shared tidak dibuka; produk card ada di produk.tsx (L27-112)."
     },
     {
       "file": "apps/web/src/routes/reports-cashflow.tsx",
@@ -489,8 +1438,66 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_sederhana",
+      "elements": [
+        {
+          "selector": ".loading-state",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 26,
+          "design_class": "font-headline-md text-headline-md text-on-surface",
+          "impl_file": "apps/web/src/routes/reports-cashflow.tsx",
+          "impl_line": 19,
+          "impl_class": "p-6 text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Legacy route memakai teks loading kecil; desain tidak punya state loading dan header memakai headline-md."
+        },
+        {
+          "selector": ".error-alert",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 26,
+          "design_class": "n/a (desain tidak punya state error)",
+          "impl_file": "apps/web/src/routes/reports-cashflow.tsx",
+          "impl_line": 43,
+          "impl_class": "text-sm font-medium text-status-danger",
+          "classification": "GAP",
+          "note": "State error legacy memakai token status-danger (belum ada padanan visual desain)."
+        },
+        {
+          "selector": ".empty-state",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 26,
+          "design_class": "n/a (desain tidak punya state kosong)",
+          "impl_file": "apps/web/src/routes/reports-cashflow.tsx",
+          "impl_line": 47,
+          "impl_class": "text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "State kosong legacy belum didesain; token text-text-secondary dipakai."
+        },
+        {
+          "selector": ".cash-in-amount",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 104,
+          "design_class": "font-currency-body text-headline-sm text-status-success font-bold",
+          "impl_file": "apps/web/src/routes/reports-cashflow.tsx",
+          "impl_line": 59,
+          "impl_class": "px-3 py-2 text-status-success",
+          "classification": "GAP",
+          "note": "Warna status-success sama; skala/layout tabel legacy berbeda dari kartu arus kas desain."
+        },
+        {
+          "selector": ".cash-out-amount",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 119,
+          "design_class": "font-currency-body text-headline-sm text-status-danger font-bold",
+          "impl_file": "apps/web/src/routes/reports-cashflow.tsx",
+          "impl_line": 62,
+          "impl_class": "px-3 py-2 text-status-danger",
+          "classification": "GAP",
+          "note": "Warna status-danger sama; skala/layout tabel legacy berbeda dari kartu arus kas desain."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Legacy deep-link LaporanShell/TabelLaporan (komponen shared tidak dibuka); layar utama Arus Kas ada di reports-daily → tab-arus-kas."
     },
     {
       "file": "apps/web/src/routes/reports-daily.tsx",
@@ -498,8 +1505,96 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_rekap_harian",
+      "elements": [
+        {
+          "selector": ".tab-bar-4",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 44,
+          "design_class": "grid grid-cols-4 gap-1 p-1 rounded-xl bg-surface-container-low",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 228,
+          "impl_class": "mb-3 grid grid-cols-4 gap-1 rounded-xl bg-surface-container-low p-1",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".tab-chip-active",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 48,
+          "design_class": "py-2 px-1 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm text-center",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 244,
+          "impl_class": "rounded-lg bg-surface py-2 px-1 font-label-sm text-label-sm font-semibold text-primary shadow-sm text-center",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".tab-chip-inactive",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 45,
+          "design_class": "py-2 px-1 rounded-lg text-text-secondary hover:text-on-surface font-label-sm text-label-sm text-center transition-colors",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 245,
+          "impl_class": "rounded-lg py-2 px-1 font-label-sm text-label-sm text-text-secondary hover:text-on-surface text-center transition-colors",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".status-toast",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 53,
+          "design_class": "rounded-xl bg-surface p-space-lg shadow-sm space-y-4",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 215,
+          "impl_class": "mb-3 rounded-control bg-status-success/10 px-3 py-2 text-sm font-medium text-status-success",
+          "classification": "GAP",
+          "note": "Toast status implementasi tidak punya padanan visual di desain (token status-success sudah Stitch)."
+        },
+        {
+          "selector": ".modal-overlay-catat-keluar",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 33,
+          "design_class": "n/a (design/stitch/catat_uang_keluar/code.html L33: fixed inset-0 bg-[#121c26]/60 backdrop-blur-[2px] z-40 transition-opacity)",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 566,
+          "impl_class": "fixed inset-0 z-[60] flex items-end justify-center bg-black/40 sm:items-center sm:p-4",
+          "classification": "GAP",
+          "note": "Overlay memakai bg-black/40 tanpa backdrop-blur; z-[60] (di atas bottom nav)."
+        },
+        {
+          "selector": ".modal-title-catat-keluar",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 45,
+          "design_class": "n/a (catat_uang_keluar/code.html L45: font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight)",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 585,
+          "impl_class": "text-lg font-bold text-on-surface",
+          "classification": "GAP",
+          "note": "Judul modal text-lg vs headline-sm desain."
+        },
+        {
+          "selector": ".modal-overlay-catat-masuk",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 30,
+          "design_class": "n/a (catat_uang_masuk/code.html L30: fixed inset-0 bg-[#121c26]/60 backdrop-blur-[2px] z-40 transition-opacity)",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 1128,
+          "impl_class": "fixed inset-0 z-[60] flex items-end justify-center bg-black/40 sm:items-center sm:p-4",
+          "classification": "GAP",
+          "note": "Overlay memakai bg-black/40 tanpa backdrop-blur."
+        },
+        {
+          "selector": ".modal-title-catat-masuk",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 44,
+          "design_class": "n/a (catat_uang_masuk/code.html L44: font-headline-sm text-headline-sm text-on-surface font-bold tracking-tight)",
+          "impl_file": "apps/web/src/routes/reports-daily.tsx",
+          "impl_line": 1147,
+          "impl_class": "text-lg font-bold text-on-surface",
+          "classification": "GAP",
+          "note": "Judul modal text-lg vs headline-sm desain."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Container Laporan & Keuangan dengan 4 tab state (0029); tab individual diaudit di file tab-*.tsx. LaporanShell shared tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/reports-pnl.tsx",
@@ -507,8 +1602,55 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_laba_rugi",
+      "elements": [
+        {
+          "selector": ".loading-state",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 37,
+          "design_class": "font-body-sm text-body-sm text-text-secondary mt-0.5",
+          "impl_file": "apps/web/src/routes/reports-pnl.tsx",
+          "impl_line": 14,
+          "impl_class": "p-6 text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Legacy route tabel; desain tidak punya state loading (hanya subtitle) — token text-secondary sama."
+        },
+        {
+          "selector": ".error-alert",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 37,
+          "design_class": "n/a (desain tidak punya state error)",
+          "impl_file": "apps/web/src/routes/reports-pnl.tsx",
+          "impl_line": 34,
+          "impl_class": "text-sm font-medium text-status-danger",
+          "classification": "GAP",
+          "note": "State error memakai token status-danger; belum ada state error desain."
+        },
+        {
+          "selector": ".empty-state",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 37,
+          "design_class": "font-body-sm text-body-sm text-text-secondary mt-0.5",
+          "impl_file": "apps/web/src/routes/reports-pnl.tsx",
+          "impl_line": 38,
+          "impl_class": "text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Legacy route tabel; state kosong belum didesain terpisah — token text-secondary sama."
+        },
+        {
+          "selector": ".row-laba-kotor",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 107,
+          "design_class": "font-bold text-primary",
+          "impl_file": "apps/web/src/routes/reports-pnl.tsx",
+          "impl_line": 51,
+          "impl_class": "px-3 py-2 font-semibold",
+          "classification": "GAP",
+          "note": "Laba kotor di tabel legacy tidak memakai text-primary/hero breakdown desain (layar utama ada di tab)."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Legacy deep-link LaporanShell/TabelLaporan (komponen shared tidak dibuka); layar utama Laba Rugi ada di reports-daily → tab-laba-rugi."
     },
     {
       "file": "apps/web/src/routes/reports-receivables.tsx",
@@ -516,8 +1658,66 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_piutang_ump",
+      "elements": [
+        {
+          "selector": ".loading-state",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 37,
+          "design_class": "font-body-sm text-body-sm text-text-secondary mt-0.5",
+          "impl_file": "apps/web/src/routes/reports-receivables.tsx",
+          "impl_line": 35,
+          "impl_class": "p-6 text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Legacy route tabel; desain tidak punya state loading (hanya subtitle) — token text-secondary sama."
+        },
+        {
+          "selector": ".error-alert",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 37,
+          "design_class": "n/a (desain tidak punya state error)",
+          "impl_file": "apps/web/src/routes/reports-receivables.tsx",
+          "impl_line": 58,
+          "impl_class": "text-sm font-medium text-status-danger",
+          "classification": "GAP",
+          "note": "State error legacy belum ada padanan desain."
+        },
+        {
+          "selector": ".empty-state",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 37,
+          "design_class": "font-body-sm text-body-sm text-text-secondary mt-0.5",
+          "impl_file": "apps/web/src/routes/reports-receivables.tsx",
+          "impl_line": 62,
+          "impl_class": "text-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Legacy route tabel; state kosong belum didesain terpisah — token text-secondary sama."
+        },
+        {
+          "selector": ".ump-warning-callout",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 171,
+          "design_class": "rounded-xl bg-secondary-container/40 p-4 flex items-start gap-2.5",
+          "impl_file": "apps/web/src/routes/reports-receivables.tsx",
+          "impl_line": 89,
+          "impl_class": "rounded-control bg-status-warning/10 px-3 py-2 text-xs font-medium text-status-warning",
+          "classification": "GAP",
+          "note": "Peringatan UMP memakai surface-warning/10, bukan kotak catatan secondary-container desain."
+        },
+        {
+          "selector": ".piutang-ump-value",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 56,
+          "design_class": "font-currency-display text-xl text-status-warning font-bold tabular-nums mt-1 block",
+          "impl_file": "apps/web/src/routes/reports-receivables.tsx",
+          "impl_line": 76,
+          "impl_class": "px-3 py-2",
+          "classification": "GAP",
+          "note": "Nilai piutang/UMP di tabel legacy polos (px-3 py-2), bukan kartu angka desain."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Legacy deep-link LaporanShell/TabelLaporan (komponen shared tidak dibuka); layar utama Piutang & UMP ada di reports-daily → tab-piutang-ump."
     },
     {
       "file": "apps/web/src/routes/settings.tsx",
@@ -525,8 +1725,132 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "pengaturan_usaha",
+      "elements": [
+        {
+          "selector": ".profil-title",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 40,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface truncate",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": 278,
+          "impl_class": "font-label-lg font-semibold text-label-lg text-on-surface",
+          "classification": "GAP",
+          "note": "Skala headline-sm desain vs label-lg implementasi."
+        },
+        {
+          "selector": ".edit-profil-button",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 49,
+          "design_class": "w-full h-11 bg-surface-container-low hover:bg-secondary-container text-primary font-label-md text-label-md rounded-xl flex items-center justify-center gap-2 transition-colors active:scale-[0.99]",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Desain memakai tombol edit profil; implementasi form langsung terbuka tanpa tombol edit."
+        },
+        {
+          "selector": ".wa-salin-button",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 65,
+          "design_class": "px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold hover:bg-secondary-container transition-colors shrink-0",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": 183,
+          "impl_class": "shrink-0 rounded-xl bg-surface-container px-3 py-1.5 font-label-md text-label-md text-primary",
+          "classification": "GAP",
+          "note": "Token/ukuran tombol Salin berbeda (surface-container-low/label-sm/rounded-lg vs surface-container/label-md/rounded-xl)."
+        },
+        {
+          "selector": ".katalog-toggle-switch",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 83,
+          "design_class": "w-12 h-7 bg-primary rounded-full relative transition-colors duration-200 focus:outline-none p-0.5 shrink-0",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": 974,
+          "impl_class": "n/a (<Button variant=secondary> teks L980)",
+          "classification": "GAP",
+          "note": "Desain memakai switch role=switch; implementasi tombol teks 'Matikan katalog (404)'/'Aktifkan katalog'."
+        },
+        {
+          "selector": ".katalog-copy-button",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 88,
+          "design_class": "flex-1 h-9 rounded-lg bg-surface text-primary font-label-sm text-label-sm font-semibold shadow-sm flex items-center justify-center gap-1 hover:bg-surface-container-low transition-colors",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": 943,
+          "impl_class": "n/a (<Button size=sm variant=secondary>)",
+          "classification": "GAP",
+          "note": "Tombol Salin link memakai Button shared; kelas desain bg-surface/text-primary tidak terbukti."
+        },
+        {
+          "selector": ".katalog-share-button",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 96,
+          "design_class": "h-9 px-3 rounded-lg bg-primary-container text-on-primary font-label-sm text-label-sm font-semibold flex items-center justify-center gap-1 active:scale-95 transition-transform",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": 953,
+          "impl_class": "inline-flex min-h-9 items-center justify-center gap-1.5 rounded-xl bg-surface-container px-3 font-label-lg font-semibold text-label-lg text-on-surface-variant",
+          "classification": "GAP",
+          "note": "Share WhatsApp memakai surface-container/on-surface-variant vs primary-container/on-primary desain."
+        },
+        {
+          "selector": ".paket-kuota-ai",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 109,
+          "design_class": "font-body-sm text-body-sm text-on-surface-variant mt-0.5",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Kuota Smart Paste AI tidak ditampilkan — limit konstanta SQL belum terekspos RPC (butuh backend; backlog B)."
+        },
+        {
+          "selector": ".mode-operasional-block",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 119,
+          "design_class": "font-label-lg text-label-lg text-on-surface flex items-center gap-2",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Mode Operasional Usaha (Order/Work) tidak diimplementasi — backlog C."
+        },
+        {
+          "selector": ".ekspedisi-block",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 328,
+          "design_class": "courier-card bg-surface-container-low text-primary p-3 rounded-xl flex items-center justify-between text-left transition-all",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Matriks ekspedisi/ongkir tidak diimplementasi — backlog C."
+        },
+        {
+          "selector": ".template-pesan-block",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 210,
+          "design_class": "px-space-md py-1.5 rounded-lg bg-surface-container-low text-primary font-label-sm text-label-sm hover:bg-secondary-container transition-colors",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Pustaka template pesan tidak diimplementasi — backlog C."
+        },
+        {
+          "selector": ".multi-user-block",
+          "design_file": "design/stitch/pengaturan_usaha/code.html",
+          "design_line": 453,
+          "design_class": "px-3 py-1.5 rounded-lg bg-surface-container-low text-primary font-label-sm text-label-sm font-semibold hover:bg-secondary-container transition-colors shrink-0",
+          "impl_file": "apps/web/src/routes/settings.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Multi-user/Paket Business tidak diimplementasi — backlog C."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Pengaturan usaha — sebagian seksi desain adalah FITUR-BARU/backlog; komponen shared tidak dibuka."
     },
     {
       "file": "apps/web/src/routes/share.tsx",
@@ -535,7 +1859,8 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman publik share target — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     },
     {
       "file": "apps/web/src/routes/stock-adjust.tsx",
@@ -544,7 +1869,76 @@
       "kelompok": "seller",
       "alasan": null,
       "stitch_screen": null,
-      "elements": []
+      "elements": [
+        {
+          "selector": "h1.page-title",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 54,
+          "design_class": "text-base font-bold text-on-surface leading-tight",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 130,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Tidak ada layar khusus; skala judul berbeda dari pola form."
+        },
+        {
+          "selector": ".form-card",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 117,
+          "design_class": "bg-surface rounded-2xl border border-border p-4 shadow-xs space-y-4",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 138,
+          "impl_class": "flex flex-col gap-4",
+          "classification": "GAP",
+          "note": "Card shared tidak dibuka; border/rounded-2xl/shadow-xs desain tidak terbukti di route."
+        },
+        {
+          "selector": ".field-control",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 83,
+          "design_class": "w-full h-11 rounded-xl bg-surface-container-low border border-border px-3 text-sm font-semibold text-on-surface focus:outline-none focus:border-primary",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 141,
+          "impl_class": "n/a (Select shared; Input L188)",
+          "classification": "GAP",
+          "note": "Kontrol shared tidak dibuka; pola field desain tidak terverifikasi."
+        },
+        {
+          "selector": ".info-saldo-card",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 141,
+          "design_class": "p-3.5 rounded-xl bg-secondary-container/45 border border-primary/15 flex items-center justify-between",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 156,
+          "impl_class": "rounded-xl bg-surface-container-low px-3 py-2 font-body-sm text-body-sm text-text-secondary",
+          "classification": "GAP",
+          "note": "Info saldo/HPP memakai surface-container-low polos vs kartu highlight desain."
+        },
+        {
+          "selector": ".t8-prefill-card",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 141,
+          "design_class": "p-3.5 rounded-xl bg-secondary-container/45 border border-primary/15 flex items-center justify-between",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 236,
+          "impl_class": "flex flex-col gap-1",
+          "classification": "GAP",
+          "note": "Kartu Data jurnal pembelian T8 adalah fungsi existing; tidak ada pola desain khusus."
+        },
+        {
+          "selector": ".submit-button",
+          "design_file": "design/stitch/form_tambah_produk_layanan_hpp/code.html",
+          "design_line": 168,
+          "design_class": "flex-1 h-12 rounded-xl bg-primary-container hover:bg-primary text-on-primary text-sm font-bold flex items-center justify-center gap-2 shadow-sm",
+          "impl_file": "apps/web/src/routes/stock-adjust.tsx",
+          "impl_line": 271,
+          "impl_class": "className=\"flex-1\"",
+          "classification": "GAP",
+          "note": "Button shared tidak dibuka; kelas CTA desain tidak muncul di route."
+        }
+      ],
+      "screen_status": "tidak_ada_layar_stitch",
+      "screen_note": "Tidak ada layar Stitch khusus (form penyesuaian stok); dinilai terhadap pola form Stitch."
     },
     {
       "file": "apps/web/src/routes/stock.tsx",
@@ -552,8 +1946,77 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "produk_stok",
+      "elements": [
+        {
+          "selector": ".page-heading",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 16,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface tracking-tight",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": 204,
+          "impl_class": "font-headline-md font-semibold text-headline-md text-on-surface",
+          "classification": "GAP",
+          "note": "Halaman terpisah 'Stok produk'; skala headline-md vs headline-sm."
+        },
+        {
+          "selector": ".cta-catat-stok",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 19,
+          "design_class": "shrink-0 flex items-center justify-center gap-1.5 h-11 px-space-lg rounded-xl bg-primary-container text-on-primary font-label-lg text-label-lg shadow-sm active:scale-95 transition-transform",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": 210,
+          "impl_class": "inline-flex min-h-11 shrink-0 items-center justify-center rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary",
+          "classification": "GAP",
+          "note": "bg-primary/rounded-lg/label-md vs bg-primary-container/rounded-xl/label-lg."
+        },
+        {
+          "selector": ".summary-cards",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 26,
+          "design_class": "bg-surface rounded-xl p-space-md flex flex-col justify-between shadow-sm relative overflow-hidden",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": 228,
+          "impl_class": "p-3",
+          "classification": "GAP",
+          "note": "4 kartu ringkas vs 3 kartu ber-progress desain; Card shared tidak dibuka."
+        },
+        {
+          "selector": ".search-input",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 84,
+          "design_class": "w-full h-12 pl-11 pr-10 rounded-xl bg-surface text-on-surface font-body-md text-body-md placeholder:text-text-secondary shadow-sm focus:outline-none focus:bg-surface-bright transition-colors",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": 261,
+          "impl_class": "pl-9",
+          "classification": "GAP",
+          "note": "Padding/ikon/filter button berbeda; Input shared tidak dibuka."
+        },
+        {
+          "selector": ".product-card-hpp",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 122,
+          "design_class": "font-body-sm text-body-sm text-text-secondary",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": 62,
+          "impl_class": "font-body-sm tabular-nums text-body-sm text-text-secondary",
+          "classification": "visual_parity",
+          "note": "Baris HPP ada di kartu stok (halaman stok); +tabular-nums."
+        },
+        {
+          "selector": ".quick-stock-buttons",
+          "design_file": "design/stitch/produk_stok/code.html",
+          "design_line": 139,
+          "design_class": "w-8 h-8 rounded-lg bg-surface flex items-center justify-center text-on-surface shadow-sm active:bg-surface-container transition-colors",
+          "impl_file": "apps/web/src/routes/stock.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "GAP",
+          "note": "Quick +/- stok belum ada — backlog B."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Stok dipisah dari produk (kit) — desain produk_stok menggabung katalog+stok; elemen dinilai terhadap produk_stok & pola form."
     },
     {
       "file": "apps/web/src/routes/tab-arus-kas.tsx",
@@ -561,8 +2024,118 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_sederhana",
+      "elements": [
+        {
+          "selector": ".periode-chip-active",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 42,
+          "design_class": "px-space-md py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm transition-colors",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 93,
+          "impl_class": "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white",
+          "classification": "GAP",
+          "note": "bg-primary/text-xs vs bg-primary-container/label-md desain."
+        },
+        {
+          "selector": ".hero-saldo-card",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 60,
+          "design_class": "relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-lg shadow-md",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 122,
+          "impl_class": "relative mb-3 overflow-hidden rounded-xl bg-primary-container p-space-lg text-on-primary shadow-md",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".hero-saldo-label",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 65,
+          "design_class": "font-label-md text-label-md text-on-primary-container flex items-center gap-1.5",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 127,
+          "impl_class": "flex items-center gap-1.5 font-label-md text-label-md text-on-primary-container",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".hero-saldo-pill",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 78,
+          "design_class": "px-2.5 py-1 rounded-lg bg-on-primary/10 backdrop-blur-sm text-on-primary font-label-sm text-label-sm flex items-center gap-1.5",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 153,
+          "impl_class": "flex items-center gap-1.5 rounded-lg bg-on-primary/10 px-2.5 py-1 backdrop-blur-sm text-on-primary font-label-sm text-label-sm",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".inflow-card",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 96,
+          "design_class": "rounded-xl bg-surface p-space-md shadow-sm flex flex-col justify-between",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 178,
+          "impl_class": "rounded-card border border-border bg-surface p-3",
+          "classification": "GAP",
+          "note": "rounded-card+border vs rounded-xl+shadow desain."
+        },
+        {
+          "selector": ".outflow-card",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 111,
+          "design_class": "rounded-xl bg-surface p-space-md shadow-sm flex flex-col justify-between",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 207,
+          "impl_class": "rounded-card border border-border bg-surface p-3",
+          "classification": "GAP",
+          "note": "rounded-card+border vs rounded-xl+shadow desain."
+        },
+        {
+          "selector": ".cta-catat-masuk",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 158,
+          "design_class": "min-h-[48px] px-space-md py-2.5 rounded-xl bg-primary text-on-primary shadow-sm hover:bg-primary-container active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-label-lg text-label-lg",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 240,
+          "impl_class": "flex min-h-12 items-center justify-center gap-2 rounded-card bg-primary px-4 font-label-lg text-label-lg text-on-primary hover:bg-primary-container",
+          "classification": "visual_parity",
+          "note": "Token warna/skala sama; radius rounded-card vs rounded-xl."
+        },
+        {
+          "selector": ".cta-catat-keluar",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 154,
+          "design_class": "min-h-[48px] px-space-md py-2.5 rounded-xl bg-surface text-on-surface shadow-sm hover:bg-surface-container active:scale-[0.98] transition-all flex items-center justify-center gap-2 font-label-lg text-label-lg",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 249,
+          "impl_class": "flex min-h-12 items-center justify-center gap-2 rounded-card border border-status-danger/40 bg-surface px-4 text-sm font-bold text-status-danger hover:bg-status-danger/10",
+          "classification": "GAP",
+          "note": "Desain netral surface/on-surface; implementasi destructive border/text-status-danger."
+        },
+        {
+          "selector": ".riwayat-heading",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 283,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 262,
+          "impl_class": "text-sm font-semibold text-on-surface",
+          "classification": "GAP",
+          "note": "Heading text-sm vs headline-sm desain."
+        },
+        {
+          "selector": ".riwayat-filter-chip-active",
+          "design_file": "design/stitch/keuangan_sederhana/code.html",
+          "design_line": 288,
+          "design_class": "flex-1 py-1.5 rounded-lg bg-surface text-primary font-label-md text-label-md shadow-sm text-center",
+          "impl_file": "apps/web/src/routes/tab-arus-kas.tsx",
+          "impl_line": 283,
+          "impl_class": "rounded-full bg-primary px-3 py-1 text-[11px] font-semibold text-white",
+          "classification": "GAP",
+          "note": "Chip filter rounded-full bg-primary vs segmented rounded-lg bg-surface/text-primary desain."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Tab Arus Kas (0027) di dalam Laporan & Keuangan."
     },
     {
       "file": "apps/web/src/routes/tab-laba-rugi.tsx",
@@ -570,8 +2143,97 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_laba_rugi",
+      "elements": [
+        {
+          "selector": ".hero-laba-card",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 62,
+          "design_class": "relative overflow-hidden rounded-xl bg-primary-container text-on-primary p-space-lg shadow-md",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 91,
+          "impl_class": "relative mb-3 overflow-hidden rounded-xl bg-primary-container p-space-lg text-on-primary shadow-md",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".hero-label",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 66,
+          "design_class": "font-label-md text-label-md text-on-primary-container flex items-center gap-1.5",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 95,
+          "impl_class": "flex items-center gap-1.5 font-label-md text-label-md text-on-primary-container",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".rincian-card",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 83,
+          "design_class": "rounded-xl bg-surface p-space-lg shadow-sm space-y-3",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 113,
+          "impl_class": "mb-3 rounded-card border border-border bg-surface p-4",
+          "classification": "GAP",
+          "note": "rounded-card+border vs rounded-xl+shadow desain."
+        },
+        {
+          "selector": ".margin-chip",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 76,
+          "design_class": "px-2 py-0.5 rounded-md bg-on-primary/10 text-on-primary font-semibold",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 121,
+          "impl_class": "rounded-full bg-status-success/10 px-2 py-0.5 text-[10px] font-bold text-status-success",
+          "classification": "GAP",
+          "note": "Chip margin di desain berada di hero (on-primary/10); implementasi di kartu rincian (status-success/10)."
+        },
+        {
+          "selector": ".section-heading",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 85,
+          "design_class": "font-headline-sm text-headline-sm text-on-surface",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 115,
+          "impl_class": "text-sm font-semibold text-on-surface",
+          "classification": "GAP",
+          "note": "Heading text-sm vs headline-sm desain."
+        },
+        {
+          "selector": ".produk-teruntung-item",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 142,
+          "design_class": "p-3 rounded-xl bg-background flex items-center justify-between gap-3",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 214,
+          "impl_class": "flex items-center justify-between gap-3 rounded-control border border-border p-2.5",
+          "classification": "GAP",
+          "note": "bg-background rounded-xl vs border rounded-control."
+        },
+        {
+          "selector": ".export-banner",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 167,
+          "design_class": "rounded-xl bg-surface-container p-space-lg shadow-sm flex items-center justify-between gap-space-md",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 242,
+          "impl_class": "mb-3 rounded-card border border-border bg-surface p-4 no-print",
+          "classification": "GAP",
+          "note": "Banner unduh desain bg-surface-container rounded-xl vs kartu border bg-surface."
+        },
+        {
+          "selector": ".export-button",
+          "design_file": "design/stitch/keuangan_tab_laba_rugi/code.html",
+          "design_line": 177,
+          "design_class": "px-3.5 py-2 rounded-lg bg-surface text-primary font-label-md text-label-md shrink-0 shadow-sm flex items-center gap-1",
+          "impl_file": "apps/web/src/routes/tab-laba-rugi.tsx",
+          "impl_line": 258,
+          "impl_class": "flex min-h-9 shrink-0 items-center gap-1 rounded-control bg-primary px-3 text-xs font-semibold text-white",
+          "classification": "GAP",
+          "note": "Tombol CSV desain bg-surface/text-primary; implementasi bg-primary/text-white."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Tab Laba Rugi (0029) di dalam Laporan & Keuangan."
     },
     {
       "file": "apps/web/src/routes/tab-piutang-ump.tsx",
@@ -579,8 +2241,131 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_piutang_ump",
+      "elements": [
+        {
+          "selector": ".summary-card-piutang",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 54,
+          "design_class": "rounded-xl bg-surface p-4 shadow-sm border-l-4 border-status-warning",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 100,
+          "impl_class": "rounded-card border border-border bg-surface p-3",
+          "classification": "GAP",
+          "note": "border-l-4 aksen desain tidak ada; rounded-card border penuh."
+        },
+        {
+          "selector": ".piutang-amount",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 56,
+          "design_class": "font-currency-display text-xl text-status-warning font-bold tabular-nums mt-1 block",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 105,
+          "impl_class": "mt-1 text-lg font-bold text-[#dc2626]",
+          "classification": "GAP",
+          "note": "Hex text-[#dc2626] dan warna danger; desain memakai text-status-warning/currency-display text-xl."
+        },
+        {
+          "selector": ".ump-amount",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 61,
+          "design_class": "font-currency-display text-xl text-primary font-bold tabular-nums mt-1 block",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 121,
+          "impl_class": "mt-1 text-lg font-bold text-on-surface",
+          "classification": "GAP",
+          "note": "Desain text-primary/currency-display; implementasi text-on-surface/text-lg."
+        },
+        {
+          "selector": ".filter-chip-active",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 68,
+          "design_class": "px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 138,
+          "impl_class": "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white",
+          "classification": "GAP",
+          "note": "bg-primary/text-xs vs bg-primary-container/label-md."
+        },
+        {
+          "selector": ".filter-chip-inactive",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 69,
+          "design_class": "px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shrink-0 border border-border",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 139,
+          "impl_class": "rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-container",
+          "classification": "GAP",
+          "note": "Tidak ada bg-surface; text-text-secondary vs text-on-surface-variant; text-xs vs label-md."
+        },
+        {
+          "selector": ".piutang-item-card",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 77,
+          "design_class": "rounded-xl bg-surface p-space-lg shadow-sm flex flex-col space-y-3",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 180,
+          "impl_class": "rounded-card border border-border p-4",
+          "classification": "GAP",
+          "note": "shadow-sm rounded-xl vs border rounded-card."
+        },
+        {
+          "selector": ".item-avatar",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 80,
+          "design_class": "w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center text-primary font-bold text-label-lg shrink-0",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 183,
+          "impl_class": "flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-primary",
+          "classification": "visual_parity"
+        },
+        {
+          "selector": ".item-badge-tone",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 89,
+          "design_class": "px-2 py-0.5 rounded bg-[#FEF3C7] text-status-warning font-label-sm text-[11px] font-semibold shrink-0",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 173,
+          "impl_class": "bg-[#FEE2E2] text-status-danger",
+          "classification": "GAP",
+          "note": "Tone badge memakai hex hardcoded (#FEE2E2/#FEC3C7→#FEF3C7/#d97706) — bukan token status penuh."
+        },
+        {
+          "selector": ".item-action-tagih",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 96,
+          "design_class": "min-h-[42px] px-3 py-2 rounded-lg bg-primary-container text-on-primary font-label-md text-label-md flex items-center justify-center gap-1.5 shadow-sm",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 226,
+          "impl_class": "inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0f766e] px-3 text-xs font-semibold text-white",
+          "classification": "GAP",
+          "note": "Hex bg-[#0f766e], rounded-xl, text-xs vs desain token primary-container/label-md/rounded-lg."
+        },
+        {
+          "selector": ".item-action-catat-lunas",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 100,
+          "design_class": "min-h-[42px] px-3 py-2 rounded-lg bg-surface-container text-primary font-label-md text-label-md flex items-center justify-center gap-1.5",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 241,
+          "impl_class": "inline-flex min-h-10 items-center gap-1 rounded-xl bg-[#e4ebf5] px-3 text-xs font-semibold text-[#0f766e] hover:bg-[#d9e2f0]",
+          "classification": "GAP",
+          "note": "Hex hardcoded bg/text, text-xs, rounded-xl vs token desain."
+        },
+        {
+          "selector": ".beginner-note",
+          "design_file": "design/stitch/keuangan_tab_piutang_ump/code.html",
+          "design_line": 171,
+          "design_class": "rounded-xl bg-secondary-container/40 p-4 flex items-start gap-2.5",
+          "impl_file": "apps/web/src/routes/tab-piutang-ump.tsx",
+          "impl_line": 251,
+          "impl_class": "mb-3 rounded-control bg-secondary-container/50 px-3 py-2 text-xs text-on-surface",
+          "classification": "GAP",
+          "note": "Alpha /50 vs /40, rounded-control vs rounded-xl, padding lebih rapat."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Tab Piutang & UMP (0029) di dalam Laporan & Keuangan."
     },
     {
       "file": "apps/web/src/routes/tab-rekap-harian.tsx",
@@ -588,8 +2373,132 @@
       "status_cakupan": "audit",
       "kelompok": "seller",
       "alasan": null,
-      "stitch_screen": null,
-      "elements": []
+      "stitch_screen": "keuangan_tab_rekap_harian",
+      "elements": [
+        {
+          "selector": ".tutup-kas-card",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 53,
+          "design_class": "rounded-xl bg-surface p-space-lg shadow-sm space-y-4",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 207,
+          "impl_class": "mb-3 rounded-card border border-border bg-surface p-4 shadow-sm",
+          "classification": "GAP",
+          "note": "border+rounded-card vs rounded-xl tanpa border desain."
+        },
+        {
+          "selector": ".tutup-kas-label",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 56,
+          "design_class": "text-[11px] font-bold uppercase tracking-wider text-primary",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 210,
+          "impl_class": "text-[11px] font-bold uppercase tracking-wider text-[#0f766e]",
+          "classification": "GAP",
+          "note": "Hex text-[#0f766e] vs token text-primary."
+        },
+        {
+          "selector": ".order-count-chip",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 59,
+          "design_class": "px-2.5 py-1 rounded-full bg-secondary-container text-primary text-xs font-bold",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 213,
+          "impl_class": "shrink-0 inline-flex items-center rounded-full bg-[#bdecf2] px-2.5 py-1 text-[10px] font-semibold text-[#0f766e]",
+          "classification": "GAP",
+          "note": "Hex bg-[#bdecf2]/text-[#0f766e] dan text-[10px] vs text-xs."
+        },
+        {
+          "selector": ".masuk-card",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 63,
+          "design_class": "p-2.5 rounded-lg bg-background min-w-0",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 218,
+          "impl_class": "rounded-control bg-background px-3 py-2.5",
+          "classification": "visual_parity",
+          "note": "Bg-background token desain-eksak; radius/spacing beda tipis."
+        },
+        {
+          "selector": ".masuk-amount",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 65,
+          "design_class": "font-bold text-[12px] text-status-success tabular-nums whitespace-nowrap mt-0.5 block",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 220,
+          "impl_class": "mt-0.5 text-sm font-bold text-[#15803d]",
+          "classification": "GAP",
+          "note": "Hex text-[#15803d] vs token status-success; text-sm vs 12px."
+        },
+        {
+          "selector": ".keluar-amount",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 69,
+          "design_class": "font-bold text-[12px] text-status-danger tabular-nums whitespace-nowrap mt-0.5 block",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 224,
+          "impl_class": "mt-0.5 text-sm font-bold text-[#dc2626]",
+          "classification": "GAP",
+          "note": "Hex text-[#dc2626] vs token status-danger; text-sm vs 12px."
+        },
+        {
+          "selector": ".metode-list-row",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 80,
+          "design_class": "flex items-center justify-between text-text-secondary",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 247,
+          "impl_class": "flex items-center justify-between gap-2 rounded-control border border-border px-3 py-2",
+          "classification": "GAP",
+          "note": "Baris metode desain polos; implementasi dibungkus border rounded-control."
+        },
+        {
+          "selector": ".kirim-wa-cta",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 94,
+          "design_class": "w-full min-h-[44px] rounded-xl bg-primary-container hover:bg-primary text-on-primary font-label-md text-label-md font-semibold flex items-center justify-center gap-2 shadow-sm",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 254,
+          "impl_class": "mt-3 inline-flex items-center justify-center gap-2 min-h-10 rounded-xl bg-[#0f766e] px-4 font-label-md font-semibold text-label-md text-white hover:bg-[#0d6b64]",
+          "classification": "GAP",
+          "note": "Hex bg-[#0f766e]/hover dan tidak w-full; tinggi 40 vs 44."
+        },
+        {
+          "selector": ".riwayat-day-card",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 109,
+          "design_class": "rounded-xl bg-surface p-4 shadow-sm space-y-2",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 271,
+          "impl_class": "rounded-card border border-border bg-surface p-4 shadow-sm",
+          "classification": "GAP",
+          "note": "border+rounded-card vs rounded-xl tanpa border desain."
+        },
+        {
+          "selector": ".riwayat-masuk-keluar",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 118,
+          "design_class": "text-status-success",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": 277,
+          "impl_class": "text-[#15803d]",
+          "classification": "GAP",
+          "note": "Warna hex text-[#15803d]/text-[#dc2626] dan text-[#333333] di grid riwayat vs token status-*."
+        },
+        {
+          "selector": ".badge-seimbang",
+          "design_file": "design/stitch/keuangan_tab_rekap_harian/code.html",
+          "design_line": 115,
+          "design_class": "px-2 py-0.5 rounded-full bg-secondary-container text-status-success text-[11px] font-semibold",
+          "impl_file": "apps/web/src/routes/tab-rekap-harian.tsx",
+          "impl_line": null,
+          "impl_class": "none",
+          "classification": "FITUR-BARU",
+          "note": "Badge 'Seimbang' sengaja tidak ada (tidak ada sumber data saldo fisis) — desain tidak diikuti; backlog/putusan produk."
+        }
+      ],
+      "screen_status": "ada",
+      "screen_note": "Tab Rekap Harian (0029) di dalam Laporan & Keuangan."
     },
     {
       "file": "apps/web/src/routes/transaction.tsx",
@@ -598,12 +2507,28 @@
       "kelompok": "publik/auth/onboarding",
       "alasan": "Halaman publik transaksi pembeli — sudah di-sweep G8f-2 Tahap A+B (0 token lama); dipotong Q1",
       "stitch_screen": null,
-      "elements": []
+      "elements": [],
+      "audit_note": "Dipotong Q1 — tidak diaudit pada T2 (halaman auth/onboarding/publik sudah sweep G8f-2 Tahap A+B)."
     }
   ],
   "catatan_jujur": [
     "T1 tidak membuka file terlarang (index.css/@theme/components/shared/LaporanShell/Worker/packages/routing/vite.config/.github/docs/SSOT).",
     "T1 tidak mengubah kode, DB, test, atau dokumen lain selain plans/W4-FASE3-AUDIT.md dan docs/evidence/fase-3-audit/audit-map.json.",
     "T2 wajib mengisi stitch_screen + elements (dengan file:line dua sisi) untuk 23 route in-scope; 10 route dipotong tetap dicatat dengan alasan."
-  ]
+  ],
+  "audit_t2": {
+    "waktu": "2026-12-16T14:50:20.167Z",
+    "route_diaudit": 21,
+    "admin_status_saja": 2,
+    "route_dipotong": 10,
+    "jumlah_elemen": 168,
+    "klasifikasi": {
+      "GAP": 133,
+      "FITUR-BARU": 14,
+      "visual_parity": 21
+    },
+    "catatan_rekonsiliasi": "Daftar instruksi T2 menyebut 22 file (memasukkan katalog-toko.tsx & transaction.tsx yang dipotong Q1 dan melewatkan 3 tab keuangan). T2 mengikuti audit-map T1 = 23 in-scope (21 seller + 2 admin status-saja); 10 file dipotong tetap tidak diaudit.",
+    "catatan_metode": "Audit statis source route vs code.html Stitch; tidak membuka @theme/index.css/components/shared/LaporanShell/Worker/packages; untuk route tanpa layar Stitch khusus, elemen dinilai terhadap pola layar Stitch terdekat dan dicatat di screen_note.",
+    "batas": "Tanpa runtime/device; class quote = substring source; nilai computed tidak diuji di T2."
+  }
 }
