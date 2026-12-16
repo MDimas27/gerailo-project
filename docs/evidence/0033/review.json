@@ -1,0 +1,44 @@
+{
+  "stamp": "0033-review-16dec",
+  "stamp_tanggal": "16 Desember 2026",
+  "verdict": "MERGE",
+  "bundle": "staging index-B8T-8Ngx.js @ d3ed97f",
+  "ciRun": "49716620037 @ d3ed97f 4/4 (commit 1: 49714447560 @ 5866fc3 4/4)",
+  "versionId": "a55255da-25cf-4f7a-868a-932a00999ae6",
+  "produksi": "TIDAK ADA — staging saja; deploy produksi menunggu perintah/approval founder",
+  "ruang_lingkup": "W4-0033: migrasi 0033_onboarding_jenis.sql (create_business whitelist 7 nilai; tanpa DDL tabel/kolom/enum/RLS) + pgTAP 0033 (13 assertion) + shared schema onboarding-cepat (3+4 legacy, default campur) + unit test + apps/web/src/lib/api/business.ts (baru) + onboarding-cepat.tsx (3 radio Stitch, default campur) + tests/onboarding-jenis-smoke.spec.ts (baru) + update tests/m1-extended-smoke.spec.ts + scripts/smoke-auth-extended.mjs + docs DATA-MODEL/API-CONTRACTS/M1/STITCH/SSoT v2.7 + plan + evidence. Area terlarang NOL sentuhan: Worker, money.ts, vite.config.ts, jurnal, businesses schema/RLS/grant, auth/OTP/empty state/sample order.",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (929 + 13) — dari log CI 49714447560 & 49716620037",
+    "vitest": "548 passed (76 file) — dari log CI 49716620037",
+    "smokeOnboardingJenis": "tests/onboarding-jenis-smoke.spec.ts: 30/30 assertion PASS (5 test, 21.4 dtk, --workers=1) vs bundle index-B8T-8Ngx.js",
+    "smokeM1Extended": "tests/m1-extended-smoke.spec.ts (updated): 88/88 assertion PASS (16 test, 48.1 dtk)",
+    "smokeM1Auth": "tests/m1-auth-smoke.spec.ts: 73/73 assertion PASS (11 test, 28.1 dtk)",
+    "scriptSmokeAuthExtended": "scripts/smoke-auth-extended.mjs (updated): 30/30 assertion PASS",
+    "probeGuardPublik": "scripts/probe-guard-publik-m1x.mjs: 10/10 assertion PASS",
+    "lint_typecheck_build_mojibake": "hijau (CI quality success; lokal 0 error, 9 warning pre-existing)"
+  },
+  "results": [
+    { "nama": "CEK1 area terlarang nol sentuhan", "lulus": true, "detail": "git diff --name-only f938932..d3ed97f: hanya migrasi 0033 + pgTAP 0033 + shared schema/test + lib/api/business.ts + onboarding-cepat.tsx + tests/scripts smoke + docs/evidence/plan. Worker, money.ts, vite.config.ts, jurnal, businesses DDL/grant/RLS, auth/OTP, empty state, sample order = nol sentuhan." },
+    { "nama": "CEK2 angka kanonik dari log CI", "lulus": true, "detail": "pgTAP Files=32 Tests=942; Vitest 548; bundle staging index-B8T-8Ngx.js; Worker a55255da-… — semua dari log CI hijau 49716620037 (commit 1: 49714447560)." },
+    { "nama": "CEK3 RED-first terbukti", "lulus": true, "detail": "Probe staging ROLLBACK pra-0033: create_business('ngawur') DITERIMA (PT8 throws_ok MERAH); smoke GS-F1/F2/F3 MERAH vs bundle pra-UI index-BxD_-B0L.js (red-run/smoke-run.txt)." },
+    { "nama": "CEK4 default campur mengikuti Stitch", "lulus": true, "detail": "ACC final founder: default 'campur' = Keduanya; GS-F2 memverifikasi load default aria-checked=true, kelas border-2 border-primary-container bg-secondary-container/40 (computed borderTopWidth=2px), check_circle hanya di Keduanya; klik pindah state ke Jasa/Produk lalu kembali." },
+    { "nama": "CEK5 whitelist RPC & regresi legacy", "lulus": true, "detail": "pgTAP 0033 13 assertion: signature 3-arg + search_path; produk/jasa/campur tersimpan (PT3/5/6); seed 20 COA + 1 app_settings (PT4); 4 legacy makanan/fashion/kerajinan/lainnya diterima (PT7); ngawur/kosong/null ditolak 22023 (PT8–10); anon 42501 (PT11); update jenis owner via grant kolom 0002 (PT12); RLS negatif lintas usaha (PT13)." },
+    { "nama": "CEK6 sinkronisasi docs/SSoT", "lulus": true, "detail": "DATA-MODEL businesses+RPC, API-CONTRACTS create_business, M1-ONBOARDING, STITCH-DESIGN, SSoT changelog v2.7 (Work Mode fitur tetap backlog §5.2), types/db.ts tidak berubah (signature sama; CI types drift hijau)." },
+    { "nama": "CEK7 PII/rahasia evidence", "lulus": true, "detail": "Evidence hanya nama toko uji sintetis (Toko Uji F3 ..., Warung Uji M1x), nomor WA sintetis 0812-3456-7890; tidak ada token/sesi/kredensial di evidence; log CI difilter." },
+    { "nama": "CEK8 hanya staging, tidak menyentuh P1 0032", "lulus": true, "detail": "Tidak ada deploy produksi; tidak ada file 0032; migrasi 0033 additive function-only dan ter-apply staging; soak M1 Extended & checkpoint tetap berjalan." }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "cakupan-uji", "blokir": false, "detail": "GS-F4 (DB businesses.jenis) dibuktikan di pgTAP 0033 PT3/PT5/PT6 (DB nyata CI) + smoke menguji mapping pilihan UI -> p_jenis; smoke tidak menulis data staging — dinyatakan jujur." },
+    { "id": "F2", "jenis": "bukti-red", "blokir": false, "detail": "Run RED smoke sempat menghasilkan hasil.json kosong karena state runner setelah test abort/timeout; transcript red-run/smoke-run.txt (PASS/FAIL aktual vs bundle index-BxD_-B0L.js) diarsipkan sebagai bukti RED." },
+    { "id": "F3", "jenis": "perilaku-test", "blokir": false, "detail": "GS-F2 smoke memakai timeout locator default (~6 menit total RED run) saat elemen belum ada; run GREEN 21.4 dtk. Perbaikan fail-fast locator = backlog kecil test-refresh (tidak memblokir)." },
+    { "id": "F4", "jenis": "provenance", "blokir": false, "detail": "Worker staging Version ID berubah pada dua deploy (6c2c7200-… -> a55255da-…) walau source Worker tidak disentuh — perilaku wrangler, dicatat." },
+    { "id": "F5", "jenis": "scope", "blokir": false, "detail": "update_business tidak dibuat (tidak ada di repo); update jenis tetap via REST useSimpanProfilUsaha + grant kolom 0002:19 — sesuai ACC. Fitur Work Mode tetap backlog §5.2." },
+    { "id": "F6", "jenis": "verifikasi-manual", "blokir": false, "detail": "Verify manual founder 5 menit di staging belum dilakukan (pending); tidak memblokir MERGE staging, wajib sebelum produksi." }
+  ],
+  "deviasi_plan": [
+    "Default state & schema = 'campur' (Keduanya) sesuai ACC final founder 16 Des (mengalahkan default mini-plan 'produk'), mengikuti Stitch SSoT visual.",
+    "Commit 1 menggabungkan T2+T3+shared schema (+unit test) sesuai instruksi ACC final; Commit 2 T1 UI + T4 smoke + update smoke existing; Commit 3 docs-only.",
+    "Schema shared menerima 3 nilai baru + 4 legacy sesuai instruksi ACC final; unit test menolak 'ngawur'.",
+    "Smoke GS-F4 diverifikasi lewat mapping payload + pgTAP DB truth (bukan tulis DB dari smoke)."
+  ]
+}
