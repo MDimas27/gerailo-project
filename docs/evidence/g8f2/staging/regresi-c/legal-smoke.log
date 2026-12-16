@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link
+  1) tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link ─────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('footer')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('footer') with timeout 30000ms
+      - waiting for locator('footer')
+
+
+      103 |   }
+      104 |   await page.goto(`${baseURL}/toko/${slugDipakai}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    > 105 |   await expect(page.locator("footer")).toBeVisible({ timeout: 30_000 });
+          |                                        ^
+      106 |   const footer = await page.locator("footer").innerText();
+      107 |   catat("CEK3 footer buyer", footer.includes("Privasi") && footer.includes("Syarat"), `slug=${slugDipakai}`);
+      108 |
+        at D:\myproject\gerailo-project\tests\legal-smoke.spec.ts:105:40
+
+    Error Context: test-results\tests-legal-smoke-Task-①-legal-PDP-halaman-link\error-context.md
+
+    Error Context: test-results\tests-legal-smoke-Task-①-legal-PDP-halaman-link\error-context.md
+
+
+  1 failed
+    tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link ──────────────────────────────

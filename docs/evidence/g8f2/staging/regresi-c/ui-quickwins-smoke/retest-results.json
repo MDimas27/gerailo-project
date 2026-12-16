@@ -1,0 +1,30 @@
+{
+  "stamp": "2026-12-16T10:14:30.454Z",
+  "shotDir": "docs/evidence/g8f2/staging/regresi-c/ui-quickwins-smoke",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844) + sesi dari HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-D_nHq2_U.js",
+  "catatan": "CEK1–CEK4 = staging. CEK5 onboarding = verifikasi dev-lokal terpisah (bukan staging).",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-D_nHq2_U.js"
+    },
+    {
+      "nama": "CEK1 beranda",
+      "lulus": true,
+      "detail": "header toko + Keluar; teks tanpa mojibake"
+    },
+    {
+      "nama": "CEK2 orders",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Order baru"
+    },
+    {
+      "nama": "CEK3 products",
+      "lulus": true,
+      "detail": "HeaderToko + CTA Tambah"
+    }
+  ]
+}

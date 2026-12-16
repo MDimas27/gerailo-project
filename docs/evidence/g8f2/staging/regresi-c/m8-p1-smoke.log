@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\m8-p1-smoke.spec.ts:83:1 › M8 P1 smoke: lapor bayar → menunggu → seller putuskan → uang via record_payment
+  1 passed (15.1s)

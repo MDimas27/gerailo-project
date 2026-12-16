@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama
+  1) tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+       99 |   const usaha = (await rest("businesses?select=id,nama&limit=1", jwt)) as { nama: string }[];
+      100 |   namaToko = usaha[0]?.nama ?? "";
+    > 101 |   expect(namaToko.length).toBeGreaterThan(0);
+          |                           ^
+      102 |
+      103 |   await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+      104 |   await expect(page.getByRole("heading", { name: "Beranda" })).toBeVisible({ timeout: 20_000 });
+        at D:\myproject\gerailo-project\tests\ui-quickwins-smoke.spec.ts:101:27
+
+    Error Context: test-results\tests-ui-quickwins-smoke-U-a07d1-HeaderToko-di-4-layar-utama\error-context.md
+
+    Error Context: test-results\tests-ui-quickwins-smoke-U-a07d1-HeaderToko-di-4-layar-utama\error-context.md
+
+
+  1 failed
+    tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama 

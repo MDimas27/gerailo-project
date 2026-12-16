@@ -1,0 +1,16 @@
+{
+  "stamp": "2026-12-16T09:54:43.498Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "CEK1 privasi",
+      "lulus": true,
+      "detail": "heading + PDP + tanpa placeholder"
+    },
+    {
+      "nama": "CEK2 syarat",
+      "lulus": true,
+      "detail": "heading + pilot"
+    }
+  ]
+}

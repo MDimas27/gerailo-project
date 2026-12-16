@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis
+  1) tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis ─
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Kode dikirim ke')
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Kode dikirim ke') with timeout 30000ms
+      - waiting for getByText('Kode dikirim ke')
+
+
+      75 |   await page.getByLabel(/Saya menyetujui/).check();
+      76 |   await page.getByRole("button", { name: "Kirim kode" }).click();
+    > 77 |   await expect(page.getByText("Kode dikirim ke")).toBeVisible({ timeout: 30_000 });
+         |                                                   ^
+      78 |   catat("L3b dengan consent", true, `kode dikirim ke ${emailUji}`);
+      79 |
+      80 |   // User terbentuk (assert alternatif ACC — metode: admin API service-role).
+        at D:\myproject\gerailo-project\tests\launch-gate-smoke.spec.ts:77:51
+
+    Error Context: test-results\tests-launch-gate-smoke-Ta-e228e-ding-consent-trial-otomatis\error-context.md
+
+    Error Context: test-results\tests-launch-gate-smoke-Ta-e228e-ding-consent-trial-otomatis\error-context.md
+
+
+  1 failed
+    tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis ──

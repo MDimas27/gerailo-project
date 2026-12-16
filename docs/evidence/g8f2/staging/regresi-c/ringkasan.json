@@ -1,0 +1,80 @@
+{
+  "stamp": "g8f2-tahap-c-regresi-penuh-16dec",
+  "stamp_tanggal": "16 Des 2026",
+  "mode": "regresi penuh staging --workers=1 (desktop chromium 1366/1280 + sesi staging fresh, SMOKE_DESKTOP=1)",
+  "bundle": "index-D_nHq2_U.js",
+  "ciRunKode": "49737397233 @ 485d40c 4/4",
+  "catatanRunPertama": {
+    "dir": "docs/evidence/g8f2/staging/regresi-c-awal-sesi-kedaluwarsa/",
+    "sebab": "Sesi staging yang dipakai dibuat 07:04 UTC dan kedaluwarsa 08:04 UTC; run regresi berjalan setelah kedaluwarsa + SMOKE_STATE & SMOKE_NAMA_TOKO belum diset. Bukan regresi kode — diarsip sebagai bukti diagnosis.",
+    "tindakan": "Sesi fresh (scripts/smoke-sesi.mjs) + env lengkap (SMOKE_SERVICE_ROLE, SMOKE_ANON_KEY, SMOKE_LOGO_PNG, SMOKE_QRIS_PNG/TXT, SMOKE_STATE, SMOKE_NAMA_TOKO) → run ulang di regresi-c/."
+  },
+  "hijau": [
+    { "suite": "beranda-smoke", "hasil": "PASS", "log": "regresi-c/beranda-smoke.log" },
+    { "suite": "pengaturan-smoke", "hasil": "PASS (retry env SMOKE_NAMA_TOKO=TEST-UI-mxckjjl0)", "log": "regresi-c/pengaturan-smoke-retry.log" },
+    { "suite": "m8-t10-smoke", "hasil": "PASS", "log": "regresi-c/m8-t10-smoke.log" },
+    { "suite": "m8-smoke", "hasil": "PASS", "log": "regresi-c/m8-smoke.log" },
+    { "suite": "m8-p1-smoke", "hasil": "PASS", "log": "regresi-c/m8-p1-smoke.log" },
+    { "suite": "billing-smoke", "hasil": "PASS", "log": "regresi-c/billing-smoke.log" },
+    { "suite": "g1-smoke", "hasil": "PASS", "log": "regresi-c/g1-smoke.log" },
+    { "suite": "m1-auth-smoke", "hasil": "PASS (73/73)", "log": "regresi-c/m1-auth-smoke.log" },
+    { "suite": "m1-extended-smoke", "hasil": "PASS", "log": "regresi-c/m1-extended-smoke.log" },
+    { "suite": "onboarding-jenis-smoke", "hasil": "PASS", "log": "regresi-c/onboarding-jenis-smoke.log" }
+  ],
+  "basiPraAdaGagal": [
+    {
+      "suite": "order-stitch-smoke",
+      "sebab": "Menunggu teks 'Pesanan dikonfirmasi' di detail order (baris 163); redesign G8h (11–12 Des) mengganti detail ke stepper D2 'Alur pesanan' tanpa teks itu (orders-detail.tsx:682–724; labelStatus tidak dipakai di detail). Basi sejak G8h.",
+      "log": "regresi-c/order-stitch-smoke.log"
+    },
+    {
+      "suite": "legal-smoke",
+      "sebab": "Menunggu elemen <footer> di /toko/:slug (baris 105); redesign G8i (14–15 Des) mengganti footer dengan trust section + sticky CTA (katalog-toko.tsx:623–659; nol elemen footer). Basi sejak G8i.",
+      "log": "regresi-c/legal-smoke.log"
+    },
+    {
+      "suite": "ui-quickwins-smoke",
+      "sebab": "Menunggu teks exact 'Profil toko' (baris 130); halaman Pengaturan kini 'Profil usaha' + 'Identitas toko' (settings.tsx:278,368). Basi sejak pemisahan seksi Slice A/UI-STITCH-4.",
+      "log": "regresi-c/ui-quickwins-smoke.log"
+    },
+    {
+      "suite": "profil-smoke",
+      "sebab": "Menunggu teks 'Profil usaha & katalog' (baris 141); halaman Pengaturan kini terpisah 'Profil usaha' + 'Identitas toko' (settings.tsx:278,368). Basi sejak Slice A.",
+      "log": "regresi-c/profil-smoke.log"
+    },
+    {
+      "suite": "qris-smoke",
+      "sebab": "Selector `input[type=file]` pertama (baris 112) kini menunjuk upload logo di seksi Profil usaha/Identitas toko (settings.tsx:716,785 multi input file); QRIS tidak terunggah. Basi sejak Slice A (logo upload ditambahkan).",
+      "log": "regresi-c/qris-smoke.log"
+    },
+    {
+      "suite": "launch-gate-smoke",
+      "sebab": "Menunggu teks 'Kode dikirim ke' (baris 77) + tombol 'Kirim kode'; M1 Auth (15 Des) mengganti halaman register/verifikasi (tombol 'Daftar & Kirim Kode Verifikasi', OTP 6 kotak; teks lama tidak ada). Basi sejak M1 Auth.",
+      "log": "regresi-c/launch-gate-smoke.log"
+    },
+    {
+      "suite": "m8-sisa-smoke",
+      "sebab": "Menunggu teks exact 'Kirim pesanan' (baris 172) di detail order; redesign G8h mengganti struktur detail (orders-detail.tsx; teks tidak ada). Basi sejak G8h.",
+      "log": "regresi-c/m8-sisa-smoke.log"
+    }
+  ],
+  "tidakDijalankan": [
+    {
+      "suite": "pwa-smoke",
+      "sebab": "Membutuhkan CDP perangkat 9223 / dev server lokal (pwa-smoke.spec.ts:4,12); tidak ada perangkat USB di sesi ini; area PWA/SW/vite.config tidak disentuh Tahap C."
+    },
+    {
+      "suite": "katalog-smoke (22 CEK)",
+      "sebab": "Basi pra-ada sejak redesign G8h (LESSONS #128; docs/evidence/m1/extended/regresi-catatan.md); guard publik diverifikasi via probe-guard-publik-m1x 10/10 + smoke ringan 18/18."
+    },
+    {
+      "suite": "g8-smoke (42 CEK incl. CEK26)",
+      "sebab": "Basi pra-ada sejak G8h (badge piutang data-g8h p3-badge; LESSONS #128); CEK26 (halaman publik tanpa bukti) tercakup probe-guard-publik-m1x 10/10."
+    },
+    {
+      "suite": "katalog-pelacakan-smoke (S1–S20)",
+      "sebab": "Basi pra-ada sejak G8h — gagal S3 (LESSONS #128); refresh S1–S20 = lane aman test-only terpisah, bukan gate Tahap C."
+    }
+  ],
+  "kesimpulan": "Tidak ada kegagalan regresi yang disebabkan Tahap C: diff kode Tahap C hanya 7 file route (kelas laporan/tab-arus-kas/auth loading line 278/katalog wrapper bg). Seluruh suite gagal adalah spec basi pra-ada terhadap UI yang berubah pada cycle lain (G8h/G8i/M1 Auth/Slice A) atau butuh perangkat CDP; didokumentasikan sebagai temuan non-blokir + backlog test-refresh. Suite area terdampak Tahap C (reports/*, /auth, /toko/:slug) hijau via g8f2-sweep-tahap-c 27/27 + probe guard 10/10 + smoke ringan 18/18 + m1-auth 73/73."
+}

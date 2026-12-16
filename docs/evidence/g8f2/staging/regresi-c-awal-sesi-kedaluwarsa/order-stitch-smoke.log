@@ -1,0 +1,24 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow ───────────────────────────────
+
+    Error: ENOENT: no such file or directory, open 'D:\myproject\gerailo-project\docs\evidence\g8f2\staging\regresi-c\order-stitch-smoke\before\state.json'
+
+      52 |
+      53 | test.beforeAll(async () => {
+    > 54 |   state = JSON.parse(readFileSync(STATE, "utf8"));
+         |                      ^
+      55 |   mkdirSync(EVIDENCE, { recursive: true });
+      56 |   browser = await chromium.launch();
+      57 |   const context = await browser.newContext({ viewport: { width: 1280, height: 800 } });
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:54:22
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow ────────────────────────────────

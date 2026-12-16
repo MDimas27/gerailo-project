@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\qris-smoke.spec.ts:75:1 › QRIS seller: upload → tampil → nonaktif → hapus + probe negatif
+  1) tests\qris-smoke.spec.ts:75:1 › QRIS seller: upload → tampil → nonaktif → hapus + probe negatif 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('QRIS tersimpan')
+    Expected: visible
+    Timeout: 60000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('QRIS tersimpan') with timeout 60000ms
+      - waiting for getByText('QRIS tersimpan')
+
+
+      111 |   await page.getByText("QRIS (opsional)").waitFor({ timeout: 30_000 });
+      112 |   await page.locator('input[type="file"]').first().setInputFiles(berkasPng);
+    > 113 |   await expect(page.getByText("QRIS tersimpan", { exact: false })).toBeVisible({
+          |                                                                    ^
+      114 |     timeout: 60_000,
+      115 |   });
+      116 |   await expect(page.getByAltText("QRIS toko")).toBeVisible({ timeout: 30_000 });
+        at D:\myproject\gerailo-project\tests\qris-smoke.spec.ts:113:68
+
+    Error Context: test-results\tests-qris-smoke-QRIS-sell-a4fe2-aktif-→-hapus-probe-negatif\error-context.md
+
+    Error Context: test-results\tests-qris-smoke-QRIS-sell-a4fe2-aktif-→-hapus-probe-negatif\error-context.md
+
+
+  1 failed
+    tests\qris-smoke.spec.ts:75:1 › QRIS seller: upload → tampil → nonaktif → hapus + probe negatif 

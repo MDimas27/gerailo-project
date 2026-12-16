@@ -1,0 +1,20 @@
+{
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle_lama": "index-37yR0Fr3.js",
+  "bundle_baru": "index-D_nHq2_U.js",
+  "vitest": {
+    "lama": 213,
+    "baru": 228
+  },
+  "pgtap": "Files=18, Tests=557 (tidak berubah — tanpa DB)",
+  "tanggal": "2026-12-16T10:08:36.786Z",
+  "catatan": "Order uji DIKIRIM dipertahankan sebagai bukti (tidak bisa dibatalkan pasca-kirim).",
+  "order_id": "da81e22f-9bea-4d47-987a-c610860f5e0f",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "bundle index-D_nHq2_U.js (lama index-37yR0Fr3.js)"
+    }
+  ]
+}

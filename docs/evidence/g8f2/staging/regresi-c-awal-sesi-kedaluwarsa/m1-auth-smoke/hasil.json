@@ -1,0 +1,371 @@
+{
+  "mode": "GREEN",
+  "bundleHarap": "index-D_nHq2_U.js",
+  "hasil": [
+    {
+      "nama": "GS0 bundle staging",
+      "lulus": true,
+      "detail": "aktual=/assets/index-D_nHq2_U.js harap=/assets/index-D_nHq2_U.js"
+    },
+    {
+      "nama": "GS-M1-01 auth shell ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-01 mode tabs ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-01 tab aktif = Masuk Toko",
+      "lulus": true,
+      "detail": "teks=Masuk Toko"
+    },
+    {
+      "nama": "GS-M1-01 tab aktif bg primary-container #0f766e",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-M1-01 tab aktif color on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS-M1-01 tab aktif radius 8px (rounded-lg)",
+      "lulus": true,
+      "detail": "borderRadius aktual=8px harap=8px"
+    },
+    {
+      "nama": "GS-M1-01 tab non-aktif color text-secondary #667085",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS-M1-02 badge hero",
+      "lulus": true,
+      "detail": "teks=Akses Toko TerdaftarSelamat Datang KembaliMasuk dengan email terdaftar untuk cek pesanan, progres kerja, dan laporan laba bersih hari ini."
+    },
+    {
+      "nama": "GS-M1-03 h1 login",
+      "lulus": true,
+      "detail": "teks=Selamat Datang Kembali"
+    },
+    {
+      "nama": "GS-M1-03 h1 size 24px",
+      "lulus": true,
+      "detail": "fontSize aktual=24px harap=24px"
+    },
+    {
+      "nama": "GS-M1-03 h1 weight 800",
+      "lulus": true,
+      "detail": "fontWeight aktual=800 harap=800"
+    },
+    {
+      "nama": "GS-M1-03 h1 color on-surface #121c26",
+      "lulus": true,
+      "detail": "color aktual=rgb(18, 28, 38) harap=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS-M1-03 CTA login",
+      "lulus": true,
+      "detail": "teks=Kirim Kode Masuk (6 Digit)"
+    },
+    {
+      "nama": "GS-M1-03 CTA height 48px",
+      "lulus": true,
+      "detail": "height aktual=48px harap=48px"
+    },
+    {
+      "nama": "GS-M1-03 CTA bg primary-container #0f766e",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-M1-03 CTA radius 12px (rounded-xl)",
+      "lulus": true,
+      "detail": "borderRadius aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS-M1-02 footer trust",
+      "lulus": true,
+      "detail": "teks=Belum punya toko di Gerailo? Buat Toko dalam 30 DetikTerenkripsi & aman • Dikelola tanpa password"
+    },
+    {
+      "nama": "GS-M1-05 teks login footer",
+      "lulus": true,
+      "detail": "teks=Belum punya toko di Gerailo? Buat Toko dalam 30 DetikTerenkripsi & aman • Dikelola tanpa password"
+    },
+    {
+      "nama": "GS-M1-07 absensi Google login",
+      "lulus": true,
+      "detail": "count=0 harap=0"
+    },
+    {
+      "nama": "GS-M1-04 tab aktif = Daftar Baru",
+      "lulus": true,
+      "detail": "teks=Daftar Baru"
+    },
+    {
+      "nama": "GS-M1-04 tab aktif bg primary-container",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-M1-04 hero daftar",
+      "lulus": true,
+      "detail": "teks=Buka Toko Pertama • Setup 30 DetikBuat Akun Gerailo GratisSatu tempat untuk katalog produk, link tracking order profesional, dan hitung HPP otomatis.Katalog RapiTracking KlienHitung HPP"
+    },
+    {
+      "nama": "GS-M1-04 pill Katalog Rapi",
+      "lulus": true,
+      "detail": "teks=Buka Toko Pertama • Setup 30 DetikBuat Akun Gerailo GratisSatu tempat untuk katalog produk, link tracking order profesional, dan hitung HPP otomatis.Katalog RapiTracking KlienHitung HPP"
+    },
+    {
+      "nama": "GS-M1-04 pill Tracking Klien",
+      "lulus": true,
+      "detail": "teks=Buka Toko Pertama • Setup 30 DetikBuat Akun Gerailo GratisSatu tempat untuk katalog produk, link tracking order profesional, dan hitung HPP otomatis.Katalog RapiTracking KlienHitung HPP"
+    },
+    {
+      "nama": "GS-M1-04 pill Hitung HPP",
+      "lulus": true,
+      "detail": "teks=Buka Toko Pertama • Setup 30 DetikBuat Akun Gerailo GratisSatu tempat untuk katalog produk, link tracking order profesional, dan hitung HPP otomatis.Katalog RapiTracking KlienHitung HPP"
+    },
+    {
+      "nama": "GS-M1-04 h1 daftar",
+      "lulus": true,
+      "detail": "teks=Buat Akun Gerailo Gratis"
+    },
+    {
+      "nama": "GS-M1-04 h1 size 24px",
+      "lulus": true,
+      "detail": "fontSize aktual=24px harap=24px"
+    },
+    {
+      "nama": "GS-M1-04 consent ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-04 consent TIDAK pre-checked",
+      "lulus": true,
+      "detail": "checked=false"
+    },
+    {
+      "nama": "GS-M1-04 consent atribut required",
+      "lulus": true,
+      "detail": "required="
+    },
+    {
+      "nama": "GS-M1-04 CTA daftar",
+      "lulus": true,
+      "detail": "teks=Daftar & Kirim Kode Verifikasi"
+    },
+    {
+      "nama": "GS-M1-04 CTA height 48px",
+      "lulus": true,
+      "detail": "height aktual=48px harap=48px"
+    },
+    {
+      "nama": "GS-M1-07 absensi Google register",
+      "lulus": true,
+      "detail": "count=0 harap=0"
+    },
+    {
+      "nama": "GS-M1-05 teks marketing register",
+      "lulus": true,
+      "detail": "teks=Sudah punya toko di Gerailo? Masuk di siniTanpa kartu kredit • 0% komisi transaksiTerenkripsi & aman • Dikelola tanpa password"
+    },
+    {
+      "nama": "GS-M1-05 badge header register",
+      "lulus": true,
+      "detail": "teks=Gerailoapp.gerailo.comMulai Gratis"
+    },
+    {
+      "nama": "GS-M1-11 aria-invalid pada email invalid",
+      "lulus": true,
+      "detail": "aria-invalid=true"
+    },
+    {
+      "nama": "GS-M1-11 aria-describedby error",
+      "lulus": true,
+      "detail": "aria-describedby=reg-email-error"
+    },
+    {
+      "nama": "GS-M1-11 pesan error tampil",
+      "lulus": true,
+      "detail": "teks=Alamat Email AndaFormat email tidak validKami akan kirim kode verifikasi 6 digit ke email ini — tanpa perlu buat password.Saya menyetujui Kebijakan Privasi dan Syarat Layanan Gerailo.Daftar & Kirim Kode Verifikasi"
+    },
+    {
+      "nama": "GS-M1-11 border error status-danger",
+      "lulus": true,
+      "detail": "borderColor=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-M1-06 otp grid ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-06 email penuh tampil",
+      "lulus": true,
+      "detail": "teks=smoke-m1@test.local"
+    },
+    {
+      "nama": "GS-M1-06 jumlah kotak 6",
+      "lulus": true,
+      "detail": "count=6 harap=6"
+    },
+    {
+      "nama": "GS-M1-06 kotak height 48px",
+      "lulus": true,
+      "detail": "height aktual=48px harap=48px"
+    },
+    {
+      "nama": "GS-M1-06 kotak radius 12px",
+      "lulus": true,
+      "detail": "borderRadius aktual=12px harap=12px"
+    },
+    {
+      "nama": "GS-M1-06 inputmode numeric + maxlength 1",
+      "lulus": true,
+      "detail": "{\"mode\":\"numeric\",\"max\":1}"
+    },
+    {
+      "nama": "GS-M1-06 teks berlaku 10 menit",
+      "lulus": true,
+      "detail": "teks=Ganti emailCek Inbox Email AndaKami telah mengirim kode 6 digit ke smoke-m1@test.local. Masukkan kode di bawah atau klik tautan masuk di dalam email.Kode Verifikasi 6 DigitBerlaku 10 menitVerifikasi & Masuk ke TokoJika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda.Belum menerima kode?Kirim ulang (00:59)Salah ketik alamat email? Ubah Email"
+    },
+    {
+      "nama": "GS-M1-07 timer resend",
+      "lulus": true,
+      "detail": "teks=Ganti emailCek Inbox Email AndaKami telah mengirim kode 6 digit ke smoke-m1@test.local. Masukkan kode di bawah atau klik tautan masuk di dalam email.Kode Verifikasi 6 DigitBerlaku 10 menitVerifikasi & Masuk ke TokoJika belum terlihat di kotak masuk utama, cek folder Promosi atau Spam Anda.Belum menerima kode?Kirim ulang (00:59)Salah ketik alamat email? Ubah Email"
+    },
+    {
+      "nama": "GS-M1-07 tombol disabled saat <6 digit",
+      "lulus": true,
+      "detail": "disabled=true"
+    },
+    {
+      "nama": "GS-M1-07 paste 6 digit mengisi semua kotak",
+      "lulus": true,
+      "detail": "nilai=482917"
+    },
+    {
+      "nama": "GS-M1-07 tombol aktif setelah 6 digit",
+      "lulus": true,
+      "detail": "disabled=false"
+    },
+    {
+      "nama": "GS-M1-12 /auth/verify tanpa email → /auth/login",
+      "lulus": true,
+      "detail": "path=/auth/login"
+    },
+    {
+      "nama": "GS-M1-12 tanpa sesi → /auth/login",
+      "lulus": true,
+      "detail": "path=/auth/login"
+    },
+    {
+      "nama": "GS-M1-12 sesi → / atau /onboarding",
+      "lulus": true,
+      "detail": "path=/"
+    },
+    {
+      "nama": "GS-M1-08 hero empty state ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-08 hero bg primary-container #0f766e",
+      "lulus": true,
+      "detail": "backgroundColor aktual=rgb(15, 118, 110) harap=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-M1-08 hero color on-primary",
+      "lulus": true,
+      "detail": "color aktual=rgb(255, 255, 255) harap=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS-M1-08 badge 0/3 langkah",
+      "lulus": true,
+      "detail": "teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0OmzetRp0Laba BersihRp0"
+    },
+    {
+      "nama": "GS-M1-08 h1 empty state",
+      "lulus": true,
+      "detail": "teks=Mulai Rapikan Order & Laba Hari Ini"
+    },
+    {
+      "nama": "GS-M1-08 metrik Order Aktif 0",
+      "lulus": true,
+      "detail": "teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0OmzetRp0Laba BersihRp0"
+    },
+    {
+      "nama": "GS-M1-08 metrik Omzet Rp0",
+      "lulus": true,
+      "detail": "teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0OmzetRp0Laba BersihRp0"
+    },
+    {
+      "nama": "GS-M1-08 metrik Laba Bersih Rp0",
+      "lulus": true,
+      "detail": "teks=Toko Anda Sudah Siap!0/3 LangkahMulai Rapikan Order & Laba Hari IniOrder Aktif0OmzetRp0Laba BersihRp0"
+    },
+    {
+      "nama": "GS-M1-09 checklist ada",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-09 langkah 1 tanpa Layanan",
+      "lulus": true,
+      "detail": "teks=3 Langkah Cepat MemulaiKerjakan pelan-pelan, tidak perlu sekaligus.1Tambah Produk PertamaIsi harga jual & modal (HPP) biar untung otomatis2Catat Order Pertama via Smart PasteTempel chat WhatsApp pembeli, jadi order 3 detik3Bagikan Link Katalog ke Bio / Status WABiar pembeli lihat katalog rapi & percaya"
+    },
+    {
+      "nama": "GS-M1-09 langkah 2 Smart Paste",
+      "lulus": true,
+      "detail": "teks=3 Langkah Cepat MemulaiKerjakan pelan-pelan, tidak perlu sekaligus.1Tambah Produk PertamaIsi harga jual & modal (HPP) biar untung otomatis2Catat Order Pertama via Smart PasteTempel chat WhatsApp pembeli, jadi order 3 detik3Bagikan Link Katalog ke Bio / Status WABiar pembeli lihat katalog rapi & percaya"
+    },
+    {
+      "nama": "GS-M1-09 langkah 3 bagikan katalog",
+      "lulus": true,
+      "detail": "teks=3 Langkah Cepat MemulaiKerjakan pelan-pelan, tidak perlu sekaligus.1Tambah Produk PertamaIsi harga jual & modal (HPP) biar untung otomatis2Catat Order Pertama via Smart PasteTempel chat WhatsApp pembeli, jadi order 3 detik3Bagikan Link Katalog ke Bio / Status WABiar pembeli lihat katalog rapi & percaya"
+    },
+    {
+      "nama": "GS-M1-09 3 item langkah",
+      "lulus": true,
+      "detail": "count=3 harap=3"
+    },
+    {
+      "nama": "GS-M1-10 absensi kata Layanan di checklist",
+      "lulus": true,
+      "detail": "0 kata Layanan di checklist"
+    },
+    {
+      "nama": "GS-M1-10 tombol Muat Contoh Order ada (ACC C4/E8)",
+      "lulus": true,
+      "detail": "count=1 harap=1"
+    },
+    {
+      "nama": "GS-M1-10 teks tombol contoh",
+      "lulus": true,
+      "detail": "teks=Muat Contoh Order untuk Belajar"
+    },
+    {
+      "nama": "GS-M1-10 absensi tombol Notifikasi",
+      "lulus": true,
+      "detail": "count=0 harap=0"
+    },
+    {
+      "nama": "Regresi /products termuat + ada input",
+      "lulus": true,
+      "detail": "inputs=2"
+    },
+    {
+      "nama": "Regresi /products tanpa pageerror",
+      "lulus": true,
+      "detail": "0 error"
+    }
+  ]
+}

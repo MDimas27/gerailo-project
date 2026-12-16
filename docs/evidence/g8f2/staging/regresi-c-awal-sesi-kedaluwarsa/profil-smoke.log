@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\profil-smoke.spec.ts:88:1 › Slice A: form profil + logo + fallback + negatif
+  1) tests\profil-smoke.spec.ts:88:1 › Slice A: form profil + logo + fallback + negatif ────────────
+
+    TimeoutError: locator.waitFor: Timeout 30000ms exceeded.
+    Call log:
+      - waiting for getByText('Profil usaha & katalog') to be visible
+
+
+      139 |
+      140 |   // === CEK1: form profil tersimpan & tampil ===
+    > 141 |   await page.getByText("Profil usaha & katalog").waitFor({ timeout: 30_000 });
+          |                                                  ^
+      142 |   const namaBaru = `${restore.nama} Smoke`;
+      143 |   await page.getByLabel("Nama usaha").fill(namaBaru);
+      144 |   await page.getByLabel(/Deskripsi singkat/).fill("Smoke Slice A — profil toko");
+        at D:\myproject\gerailo-project\tests\profil-smoke.spec.ts:141:50
+
+    Error Context: test-results\tests-profil-smoke-Slice-A-form-profil-logo-fallback-negatif\error-context.md
+
+    Error Context: test-results\tests-profil-smoke-Slice-A-form-profil-logo-fallback-negatif\error-context.md
+
+
+  1 failed
+    tests\profil-smoke.spec.ts:88:1 › Slice A: form profil + logo + fallback + negatif ─────────────

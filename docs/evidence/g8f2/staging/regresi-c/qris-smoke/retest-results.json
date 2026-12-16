@@ -1,0 +1,15 @@
+{
+  "stamp": "2026-12-16T10:16:12.349Z",
+  "shotDir": "docs/evidence/g8f2/staging/regresi-c/qris-smoke",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP, viewport 390x844) + sesi staging dari HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-D_nHq2_U.js",
+  "catatan": "CEK5 menyertakan probe anon Storage & REST (N1) dan lintas usaha; G7 memastikan uang/jurnal tidak tersentuh.",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-D_nHq2_U.js"
+    }
+  ]
+}

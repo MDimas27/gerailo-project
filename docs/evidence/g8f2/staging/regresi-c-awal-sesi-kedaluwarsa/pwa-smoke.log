@@ -1,0 +1,31 @@
+
+Running 4 tests using 1 worker
+
+[1/4] tests\pwa-smoke.spec.ts:35:1 › halaman utama termuat tanpa uncaught error
+  1) tests\pwa-smoke.spec.ts:35:1 › halaman utama termuat tanpa uncaught error ─────────────────────
+
+    Error: browserType.connectOverCDP: connect ECONNREFUSED 127.0.0.1:9223
+    Call log:
+      - <ws preparing> retrieving websocket url from http://127.0.0.1:9223
+
+
+      10 |
+      11 | test.beforeAll(async () => {
+    > 12 |   browser = await chromium.connectOverCDP(cdpURL);
+         |                            ^
+      13 |   const context = browser.contexts()[0] ?? (await browser.newContext());
+      14 |   page = await context.newPage();
+      15 |   await page.setViewportSize({ width: 390, height: 844 });
+        at D:\myproject\gerailo-project\tests\pwa-smoke.spec.ts:12:28
+
+    Error Context: test-results\tests-pwa-smoke-halaman-utama-termuat-tanpa-uncaught-error\error-context.md
+
+    Error Context: test-results\tests-pwa-smoke-halaman-utama-termuat-tanpa-uncaught-error\error-context.md
+
+
+[2/4] tests\pwa-smoke.spec.ts:41:1 › manifest PWA dapat diakses dan valid
+[3/4] tests\pwa-smoke.spec.ts:64:1 › service worker terdaftar di origin dev server
+[4/4] tests\pwa-smoke.spec.ts:91:1 › elemen React utama render di viewport mobile
+  1 failed
+    tests\pwa-smoke.spec.ts:35:1 › halaman utama termuat tanpa uncaught error ──────────────────────
+  3 did not run

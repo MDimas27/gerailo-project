@@ -1,0 +1,24 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link
+  1) tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link ─────────────────────────────
+
+    TypeError: daftar.find is not a function
+
+      89 |   // CEK3 — footer buyer /toko/{slug} link Privasi & Syarat (slug via sesi owner).
+      90 |   const daftar = (await rest("store_profiles?select=business_id,slug&limit=50")).data as Array<{ business_id: string; slug: string | null }>;
+    > 91 |   let profil = daftar.find((p) => p.slug);
+         |                       ^
+      92 |   if (!profil) {
+      93 |     profil = daftar[0];
+      94 |     businessId = profil.business_id;
+        at D:\myproject\gerailo-project\tests\legal-smoke.spec.ts:91:23
+
+    Error Context: test-results\tests-legal-smoke-Task-①-legal-PDP-halaman-link\error-context.md
+
+    Error Context: test-results\tests-legal-smoke-Task-①-legal-PDP-halaman-link\error-context.md
+
+
+  1 failed
+    tests\legal-smoke.spec.ts:76:1 › Task ① legal PDP: halaman + link ──────────────────────────────

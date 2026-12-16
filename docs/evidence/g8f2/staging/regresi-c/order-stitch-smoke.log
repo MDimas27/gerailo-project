@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow
+  1) tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow ───────────────────────────────
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Pesanan dikonfirmasi')
+    Expected: visible
+    Timeout: 45000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Pesanan dikonfirmasi') with timeout 45000ms
+      - waiting for getByText('Pesanan dikonfirmasi')
+
+
+      161 |   );
+      162 |   await page.getByRole("button", { name: "Periksa & konfirmasi" }).click();
+    > 163 |   await expect(page.getByText("Pesanan dikonfirmasi")).toBeVisible({ timeout: 45_000 });
+          |                                                        ^
+      164 |   const stepper = await page.locator("ol").innerText();
+      165 |   const labelStepper = ["Pesanan dibuat", "Diproses", "Dikirim", "Selesai"].every((t) => stepper.includes(t));
+      166 |   catat("O7b stepper 5 tahap", labelStepper, labelStepper ? "label kanonik tampil" : `stepper=${stepper.slice(0, 80)}`);
+        at D:\myproject\gerailo-project\tests\order-stitch-smoke.spec.ts:163:56
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+    Error Context: test-results\tests-order-stitch-smoke-UI-STITCH-1-order-flow\error-context.md
+
+
+  1 failed
+    tests\order-stitch-smoke.spec.ts:103:1 › UI-STITCH-1 order flow ────────────────────────────────

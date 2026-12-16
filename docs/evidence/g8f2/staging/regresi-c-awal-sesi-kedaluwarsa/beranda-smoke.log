@@ -1,0 +1,37 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\beranda-smoke.spec.ts:51:1 › G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas
+  1) tests\beranda-smoke.spec.ts:51:1 › G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas 
+
+    Error: [{"nama":"CEK1 hero","lulus":false,"detail":"\"Halo, TEST-UI-mxckjjl0! 👋\" / usaha=\"\""}]
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   Object {
+    +     "detail": "\"Halo, TEST-UI-mxckjjl0! 👋\" / usaha=\"\"",
+    +     "lulus": false,
+    +     "nama": "CEK1 hero",
+    +   },
+    + ]
+
+       96 |
+       97 |   const gagal = hasil.filter((h) => !h.lulus);
+    >  98 |   expect(gagal, JSON.stringify(gagal)).toEqual([]);
+          |                                        ^
+       99 | });
+      100 |
+        at D:\myproject\gerailo-project\tests\beranda-smoke.spec.ts:98:40
+
+    Error Context: test-results\tests-beranda-smoke-G2-Ber-8c5a0-i-perlu-ditangani-aktivitas\error-context.md
+
+    Error Context: test-results\tests-beranda-smoke-G2-Ber-8c5a0-i-perlu-ditangani-aktivitas\error-context.md
+
+
+  1 failed
+    tests\beranda-smoke.spec.ts:51:1 › G2 Beranda: hero + pulse + aksi + perlu ditangani + aktivitas 

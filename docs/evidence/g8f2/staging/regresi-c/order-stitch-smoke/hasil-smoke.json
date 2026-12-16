@@ -1,0 +1,41 @@
+{
+  "stamp": "2026-12-16T10:12:07.791Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "O1 paste hero+counter",
+      "lulus": true,
+      "detail": "counter=true"
+    },
+    {
+      "nama": "O2a ringkasan verifikasi (tanpa %)",
+      "lulus": true,
+      "detail": "sentence cocok/perlu tampil"
+    },
+    {
+      "nama": "O2b banner konfirmasi tanpa persen",
+      "lulus": true,
+      "detail": "tanpa persen=true"
+    },
+    {
+      "nama": "O3 stepper qty",
+      "lulus": true,
+      "detail": "teks ringkasan berubah setelah +"
+    },
+    {
+      "nama": "O3b guard DP berlebih",
+      "lulus": true,
+      "detail": "pesan spesifik tampil, tanpa panggil RPC tersimpan"
+    },
+    {
+      "nama": "O2c simpan draft",
+      "lulus": true,
+      "detail": "draft tersimpan via confirm_draft_order"
+    },
+    {
+      "nama": "O7a DRAFT tanpa stepper",
+      "lulus": true,
+      "detail": "pesan alur DRAFT"
+    }
+  ]
+}

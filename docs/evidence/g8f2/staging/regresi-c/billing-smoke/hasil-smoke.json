@@ -1,0 +1,31 @@
+{
+  "stamp": "2026-12-16T10:14:00.641Z",
+  "baseURL": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "hasil": [
+    {
+      "nama": "prep admin",
+      "lulus": true,
+      "detail": "seed sub=c142e512… status=409 "
+    },
+    {
+      "nama": "CEK1 anon ditolak",
+      "lulus": true,
+      "detail": "/auth/login"
+    },
+    {
+      "nama": "CEK2 admin daftar",
+      "lulus": true,
+      "detail": "usaha tampil: TEST-UI-mxckjjl0"
+    },
+    {
+      "nama": "CEK3 aktivasi+soft",
+      "lulus": true,
+      "detail": "status Trial tampil di Pengaturan"
+    },
+    {
+      "nama": "CEK4 restore",
+      "lulus": true,
+      "detail": "status kembali Belum aktif"
+    }
+  ]
+}

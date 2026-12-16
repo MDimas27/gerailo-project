@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\m8-smoke.spec.ts:95:1 › M8 smoke penuh: share → status di link sama → rotasi 404
+  1 passed (11.7s)

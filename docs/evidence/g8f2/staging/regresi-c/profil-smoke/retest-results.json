@@ -1,0 +1,14 @@
+{
+  "stamp": "2026-12-16T10:15:06.796Z",
+  "shotDir": "docs/evidence/g8f2/staging/regresi-c/profil-smoke",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-D_nHq2_U.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-D_nHq2_U.js"
+    }
+  ]
+}

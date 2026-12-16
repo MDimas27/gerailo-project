@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama
+  1) tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Profil toko', { exact: true })
+    Expected: visible
+    Timeout: 20000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Profil toko', { exact: true }) with timeout 20000ms
+      - waiting for getByText('Profil toko', { exact: true })
+
+
+      128 |     timeout: 20_000,
+      129 |   });
+    > 130 |   await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+          |                                                                ^
+      131 |     timeout: 20_000,
+      132 |   });
+      133 |   await cekHeader("CEK4-settings");
+        at D:\myproject\gerailo-project\tests\ui-quickwins-smoke.spec.ts:130:64
+
+    Error Context: test-results\tests-ui-quickwins-smoke-U-a07d1-HeaderToko-di-4-layar-utama\error-context.md
+
+    Error Context: test-results\tests-ui-quickwins-smoke-U-a07d1-HeaderToko-di-4-layar-utama\error-context.md
+
+
+  1 failed
+    tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama 

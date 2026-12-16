@@ -1,0 +1,76 @@
+
+Running 5 tests using 1 worker
+
+[1/5] tests\onboarding-jenis-smoke.spec.ts:146:1 › GS0 bundle staging (opsional)
+tests\onboarding-jenis-smoke.spec.ts:146:1 › GS0 bundle staging (opsional)
+PASS GS0 bundle staging :: aktual=/assets/index-D_nHq2_U.js harap=/assets/index-D_nHq2_U.js
+
+[2/5] tests\onboarding-jenis-smoke.spec.ts:153:1 › GS-F1 3 radio jenis tampil dengan label, ikon, badge Populer
+tests\onboarding-jenis-smoke.spec.ts:153:1 › GS-F1 3 radio jenis tampil dengan label, ikon, badge Populer
+PASS GS-F1 radio Jual Produk ada :: count=1 harap=1
+
+PASS GS-F1 radio Jasa & Proyek ada :: count=1 harap=1
+
+PASS GS-F1 radio Keduanya ada :: count=1 harap=1
+
+PASS GS-F1 label Jual Produk :: teks=Jual ProdukKuliner, fashion, hampers, stok & resi
+
+PASS GS-F1 subteks Jual Produk :: teks=Jual ProdukKuliner, fashion, hampers, stok & resi
+
+PASS GS-F1 label Jasa & Proyek :: teks=Jasa & ProyekServis AC, bengkel, desain, kontraktor
+
+PASS GS-F1 subteks Jasa & Proyek :: teks=Jasa & ProyekServis AC, bengkel, desain, kontraktor
+
+PASS GS-F1 label Keduanya (Produk + Jasa) :: teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan
+
+PASS GS-F1 badge Populer :: teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan
+
+PASS GS-F1 subteks Keduanya :: teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan
+
+PASS GS-F1 ikon shopping_bag :: count=1 harap=1
+
+PASS GS-F1 ikon engineering :: count=1 harap=1
+
+PASS GS-F1 ikon layers :: count=1 harap=1
+
+[3/5] tests\onboarding-jenis-smoke.spec.ts:174:1 › GS-F2 default Keduanya terpilih + klik radio mengubah state visual
+tests\onboarding-jenis-smoke.spec.ts:174:1 › GS-F2 default Keduanya terpilih + klik radio mengubah state visual
+PASS GS-F2 default Keduanya aria-checked=true :: aria-checked=true
+
+PASS GS-F2 default Keduanya border-2 border-primary-container bg-secondary-container/40 :: w-full p-3 rounded-xl text-left flex items-center gap-3 transition-all border-2 border-primary-container bg-secondary-co
+
+PASS GS-F2 default Keduanya border width 2px :: borderTopWidth=2px
+
+PASS GS-F2 default check_circle hanya di Keduanya :: count=1 harap=1
+
+PASS GS-F2 default check_circle di Keduanya :: count=1 harap=1
+
+PASS GS-F2 klik Jasa & Proyek -> Jasa aktif :: jasa=true campur=false
+
+PASS GS-F2 klik Jasa & Proyek -> kelas terpilih pindah :: border-2 pindah ke Jasa
+
+PASS GS-F2 check_circle ikut pindah ke Jasa :: count=1 harap=1
+
+PASS GS-F2 check_circle lepas dari Keduanya :: count=0 harap=0
+
+PASS GS-F2 klik Jual Produk -> Produk aktif :: produk=true
+
+PASS GS-F2 klik Keduanya -> kembali aktif :: aria-checked=true
+
+[4/5] tests\onboarding-jenis-smoke.spec.ts:256:1 › GS-F3 submit 3 pilihan mengirim p_jenis terpilih (default campur)
+tests\onboarding-jenis-smoke.spec.ts:256:1 › GS-F3 submit 3 pilihan mengirim p_jenis terpilih (default campur)
+PASS GS-F3 submit campur -> p_jenis=campur :: {"p_nama":"Toko Uji F3 Default","p_jenis":"campur","p_metode_bayar":"TRANSFER"}
+
+PASS GS-F3 default submit -> kembali ke / :: path=/
+
+PASS GS-F3 submit produk -> p_jenis=produk :: {"p_nama":"Toko Uji F3 Produk","p_jenis":"produk","p_metode_bayar":"TRANSFER"}
+
+PASS GS-F3 submit jasa -> p_jenis=jasa :: {"p_nama":"Toko Uji F3 Jasa","p_jenis":"jasa","p_metode_bayar":"TRANSFER"}
+
+PASS GS-F4 nilai p_jenis = enum DB (campur/produk/jasa; DB via pgTAP 0033 PT3/PT5/PT6) :: ["campur","produk","jasa"]
+
+[5/5] tests\onboarding-jenis-smoke.spec.ts:277:1 › Ringkasan
+tests\onboarding-jenis-smoke.spec.ts:277:1 › Ringkasan
+ONBOARDING JENIS SMOKE: 30/30 lulus, 0 FAIL
+
+  5 passed (16.9s)

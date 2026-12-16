@@ -1,0 +1,52 @@
+{
+  "stamp": "g8f2-tahap-c-review-16dec",
+  "stamp_tanggal": "16 Des 2026",
+  "shotDir": "docs/evidence/g8f2/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "16 Des 2026",
+  "ruang_lingkup": "G8f-2 Tahap C (Modul 1) = audit Fase 2 (docs) + T13a–T14: commit e0876ee..ae6a53e. 7 file route kelas SAJA + scripts/cek-token-g8f2.mjs + tests/g8f2-sweep-tahap-c.spec.ts + scripts/smoke-tahap-c-ringan.mjs + docs/evidence/g8f2/* + plan W4-G8F2-SWEEP.md. NOL @theme/index.css/components/**/LaporanShell/Worker/DB/money.ts/main.tsx/vite.config/index.html/wrangler/.github.",
+  "bundle": "index-D_nHq2_U.js @ 485d40c (staging; CSS index-luIZDu4S.css)",
+  "ciRun": "49737397233 @ 485d40c 4/4 (kode) · 49741552995 @ ae6a53e 4/4 (docs T13d)",
+  "versionId": "457d75a3-91a0-4779-9bdc-04818fcbf00c (deploy kode T13c) · 7c12a181-859d-4da2-bfbd-64e521baf6ad (deploy docs T13d — source/bundle sama)",
+  "rollback": "e62e1f5e-4b97-4590-ab21-e5470078040f (staging sebelum deploy Tahap C — deploy T13b run 49735953322)",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (dari log CI 49737397233/49741552995 — tetap, nol DB)",
+    "vitest": "548 passed (76 file) — dari log CI 49737397233/49741552995",
+    "tahapCGreen": "tests/g8f2-sweep-tahap-c.spec.ts: 27/27 assertion PASS vs bundle index-D_nHq2_U.js",
+    "tahapCRed": "tests/g8f2-sweep-tahap-c.spec.ts: 27 assertion, 12 PASS-flag / 15 FAIL-flag vs bundle pra-Tahap C index-B8T-8Ngx.js",
+    "probeGuardPublik": "scripts/probe-guard-publik-m1x.mjs: 10/10 PASS",
+    "smokeRingan": "scripts/smoke-tahap-c-ringan.mjs: 18/18 PASS",
+    "m1Auth": "tests/m1-auth-smoke.spec.ts: 73/73 PASS (11 tests)",
+    "regresiPenuh": "10 suite PASS dengan sesi fresh + env benar; 7 suite gagal BASI PRA-ADA (bukan regresi Tahap C — lihat temuan F1); pwa-smoke butuh perangkat CDP (tidak dijalankan); 3 suite basi terdahulu dikecualikan (LESSONS #128)",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing; typecheck/build/check:mojibake OK)"
+  },
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "e0876ee T13a (plan+script+baseline+audit json) · 101b2db T13b (spec+red-run-c) · 485d40c T13c (7 file route) · ae6a53e T13d (green+evidence+script ringan); docs penutup staging = commit terpisah setelah review ini (pola #101). Deviasi minor T13a/T13d dinyatakan di plan." },
+    { "nama": "CEK2 angka kanonik dari log CI", "lulus": true, "detail": "pgTAP Files=32, Tests=942; Vitest 548 (76 file); bundle index-D_nHq2_U.js; Worker 457d75a3-… (kode) + 7c12a181-… (docs-only); rollback e62e1f5e-… — semua dari log CI hijau 49737397233 & 49741552995." },
+    { "nama": "CEK3 RED-first terbukti", "lulus": true, "detail": "red-run-c/ dijalankan SEBELUM T13c vs bundle pra-Tahap C index-B8T-8Ngx.js (GS-C0 hash cocok): 27 assertion, 12 PASS-flag / 15 FAIL-flag; computed MERAH tepat GS-C8/C9 (boxShadow rgb(204,251,241)→rgb(15,118,110)) & GS-C10 (wrapper rgb(247,248,250)→transparan); class-guard MERAH GS-C1–C7/C10/C11 dengan nilai warna identik #119 dinyatakan jujur. GREEN 27/27 vs bundle baru." },
+    { "nama": "CEK4 Opsi B token dipertahankan", "lulus": true, "detail": "7 token legacy TETAP di @theme (index.css tidak berubah — nol di git diff); baseline 22 token/7 file → final 0 (A0/B0/C0; cek-token-c/hasil.json); pengecualian desain-eksak 8 tetap; 3 bg-background bare katalog dihapus (wrapper transparan; body global tetap)." },
+    { "nama": "CEK5 area terlarang nol", "lulus": true, "detail": "git diff --name-only 9b5a490..ae6a53e terhadap pola apps/worker|packages/supabase|packages/shared|apps/web/src/components|apps/web/src/index.css|apps/web/src/lib|apps/web/src/main.tsx|apps/web/index.html|vite.config|wrangler|.github = 0 berkas. Audit Fase 2 hanya klasifikasi (audit-fase-2.json) — tidak diimplementasi." },
+    { "nama": "CEK6 visual parity + nol drift", "lulus": true, "detail": "11 screenshot BEFORE (red-run-c) vs AFTER (staging/after-c): 8 byte-identik SHA256; 3 berbeda tepat GS-C8/C9/C10 (computed MERAH→HIJAU). Nilai computed HIJAU terverifikasi di hasil-hijau-c.json." },
+    { "nama": "CEK7 secret + PII", "lulus": true, "detail": "Scan evidence & log baru: nol JWT/sb_secret/service_role value/kunci; fixture intercept memakai data sintetis (customer_telepon null); token/slug tidak dicetak di evidence ringan; screenshot buyer ter-mask (pola M8). Hanya nama variabel SMOKE_SERVICE_ROLE (teks, bukan nilai)." },
+    { "nama": "CEK8 Audit Fase 2 terdokumentasi", "lulus": true, "detail": "Klasifikasi 3 layar (Beranda, Produk & Stok, Form Tambah Produk/Layanan HPP) di plan §Audit Fase 2 + docs/evidence/g8f2/audit-fase-2.json — GAP / FITUR-BARU / visual parity + backlog B/C; tanpa implementasi temuan cycle ini (ACC PREP Q1)." },
+    { "nama": "CEK9 staging-only, tanpa tag prematur", "lulus": true, "detail": "Tidak ada tag produksi dibuat (g8f-2-production-v3 menunggu T15 production gate terpisah: verify manual founder + approval + production.yml). Docs penutup staging setelah review MERGE; #75 berlaku pada tag produksi." },
+    { "nama": "CEK10 op/encoding/gates", "lulus": true, "detail": "lint 0 error (9 warning pre-existing), typecheck, build, check:mojibake hijau; CI 4/4; skrip smoke ringan bebas lint (window.localStorage); bukti kanonik + provenance tercatat; LESSONS append-only (docs penutup)." }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "regresi-basi", "blokir": false, "detail": "Regresi penuh: 10 suite hijau (beranda, pengaturan [retry env SMOKE_NAMA_TOKO], m8-t10, m8, m8-p1, billing, g1, m1-auth, m1-extended, onboarding-jenis). 7 suite gagal karena spec BASI pra-ada terhadap redesign cycle lain — order-stitch (detail 'Pesanan dikonfirmasi' hilang sejak G8h), legal (footer /toko hilang sejak G8i), ui-quickwins ('Profil toko' → 'Identitas toko'), profil ('Profil usaha & katalog' dipecah Slice A), qris (input file pertama kini logo), launch-gate (UI register/verify M1 Auth), m8-sisa ('Kirim pesanan' hilang sejak G8h). pwa-smoke butuh CDP perangkat. 3 suite basi terdahulu (katalog-smoke, g8-smoke, katalog-pelacakan) tetap dikecualikan (LESSONS #128). BUKAN regresi Tahap C: git diff Tahap C nol pada route terkait; area terdampak Tahap C hijau via g8f2-sweep-tahap-c 27/27 + probe guard 10/10 + smoke ringan 18/18 + m1-auth 73/73. Backlog test-refresh (lane aman terpisah)." },
+    { "id": "F2", "jenis": "prosedur-regresi", "blokir": false, "detail": "Run regresi pertama (diarsip docs/evidence/g8f2/staging/regresi-c-awal-sesi-kedaluwarsa/) gagal 11 suite karena sesi staging kedaluwarsa (dibuat 07:04 UTC, exp 08:04 UTC) + SMOKE_STATE & SMOKE_NAMA_TOKO belum diset — bukan kode. Run ulang dengan sesi fresh + env lengkap: 10 hijau (pengaturan hijau setelah SMOKE_NAMA_TOKO=TEST-UI-mxckjjl0). Bukti diagnosis diarsip." },
+    { "id": "F3", "jenis": "provenance", "blokir": false, "detail": "Worker Version ID staging berubah pada deploy docs-only T13d (457d75a3-… → 7c12a181-…) walau source/bundle sama (index-D_nHq2_U.js) — perilaku wrangler, dicatat." },
+    { "id": "F4", "jenis": "penamaan-evidence", "blokir": false, "detail": "hasil-hijau-c.json memuat field mode 'RED-vs-pra-Tahap-C' (struktur spec bersama; bundleHarap menunjukkan bundle baru) — dinyatakan agar tidak disalahartikan." },
+    { "id": "F5", "jenis": "gate-berikut", "blokir": false, "detail": "Verify manual founder (incognito + refresh ×2) dan production gate T15 belum dilakukan — sesuai ACC Q4 (staging dulu; production gate terpisah)." },
+    { "id": "F6", "jenis": "evidence-rule", "blokir": false, "detail": "File review Tahap C = docs/evidence/g8f2/review-tahap-c.json (bukan menimpa review.json A+B — aturan evidence README #3: evidence lama tidak diubah; tambah file retest/review baru)." }
+  ],
+  "deviasi_plan": [
+    "T13a menyertakan plan (kontrak Tahap C) + audit-fase-2.json dalam commit yang sama.",
+    "T13d menambah scripts/smoke-tahap-c-ringan.mjs (lane evidence) pengganti ringan area terdampak karena g8-smoke/katalog-smoke basi #128.",
+    "Review ditulis ke review-tahap-c.json (evidence lama review.json tidak ditimpa)."
+  ],
+  "catatan_jujur": [
+    "Semua angka dari log CI hijau & run staging aktual; tidak ada klaim tanpa bukti.",
+    "Tidak ada tag produksi; production gate T15 terpisah (verify manual founder → approval → production.yml → tag g8f-2-production-v3 SEBELUM docs penutup produksi #75)."
+  ]
+}
