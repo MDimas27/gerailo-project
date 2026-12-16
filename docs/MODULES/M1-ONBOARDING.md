@@ -28,11 +28,14 @@ belakangan di Pengaturan.
 
 ## M1 Extended (15 Des 2026) — Onboarding Cepat + Empty State Progressive + Contoh Order + OTP Polish
 
-- **`/onboarding-cepat`** (0030 `onboarding_step` + RPC `set_onboarding_step`): 1 layar
+- **`/onboarding-cepat`** (0030 `onboarding_step` + RPC `set_onboarding_step`; W4-0033 16 Des): 1 layar
   "Siapkan Toko WhatsApp Anda" — Nama Usaha/Toko + preview slug, Nomor WhatsApp (+62),
-  hanya kartu "Jual Produk" (`jenis='lainnya'`, Work Mode dipotong), checkbox
-  "Isi contoh order & produk awal" tidak pre-check, CTA "Buat Toko & Mulai Sekarang",
-  "Lewati dulu" → `/onboarding`. Submit: `create_business` → `store_profiles` upsert →
+  **3 kartu radio jenis usaha** ala Stitch: Jual Produk (`produk`), Jasa & Proyek (`jasa`),
+  Keduanya (Produk + Jasa) (`campur`, badge "Populer"); default terpilih `campur` mengikuti
+  Stitch SSoT visual; RPC `create_business` (0033) whitelist 7 nilai (3 baru + legacy
+  `makanan`/`fashion`/`kerajinan`/`lainnya`; `JENIS_USAHA_TIDAK_VALID` 22023) — fitur Work Mode
+  tetap backlog blueprint §5.2. Checkbox "Isi contoh order & produk awal" tidak pre-check,
+  CTA "Buat Toko & Mulai Sekarang", "Lewati dulu" → `/onboarding`. Submit: `create_business` (helper `lib/api/business.ts`) → `store_profiles` upsert →
   `trial_start` → `set_onboarding_step(1)` → opsional `create_sample_order()` → `/`.
 - **Redirect pasca-OTP (`lib/auth-redirect.ts`)**: belum punya usaha / `onboarding_step=0`
   → `/onboarding-cepat`; selesai → `/`; belum selesai step 1/2 (legacy) → `/onboarding`

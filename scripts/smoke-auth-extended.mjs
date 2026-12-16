@@ -218,8 +218,19 @@ const bodyOnb = await auth.locator("body").innerText();
 catat("onboarding-cepat badge 30 detik", /Setup Cepat • Cuma 30 Detik/.test(bodyOnb), "badge");
 catat("onboarding-cepat input nama ada", (await auth.locator("#biz-name").count()) === 1, "#biz-name");
 catat("onboarding-cepat input WA ada", (await auth.locator("#biz-wa").count()) === 1, "#biz-wa");
-catat("onboarding-cepat kartu Jual Produk", (await auth.locator("[data-m1='mode-produk']").count()) === 1, "mode");
-catat("onboarding-cepat absensi Work Mode", !/Jasa & Proyek|Keduanya|Layanan/i.test(bodyOnb), "0 teks");
+catat(
+  "onboarding-cepat 3 kartu jenis tampil",
+  (await auth
+    .locator("[data-m1='mode-produk'], [data-m1='mode-jasa'], [data-m1='mode-campur']")
+    .count()) === 3,
+  "3 kartu",
+);
+catat(
+  "onboarding-cepat default Keduanya terpilih",
+  (await auth.locator("[data-m1='mode-campur']").getAttribute("aria-checked")) === "true" &&
+    /Keduanya \(Produk \+ Jasa\)/.test(bodyOnb),
+  "default campur",
+);
 const cekContoh = await auth.locator("form input[type='checkbox']").first().isChecked().catch(() => null);
 catat("onboarding-cepat checkbox contoh default false", cekContoh === false, `checked=${cekContoh}`);
 const cta = auth.locator("form button[type='submit']");

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router";
 import { useQueryClient } from "@tanstack/react-query";
-import { ArrowRight, CheckCircle2, ShoppingBag, Sparkles, Zap } from "lucide-react";
+import { ArrowRight, CheckCircle2, Layers, ShoppingBag, Sparkles, Wrench, Zap } from "lucide-react";
 import { onboardingCepatSchema, slugDariNama } from "@gerailo/shared";
 
 import { useBusinesses } from "@/hooks/use-businesses";
@@ -12,15 +12,47 @@ import { AuthLayout } from "@/components/auth/auth-layout";
 const KELAS_INPUT =
   "w-full h-12 rounded-xl bg-surface-container-low border border-border font-body-md text-body-md text-on-surface placeholder:text-outline focus:outline-none focus:ring-2 focus:ring-primary-container focus:bg-surface transition-all";
 
+const OPSI_JENIS = [
+  {
+    nilai: "produk",
+    label: "Jual Produk",
+    sub: "Kuliner, fashion, hampers, stok & resi",
+    ikon: ShoppingBag,
+    dataIkon: "shopping_bag",
+    dataM1: "mode-produk",
+    populer: false,
+  },
+  {
+    nilai: "jasa",
+    label: "Jasa & Proyek",
+    sub: "Servis AC, bengkel, desain, kontraktor",
+    ikon: Wrench,
+    dataIkon: "engineering",
+    dataM1: "mode-jasa",
+    populer: false,
+  },
+  {
+    nilai: "campur",
+    label: "Keduanya (Produk + Jasa)",
+    sub: "Satu pintu untuk order barang & pengerjaan",
+    ikon: Layers,
+    dataIkon: "layers",
+    dataM1: "mode-campur",
+    populer: true,
+  },
+] as const;
+
 // M1 Extended E6 — Onboarding Cepat 30 Detik (SATU LAYAR, ACC C1).
 // Desain: design/stitch/onboarding_cepat_30_detik/code.html.
-// Work Mode (Jasa & Proyek / Keduanya) dipotong (C2); satu-satunya mode = Jual Produk.
+// W4-0033 (ACC 16 Des): 3 jenis usaha (produk/jasa/campur), default 'campur' = "Keduanya"
+// mengikuti Stitch SSoT visual; nilai dikirim ke RPC create_business (whitelist 0033).
 export function OnboardingCepatPage() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const businesses = useBusinesses();
   const [nama, setNama] = useState("");
   const [wa, setWa] = useState("");
+  const [jenis, setJenis] = useState<"produk" | "jasa" | "campur">("campur");
   const [contoh, setContoh] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -37,7 +69,7 @@ export function OnboardingCepatPage() {
     const parsed = onboardingCepatSchema.safeParse({
       nama_usaha: nama,
       whatsapp: wa,
-      jenis: "produk",
+      jenis,
       contoh_order: contoh,
       slug,
     });
@@ -271,7 +303,7 @@ export function OnboardingCepatPage() {
           </div>
         </section>
 
-        {/* Card 2: Apa yang Anda jalankan? — hanya Jual Produk (Work Mode dipotong, C2) */}
+        {/* Card 2: Apa yang Anda jalankan? — 3 jenis usaha (W4-0033, ACC 16 Des, default campur) */}
         <section className="bg-surface rounded-2xl p-4 shadow-sm space-y-3 mb-4">
           <div>
             <span className="block font-label-md text-label-md text-on-surface font-semibold">
@@ -281,29 +313,62 @@ export function OnboardingCepatPage() {
               Bisa diubah atau digabung kapan saja di pengaturan.
             </span>
           </div>
-          <div className="space-y-2">
-            <div
-              role="radio"
-              aria-checked="true"
-              aria-label="Jual Produk"
-              data-m1="mode-produk"
-              className="w-full p-3 rounded-xl border-2 border-primary-container bg-secondary-container/40 text-left flex items-center gap-3"
-            >
-              <div className="w-10 h-10 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
-                <ShoppingBag className="h-5 w-5" aria-hidden data-icon="shopping_bag" />
-              </div>
-              <div className="flex-1 min-w-0">
-                <span className="font-label-lg text-label-lg text-on-surface block">Jual Produk</span>
-                <span className="font-body-sm text-body-sm text-text-secondary block">
-                  Kuliner, fashion, hampers, stok &amp; resi
-                </span>
-              </div>
-              <CheckCircle2
-                className="h-5 w-5 text-primary shrink-0"
-                aria-hidden
-                data-icon="check_circle"
-              />
-            </div>
+          <div className="space-y-2" role="radiogroup" aria-label="Apa yang Anda jalankan?">
+            {OPSI_JENIS.map((opsi) => {
+              const Icon = opsi.ikon;
+              const aktif = jenis === opsi.nilai;
+              return (
+                <button
+                  key={opsi.nilai}
+                  type="button"
+                  role="radio"
+                  aria-checked={aktif}
+                  aria-label={opsi.label}
+                  data-m1={opsi.dataM1}
+                  disabled={busy}
+                  onClick={() => setJenis(opsi.nilai)}
+                  className={`w-full p-3 rounded-xl text-left flex items-center gap-3 transition-all ${
+                    aktif
+                      ? "border-2 border-primary-container bg-secondary-container/40"
+                      : "border border-border bg-surface-container-low hover:bg-surface-container"
+                  }`}
+                >
+                  <div
+                    className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${
+                      aktif ? "bg-primary-container text-on-primary" : "bg-surface text-primary"
+                    }`}
+                  >
+                    <Icon className="h-5 w-5" aria-hidden data-icon={opsi.dataIkon} />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-1.5">
+                      <span
+                        className={`font-label-lg text-label-lg block ${
+                          aktif ? "text-primary font-semibold" : "text-on-surface"
+                        }`}
+                      >
+                        {opsi.label}
+                      </span>
+                      {opsi.populer ? (
+                        <span className="px-1.5 py-0.5 rounded bg-surface text-primary font-label-sm text-[10px] font-semibold">
+                          Populer
+                        </span>
+                      ) : null}
+                    </div>
+                    <span className="font-body-sm text-body-sm text-text-secondary block">
+                      {opsi.sub}
+                    </span>
+                  </div>
+                  {aktif ? (
+                    <CheckCircle2
+                      className="h-5 w-5 text-primary shrink-0"
+                      aria-hidden
+                      data-icon="check_circle"
+                    />
+                  ) : null}
+                </button>
+              );
+            })}
           </div>
         </section>
 

@@ -53,7 +53,7 @@ hanya menyentuh lapisan presentasi.
 | katalog_layanan_work_mode | **BACKLOG C — blueprint §5.2** | Katalog layanan/"mulai dari" untuk bisnis jasa; TIDAK di scope launch |
 | detail_progres_pekerjaan | **BACKLOG C — blueprint §5.2** | Update progres + foto lapangan untuk Work Mode |
 | pekerjaan_selesai_serah_terima | **BACKLOG C — blueprint §5.2** | Serah terima + POD pekerjaan untuk Work Mode |
-| onboarding_cepat_30_detik | **M1 Extended E6 — diimplementasi** (`/onboarding-cepat`, 15 Des) | 1 layar "Setup Cepat • Cuma 30 Detik" (C1); Work Mode dipotong → hanya kartu "Jual Produk", `jenis='lainnya'` (C2); tanpa multi metode bayar (C3); checkbox contoh order tidak pre-check; "Lewati dulu" → `/onboarding` (C7); teks marketing `FOUNDER-REVIEW` |
+| onboarding_cepat_30_detik | **M1 Extended E6 + W4-0033 — diimplementasi** (`/onboarding-cepat`, 16 Des) | 1 layar "Setup Cepat • Cuma 30 Detik" (C1); **3 kartu radio jenis usaha** Jual Produk (`produk`), Jasa & Proyek (`jasa`), Keduanya (Produk + Jasa) (`campur`, badge "Populer") — default terpilih `campur` mengikuti Stitch, whitelist `create_business` 0033 (3 baru + 4 legacy), fitur Work Mode tetap backlog §5.2; tanpa multi metode bayar (C3); checkbox contoh order tidak pre-check; "Lewati dulu" → `/onboarding` (C7); teks marketing ACC 15 Des |
 | landing_page_v4 | **BACKLOG C — pascalaunch** | Landing marketing desktop (hero, sebelum-sesudah, 3 pilar, harga Starter/Pro Rp49rb) — pengganti/penyempurna `/mulai` minimal; konten harga = kandidat review legal/billing |
 | design system | **BACKLOG C — tokens** | Instance Design System (DESIGN_V2) tidak terekspor otomatis via MCP (htmlCode n/a); token terbaca dari `code.html` per layar (identik §2 UI-UX) |
 

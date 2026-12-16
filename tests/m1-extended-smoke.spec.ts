@@ -296,15 +296,16 @@ test("GS-E3 nomor WhatsApp (+62 prefix)", async () => {
   await cekTeks("GS-E3 helper teks WA", page.locator("body"), /Dipakai untuk menerima pesanan/);
 });
 
-test("GS-E4 hanya kartu Jual Produk (Work Mode dipotong)", async () => {
+test("GS-E4 tiga kartu jenis usaha sesuai Stitch (default Keduanya)", async () => {
   await buka("/onboarding-cepat");
-  const mode = page.locator("[data-m1='mode-produk']");
-  await cekAda("GS-E4 kartu Jual Produk ada", mode, 1);
-  await cekTeks("GS-E4 teks Jual Produk", mode, /Jual Produk/);
-  const bodyText = await page.locator("body").innerText();
-  catat("GS-E4 absensi Jasa & Proyek", !/Jasa & Proyek/i.test(bodyText), "0 teks Jasa & Proyek");
-  catat("GS-E4 absensi Keduanya", !/Keduanya/i.test(bodyText), "0 teks Keduanya");
-  catat("GS-E4 absensi Layanan", !/Layanan/i.test(bodyText), "0 teks Layanan");
+  const produk = page.locator("[data-m1='mode-produk']");
+  const jasa = page.locator("[data-m1='mode-jasa']");
+  const campur = page.locator("[data-m1='mode-campur']");
+  await cekAda("GS-E4 kartu Jual Produk ada", produk, 1);
+  await cekAda("GS-E4 kartu Jasa & Proyek ada", jasa, 1);
+  await cekAda("GS-E4 kartu Keduanya ada", campur, 1);
+  await cekTeks("GS-E4 teks Jasa & Proyek", jasa, /Jasa & Proyek/);
+  await cekTeks("GS-E4 badge Populer", campur, /Populer/);
 });
 
 test("GS-E5 checkbox contoh order default false", async () => {
@@ -340,7 +341,7 @@ test("GS-E6 submit flow: create_business + store_profiles + trial_start + step +
     "GS-E6 create_business dipanggil payload benar",
     !!cb &&
       JSON.stringify(cb.body) ===
-        JSON.stringify({ p_nama: "Warung Uji M1x", p_jenis: "lainnya", p_metode_bayar: "TRANSFER" }),
+        JSON.stringify({ p_nama: "Warung Uji M1x", p_jenis: "campur", p_metode_bayar: "TRANSFER" }),
     JSON.stringify(cb?.body ?? null),
   );
   const sp = panggilan.find((p) => p.path === "store_profiles");
