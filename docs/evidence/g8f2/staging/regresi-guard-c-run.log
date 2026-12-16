@@ -1,0 +1,11 @@
+PASS CEK6-anon products ditolak :: status 401
+PASS CEK6-anon journal_bukti ditolak :: status 401
+PASS katalog-publik h1 render :: Katalog Produk
+PASS katalog-publik tanpa keranjang :: 0 pola keranjang
+PASS katalog-publik tanpa angka stok :: 0 angka stok
+PASS katalog-publik tanpa rating/Estimasi Tiba/HPP :: 0 pola rating/estimasi/HPP
+PASS katalog-publik tanpa Bukti :: 0 bocor bukti
+PASS buyer-page tampil :: render
+PASS buyer-page masking telepon :: pola mask tampil
+PASS buyer-page tanpa Bukti :: 0 bocor bukti
+PROBE GUARD: 10/10 lulus, 0 FAIL

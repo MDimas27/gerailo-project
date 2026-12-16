@@ -1,0 +1,101 @@
+{
+  "stamp": "g8f2-tahap-c-staging-16dec",
+  "stamp_tanggal": "16 Des 2026",
+  "tahap": "G8f-2 Tahap C (Modul 1) — sweep token sisa routes/* + audit Fase 2 (dokumen)",
+  "status": "STAGING HIJAU — menunggu T14 (regresi penuh + /ecc-review + docs penutup staging) + production gate terpisah T15",
+  "provenance": {
+    "ciRun": "49737397233 @ 485d40c 4/4 (quality, db-tests, db-migrate-staging, deploy-staging)",
+    "commit": "485d40c",
+    "bundle": "index-D_nHq2_U.js",
+    "css": "index-luIZDu4S.css",
+    "workerVersionId": "457d75a3-91a0-4779-9bdc-04818fcbf00c",
+    "rollback": "e62e1f5e-4b97-4590-ab21-e5470078040f (staging sebelum deploy Tahap C — deploy T13b run 49735953322)",
+    "angkaKanonikDariLogCI": {
+      "pgTAP": "Files=32, Tests=942",
+      "vitest": "548 passed (76 file)"
+    }
+  },
+  "token": {
+    "baselineFile": "docs/evidence/g8f2/cek-token-c/baseline.json",
+    "baselineTotal": 22,
+    "baselineFiles": 7,
+    "finalFile": "docs/evidence/g8f2/cek-token-c/hasil.json",
+    "finalTotal": 0,
+    "kelompokFinal": { "A_seller": 0, "B_publik_auth_admin": 0, "C_keuangan_lama": 0 },
+    "bgBackgroundDihitung": 0,
+    "bgBackgroundPengecualianDesainEksak": 8,
+    "tujuhTokenLegacyTheme": "DIPERTAHANKAN (Opsi B — kompatibilitas 15 berkas shared; index.css tidak disentuh)",
+    "log": "docs/evidence/g8f2/cek-token-c/cek-token.log"
+  },
+  "redRun": {
+    "dir": "docs/evidence/g8f2/red-run-c/",
+    "bundle": "index-B8T-8Ngx.js",
+    "assertions": 27,
+    "passFlag": 12,
+    "failFlag": 15,
+    "computedMerah": ["GS-C8", "GS-C9", "GS-C10"],
+    "catatan": "class-guard MERAH untuk token 6 warna yang nilainya identik sejak G8f-1 (#119) — dinyatakan jujur; computed merah hanya 3 titik yang berubah nilai"
+  },
+  "greenRun": {
+    "spec": "tests/g8f2-sweep-tahap-c.spec.ts",
+    "file": "docs/evidence/g8f2/staging/hasil-hijau-c.json",
+    "log": "docs/evidence/g8f2/staging/playwright-hijau-c.log",
+    "bundle": "index-D_nHq2_U.js",
+    "assertions": 27,
+    "lulus": 27,
+    "gagal": 0,
+    "durasi": "1.4m",
+    "catatan": "GS-C0 hash bundle baru cocok; GS-C8/C9 boxShadow rgb(15,118,110) (primary-container); GS-C10 wrapper transparan + body rgb(247,248,250); GS-C1–C7/C11 class-guard HIJAU + computed kunci nilai HIJAU"
+  },
+  "afterScreenshots": {
+    "beforeDir": "docs/evidence/g8f2/red-run-c/",
+    "afterDir": "docs/evidence/g8f2/staging/after-c/",
+    "ringkasanParitas": "8 dari 11 screenshot BEFORE=AFTER byte-identik (nilai warna tidak berubah — #119); 3 berbeda tepat di titik computed MERAH→HIJAU (GS-C8/C9 ring, GS-C10 wrapper) — bukti visual parity + nol drift",
+    "daftar": [
+      { "nama": "GS-C1-pnl-empty.png", "sama": true },
+      { "nama": "GS-C2-pnl-error.png", "sama": true },
+      { "nama": "GS-C3-cashflow-empty.png", "sama": true },
+      { "nama": "GS-C4-cashflow-tabel.png", "sama": true },
+      { "nama": "GS-C5-receivables-empty.png", "sama": true },
+      { "nama": "GS-C6-receivables-error.png", "sama": true },
+      { "nama": "GS-C7-ump-warning.png", "sama": true },
+      { "nama": "GS-C8-date-input-focus.png", "sama": false, "alasan": "ring primary-soft rgb(204,251,241) → primary-container rgb(15,118,110)" },
+      { "nama": "GS-C9-date-input-focus.png", "sama": false, "alasan": "ring primary-soft → primary-container" },
+      { "nama": "GS-C10-katalog-404.png", "sama": false, "alasan": "wrapper bg-background bare dihapus (transparan; body global tetap)" },
+      { "nama": "GS-C11-auth-loading.png", "sama": true }
+    ]
+  },
+  "regresiAreaTerdampak": {
+    "probeGuardPublik": {
+      "script": "scripts/probe-guard-publik-m1x.mjs",
+      "dir": "docs/evidence/g8f2/staging/regresi-guard-c/",
+      "hasil": "10/10 lulus, 0 FAIL",
+      "catatan": "read-only; pengganti ringan katalog-smoke/g8-smoke yang basi pra-ada sejak G8h (LESSONS #128; docs/evidence/m1/extended/regresi-catatan.md)"
+    },
+    "smokeRinganTahapC": {
+      "script": "scripts/smoke-tahap-c-ringan.mjs",
+      "dir": "docs/evidence/g8f2/staging/regresi-ringan-c/",
+      "hasil": "18/18 lulus, 0 FAIL",
+      "cakupan": [
+        "reports/daily 4 tab state: arus-kas · laba-rugi · piutang-ump · rekap-harian (klik chip → aria-selected + panel tampil)",
+        "auth/login publik (input email + tombol kirim kode)",
+        "katalog publik /toko/:slug subset guard (h1 Katalog Produk, produk tampil, CTA pesan, trust section + sticky CTA, tanpa keranjang/angka stok/rating/Estimasi/HPP/Bukti)"
+      ]
+    },
+    "m1AuthSmoke": {
+      "spec": "tests/m1-auth-smoke.spec.ts",
+      "dir": "docs/evidence/g8f2/staging/m1-auth-regresi-c/",
+      "hasil": "73/73 lulus, 0 FAIL (11 tests, 27.1s)"
+    },
+    "suiteBasiTidakDipilihSebagaiGate": [
+      "tests/katalog-smoke.spec.ts (22 CEK) — basi sejak redesign G8h (LESSONS #128)",
+      "tests/g8-smoke.spec.ts (CEK26) — basi sejak G8h (badge piutang data-g8h p3-badge)"
+    ],
+    "checkMojibake": "OK — apps/web/src bersih (pola mojibake & BOM)"
+  },
+  "catatanJujur": [
+    "Spec memakai mode string 'RED-vs-pra-Tahap-C' pada hasil-hijau-c.json (struktur sama dengan hasil red; bundleHarap menunjukkan bundle baru) — dinyatakan agar tidak disalahartikan.",
+    "Tidak ada implementasi temuan Audit Fase 2 (klasifikasi saja; artifact docs/evidence/g8f2/audit-fase-2.json).",
+    "Tidak ada perubahan @theme/index.css/components/**/LaporanShell/Worker/DB pada Tahap C."
+  ]
+}

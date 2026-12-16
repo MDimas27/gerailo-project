@@ -1,0 +1,298 @@
+{
+  "stamp": "2026-12-16T07:07:01.419Z",
+  "aturan": "bg-background = token Stitch SAH; dihitung hanya bila TANPA utility spacing/layout (p-*, px-*, py-*, m-*, mx-*, dst.) pada baris sama; dengan spacing/layout = pengecualian desain-eksak; token legacy lain selalu dihitung (tanpa skip baris)",
+  "kelompok": {
+    "A_seller": 0,
+    "B_publik_auth_admin": 0,
+    "C_keuangan_lama": 0,
+    "total": 0
+  },
+  "bgBackground": {
+    "dihitung": 0,
+    "pengecualianDesainEksak": 8,
+    "rincianPengecualian": [
+      {
+        "file": "auth-verify",
+        "baris": 284,
+        "jumlah": 1,
+        "cuplikan": "className=\"p-3 rounded-xl bg-background border border-border flex items-start gap-2 text-[11px] text-text-secondary leading-relaxed\""
+      },
+      {
+        "file": "katalog-toko",
+        "baris": 434,
+        "jumlah": 1,
+        "cuplikan": "<main className=\"flex-1 flex flex-col relative w-full max-w-3xl mx-auto pt-14 pb-safe px-gutter bg-background\">"
+      },
+      {
+        "file": "katalog-toko",
+        "baris": 511,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"sticky top-14 z-30 pt-1 pb-3 -mx-gutter px-gutter bg-background/95 backdrop-blur-md\">"
+      },
+      {
+        "file": "orders-detail",
+        "baris": 862,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"mt-3 rounded-xl bg-background p-3\" data-g8h=\"d4-alamat\">"
+      },
+      {
+        "file": "paste",
+        "baris": 227,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"rounded-lg bg-background p-space-sm transition-all focus-within:bg-surface focus-within:shadow-md\">"
+      },
+      {
+        "file": "tab-rekap-harian",
+        "baris": 218,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"rounded-control bg-background px-3 py-2.5\">"
+      },
+      {
+        "file": "tab-rekap-harian",
+        "baris": 222,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"rounded-control bg-background px-3 py-2.5\">"
+      },
+      {
+        "file": "transaction",
+        "baris": 687,
+        "jumlah": 1,
+        "cuplikan": "<div className=\"mx-auto flex min-h-dvh w-full max-w-md flex-col gap-3 bg-background px-4 py-6\">"
+      }
+    ]
+  },
+  "perFile": {
+    "admin-billing": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "admin-parser": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "auth": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "auth-callback": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "auth-verify": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 1
+    },
+    "customers": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "customers-detail": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "home": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "katalog-toko": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 2
+    },
+    "legal": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "mulai": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "onboarding": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "onboarding-cepat": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "orders": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "orders-detail": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 1
+    },
+    "orders-new": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "paste": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 1
+    },
+    "paste-confirm": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "product-form": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "products": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "reports-cashflow": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "reports-daily": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "reports-pnl": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "reports-receivables": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "settings": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "share": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "stock": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "stock-adjust": {
+      "kelompok": "A",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "tab-arus-kas": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "tab-laba-rugi": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "tab-piutang-ump": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 0
+    },
+    "tab-rekap-harian": {
+      "kelompok": "C",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 2
+    },
+    "transaction": {
+      "kelompok": "B",
+      "tokenLama": 0,
+      "legacy": 0,
+      "bgBackgroundDihitung": 0,
+      "bgBackgroundPengecualian": 1
+    }
+  },
+  "lulus": true
+}
