@@ -1,21 +1,96 @@
 {
   "stamp": "0033-staging-16des",
   "stamp_tanggal": "16 Desember 2026",
+  "shotDir": "docs/evidence/0033/device",
   "bundle": "staging index-B8T-8Ngx.js @ d3ed97f (CI 49716620037)",
   "ciRun": "49716620037 @ d3ed97f (quality=success, db-tests=success, db-migrate-staging=success, deploy-staging=success = 4/4); commit 1 CI 49714447560 @ 5866fc3 4/4",
   "versionId": "staging a55255da-25cf-4f7a-868a-932a00999ae6 (@ d3ed97f); commit 1 staging 6c2c7200-df7b-4154-8b9c-d2b23abe0061",
   "produksi": "TIDAK ADA — staging saja; menunggu perintah + approval founder",
-  "device": "Playwright Chromium viewport HP 390x844 (--workers=1) + pgTAP CI local Supabase",
   "results": [
-    { "nama": "pgTAP Files=32 Tests=942", "lulus": true, "detail": "CI 49716620037 @ d3ed97f (db-tests); 0033_onboarding_jenis_test.sql plan(13) ok" },
-    { "nama": "Vitest 548 passed (76 file)", "lulus": true, "detail": "CI 49716620037 @ d3ed97f (quality)" },
-    { "nama": "onboarding-jenis smoke 30/30", "lulus": true, "detail": "tests/onboarding-jenis-smoke.spec.ts 5 test, 21.4 dtk, bundle index-B8T-8Ngx.js" },
-    { "nama": "regresi m1-extended 88/88", "lulus": true, "detail": "tests/m1-extended-smoke.spec.ts 16 test, 48.1 dtk (GS-E4/E6 updated)" },
-    { "nama": "regresi m1-auth 73/73", "lulus": true, "detail": "tests/m1-auth-smoke.spec.ts 11 test, 28.1 dtk" },
-    { "nama": "script smoke-auth-extended 30/30", "lulus": true, "detail": "scripts/smoke-auth-extended.mjs verdict PASS, bundle index-B8T-8Ngx.js" },
-    { "nama": "probe guard publik 10/10", "lulus": true, "detail": "scripts/probe-guard-publik-m1x.mjs" },
-    { "nama": "RED pgTAP probe pra-0033", "lulus": true, "detail": "create_business 'ngawur' DITERIMA sebelum 0033 (transaksi ROLLBACK staging); PT8 akan MERAH" },
-    { "nama": "RED smoke pra-UI", "lulus": true, "detail": "GS-F1/F2/F3 FAIL vs bundle index-BxD_-B0L.js (transcript red-run/smoke-run.txt)" }
+    {
+      "nama": "pgTAP Files=32 Tests=942",
+      "lulus": true,
+      "detail": "CI 49716620037 @ d3ed97f (db-tests); 0033_onboarding_jenis_test.sql plan(13) ok"
+    },
+    {
+      "nama": "Vitest 548 passed (76 file)",
+      "lulus": true,
+      "detail": "CI 49716620037 @ d3ed97f (quality)"
+    },
+    {
+      "nama": "onboarding-jenis smoke 30/30",
+      "lulus": true,
+      "detail": "tests/onboarding-jenis-smoke.spec.ts 5 test, 21.4 dtk, bundle index-B8T-8Ngx.js"
+    },
+    {
+      "nama": "regresi m1-extended 88/88",
+      "lulus": true,
+      "detail": "tests/m1-extended-smoke.spec.ts 16 test, 48.1 dtk (GS-E4/E6 updated)"
+    },
+    {
+      "nama": "regresi m1-auth 73/73",
+      "lulus": true,
+      "detail": "tests/m1-auth-smoke.spec.ts 11 test, 28.1 dtk"
+    },
+    {
+      "nama": "script smoke-auth-extended 30/30",
+      "lulus": true,
+      "detail": "scripts/smoke-auth-extended.mjs verdict PASS, bundle index-B8T-8Ngx.js"
+    },
+    {
+      "nama": "probe guard publik 10/10",
+      "lulus": true,
+      "detail": "scripts/probe-guard-publik-m1x.mjs"
+    },
+    {
+      "nama": "RED pgTAP probe pra-0033",
+      "lulus": true,
+      "detail": "create_business 'ngawur' DITERIMA sebelum 0033 (transaksi ROLLBACK staging); PT8 akan MERAH"
+    },
+    {
+      "nama": "RED smoke pra-UI",
+      "lulus": true,
+      "detail": "GS-F1/F2/F3 FAIL vs bundle index-BxD_-B0L.js (transcript red-run/smoke-run.txt)"
+    },
+    {
+      "nama": "device CEK-D0 HP e8c955c3 (raw CDP 9223) + cleanup",
+      "lulus": true,
+      "detail": "Android Chrome 158.0.8127.125; akun uji sementara 0 bisnis; businesses staging 9->9 setelah cleanup"
+    },
+    {
+      "nama": "device CEK-D1 login akun 0 bisnis -> /onboarding-cepat + 3 radio",
+      "lulus": true,
+      "detail": "bundle index-B8T-8Ngx.js; 3 kartu Jual Produk/Jasa & Proyek/Keduanya + ikon + badge Populer"
+    },
+    {
+      "nama": "device CEK-D2 default Keduanya + klik pindah state",
+      "lulus": true,
+      "detail": "aria-checked=true; border-2 border-primary-container bg-secondary-container/40; check_circle hanya di kartu aktif"
+    },
+    {
+      "nama": "device CEK-D3 submit default campur -> Beranda + DB",
+      "lulus": true,
+      "detail": "businesses.jenis=campur; onboarding_step=1; onboarding_selesai=true; store_profiles tersimpan (query authenticated owner)"
+    },
+    {
+      "nama": "device CEK-D4 Pengaturan jenis campur + redirect akun berbisnis",
+      "lulus": true,
+      "detail": "input jenis=campur tampil; /onboarding-cepat -> / (Beranda); screenshot device/CEK-D*.png"
+    }
   ],
-  "manual_founder": { "status": "MENUNGGU", "detail": "Verify manual 5 menit di staging (akun baru, 3 radio, submit, cek jenis di Pengaturan)" }
+  "device": {
+    "evidence": "docs/evidence/0033/device/device-results.json",
+    "total": 16,
+    "lulus": 16,
+    "gagal": 0,
+    "screenshot": [
+      "CEK-D1-onboarding-3-jenis.png",
+      "CEK-D2-beranda-setelah-submit.png",
+      "CEK-D3-pengaturan-jenis.png"
+    ]
+  },
+  "manual_founder": {
+    "status": "PASS via device test otomatis 16/16 (permintaan founder 16 Des)",
+    "detail": "HP e8c955c3 raw CDP 9223; verify manual founder terpisah opsional sebelum produksi"
+  }
 }

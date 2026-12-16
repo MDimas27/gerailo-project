@@ -1,6 +1,6 @@
 # W4-0033 — Perbaiki Onboarding Cepat Match Stitch (3 Jenis Usaha)
 
-> Dibuat oleh /ecc-plan 16 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE 16 Des 2026; verifikasi manual founder 5 menit belum dilakukan; produksi belum dideploy (menunggu perintah founder)**. ACC final founder 16 Des 2026: default `campur` / "Keduanya" mengikuti Stitch SSoT visual; whitelist 7 nilai `produk,jasa,campur,makanan,fashion,kerajinan,lainnya`.
+> Dibuat oleh /ecc-plan 16 Des 2026 · status: **CLOSED STAGING — REVIEW MERGE + DEVICE TEST HP 16/16 PASS 16 Des 2026; produksi belum dideploy (menunggu perintah founder)**. ACC final founder 16 Des 2026: default `campur` / "Keduanya" mengikuti Stitch SSoT visual; whitelist 7 nilai `produk,jasa,campur,makanan,fashion,kerajinan,lainnya`.
 > Prasyarat: GATE PREP sudah ACC. Mini-plan founder: T1 UI 3 radio · T2 migrasi/RPC ·
 > T3 wire API · T4 smoke Playwright. Cakupan umum: 3 pilihan jenis usaha di
 > `/onboarding-cepat` sesuai Stitch; Work Mode **fitur** tetap backlog blueprint §5.2.
@@ -218,9 +218,11 @@ Target Vitest: **≥548** (546 + minimal 2 assertion baru; angka final log CI).
       **30/30** pass; `m1-extended-smoke.spec.ts` (updated) **88/88**; `m1-auth-smoke.spec.ts`
       **73/73**; `scripts/smoke-auth-extended.mjs` **30/30**; probe guard **10/10**.
 - [x] Review MERGE (`docs/evidence/0033/review.json`) — cek rules 00–03 + HARD-RULES.
-- [ ] Verify manual founder 5 menit (staging, akun baru): buka `/onboarding-cepat`, klik 3 radio,
-      lihat state visual (default "Keduanya"), submit, cek `businesses.jenis`/Pengaturan.
-      **Menunggu founder.**
+- [x] Verify device HP `e8c955c3` (permintaan founder 16 Des, raw CDP 9223): login akun 0 bisnis →
+      `/onboarding-cepat`, 3 radio, default "Keduanya" terpilih, submit → Beranda, DB `businesses.jenis=campur`,
+      `store_profiles` tersimpan (query authenticated), Pengaturan menampilkan `campur`, akun berbisnis
+      `/onboarding-cepat` → Beranda; **16/16 PASS** — `docs/evidence/0033/device/{device-results.json,CEK-D*.png}`.
+      (Verify manual founder terpisah tetap opsional sebelum produksi.)
 - [x] Evidence `docs/evidence/0033/{red-run,smoke,regresi-*,review.json,retest-results.json,README.md}`
       + provenance CI run/commit/bundle staging/Worker Version ID (staging: `6c2c7200-…` commit 1,
       `a55255da-25cf-4f7a-868a-932a00999ae6` commit 2).
@@ -284,3 +286,27 @@ Target Vitest: **≥548** (546 + minimal 2 assertion baru; angka final log CI).
      Extended **88/88** · Smoke Auth Extended **30/30**.
 
 **GATE PLAN: ACC DENGAN PERBAIKAN DEFAULT = "CAMPUR" — DIEKSEKUSI 16 Des 2026**
+
+## 12. Review & penutupan (16 Des 2026)
+
+- **Verdict `/ecc-review`: MERGE** — `docs/evidence/0033/review.json` (CEK1–CEK9 lulus). Cek HARD-RULES:
+  tidak ada logika `_post_payment`/jurnal disentuh (nol diff jurnal), tanpa enum/status baru,
+  guard whitelist RPC punya RED probe (`red-run/pgtap-local-probe.txt`), angka kanonik dari log CI
+  (`Files=32, Tests=942`; Vitest `548`), provenance lengkap (CI `49716620037` @ `d3ed97f` 4/4,
+  bundle staging `index-B8T-8Ngx.js`, Worker `a55255da-25cf-4f7a-868a-932a00999ae6`), scope
+  sesuai plan, tanpa secret/PII di evidence.
+- **Device test HP `e8c955c3` (permintaan founder 16 Des)**: raw CDP 9223, akun uji sementara
+  0 bisnis → onboarding 3 jenis → submit default `campur` → Beranda → DB/Pengaturan → redirect
+  akun berbisnis; **16/16 PASS**, evidence `docs/evidence/0033/device/` (3 screenshot CEK-D1..D3
+  + `device-results.json`), puis cleanup akun uji (`businesses` 9→9), device kembali `/auth/login`.
+- **Temuan non-blokir (F1–F7)**: F1 GS-F4 DB truth via pgTAP + mapping payload; F2 transcript RED
+  pengganti hasil.json kosong; F3 timeout locator pada RED smoke; F4 Worker version wrangler;
+  F5 `update_business` tidak dibuat (update via REST grant kolom 0002:19); F6 verifikasi manual
+  founder terpenuhi via device test otomatis (16/16) — manual founder terpisah opsional sebelum
+  produksi; F7 verifikasi `store_profiles` via `service_role` ditolak 42501 (0020 least privilege) —
+  dibuktikan dengan query authenticated owner (bukan bug aplikasi).
+- **Status penutupan**: staging selesai + review MERGE + device test PASS. **Produksi belum**
+  (menunggu perintah + approval founder; tag/production separuh gate). Backlog: Work Mode penuh
+  (§5.2), update jenis via radio di Pengaturan, fail-fast locator smoke, suite katalog basi G8h,
+  serta P1 `W4-0032-STATUS-TOKO` (nonaktifkan toko; menunggu soak ≥2 hari + checkpoint 19 Des);
+  P2 pindah toko & P3 hapus akun/data = backlog terpisah.

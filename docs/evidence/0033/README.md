@@ -27,10 +27,16 @@
 - `regresi-script-auth-extended/`: `scripts/smoke-auth-extended.mjs` **30/30 PASS** — `retest-results.json` verdict PASS.
 - `regresi-guard-publik/hasil.json`: `scripts/probe-guard-publik-m1x.mjs` **10/10 PASS**.
 
+## Device test HP (16 Des 2026, permintaan founder)
+
+- Metode: USB debug `e8c955c3` (Android Chrome `158.0.8127.125`), `adb forward tcp:9223 localabstract:chrome_devtools_remote` + `adb reverse tcp:5173 tcp:5173`, **raw CDP tanpa `adb shell input`/uiautomator**; SW/cache dibersihkan; akun uji sementara 0 bisnis (password grant) + sesi localStorage; staging ditulis lalu dibersihkan (akun dihapus, `businesses` 9→9); device ditinggalkan di `/auth/login`.
+- Hasil (`device/device-results.json`): **16/16 PASS** — login akun 0 bisnis → `/onboarding-cepat`; 3 radio + ikon + badge Populer; default Keduanya selected + klik pindah state; submit default `campur` → Beranda; DB `businesses.jenis='campur'`, `onboarding_step=1`, `onboarding_selesai=true`; `store_profiles` tersimpan (query **authenticated owner** — `service_role` sengaja dicabut 0020, 42501); Pengaturan menampilkan `campur`; akun berbisnis `/onboarding-cepat` → `/` (Beranda).
+- Screenshot: `device/CEK-D1-onboarding-3-jenis.png`, `device/CEK-D2-beranda-setelah-submit.png`, `device/CEK-D3-pengaturan-jenis.png`.
+
 ## Catatan jujur
 
 - GS-F4 di smoke memverifikasi pilihan UI → `p_jenis` yang dikirim; **kebenaran penyimpanan DB** `businesses.jenis = p_jenis` diverifikasi di pgTAP CI (`0033_onboarding_jenis_test.sql` PT3/PT5/PT6 + legacy PT7 + invalid PT8–PT10 + anon PT11 + update grant PT12 + RLS negatif PT13) — smoke tidak menulis data staging.
 - `red-run/smoke` sempat menulis `hasil.json` kosong karena runner Playwright mengosongkan state assertion setelah test abort; bukti RED kanonik = transcript **`red-run/smoke-run.txt`** (berisi seluruh PASS/FAIL aktual).
 - `types/db.ts` tidak berubah (signature 3-arg `create_business` sama; CI `Check generated types drift` hijau).
 - Worker staging Version ID berubah karena deploy wrangler meskipun source Worker tidak disentuh (`6c2c7200-…` → `a55255da-…`); dicatat sebagai perilaku wrangler, bukan klaim source berubah.
-- Verifikasi manual founder 5 menit di staging belum dilakukan (pending).
+- Verifikasi manual founder 5 menit terwakili oleh device test otomatis 16/16 (permintaan founder 16 Des); verify manual founder terpisah tetap opsional sebelum produksi.
