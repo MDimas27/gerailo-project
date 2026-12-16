@@ -365,7 +365,7 @@ export function ReportsDailyPage() {
 }
 
 const inputPengeluaran =
-  "min-h-11 w-full rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft";
+  "min-h-11 w-full rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container";
 
 /** Label tanggal (N2): formatter WIB pola beranda — "Hari Ini, 8 Des 2026 · Pukul 10:30 WIB". */
 function labelTanggalWib(tanggal: string, sekarang: Date = new Date()): string {

@@ -275,7 +275,7 @@ export function AuthPage({ mode }: { mode: AuthMode }) {
 
   if (session) {
     if (businesses.isLoading) {
-      return <p className="p-6 text-sm text-muted">Memuat sesi...</p>;
+      return <p className="p-6 text-sm text-text-secondary">Memuat sesi...</p>;
     }
     const b = businesses.data?.[0];
     return (

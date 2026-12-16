@@ -399,7 +399,7 @@ export function KatalogTokoPage() {
 
   if (kueri.isPending) {
     return (
-      <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+      <div className="min-h-screen font-body-md text-body-md text-on-surface antialiased flex flex-col">
         <HeaderKatalog slug={slug} onShare={handleShare} />
         <main className="flex-1 flex items-center justify-center px-gutter pt-14 pb-safe">
           Memuat katalog…
@@ -410,7 +410,7 @@ export function KatalogTokoPage() {
 
   if (kueri.isError || !katalog) {
     return (
-      <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+      <div className="min-h-screen font-body-md text-body-md text-on-surface antialiased flex flex-col">
         <HeaderKatalog slug={slug} onShare={handleShare} />
         <main className="flex-1 flex items-center justify-center px-gutter pt-14 pb-safe">
           <NotFoundPage />
@@ -429,7 +429,7 @@ export function KatalogTokoPage() {
   );
 
   return (
-    <div className="min-h-screen bg-background font-body-md text-body-md text-on-surface antialiased flex flex-col">
+    <div className="min-h-screen font-body-md text-body-md text-on-surface antialiased flex flex-col">
       <HeaderKatalog slug={slug} onShare={handleShare} />
       <main className="flex-1 flex flex-col relative w-full max-w-3xl mx-auto pt-14 pb-safe px-gutter bg-background">
         <div className="flex flex-col w-full pb-28">

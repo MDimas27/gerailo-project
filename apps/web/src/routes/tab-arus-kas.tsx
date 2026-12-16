@@ -105,7 +105,7 @@ export function TabArusKas({
       {periode === "PILIH_TANGGAL" ? (
         <input
           aria-label="Pilih tanggal periode"
-          className="mb-2 min-h-11 rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-soft"
+          className="mb-2 min-h-11 rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
           onChange={(event) => padaTanggalPilih(event.target.value)}
           type="date"
           value={tanggalPilih}

@@ -16,7 +16,7 @@ export function ReportsCashflowPage() {
   const [bulan, setBulan] = useState(bulanBerjalan());
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 text-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -38,13 +38,13 @@ export function ReportsCashflowPage() {
       padaBulanChange={setBulan}
     >
       {arus.isPending ? (
-        <p className="text-sm text-muted">Memuat laporan...</p>
+        <p className="text-sm text-text-secondary">Memuat laporan...</p>
       ) : arus.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="text-sm font-medium text-status-danger" role="alert">
           Gagal memuat arus kas.
         </p>
       ) : baris.length === 0 ? (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-text-secondary">
           Belum ada pergerakan kas pada bulan ini.
         </p>
       ) : (
@@ -56,10 +56,10 @@ export function ReportsCashflowPage() {
                 <td className="px-3 py-2">
                   {row.akun_nama} ({row.akun_kode})
                 </td>
-                <td className="px-3 py-2 text-success">
+                <td className="px-3 py-2 text-status-success">
                   {formatRupiah(row.masuk)}
                 </td>
-                <td className="px-3 py-2 text-danger">
+                <td className="px-3 py-2 text-status-danger">
                   {formatRupiah(row.keluar)}
                 </td>
               </tr>

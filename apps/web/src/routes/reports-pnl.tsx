@@ -11,7 +11,7 @@ export function ReportsPnlPage() {
   const pnl = usePnlBulan(business?.id);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 text-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -29,13 +29,13 @@ export function ReportsPnlPage() {
       tampilkanFilter={false}
     >
       {pnl.isPending ? (
-        <p className="text-sm text-muted">Memuat laporan...</p>
+        <p className="text-sm text-text-secondary">Memuat laporan...</p>
       ) : pnl.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="text-sm font-medium text-status-danger" role="alert">
           Gagal memuat laba rugi.
         </p>
       ) : baris.length === 0 ? (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-text-secondary">
           Belum ada pengakuan pendapatan (barang belum dikirim).
         </p>
       ) : (

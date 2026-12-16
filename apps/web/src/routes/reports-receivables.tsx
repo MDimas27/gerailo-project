@@ -32,7 +32,7 @@ export function ReportsReceivablesPage() {
   const piutang = usePiutangUmp(business?.id);
 
   if (businessPending) {
-    return <p className="p-6 text-sm text-muted">Memuat usaha...</p>;
+    return <p className="p-6 text-sm text-text-secondary">Memuat usaha...</p>;
   }
 
   if (!business) {
@@ -53,13 +53,13 @@ export function ReportsReceivablesPage() {
       tampilkanFilter={false}
     >
       {piutang.isPending ? (
-        <p className="text-sm text-muted">Memuat laporan...</p>
+        <p className="text-sm text-text-secondary">Memuat laporan...</p>
       ) : piutang.error ? (
-        <p className="text-sm font-medium text-danger" role="alert">
+        <p className="text-sm font-medium text-status-danger" role="alert">
           Gagal memuat piutang & UMP.
         </p>
       ) : aktif.length === 0 ? (
-        <p className="text-sm text-muted">
+        <p className="text-sm text-text-secondary">
           Tidak ada piutang atau uang muka yang menggantung.
         </p>
       ) : (
@@ -86,7 +86,7 @@ export function ReportsReceivablesPage() {
             </tr>
           </TabelLaporan>
           {totalUmp > 0n ? (
-            <p className="rounded-control bg-warning/10 px-3 py-2 text-xs font-medium text-warning">
+            <p className="rounded-control bg-status-warning/10 px-3 py-2 text-xs font-medium text-status-warning">
               UMP tertahan {formatRupiah(totalUmp)} — dikembalikan ke pembeli dan
               dicatat refund bila order tidak jadi.
             </p>
