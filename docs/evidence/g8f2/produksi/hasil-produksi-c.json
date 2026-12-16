@@ -1,0 +1,77 @@
+{
+  "stamp": "g8f2-tahap-c-produksi-16dec",
+  "stamp_tanggal": "16 Des 2026",
+  "tahap": "G8f-2 Tahap C (Modul 1) + audit Fase 2 — PRODUKSI internal beta",
+  "status": "PRODUKSI — internal beta via CI; Go-Publish = gate Track D terpisah (tidak diblokir soak/checkpoint/freeze internal)",
+  "provenance": {
+    "ciRun": "49781242740 (quality success + deploy-production success; approval environment production founder via pending_deployments API 11:03:04Z)",
+    "workflow": "production.yml (workflow_dispatch, ref main)",
+    "commit": "8ecc61d (source aplikasi = ae6a53e T13d; nol diff kode aplikasi sejak staging)",
+    "bundle": "index-CW0VtQ-J.js",
+    "css": "index-luIZDu4S.css",
+    "workerVersionId": "6ade1e37-8f55-4859-9c1c-9f06a9609afd",
+    "rollback": "e9b9ac9b-9df8-477d-89ab-1fb3efb518a5 (produksi sebelumnya M1 Extended — bundle index-CUgQdm5P.js)",
+    "tag": "g8f-2-production-v3",
+    "angkaKanonikQuality": "Vitest 76 file / 548 passed (log CI production 49781242740); pgTAP 32/942 dari CI staging hijau terakhir 49776325416 (production.yml tidak menjalankan db-tests)"
+  },
+  "health": {
+    "app.gerailo.com": "200 {\"status\":\"ok\",\"service\":\"gerailo-worker\"} · bundle index-CW0VtQ-J.js",
+    "gerailo-production.mdimas-jobs.workers.dev": "200 {\"status\":\"ok\",\"service\":\"gerailo-worker\"} · bundle index-CW0VtQ-J.js"
+  },
+  "migrasi": {
+    "tahapC": "NOL — Tahap C murni kelas UI",
+    "faktaDariWorkflow": "supabase db push menerapkan 0033_onboarding_jenis.sql (dari main — W4-0033 yang sebelumnya staging-only; function-only whitelist create_business 7 nilai + legacy; nol DDL tabel/kolom/enum/RLS). Dicatat jujur sebagai temuan produksi: deploy main membawa W4-0033 bersama Tahap C; 0033 backward-compatible sehingga rollback Worker ke e9b9ac9b-… tetap aman (DB forward-only)."
+  },
+  "verifyManualFounder": {
+    "checklist": "docs/evidence/g8f2/produksi/verify-manual-founder-c.md (V-c1..V-c10)",
+    "acc": "ACC production T15 eksplisit founder 16 Des 2026 (chat) — 'ACC PRODUCTION T15 GRANTED'"
+  },
+  "smokeProduksi": {
+    "g8f2SweepTahapC": {
+      "file": "docs/evidence/g8f2/produksi/smoke-tahap-c/hasil-hijau-c.json",
+      "log": "docs/evidence/g8f2/produksi/smoke-tahap-c/playwright-hijau-c.log",
+      "hasil": "27/27 assertion PASS (GS-C0 bundle production index-CW0VtQ-J.js cocok; GS-C8/C9 boxShadow rgb(15,118,110); GS-C10 wrapper transparan + body rgb(247,248,250))",
+      "screenshots": 11
+    },
+    "probeGuardPublik": {
+      "file": "docs/evidence/g8f2/produksi/regresi-guard-c/hasil.json",
+      "log": "docs/evidence/g8f2/produksi/regresi-guard-c-run.log",
+      "hasil": "10/10 PASS (anon products/journal_bukti 401; katalog tanpa keranjang/angka stok/rating/Estimasi/HPP/Bukti; buyer masking + tanpa Bukti)"
+    },
+    "smokeRingan": {
+      "file": "docs/evidence/g8f2/produksi/regresi-ringan-c/hasil.json",
+      "log": "docs/evidence/g8f2/produksi/regresi-ringan-c-run.log",
+      "hasil": "18/18 PASS (reports/daily 4 tab · auth/login publik · katalog publik subset guard)"
+    },
+    "sanityHalaman": {
+      "file": "docs/evidence/g8f2/produksi/sanity-pages.json",
+      "log": "docs/evidence/g8f2/produksi/sanity-pages-run.log",
+      "hasil": "10/10 PASS (Beranda hero sapaan · Pesanan · Produk · Smart Paste textarea · Pengaturan kartu WA+profil · /reports/pnl/cashflow/receivables render · auth/login anon · katalog 404 body rgb(247,248,250)) — semua pageerror=0"
+    }
+  },
+  "temuan": [
+    {
+      "id": "P1",
+      "jenis": "migrasi-ikut-main",
+      "blokir": false,
+      "detail": "production.yml menerapkan 0033_onboarding_jenis.sql dan bundle production memuat UI W4-0033 (karena main memuat W4-0033 sebelum Tahap C). W4-0033 memang staging REVIEW MERGE dan menunggu produksi; deploy ini otomatis mempromosikannya ke produksi internal beta. 0033 function-only + whitelist legacy → backward-compatible; rollback Worker ke e9b9ac9b-… aman (DB forward-only). Dicatat jujur; bukan rollback blocker."
+    },
+    {
+      "id": "P2",
+      "jenis": "provenance",
+      "blokir": false,
+      "detail": "Bundle production index-CW0VtQ-J.js berbeda hash dari bundle staging index-D_nHq2_U.js karena env build produksi berbeda (pola #56/#83) — source commit sama (ae6a53e)."
+    },
+    {
+      "id": "P3",
+      "jenis": "scope-go-publish",
+      "blokir": false,
+      "detail": "Go-Publish (promosi publik) tetap gate Track D terpisah (Ruling UI-FIRST BETA §1–2); deploy ini = Production Deploy internal beta per modul."
+    }
+  ],
+  "catatan": [
+    "Tidak ada deploy manual — semua melalui CI production.yml dari main + approval founder environment production.",
+    "Smoke produksi dijalankan desktop Chromium dengan sesi production fresh (test business); tidak menulis data (read-only/intercept).",
+    "LESSONS #133 (staging) tetap; catatan produksi ditambahkan sebagai entri append-only #134."
+  ]
+}

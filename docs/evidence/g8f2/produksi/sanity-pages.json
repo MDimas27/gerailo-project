@@ -1,0 +1,62 @@
+{
+  "stamp": "2026-12-16T11:09:15.482Z",
+  "base": "https://app.gerailo.com",
+  "bundle": "index-CW0VtQ-J.js",
+  "hasil": [
+    {
+      "nama": "sanity Beranda",
+      "lulus": true,
+      "detail": "hero sapaan tampil · pageerror=0"
+    },
+    {
+      "nama": "sanity Pesanan",
+      "lulus": true,
+      "detail": "halaman Pesanan render · pageerror=0"
+    },
+    {
+      "nama": "sanity Produk",
+      "lulus": true,
+      "detail": "halaman Produk render · pageerror=0"
+    },
+    {
+      "nama": "sanity Smart Paste",
+      "lulus": true,
+      "detail": "textarea Smart Paste tampil · pageerror=0"
+    },
+    {
+      "nama": "sanity Pengaturan",
+      "lulus": true,
+      "detail": "Pengaturan render (kartu WA + profil) · pageerror=0"
+    },
+    {
+      "nama": "sanity /reports/pnl",
+      "lulus": true,
+      "detail": "halaman laporan render · pageerror=0"
+    },
+    {
+      "nama": "sanity /reports/cashflow",
+      "lulus": true,
+      "detail": "halaman laporan render · pageerror=0"
+    },
+    {
+      "nama": "sanity /reports/receivables",
+      "lulus": true,
+      "detail": "halaman laporan render · pageerror=0"
+    },
+    {
+      "nama": "sanity auth/login",
+      "lulus": true,
+      "detail": "input email tampil (anon)"
+    },
+    {
+      "nama": "sanity katalog 404",
+      "lulus": true,
+      "detail": "Halaman tidak ditemukan · body=rgb(247, 248, 250)"
+    }
+  ],
+  "ringkasan": {
+    "total": 10,
+    "lulus": 10,
+    "gagal": 0
+  }
+}

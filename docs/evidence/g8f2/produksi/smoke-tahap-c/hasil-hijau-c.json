@@ -1,0 +1,142 @@
+{
+  "mode": "RED-vs-pra-Tahap-C",
+  "stamp": "2026-12-16T11:07:50.238Z",
+  "bundleHarap": "index-CW0VtQ-J.js",
+  "hasil": [
+    {
+      "nama": "GS-C0 bundle pra-Tahap C",
+      "lulus": true,
+      "detail": "aktual=/assets/index-CW0VtQ-J.js harap=/assets/index-CW0VtQ-J.js"
+    },
+    {
+      "nama": "GS-C1 pnl empty class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=text-sm text-text-secondary"
+    },
+    {
+      "nama": "GS-C1 pnl empty color",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS-C2 pnl error class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=text-sm font-medium text-status-danger"
+    },
+    {
+      "nama": "GS-C2 pnl error color",
+      "lulus": true,
+      "detail": "color aktual=rgb(220, 38, 38) harap=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-C3 cashflow empty class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=text-sm text-text-secondary"
+    },
+    {
+      "nama": "GS-C3 cashflow empty color",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS-C4 cashflow masuk class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=px-3 py-2 text-status-success"
+    },
+    {
+      "nama": "GS-C4 cashflow masuk color",
+      "lulus": true,
+      "detail": "color aktual=rgb(21, 128, 61) harap=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS-C4 cashflow keluar class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=px-3 py-2 text-status-danger"
+    },
+    {
+      "nama": "GS-C4 cashflow keluar color",
+      "lulus": true,
+      "detail": "color aktual=rgb(220, 38, 38) harap=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-C5 receivables empty class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=text-sm text-text-secondary"
+    },
+    {
+      "nama": "GS-C5 receivables empty color",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    },
+    {
+      "nama": "GS-C6 receivables error class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=text-sm font-medium text-status-danger"
+    },
+    {
+      "nama": "GS-C6 receivables error color",
+      "lulus": true,
+      "detail": "color aktual=rgb(220, 38, 38) harap=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-C7 ump warning class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=rounded-control bg-status-warning/10 px-3 py-2 text-xs font-medium text-status-warning"
+    },
+    {
+      "nama": "GS-C7 ump warning color",
+      "lulus": true,
+      "detail": "color aktual=rgb(217, 119, 6) harap=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS-C7 ump warning bg alpha prefix oklab",
+      "lulus": true,
+      "detail": "backgroundColor aktual=oklab(0.665845 0.0827062 0.133972 / 0.1) harap=oklab(... / 0.1)"
+    },
+    {
+      "nama": "GS-C8 date input class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=min-h-11 w-full rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container mt-2"
+    },
+    {
+      "nama": "GS-C8 focus ring computed",
+      "lulus": true,
+      "detail": "boxShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(15, 118, 110) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "nama": "GS-C9 date input class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=mb-2 min-h-11 rounded-control border border-border bg-surface px-3 text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
+    },
+    {
+      "nama": "GS-C9 focus ring computed",
+      "lulus": true,
+      "detail": "boxShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgb(15, 118, 110) 0px 0px 0px 2px, rgba(0, 0, 0, 0) 0px 0px 0px 0px"
+    },
+    {
+      "nama": "GS-C10 wrapper class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=min-h-screen font-body-md text-body-md text-on-surface antialiased flex flex-col"
+    },
+    {
+      "nama": "GS-C10 wrapper transparan",
+      "lulus": true,
+      "detail": "backgroundColor=rgba(0, 0, 0, 0) harap=rgba(0, 0, 0, 0)"
+    },
+    {
+      "nama": "GS-C10 body global bg-background",
+      "lulus": true,
+      "detail": "body=rgb(247, 248, 250) harap=rgb(247, 248, 250)"
+    },
+    {
+      "nama": "GS-C11 auth loading class",
+      "lulus": true,
+      "detail": "wajibOk=true larangOk=true class=p-6 text-sm text-text-secondary"
+    },
+    {
+      "nama": "GS-C11 auth loading color",
+      "lulus": true,
+      "detail": "color aktual=rgb(102, 112, 133) harap=rgb(102, 112, 133)"
+    }
+  ]
+}
