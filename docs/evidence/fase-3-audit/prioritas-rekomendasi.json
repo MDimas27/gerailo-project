@@ -1,0 +1,478 @@
+{
+  "prioritas_gap_visual": [
+    {
+      "route": "orders-detail.tsx",
+      "count": 14,
+      "fitur_baru_count": 0,
+      "total_non_parity": 14,
+      "top_issues": [
+        "hex/arbitrary colors: bg-[#fffbeb], text-[#d97706], #bdecf2, #0f766e, #ecfdf5/#15803d",
+        "literal '?' chars menggantikan panah/pemisah (L435, L444, L646, L662, L678, L726, L730)",
+        "status pill/stepper/piutang callout/bottom sticky bar/sheet belum token Stitch"
+      ],
+      "effort": "high"
+    },
+    {
+      "route": "tab-piutang-ump.tsx",
+      "count": 10,
+      "fitur_baru_count": 0,
+      "total_non_parity": 10,
+      "top_issues": [
+        "angka & tombol aksi memakai hex hardcoded (#dc2626, #FEE2E2, #FEF3C7, #d97706, #0f766e, #e4ebf5)",
+        "kartu ringkasan border-l-4 / item card shadow-sm vs rounded-card border",
+        "filter chips, tone badge, beginner note & CTA Tagih/Catat Lunas belum token/label desain"
+      ],
+      "effort": "high"
+    },
+    {
+      "route": "tab-rekap-harian.tsx",
+      "count": 9,
+      "fitur_baru_count": 1,
+      "total_non_parity": 10,
+      "top_issues": [
+        "hex hardcoded (#0f766e, #bdecf2, #15803d, #dc2626, #333333) pada label/angka/CTA",
+        "kartu tutup kas & riwayat: rounded-card border vs rounded-xl shadow desain",
+        "label/card metode bayar & CTA Kirim WA tidak w-full; badge Seimbang sengaja absen (FITUR-BARU)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "paste-confirm.tsx",
+      "count": 7,
+      "fitur_baru_count": 0,
+      "total_non_parity": 7,
+      "top_issues": [
+        "tidak ada layar Stitch khusus (dinilai vs pola Smart Paste/form)",
+        "skala judul/heading & card spacing berbeda",
+        "CTA submit memakai Button shared tanpa kelas desain; banner ongkir memakai status-warning"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "settings.tsx",
+      "count": 6,
+      "fitur_baru_count": 4,
+      "total_non_parity": 11,
+      "top_issues": [
+        "judul profil & tombol Salin/Share/kelola katalog belum token/ukuran desain",
+        "toggle katalog berupa tombol teks, bukan switch desain",
+        "kuota AI tidak tampil (butuh RPC; GAP-logic backlog B) + 4 FITUR-BARU (Mode Operasional/Ekspedisi/Template/Multi-user)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "orders-new.tsx",
+      "count": 6,
+      "fitur_baru_count": 0,
+      "total_non_parity": 6,
+      "top_issues": [
+        "tidak ada layar Stitch khusus (form pesanan manual di gap-list)",
+        "judul/form card/field label/item card berbeda dari pola form Stitch",
+        "tombol submit memakai Button shared tanpa kelas CTA desain"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "stock-adjust.tsx",
+      "count": 6,
+      "fitur_baru_count": 0,
+      "total_non_parity": 6,
+      "top_issues": [
+        "tidak ada layar Stitch khusus (form penyesuaian stok)",
+        "judul/form card/field/info saldo memakai pola card/Input shared",
+        "kartu T8 & submit Button belum mengikuti pola CTA desain"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "tab-arus-kas.tsx",
+      "count": 6,
+      "fitur_baru_count": 0,
+      "total_non_parity": 6,
+      "top_issues": [
+        "chip periode bg-primary/text-xs vs bg-primary-container/label-md desain",
+        "kartu masuk/keluar rounded-card border vs rounded-xl shadow",
+        "catat keluar bergaya destructive vs netral desain; riwayat heading/filter chip berbeda"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "tab-laba-rugi.tsx",
+      "count": 6,
+      "fitur_baru_count": 0,
+      "total_non_parity": 6,
+      "top_issues": [
+        "rincian card rounded-card border vs rounded-xl shadow",
+        "margin chip pindah dari hero ke kartu rincian; item produk & export banner beda gaya",
+        "tombol CSV inverted (bg-primary/text-white vs bg-surface/text-primary)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "home.tsx",
+      "count": 5,
+      "fitur_baru_count": 2,
+      "total_non_parity": 8,
+      "top_issues": [
+        "hero chip, pulse badge (label jujur pengganti tren), micro metric & quick action grid 3→2",
+        "ringkasan link chip beda token; task inline actions belum ada",
+        "FITUR-BARU: Catat Kas & Work Mode task card (backlog C)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "paste.tsx",
+      "count": 5,
+      "fitur_baru_count": 1,
+      "total_non_parity": 6,
+      "top_issues": [
+        "judul & heading seksi label-lg vs headline-sm desain",
+        "tombol Baca pesanan/CTA konfirmasi memakai Button shared tanpa kelas desain",
+        "FITUR-BARU: switch mode Order/Work (backlog C)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "customers-detail.tsx",
+      "count": 5,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "tidak ada layar Stitch khusus (pelanggan di gap-list)",
+        "judul, stats card, profil card & riwayat row berbeda pola kartu Stitch",
+        "mojibake 'Ã—' di statistik frekuensi (L159)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "customers.tsx",
+      "count": 5,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "tidak ada layar Stitch khusus (pelanggan di gap-list)",
+        "judul/tombol Tambah/Input search/form card/kartu pelanggan belum pola desain"
+      ],
+      "effort": "low"
+    },
+    {
+      "route": "reports-cashflow.tsx",
+      "count": 5,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "legacy deep-link LaporanShell/TabelLaporan, bukan layout kartu arus kas desain",
+        "loading/error/empty state belum didesain; angka masuk/keluar hanya tabel"
+      ],
+      "effort": "low"
+    },
+    {
+      "route": "reports-daily.tsx",
+      "count": 5,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "modal overlay memakai bg-black/40 tanpa backdrop-blur; z-[60]",
+        "judul modal Catat Masuk/Keluar text-lg vs headline-sm desain",
+        "toast status belum punya padanan visual desain"
+      ],
+      "effort": "low"
+    },
+    {
+      "route": "reports-receivables.tsx",
+      "count": 5,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "legacy deep-link tabel, bukan kartu ringkasan piutang/UMP desain",
+        "error/empty state belum didesain; callout UMP & nilai tabel beda gaya"
+      ],
+      "effort": "low"
+    },
+    {
+      "route": "products.tsx",
+      "count": 4,
+      "fitur_baru_count": 1,
+      "total_non_parity": 9,
+      "top_issues": [
+        ".page-heading",
+        ".cta-tambah",
+        ".summary-cards"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "orders.tsx",
+      "count": 4,
+      "fitur_baru_count": 1,
+      "total_non_parity": 5,
+      "top_issues": [
+        "search input & CTA Order baru beda token/ukuran",
+        "aksi utama kartu memakai surface-container (bukan primary-container); aksi WA beda teks/radius",
+        "FITUR-BARU: mode switch operasional (backlog C)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "stock.tsx",
+      "count": 4,
+      "fitur_baru_count": 0,
+      "total_non_parity": 5,
+      "top_issues": [
+        "judul/CTA/summary cards (4 vs 3 ber-progress)/search beda desain",
+        "quick +/- stok belum ada (GAP-logic backlog B)"
+      ],
+      "effort": "medium"
+    },
+    {
+      "route": "reports-pnl.tsx",
+      "count": 4,
+      "fitur_baru_count": 0,
+      "total_non_parity": 4,
+      "top_issues": [
+        "legacy deep-link tabel, bukan hero/breakdown laba rugi desain",
+        "error/empty state belum didesain; laba kotor tabel tanpa text-primary"
+      ],
+      "effort": "low"
+    },
+    {
+      "route": "product-form.tsx",
+      "count": 3,
+      "fitur_baru_count": 4,
+      "total_non_parity": 9,
+      "top_issues": [
+        "judul/field nama/HPP memakai komponen shared; toggle katalog berupa tombol",
+        "sticky save bar & label Simpan belum pola desain",
+        "FITUR-BARU (4): type switch Produk/Jasa, Garansi Kerja, live margin calculator, badge HPP Aktif (backlog C)"
+      ],
+      "effort": "medium"
+    }
+  ],
+  "prioritas_gap_logic_backlog_b": [
+    {
+      "route": "products.tsx",
+      "selector": ".category-chips-urutkan",
+      "gap": "Kategori chips + Urutkan + indikator 'Menampilkan x dari y Produk'",
+      "needs_backend": false,
+      "depends_on": []
+    },
+    {
+      "route": "products.tsx",
+      "selector": ".katalog-quick-bar",
+      "gap": "Katalog Publik Quick Bar (status aktif, slug, tombol Bagikan)",
+      "needs_backend": false,
+      "depends_on": [
+        "store_profiles.slug/katalog_aktif (existing M9)",
+        "fungsi share katalog existing"
+      ]
+    },
+    {
+      "route": "products.tsx",
+      "selector": ".hpp-row",
+      "gap": "Baris HPP di kartu produk",
+      "needs_backend": false,
+      "depends_on": [
+        "products.hpp_rata_rata (kolom existing)",
+        "select use-products"
+      ]
+    },
+    {
+      "route": "products.tsx",
+      "selector": ".quick-stock-buttons",
+      "gap": "Quick +/- stok di kartu produk",
+      "needs_backend": false,
+      "depends_on": [
+        "record_stock_move RPC (existing)",
+        "alur konfirmasi stok"
+      ]
+    },
+    {
+      "route": "stock.tsx",
+      "selector": ".quick-stock-buttons",
+      "gap": "Quick +/- stok di halaman stok",
+      "needs_backend": false,
+      "depends_on": [
+        "record_stock_move RPC (existing)"
+      ]
+    },
+    {
+      "route": "home.tsx",
+      "selector": ".task-inline-actions",
+      "gap": "Aksi inline kartu tugas (Kirim Pengingat WA / Lunas / Isi Resi & Kirim WA / Link Tracking)",
+      "needs_backend": false,
+      "depends_on": [
+        "templateUpdateWa",
+        "record_payment",
+        "ship_order",
+        "link /t/:token"
+      ]
+    },
+    {
+      "route": "product-form.tsx",
+      "selector": ".toggle-katalog",
+      "gap": "Toggle 'Tampilkan di katalog' tombol → switch",
+      "needs_backend": false,
+      "depends_on": []
+    },
+    {
+      "route": "product-form.tsx",
+      "selector": ".sticky-save-bar",
+      "gap": "Sticky save bar 'Simpan ke Daftar' + Batal",
+      "needs_backend": false,
+      "depends_on": []
+    },
+    {
+      "route": "settings.tsx",
+      "selector": ".paket-kuota-ai",
+      "gap": "Tampilkan kuota Smart Paste AI di kartu paket",
+      "needs_backend": true,
+      "depends_on": [
+        "RPC baca kuota AI / ekspos limit konstan SQL (belum ada)"
+      ]
+    }
+  ],
+  "fitur_baru_backlog_c": [
+    {
+      "feature": "Type switch Produk Fisik / Jasa & Proyek",
+      "routes": [
+        "product-form.tsx"
+      ],
+      "selectors": [
+        ".type-switch-produk-jasa"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Field Garansi Kerja (30/7/90 hari/Tanpa)",
+      "routes": [
+        "product-form.tsx"
+      ],
+      "selectors": [
+        ".field-garansi"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Live margin calculator (Estimasi Untung Kotor/Margin %)",
+      "routes": [
+        "product-form.tsx"
+      ],
+      "selectors": [
+        ".live-margin-calculator"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Badge HPP Aktif",
+      "routes": [
+        "product-form.tsx"
+      ],
+      "selectors": [
+        ".badge-hpp-aktif"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Mode Operasional (Order/Work) + switch mode Smart Paste",
+      "routes": [
+        "orders.tsx",
+        "paste.tsx",
+        "settings.tsx"
+      ],
+      "selectors": [
+        ".mode-switch-operasional",
+        ".mode-switch-order-work",
+        ".mode-operasional-block"
+      ],
+      "count": 3,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Work Mode — Jadwal Pekerjaan Hari Ini",
+      "routes": [
+        "home.tsx"
+      ],
+      "selectors": [
+        ".task-card-work-mode"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Catat Kas quick action Beranda",
+      "routes": [
+        "home.tsx"
+      ],
+      "selectors": [
+        ".quick-action-catat-kas"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Bundle Paket Hemat / SKU majemuk",
+      "routes": [
+        "products.tsx"
+      ],
+      "selectors": [
+        ".bundle-paket-hemat"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Matriks Ekspedisi & Ongkir",
+      "routes": [
+        "settings.tsx"
+      ],
+      "selectors": [
+        ".ekspedisi-block"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Pustaka Template Pesan WhatsApp",
+      "routes": [
+        "settings.tsx"
+      ],
+      "selectors": [
+        ".template-pesan-block"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Multi-User / Paket Business",
+      "routes": [
+        "settings.tsx"
+      ],
+      "selectors": [
+        ".multi-user-block"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    },
+    {
+      "feature": "Badge 'Seimbang' Rekap Harian (tanpa sumber data saldo fisis)",
+      "routes": [
+        "tab-rekap-harian.tsx"
+      ],
+      "selectors": [
+        ".badge-seimbang"
+      ],
+      "count": 1,
+      "blueprint_amendment": true
+    }
+  ],
+  "rekomendasi_module_berikutnya": {
+    "prioritas_1": "GAP visual kritis (count tertinggi): orders-detail.tsx (14 — hex/arbitrary colors, literal '?' copy, status/stepper/piutang/bottom bar), tab-piutang-ump.tsx (10 — hex colors, kartu ringkasan/filter/aksi), tab-rekap-harian.tsx (9 — hex colors, kartu/CTA WA, badge Seimbang FITUR-BARU). Alasan: dampak visual paling banyak dan menyentuh alur kerja harian seller; token/hex/copy dapat diperbaiki tanpa DB.",
+    "prioritas_2": "GAP visual sedang (7–5 delta): paste-confirm.tsx, orders-new.tsx, stock-adjust.tsx, settings.tsx, tab-arus-kas.tsx, tab-laba-rugi.tsx, home.tsx, customers/customers-detail, reports-daily, dan legacy reports-*; alasan: perbaikan konsistensi token/card/heading setelah prioritas 1; legacy reports-* (pnl/cashflow/receivables) dapat ditunda karena tampilan utama ada di reports-daily.",
+    "prioritas_3": "GAP logic sederhana tanpa backend (backlog B): kategori chips+Urutkan, katalog quick bar, baris HPP, quick +/- stok (record_stock_move existing), inline task actions (template WA/payment/ship existing), toggle katalog button→switch, sticky save bar. Kuota AI dipisah karena needs_backend=true (butuh RPC/migrasi). Alasan: butuh state/alur UI baru; dikerjakan setelah GAP visual atau sebagai module kecil terpisah.",
+    "catatan": "FITUR-BARU 14 (12 grup fitur) butuh ACC/amendemen blueprint tersendiri — TIDAK masuk rencana implementasi normal; prioritas 1–3 di atas belum implementasi (audit read-only). Total delta 147 = 124 GAP visual + 9 GAP logic/backlog B + 14 FITUR-BARU backlog C. Rekomendasi final diserahkan kepada founder untuk ACC cycle berikutnya."
+  }
+}
