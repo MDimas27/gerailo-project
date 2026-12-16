@@ -1,0 +1,98 @@
+{
+  "stamp": "g8f2-audit-fase-2",
+  "stamp_tanggal": "16 Des 2026",
+  "dasar": "ACC GATE PREP Tahap C Modul 1 (16 Des 2026) — audit read-only; klasifikasi di plan; TANPA implementasi temuan di cycle ini",
+  "sumber": {
+    "desain": [
+      "design/stitch/beranda_operasional/code.html",
+      "design/stitch/produk_stok/code.html",
+      "design/stitch/form_tambah_produk_layanan_hpp/code.html"
+    ],
+    "implementasi": [
+      "apps/web/src/routes/home.tsx",
+      "apps/web/src/routes/products.tsx",
+      "apps/web/src/routes/product-form.tsx",
+      "apps/web/src/routes/stock.tsx"
+    ],
+    "dokumen": [
+      "docs/SSOT/Gerailo_Blueprint.md (v2.7)",
+      "docs/STITCH-DESIGN.md",
+      "docs/ROADMAP.md",
+      "plans/W4-G8F2-SWEEP.md §Audit Fase 2"
+    ]
+  },
+  "kategori": {
+    "GAP": "fungsi sudah ada di blueprint / data ada tetapi belum atau berbeda di implementasi (boleh dikerjakan SOP ECC — bukan cycle ini)",
+    "GAP-logic": "GAP yang butuh state/filter/alur baru (backlog B — triage mingguan)",
+    "FITUR-BARU": "tidak ada di blueprint v2.2/SSoT -> backlog C + evaluasi (butuh amendemen blueprint/ACC)",
+    "visual-parity": "kelas/presentasi token Stitch"
+  },
+  "layar": [
+    {
+      "nama": "Beranda",
+      "folder_desain": "beranda_operasional",
+      "implementasi": "apps/web/src/routes/home.tsx",
+      "elemen": [
+        { "elemen": "Hero sapaan + chip Buka · jenis + subjudul", "klasifikasi": "GAP", "status": "visual-parity selesai Tahap A", "dasar": "G2 Beranda; home.tsx:200-212" },
+        { "elemen": "Pulse Penjualan Hari Ini (WIB, jurnal) + 3 kartu Pesanan Masuk/Tunggu Bayar/Perlu Kirim", "klasifikasi": "GAP", "status": "visual-parity selesai Tahap A", "dasar": "lib/beranda.ts; LESSONS #94; home.tsx:214-248" },
+        { "elemen": "Aksi Cepat: kartu Smart Paste (data-cta-paste) + Order Manual + Cek Stok", "klasifikasi": "GAP", "status": "visual-parity selesai Tahap A", "dasar": "G2; GS1; home.tsx:250-286" },
+        { "elemen": "Aksi cepat Catat Kas", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "TOLAK di G2 (plans/W4-G2-BERANDA.md:87,128); pencatatan ada di Keuangan 0025/0026" },
+        { "elemen": "Perlu Ditangani Segera: badge angka + Lihat semua + daftar tugas", "klasifikasi": "GAP", "status": "ada (list-link)", "dasar": "home.tsx:288-339; lib/beranda.ts prioritas" },
+        { "elemen": "Task card Work Mode: Jadwal Pekerjaan Hari Ini (Teknisi/Target/Progres/Update Progres/Link Klien)", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "docs/STITCH-DESIGN.md:48-55; blueprint 5.2" },
+        { "elemen": "Aksi inline task: Kirim Pengingat WA / Lunas / Isi Resi & Kirim WA / Link Tracking", "klasifikasi": "GAP", "backlog": "B", "status": "tidak diimplementasi cycle ini", "dasar": "fungsi ada: template WA G8d, record_payment, ship_order, halaman buyer M8" },
+        { "elemen": "Task Peringatan Stok Rendah (Tersisa 2 pcs)", "klasifikasi": "GAP", "backlog": "B", "status": "tidak diimplementasi cycle ini", "dasar": "M2/M5 saldo + stok_min" },
+        { "elemen": "Ikon notifikasi + badge angka (header & bottom-nav)", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "STITCH-DESIGN.md:120 (tanpa sumber data)" },
+        { "elemen": "Aktivitas Terkini (feed)", "klasifikasi": "GAP", "status": "ada", "dasar": "home.tsx:341-372; aktivitasTerkini" },
+        { "elemen": "Ringkasan bulanan + 4 tautan laporan", "klasifikasi": "GAP", "status": "ada (kompres; fungsi tidak hilang)", "dasar": "G2; home.tsx:374-421" },
+        { "elemen": "Empty state progressive Toko Baru", "klasifikasi": "GAP", "status": "implementasi M1 Extended E8 (bukan layar audit ini)", "dasar": "docs/evidence/m1/extended/" }
+      ]
+    },
+    {
+      "nama": "Produk & Stok",
+      "folder_desain": "produk_stok",
+      "implementasi": "apps/web/src/routes/products.tsx",
+      "elemen": [
+        { "elemen": "H1 + subjudul + tombol Tambah", "klasifikasi": "GAP", "status": "ada (judul kini Katalog & Stok Produk - label lama dipertahankan anti-drift smoke)", "dasar": "products.tsx:161-179" },
+        { "elemen": "3 kartu ringkasan (Total SKU / Stok Aman / Restock)", "klasifikasi": "GAP", "status": "ada (4 kartu: Produk aktif/Stok aman/Menipis/Habis)", "dasar": "products.tsx:155-199" },
+        { "elemen": "Pencarian (nama/alias) + toggle arsip", "klasifikasi": "GAP", "status": "ada", "dasar": "products.tsx:201-225" },
+        { "elemen": "Kategori chips + Urutkan + Menampilkan x dari y Produk", "klasifikasi": "GAP-logic", "backlog": "B", "dasar": "ROADMAP backlog (search+filter chips = GAP-logic B)" },
+        { "elemen": "Kartu produk: foto/inisial, nama, harga, chip status (Tersedia/Menipis/Habis), badge katalog, alias, Edit", "klasifikasi": "GAP", "status": "ada", "dasar": "products.tsx:27-112; M2/M9" },
+        { "elemen": "Baris HPP: Rp... di kartu produk", "klasifikasi": "GAP", "backlog": "B", "status": "tidak diimplementasi cycle ini", "dasar": "products.hpp_rata_rata ada; stock.tsx:63 menampilkan; use-products.ts:46-48 belum memilih kolom" },
+        { "elemen": "Quick +/- stok di kartu produk", "klasifikasi": "GAP-logic", "backlog": "B", "dasar": "plans/W4-UI-STITCH-3-POLES-GABUNGAN.md:116" },
+        { "elemen": "Quick bar Katalog Publik Aktif (n item) - slug - Bagikan", "klasifikasi": "GAP", "backlog": "B", "status": "tidak diimplementasi cycle ini", "dasar": "fungsi share katalog + slug/toggle ada di Pengaturan M9 (store_profiles)" },
+        { "elemen": "Batas minimum 5 pcs + CTA Tambah Stok / Catat Pasokan Masuk", "klasifikasi": "GAP", "backlog": "B", "status": "tidak diimplementasi cycle ini", "dasar": "stok_min + alur /stock/adjust (M5)" },
+        { "elemen": "Paket Hemat (bundle multi-item) + Terkait stok satuan + Rincian Bundle", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "bundle/SKU majemuk tidak ada di blueprint/skema M2" },
+        { "elemen": "Footer info Otomatisasi Stok, HPP & Katalog", "klasifikasi": "GAP", "backlog": "B", "status": "copy edukasi; parity visual minor (tidak diimplementasi cycle ini)", "dasar": "teks desain" },
+        { "elemen": "Ikon notifikasi + badge angka", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "STITCH-DESIGN.md:120" }
+      ]
+    },
+    {
+      "nama": "Form Tambah Produk / Layanan HPP",
+      "folder_desain": "form_tambah_produk_layanan_hpp",
+      "implementasi": "apps/web/src/routes/product-form.tsx",
+      "elemen": [
+        { "elemen": "Toggle Tampilkan di Katalog Publik", "klasifikasi": "GAP", "backlog": "B", "status": "ada (tampil_katalog; tombol product-form.tsx:653-666); visual parity only (tombol, bukan switch) - tidak diimplementasi cycle ini", "dasar": "blueprint M9/M2; catatan founder (a)" },
+        { "elemen": "Field dasar: nama, harga jual, kategori, foto max 3, deskripsi singkat", "klasifikasi": "GAP", "status": "ada", "dasar": "product-form.tsx:459-480,610-638; blueprint M2/M9; catatan founder (a)" },
+        { "elemen": "Input HPP (harga_beli / hpp_rata_rata)", "klasifikasi": "GAP", "status": "ada", "dasar": "product-form.tsx:516-527; hpp_rata_rata dihitung M5; catatan founder (a)" },
+        { "elemen": "Type switch Produk Fisik / Jasa & Proyek", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "Work Mode 5.2; catatan founder (a)" },
+        { "elemen": "Field Garansi Kerja (30/7/90 hari/Tanpa)", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "catatan founder (a); tidak ada kolom" },
+        { "elemen": "Live margin calculator (client-side) + Estimasi Untung Kotor / Item + badge Margin x%", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "catatan founder (a); tidak ada di blueprint" },
+        { "elemen": "Badge HPP Aktif", "klasifikasi": "FITUR-BARU", "backlog": "C", "dasar": "catatan founder (a)" },
+        { "elemen": "Tombol sticky Simpan ke Daftar / Batal", "klasifikasi": "GAP", "backlog": "B", "status": "visual parity (implementasi Simpan produk/Batal product-form.tsx:684-694) - tidak diimplementasi cycle ini", "dasar": "product-form.tsx" },
+        { "elemen": "Varian, alias, stok awal/minimum", "klasifikasi": "GAP", "status": "sudah ada di implementasi (tidak tampil di layar ringkas desain)", "dasar": "M2" }
+      ]
+    }
+  ],
+  "backlog": {
+    "B": [
+      "Beranda: aksi inline task card (Kirim Pengingat WA / Lunas / Isi Resi & Kirim WA / Link Tracking) + task Peringatan Stok Rendah",
+      "Produk & Stok: baris HPP di kartu, kategori chips + Urutkan, quick +/- stok, Katalog Publik Quick Bar + Bagikan, Batas minimum + CTA Tambah Stok, footer info",
+      "Form: toggle switch katalog + tombol sticky Simpan ke Daftar (visual parity)"
+    ],
+    "C": [
+      "Beranda: Catat Kas quick action (TOLAK G2), Jadwal Pekerjaan Hari Ini/Work Mode, badge notif berangka",
+      "Produk & Stok: bundle Paket Hemat + Terkait stok satuan + Rincian Bundle, badge notif berangka",
+      "Form: type switch Produk Fisik / Jasa & Proyek, field Garansi Kerja, live margin calculator + Estimasi Untung Kotor / Item + badge Margin x%, badge HPP Aktif"
+    ]
+  }
+}

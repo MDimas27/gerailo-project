@@ -1,6 +1,14 @@
-# W4-G8F2-SWEEP — Sweep Design System Stitch ke halaman lain (G8f-2)
+# W4-G8F2-SWEEP — Sweep Design System Stitch ke halaman lain (G8f-2) · Modul 1: Tahap C + audit Fase 2
 
 > **Update 16 Des 2026 — RULING UI-FIRST BETA (ACC founder 16 Des):** Tahap C **tidak lagi menunggu checkpoint 19 Des**; dieksekusi sebagai **Modul 1** (didahului PREP read-only) bersama **audit Fase 2** (Beranda, Produk & Stok, Form Tambah Produk/Layanan HPP). SSoT changelog Tahap C = **v2.8** (v2.7 sudah dipakai W4-0033). Production deploy internal boleh per modul via CI + smoke + tag + approval founder; Go-Publish gate terpisah (`docs/ROADMAP.md` §Ruling UI-FIRST BETA).
+
+> **Update 16 Des 2026 — GATE PREP Tahap C ACC founder (OPSI B):** sweep `routes/*` → 0
+> token lama **TANPA menghapus 7 token legacy dari `@theme`** (masih dipakai 15 berkas
+> shared: `components/**`, `components/ui/*`, `lib/auth.tsx` + `index.css:163`
+> `@apply ... text-ink`) — sinkronisasi shared = backlog butuh ACC terpisah. SSoT
+> **v2.8** ditulis jujur. Audit Fase 2 = **klasifikasi dokumen saja** (tanpa
+> implementasi temuan). Baseline aktual = **±22 token di 7 file route** (recount resmi
+> T13a). Detail: §Keputusan GATE PREP Tahap C + §Audit Fase 2 + §Peta re-baseline.
 
 > W4-G8F2-SWEEP.md · dibuat oleh /ecc-plan pada 10 Des 2026 · status:
 > **TAHAP A + B SELESAI — PRODUKSI 10 & 11 Des** (A: tag `g8f-2-production-v1` →
@@ -9,9 +17,9 @@
 > = A `39034d25-…`; **23 file routes = 0 token lama (656→18)**; RED 22+6 FAIL →
 > HIJAU computed; regresi 11 suite hijau staging & produksi keduanya; review
 > gabungan A+B **MERGE 11 Des** — `docs/evidence/g8f2/review.json`) · GATE PREP
-> **ACC founder 10 Des** · GATE PLAN **ACC + 3 catatan arsitek** · **Tahap C
-> (sisa 18 + hapus 7 token + grep 0 + SSoT v2.7) pasca-checkpoint 19 Des — N9:
-> arsip bukti 0 SEBELUM hapus token.**
+> **ACC founder 10 Des** · GATE PLAN **ACC + 3 catatan arsitek** · **TAHAP C
+> (Modul 1) = DRAFT 16 Des — PLAN MENUNGGU GATE PLAN ACC** (OPSI B: sweep routes
+> saja; 7 token legacy DITAHAN; SSoT v2.8; production gate terpisah).
 
 ## Tujuan sesi
 
@@ -23,9 +31,14 @@ dengan Keuangan (G8f-1): ganti kelas token lama → kelas token Stitch eksak
 879 tetap · Vitest 491 tetap). Kondisi setelah Tahap A: halaman harian seller
 (Beranda, Pesanan+detail+new, Produk&Stok, Pengaturan, Smart Paste/konfirmasi,
 Pelanggan) tampil dengan token Stitch; fungsi, angka, dan seluruh smoke hijau;
-staging + produksi ter-deploy dengan soak ≥2 hari sebelum 14 Des. Setelah
-Tahap B+C: halaman publik/auth/admin ikut, 7 token lama dihapus dari `@theme`
-(grep sisa = 0), SSoT changelog "sweep selesai".
+staging + produksi ter-deploy dengan soak ≥2 hari sebelum 14 Des. Tahap B
+selesai 11 Des (10 file publik/auth/admin = 0 token lama). **Tahap C (ACC PREP
+16 Des — OPSI B)**: sisa token lama di file route → 0; **7 token legacy TETAP
+di `@theme`** (kompatibilitas 15 berkas shared; sinkronisasi shared = backlog);
+SSoT changelog **v2.8** jujur; **audit Fase 2 = klasifikasi 3 layar** (GAP /
+FITUR-BARU / visual parity — tanpa implementasi). Angka historis Tahap A
+(pgTAP 879/Vitest 491) digantikan kanonik sekarang: **pgTAP Files=32, Tests=942
+· Vitest 548** (log CI hijau terakhir).
 
 ## Konteks yang dibaca
 
@@ -48,6 +61,17 @@ RED 3 lapis + evidence)
 31 file + 16 PNG + sampel desain) → `docs/evidence/g8f2/prep-visual/`
 [x] apps/web/src/index.css (@theme G8f-1: 53 warna + token lama dipetakan)
 [x] tests/*.spec.ts (18 suite) · tests/g8-smoke.spec.ts (CEK0–CEK37)
+[x] **Tahap C (16 Des 2026 — PREP/PLAN)**: `LESSONS-LEARNED.md` #119–#132 ·
+`docs/ROADMAP.md` §Ruling UI-FIRST BETA · `docs/STITCH-DESIGN.md` ·
+`docs/UI-UX.md` · `docs/MODULES/{M1-ONBOARDING,M2-PRODUCTS,M5-STOCK,M9-DIGITAL-CATALOG}.md`
+· `plans/{W4-G2-BERANDA,W4-UI-STITCH-3-POLES-GABUNGAN}.md` · `design/stitch/`
+(`beranda_operasional`, `produk_stok`, `form_tambah_produk_layanan_hpp`,
+`katalog_produk_publik`, `detail_order_pembayaran`, `detail_progres_pekerjaan`,
+`keuangan_sederhana`, `tab_rekap_harian`) · `scripts/cek-token-g8f2.mjs` ·
+`apps/web/src/hooks/{use-reports,use-products}.ts` · `tests/g8f2-sweep.spec.ts`,
+`tests/g8h-fidelity.spec.ts` (GS15–GS31 — tabrakan label) · kode rute
+`home.tsx`, `products.tsx`, `product-form.tsx`, `stock.tsx`, `reports-*.tsx`,
+`tab-*.tsx`, `auth.tsx`, `katalog-toko.tsx`, `index.css`.
 
 ## Keputusan GATE PREP (ACC founder 10 Des — mengikat)
 
@@ -120,6 +144,87 @@ RED 3 lapis + evidence)
   DILARANG sebelum regresi penuh + kuitansi print + CEK26 hijau** (T7/T12/
   T14); dilarang men-tag per-commit tengah tahap.
 
+## Keputusan GATE PREP Tahap C — Modul 1 (ACC founder 16 Des 2026 — mengikat)
+
+> Menggantikan bagian Tahap C pada keputusan 10 Des (sisa 18 + hapus 7 token dari
+> `@theme` + SSoT v2.7). ACC = 5 jawaban gate PREP + 3 catatan founder.
+
+| # | Keputusan |
+|---|---|
+| **Q1 — Scope (OPSI B)** | Tahap C = sweep token lama **`apps/web/src/routes/*.tsx` → 0** (kecuali pengecualian desain-eksak terdaftar). **7 token legacy @theme DITAHAN** (`primary-soft`, `ink`, `muted`, `success`, `warning`, `danger`, `info`) — masih dipakai 15 berkas shared (`components/**` 8 + `components/ui/*` 6 + `lib/auth.tsx`) + `index.css:163` `@apply ... text-ink`; sinkronisasi shared = **backlog** (butuh ACC cycle terpisah). **Audit Fase 2 = klasifikasi di plan saja** (GAP / FITUR-BARU / visual parity) — tanpa implementasi temuan; temuan ke backlog + triage mingguan (Ruling UI-STITCH §3). |
+| **Q2 — Data & safety** | **Nol** migrasi/RPC/jurnal/RLS/money.ts/Worker/`vite.config.ts`/`main.tsx`/routing/enum. Hanya: `apps/web/src/routes/*` (kelas SAJA), `tests/`, `scripts/`, `docs/evidence/`, `docs/SSOT/`, `AGENTS.md`, `LESSONS-LEARNED.md`, plan. `index.css` **TIDAK disentuh** (Opsi B: `@theme` tetap; kelas hanya di file route). Rollback = `git revert` + redeploy CI. Temuan audit butuh DB/enum/fitur baru → backlog + tanya founder. |
+| **Q3 — Golden & baseline** | Baseline = **kondisi aktual** (recount T13a; per pembacaan statis PREP = **22 token di 7 file**: 19 token 7-legacy + 3 `bg-background` bare — §Peta re-baseline). Target `routes/*` = 0 kecuali pengecualian desain-eksak. Golden Tahap C = **GS-C1–GS-C11** di `tests/g8f2-sweep-tahap-c.spec.ts` (lanjutan "GS15+"; prefix **C** menghindari tabrakan GS15–GS31 `tests/g8h-fidelity.spec.ts`) **RED dulu vs bundle pra-Tahap C** (CEK0 hash) → HIJAU. Regresi penuh `--workers=1` + kuitansi print + CEK26 + `check:mojibake`. **N6: nol Vitest baru** — pgTAP **32/942** · Vitest **548** tetap. |
+| **Q4 — Evidence & deploy** | Evidence staging di `docs/evidence/g8f2/`: `cek-token-c/` (baseline + hasil 0), `red-run-c/`, `staging/` (green + after + `retest-results.json` kanonik #101), `review.json` MERGE, provenance CI/bundle/Worker/rollback. **Staging dulu**; production internal = **gate terpisah** (T15): `production.yml` + approval founder + tag **`g8f-2-production-v3`** SETELAH regresi penuh hijau + verify manual founder (incognito + refresh ×2). Go-Publish = gate Track D terpisah. |
+| **Q5 — Risiko (mengikat)** | Mitigasi terpilih: Opsi B token; recount + arsip baseline SEBELUM sweep (N9); edit tool saja; RED-first vs pre-bundle; regresi penuh + lint sebelum dispatch. **STOP condition**: sweep memaksa ubah logika/komponen shared di luar ACC; temuan butuh DB/enum/FITUR-BARU; build/typecheck gagal; angka pgTAP/Vitest berubah. |
+| **Catatan founder (a) — Audit Fase 2** | Klasifikasi `form_tambah_produk_layanan_hpp`: **GAP** = toggle "Tampilkan di Katalog Publik", field dasar (nama, harga, kategori, foto max 3, deskripsi singkat), HPP input. **FITUR-BARU** = type switch "Produk Fisik / Jasa & Proyek", field "Garansi Kerja", live margin calculator (client-side), badge "HPP Aktif". Visual parity only untuk elemen GAP; FITUR-BARU → backlog C. |
+| **Catatan founder (b) — `bg-background`** | `bg-background` = token Stitch SAH (`--color-background` di @theme), BUKAN token lama. Klasifikasi `cek-token-g8f2.mjs` diperbaiki: **`bg-background` tanpa utility spacing/layout (p-*, px-*, mx-*, dst.) = DIHITUNG**; **`bg-background` disertai utility spacing/layout = pengecualian desain-eksak** (tidak dihitung). Daftar eksplisit di §Peta re-baseline. |
+| **Catatan founder (c) — SSoT v2.8** | Changelog minimal: (1) Tahap C — routes/* sweep selesai (0 token lama); (2) 7 token legacy di @theme dipertahankan (kompatibilitas shared); (3) Audit Fase 2 — 3 layar terklasifikasi (GAP/FITUR-BARU/visual parity); (4) Backlog — sinkronisasi shared components, implementasi GAP Fase 2, evaluasi FITUR-BARU. |
+
+## Audit Fase 2 — klasifikasi 3 layar (read-only; ACC PREP 16 Des; TANPA implementasi)
+
+> Sumber: `design/stitch/` (project aktif `9722280792257201400`) —
+> `beranda_operasional/code.html`, `produk_stok/code.html`,
+> `form_tambah_produk_layanan_hpp/code.html`; SSoT fungsional blueprint v2.2;
+> implementasi `apps/web/src/routes/{home,products,product-form,stock}.tsx`.
+> Artefak terstruktur: `docs/evidence/g8f2/audit-fase-2.json` (untuk backlog tracking).
+> **GAP** = fungsi sudah ada di blueprint / data ada tetapi belum/berbeda di
+> implementasi (boleh dikerjakan SOP ECC — **bukan cycle ini**); **FITUR-BARU** =
+> tidak ada di blueprint v2.2/SSoT → **backlog C** + evaluasi (butuh amendemen
+> blueprint/ACC); **visual parity** = kelas/presentasi token Stitch.
+> **Cycle ini: dokumen saja** (tidak ada perubahan kode dari audit).
+
+### 1) Beranda (`beranda_operasional`)
+
+| Elemen desain | Klasifikasi | Dasar |
+|---|---|---|
+| Hero sapaan + chip "Buka · jenis" + subjudul (jenis · metode bayar) | GAP — visual parity (ada `home.tsx:200–212`; selesai Tahap A) | G2 Beranda |
+| Pulse "Penjualan Hari Ini" (WIB, jurnal) + 3 kartu Pesanan Masuk / Tunggu Bayar / Perlu Kirim | GAP — ada (`home.tsx:214–248`); parity Tahap A | `lib/beranda.ts`; LESSONS #94 |
+| Aksi Cepat: kartu Smart Paste (CTA `[data-cta-paste]`) + Order Manual + Cek Stok | GAP — ada (`home.tsx:250–286`); parity Tahap A | G2; GS1 |
+| Aksi cepat **"Catat Kas"** | **FITUR-BARU** (TOLAK di G2 = backlog G8; pencatatan kini di Keuangan 0025/0026; shortcut Beranda bukan blueprint) | `plans/W4-G2-BERANDA.md:87,128` |
+| Perlu Ditangani Segera: badge angka + "Lihat semua" + daftar tugas | GAP — ada (list-link `home.tsx:288–339`) | `lib/beranda.ts` prioritas |
+| Task card Work Mode "Jadwal Pekerjaan Hari Ini" (Teknisi/Target/Progres/Update Progres/Link Klien) | **FITUR-BARU** (Work Mode §5.2 backlog C) | `docs/STITCH-DESIGN.md:48–55` |
+| Aksi inline task: "Kirim Pengingat WA", "Lunas", "Isi Resi & Kirim WA", "Link Tracking" | GAP (fungsi ada: template WA G8d, `record_payment`, `ship_order`, halaman buyer M8) — **tidak diimplementasi cycle ini** | `API-CONTRACTS`; backlog poles |
+| Task "Peringatan Stok Rendah" (Tersisa 2 pcs) | GAP (saldo/stok_min ada) — tidak diimplementasi cycle ini | M2/M5 |
+| Ikon notifikasi + badge angka (header & bottom-nav) | **FITUR-BARU** (tanpa sumber data — TOLAK/tunda) | `STITCH-DESIGN.md:120` |
+| Aktivitas Terkini (feed) | GAP — ada (`home.tsx:341–372`) | `aktivitasTerkini` |
+| Ringkasan bulanan + 4 tautan laporan | GAP — ada (kompres; fungsi tidak hilang — `home.tsx:374–421`) | G2 |
+| Empty state progressive Toko Baru | GAP — implementasi M1 Extended E8 (bukan layar audit ini) | `docs/evidence/m1/extended/` |
+
+### 2) Produk & Stok (`produk_stok`)
+
+| Elemen desain | Klasifikasi | Dasar |
+|---|---|---|
+| H1 + subjudul + tombol "Tambah" | GAP — ada (`products.tsx:161–179`; judul kini "Katalog & Stok Produk" — label lama dipertahankan anti-drift smoke) | `products.tsx`; Tahap A |
+| 3 kartu ringkasan (Total SKU / Stok Aman / Restock) | GAP — implementasi 4 kartu (Produk aktif / Stok aman / Menipis / Habis) | `products.tsx:155–199` |
+| Pencarian (nama/alias) + toggle arsip | GAP — ada (`products.tsx:201–225`) | M2 alias |
+| Kategori chips + "Urutkan" + "Menampilkan x dari y Produk" | GAP-logic → **backlog B** (state/filter/pengurutan baru) | ROADMAP backlog (search+filter chips = GAP-logic B) |
+| Kartu produk: foto/inisial, nama, harga, chip status (Tersedia/Menipis/Habis), badge katalog, alias, tombol Edit | GAP — ada (`products.tsx:27–112`) | M2/M9 |
+| Baris "HPP: Rp…" di kartu produk | GAP (data `products.hpp_rata_rata` ada; `stock.tsx:63` menampilkan) — **tidak diimplementasi cycle ini** (list `use-products.ts:46–48` belum memilih kolom) | DATA-MODEL products |
+| Quick +/- stok di kartu produk | GAP-logic → **backlog B** (butuh alur stok baru) | `plans/W4-UI-STITCH-3-POLES-GABUNGAN.md:116` |
+| Quick bar "Katalog Publik Aktif (n item) — slug — Bagikan" | GAP (fungsi share katalog + data slug/toggle ada di Pengaturan M9) — permukaan baru; tidak diimplementasi cycle ini | M9 `store_profiles` |
+| "Batas minimum: 5 pcs" + CTA "Tambah Stok (+)" / "Catat Pasokan Masuk" | GAP (stok_min + alur `/stock/adjust` ada) — tidak diimplementasi cycle ini | M5 |
+| Produk "Paket Hemat" (bundle multi-item) + "Terkait stok satuan" + "Rincian Bundle" | **FITUR-BARU** (bundle/SKU majemuk tidak ada di blueprint/skema) | M2; blueprint v2.2 |
+| Footer info "Otomatisasi Stok, HPP & Katalog" | GAP — copy edukasi (parity visual minor, tidak diimplementasi cycle ini) | — |
+| Ikon notifikasi + badge angka | **FITUR-BARU** | `STITCH-DESIGN.md:120` |
+
+### 3) Form Tambah Produk / Layanan HPP (`form_tambah_produk_layanan_hpp`)
+
+| Elemen desain | Klasifikasi | Dasar |
+|---|---|---|
+| Toggle "Tampilkan di Katalog Publik" | **GAP** — ada (`tampil_katalog`, tombol `product-form.tsx:653–666`); visual parity only (tombol, bukan switch) — tidak diimplementasi cycle ini | Blueprint M9/M2; catatan founder (a) |
+| Field dasar: nama, harga jual, kategori, foto max 3, deskripsi singkat | **GAP** — ada (`product-form.tsx:459–480,610–638`) | Blueprint M2/M9; catatan founder (a) |
+| Input HPP (Harga beli / HPP) | **GAP** — ada (`harga_beli` `product-form.tsx:516–527`; `hpp_rata_rata` dihitung M5) | Blueprint M2/M5; catatan founder (a) |
+| Type switch "Produk Fisik / Jasa & Proyek" | **FITUR-BARU** | Work Mode §5.2; catatan founder (a) |
+| Field "Garansi Kerja" (30/7/90 hari/Tanpa) | **FITUR-BARU** | catatan founder (a) |
+| Live margin calculator (client-side) + "Estimasi Untung Kotor / Item" + badge "Margin x%" | **FITUR-BARU** | catatan founder (a) |
+| Badge "HPP Aktif" | **FITUR-BARU** | catatan founder (a) |
+| Tombol sticky "Simpan ke Daftar" / "Batal" | GAP — visual parity (implementasi "Simpan produk"/"Batal" `product-form.tsx:684–694`) — tidak diimplementasi cycle ini | `product-form.tsx` |
+| Varian, alias, stok awal/minimum | GAP — sudah ada di implementasi (`product-form.tsx`), tidak tampil di layar ringkas desain | M2 |
+
+> **Tindakan**: hanya klasifikasi. **Tidak ada implementasi** GAP/FITUR-BARU Fase 2
+> di cycle ini. FITUR-BARU → backlog C (evaluasi/amendemen blueprint/ACC); GAP
+> Fase 2 → backlog B (triage mingguan); layar Work Mode tetap backlog §5.2.
+
 ## Peta ukuran sweep (hasil grep SEMUA routes — penetapan Q1-2)
 
 | Kelompok | File (baris) | Token lama | Catatan |
@@ -133,12 +238,55 @@ Rincian per pola: text-ink 178 · text-muted 226 · status-lama 106 ·
 bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 `ukuran-sweep.json`).
 
+### Re-baseline Tahap C (16 Des 2026 — ACC PREP OPSI B; recount resmi T13a)
+
+Pembacaan statis PREP (belum dijalankan skrip; target recount T13a): **22 token
+di 7 file** = **19 token 7-legacy** + **3 `bg-background` bare**.
+
+**(a) 19 token 7-legacy (target sweep → token Stitch):**
+
+| File route | Jumlah | Token (baris) | Pemetaan |
+|---|---|---|---|
+| `reports-cashflow.tsx` | 6 | text-muted (19, 41, 47); text-danger (43, 62); text-success (59) | `text-text-secondary` · `text-status-danger` · `text-status-success` |
+| `reports-pnl.tsx` | 4 | text-muted (14, 32, 38); text-danger (34) | idem |
+| `reports-receivables.tsx` | 6 | text-muted (35, 56, 62); text-danger (58); bg-warning/10 + text-warning (89 = 2 token) | idem + `bg-status-warning/10` · `text-status-warning` |
+| `reports-daily.tsx` | 1 | `focus:ring-primary-soft` (368 — `inputPengeluaran`, dipakai 745 & 1324) | `focus:ring-primary-container` |
+| `tab-arus-kas.tsx` | 1 | `focus:ring-primary-soft` (108 — input date chip Pilih Tanggal) | `focus:ring-primary-container` |
+| `auth.tsx` | 1 | text-muted (278 — drift M1 pasca-Tahap B) | `text-text-secondary` |
+
+**(b) 3 `bg-background` bare (tanpa utility spacing/layout — DIHITUNG; sweep = hapus kelas redundan):**
+`katalog-toko.tsx:402, 413, 432` (`min-h-screen bg-background ...`, drift G8i).
+Alasan: body global sudah `@apply bg-background ...` (`index.css:163`); desain
+memakai `bg-background` pada `<body>` (`katalog_produk_publik/code.html:20`);
+wrapper root React setara body → hapus kelas `bg-background` (visual tetap;
+dibuktikan GS-C10 + AFTER).
+
+**Pengecualian desain-eksak `bg-background` (TIDAK dihitung — catatan founder b):**
+disertai utility spacing/layout pada baris yang sama — `paste.tsx:227`
+(`bg-background p-space-sm`, desain `smart_paste code.html:44`) ·
+`transaction.tsx:687` (`bg-background px-4`, body layar /t/) ·
+`katalog-toko.tsx:434` (`... mx-auto ... px-gutter bg-background`) ·
+`katalog-toko.tsx:511` (`-mx-gutter px-gutter bg-background/95`) ·
+`orders-detail.tsx:862` (`bg-background p-3`) · `auth-verify.tsx:284`
+(`p-3 ... bg-background`) · `tab-rekap-harian.tsx:218, 222`
+(`bg-background px-3 py-2.5`).
+
+> Catatan aturan skrip (T13a): pengecualian berlaku **hanya untuk token
+> `bg-background`** — token legacy lain pada baris yang sama tetap dihitung
+> (jangan skip seluruh baris seperti regex lama).
+
 ## Task berurutan (urutan beku)
 
 > Satu task satu commit `g8f-2: T<n>`; setiap commit sweep → `pnpm lint +
 > typecheck + build + check:mojibake` hijau + smoke fungsi halaman ts. di
 > staging CI. Tahap A berjalan SEKARANG (sesi ini); Tahap B+C pasca-checkpoint
 > (sesi berikutnya, plan ini tetap kontrak; GATE tambahan bila membengkak).
+>
+> **Update 16 Des (ACC PREP Tahap C):** Tahap A+B selesai; **Tahap C =
+> T13a → T13b → T13c → T13d → T14 → T15** (urutan beku baru; baris T13/T14
+> lama diganti — OPSI B: `index.css`/`@theme` TIDAK disentuh). Satu task satu
+> commit `g8f-2: T<n><huruf> …`; tiap commit sweep = lint/typecheck/build/
+> mojibake hijau + smoke area terdampak di staging CI.
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
@@ -156,8 +304,12 @@ bg-background 24 · primary-soft 21 · bg-muted 1 (sumber:
 | 11 | **T10 sweep publik** — katalog-toko.tsx · transaction.tsx (strip bg-surface-container-low/70; CTA bg-primary text-on-primary active:bg-primary-container; chip kurir bg-secondary-container text-on-secondary-container uppercase DESAIN EKSAK N3; stepper; **buyer readability tidak boleh turun**) → CI + smoke katalog/m8 → commit | UI | 2 file routes | [x] |
 | 12 | **T11 sweep auth/admin/legal** — auth.tsx · auth-callback.tsx · onboarding.tsx (7 label-md sudah ada — lanjutkan) · mulai.tsx · share.tsx · admin-billing.tsx · admin-parser.tsx · legal.tsx (peta N3; tanpa sentuh guard admin) → CI + smoke legal/billing/g1 → commit | UI | 8 file routes | [x] |
 | 13 | **T12 produksi Tahap B** — staging smoke + produksi + **tag `g8f-2-production-v2`** sebelum docs + docs Tahap B | ops+docs | tag · `docs/evidence/g8f2/produksi-b/` | [x] |
-| 14 | **T13 sweep Tahap C** — sisa `tab-*/reports-*` (18; kelas di file route saja, N4) + **hapus 7 token lama dari `@theme`** (primary-soft, ink, muted, success, warning, danger, info — N3 G8f-1) + `cek-token-g8f2.mjs` = **0 di semua 31 file** + grep `@theme` = 7 token absen — **N9: arsip bukti 0 SEBELUM menghapus token** | CSS | `apps/web/src/index.css` + 6 file routes | [ ] |
-| 15 | **T14 produksi Tahap C + penutup** — regresi penuh (18 suite) + staging + produksi + **tag `g8f-2-production-v3`** + **SSoT changelog v2.7 "sweep selesai"** + LESSONS + AGENTS + ROADMAP + review /ecc-review + laporan | ops+docs | tag · `docs/evidence/g8f2/produksi-c/` | [ ] |
+| 14 | **T13a — perbaiki `cek-token-g8f2.mjs` + recount baseline Tahap C** — (a) klasifikasi `bg-background`: dihitung HANYA bila tanpa utility spacing/layout pada baris sama; dengan spacing/layout (p-*, px-*, mx-*, dst.) = pengecualian desain-eksak; hitung per-token tanpa skip baris (pengecualian hanya untuk `bg-background`); (b) recount resmi 33 file route → arsip `docs/evidence/g8f2/cek-token-c/baseline.json` (hasil: **22 token / 7 file** — sama dengan §Peta re-baseline; `bg-background` dihitung 3, pengecualian desain-eksak 8; **N9: arsip SEBELUM sweep**); (c) update komentar/daftar pengecualian + `docs/evidence/g8f2/audit-fase-2.json` terstruktur. Commit `g8f-2: T13a baseline token Tahap C`. | ops/script | `scripts/cek-token-g8f2.mjs` · `docs/evidence/g8f2/cek-token-c/` · `docs/evidence/g8f2/audit-fase-2.json` | [x] |
+| 15 | **T13b — RED Tahap C `tests/g8f2-sweep-tahap-c.spec.ts` GS-C0–GS-C11** — spec Playwright baru (N6: bukan Vitest); GS-C0 bundle pra-Tahap C (`SMOKE_EXPECT_BUNDLE`; hash; throw anti RED-overtake #115-1); dijalankan **SEBELUM T13c di-push** vs bundle pra-Tahap C live → arsip `docs/evidence/g8f2/red-run-c/` (JSON + log; lulus=false + nilai lama eksak dinyatakan jujur). Commit `g8f-2: T13b RED Tahap C`. | test | `tests/g8f2-sweep-tahap-c.spec.ts` · `docs/evidence/g8f2/red-run-c/` | [ ] |
+| 16 | **T13c — sweep Tahap C (7 file route; kelas SAJA)** — (1) `reports-cashflow.tsx`: L19/41/47 text-muted→text-text-secondary; L43/62 text-danger→text-status-danger; L59 text-success→text-status-success. (2) `reports-pnl.tsx`: L14/32/38 muted; L34 danger. (3) `reports-receivables.tsx`: L35/56/62 muted; L58 danger; L89 bg-warning/10→bg-status-warning/10 + text-warning→text-status-warning. (4) `reports-daily.tsx:368` + `tab-arus-kas.tsx:108` focus:ring-primary-soft→focus:ring-primary-container. (5) `auth.tsx:278` text-muted→text-text-secondary (hanya kelas; logika `useAuth` di lib/ tidak disentuh). (6) `katalog-toko.tsx:402,413,432` hapus `bg-background` redundan. **`@theme`/`index.css`/LaporanShell/`components/**` TIDAK disentuh.** Commit `g8f-2: T13c sweep token Tahap C`. | UI | 7 file `apps/web/src/routes/*` | [ ] |
+| 17 | **T13d — GREEN Tahap C + evidence staging** — CI staging hijau (quality 4/4: lint/typecheck/build/mojibake + db tetap); jalankan spec Tahap C → GS-C1–GS-C11 HIJAU (data-state jujur dicatat); `cek-token-g8f2.mjs` → **0 di semua file route** (arsip `docs/evidence/g8f2/cek-token-c/hasil.json`); regresi ringkas area terdampak (reports*/tab-arus-kas/auth/katalog error) + After screenshots (`after/`) + `staging/hasil-staging-c.json`; `pnpm test` Vitest **548** tetap; pgTAP **32/942** tetap (dari log CI; nol DB). | ops/evidence | `docs/evidence/g8f2/staging/` · `docs/evidence/g8f2/cek-token-c/` | [ ] |
+| 18 | **T14 — regresi penuh + `/ecc-review` + docs penutup staging** — regresi penuh `--workers=1` (suite relevan yang hijau; suite basi pra-ada dikecualikan & dinyatakan: `katalog-smoke` / `katalog-pelacakan` / `g8-smoke` basi sejak redesign G8h — LESSONS #128; refresh S1–S20 = lane aman paralel test-only) + kuitansi print M8 + CEK26 halaman publik + `check:mojibake`; `review.json` MERGE (CEK1–CEK10; area terlarang nol via `git diff --name-only`); docs: **SSoT changelog v2.8 minimal** (catatan founder c) + `AGENTS.md` status + `LESSONS-LEARNED.md` entri baru (append-only) + plan `[x]`; evidence `docs/evidence/g8f2/` kanonik (#101) + provenance. | ops/test/docs | `docs/evidence/g8f2/` · `docs/SSOT/Gerailo_Blueprint.md` · AGENTS · LESSONS · plan | [ ] |
+| 19 | **T15 — production gate terpisah** — SETELAH verify manual founder (incognito + refresh ×2; checklist `docs/evidence/g8f2/verify-manual-founder-c.md`) + ACC: `production.yml` (approval founder) → catat bundle/Worker Version ID/rollback; **tag `g8f-2-production-v3`** dibuat SEBELUM commit docs penutup (#75); smoke produksi area terdampak (reports*/tab/auth/katalog); evidence `docs/evidence/g8f2/produksi-c/`. Go-Publish tetap gate Track D terpisah. | ops | tag · `docs/evidence/g8f2/produksi-c/` | [ ] |
 
 ## Golden test matrix (WAJIB — ditetapkan di fase PLAN)
 
@@ -203,6 +355,48 @@ empty-state: elemen state-kosong (ikon bukti dsb.) hanya muncul bila terisi
 (#117-7) → goto kembali + guard count; (d) mock/dummy: tidak ada — semua
 assert computed dari desain aset nyata.
 
+### Golden test matrix Tahap C (GS-C1–GS-C11 — ditetapkan PLAN 16 Des 2026)
+
+> Spec baru `tests/g8f2-sweep-tahap-c.spec.ts` (Playwright — **bukan Vitest**, N6).
+> Label **GS-C…** = lanjutan G8f-2 Tahap C (turunan "GS15+"; prefix **C**
+> menghindari tabrakan GS15–GS31 yang sudah dipakai `tests/g8h-fidelity.spec.ts`).
+> Angka kanonik Tahap C (log CI hijau terakhir): pgTAP **Files=32, Tests=942**
+> tetap · Vitest **548** (76 file) tetap. **RED dulu (#115-1)**: GS-C0 = hash
+> bundle harus bundle pra-Tahap C (`SMOKE_EXPECT_BUNDLE`) SEBELUM T13c di-push →
+> arsip `docs/evidence/g8f2/red-run-c/`.
+> **Kejujuran RED (#119)**: 6 token 7-legacy sudah dipetakan ke NILAI identik
+> sejak G8f-1 (`#667085/#dc2626/#15803d/#d97706`) → `getComputedStyle` tidak
+> bisa MERAH untuk warna; RED memakai **class-guard** (kelas lama absen / kelas
+> baru hadir via `getAttribute("class")`) + computed sebagai kunci nilai HIJAU.
+> **Computed MERAH** hanya bila nilai berubah: `ring-primary-soft #ccfbf1 →
+> ring-primary-container #0f766e` (GS-C8/C9) dan penghapusan `bg-background`
+> wrapper (GS-C10). Halaman `reports-*` tanpa layar Stitch eksak (gap list
+> `docs/STITCH-DESIGN.md:124`) → peta N1/N3 (`text-text-secondary` = nama kelas
+> desain eksak #667085, `index.css:75`); ring mengikuti desain
+> `focus:ring-primary-container` (`detail_order_pembayaran/code.html:176`,
+> `detail_progres_pekerjaan/code.html:315`); semua intercept REST memakai pola
+> `**/rest/v1/<view>*` (tanpa tulis DB).
+
+| # | Test | Fixture (sumber dok) | Assert | RED proof (cara bukti gagal) | File |
+|---|---|---|---|---|---|
+| GS-C0 | Bundle pra-Tahap C | `SMOKE_EXPECT_BUNDLE` = hash bundle live sebelum T13c | `script[src*='index-']` == `/assets/<harap>`; bila ≠ throw (anti RED-overtake #115-1) | run tidak valid bila bundle sudah berubah pasca-sweep | `tests/g8f2-sweep-tahap-c.spec.ts` |
+| GS-C1 | `/reports/pnl` empty | intercept `v_pnl_bulan` → `[]`; `reports-pnl.tsx:38` | `<p>` "Belum ada pengakuan pendapatan..." class TANPA `text-muted`, MEMUAT `text-text-secondary`; computed `color = rgb(102, 112, 133)` | vs pra-Tahap C: class masih `text-muted` → class-guard GAGAL | sama |
+| GS-C2 | `/reports/pnl` error | intercept abort → `role=alert` "Gagal memuat laba rugi." (`:34`) | class `text-status-danger` tanpa `text-danger`; computed `color = rgb(220, 38, 38)` | RED class `text-danger` | sama |
+| GS-C3 | `/reports/cashflow` empty | intercept `v_arus_kas` → `[]`; `reports-cashflow.tsx:47` | `<p>` "Belum ada pergerakan kas..." class `text-text-secondary` (tanpa `text-muted`); computed rgb(102,112,133) | RED class `text-muted` | sama |
+| GS-C4 | `/reports/cashflow` tabel | intercept `v_arus_kas` → 1 row `{tanggal:"2026-12-01", akun_kode:"1-1010", akun_nama:"Kas", masuk:"50000", keluar:"50000"}` (shape `use-reports.ts:40–46`) | `td` masuk class `text-status-success` + color rgb(21,128,61); `td` keluar class `text-status-danger` + rgb(220,38,38); tanpa `text-success`/`text-danger` | RED class `text-success`/`text-danger` | sama |
+| GS-C5 | `/reports/receivables` empty | intercept `v_piutang_ump` → `[]`; `reports-receivables.tsx:62` | `<p>` "Tidak ada piutang atau uang muka..." class `text-text-secondary`; computed rgb(102,112,133) | RED class `text-muted` | sama |
+| GS-C6 | `/reports/receivables` error | intercept abort → `role=alert` "Gagal memuat piutang & UMP." (`:58`) | class `text-status-danger`; computed rgb(220,38,38) | RED class `text-danger` | sama |
+| GS-C7 | `/reports/receivables` UMP warning | intercept `v_piutang_ump` → 1 row fixture (shape `use-reports.ts:48–58`; `uang_muka:"10000"`, `piutang:"0"`, `status:"DIKIRIM"`) → `<p>` `:89` | class `bg-status-warning/10` + `text-status-warning` (tanpa `bg-warning`/`text-warning`); computed color rgb(217,119,6); background alpha-modifier prefix oklab/`color(` (#117-4b) | RED class `bg-warning/10 text-warning` | sama |
+| GS-C8 | `/reports/daily` modal Catat Keluar — date input focus ring | desain `detail_order_pembayaran/code.html:176`; `reports-daily.tsx:367–368` (dipakai `:745`, `:1324`) | buka modal "Catat Keluar" → `input[type=date]` → `.focus()` → computed `boxShadow` memuat `rgb(15, 118, 110)`; class memuat `focus:ring-primary-container`, tanpa `primary-soft` | RED computed: pra-sweep `boxShadow` memuat `rgb(204, 251, 241)` (primary-soft) → GAGAL | sama |
+| GS-C9 | tab Arus Kas — chip "Pilih Tanggal" | click `[data-chip-periode="PILIH_TANGGAL"]` → input date `tab-arus-kas.tsx:105–112` | input muncul → `.focus()` → computed `boxShadow` memuat `rgb(15, 118, 110)`; class tanpa `primary-soft` | RED computed: pra-sweep `rgb(204, 251, 241)` | sama |
+| GS-C10 | katalog wrapper bare `bg-background` | `/toko/<slug-tidak-ada-…>` (error state deterministik `katalog-toko.tsx:413`); desain body `katalog_produk_publik/code.html:20`; body global `index.css:163` | wrapper root `backgroundColor = rgba(0, 0, 0, 0)` (transparan); `body` computed `rgb(247, 248, 250)`; wrapper class tanpa `bg-background` | RED computed: pra-sweep wrapper `rgb(247, 248, 250)` → GAGAL assert transparan | sama |
+| GS-C11 | `/auth` loading "Memuat sesi..." (drift M1) | `auth.tsx:278`; sesi (`SMOKE_SESSION_JSON`) + route delay `**/rest/v1/businesses*` | `<p>` "Memuat sesi..." class `text-text-secondary` (tanpa `text-muted`); computed rgb(102,112,133) | RED class `text-muted` | sama |
+
+> **Data-state jujur**: GS-C4/C7 memakai fixture intercept deterministik (bukan
+> data nyata; tidak menulis DB). GS-C11 butuh sesi + delay — bila tidak
+> tersedia, dicatat `lulus=false` + alasan (guard #117-7), tidak throw.
+> `cek-token-g8f2.mjs` = bukti utama source 0 token (bukan test Vitest).
+
 ## Lane & kepemilikan berkas
 
 Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
@@ -214,29 +408,37 @@ Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
 | CSS token (T13 saja) | GLM 5.3 Flash | `apps/web/src/index.css` | serial, SETELAH semua file ter-sweep | build + grep 0 |
 | Evidence/docs | GLM 5.3 Flash | `docs/evidence/g8f2/*` · LESSONS · AGENTS · SSoT (Tahap C) · plan | paralel-aman | review |
 
-**TERLARANG (nol)**: migrasi/RPC/jurnal/RLS/money.ts/parser/worker/`vite.config.ts`/`auth.tsx` (logika)/`main.tsx`/routing/enum/LaporanShell/komponen shared
-(components/*)/`index.html`/wrangler/.github. Desain Stitch TIDAK di-edit MCP
-(desain beku — paritas 8/8).
+> Baris "CSS token (T13 saja)" **tidak berlaku Tahap C** (OPSI B: `index.css`
+> / `@theme` TIDAK disentuh).
 
-## Definition of Done
+**Lane Tahap C (ACC PREP 16 Des — routing GLM 5.3 Flash untuk PREP/PLAN/test/
+evidence per `sop/MODEL-ROUTING.md`; implementasi pasca-test beku boleh
+DeepSeek 4.1 Flash; penulis tunggal serial):**
 
-- [ ] pgTAP **tetap 879** · Vitest **tetap 491** (dari log CI — nol logika/DB).
-- [ ] Computed-style **RED dulu per tahap** (red-run vs bundle pra-sweep;
-      bukti CEK0 + log; nilai lama eksak tercatat) → HIJAU.
-- [ ] `cek-token-g8f2.mjs`: Tahap A = 0 pada 13 file → Tahap B = 0 pada 10 file
-      → Tahap C = 0 pada SEMUA 31 file + 7 token lama absen dari `@theme`.
-- [ ] Regresi penuh `--workers=1` per tahap + kuitansi print + halaman publik
-      (CEK26) + `check:mojibake` hijau.
-- [ ] Verify manual founder ≤24 jam per tahap (incognito + refresh ×2;
-      checklist V tersimpan).
-- [ ] Review MERGE (CEK1–CEK10; area terlarang nol — `git diff --name-only`
-      pola eksplisit).
-- [ ] Evidence `docs/evidence/g8f2/` kanonik (#101) + provenance (CI run,
-      bundle hash, Worker Version ID, rollback, tag) + mask PII.
-- [ ] Tag per tahap SEBELUM docs (#75) **dan hanya SETELAH tahap hijau penuh**
-      (N10: regresi penuh + kuitansi + CEK26 dulu); Tahap A merge ≤14 Des
-      (soak ≥2 hari); SSoT changelog v2.7 di Tahap C; status AGENTS/LESSONS
-      per tahap; **routing ACC (N8) dikutip tertulis di plan + LESSONS**.
+| Lane | Agent | Boleh menulis | Serial/paralel | Gate |
+|---|---|---|---|---|
+| Tahap C sweep (T13c) | GLM 5.3 Flash (pemilik test/evidence) · implementasi = DeepSeek 4.1 Flash setelah test beku | `apps/web/src/routes/{reports-cashflow,reports-pnl,reports-receivables,reports-daily,tab-arus-kas,auth,katalog-toko}.tsx` — **kelas SAJA** | SERIAL (T13a→T13b→T13c→T13d→T14→T15) | lint/typecheck/build/mojibake + computed + cek-token 0 |
+| Tes/evidence Tahap C | GLM 5.3 Flash | `tests/g8f2-sweep-tahap-c.spec.ts` · `scripts/cek-token-g8f2.mjs` · `docs/evidence/g8f2/**` | serial — T13b SEBELUM T13c di-push | log red-run-c + arsip 0 |
+| Docs penutup | GLM 5.3 Flash | `docs/SSOT/Gerailo_Blueprint.md` (v2.8) · `AGENTS.md` · `LESSONS-LEARNED.md` · `plans/W4-G8F2-SWEEP.md` | setelah T14 (review) | review MERGE |
+| Lane aman paralel (Ruling UI-FIRST BETA) | test-only | refresh smoke katalog S1–S20 (`tests/katalog-pelacakan-smoke.spec.ts` basi G8h; `tests/katalog-smoke.spec.ts` CEK26) — **tidak wajib cycle ini**; bila dikerjakan: test-only, tanpa ubah angka Vitest | paralel-aman | suite ts. hijau (bukan gate Tahap C) |
+
+**TERLARANG (nol)**: migrasi/RPC/jurnal/RLS/money.ts/parser/worker/`vite.config.ts`/`auth.tsx` (logika `useAuth` di lib)/`main.tsx`/routing/enum/LaporanShell/komponen shared
+(components/*)/`index.css` (termasuk `@theme`)/`index.html`/wrangler/.github.
+`routes/auth.tsx` hanya kelas di baris 278 (file design halaman — pola Tahap B).
+Desain Stitch TIDAK di-edit MCP (desain beku — paritas 8/8).
+
+## Definition of Done — Tahap C (Modul 1; ACC PREP 16 Des)
+
+- [ ] pgTAP **tetap Files=32, Tests=942** · Vitest **tetap 548** (dari log CI hijau terakhir — nol logika/DB; **N6: nol Vitest baru**).
+- [ ] `cek-token-g8f2.mjs` (klasifikasi diperbaiki): baseline diarsipkan **SEBELUM** sweep (N9) → sesudah T13c = **0 token lama di semua file route** (`docs/evidence/g8f2/cek-token-c/hasil.json`); **7 token legacy TETAP di `@theme`** (Opsi B — tidak dihapus) dan `index.css` tidak berubah (`git diff --name-only` = nol).
+- [ ] Golden test Tahap C `tests/g8f2-sweep-tahap-c.spec.ts` (GS-C0–GS-C11) **RED dulu** vs bundle pra-Tahap C (`red-run-c/` + CEK0 hash; nilai lama eksak tercatat) → **HIJAU** di staging (data-state jujur dicatat).
+- [ ] Regresi penuh `--workers=1` (suite relevan yang hijau; suite basi pra-ada dikecualikan & dinyatakan) + kuitansi print M8 + CEK26 halaman publik + `check:mojibake` hijau; area terlarang nol (`git diff --name-only` pola eksplisit).
+- [ ] Verify manual founder ≤24 jam sebelum production: incognito + refresh ×2 (`docs/evidence/g8f2/verify-manual-founder-c.md`; checklist V-c).
+- [ ] Review `/ecc-review` **MERGE** (CEK1–CEK10) — `docs/evidence/g8f2/review.json`.
+- [ ] Evidence staging `docs/evidence/g8f2/` kanonik (#101): `cek-token-c/` baseline + hasil 0 · `red-run-c/` · `staging/` (green + After screenshots + `retest-results.json` + `hasil-staging-c.json`) + provenance (CI run, bundle hash, Worker Version ID, rollback) + mask PII.
+- [ ] Docs penutup staging: **SSoT changelog v2.8 minimal** (catatan founder c: sweep routes selesai; 7 token legacy dipertahankan; audit Fase 2 terklasifikasi; backlog), `AGENTS.md` status, `LESSONS-LEARNED.md` entri baru (append-only, #133), plan `[x]`.
+- [ ] Production = **gate terpisah** (T15): SETELAH verify manual founder + approval → `production.yml` → **tag `g8f-2-production-v3`** dibuat **SEBELUM** commit docs penutup (#75); payload produksi dicatat (bundle/Worker/rollback); Go-Publish tetap gate Track D terpisah. **Tidak ada tag sebelum itu.**
+- [ ] Lane aman refresh smoke katalog S1–S20: opsional test-only (bukan gate Tahap C) — bila dikerjakan dicatat hasil hijau; tidak mengubah angka Vitest.
 
 ## Risiko & mitigasi
 
@@ -254,7 +456,22 @@ Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
 | Halaman belum sweep terlihat "berubah sendiri" (nilai token) | urutan Tahap A dulu (halaman harian); Tahap B+C menyusul; catat di verify checklist |
 | Rollback | `git revert` commit sweep + redeploy CI (Q2); nol DB |
 
+### Risiko Tahap C (ACC PREP 16 Des — mengikat)
+
+| Risiko | Mitigasi |
+|---|---|
+| 7 token legacy dihapus tanpa sengaja → build gagal (`@apply ... text-ink`) / komponen shared tak ber-style | **Opsi B**: `@theme` & `index.css` TIDAK disentuh; review `git diff --name-only` (nol `index.css`) + build |
+| Drift token muncul lagi pasca-sweep (mis. M1 menambah `text-muted` di `auth.tsx`) | `cek-token-g8f2.mjs` = bukti utama 0; sweep hanya file route yang terdaftar; usul jadikan cek berkala (bukan gate CI — butuh ACC terpisah) |
+| Intercept REST fixture tidak cocok shape → hasil palsu | Shape dari `hooks/use-reports.ts`; GS-C4/C7 deterministik; bila intercept gagal → catat `lulus=false` + alasan (#117-7), tidak throw/klaim PASS |
+| Cache CF/SAW menyajikan bundle lama (#96/#118-7) | cache-buster `?b=` + tunggu TTL; **GS-C0** hash wajib bundle pra-Tahap C (`SMOKE_EXPECT_BUNDLE`) |
+| Sweep kelas route merusak halaman karena shared (`LaporanShell`) masih token lama | LaporanShell & `components/**` tidak disentuh; halaman memakai campuran kelas route baru + shared lama (nilai warna identik — #119); AFTER + regresi |
+| Uppercase/transform CSS mengubah innerText (#115-5) | assert teks `toLowerCase`/regex; tidak ada perubahan copy |
+| `bg-background` salah dihitung (bare vs spacing) | Aturan eksplisit §Peta re-baseline + daftar pengecualian; recount resmi T13a wajib cocok sebelum sweep |
+| **STOP condition (mengikat)** | sweep memaksa ubah logika/komponen shared · temuan butuh DB/enum/FITUR-BARU · build/typecheck gagal · angka pgTAP/Vitest berubah → **BERHENTI, tanya founder** |
+
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
+
+- **PLAN 16 Des (ACC PREP — Opsi B)**: rencana 10 Des (Tahap C = sisa 18 + hapus 7 token `@theme` + SSoT v2.7) digantikan: sweep `routes/*` → 0; 7 token legacy dipertahankan; baseline aktual **22 token / 7 file** (drift pasca-Tahap B: `auth.tsx:278`, `katalog-toko.tsx:402,413,432`; `bg-background` + spacing = pengecualian desain-eksak); SSoT **v2.8**; audit Fase 2 = klasifikasi (tanpa implementasi). Alasan: 7 token dipakai 15 berkas shared + `index.css:163` — penghapusan = build gagal/komponen tak ber-style. ACC founder 16 Des.
 
 - **T1 — GS6 locator diperbaiki 2×** saat RED run: `data-slot="badge"` tidak ada
   (Badge shadcn tanpa data-slot) lalu fallback locator terkunci sebelum data
@@ -303,3 +520,27 @@ Satu penulis semua lane (seri tunggal — pola G8f-1/0029; routing = N2 ACC).
   Otomasi Stok, Ekspedisi matrix, Pustaka Template, Cadangan Cloud, Estimasi
   Tiba, rating, keranjang) = tetap ROADMAP L2 Track C/FITUR-BARU — tidak di-sweep.
 - Polish pasca-sweep (empty-state visual, micro-interaction) → catat saat T7/T12.
+
+**Backlog dari ACC PREP Tahap C (16 Des 2026 — tanpa ACC tidak dibuka):**
+
+- **Sinkronisasi 7 token legacy di shared components** (15 berkas: `components/**`
+  8 + `components/ui/*` 6 + `lib/auth.tsx`; + `index.css:163` `@apply ... text-ink`)
+  → baru setelah itu 7 token (`primary-soft`, `ink`, `muted`, `success`,
+  `warning`, `danger`, `info`) dapat dihapus dari `@theme`; butuh ACC cycle
+  terpisah + regresi visual penuh (Button/Badge/Card/Input/sidebar/header/
+  bottom-nav/LaporanShell/stock drawer — dipakai semua halaman).
+- **GAP Fase 2 (backlog B — triage mingguan; bukan cycle ini)**: Beranda task
+  card inline actions (Kirim Pengingat WA / Lunas / Isi Resi & Kirim WA /
+  Link Tracking) + task Peringatan Stok Rendah; Produk & Stok: baris HPP di
+  kartu, kategori chips + Urutkan, quick +/- stok, Katalog Publik Quick Bar +
+  Bagikan, Batas minimum + CTA Tambah Stok; Form: toggle switch katalog &
+  tombol sticky "Simpan ke Daftar" (visual parity).
+- **FITUR-BARU Fase 2 (backlog C — evaluasi/amendemen blueprint/ACC)**: Beranda
+  "Catat Kas" quick action (TOLAK G2), Jadwal Pekerjaan Hari Ini/Work Mode,
+  badge notif berangka; Produk bundle "Paket Hemat" + "Terkait stok satuan" +
+  "Rincian Bundle"; Form `form_tambah_produk_layanan_hpp`: type switch
+  "Produk Fisik / Jasa & Proyek", field "Garansi Kerja", live margin calculator
+  + "Estimasi Untung Kotor / Item" + badge "Margin x%", badge "HPP Aktif".
+- **Lane aman test-refresh**: refresh smoke katalog S1–S20
+  (`tests/katalog-pelacakan-smoke.spec.ts`), `tests/katalog-smoke.spec.ts`,
+  `tests/g8-smoke.spec.ts` — basi sejak redesign G8h (LESSONS #128); test-only.
