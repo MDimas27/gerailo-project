@@ -432,7 +432,7 @@ export function OrderDetailPage() {
       setTersalinAlamat(true);
       setTimeout(() => setTersalinAlamat(false), 2000);
     } catch {
-      setGalat("Alamat belum bisa disalin ? salin manual.");
+      setGalat("Alamat belum bisa disalin — salin manual.");
     }
   }
   async function salinNomor() {
@@ -441,7 +441,7 @@ export function OrderDetailPage() {
       setTersalinNomor(true);
       setTimeout(() => setTersalinNomor(false), 2000);
     } catch {
-      setGalat("Nomor belum bisa disalin ? salin manual.");
+      setGalat("Nomor belum bisa disalin — salin manual.");
     }
   }
   const bisaKirim = ["DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM"].includes(order.status);
@@ -643,7 +643,7 @@ export function OrderDetailPage() {
   return (
     <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-4 px-5 py-6 pb-28">
       <Link className="font-label-md font-semibold text-label-md text-primary" to="/orders">
-        ? Daftar pesanan
+        ← Daftar pesanan
       </Link>
 
       {/* D1 Header ringkas */}
@@ -653,29 +653,29 @@ export function OrderDetailPage() {
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-wider text-text-secondary">Detail Pesanan</p>
             <div className="mt-1 flex items-center gap-2">
-              <h1 className="font-headline-md font-bold tabular-nums text-headline-md tracking-tight text-on-surface">#{order.nomor}</h1>
+              <h1 className="font-currency-display text-headline-sm text-on-surface tracking-tight">#{order.nomor}</h1>
               <button type="button" data-g8h="d1-salin-nomor" aria-label="Salin nomor pesanan" className="inline-flex size-7 items-center justify-center rounded-md text-text-secondary hover:bg-surface-container" onClick={() => void salinNomor()}>
                 {tersalinNomor ? <Check className="size-3.5 text-status-success" /> : <Copy className="size-3.5" />}
               </button>
             </div>
             <p className="mt-1 flex items-center gap-1.5 text-[11px] text-text-secondary">
-              <Clock className="size-3" /> {tglDibuat} ? {Array.isArray(order.metode_bayar) ? order.metode_bayar.join(", ") : order.metode_bayar}
+              <Clock className="size-3" /> {tglDibuat} · {Array.isArray(order.metode_bayar) ? order.metode_bayar.join(", ") : order.metode_bayar}
             </p>
           </div>
           <span data-g8h="d1-pill" className={
-            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-semibold " +
+            "inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-label-sm text-label-sm " +
             (sisa <= 0n
               ? "bg-emerald-50 text-status-success"
               : order.status === "BATAL"
                 ? "bg-red-50 text-status-danger"
-                : "bg-[#fffbeb] text-[#d97706]")
+                : "bg-amber-50 text-status-warning")
           }>
             <span className={"size-1.5 rounded-full " + (sisa <= 0n ? "bg-status-success" : order.status === "BATAL" ? "bg-status-danger" : "bg-status-warning")} />
             {sisa <= 0n ? "Lunas" : order.status === "BATAL" ? "Dibatalkan" : order.sudah_dibayar > 0n ? "Menunggu Pelunasan" : "Belum Bayar"}
           </span>
         </div>
         <p className="mt-3 text-sm text-text-secondary">
-          {order.nama_pelanggan} ? {order.telepon_pelanggan}
+          {order.nama_pelanggan} · {order.telepon_pelanggan}
         </p>
       </Card>
 
@@ -684,7 +684,7 @@ export function OrderDetailPage() {
         <div className="flex items-center justify-between gap-2">
           <p className="font-label-lg font-semibold text-label-lg text-on-surface">Alur pesanan</p>
           {stepper ? (
-            <span data-g8h="d2-badge-langkah" className="inline-flex items-center rounded-full bg-[#fffbeb] px-2.5 py-1 text-[11px] font-semibold text-[#d97706]">
+            <span data-g8h="d2-badge-langkah" className="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 font-label-sm text-label-sm font-semibold text-status-warning">
               Langkah {stepper.filter((t) => t.status === "selesai").length + (stepper.some((t) => t.status === "aktif") ? 1 : 0)} dari {stepper.length}
             </span>
           ) : null}
@@ -701,11 +701,11 @@ export function OrderDetailPage() {
                   <span
                     data-g8h={selesai ? "d2-dot-done" : aktif ? "d2-dot-active" : undefined}
                     className={
-                      "flex size-9 items-center justify-center rounded-full " +
+                      "flex w-7 h-7 items-center justify-center rounded-full " +
                       (selesai
-                        ? "bg-primary-container text-white"
+                        ? "bg-primary-container text-on-primary shadow-xs"
                         : aktif
-                          ? "bg-[#f59e0b] text-white"
+                          ? "bg-amber-500 text-on-primary shadow-md animate-bounce"
                           : "bg-surface-container text-text-secondary")
                     }
                   >
@@ -723,11 +723,11 @@ export function OrderDetailPage() {
           </ol>
         ) : (
           <p className="mt-2 font-body-sm text-body-sm text-text-secondary">
-            {order.status === "BATAL" ? "Pesanan dibatalkan ? alur kerja tidak berjalan." : "Konfirmasi pesanan untuk memulai alur kerja."}
+            {order.status === "BATAL" ? "Pesanan dibatalkan — alur kerja tidak berjalan." : "Konfirmasi pesanan untuk memulai alur kerja."}
           </p>
         )}
         {order.status === "DIKIRIM" || order.status === "SELESAI" ? (
-          <p className="mt-2 font-body-sm text-body-sm text-text-secondary">Kurir: {order.kurir_nama ?? "-"} ? Resi: {order.nomor_resi ?? "-"}</p>
+          <p className="mt-2 font-body-sm text-body-sm text-text-secondary">Kurir: {order.kurir_nama ?? "-"} · Resi: {order.nomor_resi ?? "-"}</p>
         ) : null}
       </Card>
 
@@ -756,14 +756,14 @@ export function OrderDetailPage() {
                     key={p.k}
                     type="button"
                     data-g8h={aktif ? "d3-pill-aktif" : undefined}
-                    className={"min-h-9 rounded-lg border px-3 text-sm font-semibold transition-colors " + (aktif ? "border-primary-container bg-white text-primary" : "border-border bg-white text-text-secondary hover:bg-surface-container-low")}
+                    className={"h-9 rounded-lg border px-2.5 font-label-sm text-label-sm font-semibold transition-colors " + (aktif ? "border-primary-container bg-secondary-container/60 text-primary" : "border-border bg-surface text-on-surface-variant hover:bg-surface-container-low")}
                     onClick={() => { setFormBayar((v) => ({ ...v, jenis: p.k, kanal: p.k === "COD" ? "COD" : v.kanal === "COD" ? "MANUAL" : v.kanal })); if (sisa > 0n && order.status !== "BATAL" && order.status !== "SELESAI") setModalLunas(true); }}
                   >
                     {p.label}
                   </button>
                 );
               })}
-              <span className={"inline-flex items-center rounded-lg px-3 text-[11px] font-semibold " + (sisa <= 0n ? "bg-emerald-50 text-status-success" : "bg-[#fffbeb] text-[#d97706]")}>
+              <span className={"inline-flex items-center rounded-lg px-3 text-[11px] font-semibold " + (sisa <= 0n ? "bg-emerald-50 text-status-success" : "bg-amber-50 text-status-warning")}>
                 {sisa <= 0n ? "Lunas" : "Belum Lunas"}
               </span>
             </div>
@@ -788,7 +788,7 @@ export function OrderDetailPage() {
                       <p className="text-[11px] text-text-secondary">{selesai ? "Selesai" : aktif ? "Tahap aktif" : "Terkunci"}</p>
                     </div>
                   </div>
-                  <span className={"rounded-full px-2 py-0.5 text-[10px] font-semibold " + (aktif ? "bg-secondary-container text-on-secondary-container" : selesai ? "bg-[#ecfdf5] text-[#15803d]" : "bg-surface-container text-text-secondary")}>
+                  <span className={"rounded-full px-2 py-0.5 text-[10px] font-semibold " + (aktif ? "bg-secondary-container text-on-secondary-container" : selesai ? "bg-emerald-50 text-status-success" : "bg-surface-container text-text-secondary")}>
                     {selesai ? "Selesai" : aktif ? "Aktif" : "Terkunci"}
                   </span>
                 </div>
@@ -829,7 +829,7 @@ export function OrderDetailPage() {
             ) : null}
             <div className="ml-auto" />
             {bisaBatal ? (
-              <Button type="button" variant="ghost" size="sm" disabled={busy} className="text-status-danger" onClick={() => void jalankan(() => supabase.rpc("cancel_order", { p_order_id: order.id }), "Order dibatalkan.")}>Batalkan Pesanan</Button>
+              <Button type="button" variant="ghost" disabled={busy} className="h-11 rounded-xl bg-error-container/50 px-3 font-label-md text-label-md font-semibold text-status-danger hover:bg-error-container" onClick={() => void jalankan(() => supabase.rpc("cancel_order", { p_order_id: order.id }), "Order dibatalkan.")}>Batalkan Pesanan</Button>
             ) : null}
           </div>
         </div>
@@ -839,7 +839,7 @@ export function OrderDetailPage() {
       <Card className="p-4">
         <p className="font-label-lg font-semibold text-label-lg text-on-surface">Pelanggan & Pengiriman</p>
         <div className="mt-3 flex items-start gap-3">
-          <span data-g8h="d4-avatar" className="flex size-11 shrink-0 items-center justify-center rounded-full bg-secondary-container font-label-lg font-semibold text-on-secondary-container">
+          <span data-g8h="d4-avatar" className="flex w-11 h-11 shrink-0 items-center justify-center rounded-full bg-secondary-container font-headline-sm text-headline-sm text-on-secondary-container">
             {inisial(order.nama_pelanggan)}
           </span>
           <div className="min-w-0 flex-1">
@@ -849,7 +849,7 @@ export function OrderDetailPage() {
         </div>
         <div className="mt-3 flex flex-wrap gap-2 no-print">
           {nomorWa ? (
-            <a data-g8h="d4-wa" className="inline-flex min-h-9 items-center justify-center gap-1.5 rounded-lg bg-[#ecfdf5] px-3 font-label-md font-semibold text-label-md text-[#15803d]" href={`https://wa.me/${nomorWa}`} rel="noopener noreferrer" target="_blank">
+            <a data-g8h="d4-wa" className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-50 px-3 font-label-md text-label-md text-status-success transition-colors hover:bg-emerald-100" href={`https://wa.me/${nomorWa}`} rel="noopener noreferrer" target="_blank">
               <MessageCircle aria-hidden="true" className="size-3.5" /> WhatsApp
             </a>
           ) : null}
@@ -859,7 +859,7 @@ export function OrderDetailPage() {
             </a>
           ) : null}
         </div>
-        <div className="mt-3 rounded-xl bg-background p-3" data-g8h="d4-alamat">
+        <div className="mt-1 flex flex-col gap-space-sm rounded-lg bg-background p-space-md" data-g8h="d4-alamat">
           <div className="flex items-start gap-2">
             <MapPin className="mt-0.5 size-4 shrink-0 text-text-secondary" />
             <div className="min-w-0 flex-1">
@@ -884,7 +884,7 @@ export function OrderDetailPage() {
       <Card className="p-4">
         <div className="flex items-center justify-between gap-2">
           <p className="font-label-lg font-semibold text-label-lg text-on-surface">Item Pesanan ({order.items.length} produk)</p>
-          <span data-g8h="d5-badge-stok" className="inline-flex items-center rounded-full bg-[#ecfdf5] px-2.5 py-1 text-[10px] font-semibold text-[#15803d]">Stok Berkurang Otomatis</span>
+          <span data-g8h="d5-badge-stok" className="inline-flex items-center rounded-full bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-status-success">Stok Berkurang Otomatis</span>
         </div>
         <div className="mt-3 flex flex-col divide-y divide-border">
           {order.items.map((item) => {
@@ -916,7 +916,7 @@ export function OrderDetailPage() {
         <div className="mt-3 flex flex-col gap-2 text-sm">
           <div className="flex justify-between text-text-secondary"><span>Subtotal Produk ({order.items.length} item)</span><span className="tabular-nums">{formatRupiah(order.total - order.ongkir)}</span></div>
           <div className="flex justify-between text-text-secondary"><span>Ongkos Kirim ({order.kurir_nama || "—"} )</span><span className="tabular-nums">{formatRupiah(order.ongkir)}</span></div>
-          <div className="flex justify-between border-t border-border pt-2 font-semibold text-on-surface"><span>Total Tagihan</span><span data-g8h="d6-total" className="tabular-nums text-primary-container">{formatRupiah(order.total)}</span></div>
+          <div className="pt-2 flex justify-between items-center font-headline-sm text-headline-sm text-on-surface"><span>Total Tagihan</span><span data-g8h="d6-total" className="tabular-nums text-primary-container">{formatRupiah(order.total)}</span></div>
           <div className="flex justify-between text-text-secondary"><span>Sudah dibayar</span><span className="tabular-nums">{formatRupiah(order.sudah_dibayar)}</span></div>
           <div className="flex justify-between font-semibold text-on-surface"><span>Sisa</span><span className="tabular-nums">{formatRupiah(sisa)}</span></div>
         </div>
@@ -929,7 +929,7 @@ export function OrderDetailPage() {
               {order.payments.map((payment) => (
                 <div key={payment.id} className="flex items-start justify-between gap-2 text-sm">
                   <div>
-                    <p className="font-medium text-on-surface">{payment.jenis} ? {payment.kanal}</p>
+                    <p className="font-medium text-on-surface">{payment.jenis} · {payment.kanal}</p>
                     <p className="text-[11px] text-text-secondary">{new Date(payment.created_at).toLocaleString("id-ID")}</p>
                     {payment.bukti_path ? <BuktiPembayaran path={payment.bukti_path} /> : null}
                   </div>
@@ -950,13 +950,13 @@ export function OrderDetailPage() {
 
       {/* D7 Callout piutang */}
       {sisa > 0n && order.status !== "BATAL" ? (
-        <Card className="no-print border border-[#fcd6a5] bg-[#fffbeb] p-4" data-g8h="d7-callout">
+        <Card className="no-print flex flex-col gap-1.5 rounded-xl bg-amber-50 p-space-md" data-g8h="d7-callout">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-[#fcd6a5] text-[#d97706]"><AlertTriangle className="size-4" /></span>
+            <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-status-warning"><AlertTriangle className="size-4" /></span>
             <div className="flex-1">
               <p className="font-label-lg font-semibold text-label-lg text-status-warning">Sisa Tagihan Belum Lunas</p>
               <p className="mt-1 text-sm text-text-secondary">Pelanggan masih memiliki kewajiban pembayaran sebesar:</p>
-              <p data-g8h="d7-angka" className="mt-1 text-2xl font-bold tabular-nums text-[#d97706]">{formatRupiah(sisa)}</p>
+              <p data-g8h="d7-angka" className="mt-1 text-2xl font-bold tabular-nums text-status-warning">{formatRupiah(sisa)}</p>
               <p className="mt-1 text-[11px] text-text-secondary">Tagih via WhatsApp atau catat pelunasan setelah dana masuk.</p>
             </div>
           </div>
@@ -969,14 +969,14 @@ export function OrderDetailPage() {
 
       {/* D8 Sticky action bar (bersyarat + no-print) */}
       {tampilSticky ? (
-        <div data-g8h="d8-sticky" className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-border bg-surface/95 px-4 py-3 backdrop-blur">
+        <div data-g8h="d8-sticky" className="no-print fixed bottom-0 left-0 right-0 z-40 bg-surface/95 p-space-md shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-lg">
           <div className="mx-auto flex w-full max-w-3xl items-center gap-2">
             {nomorWa ? (
-              <a data-g8h="d8-tagih-wa" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl" style={{ backgroundColor: "#bdecf2", color: "#415e5b" }} href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(templateUpdateWa({ status: order.status, nomor: order.nomor, shareToken: order.share_token, total: order.total, sudahDibayar: order.sudah_dibayar, kurirNama: order.kurir_nama, nomorResi: order.nomor_resi, adaLaporanPending: order.adaLaporanPending }, window.location.origin))}`} rel="noopener noreferrer" target="_blank">
+              <a data-g8h="d8-tagih-wa" className="inline-flex h-12 flex-1 items-center justify-center gap-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-sm transition-all hover:bg-secondary-fixed-dim active:scale-95" href={`https://wa.me/${nomorWa}?text=${encodeURIComponent(templateUpdateWa({ status: order.status, nomor: order.nomor, shareToken: order.share_token, total: order.total, sudahDibayar: order.sudah_dibayar, kurirNama: order.kurir_nama, nomorResi: order.nomor_resi, adaLaporanPending: order.adaLaporanPending }, window.location.origin))}`} rel="noopener noreferrer" target="_blank">
                 <Send className="size-4" /> Tagih via WA
               </a>
             ) : null}
-            <button type="button" data-g8h="d8-catat-lunas" className="inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-[#0f766e] px-4 font-label-md font-semibold text-label-md text-white" onClick={() => { setFormBayar((v)=>({ ...v, jenis: sisa>0n && order.sudah_dibayar>0n ? "PELUNASAN" : v.jenis, jumlah: String(sisa) })); setModalLunas(true); }}>
+            <button type="button" data-g8h="d8-catat-lunas" className="inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-primary-container px-4 font-label-lg font-semibold text-label-lg text-on-primary shadow-md transition-all hover:bg-primary active:scale-[0.99]" onClick={() => { setFormBayar((v)=>({ ...v, jenis: sisa>0n && order.sudah_dibayar>0n ? "PELUNASAN" : v.jenis, jumlah: String(sisa) })); setModalLunas(true); }}>
               <Wallet className="size-4" /> Catat Lunas
             </button>
           </div>
@@ -996,7 +996,7 @@ export function OrderDetailPage() {
                 <p className="text-[11px] font-semibold uppercase tracking-wide text-text-secondary">Sisa Tagihan</p>
                 <p className="text-xl font-bold tabular-nums text-on-surface">{formatRupiah(sisa)}</p>
               </div>
-              <span data-g8h="d9-badge-pelunasan" className="rounded-full bg-[#fef3c7] px-2.5 py-1 text-[11px] font-semibold text-[#d97706]">Pelunasan Akhir</span>
+              <span data-g8h="d9-badge-pelunasan" className="rounded-full bg-amber-50 px-2.5 py-1 font-label-sm text-label-sm font-semibold text-status-warning">Pelunasan Akhir</span>
             </div>
             <div className="flex flex-col gap-3">
               <div className="grid gap-2 sm:grid-cols-2">
