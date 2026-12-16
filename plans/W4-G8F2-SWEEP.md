@@ -18,8 +18,9 @@
 > HIJAU computed; regresi 11 suite hijau staging & produksi keduanya; review
 > gabungan A+B **MERGE 11 Des** — `docs/evidence/g8f2/review.json`) · GATE PREP
 > **ACC founder 10 Des** · GATE PLAN **ACC + 3 catatan arsitek** · **TAHAP C
-> (Modul 1) = DRAFT 16 Des — PLAN MENUNGGU GATE PLAN ACC** (OPSI B: sweep routes
-> saja; 7 token legacy DITAHAN; SSoT v2.8; production gate terpisah).
+> (Modul 1) = SELESAI STAGING — REVIEW MERGE 16 Des** (OPSI B: sweep routes
+> saja; 7 token legacy DITAHAN; SSoT v2.8; review `review-tahap-c.json`;
+> **production gate T15 terpisah** — belum ada tag produksi).
 
 ## Tujuan sesi
 
