@@ -1,6 +1,6 @@
 # W4-FASE3-AUDIT — Audit Read-Only Seluruh Route vs Stitch Aktif (Modul 2: Fase 3 Sisa)
 
-> Dibuat oleh `/ecc-plan` pada 16 Des 2026 · status: **DRAFT — MENUNGGU GATE PLAN ACC**
+> Dibuat oleh `/ecc-plan` pada 16 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE 16 Des 2026 (audit read-only; bukan implementasi)**
 > Prasyarat: **GATE PREP ACC founder 16 Des 2026** (Q1–Q5 mengikat, lihat §Keputusan founder).
 > Konvensi cycle: **`fase-3-audit`** · Folder evidence: `docs/evidence/fase-3-audit/`.
 > Sifat sesi: **AUDIT READ-ONLY** — tanpa implementasi, tanpa kode, tanpa migrasi, tanpa test baru, tanpa deploy produksi.
@@ -136,13 +136,13 @@ Kondisi setelah sesi selesai:
 
 | # | Task | Jenis | File utama | Commit | Selesai |
 |---|---|---|---|---|---|
-| 0 | **PLAN** — file `plans/W4-FASE3-AUDIT.md` ini disetujui founder (GATE PLAN ACC). Tidak ada perubahan kode/evidence sebelum ACC. | docs/gate | `plans/W4-FASE3-AUDIT.md` | (plan; commit setelah ACC bersama T1 atau terpisah) | [ ] |
-| 1 | **T1 — Verifikasi project Stitch aktif + rekonsiliasi inventaris 33 route + kerangka `audit-map.json`** — panggil `get_project` ke `9722280792257201400`; catat metadata (id, nama, updateTime, jumlah layar/instance) di `audit-map.json.meta.stitch`; bila gagal → STOP. Enumerasi `apps/web/src/routes/*.tsx` aktual (**33 file**, rekonsiliasi brief 31 + 2 tambahan `auth-verify.tsx`, `onboarding-cepat.tsx`); daftar semua entri dengan `status_cakupan`: `audit` (21 seller), `admin-status-saja` (2), `dipotong` (10 file) = 33 + alasan Q1; daftar layar Stitch acuan + timestamp delta-map 7 Des; simpan kerangka `audit-map.json` (metadata + inventaris route/layar, belum klasifikasi elemen). | audit/evidence | `docs/evidence/fase-3-audit/audit-map.json` | `fase-3: T1 verifikasi Stitch + inventaris route` | [ ] |
-| 2 | **T2 — Audit elemen per route (23 file in-scope)** — baca setiap file route in-scope + `design/stitch/**/code.html` + `delta-map.json` (hanya file yang diizinkan; **DILARANG** membuka `index.css`/`@theme`/`components/**`/`LaporanShell`/shared/hooks/lib/worker/packages). Untuk setiap route: petakan layar Stitch (atau tandai `tidak-ada-layar-stitch` — gap list); catat elemen visual **per elemen** (bukan per halaman): nama elemen, kutipan/kelas desain + baris, implementasi `file:line`, klasifikasi `GAP` / `FITUR-BARU` / `visual parity` / `sesuai` / `tidak-ada-layar-stitch` / `dipotong`, status (ada/berbeda/belum), catatan; admin internal = `status-saja` tanpa usulan gap; verifikasi tidak ada klaim tanpa `file:line`. Update `audit-map.json`. | audit/evidence | `docs/evidence/fase-3-audit/audit-map.json` | `fase-3: T2 audit elemen route` | [ ] |
-| 3 | **T3 — `delta-vs-stitch.json` (hanya delta)** — turunkan daftar delta dari `audit-map.json`: hanya elemen yang berbeda/belum ada (GAP / FITUR-BARU / visual parity) + daftar skema `dipotong` Q1 + layar Stitch tanpa route yang memang backlog; tiap delta wajib memuat id, route `file:line`, desain `file:line`, elemen, kategori, status, dasar dokumen (`STITCH-DESIGN.md`/`UI-UX.md`/blueprint read-only), usulan backlog (B/C/none), catatan; **tanpa solusi implementasi**. JSON valid, nol PII/secret. | evidence | `docs/evidence/fase-3-audit/delta-vs-stitch.json` | `fase-3: T3 delta vs Stitch` | [ ] |
-| 4 | **T4 — `prioritas-rekomendasi.json`** — susun prioritas berbukti: (a) **GAP visual parity** yang data/fungsinya sudah ada dan **tidak butuh DB/enum** (kandidat implementasi module berikutnya), (b) **GAP-logic/backlog B** (butuh state/filter/alur — triage), (c) **FITUR-BARU/backlog C** (butuh amendemen blueprint/ACC); sertakan route, elemen, alasan prioritas, dependensi (DB? none?), estimasi S/M/L, risiko/stop condition, dan **rekomendasi module berikutnya** (1 kandidat utama + alternatif) yang diserahkan kepada founder — bukan keputusan otomatis. Daftar potong Q1 tidak dihitung. | evidence | `docs/evidence/fase-3-audit/prioritas-rekomendasi.json` | `fase-3: T4 prioritas dan rekomendasi` | [ ] |
-| 5 | **T5 — `README.md` + verifikasi output audit** — tulis ringkasan + metodologi + sumber + waktu audit + metadata `get_project` + rekonsiliasi 33 vs 31 + definisi klasifikasi + batasan (audit statis, tanpa runtime/device; screenshot opsional hanya bila drift signifikan) + cara verifikasi; validasi 3 JSON parse; cek semua 33 route tercatat (21 seller audit + 2 admin-status-saja + 10 dipotong), tiap delta punya `file:line` dua sisi, nol PII/secret; cek `git diff --name-only` hanya evidence (nol `apps/`, `packages/`, `supabase`, `index.css`, `components`, `LaporanShell`, `main.tsx`, `vite.config`, `.github`); catat CI docs-only bila push. Screenshots hanya jika drift signifikan (mask PII). | evidence | `docs/evidence/fase-3-audit/README.md`, `screenshots/` (opsional) | `fase-3: T5 README dan verifikasi evidence` | [ ] |
-| 6 | **T6 — Review ringan + penutup `/ecc-laporan` (setelah T5)** — `/ecc-review` docs-only: evidence lengkap, nol perubahan kode/DB/test; verdict MERGE dicatat di `README.md` (tanpa file review terpisah bila tidak diperlukan); `/ecc-laporan`: tandai checkbox plan `[x]`, update `AGENTS.md` status singkat, tambah entri `LESSONS-LEARNED.md` append-only (nomor berikutnya setelah #134 — cek grep terakhir), **tanpa** mengubah `docs/SSOT/Gerailo_Blueprint.md`/blueprint (audit tidak mengubah SSoT; rekomendasi = bahan keputusan). Tidak ada tag/deploy produksi. | docs/close | `plans/W4-FASE3-AUDIT.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `docs(fase-3): T6 penutup audit` | [ ] |
+| 0 | **PLAN** — file `plans/W4-FASE3-AUDIT.md` ini disetujui founder (GATE PLAN ACC). Tidak ada perubahan kode/evidence sebelum ACC. | docs/gate | `plans/W4-FASE3-AUDIT.md` | (plan; commit setelah ACC bersama T1 atau terpisah) | [x] |
+| 1 | **T1 — Verifikasi project Stitch aktif + rekonsiliasi inventaris 33 route + kerangka `audit-map.json`** — panggil `get_project` ke `9722280792257201400`; catat metadata (id, nama, updateTime, jumlah layar/instance) di `audit-map.json.meta.stitch`; bila gagal → STOP. Enumerasi `apps/web/src/routes/*.tsx` aktual (**33 file**, rekonsiliasi brief 31 + 2 tambahan `auth-verify.tsx`, `onboarding-cepat.tsx`); daftar semua entri dengan `status_cakupan`: `audit` (21 seller), `admin-status-saja` (2), `dipotong` (10 file) = 33 + alasan Q1; daftar layar Stitch acuan + timestamp delta-map 7 Des; simpan kerangka `audit-map.json` (metadata + inventaris route/layar, belum klasifikasi elemen). | audit/evidence | `docs/evidence/fase-3-audit/audit-map.json` | `fase-3: T1 verifikasi Stitch + inventaris route` | [x] |
+| 2 | **T2 — Audit elemen per route (23 file in-scope)** — baca setiap file route in-scope + `design/stitch/**/code.html` + `delta-map.json` (hanya file yang diizinkan; **DILARANG** membuka `index.css`/`@theme`/`components/**`/`LaporanShell`/shared/hooks/lib/worker/packages). Untuk setiap route: petakan layar Stitch (atau tandai `tidak-ada-layar-stitch` — gap list); catat elemen visual **per elemen** (bukan per halaman): nama elemen, kutipan/kelas desain + baris, implementasi `file:line`, klasifikasi `GAP` / `FITUR-BARU` / `visual parity` / `sesuai` / `tidak-ada-layar-stitch` / `dipotong`, status (ada/berbeda/belum), catatan; admin internal = `status-saja` tanpa usulan gap; verifikasi tidak ada klaim tanpa `file:line`. Update `audit-map.json`. | audit/evidence | `docs/evidence/fase-3-audit/audit-map.json` | `fase-3: T2 audit elemen route` | [x] |
+| 3 | **T3 — `delta-vs-stitch.json` (hanya delta)** — turunkan daftar delta dari `audit-map.json`: hanya elemen yang berbeda/belum ada (GAP / FITUR-BARU / visual parity) + daftar skema `dipotong` Q1 + layar Stitch tanpa route yang memang backlog; tiap delta wajib memuat id, route `file:line`, desain `file:line`, elemen, kategori, status, dasar dokumen (`STITCH-DESIGN.md`/`UI-UX.md`/blueprint read-only), usulan backlog (B/C/none), catatan; **tanpa solusi implementasi**. JSON valid, nol PII/secret. | evidence | `docs/evidence/fase-3-audit/delta-vs-stitch.json` | `fase-3: T3 delta vs Stitch` | [x] |
+| 4 | **T4 — `prioritas-rekomendasi.json`** — susun prioritas berbukti: (a) **GAP visual parity** yang data/fungsinya sudah ada dan **tidak butuh DB/enum** (kandidat implementasi module berikutnya), (b) **GAP-logic/backlog B** (butuh state/filter/alur — triage), (c) **FITUR-BARU/backlog C** (butuh amendemen blueprint/ACC); sertakan route, elemen, alasan prioritas, dependensi (DB? none?), estimasi S/M/L, risiko/stop condition, dan **rekomendasi module berikutnya** (1 kandidat utama + alternatif) yang diserahkan kepada founder — bukan keputusan otomatis. Daftar potong Q1 tidak dihitung. | evidence | `docs/evidence/fase-3-audit/prioritas-rekomendasi.json` | `fase-3: T4 prioritas dan rekomendasi` | [x] |
+| 5 | **T5 — `README.md` + verifikasi output audit** — tulis ringkasan + metodologi + sumber + waktu audit + metadata `get_project` + rekonsiliasi 33 vs 31 + definisi klasifikasi + batasan (audit statis, tanpa runtime/device; screenshot opsional hanya bila drift signifikan) + cara verifikasi; validasi 3 JSON parse; cek semua 33 route tercatat (21 seller audit + 2 admin-status-saja + 10 dipotong), tiap delta punya `file:line` dua sisi, nol PII/secret; cek `git diff --name-only` hanya evidence (nol `apps/`, `packages/`, `supabase`, `index.css`, `components`, `LaporanShell`, `main.tsx`, `vite.config`, `.github`); catat CI docs-only bila push. Screenshots hanya jika drift signifikan (mask PII). | evidence | `docs/evidence/fase-3-audit/README.md`, `screenshots/` (opsional) | `fase-3: T5 README dan verifikasi evidence` | [x] |
+| 6 | **T6 — Review ringan + penutup `/ecc-laporan` (setelah T5)** — `/ecc-review` docs-only: evidence lengkap, nol perubahan kode/DB/test; verdict MERGE dicatat di `README.md` (tanpa file review terpisah bila tidak diperlukan); `/ecc-laporan`: tandai checkbox plan `[x]`, update `AGENTS.md` status singkat, tambah entri `LESSONS-LEARNED.md` append-only (nomor berikutnya setelah #134 — cek grep terakhir), **tanpa** mengubah `docs/SSOT/Gerailo_Blueprint.md`/blueprint (audit tidak mengubah SSoT; rekomendasi = bahan keputusan). Tidak ada tag/deploy produksi. | docs/close | `plans/W4-FASE3-AUDIT.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `docs(fase-3): T6 penutup audit` | [x] |
 
 > **Urutan beku**: T1 → T2 → T3 → T4 → T5 → T6, serial. Tidak ada task implementasi.
 > Bila T1 menemukan project Stitch tidak dapat diverifikasi / bukan project aktif →
@@ -204,35 +204,35 @@ implementasi; implementasi nanti (cycle berikutnya) wajib menurunkan golden test
 
 ## Definition of Done — fase-3-audit
 
-- [ ] **GATE PLAN ACC** founder tercatat; tidak ada perubahan kode/evidence sebelum ACC.
-- [ ] **T1** selesai: `get_project` ke `9722280792257201400` sukses + metadata dicatat
+- [x] **GATE PLAN ACC** founder tercatat; tidak ada perubahan kode/evidence sebelum ACC.
+- [x] **T1** selesai: `get_project` ke `9722280792257201400` sukses + metadata dicatat
       di `audit-map.json.meta.stitch`; rekonsiliasi 33 route vs 31 brief tercatat;
       21 seller audit + 2 admin-status-saja + 10 dipotong = 33 dengan alasan Q1.
-- [ ] **T2** selesai: audit elemen per route in-scope dengan kutipan `file:line`
+- [x] **T2** selesai: audit elemen per route in-scope dengan kutipan `file:line`
       desain + implementasi; klasifikasi per elemen `GAP` / `FITUR-BARU` /
       `visual parity` (+ status `sesuai` / `tidak-ada-layar-stitch` / `dipotong`);
       divergensi mengikat tidak dibalik.
-- [ ] **T3** selesai: `delta-vs-stitch.json` hanya delta + bukti dua sisi; tanpa
+- [x] **T3** selesai: `delta-vs-stitch.json` hanya delta + bukti dua sisi; tanpa
       solusi implementasi; nol PII/secret.
-- [ ] **T4** selesai: `prioritas-rekomendasi.json` mengurutkan GAP visual → GAP-logic/B
+- [x] **T4** selesai: `prioritas-rekomendasi.json` mengurutkan GAP visual → GAP-logic/B
       → FITUR-BARU/C + rekomendasi module berikutnya (kandidat utama + alternatif)
       sebagai bahan keputusan founder; tidak ada keputusan implementasi otomatis.
-- [ ] **T5** selesai: 3 JSON valid + `README.md` lengkap (metodologi, batasan,
+- [x] **T5** selesai: 3 JSON valid + `README.md` lengkap (metodologi, batasan,
       rekonsiliasi route, cara verifikasi) + `screenshots/` (hanya bila drift
       signifikan, ter-mask; boleh tidak ada) + verifikasi `git diff --name-only`
       hanya `docs/evidence/fase-3-audit/**` untuk pekerjaan audit.
-- [ ] **Nol perubahan terlarang** sepanjang sesi: `apps/web/src` (selain baca),
+- [x] **Nol perubahan terlarang** sepanjang sesi: `apps/web/src` (selain baca),
       `apps/worker`, `packages/**`, `vite.config.ts`, `.github/**`, `index.css`,
       `components/**`, `LaporanShell`, `main.tsx`, routing, `docs/SSOT/**` = 0 diff.
-- [ ] **Angka kanonik tidak berubah**: pgTAP `Files=32, Tests=942` · Vitest `548`
+- [x] **Angka kanonik tidak berubah**: pgTAP `Files=32, Tests=942` · Vitest `548`
       (76 file) — tidak ada test baru; tidak perlu menjalankan test aplikasi untuk
       audit; bila commit docs memicu CI, catat CI run hijau + bundle tetap.
-- [ ] **Batas waktu**: selesai ≤ **2 hari kerja sejak ACC PREP** (target 18 Des 2026
+- [x] **Batas waktu**: selesai ≤ **2 hari kerja sejak ACC PREP** (target 18 Des 2026
       WIB); tidak ada scope creep; tidak ada implementasi.
-- [ ] **Review & penutup**: `/ecc-review` docs-only verdict MERGE dicatat di
+- [x] **Review & penutup**: `/ecc-review` docs-only verdict MERGE dicatat di
       `README.md`; `/ecc-laporan` menandai plan `[x]`, update `AGENTS.md` + LESSONS
       append-only (nomor setelah #134), tanpa mengubah SSOT/blueprint.
-- [ ] **Tidak ada deploy produksi/tag**; Go-Publish tetap gate Track D terpisah;
+- [x] **Tidak ada deploy produksi/tag**; Go-Publish tetap gate Track D terpisah;
       staging/produksi tidak berubah kode (bundle tetap; catat Worker Version ID
       bila CI docs-only menyebabkan redeploy — pola #119/#133, jujur).
 
@@ -286,3 +286,17 @@ implementasi; implementasi nanti (cycle berikutnya) wajib menurunkan golden test
   DESIGN_SYSTEM** (updateTime 14 Des 2026 06:05:20Z), lebih banyak dari catatan
   `STITCH-DESIGN.md` "23 layar" (baseline 7 Des). Dicatat jujur di
   `audit-map.json.meta.stitch`; acuan audit tetap project aktif ini.
+- **T2 (16 Des 2026) — rekonsiliasi daftar instruksi:** daftar T2 menyebut 22 file
+  (memasukkan `katalog-toko.tsx` & `transaction.tsx` yang dipotong Q1, melewatkan 3 tab
+  keuangan); T2 mengikuti `audit-map.json` T1 yang di-ACC = **23 in-scope**
+  (21 seller + 2 admin status-saja); dicatat di `audit_t2.catatan_rekonsiliasi`.
+- **T5 (16 Des 2026) — catatan jujur verifikasi:** literal `?` di `orders-detail.tsx`
+  ditemukan **8 titik** saat T5 (L435, L444, L646, L662, L678, L726, L730, L932);
+  catatan contoh T2/T3 mencantumkan 7 titik (L932 terlewat di catatan contoh, bukan
+  diubah agar evidence lama tidak ditimpa). Folder evidence berisi **3 JSON + README**
+  (kontrak Q4 dan daftar File Evidence); checklist T5 menyebut "4 file JSON" tidak
+  terpenuhi karena tidak ada JSON ke-4 yang didefinisikan — dicatat di README.
+- **T6 (16 Des 2026) — review ringan MERGE:** evidence lengkap, konsistensi
+  168 → 147 → 147 terverifikasi, rekomendasi top 3 count DESC + GAP logic + FITUR-BARU
+  `blueprint_amendment: true`; nol perubahan kode/DB/SSOT/tag/deploy; status plan
+  SELESAI STAGING; AGENTS + LESSONS #135 ditambahkan append-only.

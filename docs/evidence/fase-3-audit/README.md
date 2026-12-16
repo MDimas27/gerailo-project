@@ -169,3 +169,37 @@
   tidak dibuat karena audit statis); lihat catatan kontrak Q4 di §File Evidence.
 - [x] Tidak ada perubahan kode/DB/test/deploy; angka kanonik tetap pgTAP
   `Files=32, Tests=942` · Vitest `548` (76 file) dari CI hijau terakhir.
+
+## Review Ringan (T6 — 16 Des 2026)
+
+**Verdict: MERGE** (docs-only; audit read-only; tanpa implementasi/tag/deploy).
+
+- [x] **CEK1 — Folder evidence lengkap**: `audit-map.json`, `delta-vs-stitch.json`,
+  `prioritas-rekomendasi.json`, `README.md` ada; `screenshots/` opsional tidak dibuat
+  (audit statis); catatan 3 JSON vs checklist "4 file JSON" tercatat di §File Evidence.
+- [x] **CEK2 — Konsistensi angka**: `audit-map` 33 route / 168 elemen
+  (GAP 133 + FITUR-BARU 14 + visual_parity 21 = 168) → `delta` 147
+  (133 GAP + 14 FITUR-BARU; 21 parity dikecualikan) → `prioritas` 147
+  (124 GAP visual + 9 GAP logic + 14 FITUR-BARU = 147); 21 route audit +
+  2 admin status-saja + 10 dipotong = 33 route.
+- [x] **CEK3 — Rekomendasi masuk akal**: top 3 GAP visual sesuai count DESC
+  (`orders-detail.tsx` 14, `tab-piutang-ump.tsx` 10, `tab-rekap-harian.tsx` 9);
+  GAP logic dipisah dengan `needs_backend`/`depends_on` (8 false, 1 true — kuota AI);
+  14 FITUR-BARU dalam 12 grup semua `blueprint_amendment: true` + periphery
+  `backlog C`; legacy reports ditandai dapat ditunda.
+- [x] **CEK4 — Nol perubahan terlarang**: `git diff --name-only 41d4c89..HEAD`
+  terhadap area terlarang (`index.css`/`@theme`, `components/**`, `LaporanShell`,
+  shared, `lib`, `main.tsx`, routing, Worker, packages, `vite.config.ts`, `.github`,
+  `docs/SSOT/**`) = **0 file**; nol perubahan kode/DB/test.
+- [x] **CEK5 — Gate lokal hijau**: `pnpm lint` **0 error** (9 warning pre-existing);
+  `pnpm typecheck` **hijau**; semua 3 JSON valid.
+- [x] **CEK6 — PII/secret bersih**: pemindaian 3 JSON — telepon-like 0, email-like 0,
+  secret-like 0; context T3 disanitasi.
+- [x] **CEK7 — Batas metode & anggaran**: audit statis tanpa runtime/device/computed;
+  selesai ≤2 hari kerja sejak ACC PREP (16 Des 2026); tidak ada implementasi,
+  tidak ada tag, tidak ada deploy produksi.
+- [x] **CEK8 — Catatan jujur**: literal `?` di `orders-detail.tsx` = **8 titik**
+  (L435, L444, L646, L662, L678, L726, L730, L932; catatan contoh T2/T3 menyebut
+  7 titik — L932 ditemukan T5 dan dicatat di README; evidence T2/T3 tidak diubah).
+  Project Stitch `get_project` = 36 DESIGN + 1 DESIGN_SYSTEM (bukan 23 layar
+  baseline 7 Des); route aktual 33 (bukan 31 brief).
