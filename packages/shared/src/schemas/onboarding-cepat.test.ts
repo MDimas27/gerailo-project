@@ -44,7 +44,7 @@ describe("onboarding-cepat — G8 schema & helper", () => {
     expect(r.success).toBe(true);
     if (r.success) {
       expect(r.data.whatsapp).toBe("6281234567890");
-      expect(r.data.jenis).toBe("produk");
+      expect(r.data.jenis).toBe("campur");
       expect(r.data.contoh_order).toBe(false);
     }
   });
@@ -60,11 +60,35 @@ describe("onboarding-cepat — G8 schema & helper", () => {
     }
   });
 
-  it("jenis hanya 'produk' (Work Mode Jasa/Keduanya ditolak)", () => {
+  it("menerima jenis produk, jasa, campur (3 pilihan onboarding 0033)", () => {
+    for (const jenis of ["produk", "jasa", "campur"] as const) {
+      const r = onboardingCepatSchema.safeParse({
+        nama_usaha: "Dapur Bu Rena",
+        whatsapp: "0812-3456-7890",
+        jenis,
+      });
+      expect(r.success).toBe(true);
+      if (r.success) expect(r.data.jenis).toBe(jenis);
+    }
+  });
+
+  it("menerima jenis legacy (makanan, fashion, kerajinan, lainnya)", () => {
+    for (const jenis of ["makanan", "fashion", "kerajinan", "lainnya"] as const) {
+      const r = onboardingCepatSchema.safeParse({
+        nama_usaha: "Dapur Bu Rena",
+        whatsapp: "0812-3456-7890",
+        jenis,
+      });
+      expect(r.success).toBe(true);
+      if (r.success) expect(r.data.jenis).toBe(jenis);
+    }
+  });
+
+  it("menolak jenis di luar whitelist", () => {
     const r = onboardingCepatSchema.safeParse({
       nama_usaha: "Dapur Bu Rena",
       whatsapp: "0812-3456-7890",
-      jenis: "jasa",
+      jenis: "ngawur",
     });
     expect(r.success).toBe(false);
   });

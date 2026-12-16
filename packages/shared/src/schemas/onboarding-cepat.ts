@@ -1,9 +1,19 @@
 import { z } from "zod";
 
-// M1 Extended E5 — schema Onboarding Cepat 30 Detik (satu layar, ACC C1/C2/C3):
-// nama usaha, nomor WhatsApp (+62), mode hanya "produk" (Work Mode dipotong),
-// checkbox contoh order, slug format CHECK 0017 (unik ditegakkan DB store_profiles).
-export const jenisOnboardingCepat = ["produk"] as const;
+// M1 Extended E6 — Onboarding Cepat 30 Detik (SATU LAYAR, ACC C1).
+// Desain: design/stitch/onboarding_cepat_30_detik/code.html.
+// W4-0033 (ACC 16 Des): 3 jenis usaha (produk/jasa/campur), default 'campur' = "Keduanya"
+// mengikuti Stitch SSoT visual; nilai dikirim ke RPC create_business (whitelist 0033).
+export const jenisOnboardingCepat = [
+  "produk",
+  "jasa",
+  "campur",
+  "makanan",
+  "fashion",
+  "kerajinan",
+  "lainnya",
+] as const;
+export type JenisOnboardingCepat = (typeof jenisOnboardingCepat)[number];
 
 /** Normalisasi nomor WhatsApp Indonesia ke format internasional 62.
  *  Menerima 08xx / 8xx / +62 8xx / 62 8xx (spasi/tanda hubung diabaikan). */
@@ -59,8 +69,8 @@ export const onboardingCepatSchema = z.object({
     })
     .transform((nilai) => normalisasiNomorWhatsapp(nilai) ?? ""),
   jenis: z
-    .literal("produk", { error: "Pilihan jenis tidak didukung" })
-    .default("produk"),
+    .enum(jenisOnboardingCepat, { error: "Pilihan jenis tidak didukung" })
+    .default("campur"),
   contoh_order: z.boolean().default(false),
   slug: z
     .string()

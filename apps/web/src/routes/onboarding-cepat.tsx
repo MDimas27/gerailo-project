@@ -6,6 +6,7 @@ import { onboardingCepatSchema, slugDariNama } from "@gerailo/shared";
 
 import { useBusinesses } from "@/hooks/use-businesses";
 import { supabase } from "@/lib/supabase";
+import { buatUsaha } from "@/lib/api/business";
 import { AuthLayout } from "@/components/auth/auth-layout";
 
 const KELAS_INPUT =
@@ -57,16 +58,11 @@ export function OnboardingCepatPage() {
     setError(null);
     setBusy(true);
     try {
-      const { data: bizId, error: eBiz } = await supabase.rpc("create_business", {
-        p_nama: parsed.data.nama_usaha,
-        p_jenis: "lainnya",
-        p_metode_bayar: "TRANSFER",
+      const bizId = await buatUsaha({
+        nama: parsed.data.nama_usaha,
+        jenis: parsed.data.jenis,
+        metodeBayar: "TRANSFER",
       });
-      if (eBiz || !bizId || typeof bizId !== "string") {
-        setError("Gagal membuat toko. Coba lagi sebentar.");
-        setBusy(false);
-        return;
-      }
 
       // Consent PDP — best effort (jangan halangi pembuatan toko).
       try {

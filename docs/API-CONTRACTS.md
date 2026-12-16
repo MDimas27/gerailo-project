@@ -30,7 +30,7 @@ Web memakai `VITE_WORKER_URL` publik untuk memanggil Worker.
 
 | RPC | Menjamin | Menggantikan |
 |---|---|---|
-| `create_business(p_nama, p_jenis, p_metode_bayar)` | Satu transaksi: usaha + seed 20 akun COA (19 + `4-4030` Pendapatan lain-lain, 0026) + app_settings | alur registrasi M1 |
+| `create_business(p_nama, p_jenis, p_metode_bayar)` | Satu transaksi: usaha + seed 20 akun COA (19 + `4-4030` Pendapatan lain-lain, 0026) + app_settings; **0033** `p_jenis` whitelist 7 nilai `produk`/`jasa`/`campur` + legacy `makanan`/`fashion`/`kerajinan`/`lainnya` (`JENIS_USAHA_TIDAK_VALID` 22023); signature 3-arg tetap; update jenis via REST grant kolom 0002:19 | alur registrasi M1 + onboarding cepat 0033 (default `campur`) |
 | `set_onboarding_step(p_business_id, p_step)` | SECURITY DEFINER pin `search_path`: set `businesses.onboarding_step` (0..2) + `onboarding_selesai=(p_step>=1)`; guard owner (`USAHA_TIDAK_DITEMUKAN` 42501); step invalid 22023; REVOKE public/anon/service_role; GRANT authenticated | onboarding step M1 extended (0030) |
 | `create_product(p_business_id, p_nama, p_harga_jual, p_stok_min?, p_aliases?, p_stok_awal?, p_harga_beli?)` | Satu transaksi: produk + alias + movement MASUK stok awal; kuota paket dicek trigger; guard pemilik usaha | tambah produk M2 |
 | `confirm_draft_order(p_items, p_ongkir, p_dp, p_nama, p_telepon, p_alamat?, p_catatan?, p_metode_bayar[]?, p_due_date?)` | SATU transaksi: dedup customer + order DRAFT + items; harga dari katalog server; klien DILARANG kirim harga/total; `p_metode_bayar` array unik maks. 4 dari TRANSFER/COD/QRIS/LAINNYA | konfirmasi Smart Paste M3 |
