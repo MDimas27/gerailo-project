@@ -97,12 +97,12 @@ export function TabPiutangUmp({
     <>
       {/* Dua kartu ringkasan ala desain. */}
       <div className="mb-3 grid grid-cols-2 gap-2" data-kartu="piutang">
-        <div className="rounded-card border border-border bg-surface p-3">
+        <div className="rounded-xl border-l-4 border-status-warning bg-surface p-4 shadow-sm">
           <p className="font-label-md text-label-md text-on-surface font-semibold">
             Piutang (Sisa Tagihan)
           </p>
           <p
-            className="mt-1 text-lg font-bold text-[#dc2626]"
+            className="font-currency-display text-xl text-status-warning font-bold tabular-nums mt-1 block"
             data-angka={totalPiutang.toString()}
             data-nilai="piutang"
           >
@@ -113,12 +113,12 @@ export function TabPiutangUmp({
             belum lunas
           </p>
         </div>
-        <div className="rounded-card border border-border bg-surface p-3">
+        <div className="rounded-xl border-l-4 border-primary bg-surface p-4 shadow-sm">
           <p className="font-label-md text-label-md text-on-surface font-semibold">
             UMP (DP Diterima)
           </p>
           <p
-            className="mt-1 text-lg font-bold text-on-surface"
+            className="font-currency-display text-xl text-primary font-bold tabular-nums mt-1 block"
             data-angka={totalUmp.toString()}
             data-nilai="ump"
           >
@@ -135,8 +135,8 @@ export function TabPiutangUmp({
             aria-pressed={filter === nilai}
             className={
               filter === nilai
-                ? "rounded-full bg-primary px-3 py-1.5 text-xs font-semibold text-white"
-                : "rounded-full border border-border px-3 py-1.5 text-xs font-semibold text-text-secondary hover:bg-surface-container"
+                ? "px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm"
+                : "px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shrink-0 border border-border hover:bg-surface-container"
             }
             data-filter-piutang={nilai}
             key={nilai}
@@ -170,14 +170,14 @@ export function TabPiutangUmp({
             const metode = (dueRow?.metode_bayar ?? []).map((m) => m.trim().toUpperCase());
             const info = produkByOrder?.[row.order_id];
             const badge = badgeKondisiPiutang({ jatuhTempo: due ?? null, uangMuka: row.uang_muka, metodeBayar: metode, piutang: row.piutang });
-            const toneCls = badge.tone === "danger" ? "bg-[#FEE2E2] text-status-danger" : badge.tone === "warning" ? "bg-[#FEF3C7] text-[#d97706]" : "bg-surface-container text-text-secondary";
+            const toneCls = badge.tone === "danger" ? "bg-[#FEE2E2] text-status-danger" : badge.tone === "warning" ? "bg-[#FEF3C7] text-status-warning" : "bg-surface-container text-text-secondary";
             const teksTagih = templateTagihWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang });
             const tautanTagih = row.piutang > 0n ? tautanWaPelanggan(row.customer_telepon ?? "", teksTagih) : null;
             const teksPengingat = row.piutang > 0n && jatuhTempoTanggal ? templatePengingatWa({ namaPelanggan: row.customer_nama, nomorOrder: row.nomor, sisa: row.piutang, jatuhTempo: jatuhTempoTanggal }) : null;
             const tautanPengingat = teksPengingat ? tautanWaPelanggan(row.customer_telepon ?? "", teksPengingat) : null;
             const total = info?.total ?? (row.piutang + row.uang_muka);
             return (
-              <li className="rounded-card border border-border p-4" data-kartu-piutang data-piutang-item key={row.order_id}>
+              <li className="rounded-xl bg-surface p-space-lg shadow-sm flex flex-col space-y-3" data-kartu-piutang data-piutang-item key={row.order_id}>
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 gap-3">
                     <span aria-hidden="true" data-g8h="p3-avatar" className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-secondary-container font-bold text-primary">
@@ -192,7 +192,7 @@ export function TabPiutangUmp({
                       </p>
                     </div>
                   </div>
-                  <span data-g8h="p3-badge" className={"shrink-0 rounded-full px-2.5 py-1 text-[10px] font-semibold " + toneCls}>{badge.label}</span>
+                  <span data-g8h="p3-badge" className={"shrink-0 rounded px-2 py-0.5 font-label-sm text-[11px] font-semibold " + toneCls}>{badge.label}</span>
                 </div>
                 <div className="mt-3 flex items-center gap-3 rounded-xl bg-surface-container-low p-2.5" data-g8h="p3-strip">
                   <span className="flex size-10 shrink-0 items-center justify-center overflow-hidden rounded-lg bg-surface-container">
@@ -223,7 +223,7 @@ export function TabPiutangUmp({
                 {row.piutang > 0n ? (
                   <div className="mt-3 flex flex-wrap gap-2">
                     {tautanTagih ? (
-                      <a data-g8h="p4-tagih" className="inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-xl bg-[#0f766e] px-3 text-xs font-semibold text-white" href={tautanTagih} rel="noreferrer" target="_blank">
+                      <a data-g8h="p4-tagih" className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary-container px-3 py-2 font-label-md text-label-md text-on-primary shadow-sm" href={tautanTagih} rel="noreferrer" target="_blank">
                         <MessageCircle className="size-3.5" /> Tagih WA
                       </a>
                     ) : null}
@@ -238,7 +238,7 @@ export function TabPiutangUmp({
                         <button className="inline-flex min-h-10 items-center gap-1 rounded-xl border border-border px-3 text-xs font-semibold text-text-secondary" disabled={busyLunas} onClick={() => setKonfirmasi(null)} type="button">Batal</button>
                       </>
                     ) : (
-                      <button data-g8h="p4-catat" className="inline-flex min-h-10 items-center gap-1 rounded-xl bg-[#e4ebf5] px-3 text-xs font-semibold text-[#0f766e] hover:bg-[#d9e2f0]" disabled={busyLunas} onClick={() => setKonfirmasi(row.order_id)} type="button">Catat Lunas</button>
+                      <button data-g8h="p4-catat" className="inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface-container px-3 py-2 font-label-md text-label-md text-primary hover:bg-surface-container-high" disabled={busyLunas} onClick={() => setKonfirmasi(row.order_id)} type="button">Catat Lunas</button>
                     )}
                   </div>
                 ) : null}
@@ -248,7 +248,7 @@ export function TabPiutangUmp({
         </ul>
       )}
       {/* Catatan pemula (mikrocopy eksak desain). */}
-      <p className="mb-3 rounded-control bg-secondary-container/50 px-3 py-2 text-xs text-on-surface">
+      <p className="mb-3 flex items-start gap-2.5 rounded-xl bg-secondary-container/40 p-4 text-xs text-on-surface">
         Catatan: UMP adalah uang muka (DP) yang sudah Anda terima, sedangkan
         Piutang adalah sisa uang yang masih harus dibayar pembeli saat barang
         tiba (COD) atau proyek selesai.
