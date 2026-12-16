@@ -27,6 +27,21 @@
 tertulis → D paralel founder. Setiap merge tetap soak ≥2 hari; **19 Des =
 checkpoint stabilisasi** + keputusan go/no-go promosi.
 
+## RULING UI-FIRST BETA — ACC founder 16 Des 2026 (mengikat)
+
+> Menggantikan gate eksekusi L2 di atas untuk **cycle internal**; Gate Go-Publish tetap terpisah.
+
+| Poin | Keputusan |
+|---|---|
+| Pisah 3 status | **Staging** (kerja) → **Production Deploy** (internal beta, per modul, via CI) → **Go-Publish** (promosi publik, gate Track D terpisah) |
+| Soak/checkpoint/freeze | **Tidak blokir cycle internal**; hanya blokir Go-Publish |
+| Production deploy | Boleh per modul setelah **CI 4/4 + smoke + tag + approval founder** |
+| Yang tetap kaku | Jurnal immutable, BIGINT via `money.ts`, RLS, no-fabrication, RED-first, evidence, CI-only deploy, migrasi forward-only + types |
+| Urutan modul | 1) **G8f-2 Tahap C + audit Fase 2** (Beranda, Produk & Stok, Form Tambah Produk/Layanan HPP) → 2) Fase 3 sisa → 3) Fase 0 Landing v4 → 4) Fase 6 Pusat Notifikasi + Template WA → 5) Fase 7 Work Mode |
+| Lane aman paralel | Refresh smoke katalog S1–S20 |
+
+**Cara kerja per modul**: PREP audit desain Stitch vs implementasi (gap visual / gap fungsional / FITUR-BARU) → PLAN (UI-first; gap fungsional yang ada di blueprint dikerjakan dengan SOP ECC; FITUR-BARU butuh amendemen blueprint/ACC) → EXECUTE serial lane + RED-first → `/ecc-review` MERGE → staging CI → production deploy internal (opsional) → catat evidence/LESSONS. Gerailo.com boleh dipakai internal beta tester; promosi publik menunggu gate Go-Publish.
+
 ## Sprint W1–W4 (arsip sejarah — bukan urutan aktif)
 
 | Periode | Fokus | Deliverable | Kriteria selesai |

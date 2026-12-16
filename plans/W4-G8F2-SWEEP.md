@@ -1,5 +1,7 @@
 # W4-G8F2-SWEEP — Sweep Design System Stitch ke halaman lain (G8f-2)
 
+> **Update 16 Des 2026 — RULING UI-FIRST BETA (ACC founder 16 Des):** Tahap C **tidak lagi menunggu checkpoint 19 Des**; dieksekusi sebagai **Modul 1** (didahului PREP read-only) bersama **audit Fase 2** (Beranda, Produk & Stok, Form Tambah Produk/Layanan HPP). SSoT changelog Tahap C = **v2.8** (v2.7 sudah dipakai W4-0033). Production deploy internal boleh per modul via CI + smoke + tag + approval founder; Go-Publish gate terpisah (`docs/ROADMAP.md` §Ruling UI-FIRST BETA).
+
 > W4-G8F2-SWEEP.md · dibuat oleh /ecc-plan pada 10 Des 2026 · status:
 > **TAHAP A + B SELESAI — PRODUKSI 10 & 11 Des** (A: tag `g8f-2-production-v1` →
 > `15a113d`, CI `48498848924`; B: tag `g8f-2-production-v2` → `41f3a54`, CI
