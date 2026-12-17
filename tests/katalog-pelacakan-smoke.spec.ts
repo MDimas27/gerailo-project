@@ -151,11 +151,13 @@ test("UI-STITCH-2: poles katalog + pelacakan (S1-S20)", async () => {
   const chat = page.locator('a[href*="wa.me"]', { hasText: "Chat Toko" });
   catat("S2 header toko", (await chat.count()) > 0, "nama toko + tombol Chat Toko (kontak) tampil");
 
-  // S3 — grid 2 kolom di viewport HP (390px): kartu produk < 200px.
+  // S3 — layout 1 kolom vertikal di viewport HP (390px), lebar kartu penuh (~358px).
+  // Deviasi beralasan (ACC T1/T4): desain aktif 15 Des katalog_produk_publik/code.html
+  // memakai .flex.flex-col.gap-space-md -> implementasi live konsisten 1 kolom; grid 2 kolom lama sudah basi.
   const kartu = page.locator("article").first();
   await expect(kartu).toBeVisible();
   const box = await kartu.boundingBox();
-  catat("S3 grid 2 kolom HP", Boolean(box && box.width < 200), `lebar kartu ${box?.width ?? 0}px`);
+  catat("S3 daftar 1 kolom vertikal HP", Boolean(box && box.width >= 300), `lebar kartu ${box?.width ?? 0}px`);
   await page.screenshot({ path: join(EVIDENCE, "CEK3-katalog-hp.png"), fullPage: true });
 
   // S4 — harga promo dicoret: promo tampil + harga lama line-through.
@@ -168,13 +170,19 @@ test("UI-STITCH-2: poles katalog + pelacakan (S1-S20)", async () => {
   catat("S5 tanpa angka stok", !/\d+\s*(pcs|unit|buah)/i.test(isi), "regex angka stok tidak muncul");
 
   // S6 — TANPA rating/"terjual N".
-  catat("S6 tanpa rating", !/[★⭐]|terjual\s+\d|4\.\d/i.test(isi), "regex rating tidak muncul");
+  // Guard dipertahankan; regex 4.x dibatasi batas token (#G8i banner "14.00" bukan rating).
+  catat(
+    "S6 tanpa rating",
+    !/[★⭐]|terjual\s+\d|(?:^|\s)4[.,]\d(?:\s|$)/i.test(isi),
+    "regex rating tidak muncul",
+  );
 
   // S7 — TANPA keranjang (putusan B).
   catat("S7 tanpa keranjang", !/Item dipilih/i.test(isi), "bottom bar keranjang tidak ada");
 
   // S8 — tombol WA per produk + teks single-item TIDAK berubah (jalur beli).
-  const wa = page.locator('a[href*="wa.me"]').filter({ hasText: "Pesan via WhatsApp" });
+  // Label live G8h/G8i = "Pesan via WA" (format teks existing katalog-wa.ts tetap).
+  const wa = page.locator('a[href*="wa.me"]').filter({ hasText: "Pesan via WA" });
   const waHref = (await wa.count()) > 0 ? await wa.first().getAttribute("href") : null;
   const waTeks = waHref ? decodeURIComponent(waHref.split("text=")[1] ?? "") : "";
   catat(
@@ -188,8 +196,16 @@ test("UI-STITCH-2: poles katalog + pelacakan (S1-S20)", async () => {
     waTeks.replace(/\n/g, " | ").slice(0, 120),
   );
 
-  // S9 — footer powered-by + legal.
-  catat("S9 footer", /Katalog diterbitkan melalui/i.test(isi) && /Kebijakan Privasi/i.test(isi), "footer + legal tampil");
+  // S9 — OPSI i (ACC founder): footer "diterbitkan melalui Gerailo" dihapus G8i;
+  // assert diupdate ke trust section + sticky CTA "Chat Toko via WA".
+  const stickyCta = page.locator('a[href*="wa.me"]', { hasText: "Chat Toko via WA" });
+  catat(
+    "S9 trust section + sticky CTA (footer dihapus G8i - OPSI i)",
+    /Kenapa Berbelanja di/i.test(isi) &&
+      !/Katalog diterbitkan melalui/i.test(isi) &&
+      (await stickyCta.count()) > 0,
+    "trust section + sticky CTA Chat Toko via WA; footer lama tidak ada",
+  );
 
   // S10 — no-store API katalog + og:image tidak rusak.
   const api = await fetch(`${baseURL}/api/public/catalog/${state.slug}`);
@@ -201,7 +217,8 @@ test("UI-STITCH-2: poles katalog + pelacakan (S1-S20)", async () => {
 
   // S11 — pelacakan: "Status terkini" + 5 label stepper kanonik.
   await page.goto(`${baseURL}/t/${state.shareToken}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.waitForTimeout(1200);
+  // Tunggu konten async tampil (pengganti waitForTimeout 1200ms yang flaky di staging).
+  await expect(page.getByText(/Status terkini/i).first()).toBeVisible({ timeout: 30_000 });
   const isiT = await page.locator("body").innerText();
   const label = ["Pesanan dibuat", "Menunggu pembayaran", "Diproses", "Dikirim", "Selesai"];
   catat("S11 stepper 5 tahap", /Status terkini/i.test(isiT) && label.every((l) => isiT.includes(l)), "Status terkini + 5 label");
