@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\katalog-pelacakan-smoke.spec.ts:139:1 › UI-STITCH-2: poles katalog + pelacakan (S1-S20)
+  1 passed (45.4s)

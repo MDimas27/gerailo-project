@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\katalog-smoke.spec.ts:104:1 › Slice B: katalog publik buyer + seller + og + negatif
+  1 passed (22.5s)

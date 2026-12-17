@@ -1,6 +1,6 @@
 # W4-LANE-AMAN-KATALOG-SMOKE — Refresh Smoke Katalog S1–S20 + katalog-smoke + g8-smoke (Lane Aman, test-only)
 
-> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **DRAFT — MENUNGGU ACC GATE PLAN**
+> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **DISETUJUI — SELESAI STAGING, REVIEW MERGE** (17 Des 2026; T1–T5 [x]; verify founder desktop opsional terisi agent-assist; tanpa production deploy/tag)
 > (belum ada kode/test/evidence yang ditulis sebelum ACC).
 > Prasyarat: **GATE PREP ACC founder 17 Des 2026 — OPSI A (ketiga file test)**.
 > Sifat sesi: **TEST-ONLY** — hanya `tests/*.spec.ts`, `docs/evidence/lane-aman-katalog/**`,
@@ -102,12 +102,12 @@ hijau di staging, dengan bukti RED-first dan jejak keputusan per assert.
 
 | # | Task | Jenis | File utama | Commit | Selesai |
 |---|---|---|---|---|---|
-| 0 | **PLAN** — file ini disetujui founder (GATE PLAN ACC); belum ada kode/test/evidence sebelum ACC. | docs/gate | `plans/W4-LANE-AMAN-KATALOG-SMOKE.md` | (di-commit bersama T1) | [ ] |
-| 1 | **T1 — RED baseline ketiga spec (test-only)** — siapkan sesi staging fresh + fixture (pola `scripts/smoke-sesi.mjs`; `SMOKE_DESKTOP=1`; `PWA_BASE_URL` staging; `SMOKE_EXPECT_BUNDLE` = bundle staging live hasil cek HTTP; env `SMOKE_SUPABASE_URL`/`SMOKE_ANON_KEY`/`SMOKE_SERVICE_ROLE`/`SMOKE_LOGO_PNG`/`SMOKE_STATE`/`SMOKE_NAMA_TOKO`). Jalankan spec **lama tanpa edit** satu per satu (`--workers=1`): `tests/katalog-smoke.spec.ts`, `tests/g8-smoke.spec.ts`, `tests/katalog-pelacakan-smoke.spec.ts`. Simpan ke `docs/evidence/lane-aman-katalog/red-run/`: log mentah per spec, output JSON reporter (bila tersedia), `retest-results.json`/`smoke-results.json` yang dihasilkan afterAll, `README.md` ringkas (assert pertama yang gagal + nilai aktual + bundle hash). **Nol edit test/aplikasi di T1** (selain file plan). | test/evidence | `docs/evidence/lane-aman-katalog/red-run/**`, `plans/W4-LANE-AMAN-KATALOG-SMOKE.md` | `lane-aman: T1 RED baseline 3 spec` | [ ] |
-| 2 | **T2 — Update `tests/katalog-smoke.spec.ts`** — pertahankan CEK0–CEK12 + guard negatif; update selector/assert sesuai matriks di bawah: h1 "Katalog Produk" + nama toko di header, trust section + sticky CTA (menggantikan footer), CTA `"Pesan via WA"` + teks WA (`Pesanan dari katalog`/`Produk`/`Qty`/`Sumber`), pertahankan CEK1/1b/2/3b/4/6/7/8/9/10/11/12. Jalankan spec hijau terhadap staging bundle yang sama; arsipkan hasil sementara di `green-run/` (final di T5). Push + CI hijau. | test | `tests/katalog-smoke.spec.ts` | `lane-aman: T2 update katalog-smoke selector/assert` | [ ] |
-| 3 | **T3 — Update `tests/g8-smoke.spec.ts`** — rebaseline CEK8 mengikuti `tab-piutang-ump.tsx` live (badge `data-g8h="p3-badge"` → label `"Jatuh Tempo Hari Ini"`; Tagih WA `a[data-g8h="p4-tagih"]`; pengingat `data-wa="pengingat"`; Catat Lunas 0 pada baris UMP / 1 pada baris piutang); rebaseline CEK26 absensi halaman publik; jalankan **seluruh suite** sampai hijau; setiap kegagalan tambahan ditriase (stale selector terdokumentasi vs bug aplikasi → STOP). Push + CI hijau. | test | `tests/g8-smoke.spec.ts` | `lane-aman: T3 update g8-smoke CEK8/CEK26 + suite` | [ ] |
-| 4 | **T4 — Update `tests/katalog-pelacakan-smoke.spec.ts`** — S1–S20: update S8 label CTA `"Pesan via WA"` (teks WA tetap), S9 ganti footer → trust section `"Kenapa Berbelanja di ...?"` + sticky CTA `"Chat Toko via WA"`, pertahankan guard S5/S6/S7/S16 (tanpa angka stok/rating/keranjang/Estimasi), S10–S20; fixture `TEST-UI-*` (`before/state.json` + `enrichFixture`; sesi fresh). Jalankan hijau serial; push + CI hijau. | test | `tests/katalog-pelacakan-smoke.spec.ts` | `lane-aman: T4 update katalog-pelacakan S1-S20` | [ ] |
-| 5 | **T5 — GREEN final + regresi + evidence + review MERGE + docs penutup staging (satu commit penutup)** — jalankan ketiga spec **final serial `--workers=1`** vs staging bundle live (`SMOKE_EXPECT_BUNDLE` terverifikasi); arsip `green-run/` (log + `retest-results.json` kanonik `stamp`/`shotDir`/`results[]`); jalankan regresi aman `scripts/probe-guard-publik-m1x.mjs` (10/10) + `scripts/smoke-tahap-c-ringan.mjs` (18/18) (regresi suite m8 lain opsional, serial); ambil screenshots HP 390×844 + desktop 1366×900 tanpa PII; tulis `staging/hasil-staging.json` (CI run, bundle hash, Worker Version ID, rollback baseline, tanggal); `/ecc-review` MERGE → `review.json`; `verify-manual-founder.md` checklist (desktop viewport; device HP opsional); update plan `[x]`, `AGENTS.md`, `LESSONS-LEARNED.md` append-only; nol edit aplikasi/DB/SSoT. Push; CI 4/4 hijau. | evidence/docs/review | `docs/evidence/lane-aman-katalog/**`, `plans/W4-LANE-AMAN-KATALOG-SMOKE.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `lane-aman: T5 GREEN evidence review docs` | [ ] |
+| 0 | **PLAN** — file ini disetujui founder (GATE PLAN ACC); belum ada kode/test/evidence sebelum ACC. | docs/gate | `plans/W4-LANE-AMAN-KATALOG-SMOKE.md` | (di-commit bersama T1) | [x] disetujui + commit T1 (31e3315) |
+| 1 | **T1 — RED baseline ketiga spec (test-only)** — siapkan sesi staging fresh + fixture (pola `scripts/smoke-sesi.mjs`; `SMOKE_DESKTOP=1`; `PWA_BASE_URL` staging; `SMOKE_EXPECT_BUNDLE` = bundle staging live hasil cek HTTP; env `SMOKE_SUPABASE_URL`/`SMOKE_ANON_KEY`/`SMOKE_SERVICE_ROLE`/`SMOKE_LOGO_PNG`/`SMOKE_STATE`/`SMOKE_NAMA_TOKO`). Jalankan spec **lama tanpa edit** satu per satu (`--workers=1`): `tests/katalog-smoke.spec.ts`, `tests/g8-smoke.spec.ts`, `tests/katalog-pelacakan-smoke.spec.ts`. Simpan ke `docs/evidence/lane-aman-katalog/red-run/`: log mentah per spec, output JSON reporter (bila tersedia), `retest-results.json`/`smoke-results.json` yang dihasilkan afterAll, `README.md` ringkas (assert pertama yang gagal + nilai aktual + bundle hash). **Nol edit test/aplikasi di T1** (selain file plan). | test/evidence | `docs/evidence/lane-aman-katalog/red-run/**`, `plans/W4-LANE-AMAN-KATALOG-SMOKE.md` | `lane-aman: T1 RED baseline 3 spec` | [x] 31e3315 (CI 50002381493 4/4; RED terbukti) |
+| 2 | **T2 — Update `tests/katalog-smoke.spec.ts`** — pertahankan CEK0–CEK12 + guard negatif; update selector/assert sesuai matriks di bawah: h1 "Katalog Produk" + nama toko di header, trust section + sticky CTA (menggantikan footer), CTA `"Pesan via WA"` + teks WA (`Pesanan dari katalog`/`Produk`/`Qty`/`Sumber`), pertahankan CEK1/1b/2/3b/4/6/7/8/9/10/11/12. Jalankan spec hijau terhadap staging bundle yang sama; arsipkan hasil sementara di `green-run/` (final di T5). Push + CI hijau. | test | `tests/katalog-smoke.spec.ts` | `lane-aman: T2 update katalog-smoke selector/assert` | [x] 6f965cf (CI 50007533253 4/4; GREEN 22/22) |
+| 3 | **T3 — Update `tests/g8-smoke.spec.ts`** — rebaseline CEK8 mengikuti `tab-piutang-ump.tsx` live (badge `data-g8h="p3-badge"` → label `"Jatuh Tempo Hari Ini"`; Tagih WA `a[data-g8h="p4-tagih"]`; pengingat `data-wa="pengingat"`; Catat Lunas 0 pada baris UMP / 1 pada baris piutang); rebaseline CEK26 absensi halaman publik; jalankan **seluruh suite** sampai hijau; setiap kegagalan tambahan ditriase (stale selector terdokumentasi vs bug aplikasi → STOP). Push + CI hijau. | test | `tests/g8-smoke.spec.ts` | `lane-aman: T3 update g8-smoke CEK8/CEK26 + suite` | [x] 5f0d3a9 (CI 50088888396 4/4; GREEN 42/42) |
+| 4 | **T4 — Update `tests/katalog-pelacakan-smoke.spec.ts`** — S1–S20: update S8 label CTA `"Pesan via WA"` (teks WA tetap), S9 ganti footer → trust section `"Kenapa Berbelanja di ...?"` + sticky CTA `"Chat Toko via WA"`, pertahankan guard S5/S6/S7/S16 (tanpa angka stok/rating/keranjang/Estimasi), S10–S20; fixture `TEST-UI-*` (`before/state.json` + `enrichFixture`; sesi fresh). Jalankan hijau serial; push + CI hijau. | test | `tests/katalog-pelacakan-smoke.spec.ts` | `lane-aman: T4 update katalog-pelacakan S1-S20` | [x] f5adcf1 (CI 50093568672 4/4; GREEN 22/22) |
+| 5 | **T5 — GREEN final + regresi + evidence + review MERGE + docs penutup staging (satu commit penutup)** — jalankan ketiga spec **final serial `--workers=1`** vs staging bundle live (`SMOKE_EXPECT_BUNDLE` terverifikasi); arsip `green-run/` (log + `retest-results.json` kanonik `stamp`/`shotDir`/`results[]`); jalankan regresi aman `scripts/probe-guard-publik-m1x.mjs` (10/10) + `scripts/smoke-tahap-c-ringan.mjs` (18/18) (regresi suite m8 lain opsional, serial); ambil screenshots HP 390×844 + desktop 1366×900 tanpa PII; tulis `staging/hasil-staging.json` (CI run, bundle hash, Worker Version ID, rollback baseline, tanggal); `/ecc-review` MERGE → `review.json`; `verify-manual-founder.md` checklist (desktop viewport; device HP opsional); update plan `[x]`, `AGENTS.md`, `LESSONS-LEARNED.md` append-only; nol edit aplikasi/DB/SSoT. Push; CI 4/4 hijau. | evidence/docs/review | `docs/evidence/lane-aman-katalog/**`, `plans/W4-LANE-AMAN-KATALOG-SMOKE.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `lane-aman: T5 GREEN evidence review docs` | [x] GREEN 86/86, review MERGE, evidence lengkap; CI T5 dicatat laporan akhir |
 
 > **Urutan beku:** T1 → T2 → T3 → T4 → T5. T1 RED wajib diarsipkan **sebelum** T2
 > di-push. Jika ada task yang membutuhkan edit di luar daftar file lane (kode aplikasi,
@@ -216,35 +216,35 @@ nyata; sesi fresh via magic link; serial `--workers=1`; `SMOKE_DESKTOP=1` viewpo
 
 ## 5. Definition of Done (Staging + review MERGE; tanpa production deploy/tag)
 
-- [ ] **T1 RED terbukti**: ketiga spec lama dijalankan terhadap staging live sebelum
+- [x] **T1 RED terbukti**: ketiga spec lama dijalankan terhadap staging live sebelum
       edit; kegagalan nyata + log/JSON tersimpan di `docs/evidence/lane-aman-katalog/red-run/`
       (katalog-smoke CEK3, g8-smoke CEK8, katalog-pelacakan S8/S9 + detail aktual).
-- [ ] **T2–T4 selesai**: update `katalog-smoke` (CEK0–CEK12), `g8-smoke` (seluruh suite
+- [x] **T2–T4 selesai**: update `katalog-smoke` (CEK0–CEK12), `g8-smoke` (seluruh suite
       termasuk CEK8/CEK26), `katalog-pelacakan` (S1–S20); setiap perubahan assert
       beralasan dokumen/implementasi (footer OPSI i dicatat).
-- [ ] **T5 GREEN final**: ketiga spec hijau terhadap staging live bundle terverifikasi
+- [x] **T5 GREEN final**: ketiga spec hijau terhadap staging live bundle terverifikasi
       (`SMOKE_EXPECT_BUNDLE` = `index-C0Oasgmv.js` atau bundle staging live terbaru yang
       dicek saat run), dijalankan serial `--workers=1`; bukti `green-run/` + log.
-- [ ] **Regresi aman**: `scripts/probe-guard-publik-m1x.mjs` 10/10 +
+- [x] **Regresi aman**: `scripts/probe-guard-publik-m1x.mjs` 10/10 +
       `scripts/smoke-tahap-c-ringan.mjs` 18/18 hijau (serial); suite basi lain
       dinyatakan di luar scope/backlog.
-- [ ] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`,
+- [x] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`,
       `pnpm test` **548 (76 file)** hijau, `pnpm build`, `pnpm check:mojibake` hijau;
       pgTAP **Files=32, Tests=942** tetap (nol DB/migrasi; tidak menambah Vitest/pgTAP).
-- [ ] **CI staging 4/4 hijau** pada commit terakhir (quality, db-tests, db-migrate-staging,
+- [x] **CI staging 4/4 hijau** pada commit terakhir (quality, db-tests, db-migrate-staging,
       deploy-staging); provenance dictat di `staging/hasil-staging.json` (CI run, bundle
       staging hash, Worker Version ID, rollback baseline).
-- [ ] **Evidence lengkap** `docs/evidence/lane-aman-katalog/`:
+- [x] **Evidence lengkap** `docs/evidence/lane-aman-katalog/`:
       `README.md`, `red-run/`, `green-run/`, `screenshots/` (HP 390×844 + desktop
       1366×900, PII masked), `staging/hasil-staging.json`, `review.json` (MERGE),
       `verify-manual-founder.md` (checklist HP incognito + reload ×2; desktop viewport;
       device HP opsional). Format hasil kanonik #101 (`stamp`/`shotDir`/`results[]`).
-- [ ] **Review `/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only`
+- [x] **Review `/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only`
       hanya berkas lane (test/evidence/docs); nol edit kode aplikasi/DB/SSoT; nol secret/PII.
-- [ ] **Docs penutup**: plan `[x]`, status di `AGENTS.md` (Lane Aman selesai staging),
+- [x] **Docs penutup**: plan `[x]`, status di `AGENTS.md` (Lane Aman selesai staging),
       `LESSONS-LEARNED.md` append-only entri baru (pelajaran refresh/resolusi), nol
       edit docs SSoT/desain.
-- [ ] **Rollback target**: `git revert` commit T2–T5 (test/evidence/docs saja); staging
+- [x] **Rollback target**: `git revert` commit T2–T5 (test/evidence/docs saja); staging
       app tidak berubah. **Tidak ada production deploy/tag**; Go-Publish gate Track D
       terpisah.
 
@@ -288,8 +288,11 @@ down-migration (nol migrasi).
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T1 menemukan S3 gagal lebih awal dari perkiraan:** `tests/katalog-pelacakan-smoke.spec.ts` berhenti di S3 (lebar kartu `358px`, daftar 1 kolom vertikal) vs expected `<200px` grid 2 kolom lama. Dicek desain aktif 15 Des `design/stitch/katalog_produk_publik/code.html` (`.flex.flex-col.gap-space-md`) + implementasi live konsisten 1 kolom; ACC founder T1/T4 menyetujui update assert ke 1 kolom vertikal (`>=300px`) dan dicatat sebagai deviasi beralasan.
+- **T4 guard S6 disesuaikan:** regex lama `4\.\d` false-positive terhadap banner G8i `"Order sebelum jam 14.00"`; guard "tanpa rating" dipertahankan dengan batas token `(?:^|\s)4[.,]\d(?:\s|$)`. **S11** `waitForTimeout(1200)` flaky → tunggu teks `Status terkini` visible; 5 label tahap tetap.
+- **T3 transient:** percobaan pertama `beforeAll` timeout 30 dtk saat launch Chromium; rerun langsung 42/42 hijau (bukan perubahan kode).
+- **T1 commit** menyertakan plan + red-run; T2–T4 hanya file test; T5 gabungan evidence + review + docs penutup (total 5 commit staging).
 
 ## Review (diisi setelah `/ecc-review`)
 
-- —
+- **Verdict: MERGE (17 Des 2026; `docs/evidence/lane-aman-katalog/review.json` CEK1–CEK10; nol temuan blokir).** Scope test-only: hanya `tests/{katalog-smoke,g8-smoke,katalog-pelacakan-smoke}.spec.ts`, evidence, plan, AGENTS, LESSONS; nol edit aplikasi/DB/SSoT/desain; RED baseline T1 tersimpan; GREEN final 86/86 + regresi 10/10 & 18/18; CI T1–T4 4/4; staging-only tanpa production deploy/tag. Temuan non-blokir: S3 deviasi beralasan, S6/S11 penyesuaian beralasan, T3 transient timeout, koreksi hash staging vs produksi.

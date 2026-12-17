@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F766E" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261217" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261217" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261217" />
+    <link rel="apple-touch-startup-image" href="/branding/splash.png?v=20261217" />
+    <title>Gerailo</title>
+    <style>#pwa-splash{display:none}@media (display-mode:standalone),(display-mode:fullscreen){html:not(.pwa-siap) #pwa-splash{z-index:9999;background-color:#f8fafc;background-image:url(/branding/splash.png?v=20261217);background-position:50%;background-repeat:no-repeat;background-size:contain;display:block;position:fixed;inset:0}}html.pwa-standalone:not(.pwa-siap) #pwa-splash{z-index:9999;background-color:#f8fafc;background-image:url(/branding/splash.png?v=20261217);background-position:50%;background-repeat:no-repeat;background-size:contain;display:block;position:fixed;inset:0}</style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var standalone = false;
+        try {
+          standalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches ||
+            window.navigator.standalone === true;
+        } catch (e) {
+          standalone = false;
+        }
+        if (standalone) root.classList.add("pwa-standalone");
+        function siap() {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              root.classList.add("pwa-siap");
+            });
+          });
+        }
+        if (document.readyState === "complete") {
+          siap();
+        } else {
+          window.addEventListener("load", siap, { once: true });
+        }
+        window.setTimeout(siap, 8000);
+      })();
+    </script>
+    <script type="module" crossorigin src="/assets/index-C0Oasgmv.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DFnnFN9W.css">
+  <link rel="manifest" href="/manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="/registerSW.js"></script>    <meta property="og:type" content="website">
+    <meta property="og:title" content="Toko &quot;Uji&quot; &lt;script&gt;alert(1)&lt;/script&gt;">
+    <meta property="og:description" content="Katalog uji poles UI — data TEST, bukan toko nyata.">
+    <meta property="og:image" content="https://wdpkhhvxroxfiqkikinb.supabase.co/storage/v1/object/public/katalog-media/f60de7f8-4ccf-4d3c-9abf-ef7262c881eb/66cc8b66-b895-4dc6-aa6f-baf67db88cf8.webp">
+    <meta property="og:url" content="https://gerailo-staging.mdimas-jobs.workers.dev/toko/test-ui-mxckjjl0">
+  </head>
+  <body>
+    <div id="pwa-splash" aria-hidden="true"></div>
+    <div id="root"></div>
+  </body>
+</html>

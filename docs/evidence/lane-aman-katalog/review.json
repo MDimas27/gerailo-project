@@ -1,0 +1,108 @@
+{
+  "stamp": "lane-aman-katalog-review-17dec",
+  "stamp_tanggal": "17 Des 2026",
+  "shotDir": "docs/evidence/lane-aman-katalog/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "17 Des 2026",
+  "ruang_lingkup": "Lane Aman Refresh Smoke Katalog (TEST-ONLY) = T1 31e3315 (RED baseline + plan/red-run) -> T2 6f965cf (update tests/katalog-smoke.spec.ts) -> T3 5f0d3a9 (update tests/g8-smoke.spec.ts CEK8/CEK26 + suite) -> T4 f5adcf1 (update tests/katalog-pelacakan-smoke.spec.ts S1-S20) -> T5 (evidence/docs penutup staging). Hanya tests/*.spec.ts + docs/evidence/lane-aman-katalog/** + plans/W4-LANE-AMAN-KATALOG-SMOKE.md + AGENTS.md + LESSONS-LEARNED.md. NOL edit apps/web/**, apps/worker/**, packages/**, migrasi, RPC, RLS, jurnal, money.ts, @theme, index.css, components/**, shared, vite.config.ts, main.tsx, docs/SSOT, design/stitch/**.",
+  "bundle": "index-C0Oasgmv.js (staging live; bukan hash produksi index-DgH3E2DH.js - beda env build #56/#134)",
+  "ciRun": "50002381493 @ 31e3315 (T1), 50007533253 @ 6f965cf (T2), 50088888396 @ 5f0d3a9 (T3), 50093568672 @ f5adcf1 (T4) - semuanya 4/4 hijau",
+  "versionId": "090baf01-d914-4689-bbe3-a841db515616 (deploy staging CI 50093568672 @ f5adcf1; bundle index-C0Oasgmv.js)",
+  "rollback": "45ce6a96-8537-4acf-9234-07cf521c34e3 (deploy staging CI 50088888396 @ 5f0d3a9)",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (dari log CI 50093568672 - tetap, nol DB)",
+    "vitest": "548 passed (76 file) - dari log CI 50093568672 (nol Vitest baru)",
+    "greenFinal": "tests/katalog-smoke.spec.ts 22/22 + tests/g8-smoke.spec.ts 42/42 + tests/katalog-pelacakan-smoke.spec.ts 22/22 = 86/86 PASS vs staging bundle index-C0Oasgmv.js (serial --workers=1, SMOKE_DESKTOP=1)",
+    "redBaseline": "T1 vs staging live index-C0Oasgmv.js: katalog-smoke CEK3 h1 'Katalog Produk' != nama toko (4 PASS sebelum throw); g8-smoke CEK8 timeout [data-badge-status] (CEK0-CEK7d berjalan); katalog-pelacakan S3 lebar kartu 358px (1 kolom vertikal) - 6 PASS sebelum throw",
+    "regresi": "scripts/probe-guard-publik-m1x.mjs 10/10 PASS; scripts/smoke-tahap-c-ringan.mjs 18/18 PASS (serial, sesi fresh)",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing; typecheck/build/check:mojibake OK)"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T1 31e3315 (plan + red-run baseline) -> T2 6f965cf (katalog-smoke) -> T3 5f0d3a9 (g8-smoke) -> T4 f5adcf1 (katalog-pelacakan) -> T5 evidence/review/docs. Total 5 commit staging; plan disertakan di T1; nol edit kode aplikasi/DB."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=32, Tests=942; Vitest 548 passed (76 file); bundle staging index-C0Oasgmv.js; Worker staging 090baf01-d914-4689-bbe3-a841db515616; rollback 45ce6a96-8537-4acf-9234-07cf521c34e3 - dari log CI hijau 50093568672 @ f5adcf1 (T1-T4 4/4)."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "T1 red-run/ menyimpan kegagalan nyata spec lama vs staging index-C0Oasgmv.js: CEK3 h1 'Katalog Produk' != nama toko; g8-smoke CEK8 timeout [data-badge-status]; katalog-pelacakan S3 lebar kartu 358px (desain aktif 15 Des 1 kolom). GREEN final 86/86 pada bundle staging yang sama setelah update; tidak ada klaim GREEN tanpa RED."
+    },
+    {
+      "nama": "CEK4 area terlarang nol",
+      "lulus": true,
+      "detail": "git diff --name-only 0a61481..f5adcf1 + evidence T5 hanya: tests/{katalog-smoke,g8-smoke,katalog-pelacakan-smoke}.spec.ts, plans/W4-LANE-AMAN-KATALOG-SMOKE.md, docs/evidence/lane-aman-katalog/**, AGENTS.md, LESSONS-LEARNED.md. Pola terlarang (apps/web|apps/worker|packages/supabase|packages/shared|docs/SSOT|design/stitch|vite.config|wrangler|.github) = 0 berkas tersentuh."
+    },
+    {
+      "nama": "CEK5 keputusan OPSI i + deviasi beralasan",
+      "lulus": true,
+      "detail": "Footer katalog dihapus G8i -> assert CEK3/S9 diupdate ke trust section + sticky CTA (OPSI i ACC founder; dicatat di evidence). S3 1 kolom vertikal (358px) sesuai desain aktif 15 Des + implementasi live (ACC T1/T4). CEK5/S8 label 'Pesan via WA' (format teks existing tetap); S6 regex rating dibatasi token boundary agar banner G8i '14.00' tidak false-positive; S11 tunggu konten async (bukan waitForTimeout). Guard negatif/privasi dipertahankan."
+    },
+    {
+      "nama": "CEK6 PII/secret bersih",
+      "lulus": true,
+      "detail": "Scan evidence/log/JSON baru: nol nilai kunci/secret, nol JWT, nol URL database; fixture TEST-UI-* staging; PII buyer/telepon di-mask; href WA hanya flag (bukan detail); token tidak dicetak di evidence; log CI disanitasi; screenshot hanya data TEST-UI."
+    },
+    {
+      "nama": "CEK7 guard coverage dipertahankan",
+      "lulus": true,
+      "detail": "katalog-smoke 22/22 (CEK0-CEK12 termasuk anon 401, RPC tanpa HPP/stok_min, 404 parity, og escape, produk nonaktif, katalog_aktif=false, QR/unduh, payments unchanged+restore); g8-smoke 42/42 (seluruh suite CEK0-CEK37 termasuk CEK8 piutang/UMP, CEK10 guard, CEK17 guard catat_pemasukan, CEK26 absensi halaman publik, Seimbang absen); katalog-pelacakan 22/22 (S1-S20 termasuk S5/S6/S7/S16 guard tanpa angka stok/rating/keranjang/Estimasi, S10/S20 no-store, S15 masking PII)."
+    },
+    {
+      "nama": "CEK8 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "Evidence docs/evidence/lane-aman-katalog/: README.md, red-run/, green-run/ (log + retest-results.json 86/86), screenshots/ (HP 390x844 + desktop 1366x900 untuk 3 spec), staging/hasil-staging.json (+ regresi guard 10/10, ringan 18/18), review.json MERGE, verify-manual-founder.md. Tidak ada production deploy/tag; Go-Publish tetap gate Track D."
+    },
+    {
+      "nama": "CEK9 regression + gates",
+      "lulus": true,
+      "detail": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18; lint 0 error (9 warning pre-existing), typecheck, build, check:mojibake hijau; Vitest 548 & pgTAP 32/942 tetap; CI T1-T4 4/4 hijau. T3 percobaan pertama beforeAll timeout 30 dtk (transient Chromium launch) -> rerun 42/42 hijau; dicatat jujur. T5 final serial 86/86."
+    },
+    {
+      "nama": "CEK10 docs penutup + verify founder",
+      "lulus": true,
+      "detail": "Plan T1-T5 [x] + status SELESAI STAGING; AGENTS.md status lane aman; LESSONS-LEARNED.md #144 append-only; verify-manual-founder.md checklist desktop viewport 390x844 terisi (agent-assist dari smoke/screenshots; founder manual opsional untuk lane test-only). Nol edit docs/SSOT/desain."
+    }
+  ],
+  "temuan": [
+    {
+      "id": "F1",
+      "jenis": "deviasi-assert",
+      "blokir": false,
+      "detail": "katalog-pelacakan S3: baseline T1 gagal lebih awal dari perkiraan karena kartu produk 358px (daftar 1 kolom vertikal) vs expected <200px grid 2 kolom. Desain aktif 15 Des katalog_produk_publik/code.html memakai .flex.flex-col.gap-space-md + live konsisten -> ACC founder T1/T4 setuju assert diupdate (1 kolom, lebar >=300px) dan dicatat sebagai deviasi beralasan."
+    },
+    {
+      "id": "F2",
+      "jenis": "deviasi-assert",
+      "blokir": false,
+      "detail": "katalog-pelacakan S6: regex rating lama 4\\.\\d false-positive terhadap banner G8i 'Order sebelum jam 14.00'; guard dipertahankan dengan batas token (?:^|\\s)4[.,]\\d(?:\\s|$). S11: waitForTimeout(1200) flaky -> tunggu teks 'Status terkini' visible; label 5 tahap tetap."
+    },
+    {
+      "id": "F3",
+      "jenis": "prosedur-run",
+      "blokir": false,
+      "detail": "T3 percobaan pertama gagal beforeAll timeout 30 dtk saat chromium.launch() (transient); rerun 42/42 hijau. T5 final serial 3 spec hijau pada bundle staging sama."
+    },
+    {
+      "id": "F4",
+      "jenis": "koreksi-fakta",
+      "blokir": false,
+      "detail": "Brief T1 menyebut bundle index-DgH3E2DH.js; pengecekan HTTP menunjukkan itu bundle produksi, staging live = index-C0Oasgmv.js (env build #56/#134). Seluruh run lane memakai hash staging live."
+    }
+  ],
+  "deviasi_plan": [
+    "S3 katalog-pelacakan diupdate ke daftar 1 kolom vertikal (358px) dengan alasan desain aktif 15 Des + implementasi live (ACC T1/T4).",
+    "S6 regex guard rating dibatasi token boundary (banner 14.00 bukan rating); S11 wait konten async (flaky).",
+    "T1 commit menyertakan plan + red-run evidence; T2-T4 hanya test file; T5 gabungan evidence + review + docs penutup (1 commit)."
+  ],
+  "catatan_jujur": [
+    "Semua angka dari log run/CI aktual; RED baseline T1 tersimpan di red-run/.",
+    "Tidak ada production deploy/tag; Go-Publish gate Track D terpisah.",
+    "T5 commit test/evidence/docs hanya; CI T5 run dan Worker Version ID staging baru (bundle sama) dicatat di laporan akhir."
+  ]
+}

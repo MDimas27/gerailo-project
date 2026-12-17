@@ -1,0 +1,42 @@
+{
+  "stamp": "lane-aman-katalog-17des",
+  "stamp_tanggal": "17 Des 2026",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-C0Oasgmv.js",
+  "bundleSumber": "verifikasi HTTP staging live + log build CI 50093568672",
+  "ciRun": "50093568672",
+  "ciCommit": "f5adcf1",
+  "ciJobs": {
+    "quality": "success",
+    "db-tests": "success",
+    "db-migrate-staging": "success",
+    "deploy-staging": "success"
+  },
+  "versionId": "090baf01-d914-4689-bbe3-a841db515616",
+  "rollback": "45ce6a96-8537-4acf-9234-07cf521c34e3",
+  "rollbackSumber": "CI 50088888396 @ 5f0d3a9 (deploy staging sebelum T4)",
+  "riwayatCi": [
+    { "task": "T1", "commit": "31e3315", "run": "50002381493", "hasil": "4/4 success" },
+    { "task": "T2", "commit": "6f965cf", "run": "50007533253", "hasil": "4/4 success" },
+    { "task": "T3", "commit": "5f0d3a9", "run": "50088888396", "hasil": "4/4 success" },
+    { "task": "T4", "commit": "f5adcf1", "run": "50093568672", "hasil": "4/4 success" }
+  ],
+  "t5CommitNote": "T5 = test/evidence/docs only; di-push setelah file ini. CI staging T5 (run + Worker Version ID baru dengan bundle sama) dicatat di laporan akhir; bundle staging tidak berubah.",
+  "finalGreen": {
+    "katalog-smoke": "22/22",
+    "g8-smoke": "42/42",
+    "katalog-pelacakan": "22/22",
+    "total": "86/86",
+    "log": "docs/evidence/lane-aman-katalog/green-run/"
+  },
+  "regresi": {
+    "probe-guard-publik-m1x": "10/10",
+    "smoke-tahap-c-ringan": "18/18",
+    "lokasi": "docs/evidence/lane-aman-katalog/staging/"
+  },
+  "angkaKanonik": {
+    "vitest": "548 (76 file)",
+    "pgTAP": "Files=32, Tests=942"
+  },
+  "catatan": "Tidak ada production deploy/tag; Go-Publish gate Track D terpisah. Nol perubahan aplikasi/DB/SSoT/desain."
+}
