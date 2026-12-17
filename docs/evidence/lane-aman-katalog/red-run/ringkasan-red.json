@@ -1,0 +1,25 @@
+{
+  "stamp": "17des-lane-aman-T1",
+  "shotDir": "docs/evidence/lane-aman-katalog/red-run/",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-C0Oasgmv.js",
+  "mode": "SMOKE_DESKTOP=1 (Chromium desktop viewport 390x844), --workers=1",
+  "catatan": "Baseline RED spec lama TANPA edit; spec single-test berhenti di kegagalan pertama; PII/secret tidak dicatat",
+  "results": [
+    {
+      "nama": "katalog-smoke baseline RED (exit 1)",
+      "lulus": false,
+      "detail": "CEK0/CEK1/CEK1b/CEK2 PASS; CEK3 FAIL: heading level 1 menerima 'Katalog Produk' != nama toko 'TEST-UI-mxckjjl0' (timeout 30 dtk); log katalog-smoke.log; retest-results.json 4 hasil"
+    },
+    {
+      "nama": "g8-smoke baseline RED (exit 1)",
+      "lulus": false,
+      "detail": "CEK0-CEK7d berjalan; CEK8 FAIL: TimeoutError locator.innerText 15000ms menunggu [data-piutang-item] ... [data-badge-status] (live memakai data-g8h='p3-badge'); log g8-smoke.log; hasil parsial tidak ter-flush"
+    },
+    {
+      "nama": "katalog-pelacakan baseline RED (exit 1)",
+      "lulus": false,
+      "detail": "S1/S1b/S2 PASS; S3 FAIL: lebar kartu 358px (expected <200 grid 2 kolom HP) — desain aktif 15 Des + live katalog memakai daftar 1 kolom vertikal; log katalog-pelacakan.log; smoke-results.json 4 hasil"
+    }
+  ]
+}

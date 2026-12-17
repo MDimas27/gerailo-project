@@ -1,0 +1,29 @@
+{
+  "stamp": "2026-12-17T07:34:11.978Z",
+  "shotDir": "docs/evidence/lane-aman-katalog/red-run/katalog-smoke",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-C0Oasgmv.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-C0Oasgmv.js"
+    },
+    {
+      "nama": "CEK1 settings katalog",
+      "lulus": true,
+      "detail": "slug test-ui-mxckjjl0 & tombol toggle tampil"
+    },
+    {
+      "nama": "CEK1b sidebar Smart Paste",
+      "lulus": true,
+      "detail": "desktop sidebar → /paste (textarea) terbuka"
+    },
+    {
+      "nama": "CEK2 form produk katalog",
+      "lulus": true,
+      "detail": "foto=2 tampil=true"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8-smoke.spec.ts:229:1 › G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori
+  1) tests\g8-smoke.spec.ts:229:1 › G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori ─
+
+    TimeoutError: locator.innerText: Timeout 15000ms exceeded.
+    Call log:
+      - waiting for locator('[data-piutang-item]').filter({ hasText: 'ORD-20261217-004' }).locator('[data-badge-status]')
+
+
+      680 |   // C2/C7 (G8d) — kartu item ala desain: badge status manusiawi + tautan WA.
+      681 |   const badgeStatus = (
+    > 682 |     await itemLunas.locator("[data-badge-status]").innerText({ timeout: 15_000 })
+          |                                                    ^
+      683 |   ).trim();
+      684 |   const waTagih = itemLunas.locator("a[data-wa='tagih']");
+      685 |   await expect(waTagih).toHaveCount(1, { timeout: 15_000 });
+        at D:\myproject\gerailo-project\tests\g8-smoke.spec.ts:682:52
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-361b9-g-Catat-Lunas-ubah-kategori\error-context.md
+
+    Error Context: test-results\tests-g8-smoke-G8c-keuanga-361b9-g-Catat-Lunas-ubah-kategori\error-context.md
+
+
+  1 failed
+    tests\g8-smoke.spec.ts:229:1 › G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori ──

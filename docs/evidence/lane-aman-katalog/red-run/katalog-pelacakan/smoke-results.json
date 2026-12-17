@@ -1,0 +1,25 @@
+{
+  "stamp": "070740",
+  "hasil": [
+    {
+      "nama": "S1 bundle staging",
+      "lulus": true,
+      "detail": "index-C0Oasgmv.js"
+    },
+    {
+      "nama": "S1b bundle = CI",
+      "lulus": true,
+      "detail": "index-C0Oasgmv.js vs index-C0Oasgmv.js"
+    },
+    {
+      "nama": "S2 header toko",
+      "lulus": true,
+      "detail": "nama toko + tombol Chat Toko (kontak) tampil"
+    },
+    {
+      "nama": "S3 grid 2 kolom HP",
+      "lulus": false,
+      "detail": "lebar kartu 358px"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\katalog-smoke.spec.ts:104:1 › Slice B: katalog publik buyer + seller + og + negatif
+  1) tests\katalog-smoke.spec.ts:104:1 › Slice B: katalog publik buyer + seller + og + negatif ─────
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByRole('heading', { level: 1 })
+    Expected substring: "TEST-UI-mxckjjl0"
+    Received string:    "Katalog Produk"
+    Timeout: 30000ms
+
+    Call log:
+      - Expect "toContainText" getByRole('heading', { level: 1 }) with timeout 30000ms
+      - waiting for getByRole('heading', { level: 1 })
+        62 × locator resolved to <h1 class="font-headline-sm text-headline-sm text-on-surface truncate">Katalog Produk</h1>
+           - unexpected value "Katalog Produk"
+
+
+      227 |     timeout: 60_000,
+      228 |   });
+    > 229 |   await expect(page.getByRole("heading", { level: 1 })).toContainText(profilAwal!.nama_toko, {
+          |                                                         ^
+      230 |     timeout: 30_000,
+      231 |   });
+      232 |   await expect(page.getByText(produkAwal!.nama).first()).toBeVisible();
+        at D:\myproject\gerailo-project\tests\katalog-smoke.spec.ts:229:57
+
+    Error Context: test-results\tests-katalog-smoke-Slice--977a0-lik-buyer-seller-og-negatif\error-context.md
+
+    Error Context: test-results\tests-katalog-smoke-Slice--977a0-lik-buyer-seller-og-negatif\error-context.md
+
+
+  1 failed
+    tests\katalog-smoke.spec.ts:104:1 › Slice B: katalog publik buyer + seller + og + negatif ──────
