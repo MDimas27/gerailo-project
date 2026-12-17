@@ -950,7 +950,7 @@ export function OrderDetailPage() {
 
       {/* D7 Callout piutang */}
       {sisa > 0n && order.status !== "BATAL" ? (
-        <Card className="no-print flex flex-col gap-1.5 rounded-xl bg-amber-50 p-space-md" data-g8h="d7-callout">
+        <div className="no-print flex flex-col gap-1.5 rounded-xl bg-amber-50 p-space-md" data-g8h="d7-callout">
           <div className="flex items-start gap-3">
             <span className="mt-0.5 flex size-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-status-warning"><AlertTriangle className="size-4" /></span>
             <div className="flex-1">
@@ -960,7 +960,7 @@ export function OrderDetailPage() {
               <p className="mt-1 text-[11px] text-text-secondary">Tagih via WhatsApp atau catat pelunasan setelah dana masuk.</p>
             </div>
           </div>
-        </Card>
+        </div>
       ) : null}
 
       {info ? <p className="font-body-md font-medium text-body-md text-status-success">{info}</p> : null}
