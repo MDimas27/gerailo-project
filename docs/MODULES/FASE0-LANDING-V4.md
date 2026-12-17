@@ -1,6 +1,6 @@
 # FASE0-LANDING-V4 — Landing v4 (`/mulai`)
 
-> Status: **SELESAI STAGING — REVIEW MERGE** (17 Des 2026; T1–T4 [x]; menunggu verify manual founder HP + production gate T5 terpisah)
+> Status: **PRODUKSI INTERNAL BETA** (17 Des 2026; tag `fase-0-landing-v4-production-v1` → `7a24461`; Go-Publish gate Track D terpisah)
 > Plan kerja: `plans/W4-FASE0-LANDING-V4.md`
 > SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html`
 > (ekspor 15 Des 2026; project aktif `9722280792257201400`)
@@ -85,3 +85,10 @@ Track D terpisah.
   RED aset 39/41 → GREEN **41/41** vs `index-C0Oasgmv.js` (CI `49988083684` @ `7dd9c03`
   4/4; Worker staging `8df90db2-bcbe-40bd-8997-70344083ee6c`); device HP aset 6/6 PASS;
   evidence `aset-brand/`.
+- 17 Des 2026 — **PRODUKSI INTERNAL BETA (T5)**: ACC founder "ACC production T5"; `production.yml`
+  run `49990474525` @ `7a24461` success; bundle production `index-DgH3E2DH.js` (beda hash
+  staging `index-C0Oasgmv.js` karena env build); Worker `bb991aad-0760-4c42-addd-26967f9005a5`;
+  rollback `e337ef79-69ce-41c2-a22e-853665203b36`; migrasi `Remote database is up to date`
+  (nol migrasi); health 200 workers.dev & app.gerailo.com; smoke produksi `/mulai`
+  **41/41 PASS**; tag `fase-0-landing-v4-production-v1` dibuat SEBELUM docs penutup
+  produksi (#75); evidence `docs/evidence/fase-0-landing-v4/produksi/`.

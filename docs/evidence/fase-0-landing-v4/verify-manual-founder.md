@@ -1,9 +1,10 @@
 # Verify Manual Founder - Fase 0 Landing v4 (`/mulai`) -> SEBELUM production gate T5
 
 > **Status: VERIFY DEVICE (AGENT-ASSISTED VIA RAW CDP) SELESAI 17 DES — V1–V10 OK;
-> MENUNGGU SIGN-OFF + "ACC production T5" FOUNDER.** Production deploy (`production.yml`)
-> dan tag `fase-0-landing-v4-production-v1` **DILARANG** sebelum founder memberikan
-> **"ACC production T5"** eksplisit (pola #75).
+> SIGN-OFF + "ACC production T5" FOUNDER DIBERIKAN 17 DES 2026 — PRODUKSI INTERNAL BETA
+> (tag `fase-0-landing-v4-production-v1` → `7a24461`, `production.yml` run `49990474525`,
+> bundle production `index-DgH3E2DH.js`, Worker `bb991aad-0760-4c42-addd-26967f9005a5`,
+> rollback `e337ef79-69ce-41c2-a22e-853665203b36`; evidence `produksi/`).**
 >
 > **Metode verify device 17 Des:** founder menghubungkan HP USB debug (`e8c955c3`) dan
 > membuka Chrome incognito; agent menjalankan checklist via raw CDP 9223 (tanpa
@@ -42,10 +43,8 @@
 - Screenshot BEFORE/AFTER desktop+HP: `screenshots/`; screenshot device HP: `device/CEK-HP*.png`; raw device: `device/hasil-device.json` (11 checks = V0 + V1–V10, **11/11 PASS**).
 
 **Sign-off founder (setelah selesai):**
-- [ ] Semua V1-V10 di atas OK (catat catatan/keluhan bila ada) - **menunggu konfirmasi founder**
-- [ ] **"ACC production T5"** diberikan eksplisit -> agent dispatch `production.yml`
-      (environment production, approval founder) + health + smoke produksi `/mulai`
-      + tag `fase-0-landing-v4-production-v1` **SEBELUM** commit docs penutup produksi (#75).
+- [x] Semua V1-V10 di atas OK (device agent-assist 11/11 + aset brand 6/6; founder ACC 17 Des 2026)
+- [x] **"ACC production T5"** diberikan eksplisit 17 Des 2026 -> `production.yml` run `49990474525` @ `7a24461` success; health 200; smoke produksi **41/41 PASS**; tag `fase-0-landing-v4-production-v1` dibuat **SEBELUM** commit docs penutup produksi (#75); evidence `produksi/`.
 
 **Rollback target produksi:** Worker Version ID saat ini
 `e337ef79-69ce-41c2-a22e-853665203b36` (bundle produksi `index-Bqrg6CRn.js`, GAP Visual Kritis

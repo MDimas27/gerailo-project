@@ -1,0 +1,63 @@
+{
+  "stamp": "fase-0-landing-v4-produksi-17dec",
+  "shotDir": "docs/evidence/fase-0-landing-v4/produksi/smoke",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-DgH3E2DH.js",
+  "ciRun": "49990474525",
+  "versionId": "bb991aad-0760-4c42-addd-26967f9005a5",
+  "rollback": "e337ef79-69ce-41c2-a22e-853665203b36",
+  "tag": "fase-0-landing-v4-production-v1",
+  "results": [
+    {
+      "nama": "CEK1 production deploy + tag",
+      "lulus": true,
+      "detail": "production.yml run 49990474525 @ 7a24461 (quality + deploy-production success; approval env production id 28735554315; ACC founder 'ACC production T5'); migrasi Remote database is up to date (nol migrasi); tag annotated fase-0-landing-v4-production-v1 dibuat SEBELUM docs penutup produksi (#75)"
+    },
+    {
+      "nama": "CEK2 health + HTML domain",
+      "lulus": true,
+      "detail": "workers.dev & app.gerailo.com /api/health 200 {\"status\":\"ok\",\"service\":\"gerailo-worker\"}; HTML kedua domain menyajikan /assets/index-DgH3E2DH.js (CSS index-DFnnFN9W.css)"
+    },
+    {
+      "nama": "CEK3 bundle + provenance",
+      "lulus": true,
+      "detail": "bundle production index-DgH3E2DH.js (beda hash staging index-C0Oasgmv.js karena env build); Worker production bb991aad-0760-4c42-addd-26967f9005a5; rollback target e337ef79-69ce-41c2-a22e-853665203b36"
+    },
+    {
+      "nama": "CEK4 smoke /mulai 41/41",
+      "lulus": true,
+      "detail": "tests/landing-v4.spec.ts GS-L0-GS-L15 41 assertion: 41/41 PASS vs index-DgH3E2DH.js (16.4s); consoleErrors 0 pageErrors 0 REST/RPC 0; screenshot PROD-mulai-desktop.png & PROD-mulai-hp.png"
+    },
+    {
+      "nama": "CEK5 logo prepared + favicon",
+      "lulus": true,
+      "detail": "logo /icons/icon-192.png header/footer natural=192 (36px header); favicon link 64/32/192 + apple-touch + startup link + cache-bust ?v=20261217; asset production 200 image/png (4897/2119/44236/29999/103267 B)"
+    },
+    {
+      "nama": "CEK6 splash PWA standalone",
+      "lulus": true,
+      "detail": "GS-L14a: #pwa-splash normal display none; standalone display block; background /branding/splash.png?v=20261217; splash asset 200 103267 B (byte-identik Stitch)"
+    },
+    {
+      "nama": "CEK7 kontrak copy OPSI B + ikon",
+      "lulus": true,
+      "detail": "banned klaim/angka/nama=0; Segera hadir badge count=6; Lucide data-icon=28; Material Symbols=0; ligatur=0; CTA legal & auth; /daftar redirect"
+    },
+    {
+      "nama": "CEK8 angka kanonik + gates",
+      "lulus": true,
+      "detail": "Vitest 548 (76 file) & pgTAP Files=32 Tests=942 tetap (dari CI hijau); lint/typecheck/build/mojibake hijau; nol perubahan @theme/index.css/components/shared/auth/billing/Worker/packages/migrations/routing/vite.config/docs/SSOT"
+    }
+  ],
+  "readme": {
+    "tag": "fase-0-landing-v4-production-v1 -> 7a24461",
+    "ciRun": "49990474525",
+    "bundle": "index-DgH3E2DH.js",
+    "css": "index-DFnnFN9W.css",
+    "versionId": "bb991aad-0760-4c42-addd-26967f9005a5",
+    "rollback": "e337ef79-69ce-41c2-a22e-853665203b36",
+    "smoke": "produksi/smoke/hasil-produksi.json",
+    "verifyFounder": "verify-manual-founder.md (device agent-assist V1–V10 11/11; aset 6/6; ACC founder 'ACC production T5' 17 Des 2026)",
+    "goPublish": "gate Track D terpisah (belum dilakukan)"
+  }
+}

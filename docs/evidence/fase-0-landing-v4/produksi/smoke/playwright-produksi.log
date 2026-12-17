@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\landing-v4.spec.ts:127:1 › Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi
+  1 passed (16.4s)
