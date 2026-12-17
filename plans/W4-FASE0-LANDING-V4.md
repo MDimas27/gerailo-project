@@ -1,6 +1,6 @@
 # W4-FASE0-LANDING-V4 — Modul 4: Fase 0 Landing v4 (`/mulai`)
 
-> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (17 Des 2026; T1–T4 [x]; verify manual founder HP + production gate T5 terpisah)**
+> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (17 Des 2026; T1–T4 [x]; verify device agent V1–V10 OK 17 Des; menunggu SIGN-OFF + ACC production T5 founder)**
 > Prasyarat: **GATE PREP ACC founder 17 Des 2026** (Q1–Q5 + stop condition mengikat).
 > SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html`
 > (ekspor 15 Des 2026; project aktif `9722280792257201400`).
@@ -174,7 +174,7 @@ Kondisi setelah sesi selesai (staging):
 - [x] **Guard klaim & ikon**: tidak ada angka/trial/testimoni bernama/klaim terlarang (GS-L10); tidak ada Material Symbols/ligatur (GS-L11; Lucide 30 data-icon); CTA legal & auth benar (GS-L1/L8/L9/L15); `/mulai` statis nol REST/RPC (GS-L14).
 - [x] **Batas commit**: total staging ≤ **4 commit** (T1 `6a0e4b4` + T2 `87c8eff` + T3 penutup gabungan T3–T4 = **3 commit**); T5 ops terpisah.
 - [x] **Review & evidence**: `docs/evidence/fase-0-landing-v4/` lengkap; verdict MERGE; provenance CI/bundle/Worker/rollback staging tercatat.
-- [ ] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + reload ×2, bundle hash cocok, console bersih) — dijalankan founder sebelum CTA production gate. Status: **MENUNGGU VERIFY FOUNDER**.
+- [ ] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + reload ×2, bundle hash cocok, console bersih) — dijalankan founder sebelum CTA production gate. **Device verify agent-assist 17 Des (HP `e8c955c3`, tab incognito, raw CDP 9223, reload ×2) pada staging live bundle `index-CcGlTUST.js`: V0+V1–V10 11/11 PASS; checklist terisi (evidence `device/`). Status: MENUNGGU SIGN-OFF + ACC PRODUCTION T5 FOUNDER** (bukan verifikasi personal founder).
 - [ ] **T5 production = gate terpisah** (tidak dieksekusi tanpa ACC eksplisit): `production.yml` + approval + health/smoke produksi `/mulai` + tag `fase-0-landing-v4-production-v1` **SEBELUM** docs penutup produksi (#75); Go-Publish gate Track D terpisah.
 
 ## Risiko & mitigasi + rollback

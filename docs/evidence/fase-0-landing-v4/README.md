@@ -18,8 +18,12 @@ Modul 4 (UI-FIRST BETA): poles `/mulai` sesuai SSoT visual
   `probe-guard-publik-m1x`, `smoke-tahap-c-ringan`).
 - `retest-results.json` — CEK1-CEK10 format kanonik.
 - `review.json` — hasil `/ecc-review` verdict **MERGE** (CEK1-CEK10 + temuan non-blokir).
-- `verify-manual-founder.md` — checklist HP incognito + reload ×2 (MENUNGGU VERIFY FOUNDER;
-  wajib sebelum production gate T5).
+- `device/` — verify device agent-assist 17 Des pada HP `e8c955c3` via raw CDP 9223
+  (tab Chrome incognito, `/mulai` statis tanpa sesi, SW/cache bersih, reload ×2):
+  `hasil-device.json` (V0+V1–V10 **11/11 PASS**), `README.md`, 8 screenshot `CEK-HP*.png`
+  pada bundle live `index-CcGlTUST.js`. **Agent-assisted, bukan verifikasi personal founder.**
+- `verify-manual-founder.md` — checklist HP incognito + reload ×2 terisi hasil device 17 Des
+  (V1–V10 OK; MENUNGGU SIGN-OFF + ACC production T5 founder; wajib sebelum production gate T5).
 
 ## Provenance staging (kode yang diverifikasi)
 

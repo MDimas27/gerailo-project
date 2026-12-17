@@ -1,0 +1,90 @@
+{
+  "stamp": "2026-12-17T05:29:58.319Z",
+  "perangkat": "HP Android e8c955c3 - raw CDP 9223 (Android-Package com.android.chrome, Chrome 158) via tab incognito",
+  "metode": "verify manual dibantu agent via raw CDP pada tab Chrome incognito HP; /mulai publik statis tanpa sesi; SW/cache dibersihkan; reload x2 ignoreCache; tanpa adb shell input/uiautomator",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "/assets/index-CcGlTUST.js",
+  "bundleAktual": "/assets/index-CcGlTUST.js",
+  "catatanProvenance": "staging live pasca T3 source 51de6ba (refactor landing-konten.ts output identik dengan GREEN index-IfMZQ1T_.js)",
+  "checks": [
+    {
+      "nama": "V0 bundle + incognito reload x2",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CcGlTUST.js harap=/assets/index-CcGlTUST.js ready=true/true/true initial=New Incognito tab (chrome-native://newtab/)"
+    },
+    {
+      "nama": "V1 header sticky + nav anchor + CTA",
+      "lulus": true,
+      "detail": "pos=sticky brand=/mulai anchors=true,true,true,true masuk=/auth/login cta=/auth/register ctaText=\"Mulai Gratis\" visible=true"
+    },
+    {
+      "nama": "V2 hero + trust badge + CTA",
+      "lulus": true,
+      "detail": "h1=\"Mulai & Besarkan Usaha Tanpa Takut Salah Hitung, Tanpa Terlihat Kecil.\" sub=true trust=true cta=/auth/register lihat=#sebelum-sesudah anchorOk=true hash=#sebelum-sesudah"
+    },
+    {
+      "nama": "V3 akar masalah 3 kartu",
+      "lulus": true,
+      "detail": "cards=3 textLen=875"
+    },
+    {
+      "nama": "V4 sebelum-sesudah + badge Segera hadir",
+      "lulus": true,
+      "detail": "sebelum=4 sesudah=4 badges=2 heading=true"
+    },
+    {
+      "nama": "V5 pilar solusi + Work Mode badge + Lucide",
+      "lulus": true,
+      "detail": "cards=3 badges=2 material=0/0 lucide=30 ligatur=0"
+    },
+    {
+      "nama": "V6 kredibilitas contoh statis",
+      "lulus": true,
+      "detail": "kredibilitasLen=405 contoh=true"
+    },
+    {
+      "nama": "V7 trust Contoh Alur anonim",
+      "lulus": true,
+      "detail": "cards=3 label=3 namaLama=false fotoTrust=false"
+    },
+    {
+      "nama": "V8 #harga OPSI B tanpa angka + Pro disabled",
+      "lulus": true,
+      "detail": "badges=2 bannedHarga=0 starterHref=/auth/register proTag=BUTTON proAria=true"
+    },
+    {
+      "nama": "V9 CTA akhir + footer legal + /daftar redirect",
+      "lulus": true,
+      "detail": "cta=/auth/register/Buat Toko Pertama Anda footer=1/1 dead=0 register=/auth/register daftar=/auth/register final=/mulai"
+    },
+    {
+      "nama": "V10 guard klaim + token + overflow + console",
+      "lulus": true,
+      "detail": "banned=0 segera=6 h1=rgb(18, 28, 38)/36/800 cta=rgb(15, 118, 110)/rgb(255, 255, 255)/48 bg=rgb(247, 248, 250)/rgb(255, 255, 255) sub=rgb(102, 112, 133) border=rgb(230, 233, 237) vw/sw=406/406 rest=0 exc=0 console=0 log=0"
+    }
+  ],
+  "ringkasan": {
+    "total": 11,
+    "lulus": 11,
+    "gagal": 0
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "logErrors": [],
+  "restRequests": [],
+  "bannedHit": [],
+  "details": {
+    "href": "https://gerailo-staging.mdimas-jobs.workers.dev/mulai?verify=1797485375506",
+    "path": "/mulai",
+    "vw": 406,
+    "sw": 406,
+    "lucideCount": 30,
+    "segeraCount": 6,
+    "materialCount": 0,
+    "registerPath": "/auth/register",
+    "daftarPath": "/auth/register",
+    "finalPath": "/mulai",
+    "anchorOk": true,
+    "hrefAfterAnchor": "#sebelum-sesudah"
+  }
+}
