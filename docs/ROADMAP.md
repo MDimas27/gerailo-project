@@ -40,6 +40,8 @@ checkpoint stabilisasi** + keputusan go/no-go promosi.
 | Urutan modul | 1) **G8f-2 Tahap C + audit Fase 2** (Beranda, Produk & Stok, Form Tambah Produk/Layanan HPP) → 2) Fase 3 sisa → 3) Fase 0 Landing v4 → 4) Fase 6 Pusat Notifikasi + Template WA → 5) Fase 7 Work Mode |
 | Lane aman paralel | Refresh smoke katalog S1–S20 |
 
+**Catatan 17 Des 2026 (ACC founder Gate PREP Modul 5 - Opsi C): Fase 6 Pusat Notifikasi + Template WA DITUNDA ke BACKLOG C.** Pertentangan dokumen: baris "Urutan modul" di atas menyebut Fase 6 sebagai urutan ke-4, tetapi `docs/STITCH-DESIGN.md` (pusat_notifikasi, template_pesan_wa, template_pesan_whatsapp_operasional = BACKLOG C) + blueprint v2.8 §8.2 (Template pesan pelanggan + otomatisasi notifikasi = backlog pengembangan berikutnya) + `rules/00` §1 (scope freeze) menang per hierarki SSoT ⇒ FITUR-BARU dilarang tanpa amendemen blueprint + ACC eksplisit. **Tidak ada M10; M1–M8 final.** Folder `design/stitch/pusat_notifikasi`, `template_pesan_wa`, `template_pesan_whatsapp_operasional` = **ARSIP (bukan SSoT aktif)**. Badge notifikasi `HeaderToko` tetap DITOLAK; label "Segera hadir" TIDAK dipakai untuk Fase 6. Buka kembali hanya dengan ACC eksplisit + amendemen blueprint v2.9 yang mendefinisikan scope notifikasi (read-only derived vs tabel DB + "Tandai dibaca"), template custom (DB vs client-side), data source (`orders`/`payments`/`payment_reports` derived vs real-time), Work Mode bila ada; no-fabrication (data contoh desain bukan fixture test), ikon Material Symbols → Lucide (guard #122), masking PII template WA (rules/00 §13–§14), dan penulis tunggal serial untuk migrasi/RLS/RPC (SWARM-DISCIPLINE).
+
 **Cara kerja per modul**: PREP audit desain Stitch vs implementasi (gap visual / gap fungsional / FITUR-BARU) → PLAN (UI-first; gap fungsional yang ada di blueprint dikerjakan dengan SOP ECC; FITUR-BARU butuh amendemen blueprint/ACC) → EXECUTE serial lane + RED-first → `/ecc-review` MERGE → staging CI → production deploy internal (opsional) → catat evidence/LESSONS. Gerailo.com boleh dipakai internal beta tester; promosi publik menunggu gate Go-Publish.
 
 ## Sprint W1–W4 (arsip sejarah — bukan urutan aktif)
@@ -115,6 +117,17 @@ Track D (bisnis + security) + Uji Penerimaan — lihat ROADMAP L2. **#13 freeze*
 
 ## Backlog pengembangan berikutnya (ringkas)
 
+- **Fase 6 Pusat Notifikasi + Template WA = BACKLOG C (ACC founder 17 Des 2026, Opsi C — ditunda).**
+  Kontradiksi ROADMAP UI-FIRST BETA vs STITCH-DESIGN/blueprint v2.8 §8.2/rules/00 §1 diputuskan:
+  scope freeze menang; FITUR-BARU butuh amendemen blueprint + ACC. Tidak ada M10 (M1–M8 final).
+  Folder desain `pusat_notifikasi`, `template_pesan_wa`, `template_pesan_whatsapp_operasional` =
+  ARSIP (bukan SSoT aktif); data contoh desain (nama/order/nominal/Work Mode `#WRK-2041`) TIDAK boleh
+  jadi fixture test; badge notifikasi `HeaderToko` tetap DITOLAK; label "Segera hadir" tidak dipakai.
+  Stop condition pembukaan: ACC eksplisit + amendemen blueprint v2.9 (scope notif read-only derived vs
+  tabel DB + "Tandai dibaca"; template custom DB vs client-side; data source; Work Mode bila ada) +
+  Lucide only (#122) + masking PII template WA (rules/00 §13–§14) + penulis tunggal serial migrasi/RLS/RPC.
+  Template WA per status existing (`wa-update.ts`, `tagihan-wa.ts`, dll.) tetap live dari M8/M4/G8d — tidak
+  diimplementasi ulang.
 - **Backlog C cycle UI-STITCH-1 (desain SSoT tersimpan)**: layar "Pesanan Sukses &
   Delivered" (timer auto-selesai 24 jam, POD geotagged, komplain, voucher); layar
   "Konfirmasi Selesai & Update Keuangan" (target omzet, minta ulasan; kartu dampak

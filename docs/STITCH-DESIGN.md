@@ -47,7 +47,7 @@ hanya menyentuh lapisan presentasi.
 | katalog_produk_publik | M9 Fase 1 katalog (§9) | Header toko, kategori chips, harga promo dicoret, share/salin link |
 | pesanan_sukses_delivered | **BACKLOG C (freeze)** — detail varian SELESAI/Delivered | Timer auto-selesai 24 jam, POD geotagged, komplain, voucher = TIDAK di blueprint |
 | konfirmasi_selesai_pembukuan | **BACKLOG C (freeze)** — interstitial dampak pembukuan | Target omzet + minta ulasan = FITUR-BARU; kartu dampak (kas/piutang) = baca view existing, nanti di G6 |
-| template_pesan_wa | **BACKLOG C (freeze)** — pustaka template WhatsApp | Template per-status SUDAH ada (`wa-update.ts`, dipakai tombol share); layar pustaka + template kustom + voucher = TIDAK di blueprint |
+| template_pesan_wa | **BACKLOG C - ARSIP (17 Des 2026)** (freeze, bukan SSoT aktif) - pustaka template WhatsApp | Template per-status SUDAH ada (`wa-update.ts`, dipakai tombol share); layar pustaka + template kustom + voucher = TIDAK di blueprint |
 | rating_ulasan_pembeli | **BACKLOG C — non-kanonik §7.4.10 (DITOLAK)** | Rating/ulasan TIDAK ada sumber data ulasan di kit; aset disimpan, tidak diimplementasi |
 | pelacakan_pekerjaan_work_mode | **BACKLOG C — blueprint §5.2 Work Mode (backlog pengembangan berikutnya)** | Tracking pekerjaan untuk bisnis jasa; TIDAK di scope launch |
 | katalog_layanan_work_mode | **BACKLOG C — blueprint §5.2** | Katalog layanan/"mulai dari" untuk bisnis jasa; TIDAK di scope launch |
@@ -67,14 +67,16 @@ hanya menyentuh lapisan presentasi.
 | empty_state_toko_baru | **M1 K9a + Extended E8 — diimplementasi** (Beranda saat belum ada pesanan nyata; `SAMPLE-*` dikecualikan C8) | Progressive checklist dari DB (aktif `bg-primary-container`, selesai `CheckCircle2` hijau + line-through); tombol **"Muat Contoh Order untuk Belajar"** DIPAKAI (ACC C4/E8 — membalik potong Q4); tetap dipotong: kata "Layanan", tombol Notifikasi |
 | keuangan_tab_laba_rugi · keuangan_tab_piutang_ump · keuangan_tab_rekap_harian | Selaras 0029 (sudah live) | Desain lokal = acuan tab Keuangan |
 | detail_produk_publik | Backlog/poles M9 (belum layar rute) | Kandidat cycle berikut |
-| pusat_notifikasi | **BACKLOG C** (FITUR-BARU, belum ada sumber data) | Tidak diimplementasi |
+| pusat_notifikasi | **BACKLOG C - ARSIP (17 Des 2026)** (FITUR-BARU, belum ada sumber data) | Tidak diimplementasi; data contoh desain bukan fixture test |
 | konfirmasi_pesanan_ke_whatsapp | Selaras M8/M4 (template WA existing) | Backlog poles |
 | konfirmasi_selesai_update_keuangan | **BACKLOG C** (interstitial dampak pembukuan) | Tidak diimplementasi |
 | form_tambah_produk_layanan_hpp · detail_layanan_quick_brief_wa · detail_update_progres_pekerjaan | **BACKLOG C** (Work Mode §5.2) | Tidak diimplementasi; form produk M2 existing tetap |
 | landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm | **BACKLOG C pascalaunch** | `/mulai` minimal tetap |
-| template_pesan_whatsapp_operasional | **BACKLOG C** | Template per-status sudah ada di `wa-update.ts` |
+| template_pesan_whatsapp_operasional | **BACKLOG C - ARSIP (17 Des 2026)** | Template per-status sudah ada di `wa-update.ts`; tidak diimplementasi ulang |
 | logo_splash_screen_gerailo · favicon_address_bar_gerailo_64x64 · icon_pwa_homescreen_gerailo_512x512 · image_2f71fc.png · screen_e68d36.png | Aset brand (sudah terpasang 23 Nov/7 Des) | Sumber ekspor; tidak memicu perubahan kode |
 | design_system.md · panduan_desain_ui_ux_umkm_whatsapp.md · gerailo_blueprint.md | Dokumen referensi (bukan layar) | Token final = `apps/web/src/index.css @theme` |
+
+**Catatan 17 Des 2026 (ACC founder Gate PREP Opsi C):** `pusat_notifikasi`, `template_pesan_wa`, `template_pesan_whatsapp_operasional` = **ARSIP — BACKLOG C (bukan SSoT aktif)**; tidak diimplementasi dan data contoh desain tidak boleh menjadi fixture test. Buka kembali hanya lewat ACC eksplisit + amendemen blueprint v2.9; badge notifikasi `HeaderToko` tetap DITOLAK; label "Segera hadir" tidak dipakai.
 
 ### Mapping ikon Material Symbols → Lucide (M1 K11 — dokumentasi, bukan file runtime)
 
