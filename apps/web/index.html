@@ -4,15 +4,75 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0F766E" />
+    <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
-    <link rel="apple-touch-startup-image" href="/branding/splash.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=20261217" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261217" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png?v=20261217" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png?v=20261217" />
+    <link rel="apple-touch-startup-image" href="/branding/splash.png?v=20261217" />
     <title>Gerailo</title>
+    <style>
+      #pwa-splash {
+        display: none;
+      }
+      @media (display-mode: standalone), (display-mode: fullscreen) {
+        html:not(.pwa-siap) #pwa-splash {
+          position: fixed;
+          inset: 0;
+          z-index: 9999;
+          display: block;
+          background-color: #f8fafc;
+          background-image: url("/branding/splash.png?v=20261217");
+          background-position: center;
+          background-repeat: no-repeat;
+          background-size: contain;
+        }
+      }
+      html.pwa-standalone:not(.pwa-siap) #pwa-splash {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: block;
+        background-color: #f8fafc;
+        background-image: url("/branding/splash.png?v=20261217");
+        background-position: center;
+        background-repeat: no-repeat;
+        background-size: contain;
+      }
+    </style>
+    <script>
+      (function () {
+        var root = document.documentElement;
+        var standalone = false;
+        try {
+          standalone =
+            window.matchMedia("(display-mode: standalone)").matches ||
+            window.matchMedia("(display-mode: fullscreen)").matches ||
+            window.navigator.standalone === true;
+        } catch (e) {
+          standalone = false;
+        }
+        if (standalone) root.classList.add("pwa-standalone");
+        function siap() {
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () {
+              root.classList.add("pwa-siap");
+            });
+          });
+        }
+        if (document.readyState === "complete") {
+          siap();
+        } else {
+          window.addEventListener("load", siap, { once: true });
+        }
+        window.setTimeout(siap, 8000);
+      })();
+    </script>
   </head>
   <body>
+    <div id="pwa-splash" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

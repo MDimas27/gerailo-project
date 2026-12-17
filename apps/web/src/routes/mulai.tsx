@@ -12,7 +12,6 @@ import {
   ShieldCheck,
   SlidersHorizontal,
   Sparkles,
-  Store,
 } from "lucide-react";
 
 import {
@@ -46,7 +45,6 @@ const IKON = {
   verified_user: ShieldCheck,
   inbox_customize: Inbox,
   tune: SlidersHorizontal,
-  storefront: Store,
   link: Link2,
   chat: MessageCircle,
 } as const;
@@ -77,9 +75,13 @@ export function MulaiPage() {
       >
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
           <Link data-landing="brand" to={TAUTAN.mulai} className="flex shrink-0 items-center gap-2.5">
-            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-container text-on-primary shadow-sm">
-              <Ikon nama="storefront" className="h-[18px] w-[18px]" />
-            </span>
+            <img
+              alt={MEREK.logoAlt}
+              className="h-9 w-9 shrink-0 rounded-xl object-cover shadow-sm"
+              height={36}
+              src={MEREK.logoSrc}
+              width={36}
+            />
             <span className="min-w-0">
               <span className="block text-lg font-bold leading-none tracking-tight text-on-surface">
                 {MEREK.nama}
@@ -521,9 +523,13 @@ export function MulaiPage() {
       <footer data-landing="footer" className="border-t border-border bg-surface py-8">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-4 text-xs text-text-secondary sm:flex-row sm:px-6">
           <div className="flex items-center gap-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary-container text-on-primary">
-              <Ikon nama="storefront" className="h-4 w-4" />
-            </span>
+            <img
+              alt={MEREK.logoAlt}
+              className="h-8 w-8 rounded-lg object-cover"
+              height={32}
+              src={MEREK.logoSrc}
+              width={32}
+            />
             <span className="font-bold text-on-surface">{MEREK.nama}</span>
           </div>
           <nav className="flex flex-wrap items-center justify-center gap-4">

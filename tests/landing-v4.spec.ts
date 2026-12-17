@@ -152,10 +152,19 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
     const n = await jumlah(desktop, hdr);
     const pos = await gaya(desktop, hdr, "position");
     const hrefBrand = await atribut(desktop, `${hdr} a[data-landing="brand"]`, "href");
+    const logo = await desktop
+      .locator(`${hdr} a[data-landing="brand"] img`)
+      .first()
+      .evaluate((el) => ({
+        src: el.getAttribute("src") ?? "",
+        naturalWidth: (el as HTMLImageElement).naturalWidth,
+      }))
+      .catch(() => ({ src: "", naturalWidth: 0 }));
+    const logoOk = logo.src === "/icons/icon-192.png" && logo.naturalWidth > 0;
     catat(
       "GS-L1a header sticky + brand",
-      n > 0 && pos === "sticky" && hrefBrand === "/mulai",
-      `header=${n} position=${pos} brandHref=${hrefBrand}`,
+      n > 0 && pos === "sticky" && hrefBrand === "/mulai" && logoOk,
+      `header=${n} position=${pos} brandHref=${hrefBrand} logo=${logo.src}/natural=${logo.naturalWidth}`,
     );
   });
   await cek("GS-L1b nav anchors lengkap", async () => {
@@ -551,10 +560,42 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
   await cek("GS-L14a anon tanpa sesi tetap render", async () => {
     const url = new URL(desktop.url());
     const h1 = await jumlah(desktop, "h1");
+    const aset = await desktop.evaluate(() => {
+      const fav64 = Boolean(document.querySelector('link[rel="icon"][href*="favicon.png"]'));
+      const fav32 = Boolean(document.querySelector('link[rel="icon"][href*="favicon-32.png"]'));
+      const apple = Boolean(
+        document.querySelector('link[rel="apple-touch-icon"][href*="/icons/apple-touch-icon.png"]'),
+      );
+      const splash = document.getElementById("pwa-splash");
+      const normalDisplay = splash ? getComputedStyle(splash).display : "";
+      let standaloneDisplay = "";
+      let bg = "";
+      if (splash) {
+        const root = document.documentElement;
+        const hadStandalone = root.classList.contains("pwa-standalone");
+        const hadSiap = root.classList.contains("pwa-siap");
+        root.classList.add("pwa-standalone");
+        root.classList.remove("pwa-siap");
+        const cs = getComputedStyle(splash);
+        standaloneDisplay = cs.display;
+        bg = cs.backgroundImage || "";
+        if (hadStandalone) root.classList.add("pwa-standalone");
+        else root.classList.remove("pwa-standalone");
+        if (hadSiap) root.classList.add("pwa-siap");
+      }
+      return { fav64, fav32, apple, normalDisplay, standaloneDisplay, bg };
+    });
+    const asetOk =
+      aset.fav64 &&
+      aset.fav32 &&
+      aset.apple &&
+      aset.normalDisplay === "none" &&
+      aset.standaloneDisplay !== "none" &&
+      aset.bg.includes("/branding/splash.png");
     catat(
       "GS-L14a anon tanpa sesi tetap render",
-      url.pathname === "/mulai" && h1 > 0,
-      `path=${url.pathname} h1=${h1}`,
+      url.pathname === "/mulai" && h1 > 0 && asetOk,
+      `path=${url.pathname} h1=${h1} favicon=${aset.fav64}/${aset.fav32}/${aset.apple} splashNormal=${aset.normalDisplay} splashStandalone=${aset.standaloneDisplay} splashBg=${aset.bg.slice(0, 80)}`,
     );
   });
   await cek("GS-L14b nol request REST/RPC", async () => {

@@ -14,13 +14,14 @@ export type NamaIkonLanding =
   | "verified_user"
   | "inbox_customize"
   | "tune"
-  | "storefront"
   | "link"
   | "chat";
 
 export const MEREK = {
   nama: "Gerailo",
   tagline: "Pendamping Usaha UMKM & Pekerja Mandiri",
+  logoSrc: "/icons/icon-192.png",
+  logoAlt: "Logo Gerailo",
 } as const;
 
 export const TAUTAN = {
