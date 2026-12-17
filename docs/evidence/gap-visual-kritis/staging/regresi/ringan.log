@@ -1,0 +1,19 @@
+PASS 2029 tab count 4 :: count=4
+PASS tab arus-kas chip ada :: count=1
+PASS tab laba-rugi chip ada :: count=1
+PASS tab piutang-ump chip ada :: count=1
+PASS tab rekap-harian chip ada :: count=1
+PASS tab default arus-kas aktif :: aria-selected=true
+PASS tab arus-kas → panel tampil :: aria-selected=true panel=arus-kas len=400
+PASS tab laba-rugi → panel tampil :: aria-selected=true panel=laba-rugi len=570
+PASS tab piutang-ump → panel tampil :: aria-selected=true panel=piutang-ump len=12790
+PASS tab rekap-harian → panel tampil :: aria-selected=true panel=rekap-harian len=873
+PASS auth/login input email tampil :: input[type=email] visible
+PASS auth/login tombol kirim kode :: panjang teks=434
+PASS katalog-publik h1 :: Katalog Produk
+PASS katalog-publik produk tampil :: nama produk API tampil di halaman
+PASS katalog-publik CTA pesan :: CTA WA ter-render
+PASS katalog-publik trust section :: trust section + sticky CTA (desain G8i)
+PASS katalog-publik tanpa keranjang/angka stok :: 0 pola keranjang + 0 angka stok
+PASS katalog-publik tanpa rating/Estimasi/HPP/Bukti :: 0 pola terlarang
+SMOKE RINGAN: 18/18 lulus, 0 FAIL

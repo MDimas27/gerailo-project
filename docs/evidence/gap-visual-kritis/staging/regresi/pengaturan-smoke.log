@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\pengaturan-smoke.spec.ts:86:1 › UI-STITCH-4: Pengaturan — kartu WA + profil + absensi elemen terlarang
+  1 passed (12.5s)

@@ -1,0 +1,30 @@
+{"nama":"GS0 bundle staging","lulus":true,"detail":"aktual=/assets/index-D0FRvC0C.js harap=/assets/index-D0FRvC0C.js"}
+{"nama":"GS-F1 radio Jual Produk ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F1 radio Jasa & Proyek ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F1 radio Keduanya ada","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F1 label Jual Produk","lulus":true,"detail":"teks=Jual ProdukKuliner, fashion, hampers, stok & resi"}
+{"nama":"GS-F1 subteks Jual Produk","lulus":true,"detail":"teks=Jual ProdukKuliner, fashion, hampers, stok & resi"}
+{"nama":"GS-F1 label Jasa & Proyek","lulus":true,"detail":"teks=Jasa & ProyekServis AC, bengkel, desain, kontraktor"}
+{"nama":"GS-F1 subteks Jasa & Proyek","lulus":true,"detail":"teks=Jasa & ProyekServis AC, bengkel, desain, kontraktor"}
+{"nama":"GS-F1 label Keduanya (Produk + Jasa)","lulus":true,"detail":"teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan"}
+{"nama":"GS-F1 badge Populer","lulus":true,"detail":"teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan"}
+{"nama":"GS-F1 subteks Keduanya","lulus":true,"detail":"teks=Keduanya (Produk + Jasa)PopulerSatu pintu untuk order barang & pengerjaan"}
+{"nama":"GS-F1 ikon shopping_bag","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F1 ikon engineering","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F1 ikon layers","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F2 default Keduanya aria-checked=true","lulus":true,"detail":"aria-checked=true"}
+{"nama":"GS-F2 default Keduanya border-2 border-primary-container bg-secondary-container/40","lulus":true,"detail":"w-full p-3 rounded-xl text-left flex items-center gap-3 transition-all border-2 border-primary-container bg-secondary-co"}
+{"nama":"GS-F2 default Keduanya border width 2px","lulus":true,"detail":"borderTopWidth=2px"}
+{"nama":"GS-F2 default check_circle hanya di Keduanya","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F2 default check_circle di Keduanya","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F2 klik Jasa & Proyek -> Jasa aktif","lulus":true,"detail":"jasa=true campur=false"}
+{"nama":"GS-F2 klik Jasa & Proyek -> kelas terpilih pindah","lulus":true,"detail":"border-2 pindah ke Jasa"}
+{"nama":"GS-F2 check_circle ikut pindah ke Jasa","lulus":true,"detail":"count=1 harap=1"}
+{"nama":"GS-F2 check_circle lepas dari Keduanya","lulus":true,"detail":"count=0 harap=0"}
+{"nama":"GS-F2 klik Jual Produk -> Produk aktif","lulus":true,"detail":"produk=true"}
+{"nama":"GS-F2 klik Keduanya -> kembali aktif","lulus":true,"detail":"aria-checked=true"}
+{"nama":"GS-F3 submit campur -> p_jenis=campur","lulus":true,"detail":"{\"p_nama\":\"Toko Uji F3 Default\",\"p_jenis\":\"campur\",\"p_metode_bayar\":\"TRANSFER\"}"}
+{"nama":"GS-F3 default submit -> kembali ke /","lulus":true,"detail":"path=/"}
+{"nama":"GS-F3 submit produk -> p_jenis=produk","lulus":true,"detail":"{\"p_nama\":\"Toko Uji F3 Produk\",\"p_jenis\":\"produk\",\"p_metode_bayar\":\"TRANSFER\"}"}
+{"nama":"GS-F3 submit jasa -> p_jenis=jasa","lulus":true,"detail":"{\"p_nama\":\"Toko Uji F3 Jasa\",\"p_jenis\":\"jasa\",\"p_metode_bayar\":\"TRANSFER\"}"}
+{"nama":"GS-F4 nilai p_jenis = enum DB (campur/produk/jasa; DB via pgTAP 0033 PT3/PT5/PT6)","lulus":true,"detail":"[\"campur\",\"produk\",\"jasa\"]"}

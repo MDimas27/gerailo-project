@@ -1,0 +1,202 @@
+{
+  "mode": "RED-vs-bundle-pra-implementasi",
+  "stamp": "2026-12-17T00:17:21.447Z",
+  "bundleHarap": "index-D0FRvC0C.js",
+  "hasil": [
+    {
+      "nama": "GS-V0 bundle pra-implementasi",
+      "lulus": true,
+      "detail": "aktual=/assets/index-D0FRvC0C.js harap=/assets/index-D0FRvC0C.js"
+    },
+    {
+      "nama": "GS-V1 detail-header-title",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=font-currency-display text-headline-sm text-on-surface tracking-tight | color=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS-V2 detail-status-pill",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-label-sm text-label-sm bg-amber-50 text-status-warning | color=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS-V2 varian Lunas",
+      "lulus": true,
+      "detail": "class=inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-label-sm text-label-sm bg-emerald-50 text-status-success"
+    },
+    {
+      "nama": "GS-V2 varian Batal",
+      "lulus": true,
+      "detail": "class=inline-flex items-center gap-1.5 rounded-md px-2.5 py-1 font-label-sm text-label-sm bg-red-50 text-status-danger"
+    },
+    {
+      "nama": "GS-V3 stepper-dot-active",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=flex w-7 h-7 items-center justify-center rounded-full bg-amber-500 text-on-primary shadow-md animate-bounce | width=28px height=28px"
+    },
+    {
+      "nama": "GS-V4 pay-pill-active",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=h-9 rounded-lg border px-2.5 font-label-sm text-label-sm font-semibold transition-colors border-primary-container bg-secondary-container/60 text-primary | color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS-V5 cancel-order-button",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex items-center justify-center gap-2 rounded-control text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary-soft di | color=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-V6 customer-avatar",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=flex w-11 h-11 shrink-0 items-center justify-center rounded-full bg-secondary-container font-headline-sm text-headline-sm text-on-secondary-container"
+    },
+    {
+      "nama": "GS-V7 customer-wa-link",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-emerald-50 px-3 font-label-md text-label-md text-status-success transition-colors hover:bg-emerald-100 | color=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS-V8 shipping-address-box",
+      "lulus": true,
+      "detail": "class=mt-1 flex flex-col gap-space-sm rounded-lg bg-background p-space-md"
+    },
+    {
+      "nama": "GS-V9 total-row",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=pt-2 flex justify-between items-center font-headline-sm text-headline-sm text-on-surface"
+    },
+    {
+      "nama": "GS-V10 piutang-callout",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=no-print flex flex-col gap-1.5 rounded-xl bg-amber-50 p-space-md"
+    },
+    {
+      "nama": "GS-V11 bottom-sticky-bar",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=no-print fixed bottom-0 left-0 right-0 z-40 bg-surface/95 p-space-md shadow-[0_-4px_20px_rgba(0,0,0,0.08)] backdrop-blur-lg | boxShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0.08) 0px -4px 20px 0px"
+    },
+    {
+      "nama": "GS-V12 bottom-tagih-wa",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex h-12 flex-1 items-center justify-center gap-1.5 rounded-xl bg-secondary-container text-on-secondary-container font-label-lg text-label-lg shadow-sm transition | backgroundColor=rgb(189, 236, 226) color=rgb(65, 108, 101)"
+    },
+    {
+      "nama": "GS-V13 bottom-catat-lunas",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex h-12 flex-[1.4] items-center justify-center gap-2 rounded-xl bg-primary-container px-4 font-label-lg font-semibold text-label-lg text-on-primary shadow-md tra | backgroundColor=rgb(15, 118, 110) color=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS-V14 copy-literal-question",
+      "lulus": true,
+      "detail": "sumberMatches=0 (harap 0) domBocor=false"
+    },
+    {
+      "nama": "GS-V15 summary-card-piutang",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=rounded-xl border-l-4 border-status-warning bg-surface p-4 shadow-sm"
+    },
+    {
+      "nama": "GS-V16 piutang-amount",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=font-currency-display text-xl text-status-warning font-bold tabular-nums mt-1 block | color=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "GS-V17 ump-amount",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=font-currency-display text-xl text-primary font-bold tabular-nums mt-1 block | color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS-V18 filter-chip-active",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary font-label-md text-label-md shrink-0 shadow-sm | backgroundColor=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-V19 filter-chip-inactive",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=px-3.5 py-1.5 rounded-full bg-surface text-on-surface-variant font-label-md text-label-md shrink-0 border border-border hover:bg-surface-container | backgroundColor=rgb(255, 255, 255) color=rgb(62, 73, 71)"
+    },
+    {
+      "nama": "GS-V20 piutang-item-card",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=rounded-xl bg-surface p-space-lg shadow-sm flex flex-col space-y-3"
+    },
+    {
+      "nama": "GS-V21 item-badge-tone",
+      "lulus": true,
+      "detail": "danger=true warning=true cls0=shrink-0 rounded px-2 py-0.5 font-label-sm text-[11px] font-semibold bg-[#FEE2E2] text-status-danger cls1=shrink-0 rounded px-2 py-0.5 font-label-sm text-[11px] font-semibold bg-[#FEF3C7] text-status-warnin"
+    },
+    {
+      "nama": "GS-V22 item-action-tagih",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-primary-container px-3 py-2 font-label-md text-label-md text-on-primary shadow-sm | backgroundColor=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "GS-V23 item-action-catat-lunas",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=inline-flex min-h-[42px] flex-1 items-center justify-center gap-1.5 rounded-lg bg-surface-container px-3 py-2 font-label-md text-label-md text-primary hover:bg-surface-co | backgroundColor=rgb(228, 239, 253) color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS-V24 beginner-note",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=mb-3 flex items-start gap-2.5 rounded-xl bg-secondary-container/40 p-4 text-xs text-on-surface"
+    },
+    {
+      "nama": "GS-V25 tutup-kas-card",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=mb-3 rounded-xl bg-surface p-space-lg shadow-sm space-y-4"
+    },
+    {
+      "nama": "GS-V26 tutup-kas-label",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=text-[11px] font-bold uppercase tracking-wider text-primary | color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "GS-V27 order-count-chip",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=shrink-0 inline-flex items-center rounded-full bg-secondary-container px-2.5 py-1 text-xs font-bold text-primary | backgroundColor=rgb(189, 236, 226) color=rgb(0, 92, 85) fontSize=12px"
+    },
+    {
+      "nama": "GS-V28 masuk-amount",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=mt-0.5 text-[12px] font-bold text-status-success tabular-nums whitespace-nowrap block | color=rgb(21, 128, 61) fontSize=12px"
+    },
+    {
+      "nama": "GS-V29 keluar-amount",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=mt-0.5 text-[12px] font-bold text-status-danger tabular-nums whitespace-nowrap block | color=rgb(220, 38, 38) fontSize=12px"
+    },
+    {
+      "nama": "GS-V30 metode-list-row",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=flex items-center justify-between text-text-secondary"
+    },
+    {
+      "nama": "GS-V31 kirim-wa-cta",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=mt-3 flex w-full min-h-[44px] items-center justify-center gap-2 rounded-xl bg-primary-container px-4 font-label-md font-semibold text-label-md text-on-primary shadow-sm h | backgroundColor=rgb(15, 118, 110) | minHeight=44px"
+    },
+    {
+      "nama": "GS-V32 riwayat-day-card",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=rounded-xl bg-surface p-4 shadow-sm space-y-2"
+    },
+    {
+      "nama": "GS-V33 riwayat masuk",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=text-status-success | color=rgb(21, 128, 61)"
+    },
+    {
+      "nama": "GS-V33 riwayat keluar",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=text-status-danger | color=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "GS-V33 riwayat selisih",
+      "lulus": true,
+      "detail": "wajib=true larang=true class=text-on-surface text-right | color=rgb(18, 28, 38)"
+    },
+    {
+      "nama": "GS-V33 guard absensi badge Seimbang",
+      "lulus": true,
+      "detail": "count=0 (harap 0; FITUR-BARU backlog C)"
+    }
+  ]
+}

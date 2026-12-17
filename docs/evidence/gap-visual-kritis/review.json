@@ -1,0 +1,50 @@
+{
+  "stamp": "gap-visual-kritis-review-17dec",
+  "stamp_tanggal": "17 Des 2026",
+  "shotDir": "docs/evidence/gap-visual-kritis/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "17 Des 2026",
+  "ruang_lingkup": "GAP Visual Kritis (Modul 3 / Prioritas 1 audit Fase 3) = T1-T6: commit a719016 (T1 RED) -> ecc971d (T2 orders-detail) -> b1c4fc8 (T3 tab-piutang-ump) -> ff1ad38 (T4 tab-rekap-harian) -> 3005739 (T4b fix GS-V10 wrapper Card -> div) -> T5-T6 evidence/docs. 3 route kelas/copy/JSX presentasi SAJA + tests/gap-visual-kritis.spec.ts + docs/evidence/gap-visual-kritis/** + plans/W4-GAP-VISUAL-KRITIS.md + AGENTS.md + LESSONS-LEARNED.md. NOL @theme/index.css/components/**/LaporanShell/shared/Worker/packages/migrations/routing/main.tsx/vite.config/.github/docs/SSOT.",
+  "bundle": "index-D0FRvC0C.js @ 3005739 (staging; CSS index-qmJz9jJZ.css)",
+  "ciRun": "49939329430 @ 3005739 4/4 (quality, db-tests, db-migrate-staging, deploy-staging); riwayat T1-T4: 49931699214, 49933671661, 49935161310, 49936371042 semuanya 4/4",
+  "versionId": "846eba26-56be-4e1e-bdef-44d094cd8f02 (staging deploy T4b)",
+  "rollback": "390e4c55-d949-4a02-b043-2317f71b432a (staging sebelum deploy T4b - run 49936371042, bundle index-D6o3ANDG.js)",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (dari log CI 49939329430 - tetap, nol DB)",
+    "vitest": "548 passed (76 file) - dari log CI 49939329430 (nol Vitest baru)",
+    "greenGapVisual": "tests/gap-visual-kritis.spec.ts: 39/39 assertion PASS vs bundle index-D0FRvC0C.js",
+    "redGapVisual": "tests/gap-visual-kritis.spec.ts: 39 assertion, 4 PASS / 35 FAIL vs bundle pra-implementasi index-D_nHq2_U.js",
+    "regresiAreaTerkait": "g8f2-sweep-tahap-c 27/27; probe-guard-publik 10/10; smoke-ringan-tahap-c 18/18; 10 suite hijau pasca #133 (beranda 5/5, pengaturan 7/7, billing 5/5, g1 18/18, m1-auth 73/73, m1-extended 88/88, onboarding-jenis 30/30, m8-t10 6/6, m8 8/8, m8-p1 9/9)",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing; typecheck/build/check:mojibake OK)"
+  },
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "a719016 T1 (spec+RED+plan) -> ecc971d T2 (orders-detail) -> b1c4fc8 T3 (tab-piutang-ump) -> ff1ad38 T4 (tab-rekap-harian) -> 3005739 T4b (fix wrapper GS-V10) -> T5-T6 evidence/docs (satu commit penutup). T4b = deviasi batas 5 commit staging (total 6 termasuk T5-T6) - dilaporkan jujur ke founder." },
+    { "nama": "CEK2 angka kanonik dari log CI", "lulus": true, "detail": "pgTAP Files=32, Tests=942; Vitest 548 passed (76 file); bundle index-D0FRvC0C.js; Worker staging 846eba26-56be-4e1e-bdef-44d094cd8f02; rollback 390e4c55-d949-4a02-b043-2317f71b432a - semua dari log CI hijau 49939329430." },
+    { "nama": "CEK3 RED-first terbukti", "lulus": true, "detail": "red-run dijalankan sebelum T2 di-push vs bundle index-D_nHq2_U.js (GS-V0 CEK0 hash cocok): 39 assertion, 4 PASS / 35 FAIL; PASS baseline jujur GS-V2 Lunas, GS-V2 Batal, GS-V33 badge Seimbang. GREEN final 39/39 vs index-D0FRvC0C.js." },
+    { "nama": "CEK4 SSoT visual diikuti", "lulus": true, "detail": "Kelas/copy mengikuti design/stitch/{detail_order_pembayaran,keuangan_tab_piutang_ump,keuangan_tab_rekap_harian}/code.html + delta-vs-stitch.json + golden test GS-V1-V33; tabel token chat T2 yang berbeda dikoreksi mengikuti SSoT (disetujui founder). Nol token baru." },
+    { "nama": "CEK5 area terlarang nol", "lulus": true, "detail": "git diff --name-only a719016^..3005739 + evidence T5: nol apps/worker, packages/supabase, packages/shared, apps/web/src/components, apps/web/src/index.css, apps/web/src/lib, apps/web/src/main.tsx, apps/web/index.html, vite.config, wrangler, .github, docs/SSOT. Card shared tidak diubah (T4b hanya wrapper di route)." },
+    { "nama": "CEK6 copy defect + hex target", "lulus": true, "detail": "8 literal ? di orders-detail.tsx -> 0 (source + DOM GS-V14); hex kelas 0 di orders-detail + tab-rekap-harian; tab-piutang-ump menyisakan 2 bg hex design-eksak #FEE2E2/#FEF3C7 (code.html, tanpa token baru); check:mojibake hijau." },
+    { "nama": "CEK7 guard FITUR-BARU", "lulus": true, "detail": "Badge Seimbang tidak dirender (GS-V33 count=0; kata Seimbang hanya di komentar source tab-rekap-harian.tsx:4); tidak ada FITUR-BARU lain diimplementasi; handler RPC orders-detail nol perubahan (jumlah kemunculan identik 6 fungsi)." },
+    { "nama": "CEK8 regression + env procedure", "lulus": true, "detail": "Regresi area terkait hijau (g8f2 27/27, guard 10/10, ringan 18/18, 10 suite pasca #133). Run pertama gagal 4 suite karena env belum lengkap (SMOKE_ANON_KEY, SMOKE_DESKTOP, SMOKE_NAMA_TOKO) - bukan regresi kode; rerun env lengkap hijau. Suite basi pra-ada dikecualikan + backlog test-refresh." },
+    { "nama": "CEK9 secret + PII", "lulus": true, "detail": "Scan evidence baru: nol JWT/eyJ, sb_secret, URL postgres, nilai service_role; fixture intercept sintetis; screenshot memakai nama/telepon sintetis; token/slug tidak disimpan di evidence." },
+    { "nama": "CEK10 staging-only + evidence + verifikasi founder", "lulus": true, "detail": "Tidak ada tag/deploy produksi; evidence kanonik lengkap (red-run, green-run, staging/hasil-staging.json, screenshots BEFORE HP + AFTER desktop+HP, retest-results.json CEK1-CEK10, review.json MERGE, verify-manual-founder.md MENUNGGU VERIFY FOUNDER); lint/typecheck/build/mojibake + CI 4/4 hijau." }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "deviasi-batas-commit", "blokir": false, "detail": "T4b 3005739 = commit tambahan di luar target <=5 commit staging (total 6 termasuk T5-T6). Penyebab: GREEN run pertama vs index-D6o3ANDG.js menghasilkan 38/39 - GS-V10 piutang-callout FAIL karena wrapper memakai komponen shared Card yang membawa kelas dasar rounded-card border border-border p-4 shadow. Fix presentasi hanya di route (Card -> div wrapper); shared TIDAK diubah. Dilaporkan jujur ke founder; bukan perluasan scope." },
+    { "id": "F2", "jenis": "prosedur-green", "blokir": false, "detail": "Percobaan GREEN pertama (bundle index-D6o3ANDG.js) 38/39 (GS-V10 FAIL) - hasil intermediate tidak disimpan sebagai file terpisah; rerun final 39/39 vs index-D0FRvC0C.js tersimpan di green-run/hasil-green.json. Dijelaskan di green-run/README.md + hasil-staging.json." },
+    { "id": "F3", "jenis": "prosedur-regresi", "blokir": false, "detail": "Run regresi pertama gagal 4 suite (beranda/pengaturan/billing/g1) karena env belum lengkap: SMOKE_ANON_KEY kosong, SMOKE_DESKTOP tidak diset (dua suite mencoba CDP 9223), SMOKE_NAMA_TOKO default Warung Smoke M8 padahal fixture staging TEST-UI-mxckjjl0. Rerun dengan env lengkap = 10 suite hijau. Log final hijau tersimpan; kegagalan env dicatat di temuan ini." },
+    { "id": "F4", "jenis": "penamaan-evidence", "blokir": false, "detail": "Spec menamai screenshot BEFORE-*.png; pada GREEN run file itu adalah capture pasca-implementasi (identik byte dengan AFTER-*-hp). BEFORE asli ada di red-run/. BEFORE desktop tidak diambil karena bundle pra-implementasi sudah ter-deploy ulang (spec viewport HP 390x844); AFTER desktop+HP lengkap di screenshots/. Dicatat di README/hasil-staging." },
+    { "id": "F5", "jenis": "state-lingkungan", "blokir": false, "detail": "Suite m8-t10 sementara mengubah nama toko lalu restore ke Warung Smoke M8; suite m8-smoke menyetel store_profiles nama_toko = nama usaha (TEST-UI-mxckjjl0). Dicek pasca-regresi: businesses nama TEST-UI-mxckjjl0 dan store_profiles nama_toko TEST-UI-mxckjjl0 kembali; kontak fixture 0812-9999-8888 utuh. billing afterAll menghapus baris subscriptions uji milik usaha fixture (perilaku suite standar)." },
+    { "id": "F6", "jenis": "gate-berikut", "blokir": false, "detail": "Verify manual founder HP (incognito + refresh A-2) dan production gate T7 belum dilakukan - sesuai ACC (staging dulu; production gate terpisah). Docs penutup staging ini adalah commit terakhir sebelum menunggu verify founder." }
+  ],
+  "deviasi_plan": [
+    "T4b 3005739 commit tambahan (GS-V10 wrapper Card shared -> div di route) setelah GREEN run pertama 38/39; total 6 commit staging (melebihi target <=5) - dilaporkan ke founder.",
+    "BEFORE desktop screenshot tidak tersedia (hanya HP di red-run) karena bundle pra-implementasi sudah ter-deploy ulang saat capture AFTER; dinyatakan jujur.",
+    "Tabel token instruksi T2 berbeda dari SSoT design/stitch + delta-vs-stitch + golden test; implementasi mengikuti SSoT desain + golden test yang di-ACC (disetujui founder di pesan ACC T3)."
+  ],
+  "catatan_jujur": [
+    "Semua angka dari log CI hijau & run staging aktual; tidak ada klaim tanpa bukti.",
+    "Tidak ada tag/deploy produksi; production gate T7 terpisah (verify manual founder -> ACC eksplisit -> production.yml -> tag gap-visual-kritis-production-v1 SEBELUM docs penutup produksi #75).",
+    "Go-Publish tetap gate Track D terpisah."
+  ]
+}
