@@ -1,0 +1,79 @@
+{
+  "stamp": "fase-0-landing-v4-17dec",
+  "shotDir": "docs/evidence/fase-0-landing-v4/screenshots",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-IfMZQ1T_.js",
+  "ciRun": "49975493745",
+  "versionId": "46124fd6-915c-47c2-ad07-ed02d4f77977",
+  "rollback": "a1e8efc9-7d32-4ae3-9d26-bfabf15501fa",
+  "results": [
+    {
+      "nama": "CEK1 RED-first bundle pra-implementasi",
+      "lulus": true,
+      "detail": "tests/landing-v4.spec.ts vs index-D0FRvC0C.js: 41 assertion = 9 PASS-baseline / 32 FAIL; GS-L0 CEK0 hash cocok; screenshot BEFORE desktop+HP; PASS-baseline jujur dicatat (termasuk GS-L10a FAIL karena /mulai lama 'Mulai 14 hari')"
+    },
+    {
+      "nama": "CEK2 GREEN 41/41 vs bundle pasca-implementasi",
+      "lulus": true,
+      "detail": "green-run: 41/41 lulus 0 FAIL vs index-IfMZQ1T_.js (16.0s); spec-only fix GS-L7c scope trust; consoleErrors 0 pageErrors 0 apiRequests 0"
+    },
+    {
+      "nama": "CEK3 kontrak copy OPSI B",
+      "lulus": true,
+      "detail": "tanpa angka/klaim terlarang (Rp49k/Rp39k/Rp468k/30 order/10 item/14 hari/selamanya/Tanpa kartu kredit/Coba Pro Gratis/Mode Jasa/Garansi/nama Bu Rena-Hendra-Nadia); badge Segera hadir count=6; Starter/Pro label; Pro CTA disabled aria-disabled=true; landing-konten.test L3 guard lulus"
+    },
+    {
+      "nama": "CEK4 Material Symbols -> Lucide",
+      "lulus": true,
+      "detail": "GS-L11a material=0; GS-L11b lucide data-icon=30 (>=18), ligatur teks=0; guard ikon global Vitest hijau"
+    },
+    {
+      "nama": "CEK5 CTA, tautan legal, anchor, /daftar",
+      "lulus": true,
+      "detail": "CTA header/hero/starter/akhir -> /auth/register; Masuk -> /auth/login; footer /privasi /syarat; nav anchor #akar-masalah/#sebelum-sesudah/#pilar-solusi/#harga klik OK; nol dead link; /daftar tetap redirect /auth/register"
+    },
+    {
+      "nama": "CEK6 static/no-data + console bersih",
+      "lulus": true,
+      "detail": "GS-L14a anon tanpa sesi render; GS-L14b nol request REST/RPC; GS-L14c pageerror 0 consoleError 0; tanpa query Supabase"
+    },
+    {
+      "nama": "CEK7 token visual + responsif",
+      "lulus": true,
+      "detail": "GS-L12 H1 rgb(18,28,38)/weight>=700/size>=30; CTA bg rgb(15,118,110) color putih height>=44; main bg rgb(247,248,250), hero bg putih, sub rgb(102,112,133), card border rgb(230,233,237); GS-L13 overflow desktop 1366x900 + HP 390x844 lolos; screenshot AFTER desktop+HP"
+    },
+    {
+      "nama": "CEK8 konten + Vitest kanonik",
+      "lulus": true,
+      "detail": "landing-konten.ts + refactor mulai.tsx; landing-konten.test.ts 3 test konten baru lulus; Vitest 548 passed (76 file) tetap; build lokal T3 41/41 (index-9lfJ7QLu.js); lint 0 error (9 warning pre-existing), typecheck, build, mojibake hijau"
+    },
+    {
+      "nama": "CEK9 regresi area terkait",
+      "lulus": true,
+      "detail": "g8f2-sweep-tahap-c 27/27; m1-auth-smoke 73/73 (11 tests 27.1s); probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18; launch-gate-smoke & g8f2-sweep.spec dinyatakan basi (BUKAN gate; backlog refresh spec-only)"
+    },
+    {
+      "nama": "CEK10 secret/PII + staging-only",
+      "lulus": true,
+      "detail": "scan evidence baru nol JWT/sb_secret/postgres URL/service_role; screenshot memakai data statis sintetis (Dapur Contoh); tidak ada tag/deploy produksi; verify manual founder HP menunggu; Go-Publish track D terpisah"
+    }
+  ],
+  "readme": {
+    "provenance": {
+      "ciRun": "49975493745 @ 87c8eff 4/4",
+      "bundle": "index-IfMZQ1T_.js",
+      "css": "index-DFnnFN9W.css",
+      "versionId": "46124fd6-915c-47c2-ad07-ed02d4f77977",
+      "rollback": "a1e8efc9-7d32-4ae3-9d26-bfabf15501fa"
+    },
+    "redRun": { "dir": "docs/evidence/fase-0-landing-v4/red-run", "bundle": "index-D0FRvC0C.js", "total": 41, "lulus": 9, "gagal": 32 },
+    "greenRun": { "dir": "docs/evidence/fase-0-landing-v4/green-run", "bundle": "index-IfMZQ1T_.js", "total": 41, "lulus": 41, "gagal": 0 },
+    "screenshots": {
+      "before": ["screenshots/BEFORE-mulai-desktop.png", "screenshots/BEFORE-mulai-hp.png"],
+      "after": ["screenshots/AFTER-mulai-desktop.png", "screenshots/AFTER-mulai-hp.png"]
+    },
+    "catatanT3": "Commit T3 menggabungkan spec-only GS-L7c + refactor konten landing-konten.ts/test + evidence/docs; verifikasi GREEN/regresi pada bundle staging T2 87c8eff; CI T3 pasca push akan men-deploy bundle baru (output identik) dan dicatat di laporan akhir.",
+    "verifyManualFounder": "docs/evidence/fase-0-landing-v4/verify-manual-founder.md",
+    "review": "docs/evidence/fase-0-landing-v4/review.json"
+  }
+}

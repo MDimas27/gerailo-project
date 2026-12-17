@@ -1,6 +1,6 @@
 # FASE0-LANDING-V4 — Landing v4 (`/mulai`)
 
-> Status: **DRAFT — MENUNGGU GATE PLAN ACC** (17 Des 2026)
+> Status: **SELESAI STAGING — REVIEW MERGE** (17 Des 2026; T1–T4 [x]; menunggu verify manual founder HP + production gate T5 terpisah)
 > Plan kerja: `plans/W4-FASE0-LANDING-V4.md`
 > SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html`
 > (ekspor 15 Des 2026; project aktif `9722280792257201400`)
@@ -72,3 +72,10 @@ Track D terpisah.
 ## Riwayat
 
 - 17 Des 2026 — dokumen modul dibuat di fase PLAN (ACC PREP Q1–Q5 + stop condition).
+- 17 Des 2026 — **SELESAI STAGING — REVIEW MERGE**: commit T1 `6a0e4b4` (spec+red-run),
+  T2 `87c8eff` (implement `/mulai`), T3 penutup (spec-only GS-L7c + refactor konten
+  `lib/landing-konten.ts` + update `landing-konten.test.ts` + evidence/docs staging).
+  GS-L0–GS-L15 **41/41 GREEN** vs `index-IfMZQ1T_.js` (CI `49975493745` @ `87c8eff` 4/4);
+  Vitest **548** (76 file) & pgTAP **32/942** tetap; regresi 27/27 · 73/73 · 10/10 · 18/18;
+  evidence `docs/evidence/fase-0-landing-v4/`; verify manual founder HP MENUNGGU +
+  production gate T5 terpisah.

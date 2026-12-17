@@ -1,40 +1,98 @@
-// Golden test Task ④ landing minimal (W4-LAUNCH-GATE §3b L1–L3; konten dibekukan
-// ACC PLAN 6 Des). Statis: tanpa query Supabase, tanpa dep, tanpa janji berlebihan.
+// Modul 4 Fase 0 — Landing v4 (/mulai) — konten statis (ACC PLAN 17 Des 2026).
+// Vitest count tetap: file ini 3 test; Playwright golden `tests/landing-v4.spec.ts`.
 import { describe, expect, it } from "vitest";
 import {
-  BLOK_CTA,
-  BLOK_HERO,
-  BLOK_KEJUJURAN,
-  BLOK_TIGA_KARTU,
-  FOOTER_LINKS,
+  AKAR_MASALAH,
+  CTA,
+  FOOTER,
+  HARGA,
+  HERO,
+  KREDIBILITAS,
+  LABEL_SEGERA,
+  NAVIGASI,
+  PILAR_SOLUSI,
+  SEBELUM_SESUDAH,
+  TAUTAN,
+  TRUST,
 } from "./landing-konten.js";
 
-describe("landing-konten — konten dibekukan", () => {
-  it("L1: tiga blok pitch terisi (hero, 3 kartu, kejujuran)", () => {
-    expect(BLOK_HERO.judul.trim().length).toBeGreaterThan(0);
-    expect(BLOK_HERO.subteks.trim().length).toBeGreaterThan(0);
-    expect(BLOK_TIGA_KARTU.length).toBe(3);
-    expect(BLOK_TIGA_KARTU.every((k) => k.judul.trim() && k.isi.trim())).toBe(true);
-    expect(BLOK_KEJUJURAN.length).toBeGreaterThanOrEqual(2);
+describe("landing-konten v4 — konten statis Landing v4", () => {
+  it("L1: struktur blok lengkap (hero, 3 masalah, 4 perbandingan, 3 pilar, 3 contoh alur, 2 paket)", () => {
+    expect(HERO.judul).toBe(
+      "Mulai & Besarkan Usaha Tanpa Takut Salah Hitung, Tanpa Terlihat Kecil.",
+    );
+    expect(HERO.subteks).toContain("chat WhatsApp");
+    expect(HERO.trust).toContain("Pembayaran langsung ke rekeningmu");
+    expect(KREDIBILITAS.labelContoh).toBe("Contoh perhitungan");
+    expect(AKAR_MASALAH.kartu).toHaveLength(3);
+    expect(SEBELUM_SESUDAH.baris).toHaveLength(4);
+    expect(PILAR_SOLUSI.kartu).toHaveLength(3);
+    expect(TRUST.kartu).toHaveLength(3);
+    expect(HARGA.judul).toBe("Mulai Gratis untuk Usaha Pertama Anda");
+    expect(HARGA.starter.fitur.length).toBeGreaterThan(0);
+    expect(HARGA.pro.fitur.length).toBeGreaterThan(0);
   });
 
-  it("L2: CTA menuju /auth/register + 'Tanpa kartu kredit.'", () => {
-    expect(BLOK_CTA.label).toBe("Mulai 14 hari");
-    expect(BLOK_CTA.target).toBe("/auth/register");
-    expect(BLOK_CTA.keterangan).toContain("Tanpa kartu kredit");
+  it("L2: CTA + tautan internal/legal/anchors benar dan tanpa dead link", () => {
+    expect(TAUTAN).toEqual({
+      mulai: "/mulai",
+      daftar: "/auth/register",
+      masuk: "/auth/login",
+      privasi: "/privasi",
+      syarat: "/syarat",
+    });
+    expect(NAVIGASI.map((n) => n.href)).toEqual([
+      "#akar-masalah",
+      "#sebelum-sesudah",
+      "#pilar-solusi",
+      "#harga",
+    ]);
+    expect(FOOTER.tautan.map((t) => t.to)).toEqual(["/privasi", "/syarat"]);
+    expect(CTA.hero).toBe("Mulai Gratis Sekarang");
+    expect(CTA.akhir).toBe("Buat Toko Pertama Anda");
+    expect(CTA.pro).toContain("Segera hadir");
+    expect(LABEL_SEGERA).toBe("Segera hadir");
+    const semuaTautan: string[] = [...Object.values(TAUTAN), ...NAVIGASI.map((n) => n.href)];
+    expect(semuaTautan.every((h) => h !== "#" && !h.includes(".html") && !h.startsWith("../"))).toBe(
+      true,
+    );
   });
 
-  it("L3: footer 2 link legal + tanpa janji SLA/garansi/fitur belum ada", () => {
-    const tautan = FOOTER_LINKS.map((f) => f.target).join(",");
-    expect(tautan).toBe("/privasi,/syarat");
-    const semua = JSON.stringify([
-      BLOK_HERO,
-      BLOK_TIGA_KARTU,
-      BLOK_KEJUJURAN,
-      FOOTER_LINKS,
-    ]).toLowerCase();
-    expect(semua).not.toContain("sla");
-    expect(semua).not.toContain("garansi");
-    expect(semua).not.toContain("trial otomatis");
+  it("L3: guard klaim terlarang (tanpa harga/kuota/trial/testimoni bernama/klaim permanen)", () => {
+    const teks = JSON.stringify({
+      HERO,
+      KREDIBILITAS,
+      AKAR_MASALAH,
+      SEBELUM_SESUDAH,
+      PILAR_SOLUSI,
+      TRUST,
+      HARGA,
+      FOOTER,
+      CTA,
+    }).toLowerCase();
+    const terlarang = [
+      "gratis selamanya",
+      "gratis 100%",
+      "selamanya",
+      "tanpa kartu kredit",
+      "mulai 14 hari",
+      "coba pro gratis",
+      "14 hari",
+      "rp49.000",
+      "rp39.000",
+      "rp468.000",
+      "30 order",
+      "10 item",
+      "mode jasa",
+      "garansi",
+      "bu rena",
+      "hendra",
+      "nadia",
+    ];
+    for (const kata of terlarang) {
+      expect(teks).not.toContain(kata);
+    }
+    expect(teks).toContain("segera hadir");
+    expect(teks).toContain("contoh alur");
   });
 });

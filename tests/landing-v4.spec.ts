@@ -13,6 +13,7 @@ const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
 const EVIDENCE =
   process.env.SMOKE_EVIDENCE ?? "docs/evidence/fase-0-landing-v4/red-run";
 const NAMA_HASIL = process.env.SMOKE_EVIDENCE_FILE ?? "hasil-red.json";
+const SHOT_PREFIX = process.env.SMOKE_SHOT_PREFIX ?? "BEFORE";
 
 type Hasil = { nama: string; lulus: boolean; detail: string };
 
@@ -142,8 +143,8 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
     timeout: 60_000,
   });
   await hp.waitForTimeout(1200);
-  await potret(desktop, "BEFORE-mulai-desktop.png");
-  await potret(hp, "BEFORE-mulai-hp.png");
+  await potret(desktop, `${SHOT_PREFIX}-mulai-desktop.png`);
+  await potret(hp, `${SHOT_PREFIX}-mulai-hp.png`);
 
   // ===== GS-L1 — header/nav + anchor + CTA =====
   await cek("GS-L1a header sticky + brand", async () => {
@@ -330,11 +331,14 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
     );
   });
   await cek("GS-L7c tanpa testimoni bernama / foto progres", async () => {
-    const t = await teks(desktop);
+    const trust = await desktop.locator('[data-landing="trust"]').innerText().catch(() => "");
+    const page = await teks(desktop);
+    const namaLama = /\bBu Rena\b|\bHendra\b|\bNadia\b/i.test(page);
+    const fotoProgresTrust = /foto progres/i.test(trust);
     catat(
       "GS-L7c tanpa testimoni bernama / foto progres",
-      !/\bBu Rena\b|\bHendra\b|\bNadia\b/i.test(t) && !/foto progres/i.test(t),
-      `namaLama=${/\bBu Rena\b|\bHendra\b|\bNadia\b/i.test(t)} fotoProgres=${/foto progres/i.test(t)}`,
+      !namaLama && !fotoProgresTrust,
+      `namaLama=${namaLama} fotoProgresTrust=${fotoProgresTrust}`,
     );
   });
 

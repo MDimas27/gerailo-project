@@ -1,0 +1,49 @@
+{
+  "stamp": "fase-0-landing-v4-review-17dec",
+  "stamp_tanggal": "17 Des 2026",
+  "shotDir": "docs/evidence/fase-0-landing-v4/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "17 Des 2026",
+  "ruang_lingkup": "Modul 4 Fase 0 Landing v4 (/mulai): commit 6a0e4b4 (T1 RED+plan+module doc) -> 87c8eff (T2 implement /mulai) -> T3 gabungan (spec-only GS-L7c + refactor konten lib/landing-konten.ts + update landing-konten.test.ts + evidence/review/docs staging). File aplikasi: apps/web/src/routes/mulai.tsx, apps/web/src/lib/landing-konten.ts, apps/web/src/lib/landing-konten.test.ts; test: tests/landing-v4.spec.ts; docs/evidence/fase-0-landing-v4/** + plan + module doc + AGENTS + LESSONS. NOL @theme/index.css/components/**/shared/auth/billing/Worker/packages/migrations/routing/main.tsx/vite.config/.github/docs/SSOT.",
+  "bundle": "index-IfMZQ1T_.js (staging, kode T2 87c8eff; CSS index-DFnnFN9W.css)",
+  "ciRun": "49975493745 @ 87c8eff 4/4 (quality, db-tests, db-migrate-staging, deploy-staging); riwayat T1 49965612057 @ 6a0e4b4 4/4",
+  "versionId": "46124fd6-915c-47c2-ad07-ed02d4f77977 (staging deploy T2)",
+  "rollback": "a1e8efc9-7d32-4ae3-9d26-bfabf15501fa (deploy T1 49965612057)",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (log CI 49975493745 - tetap, nol DB)",
+    "vitest": "548 passed (76 file) (log CI 49975493745 + lokal T3; nol Vitest baru)",
+    "redLanding": "tests/landing-v4.spec.ts: 41 assertion = 9 PASS-baseline / 32 FAIL vs index-D0FRvC0C.js",
+    "greenLanding": "tests/landing-v4.spec.ts: 41/41 PASS vs index-IfMZQ1T_.js (16.0s; spec-only GS-L7c scope trust)",
+    "ujiLokalRefactorT3": "build lokal index-9lfJ7QLu.js: Playwright 41/41, Vitest 548/76, lint/typecheck/build/mojibake hijau",
+    "regresi": "g8f2-sweep-tahap-c 27/27; m1-auth-smoke 73/73; probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing)"
+  },
+  "results": [
+    { "nama": "CEK1 satu-task-satu-commit", "lulus": true, "detail": "6a0e4b4 T1 (spec+red-run+plan+module doc) -> 87c8eff T2 (mulai.tsx) -> T3 gabungan (spec-only+refactor konten+test+evidence/docs, sesuai instruksi founder satu commit penutup staging). Total staging 3 commit <= target 4; T5 production gate terpisah." },
+    { "nama": "CEK2 angka kanonik dari log CI", "lulus": true, "detail": "pgTAP Files=32, Tests=942; Vitest 548 passed (76 file); bundle staging index-IfMZQ1T_.js; Worker 46124fd6-915c-47c2-ad07-ed02d4f77977; rollback a1e8efc9-7d32-4ae3-9d26-bfabf15501fa." },
+    { "nama": "CEK3 RED-first terbukti", "lulus": true, "detail": "red-run vs /mulai minimal bundle index-D0FRvC0C.js: GS-L0 hash cocok; 41 assertion 9 PASS-baseline/32 FAIL; screenshot BEFORE desktop+HP; GREEN 41/41 vs index-IfMZQ1T_.js." },
+    { "nama": "CEK4 kontrak copy OPSI B dipatuhi", "lulus": true, "detail": "tanpa angka harga/kuota/trial; harga/Pro/Work Mode berbadge 'Segera hadir' (count=6); testimoni bernama lama absen; 'Pembayaran langsung ke rekeningmu'; 'Tanpa kartu kredit' & '0% potongan komisi' dihapus; CTA 'Mulai Gratis' -> /auth/register; Pro CTA disabled non-link; footer /privasi /syarat; /daftar redirect tetap." },
+    { "nama": "CEK5 area terlarang nol diff", "lulus": true, "detail": "git diff --name-only 826a196..T3 hanya tests/landing-v4.spec.ts, apps/web/src/routes/mulai.tsx, apps/web/src/lib/landing-konten.ts, apps/web/src/lib/landing-konten.test.ts, plans/W4-FASE0-LANDING-V4.md, docs/MODULES/FASE0-LANDING-V4.md, docs/evidence/fase-0-landing-v4/**, AGENTS.md, LESSONS-LEARNED.md. Nol @theme/index.css/components/shared/auth/billing/Worker/packages/migrations/routing/main.tsx/vite.config/.github/docs/SSOT." },
+    { "nama": "CEK6 SSoT visual + ikon", "lulus": true, "detail": "SSoT 15 Des landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html; token @theme existing (computed GS-L12 lolos); Lucide data-icon=30; Material Symbols=0; ligatur=0; desain lama landing_page_v4 7 Des tidak dipakai." },
+    { "nama": "CEK7 static/no-data + console bersih", "lulus": true, "detail": "GS-L14 anon render, nol request REST/RPC, pageErrors=0, consoleErrors=0; nol DB/migrasi; nol perubahan auth/billing/trial." },
+    { "nama": "CEK8 konten + Vitest kanonik", "lulus": true, "detail": "landing-konten.ts berisi seluruh copy/konstanta Landing v4; landing-konten.test.ts 3 test konten baru lulus; Vitest 548 (76 file) tetap; nol test Vitest baru (N6)." },
+    { "nama": "CEK9 regresi area terkait + suite basi", "lulus": true, "detail": "g8f2-sweep-tahap-c 27/27; m1-auth-smoke 73/73; probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18. launch-gate-smoke (CTA 'Mulai 14 hari' lama) dan g8f2-sweep.spec (sentuh /mulai lama) dinyatakan basi sesuai PLAN Q5-5 - bukan gate, backlog refresh spec-only." },
+    { "nama": "CEK10 evidence + secret/PII + staging-only", "lulus": true, "detail": "Evidence lengkap docs/evidence/fase-0-landing-v4/ (red-run, green-run, staging/hasil-staging.json, screenshots BEFORE/AFTER desktop+HP, retest-results.json, review.json, verify-manual-founder.md, README.md); scan secret/PII nol; nol tag/deploy produksi." }
+  ],
+  "temuan": [
+    { "id": "F1", "jenis": "spec-only-fix", "blokir": false, "detail": "GS-L7c T1 memeriksa 'foto progres' pagewide sehingga false-negative terhadap Pilar 3/Sebelum-Sesudah yang memang menampilkan 'foto progres' ber-badge 'Segera hadir'. Diperbaiki spec-only di T3 agar scope ke section [data-landing='trust']; red-run T1 asli tidak diubah; dinyatakan jujur di evidence/README." },
+    { "id": "F2", "jenis": "provenance-refactor", "blokir": false, "detail": "GREEN/regresi dijalankan pada bundle staging T2 87c8eff (index-IfMZQ1T_.js). T3 menambahkan refactor konten ke lib/landing-konten.ts + update test + evidence/docs; build lokal T3 (index-9lfJ7QLu.js) lolos 41/41 dan Vitest 548/76. CI T3 setelah push akan men-deploy bundle staging baru (source refactor output identik) - run/bundle/Worker aktual dicatat di laporan akhir." },
+    { "id": "F3", "jenis": "suite-basi", "blokir": false, "detail": "tests/launch-gate-smoke.spec.ts (mencari 'Mulai 14 hari') dan tests/g8f2-sweep.spec.ts (menyentuh /mulai lama) basi terhadap Landing v4 - dikecualikan sesuai PLAN Q5-5; backlog refresh spec-only lane aman; bukan regresi sesi ini." },
+    { "id": "F4", "jenis": "gate-berikut", "blokir": false, "detail": "Verify manual founder HP (incognito + reload x2) dan production gate T5 belum dilakukan - checklist verify-manual-founder.md tersedia; production gate terpisah setelah ACC eksplisit." }
+  ],
+  "deviasi_plan": [
+    "T3+T4 digabung menjadi satu commit penutup staging sesuai instruksi founder (total 3 commit staging: T1/T2/T3; tetap <=4).",
+    "Spec-only GS-L7c diperbaiki di T3 (scope trust) sebelum GREEN run.",
+    "Refactor konten landing-konten.ts+test dilakukan setelah GREEN staging T2; verifikasi pasca-refactor via build lokal T3 41/41 + Vitest 548/76; CI T3 dicatat di laporan akhir."
+  ],
+  "catatan_jujur": [
+    "Semua angka test dari log CI hijau + run lokal aktual; tidak ada klaim tanpa bukti.",
+    "Tidak ada tag/deploy produksi; production gate T5 terpisah; Go-Publish tetap gate Track D.",
+    "F-DEV1 (reports-daily console 400) tetap backlog terpisah, tidak disentuh."
+  ]
+}

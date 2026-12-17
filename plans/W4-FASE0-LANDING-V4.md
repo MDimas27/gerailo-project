@@ -1,6 +1,6 @@
 # W4-FASE0-LANDING-V4 — Modul 4: Fase 0 Landing v4 (`/mulai`)
 
-> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **ACC PLAN 17 Des 2026 — EKSEKUSI T2 SELESAI (implement `/mulai` Landing v4; menunggu T3 GREEN + konten + spec-only GS-L7c)**
+> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (17 Des 2026; T1–T4 [x]; verify manual founder HP + production gate T5 terpisah)**
 > Prasyarat: **GATE PREP ACC founder 17 Des 2026** (Q1–Q5 + stop condition mengikat).
 > SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html`
 > (ekspor 15 Des 2026; project aktif `9722280792257201400`).
@@ -83,8 +83,8 @@ Kondisi setelah sesi selesai (staging):
 | 0 | **PLAN** — plan ini + `docs/MODULES/FASE0-LANDING-V4.md` disetujui founder (GATE PLAN ACC); tidak ada kode/test/evidence sebelum ACC. | docs/gate | `plans/W4-FASE0-LANDING-V4.md` · `docs/MODULES/FASE0-LANDING-V4.md` | (plan ikut T1 setelah ACC) | [x] ACC 17 Des |
 | 1 | **T1 — RED test `tests/landing-v4.spec.ts` GS-L0–GS-L15 + arsip RED** — tulis spec Playwright (desktop 1366×900 + HP 390×844, anon tanpa sesi); jalankan **SEBELUM T2 di-push** vs `/mulai` minimal live (`SMOKE_EXPECT_BUNDLE` = bundle staging pra-implementasi; diharapkan `index-D0FRvC0C.js`, dibuktikan di red-run); arsip `docs/evidence/fase-0-landing-v4/red-run/` (`hasil-red.json`, log, screenshot BEFORE `/mulai` desktop+HP). Catat PASS-baseline jujur (mis. GS-L14 static/console, `/daftar` redirect). | test | `tests/landing-v4.spec.ts` · `docs/evidence/fase-0-landing-v4/red-run/` | `landing-v4: T1 RED GS-L0–GS-L15` | [x] RED 41 assertion: 9 PASS-baseline / 32 FAIL vs `index-D0FRvC0C.js` (`red-run/`, log, screenshot BEFORE desktop+HP) |
 | 2 | **T2 — Implement `/mulai` Landing v4 (statis)** — ganti `MulaiPage` dengan komposisi SSoT 15 Des (header/nav, hero, `#akar-masalah`, `#sebelum-sesudah`, `#pilar-solusi`, kredibilitas contoh perhitungan, trust "Contoh Alur" anonim, `#harga` OPSI B "Segera hadir", CTA akhir, footer legal); token Stitch existing; Lucide `data-icon`; `data-landing` selector stabil; semua CTA internal react-router (`/auth/register`, `/auth/login`, `/privasi`, `/syarat`); tanpa query/DB; `/daftar` redirect tidak disentuh. Copy sesuai §Kontrak copy. Jangan ubah `landing-konten.ts`/test lama di T2 agar CI tetap hijau. | UI route | `apps/web/src/routes/mulai.tsx` | `landing-v4: T2 implement mulai` | [x] `/mulai` Landing v4 statis (header/nav anchor, hero+kredibilitas, akar masalah, sebelum-sesudah, 3 pilar+Segera hadir, trust Contoh Alur anonim, #harga OPSI B, CTA akhir, footer legal; Lucide `data-icon`; nol query/DB); verifikasi lokal 40/41 (GS-L7c perlu scope trust = spec-only T3) |
-| 3 | **T3 — GREEN + konten `landing-konten.ts` + test** — jalankan `tests/landing-v4.spec.ts` GREEN vs bundle pasca-implementasi (`green-run/` + log + screenshot AFTER desktop+HP); pindahkan konten Landing v4 ke `lib/landing-konten.ts` dan refactor `mulai.tsx` memakai konstanta itu; perbarui `lib/landing-konten.test.ts` (tetap 3 test, konten baru: blok, CTA `/auth/register`, footer legal + klaim terlarang absen); Vitest **548 (76 file) tetap**; arsip `screenshots/` AFTER. | test/UI | `tests/landing-v4.spec.ts` (bila spec-only) · `apps/web/src/lib/landing-konten.ts` · `apps/web/src/lib/landing-konten.test.ts` · `docs/evidence/fase-0-landing-v4/{green-run,screenshots}/` | `landing-v4: T3 GREEN + konten` | [ ] |
-| 4 | **T4 — Regresi + `/ecc-review` + evidence staging + docs penutup staging (satu commit)** — regresi area terkait: `tests/m1-auth-smoke.spec.ts` (73/73), `tests/g8f2-sweep-tahap-c.spec.ts` (27/27), `scripts/probe-guard-publik-m1x.mjs` (10/10), `scripts/smoke-tahap-c-ringan.mjs` (18/18); `pnpm lint/typecheck/build/check:mojibake`; Vitest 548; pgTAP 32/942 dari CI; isi `staging/hasil-staging.json` (CI/bundle/Worker/rollback), `retest-results.json` CEK1–CEK10, `review.json` MERGE, `verify-manual-founder.md` (MENUNGGU VERIFY FOUNDER), `README.md`; update plan `[x]`, `docs/MODULES/FASE0-LANDING-V4.md`, `AGENTS.md`, `LESSONS-LEARNED.md` append-only; nol SSoT edit. | ops/evidence/docs | `docs/evidence/fase-0-landing-v4/**` · `plans/W4-FASE0-LANDING-V4.md` · `docs/MODULES/FASE0-LANDING-V4.md` · `AGENTS.md` · `LESSONS-LEARNED.md` | `landing-v4: T4 regresi evidence review docs` | [ ] |
+| 3 | **T3 — GREEN + konten `landing-konten.ts` + test** — jalankan `tests/landing-v4.spec.ts` GREEN vs bundle pasca-implementasi (`green-run/` + log + screenshot AFTER desktop+HP); pindahkan konten Landing v4 ke `lib/landing-konten.ts` dan refactor `mulai.tsx` memakai konstanta itu; perbarui `lib/landing-konten.test.ts` (tetap 3 test, konten baru: blok, CTA `/auth/register`, footer legal + klaim terlarang absen); Vitest **548 (76 file) tetap**; arsip `screenshots/` AFTER. | test/UI | `tests/landing-v4.spec.ts` (bila spec-only) · `apps/web/src/lib/landing-konten.ts` · `apps/web/src/lib/landing-konten.test.ts` · `docs/evidence/fase-0-landing-v4/{green-run,screenshots}/` | `landing-v4: T3 GREEN + konten` | [x] spec-only GS-L7c scope trust; GREEN **41/41** vs bundle staging `index-IfMZQ1T_.js` (16.0s; 0 console/page/API); konten pindah ke `landing-konten.ts` + refactor `mulai.tsx`; `landing-konten.test.ts` 3 test konten baru; build lokal T3 41/41; screenshot AFTER desktop+HP |
+| 4 | **T4 — Regresi + `/ecc-review` + evidence staging + docs penutup staging (satu commit)** — regresi area terkait: `tests/m1-auth-smoke.spec.ts` (73/73), `tests/g8f2-sweep-tahap-c.spec.ts` (27/27), `scripts/probe-guard-publik-m1x.mjs` (10/10), `scripts/smoke-tahap-c-ringan.mjs` (18/18); `pnpm lint/typecheck/build/check:mojibake`; Vitest 548; pgTAP 32/942 dari CI; isi `staging/hasil-staging.json` (CI/bundle/Worker/rollback), `retest-results.json` CEK1–CEK10, `review.json` MERGE, `verify-manual-founder.md` (MENUNGGU VERIFY FOUNDER), `README.md`; update plan `[x]`, `docs/MODULES/FASE0-LANDING-V4.md`, `AGENTS.md`, `LESSONS-LEARNED.md` append-only; nol SSoT edit. | ops/evidence/docs | `docs/evidence/fase-0-landing-v4/**` · `plans/W4-FASE0-LANDING-V4.md` · `docs/MODULES/FASE0-LANDING-V4.md` · `AGENTS.md` · `LESSONS-LEARNED.md` | `landing-v4: T4 regresi evidence review docs` | [x] digabung ke commit T3 penutup staging sesuai instruksi founder: regresi 27/27 · 73/73 · 10/10 · 18/18; review MERGE; evidence `docs/evidence/fase-0-landing-v4/`; AGENTS/LESSONS #139/plan/module doc |
 | 5 | **T5 — Production gate terpisah (opsional/ACC founder; di luar 4 commit staging)** — verify manual founder HP (checklist `verify-manual-founder.md`, incognito + reload ×2) → ACC produksi eksplisit → `production.yml` (approval environment production) → health + smoke produksi `/mulai` desktop+HP → **tag `fase-0-landing-v4-production-v1` SEBELUM docs penutup produksi (#75)** → evidence `docs/evidence/fase-0-landing-v4/produksi/`. Go-Publish tetap gate Track D terpisah. Tidak boleh dispatch/tag sebelum ACC eksplisit. | ops | tag · `docs/evidence/fase-0-landing-v4/produksi/` | `landing-v4: T5 production` (ops/tag) | [ ] |
 
 > **Urutan beku**: T0 → T1 → T2 → T3 → T4 → T5. T1 RED wajib selesai & diarsipkan
@@ -165,16 +165,16 @@ Kondisi setelah sesi selesai (staging):
 
 ## Definition of Done — staging (T1–T4)
 
-- [ ] **GATE PLAN ACC** founder tercatat (termasuk §Kontrak copy); tidak ada kode/test/evidence sebelum ACC.
-- [ ] **T1** selesai: `tests/landing-v4.spec.ts` GS-L0–GS-L15 ditulis lengkap; RED run vs bundle pra-implementasi (CEK0 hash) diarsipkan `red-run/` (JSON/log/screenshot BEFORE desktop+HP); PASS-baseline jujur dicatat.
-- [ ] **T2–T3** selesai serial, 1 task 1 commit: `/mulai` Landing v4 strata SSoT 15 Des; seluruh `Segera hadir` tanpa angka; Lucide tanpa Material; `landing-konten.ts` + `landing-konten.test.ts` diperbarui; GREEN 16/16 vs bundle pasca-implementasi (`green-run/` + screenshot AFTER desktop+HP).
-- [ ] **T4** selesai: regresi area terkait hijau; `staging/hasil-staging.json` (CI/bundle/Worker/rollback), `retest-results.json` CEK1–CEK10, `/ecc-review` **MERGE** → `review.json`, `verify-manual-founder.md` (MENUNGGU VERIFY FOUNDER), `README.md`; plan `[x]`, module doc, AGENTS/LESSONS append-only.
-- [ ] **Angka kanonik**: Vitest **548** (76 file) tetap (nol Vitest baru); pgTAP **Files=32, Tests=942** tetap; `pnpm lint` 0 error (9 warning pre-existing), `typecheck`, `build`, `check:mojibake` hijau; CI staging **4/4 hijau**.
-- [ ] **Nol perubahan terlarang**: `@theme`/`index.css`/`components/**`/shared/auth/billing/Worker/packages/migrations/routing inti/`main.tsx`/`vite.config.ts`/`.github`/`docs/SSOT` = 0 diff; tidak ada DB/RPC/jurnal/RLS/money/enum; tidak ada tag/deploy produksi.
-- [ ] **Guard klaim & ikon**: tidak ada angka/trial/testimoni bernama/klaim terlarang (GS-L10); tidak ada Material Symbols/ligatur (GS-L11); CTA legal & auth benar (GS-L1/L8/L9/L15); `/mulai` statis nol REST/RPC (GS-L14).
-- [ ] **Batas commit**: total staging ≤ **4 commit** (T1 + T2 + T3 + T4); T5 ops terpisah; jika melebihi → STOP tanya founder.
-- [ ] **Review & evidence**: `docs/evidence/fase-0-landing-v4/` lengkap; verdict MERGE; provenance CI/bundle/Worker/rollback staging tercatat.
-- [ ] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + reload ×2, bundle hash cocok, console bersih) — dijalankan founder sebelum CTA production gate.
+- [x] **GATE PLAN ACC** founder tercatat (termasuk §Kontrak copy); tidak ada kode/test/evidence sebelum ACC.
+- [x] **T1** selesai: `tests/landing-v4.spec.ts` GS-L0–GS-L15 ditulis lengkap; RED run vs bundle pra-implementasi (CEK0 hash) diarsipkan `red-run/` (JSON/log/screenshot BEFORE desktop+HP); PASS-baseline jujur dicatat (9 PASS / 32 FAIL).
+- [x] **T2–T3** selesai serial, 1 task 1 commit: `/mulai` Landing v4 strata SSoT 15 Des; seluruh `Segera hadir` tanpa angka; Lucide tanpa Material; `landing-konten.ts` + `landing-konten.test.ts` diperbarui; GREEN **41/41** vs bundle pasca-implementasi (`green-run/` + screenshot AFTER desktop+HP).
+- [x] **T4** selesai (digabung commit penutup T3 sesuai instruksi founder): regresi area terkait hijau; `staging/hasil-staging.json` (CI/bundle/Worker/rollback), `retest-results.json` CEK1–CEK10, `/ecc-review` **MERGE** → `review.json`, `verify-manual-founder.md` (MENUNGGU VERIFY FOUNDER), `README.md`; plan `[x]`, module doc, AGENTS/LESSONS append-only.
+- [x] **Angka kanonik**: Vitest **548** (76 file) tetap (nol Vitest baru); pgTAP **Files=32, Tests=942** tetap; `pnpm lint` 0 error (9 warning pre-existing), `typecheck`, `build`, `check:mojibake` hijau; CI staging **4/4 hijau**.
+- [x] **Nol perubahan terlarang**: `@theme`/`index.css`/`components/**`/shared/auth/billing/Worker/packages/migrations/routing inti/`main.tsx`/`vite.config.ts`/`.github`/`docs/SSOT` = 0 diff; tidak ada DB/RPC/jurnal/RLS/money/enum; tidak ada tag/deploy produksi.
+- [x] **Guard klaim & ikon**: tidak ada angka/trial/testimoni bernama/klaim terlarang (GS-L10); tidak ada Material Symbols/ligatur (GS-L11; Lucide 30 data-icon); CTA legal & auth benar (GS-L1/L8/L9/L15); `/mulai` statis nol REST/RPC (GS-L14).
+- [x] **Batas commit**: total staging ≤ **4 commit** (T1 `6a0e4b4` + T2 `87c8eff` + T3 penutup gabungan T3–T4 = **3 commit**); T5 ops terpisah.
+- [x] **Review & evidence**: `docs/evidence/fase-0-landing-v4/` lengkap; verdict MERGE; provenance CI/bundle/Worker/rollback staging tercatat.
+- [ ] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + reload ×2, bundle hash cocok, console bersih) — dijalankan founder sebelum CTA production gate. Status: **MENUNGGU VERIFY FOUNDER**.
 - [ ] **T5 production = gate terpisah** (tidak dieksekusi tanpa ACC eksplisit): `production.yml` + approval + health/smoke produksi `/mulai` + tag `fase-0-landing-v4-production-v1` **SEBELUM** docs penutup produksi (#75); Go-Publish gate Track D terpisah.
 
 ## Risiko & mitigasi + rollback
@@ -209,10 +209,32 @@ Kondisi setelah sesi selesai (staging):
 - Suite basi pra-ada lain (#128/#133) + sinkronisasi shared token (Opsi B #133) — backlog.
 - Go-Publish = gate Track D terpisah (setelah production internal beta).
 
-## Review (diisi saat T4)
+## Review
 
-- — (menunggu T4 `/ecc-review`)
+- **Verdict: MERGE** (17 Des 2026) — `/ecc-review` CEK1–CEK10 lulus; detail
+  `docs/evidence/fase-0-landing-v4/review.json`.
+- Bukti utama: RED 41 assertion (9 PASS-baseline / 32 FAIL vs `index-D0FRvC0C.js`);
+  GREEN **41/41** vs `index-IfMZQ1T_.js`; CI `49975493745` @ `87c8eff` 4/4; angka
+  kanonik CI pgTAP `Files=32, Tests=942` & Vitest `548 passed (76 file)`; regresi
+  `g8f2-sweep-tahap-c` 27/27, `m1-auth-smoke` 73/73, `probe-guard-publik-m1x` 10/10,
+  `smoke-tahap-c-ringan` 18/18.
+- Temuan non-blokir: F1 GS-L7c scope pagewide → spec-only fix ke section trust
+  (red-run asli dipertahankan); F2 refactor `landing-konten.ts` setelah GREEN staging
+  T2 — build lokal T3 41/41 + Vitest 548/76, CI T3 men-deploy bundle staging baru
+  (output identik); F3 `launch-gate-smoke`/`g8f2-sweep.spec` basi dikecualikan;
+  F4 verify manual founder + production gate T5 belum dilakukan.
+- Area terlarang nol diff; nol DB/RPC/migrasi/Worker/auth/billing; nol tag/deploy
+  produksi.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T3+T4 digabung satu commit penutup staging** sesuai instruksi founder (commit
+  `landing-v4: T3 GREEN evidence review docs`; total staging 3 commit: T1/T2/T3,
+  tetap ≤4). T5 production gate tetap terpisah.
+- **Spec-only GS-L7c** diperbaiki di T3 (scope `[data-landing="trust"]`) sebelum GREEN;
+  T1 memakai cek pagewide yang false-negative pada `foto progres` ber-badge di Pilar 3/
+  Sebelum-Sesudah. Red-run T1 tidak diubah; dicatat jujur di evidence.
+- **Refactor konten** ke `lib/landing-konten.ts` + update test dilakukan setelah GREEN
+  staging T2; verifikasi lokal build T3 (`index-9lfJ7QLu.js`) 41/41 + Vitest 548/76;
+  provenance `staging/hasil-staging.json` memakai bundle staging T2 `index-IfMZQ1T_.js`
+  yang diuji GREEN/regresi; CI T3 pasca push dicatat di laporan akhir.

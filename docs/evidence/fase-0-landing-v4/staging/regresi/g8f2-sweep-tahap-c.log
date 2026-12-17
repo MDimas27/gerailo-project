@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\g8f2-sweep-tahap-c.spec.ts:183:1 › G8f-2 RED Tahap C: GS-C0–GS-C11 vs bundle pra-Tahap C
+  1 passed (1.5m)
