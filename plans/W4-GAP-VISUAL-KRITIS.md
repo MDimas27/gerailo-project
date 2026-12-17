@@ -1,6 +1,6 @@
 # W4-GAP-VISUAL-KRITIS — Implementasi GAP Visual Kritis (Modul 3 / Prioritas 1 audit Fase 3)
 
-> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (T1–T6 [x]; T7 production gate terpisah menunggu verify manual founder HP + ACC eksplisit)**
+> Dibuat oleh `/ecc-plan` pada 17 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (T1–T6 [x]; verify device agent 17 Des: V1–V9 OK, V10 sebagian — temuan pra-ada F-DEV1 `reports-daily.tsx:107-111`; T7 production gate terpisah menunggu keputusan + ACC eksplisit founder)**
 > Prasyarat: **GATE PREP ACC founder 17 Des 2026** (Q1–Q5 mengikat, lihat §Keputusan founder).
 > Basis: `docs/evidence/fase-3-audit/prioritas-rekomendasi.json` (Prioritas 1: GAP visual kritis) +
 > `docs/evidence/fase-3-audit/delta-vs-stitch.json` (33 GAP visual pada 3 route target).
@@ -182,7 +182,7 @@ Kondisi setelah sesi selesai (staging):
 - [x] **Copy defect**: 8 literal `?` → 0 (source + DOM); mojibake/hex target → 0 pada 3 route (2 bg hex design-eksak dipertahankan di tab-piutang-ump); guard badge Seimbang absen.
 - [x] **Batas commit**: total staging ≤ **5 commit** (T1 + T2 + T3 + T4 + T5–T6); jika melebihi → STOP tanya founder. **DEVIASI: total 6 commit staging** — T4b `3005739` tambahan karena GREEN pertama 38/39 (GS-V10 FAIL kelas dasar Card shared); dilaporkan jujur ke founder (lihat §Deviasi & review.json F1).
 - [x] **Review & evidence**: `docs/evidence/gap-visual-kritis/` lengkap; verdict MERGE; provenance CI/bundle/Worker/rollback staging tercatat.
-- [ ] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + refresh ×2, bundle hash cocok, console bersih) — dijalankan founder sebelum CTA production gate. Status: **MENUNGGU VERIFY FOUNDER**.
+- [~] **Verify manual founder**: `verify-manual-founder.md` tersedia (HP incognito + refresh ×2, bundle hash cocok, console bersih). **Verify device agent 17 Des** via raw CDP HP `e8c955c3` + tab incognito (sesi fixture staging `TEST-UI-mxckjjl0`, reload ×2 ignoreCache): V1–V9 **OK**; V10 **[~]** badge Seimbang `count=0` + bundle `index-D0FRvC0C.js` cocok, tetapi console mencatat 3× HTTP 400 **pra-ada F-DEV1** dari `reports-daily.tsx:107-111` (`order_items.nama_produk/subtotal` tidak ada; git blame `1b65485` G8h T3 11 Des, di luar scope Q1). Evidence `docs/evidence/gap-visual-kritis/device/`. **Sign-off + ACC production T7 menunggu keputusan founder** (fix dulu via cycle terpisah atau ACC dengan catatan pre-existing).
 - [ ] **T7 production = gate terpisah** (tidak dieksekusi tanpa ACC eksplisit): `production.yml` + approval + health/smoke produksi + tag `gap-visual-kritis-production-v1` **SEBELUM** docs penutup produksi (#75); Go-Publish gate Track D terpisah.
 
 ## Risiko & mitigasi + rollback
@@ -204,6 +204,7 @@ Kondisi setelah sesi selesai (staging):
 ## BACKLOG (temuan di luar scope — tidak dikerjakan cycle ini)
 
 - `customers-detail.tsx:159` mojibake `Ã—` → backlog perbaikan terpisah (Q1).
+- **F-DEV1 (ditemukan verify device 17 Des)**: `reports-daily.tsx:107-111` query `produkPiutang` memilih `order_items.nama_produk,subtotal` yang tidak ada → PostgREST `42703` HTTP 400 ×3 saat tab Piutang & UMP dibuka; PRA-ADA (commit `1b65485` G8h T3 11 Des), dampak info produk fallback `Order #<nomor>`; di luar scope Q1 → **backlog perbaikan terpisah + RED-first**; detail `docs/evidence/gap-visual-kritis/device/temuan-F-DEV1-console-400.md`. Production gate T7 menunggu keputusan founder.
 - `reports-daily.tsx` modal/toast/legacy reports (`reports-pnl/cashflow/receivables`) → di luar scope (Q1).
 - Semua **FITUR-BARU 14** (12 grup) — freeze backlog C, butuh ACC + amendemen blueprint: badge Seimbang, type switch, Garansi, live margin, badge HPP Aktif, Mode Operasional, Work Mode, Catat Kas, Paket Hemat, Ekspedisi, Template, Multi-user.
 - **GAP visual sedang** (P2: paste-confirm, settings, orders-new, stock-adjust, tab-arus-kas, tab-laba-rugi, home, customers, reports-daily, legacy reports) dan **GAP logic/backlog B** (9 item: kategori chips, katalog quick bar, baris HPP, quick ± stok, inline actions, toggle katalog, sticky save bar, kuota AI needs_backend true) — cycle terpisah.
@@ -227,6 +228,27 @@ Kondisi setelah sesi selesai (staging):
   `TEST-UI-mxckjjl0`; F6 verify manual founder + T7 belum dilakukan.
 - Area terlarang nol diff; handler RPC `orders-detail.tsx` nol perubahan; badge Seimbang
   tetap absen; nol tag/deploy produksi.
+
+## Verifikasi Device HP (17 Des 2026 - pra-T7, agent-assisted via raw CDP)
+
+- Founder menghubungkan USB debug (`e8c955c3`) + tab Chrome incognito; agent menjalankan
+  checklist `verify-manual-founder.md` via raw CDP `9223` (tanpa `adb shell input`/`uiautomator`)
+  dengan sesi fixture staging `TEST-UI-mxckjjl0`, SW/cache dibersihkan, **reload ×2
+  ignoreCache**, bundle `index-D0FRvC0C.js`. **Bukan verifikasi personal founder** —
+  sign-off + ACC production T7 tetap milik founder.
+- Hasil: **V1–V9 OK** di HP (computed style/kelas sesuai target; modal pelunasan terbuka;
+  tombol batal cancelable tampil tanpa diklik; badge Seimbang absen; bundle cocok awal-akhir).
+  Raw `device/hasil-device.json`: 17 checks = 15 lulus / 2 flag.
+  - Flag V7 = **false-negative script** (`includes("bg-primary")` cocok dengan
+    `bg-primary-container`); nilai device terukur sesuai target; koreksi dicatat
+    `device/README.md` (raw JSON tidak diubah).
+  - Flag V10b = **temuan pra-ada F-DEV1** (3× HTTP 400 console dari `reports-daily.tsx:107-111`,
+    `order_items.nama_produk` tidak ada; REST staging 400 `code=42703`; git blame `1b65485`
+    11 Des) — di luar scope Q1, belum diperbaiki (stop condition), masuk BACKLOG.
+- Catatan: rerun device setelah run pertama gagal karena HP mendapat `net::ERR_FAILED` dari
+  staging (situs lain normal); run pertama lengkap dan file raw tetap utuh.
+- Keputusan founder diperlukan sebelum T7: fix F-DEV1 dulu via cycle terpisah, atau ACC
+  production T7 dengan catatan pre-existing.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 

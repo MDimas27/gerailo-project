@@ -1,0 +1,110 @@
+{
+  "stamp": "2026-12-17T01:01:55.438Z",
+  "perangkat": "HP Android e8c955c3 — raw CDP 9223 (Android-Package com.android.chrome, Chrome 158) via incognito tab",
+  "metode": "verify manual dibantu agent via raw CDP pada tab incognito HP; sesi fixture staging (TEST-UI-mxckjjl0) di-inject ke localStorage; tanpa adb shell input/uiautomator; incognito + reload x2 (ignoreCache)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "/assets/index-D0FRvC0C.js",
+  "orderUji": {
+    "detail": "b970b91f-b83e-4965-b44e-11c48e34062a",
+    "cancelable": "abe35954-21b9-4049-a236-bdf78f3fcd31"
+  },
+  "checks": [
+    {
+      "nama": "PREP sesi fixture + clear SW/cache",
+      "lulus": true,
+      "detail": "origin=https://gerailo-staging.mdimas-jobs.workers.dev ref=wdpkhhvxroxfiqkikinb"
+    },
+    {
+      "nama": "PREP incognito refresh x2",
+      "lulus": true,
+      "detail": "ready=true reload1=true reload2=true"
+    },
+    {
+      "nama": "CEK D0 bundle staging",
+      "lulus": true,
+      "detail": "bundle=/assets/index-D0FRvC0C.js harap=/assets/index-D0FRvC0C.js"
+    },
+    {
+      "nama": "V0 incognito target",
+      "lulus": true,
+      "detail": "awal target: New Incognito tab (chrome-native://newtab/)"
+    },
+    {
+      "nama": "V1 header & status pill",
+      "lulus": true,
+      "detail": "h1=\"#ORD-20261215-001\" color=rgb(18, 28, 38) pill=\"Belum Bayar\" pillColor=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "V2 stepper & pay pill",
+      "lulus": true,
+      "detail": "dot=28pxx28px bg=oklch(0.769 0.188 70.08) payPill=\"Pelunasan\" color=rgb(0, 92, 85)"
+    },
+    {
+      "nama": "V3 pelanggan/kurir/alamat & copy",
+      "lulus": true,
+      "detail": "avatar=44pxx44px waColor=rgb(21, 128, 61) alamatCls=mt-1 flex flex-col gap-space-sm rounded-lg bg-background p-space-md"
+    },
+    {
+      "nama": "V4 total row & callout piutang",
+      "lulus": true,
+      "detail": "totalText=\"Total TagihanRp50.000\" callout=\"Sisa Tagihan Belum LunasPelanggan masih memiliki kewajiban pembayaran sebesar:Rp50.000Tagi\" angka=Rp50.000 color=rgb(217, 119, 6)"
+    },
+    {
+      "nama": "V5 bottom sticky bar & aksi",
+      "lulus": true,
+      "detail": "stickyShadow=rgba(0, 0, 0, 0) 0px 0px 0px 0px, rgba(0, 0, 0, 0) 0px 0px 0 tagihBg=rgb(189, 236, 226)/rgb(65, 108, 101) href=https://wa.me/6281200000001?text=Pes lunasBg=rgb(15, 118, 110)/rgb(255, 255, 255)"
+    },
+    {
+      "nama": "V5b modal pelunasan terbuka",
+      "lulus": true,
+      "detail": "click=true modal=true"
+    },
+    {
+      "nama": "V6 tombol Batalkan Pesanan",
+      "lulus": true,
+      "detail": "ready=true cls=inline-flex items-center justify-center gap-2 rounded-control text-sm transition-colors focus-visible:outline-none focus color=rgb(220, 38, 38)"
+    },
+    {
+      "nama": "V7 kartu ringkasan & filter chips",
+      "lulus": false,
+      "detail": "piutang=Rp990.000 color=rgb(217, 119, 6) ump=Rp703.000 color=rgb(0, 92, 85) borderL=4px chipActiveBg=rgb(15, 118, 110) chipInactive=rgb(255, 255, 255)/rgb(62, 73, 71)"
+    },
+    {
+      "nama": "V8 item card, badge tone, aksi & beginner note",
+      "lulus": true,
+      "detail": "items=73 badges=shrink-0 rounded px-2 py-0.5 font-label-sm | shrink-0 rounded px-2 py-0.5 font-label-sm | shrink-0 rounded px-2 py-0.5 font-label-sm | shrink-0 rounded px-2 py-0.5 font-label-sm tagihBg=rgb(15, 118, 110) catatBg=rgb(228, 239, 253)/rgb(0, 92, 85) note=mb-3 flex items-start gap-2.5 rounded-xl bg-secondary-container/40 p-4 text-xs t"
+    },
+    {
+      "nama": "V9 kartu tutup kas, label, chip, angka & metode",
+      "lulus": true,
+      "detail": "rekapReady=true ctaAda=true label=rgb(0, 92, 85) chip=rgb(189, 236, 226)/12px masuk=rgb(21, 128, 61)/12px keluar=rgb(220, 38, 38)/12px metode=TransferRp330.000 cta=rgb(15, 118, 110)/44px href=https://wa.me/?text=Rekap%20Ka"
+    },
+    {
+      "nama": "V10 riwayat, guard Seimbang & cache/console",
+      "lulus": true,
+      "detail": "dayCard=rounded-xl bg-surface p-4 shadow-sm space-y-2 r3=rgb(21, 128, 61)/rgb(220, 38, 38)/rgb(18, 28, 38) seimbangLeaf=0 seimbangWord=false"
+    },
+    {
+      "nama": "CEK-D0 bundle akhir",
+      "lulus": true,
+      "detail": "bundle=/assets/index-D0FRvC0C.js"
+    },
+    {
+      "nama": "V10b console bersih",
+      "lulus": false,
+      "detail": "consoleErrors=0 exceptions=0 logErrors=3"
+    }
+  ],
+  "ringkasan": {
+    "total": 17,
+    "lulus": 15,
+    "gagal": 2
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "logErrors": [
+    "Failed to load resource: the server responded with a status of 400 () https://wdpkhhvxroxfiqkikinb.supabase.co/rest/v1/order_items?select=order_id%2Cnama_produk%2Csubtotal%2Cproducts%28foto_paths%29%2Corders%21inner%28business_id%29&order_i",
+    "Failed to load resource: the server responded with a status of 400 () https://wdpkhhvxroxfiqkikinb.supabase.co/rest/v1/order_items?select=order_id%2Cnama_produk%2Csubtotal%2Cproducts%28foto_paths%29%2Corders%21inner%28business_id%29&order_i",
+    "Failed to load resource: the server responded with a status of 400 () https://wdpkhhvxroxfiqkikinb.supabase.co/rest/v1/order_items?select=order_id%2Cnama_produk%2Csubtotal%2Cproducts%28foto_paths%29%2Corders%21inner%28business_id%29&order_i"
+  ]
+}
