@@ -678,15 +678,21 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
     .getByRole("button", { name: "Catat Lunas", exact: true })
     .count();
   // C2/C7 (G8d) — kartu item ala desain: badge status manusiawi + tautan WA.
+  // G8h/G8i rebaseline: badge = data-g8h="p3-badge" (badgeKondisiPiutang),
+  // Tagih WA = data-g8h="p4-tagih", pengingat = data-wa="pengingat".
   const badgeStatus = (
-    await itemLunas.locator("[data-badge-status]").innerText({ timeout: 15_000 })
+    await itemLunas.locator("[data-g8h='p3-badge']").innerText({ timeout: 15_000 })
   ).trim();
-  const waTagih = itemLunas.locator("a[data-wa='tagih']");
+  const waTagih = itemLunas.locator('a[data-g8h="p4-tagih"]');
   await expect(waTagih).toHaveCount(1, { timeout: 15_000 });
   const hrefWa = await waTagih.getAttribute("href", { timeout: 15_000 });
   const waValid = Boolean(hrefWa?.startsWith("https://wa.me/62"));
+  const pengingatLunas = itemLunas.locator('a[data-wa="pengingat"]');
+  await expect(pengingatLunas).toHaveCount(1, { timeout: 15_000 });
+  const pengingatLunasCount = await pengingatLunas.count();
   // Mask PII: jangan masukkan href/nomor telepon ke log — hanya flag.
-  const waPadaUmp = await itemUmp.locator("a[data-wa='tagih']").count();
+  const waPadaUmp = await itemUmp.locator('a[data-g8h="p4-tagih"]').count();
+  const pengingatPadaUmp = await itemUmp.locator('a[data-wa="pengingat"]').count();
   // C3 — ikon arah pada kartu masuk/keluar (item piutang tidak berarah).
   // C3 — ikon arah pada kartu masuk/keluar (item piutang tidak berarah).
   // 0029: kartu arah + chips periode di tab Arus Kas — ke sana dulu, kembali.
@@ -706,8 +712,8 @@ test("G8c: keuangan - chips, P&L, piutang+Catat Lunas, ubah kategori", async () 
     "CEK8 piutang & UMP (N1/N2 + C2/C7 G8d)",
     angkaPiutang === totalPiutang && angkaUmp === totalUmp && ctaPadaUmp === 0 &&
       ctaPadaPiutang === 1 && jatuhTempo === 1 && piutangSetelahChip === totalPiutang &&
-      /^(Dikirim|Draf|DP diterima|Siap dikirim|Selesai|Batal)$/.test(badgeStatus) &&
-      waValid && waPadaUmp === 0 && arahIcon >= 1,
+      badgeStatus === "Jatuh Tempo Hari Ini" &&
+      waValid && pengingatLunasCount === 1 && waPadaUmp === 0 && pengingatPadaUmp === 0 && arahIcon >= 1,
     `piutang=${angkaPiutang}/${totalPiutang} ump=${angkaUmp}/${totalUmp} ctaPiutang=${ctaPadaPiutang} ctaUmp=${ctaPadaUmp} jatuhTempo=${jatuhTempo} chipTidakUbah=${piutangSetelahChip} badge=${badgeStatus} wa=${waValid} waUmp=${waPadaUmp} arah=${arahIcon} (href di-mask — PII)`,
   );
 
