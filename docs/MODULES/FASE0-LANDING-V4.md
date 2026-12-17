@@ -1,0 +1,74 @@
+# FASE0-LANDING-V4 — Landing v4 (`/mulai`)
+
+> Status: **DRAFT — MENUNGGU GATE PLAN ACC** (17 Des 2026)
+> Plan kerja: `plans/W4-FASE0-LANDING-V4.md`
+> SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html`
+> (ekspor 15 Des 2026; project aktif `9722280792257201400`)
+> SSoT fungsional: `docs/SSOT/Gerailo_Blueprint.md` v2.8 (§12.2 harga = hipotesis)
+> Sifat: UI/presentasi statis — **nol DB/RPC/jurnal/RLS/`money.ts`/Worker/enum**
+
+## Tujuan
+
+Mengganti landing minimal `/mulai` (ACC 6 Des, 5 blok) dengan Landing v4 statis
+desktop+mobile sesuai SSoT visual 15 Des: header/nav anchor, hero, akar masalah,
+sebelum–sesudah, tiga pilar, kredibilitas/contoh perhitungan, trust "Contoh Alur"
+anonim, paket dengan label jujur "Segera hadir", CTA akhir, footer legal.
+
+## Route & tautan
+
+- `/mulai` — satu-satunya route yang diubah (publik, anon, statis, tanpa query Supabase).
+- `/daftar` — **tidak diubah**: tetap `Navigate` redirect ke `/auth/register` (desain register M1 terpasang terpisah).
+- CTA utama → `/auth/register`; `Masuk` → `/auth/login`; footer legal → `/privasi`, `/syarat`.
+- Anchor internal: `#akar-masalah`, `#sebelum-sesudah`, `#pilar-solusi`, `#harga`.
+
+## Kebijakan copy (ACC PREP Q1 OPSI B + #128)
+
+- **Harga/paket/Pro/kuota/trial** ditampilkan dengan label jujur **"Segera hadir"** dan
+  **tanpa angka spesifik** (tidak ada Rp49.000/Rp39.000/Rp468.000, 30 order, 10 item,
+  14 hari trial, Rp0/selamanya). Blueprint §12.2: harga = hipotesis, STARTER = paket rilis,
+  Pro belum ada.
+- **Testimoni bernama** layar lama (Bu Rena/Hendra/Nadia) **dipotong**; gunakan
+  "Contoh Alur" anonim dari layar baru (tanpa nama/angka).
+- Klaim **Work Mode/Garansi/foto progres/serah terima/multi-status** diberi badge
+  "Segera hadir".
+- Klaim permanen ("Gratis selamanya", "Gratis 100%", "Mulai 14 hari", "Coba Pro Gratis",
+  "Tanpa kartu kredit") tidak dipakai; ganti dengan frasa ACC M1 ("Mulai Gratis") /
+  fakta blueprint ("Pembayaran langsung ke rekeningmu").
+- Kontrak copy lengkap (tabel SSoT → implementasi) ada di plan; wajib di-ACC pada GATE PLAN.
+
+## Token, ikon, komponen
+
+- Token warna/typography/radius existing `apps/web/src/index.css @theme` (53 token Stitch;
+  tidak ada token baru; `index.css` tidak disentuh).
+- Ikon: **Lucide semua** dengan `data-icon`; 24–25 `material-symbols-outlined` di desain
+  dikonversi (ruling #11/#122; guard `lib/ikon-guard.ts` + GS-L11).
+- `Card`/`Button`/shared components **tidak diubah**; presentasi memakai kelas lokal route.
+
+## Batas keras (forbidden)
+
+`@theme`/`index.css`/`components/**`/`packages/shared`/Worker/`packages/supabase/migrations`/
+`apps/web/src/main.tsx`/routing inti/`vite.config.ts`/`.github`/`docs/SSOT`/auth/billing/trial.
+Stop condition: elemen butuh backend/data/enum/fitur belum ada (Pro, kuota, trial Pro,
+Work Mode, Garansi) → berhenti, tanya founder; klaim tanpa ACC → STOP.
+
+## Test & evidence
+
+- Golden Playwright `tests/landing-v4.spec.ts` GS-L0–GS-L15 (desktop 1366×900 + HP 390×844,
+  anon): bundle hash CEK0, section/anchor, copy OPSI B, guard klaim terlarang, guard
+  Lucide, token computed, responsif, static/no-DB, `/daftar` redirect.
+- `apps/web/src/lib/landing-konten.ts` + `landing-konten.test.ts` diperbarui (3 test;
+  Vitest tetap 548 / 76 file; pgTAP tetap 32/942).
+- Evidence `docs/evidence/fase-0-landing-v4/` (red-run, green-run, staging, screenshots,
+  retest-results.json, review.json, verify-manual-founder.md, README.md); production
+  gate T5 terpisah + tag `fase-0-landing-v4-production-v1` sebelum docs penutup produksi.
+
+## Di luar scope
+
+Paket/harga/Pro/kuota/trial nyata (butuh keputusan bisnis + billing cycle terpisah),
+Work Mode/Garansi (#5.2 backlog), desain lama 7 Des (`landing_page_v4` = arsip), refresh
+suite basi `launch-gate-smoke`/`g8f2-sweep.spec`, F-DEV1 `reports-daily`, Go-Publish
+Track D terpisah.
+
+## Riwayat
+
+- 17 Des 2026 — dokumen modul dibuat di fase PLAN (ACC PREP Q1–Q5 + stop condition).

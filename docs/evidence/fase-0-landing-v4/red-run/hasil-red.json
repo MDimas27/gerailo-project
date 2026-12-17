@@ -1,0 +1,215 @@
+{
+  "mode": "RED-vs-mulai-minimal",
+  "stamp": "2026-12-17T03:08:55.153Z",
+  "bundleHarap": "index-D0FRvC0C.js",
+  "hasil": [
+    {
+      "nama": "GS-L0 bundle pra-implementasi",
+      "lulus": true,
+      "detail": "aktual=/assets/index-D0FRvC0C.js harap=/assets/index-D0FRvC0C.js"
+    },
+    {
+      "nama": "GS-L1a header sticky + brand",
+      "lulus": false,
+      "detail": "header=0 position= brandHref="
+    },
+    {
+      "nama": "GS-L1b nav anchors lengkap",
+      "lulus": false,
+      "detail": "#akar-masalah=false #sebelum-sesudah=false #pilar-solusi=false #harga=false"
+    },
+    {
+      "nama": "GS-L1c link Masuk & CTA header",
+      "lulus": false,
+      "detail": "masuk= cta= text=\"\" visibleHp=false"
+    },
+    {
+      "nama": "GS-L2a hero H1 + subteks",
+      "lulus": false,
+      "detail": "h1=\"\" sub="
+    },
+    {
+      "nama": "GS-L2b badge trust hero",
+      "lulus": false,
+      "detail": "trustExcel=false trustBayar=false"
+    },
+    {
+      "nama": "GS-L2c CTA hero + sekunder",
+      "lulus": false,
+      "detail": "cta= text=\"\" lihat="
+    },
+    {
+      "nama": "GS-L3a heading akar masalah",
+      "lulus": false,
+      "detail": "akarMasalah=0"
+    },
+    {
+      "nama": "GS-L3b tiga kartu masalah",
+      "lulus": false,
+      "detail": "cards=0 judul=false,false,false"
+    },
+    {
+      "nama": "GS-L4a heading sebelum-sesudah",
+      "lulus": false,
+      "detail": "sebelumSesudah=0"
+    },
+    {
+      "nama": "GS-L4b kolom sebelum + sesudah",
+      "lulus": false,
+      "detail": "sebelum=0 sesudah=0"
+    },
+    {
+      "nama": "GS-L5a heading pilar solusi",
+      "lulus": false,
+      "detail": "pilar=0"
+    },
+    {
+      "nama": "GS-L5b tiga kartu pilar",
+      "lulus": false,
+      "detail": "cards=0 judul=false,false,false"
+    },
+    {
+      "nama": "GS-L5c label Segera hadir Work Mode",
+      "lulus": false,
+      "detail": "badge=0 segara=false workMode=false"
+    },
+    {
+      "nama": "GS-L6a heading kredibilitas",
+      "lulus": false,
+      "detail": "ada=false heading=false"
+    },
+    {
+      "nama": "GS-L6b contoh perhitungan statis",
+      "lulus": false,
+      "detail": "contoh=false angka=false/false/false"
+    },
+    {
+      "nama": "GS-L7a heading trust",
+      "lulus": false,
+      "detail": "ada=0"
+    },
+    {
+      "nama": "GS-L7b tiga kartu Contoh Alur",
+      "lulus": false,
+      "detail": "cards=0 labelCount=0"
+    },
+    {
+      "nama": "GS-L7c tanpa testimoni bernama / foto progres",
+      "lulus": true,
+      "detail": "namaLama=false fotoProgres=false"
+    },
+    {
+      "nama": "GS-L8a heading harga OPSI B",
+      "lulus": false,
+      "detail": "harga=0"
+    },
+    {
+      "nama": "GS-L8b tanpa angka/harga spesifik",
+      "lulus": true,
+      "detail": "bocor=0"
+    },
+    {
+      "nama": "GS-L8c kartu Starter + CTA",
+      "lulus": false,
+      "detail": "starter=false badge=0 cta="
+    },
+    {
+      "nama": "GS-L8d kartu Pro Segera hadir + CTA non-link",
+      "lulus": false,
+      "detail": "pro=false badge=0 tag= anchor=0 ariaDisabled= text=\"\""
+    },
+    {
+      "nama": "GS-L9a CTA akhir + catatan",
+      "lulus": false,
+      "detail": "href= text=\"\" catatan=\"\""
+    },
+    {
+      "nama": "GS-L9b footer legal",
+      "lulus": false,
+      "detail": "privasi=0 syarat=0 copy=false"
+    },
+    {
+      "nama": "GS-L9c tanpa dead link",
+      "lulus": true,
+      "detail": "dead=0"
+    },
+    {
+      "nama": "GS-L10a klaim/numerik/nama terlarang absen",
+      "lulus": false,
+      "detail": "bocor=Tanpa kartu kredit, Mulai 14 hari, 14 hari"
+    },
+    {
+      "nama": "GS-L10b badge Segera hadir cukup",
+      "lulus": false,
+      "detail": "count=0 (harap >=3)"
+    },
+    {
+      "nama": "GS-L11a nol Material Symbols",
+      "lulus": true,
+      "detail": "material=0 any=0"
+    },
+    {
+      "nama": "GS-L11b Lucide data-icon + tanpa ligatur",
+      "lulus": false,
+      "detail": "lucide=0 ligatur=0"
+    },
+    {
+      "nama": "GS-L12a H1 token",
+      "lulus": false,
+      "detail": "color= size=0 weight=0"
+    },
+    {
+      "nama": "GS-L12b CTA token + tinggi",
+      "lulus": false,
+      "detail": "bg= color= h=0"
+    },
+    {
+      "nama": "GS-L12c background + hero surface",
+      "lulus": false,
+      "detail": "landing= hero="
+    },
+    {
+      "nama": "GS-L12d teks sekunder + border",
+      "lulus": false,
+      "detail": "sub= border="
+    },
+    {
+      "nama": "GS-L13a desktop tanpa overflow",
+      "lulus": false,
+      "detail": "scrollW=1366 innerW=1366 anchors=0000"
+    },
+    {
+      "nama": "GS-L13b HP tanpa overflow + CTA terlihat",
+      "lulus": false,
+      "detail": "scrollW=390 innerW=390 cta=false footer=false"
+    },
+    {
+      "nama": "GS-L14a anon tanpa sesi tetap render",
+      "lulus": true,
+      "detail": "path=/mulai h1=1"
+    },
+    {
+      "nama": "GS-L14b nol request REST/RPC",
+      "lulus": true,
+      "detail": "restRpc=0 sample=-"
+    },
+    {
+      "nama": "GS-L14c nol pageerror/console error",
+      "lulus": true,
+      "detail": "pageErrors=0 consoleErrors=0 rawConsole=0"
+    },
+    {
+      "nama": "GS-L15a anchor link berfungsi",
+      "lulus": false,
+      "detail": "ada=false target=false hash="
+    },
+    {
+      "nama": "GS-L15b /daftar tetap redirect /auth/register",
+      "lulus": true,
+      "detail": "path=/auth/register"
+    }
+  ],
+  "consoleErrors": [],
+  "pageErrors": [],
+  "apiRequests": []
+}
