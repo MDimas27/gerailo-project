@@ -226,13 +226,20 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(profilAwal!.nama_toko, {
+  // OPSI i (ACC founder): footer dihapus G8i -> assert h1 "Katalog Produk",
+  // nama toko di header, trust section, dan sticky CTA (mengikuti implementasi produksi).
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("Katalog Produk", {
     timeout: 30_000,
   });
+  await expect(
+    page.getByRole("heading", { name: profilAwal!.nama_toko, level: 2 }).first(),
+  ).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText(produkAwal!.nama).first()).toBeVisible();
-  await expect(page.getByText(/Katalog diterbitkan melalui/)).toBeVisible();
+  await expect(page.getByText(/Kenapa Berbelanja di/).first()).toBeVisible();
+  await expect(page.getByRole("link", { name: /Chat Toko via WA/ })).toBeVisible();
+  await expect(page.getByText(/Katalog diterbitkan melalui/)).toHaveCount(0);
   await page.screenshot({ path: `${EVIDENCE}/CEK3-katalog-buyer.png`, fullPage: true });
-  catat("CEK3 buyer tampil", true, `header + produk "${produkAwal!.nama}" + footer`);
+  catat("CEK3 buyer tampil", true, `h1 Katalog Produk + toko "${profilAwal!.nama_toko}" + trust + sticky CTA`);
 
   // === CEK3b: galeri foto buyer (foto secondary bisa dilihat) ===
   const kartuProduk = page
@@ -248,14 +255,19 @@ test("Slice B: katalog publik buyer + seller + og + negatif", async () => {
   catat("CEK3b galeri buyer", true, "foto 1-2 bisa dibuka (2/N) + panah/dot");
 
   // === CEK5: wa.me + teks terstruktur (kartu produk yang diuji) ===
-  const tautan = kartuProduk.getByRole("link", { name: "Pesan via WhatsApp" });
+  // Label live G8h/G8i = "Pesan via WA" (produk Habis = span "Hubungi toko");
+  // format teks existing katalog-wa.ts (M9 doc: produk, varian, qty, sumber katalog).
+  const tautan = kartuProduk.getByRole("link", { name: "Pesan via WA", exact: true });
   const href = (await tautan.getAttribute("href")) ?? "";
   const teksPesan = decodeURIComponent(new URL(href).searchParams.get("text") ?? "");
   catat(
     "CEK5 wa.me",
     href.startsWith("https://wa.me/") &&
       teksPesan.includes("Pesanan dari katalog") &&
-      teksPesan.includes(`Produk: ${produkAwal!.nama}`),
+      teksPesan.includes(`Produk: ${produkAwal!.nama}`) &&
+      teksPesan.includes("Qty: 1") &&
+      teksPesan.includes("Sumber: ") &&
+      teksPesan.includes(`/toko/${profilAwal!.slug}`),
     href.slice(0, 60),
   );
   catat(
