@@ -1,0 +1,65 @@
+{
+  "stamp": "2026-12-17T01:33:57.065Z",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "sumberCommit": "3671460 (app source sama dengan 3f42087)",
+  "productionRun": "49950730321",
+  "bundle": "/assets/index-Bqrg6CRn.js",
+  "css": "/assets/index-qmJz9jJZ.css",
+  "workerVersionId": "e337ef79-69ce-41c2-a22e-853665203b36",
+  "rollback": "6ade1e37-8f55-4859-9c1c-9f06a9609afd",
+  "metode": "Playwright Chromium desktop viewport HP 390x844 terhadap production live; sesi fixture prod TEST-UI-mxcohejx (owner smoke-sesi); read-only (tanpa tulis DB); 3 route target",
+  "orderUji": "1e722229-beba-4b98-8205-52bd6946b993",
+  "checks": [
+    {
+      "nama": "CEK0 bundle production",
+      "lulus": true,
+      "detail": "bundle=/assets/index-Bqrg6CRn.js harap=/assets/index-Bqrg6CRn.js"
+    },
+    {
+      "nama": "CEK1 orders-detail 3 route tokens",
+      "lulus": true,
+      "detail": "h1=\"#ORD-20261211-006\" pill=\"Menunggu Pelunasan\" callout=ada angka=Rp65.000 sticky=ada tagih=ada lunas=ada"
+    },
+    {
+      "nama": "CEK2 piutang-ump summary + item + aksi",
+      "lulus": true,
+      "detail": "piutang=Rp345.000/rgb(217, 119, 6) ump=Rp151.000/rgb(0, 92, 85) borderL=4px items=18 badgeOk=true tones=neutral,warning,neutral,warning,warning,warning,warning,warning chipActiveBg=rgb(15, 118, 110)"
+    },
+    {
+      "nama": "CEK3 rekap-harian tutup kas + riwayat + guard Seimbang",
+      "lulus": true,
+      "detail": "hero=ada label=rgb(0, 92, 85) chip=rgb(189, 236, 226)/12px masuk=rgb(21, 128, 61) keluar=rgb(220, 38, 38) metode=(conditional tidak tampil - tidak ada penerimaan hari ini) cta=(conditional tidak tampil - tidak ada penerimaan hari ini) riwayat=ada r3=rgb(21, 128, 61)/rgb(220, 38, 38)/rgb(18, 28, 38) seimbang=0/false"
+    },
+    {
+      "nama": "CEK4 console/pageerror - hanya F-DEV1 pra-ada",
+      "lulus": true,
+      "detail": "pageErrors=0 failedResponses=2 (known order_items400=2, unknown=0) consoleErrors=2 (known=2, unknown=0)"
+    }
+  ],
+  "ringkasan": {
+    "total": 5,
+    "lulus": 5,
+    "gagal": 0
+  },
+  "console": {
+    "pageErrors": [],
+    "consoleErrors": [
+      "Failed to load resource: the server responded with a status of 400 ()",
+      "Failed to load resource: the server responded with a status of 400 ()"
+    ],
+    "failedResponses": [
+      "400 /rest/v1/order_items",
+      "400 /rest/v1/order_items"
+    ],
+    "knownPreexistingFDEV1": [
+      "400 /rest/v1/order_items",
+      "400 /rest/v1/order_items"
+    ],
+    "unknownFailures": []
+  },
+  "rekapState": {
+    "metodeTampil": false,
+    "ctaWaTampil": false,
+    "catatan": "Metode & CTA WA conditional pada hari ber-penerimaan; state read-only production hari ini diperiksa apa adanya; CTA/metode conditional sudah terverifikasi di staging (device CEK-D9)."
+  }
+}
