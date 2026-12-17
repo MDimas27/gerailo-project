@@ -79,3 +79,9 @@ Track D terpisah.
   Vitest **548** (76 file) & pgTAP **32/942** tetap; regresi 27/27 · 73/73 · 10/10 · 18/18;
   evidence `docs/evidence/fase-0-landing-v4/`; verify manual founder HP MENUNGGU +
   production gate T5 terpisah.
+- 17 Des 2026 — **Addendum T4b aset brand (catatan founder)**: logo prepared
+  `/icons/icon-192.png` di header/footer `/mulai`, favicon 64/32/192 + cache-bust,
+  overlay splash `/branding/splash.png` saat PWA standalone via `apps/web/index.html`;
+  RED aset 39/41 → GREEN **41/41** vs `index-C0Oasgmv.js` (CI `49988083684` @ `7dd9c03`
+  4/4; Worker staging `8df90db2-bcbe-40bd-8997-70344083ee6c`); device HP aset 6/6 PASS;
+  evidence `aset-brand/`.

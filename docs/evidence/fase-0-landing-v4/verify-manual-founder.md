@@ -51,3 +51,21 @@
 `e337ef79-69ce-41c2-a22e-853665203b36` (bundle produksi `index-Bqrg6CRn.js`, GAP Visual Kritis
 3 route, 17 Des 2026). T5 = **nol migrasi DB** (rollback Worker via `wrangler versions rollback`).
 Go-Publish tetap gate Track D terpisah.
+
+## Addendum T4b — aset brand (catatan founder 17 Des 2026)
+
+- Logo prepared `/icons/icon-192.png` kini dipakai di header + footer `/mulai`
+  (menggantikan 2 ikon Lucide `storefront`; Lucide data-icon tersisa **28**, Material 0).
+- Favicon prepared 64/32/192 + apple-touch + startup link dengan cache-bust
+  `?v=20261217`; aset public terverifikasi sesuai desain (`branding/splash.png`
+  byte-identik Stitch).
+- Splash PWA: overlay `#pwa-splash` (background `/branding/splash.png?v=20261217`)
+  muncul di `display-mode: standalone`/`fullscreen`/`navigator.standalone`, tersembunyi
+  di browser normal; diuji via class `pwa-standalone` pada device HP.
+- Bukti: `aset-brand/green-run/hasil-green.json` **41/41 PASS** vs bundle staging
+  `index-C0Oasgmv.js` (CI `49988083684` @ `7dd9c03` 4/4; Worker staging
+  `8df90db2-bcbe-40bd-8997-70344083ee6c`); `aset-brand/device/hasil-device-aset.json`
+  **6/6 PASS** HP `e8c955c3` (screenshot `CEK-HP-logo-header.png`,
+  `CEK-HP-splash-standalone.png`); detail `aset-brand/README.md`.
+- **SIGN-OFF founder + "ACC production T5" tetap ditunggu** sebelum `production.yml` +
+  tag `fase-0-landing-v4-production-v1`.

@@ -18,6 +18,12 @@ Modul 4 (UI-FIRST BETA): poles `/mulai` sesuai SSoT visual
   `probe-guard-publik-m1x`, `smoke-tahap-c-ringan`).
 - `retest-results.json` — CEK1-CEK10 format kanonik.
 - `review.json` — hasil `/ecc-review` verdict **MERGE** (CEK1-CEK10 + temuan non-blokir).
+- `aset-brand/` — **addendum T4b (catatan founder 17 Des)**: logo prepared
+  `icon-192.png` di header/footer `/mulai`, favicon 64/32/192 + cache-bust, overlay splash
+  `/branding/splash.png` saat PWA standalone. `red-run/` (39/41; GS-L1a logo & GS-L14a
+  splash FAIL), `green-run/` (**41/41** vs `index-C0Oasgmv.js`), `device/`
+  (`hasil-device-aset.json` 6/6 PASS HP + 2 screenshot logo/splash), `README.md`.
+  Bukti/provenance lengkap ada di `aset-brand/README.md`.
 - `device/` — verify device agent-assist 17 Des pada HP `e8c955c3` via raw CDP 9223
   (tab Chrome incognito, `/mulai` statis tanpa sesi, SW/cache bersih, reload ×2):
   `hasil-device.json` (V0+V1–V10 **11/11 PASS**), `README.md`, 8 screenshot `CEK-HP*.png`

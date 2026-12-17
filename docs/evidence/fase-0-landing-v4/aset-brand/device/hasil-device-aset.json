@@ -1,0 +1,94 @@
+{
+  "stamp": "2026-12-17T06:04:04.103Z",
+  "perangkat": "HP Android e8c955c3 - raw CDP 9223 (com.android.chrome Chrome 158) tab incognito",
+  "metode": "verify device agent-assist via raw CDP; /mulai statis tanpa sesi; SW/cache bersih; reload x2 ignoreCache; splash standalone disimulasikan via class pwa-standalone (CSS overlay) untuk screenshot",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "/assets/index-C0Oasgmv.js",
+  "bundleAktual": "/assets/index-C0Oasgmv.js",
+  "checks": [
+    {
+      "nama": "V0 bundle + incognito reload x2",
+      "lulus": true,
+      "detail": "bundle=/assets/index-C0Oasgmv.js harap=/assets/index-C0Oasgmv.js ready=true/true/true"
+    },
+    {
+      "nama": "V1 logo prepared di header/footer landing",
+      "lulus": true,
+      "detail": "header=/icons/icon-192.png/192/36px footer=/icons/icon-192.png/192"
+    },
+    {
+      "nama": "V2 favicon prepared + link lengkap",
+      "lulus": true,
+      "detail": "favicons=/favicon.png?v=20261217|/favicon-32.png?v=20261217|/icons/icon-192.png?v=20261217 apple=/icons/apple-touch-icon.png?v=20261217 startup=/branding/splash.png?v=20261217"
+    },
+    {
+      "nama": "V3 splash PWA standalone overlay prepared",
+      "lulus": true,
+      "detail": "exists=true normal=none standalone=block bg=url(\"https://gerailo-staging.mdimas-jobs.workers.dev/branding/splash.png?v=20261217\")"
+    },
+    {
+      "nama": "V4 ikon Lucide tetap (logo ganti 2 ikon) + nol Material",
+      "lulus": true,
+      "detail": "lucide=28 material=0"
+    },
+    {
+      "nama": "V5 overflow + console bersih",
+      "lulus": true,
+      "detail": "vw/sw=406/406 exc=0 console=0 log=0 assetReq=https://gerailo-staging.mdimas-jobs.workers.dev/favicon.png | https://gerailo-staging.mdimas-jobs.workers.dev/icons/apple-touch-icon.png | https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png | https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png?v=20261217"
+    }
+  ],
+  "ringkasan": {
+    "total": 6,
+    "lulus": 6,
+    "gagal": 0
+  },
+  "consoleErrors": [],
+  "exceptions": [],
+  "logErrors": [],
+  "assetRequests": [
+    "https://gerailo-staging.mdimas-jobs.workers.dev/favicon.png",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/apple-touch-icon.png",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png?v=20261217",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/apple-touch-icon.png?v=20261217",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/icon-192.png?v=20261217",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/icons/apple-touch-icon.png?v=20261217",
+    "https://gerailo-staging.mdimas-jobs.workers.dev/branding/splash.png?v=20261217"
+  ],
+  "details": {
+    "bundle": "/assets/index-C0Oasgmv.js",
+    "path": "/mulai",
+    "vw": 406,
+    "sw": 406,
+    "heroLogo": {
+      "src": "/icons/icon-192.png",
+      "naturalWidth": 192,
+      "w": 36
+    },
+    "footLogo": {
+      "src": "/icons/icon-192.png",
+      "naturalWidth": 192
+    },
+    "favicons": [
+      "/favicon.png?v=20261217",
+      "/favicon-32.png?v=20261217",
+      "/icons/icon-192.png?v=20261217"
+    ],
+    "appleTouch": "/icons/apple-touch-icon.png?v=20261217",
+    "appleStartup": "/branding/splash.png?v=20261217",
+    "splash": {
+      "exists": true,
+      "normalDisplay": "none",
+      "standaloneDisplay": "block",
+      "bgImage": "url(\"https://gerailo-staging.mdimas-jobs.workers.dev/branding/splash.png?v=20261217\")",
+      "bgColor": "rgb(248, 250, 252)"
+    },
+    "lucideCount": 28,
+    "materialCount": 0,
+    "restore": {
+      "hadStandalone": false,
+      "hadSiap": true
+    }
+  }
+}
