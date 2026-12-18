@@ -169,31 +169,43 @@ test("M8 sisa: kuitansi PDF + resi lacak + template WA per status", async () => 
     waitUntil: "domcontentloaded",
     timeout: 60_000,
   });
-  await expect(page.getByText("Kirim pesanan", { exact: true })).toBeVisible({
-    timeout: 30_000,
+  // G8h/G8i: form kirim ada di panel D3 "Kelola Status Pesanan" (heading lama
+  // "Kirim pesanan" tidak ada lagi); field "Kurir Pengiriman" + "Nomor Resi / Kode",
+  // CTA live "Lanjut ke: Kirim" (data-g8h="d3-cta-lanjut").
+  await expect(page.locator('[data-g8h="d3-panel"]')).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Kelola Status Pesanan", { exact: true })).toBeVisible({
+    timeout: 15_000,
   });
   await page
-    .locator('label:has(span:text-is("Kurir")) input')
+    .locator('label:has(span:text-is("Kurir Pengiriman")) input')
     .fill("J&T");
   await page
-    .locator('label:has(span:text-is("Nomor resi")) input')
+    .locator('label:has(span:text-is("Nomor Resi / Kode")) input')
     .fill(RESI);
-  await page.getByRole("button", { name: "Tandai dikirim" }).click();
+  await page.getByRole("button", { name: "Lanjut ke: Kirim" }).click();
   await expect(page.getByText("Order ditandai dikirim.")).toBeVisible({
     timeout: 20_000,
   });
   bukti.push({ cek: "CEK0d", hasil: `kirim via FORM UI (J&T, resi ${RESI})` });
 
   const orderInfo = (
-    (await rest("GET", `orders?id=eq.${orderId}&select=nomor,share_token,status`, jwt)) as {
+    (await rest(
+      "GET",
+      `orders?id=eq.${orderId}&select=nomor,share_token,status,kurir_nama,nomor_resi`,
+      jwt,
+    )) as {
       nomor: string;
       share_token: string;
       status: string;
+      kurir_nama: string | null;
+      nomor_resi: string | null;
     }[]
   )[0]!;
   info.nomor = orderInfo.nomor;
   info.status = orderInfo.status;
   expect(orderInfo.status).toBe("DIKIRIM");
+  expect(orderInfo.kurir_nama).toBe("J&T");
+  expect(orderInfo.nomor_resi).toBe(RESI);
 
   const linkBuyer = `${baseURL}/t/${orderInfo.share_token}`;
 
