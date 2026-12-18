@@ -1,6 +1,8 @@
 // Smoke Task ① legal PDP (W4-LEGAL-PDP) — halaman publik + link.
-// CEK1 /privasi 200 + konten • CEK2 /syarat 200 + pilot • CEK3 footer buyer
-// link Privasi/Syarat • CEK4 Pengaturan link Privasi/Syarat • CEK5 cross-link.
+// CEK1 /privasi 200 + konten • CEK2 /syarat 200 + pilot • CEK3 katalog publik:
+// trust section + sticky CTA WhatsApp (OPSI i ACC 18 Des 2026 — footer dihapus G8i,
+// assert mengikuti implementasi produksi) • CEK4 Pengaturan link Privasi/Syarat •
+// CEK5 cross-link.
 // Mode: desktop default (SMOKE_DESKTOP=1) atau CDP HP (SMOKE_CDP_URL).
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -86,7 +88,10 @@ test("Task ① legal PDP: halaman + link", async () => {
   const isiSyarat = await page.locator("main").innerText();
   catat("CEK2 syarat", isiSyarat.toLowerCase().includes("pilot"), "heading + pilot");
 
-  // CEK3 — footer buyer /toko/{slug} link Privasi & Syarat (slug via sesi owner).
+  // CEK3 — katalog publik /toko/{slug}: trust section + sticky CTA WhatsApp (slug via sesi owner).
+  // OPSI i (ACC founder 18 Des 2026): footer dihapus G8i → assert diupdate mengikuti
+  // implementasi produksi (trust section "Kenapa Berbelanja di ..." + sticky CTA
+  // "Chat Toko via WA"; footer "Katalog diterbitkan melalui" tidak dituntut).
   const daftar = (await rest("store_profiles?select=business_id,slug&limit=50")).data as Array<{ business_id: string; slug: string | null }>;
   let profil = daftar.find((p) => p.slug);
   if (!profil) {
@@ -102,9 +107,15 @@ test("Task ① legal PDP: halaman + link", async () => {
     slugDipakai = profil.slug;
   }
   await page.goto(`${baseURL}/toko/${slugDipakai}`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.locator("footer")).toBeVisible({ timeout: 30_000 });
-  const footer = await page.locator("footer").innerText();
-  catat("CEK3 footer buyer", footer.includes("Privasi") && footer.includes("Syarat"), `slug=${slugDipakai}`);
+  await expect(page.getByText(/Kenapa Berbelanja di/).first()).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByRole("link", { name: /Chat Toko via WA/ })).toBeVisible({ timeout: 30_000 });
+  const footerLama = await page.locator("footer").count();
+  const teksKatalog = await page.locator("main").innerText();
+  catat(
+    "CEK3 katalog trust + sticky CTA (OPSI i)",
+    footerLama === 0 && !teksKatalog.includes("Katalog diterbitkan melalui"),
+    `slug=${slugDipakai} trust+sticky=${teksKatalog.includes("Kenapa Berbelanja di")} footer=${footerLama}`,
+  );
 
   // CEK4 — Pengaturan memuat tautan Privasi & Syarat.
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
