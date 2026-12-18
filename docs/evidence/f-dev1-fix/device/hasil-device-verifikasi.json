@@ -1,0 +1,141 @@
+{
+  "stamp": "2026-12-18T08:49:48.112Z",
+  "perangkat": "HP Android e8c955c3 - raw CDP 9223 (Android-Package com.android.chrome, Chrome/159.0.8154.107) via incognito tab",
+  "metode": "verify manual dibantu agent via raw CDP pada tab incognito HP; sesi fixture staging TEST-UI-mxckjjl0 di-inject ke localStorage origin staging; tanpa adb shell input/uiautomator; incognito + reload x2 (ignoreCache); nol tulis DB",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "/assets/index-BE65o9jS.js",
+  "checks": [
+    {
+      "nama": "V0 incognito target",
+      "lulus": true,
+      "detail": "New Incognito tab | com.android.chrome Chrome/159.0.8154.107"
+    },
+    {
+      "nama": "V1 tab Piutang & UMP terbuka + item tampil",
+      "lulus": true,
+      "detail": "awal (incognito HP): items=77 | reload-1 (ignoreCache): items=77 | reload-2 (ignoreCache): items=77"
+    },
+    {
+      "nama": "V2 console/log bersih + order_items 200 (0 HTTP 400)",
+      "lulus": true,
+      "detail": "awal (incognito HP): console=0 exc=0 log=0 order_items=[200,200] bad=0 | reload-1 (ignoreCache): console=0 exc=0 log=0 order_items=[200,200] bad=0 | reload-2 (ignoreCache): console=0 exc=0 log=0 order_items=[200,200] bad=0"
+    },
+    {
+      "nama": "V3 produk piutang tampil (bukan fallback Order #)",
+      "lulus": true,
+      "detail": "awal (incognito HP): info=77/77 fallback=0 sample=\"Sambal Uji DP Diterima\" | reload-1 (ignoreCache): info=77/77 fallback=0 sample=\"Sambal Uji DP Diterima\" | reload-2 (ignoreCache): info=77/77 fallback=0 sample=\"Sambal Uji DP Diterima\""
+    },
+    {
+      "nama": "V4 total produk tampil benar",
+      "lulus": true,
+      "detail": "awal (incognito HP): total=Rp50.000 | reload-1 (ignoreCache): total=Rp50.000 | reload-2 (ignoreCache): total=Rp50.000"
+    },
+    {
+      "nama": "V5 foto/fallback graceful",
+      "lulus": true,
+      "detail": "awal (incognito HP): img=0 iconFallback=77 | reload-1 (ignoreCache): img=0 iconFallback=77 | reload-2 (ignoreCache): img=0 iconFallback=77 | real fixture foto_paths kosong -> ikon Package fallback; foto diuji GS-F4 fixture Siti"
+    },
+    {
+      "nama": "V6 reload x2 stabil + bundle sama",
+      "lulus": true,
+      "detail": "awal (incognito HP): /assets/index-BE65o9jS.js | reload-1 (ignoreCache): /assets/index-BE65o9jS.js | reload-2 (ignoreCache): /assets/index-BE65o9jS.js"
+    },
+    {
+      "nama": "V7 screenshot tersimpan",
+      "lulus": true,
+      "detail": "device/CEK-HP-fdev1-piutang-ump.png"
+    }
+  ],
+  "runs": [
+    {
+      "run": "awal (incognito HP)",
+      "chipReady": true,
+      "itemsReady": true,
+      "consoleErrors": 0,
+      "consoleErrorSample": [],
+      "exceptions": 0,
+      "logErrors": 0,
+      "logErrorSample": [],
+      "orderItemsStatuses": [
+        200,
+        200
+      ],
+      "badResponses": [],
+      "bundle": "/assets/index-BE65o9jS.js",
+      "url": "https://gerailo-staging.mdimas-jobs.workers.dev/reports/daily",
+      "itemCount": 77,
+      "productInfoCount": 77,
+      "fallbackCount": 0,
+      "imageCount": 0,
+      "iconFallbackCount": 77,
+      "sample": {
+        "strip": "Sambal Uji DP Diterima",
+        "total": "Rp50.000",
+        "imgCount": 0,
+        "svgCount": 1
+      },
+      "totalPiutang": "1040000",
+      "totalUmp": "733000"
+    },
+    {
+      "run": "reload-1 (ignoreCache)",
+      "chipReady": true,
+      "itemsReady": true,
+      "consoleErrors": 0,
+      "consoleErrorSample": [],
+      "exceptions": 0,
+      "logErrors": 0,
+      "logErrorSample": [],
+      "orderItemsStatuses": [
+        200,
+        200
+      ],
+      "badResponses": [],
+      "bundle": "/assets/index-BE65o9jS.js",
+      "url": "https://gerailo-staging.mdimas-jobs.workers.dev/reports/daily",
+      "itemCount": 77,
+      "productInfoCount": 77,
+      "fallbackCount": 0,
+      "imageCount": 0,
+      "iconFallbackCount": 77,
+      "sample": {
+        "strip": "Sambal Uji DP Diterima",
+        "total": "Rp50.000",
+        "imgCount": 0,
+        "svgCount": 1
+      },
+      "totalPiutang": "1040000",
+      "totalUmp": "733000"
+    },
+    {
+      "run": "reload-2 (ignoreCache)",
+      "chipReady": true,
+      "itemsReady": true,
+      "consoleErrors": 0,
+      "consoleErrorSample": [],
+      "exceptions": 0,
+      "logErrors": 0,
+      "logErrorSample": [],
+      "orderItemsStatuses": [
+        200,
+        200
+      ],
+      "badResponses": [],
+      "bundle": "/assets/index-BE65o9jS.js",
+      "url": "https://gerailo-staging.mdimas-jobs.workers.dev/reports/daily",
+      "itemCount": 77,
+      "productInfoCount": 77,
+      "fallbackCount": 0,
+      "imageCount": 0,
+      "iconFallbackCount": 77,
+      "sample": {
+        "strip": "Sambal Uji DP Diterima",
+        "total": "Rp50.000",
+        "imgCount": 0,
+        "svgCount": 1
+      },
+      "totalPiutang": "1040000",
+      "totalUmp": "733000"
+    }
+  ]
+}
