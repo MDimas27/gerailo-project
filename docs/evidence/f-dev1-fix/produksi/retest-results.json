@@ -1,0 +1,74 @@
+{
+  "stamp": "fdev1-fix-produksi-18dec",
+  "shotDir": "docs/evidence/f-dev1-fix/produksi/",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "bundle": "index-tqXa-2p9.js",
+  "ciRun": "50262336847",
+  "versionId": "366334ee-536b-4e4f-b110-9cdebb9462f0",
+  "rollback": "bb991aad-0760-4c42-addd-26967f9005a5",
+  "tag": "f-dev1-fix-production-v1",
+  "results": [
+    {
+      "nama": "CEK1 production deploy + approval + tag",
+      "lulus": true,
+      "detail": "production.yml run 50262336847 @ 2a4c245 (quality + deploy-production success; approval env production id 28735554315; ACC founder 'ACC PRODUCTION T5 GRANTED' 18 Des 2026); migrasi Remote database is up to date (nol migrasi); tag annotated f-dev1-fix-production-v1 -> 2a4c245 (tag object facf5336...) dibuat SEBELUM docs penutup produksi (#75)"
+    },
+    {
+      "nama": "CEK2 health + HTML domain",
+      "lulus": true,
+      "detail": "workers.dev & app.gerailo.com /api/health 200 {status:ok,service:gerailo-worker}; HTML kedua domain menyajikan /assets/index-tqXa-2p9.js (CSS index-DFnnFN9W.css)"
+    },
+    {
+      "nama": "CEK3 bundle + provenance",
+      "lulus": true,
+      "detail": "bundle production index-tqXa-2p9.js (beda hash staging index-BE65o9jS.js karena env build); Worker production 366334ee-536b-4e4f-b110-9cdebb9462f0; rollback target bb991aad-0760-4c42-addd-26967f9005a5 (bundle index-DgH3E2DH.js landing v4 production)"
+    },
+    {
+      "nama": "CEK4 smoke produksi tab Piutang & UMP HP+desktop",
+      "lulus": true,
+      "detail": "HP 390x844 + desktop 1366x900 bundle index-tqXa-2p9.js: consoleErrors 0, logErrors 0, order_items [200], badResponses 0; 18/18 item info produk (fallback 0); sample Sosis Smoke M8 / Rp150.000; screenshot smoke/PROD-fdev1-piutang-ump-hp.png + desktop"
+    },
+    {
+      "nama": "CEK5 foto/fallback graceful",
+      "lulus": true,
+      "detail": "imageCount 0, iconFallbackCount 18 pada production real (foto_paths produk order production kosong -> ikon Package fallback graceful); foto tampil diuji GS-F4 fixture Siti (naturalWidth=1)"
+    },
+    {
+      "nama": "CEK6 zero backend/scope",
+      "lulus": true,
+      "detail": "Migrasi Remote database is up to date; hanya apps/web/src/routes/reports-daily.tsx query fix (+5/-4) di source; nol perubahan RPC/RLS/jurnal/money.ts/shared/Worker/konfigurasi/SSOT/desain"
+    },
+    {
+      "nama": "CEK7 angka kanonik + gates",
+      "lulus": true,
+      "detail": "Vitest 548 (76 file) & pgTAP Files=32, Tests=942 tetap; lint 0 error (9 warning pre-existing), typecheck, build, mojibake hijau (CI staging T1-T4 4/4, production run success)"
+    },
+    {
+      "nama": "CEK8 verify manual founder HP",
+      "lulus": true,
+      "detail": "device HP e8c955c3 raw CDP 9223 incognito + reload x2: V0-V7 PASS 3 run identik (bundle index-BE65o9jS.js staging; console 0; order_items [200,200]; 77/77 info produk; sample Sambal Uji/Rp50.000); device/CEK-HP-fdev1-piutang-ump.png; ACC PRODUCTION T5 founder 18 Des"
+    },
+    {
+      "nama": "CEK9 evidence produksi + tag sebelum docs (#75)",
+      "lulus": true,
+      "detail": "Tag f-dev1-fix-production-v1 -> 2a4c245 dibuat & di-push SEBELUM commit docs ini; evidence produksi/{README.md,retest-results.json,smoke/hasil-smoke.json,smoke/PROD-*.png}"
+    },
+    {
+      "nama": "CEK10 Go-Publish gate terpisah",
+      "lulus": true,
+      "detail": "Tidak ada promosi publik/Go-Publish; Go-Publish tetap gate Track D (UI-FIRST BETA); staging & production internal beta; rollback Worker target tercatat"
+    }
+  ],
+  "readme": {
+    "tag": "f-dev1-fix-production-v1 -> 2a4c245",
+    "ciRun": "50262336847",
+    "bundle": "index-tqXa-2p9.js",
+    "css": "index-DFnnFN9W.css",
+    "versionId": "366334ee-536b-4e4f-b110-9cdebb9462f0",
+    "rollback": "bb991aad-0760-4c42-addd-26967f9005a5",
+    "migrasi": "Remote database is up to date (nol migrasi)",
+    "smoke": "produksi/smoke/hasil-smoke.json",
+    "verifyFounder": "verify-manual-founder.md + device/hasil-device-verifikasi.json V0-V7 PASS; ACC PRODUCTION T5 founder 18 Des 2026",
+    "goPublish": "gate Track D terpisah (belum dilakukan)"
+  }
+}

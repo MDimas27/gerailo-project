@@ -1,6 +1,6 @@
 # F-DEV1 FIX — Query `produkPiutang` `reports-daily.tsx` (Bug Fix Console 400)
 
-Status: **SELESAI STAGING — REVIEW MERGE** (T1–T4; `review.json` MERGE CEK1–CEK10; T5 production gate terpisah menunggu verify founder HP + ACC) · 18 Des 2026
+Status: **PRODUKSI INTERNAL BETA** (tag `f-dev1-fix-production-v1` → `2a4c245`; T1–T5 selesai; Go-Publish gate Track D terpisah) · 18 Des 2026
 Lingkungan: staging `https://gerailo-staging.mdimas-jobs.workers.dev`
 Kontrak sesi: `plans/W4-F-DEV1-FIX.md` (ACC PREP + ACC PLAN 18 Des 2026)
 Sifat: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-daily.tsx`
@@ -75,5 +75,4 @@ Sifat: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-dai
   memastikan PostgREST nyata menerima query baru (0 HTTP 400; 77/77 produk tampil).
 - Real staging fixture tidak memiliki foto produk pada order piutang; bukti foto tampil
   berasal dari fixture Siti GS-F4 (join `products(foto_paths)` + storage mock 1×1 PNG).
-- Tidak ada production deploy/tag pada T1–T4; Go-Publish gate Track D terpisah.
-- T5 production gate terpisah menunggu verify founder HP fisik + ACC eksplisit founder.
+- **T5 PRODUKSI INTERNAL BETA 18 Des**: `production.yml` run `50262336847` @ `2a4c245` success (ACC founder "ACC PRODUCTION T5 GRANTED"; approval env production id `28735554315`); migrasi `Remote database is up to date` (nol migrasi); bundle production `index-tqXa-2p9.js` (beda hash staging `index-BE65o9jS.js` env build), Worker `366334ee-536b-4e4f-b110-9cdebb9462f0`, rollback `bb991aad-0760-4c42-addd-26967f9005a5`; health 200 2 domain; smoke produksi tab Piutang & UMP HP+desktop: 0 console/log error, `order_items` 200, 18/18 info produk; tag `f-dev1-fix-production-v1` dibuat SEBELUM docs penutup produksi (#75); evidence `produksi/`. **Go-Publish tetap gate Track D terpisah** (belum dilakukan).

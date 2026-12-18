@@ -1,0 +1,54 @@
+{
+  "stamp": "2026-12-18T09:07:07.018Z",
+  "lingkungan": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "mode": "smoke produksi read-only (sesi fixture production; tanpa intercept REST; serviceWorkers blocked)",
+  "bundle": "index-tqXa-2p9.js",
+  "hp": {
+    "viewport": "hp-390x844",
+    "bundle": "index-tqXa-2p9.js",
+    "expectedBundle": "index-tqXa-2p9.js",
+    "bundleCocok": true,
+    "consoleErrors": 0,
+    "consoleErrorSample": [],
+    "logErrors": 0,
+    "orderItemsStatuses": [
+      200
+    ],
+    "badResponses": [],
+    "itemCount": 18,
+    "productInfoCount": 18,
+    "fallbackCount": 0,
+    "imageCount": 0,
+    "iconFallbackCount": 18,
+    "sample": {
+      "strip": "Sosis Smoke M8 Terima barang + bayar",
+      "total": "Rp150.000",
+      "imgCount": 0
+    },
+    "screenshot": "smoke/PROD-fdev1-piutang-ump-hp.png"
+  },
+  "desktop": {
+    "viewport": "desktop-1366x900",
+    "bundle": "index-tqXa-2p9.js",
+    "expectedBundle": "index-tqXa-2p9.js",
+    "bundleCocok": true,
+    "consoleErrors": 0,
+    "consoleErrorSample": [],
+    "logErrors": 0,
+    "orderItemsStatuses": [
+      200
+    ],
+    "badResponses": [],
+    "itemCount": 18,
+    "productInfoCount": 18,
+    "fallbackCount": 0,
+    "imageCount": 0,
+    "iconFallbackCount": 18,
+    "sample": {
+      "strip": "Sosis Smoke M8 Terima barang + bayar",
+      "total": "Rp150.000",
+      "imgCount": 0
+    },
+    "screenshot": "smoke/PROD-fdev1-piutang-ump-desktop.png"
+  }
+}
