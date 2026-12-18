@@ -108,8 +108,11 @@ test("QRIS seller: upload → tampil → nonaktif → hapus + probe negatif", as
   paymentsAwal = bayar.data.length;
 
   // === CEK1: upload QRIS (HP/desktop mode dengan sesi HP) ===
+  // Slice A/G8i: halaman Pengaturan kini punya input logo (accept image/webp) lebih dulu
+  // di DOM; scope input QRIS lewat accept="image/jpeg,image/png" (bukan input[type=file] pertama).
+  const inputQris = 'input[type="file"][accept="image/jpeg,image/png"]';
   await page.getByText("QRIS (opsional)").waitFor({ timeout: 30_000 });
-  await page.locator('input[type="file"]').first().setInputFiles(berkasPng);
+  await page.locator(inputQris).setInputFiles(berkasPng);
   await expect(page.getByText("QRIS tersimpan", { exact: false })).toBeVisible({
     timeout: 60_000,
   });
@@ -179,7 +182,7 @@ test("QRIS seller: upload → tampil → nonaktif → hapus + probe negatif", as
   // === CEK1b: validasi UI menolak file non-gambar ===
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
   await page.getByText("QRIS (opsional)").waitFor({ timeout: 30_000 });
-  await page.locator('input[type="file"]').first().setInputFiles(berkasTxt);
+  await page.locator('input[type="file"][accept="image/jpeg,image/png"]').setInputFiles(berkasTxt);
   await expect(page.getByText("Format harus JPG atau PNG.", { exact: false })).toBeVisible({
     timeout: 20_000,
   });
