@@ -1,0 +1,15 @@
+{
+  "stamp": "2026-12-18T13:02:15.287Z",
+  "shotDir": "docs/evidence/suite-basi-refresh/qris/red-run",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP, viewport 390x844) + sesi staging dari HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-BE65o9jS.js",
+  "catatan": "CEK5 menyertakan probe anon Storage & REST (N1) dan lintas usaha; G7 memastikan uang/jurnal tidak tersentuh.",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-BE65o9jS.js"
+    }
+  ]
+}

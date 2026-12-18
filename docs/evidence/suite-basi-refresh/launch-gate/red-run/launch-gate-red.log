@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis
+  1) tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis ─
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('heading', { name: /Dari chat WhatsApp/ })
+    Expected: visible
+    Timeout: 45000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('heading', { name: /Dari chat WhatsApp/ }) with timeout 45000ms
+      - waiting for getByRole('heading', { name: /Dari chat WhatsApp/ })
+
+
+      55 |   // L1 — landing statis: 3 blok + footer legal, tanpa login.
+      56 |   await page.goto(`${baseURL}/mulai`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    > 57 |   await expect(page.getByRole("heading", { name: /Dari chat WhatsApp/ })).toBeVisible({ timeout: 45_000 });
+         |                                                                           ^
+      58 |   const teks = await page.locator("main").innerText();
+      59 |   catat("L1 landing", teks.includes("Smart Paste") && teks.includes("Kebijakan Privasi") && teks.includes("Syarat Layanan"), `mulai=200, blok+footer tampil`);
+      60 |   await page.screenshot({ path: `${EVIDENCE}/CEK-L1-landing.png`, fullPage: false });
+        at D:\myproject\gerailo-project\tests\launch-gate-smoke.spec.ts:57:75
+
+    Error Context: test-results\tests-launch-gate-smoke-Ta-e228e-ding-consent-trial-otomatis\error-context.md
+
+    Error Context: test-results\tests-launch-gate-smoke-Ta-e228e-ding-consent-trial-otomatis\error-context.md
+
+
+  1 failed
+    tests\launch-gate-smoke.spec.ts:54:1 › Task ⑤ launch-gate: landing + consent + trial otomatis ──

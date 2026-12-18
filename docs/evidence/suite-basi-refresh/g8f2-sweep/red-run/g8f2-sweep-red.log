@@ -1,0 +1,36 @@
+
+Running 2 tests using 1 worker
+
+[1/2] tests\g8f2-sweep.spec.ts:77:1 › G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep
+[2/2] tests\g8f2-sweep.spec.ts:257:1 › G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep
+  1) tests\g8f2-sweep.spec.ts:257:1 › G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('div[class*=\'bg-surface-container-low\'] a, div[class*=\'bg-surface-container-low\'] button').first()
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('div[class*=\'bg-surface-container-low\'] a, div[class*=\'bg-surface-container-low\'] button').first() with timeout 30000ms
+      - waiting for locator('div[class*=\'bg-surface-container-low\'] a, div[class*=\'bg-surface-container-low\'] button').first()
+
+
+      316 |     await gotoCachebuster(`/toko/${slug}`);
+      317 |     const ctaKatalog = page.locator("div[class*='bg-surface-container-low'] a, div[class*='bg-surface-container-low'] button").first();
+    > 318 |     await expect(ctaKatalog).toBeVisible({ timeout: 30_000 });
+          |                              ^
+      319 |
+      320 |     // GS11 — CTA ringkas kartu: bg-primary text-on-primary font-label-md 13px
+      321 |     // (katalog_produk_publik/code.html:123 — h-9 px-3.5 rounded-lg bg-primary text-on-primary).
+        at D:\myproject\gerailo-project\tests\g8f2-sweep.spec.ts:318:30
+
+    Error Context: test-results\tests-g8f2-sweep-G8f-2-RED-02350--ringan-vs-bundle-pra-sweep\error-context.md
+
+    Error Context: test-results\tests-g8f2-sweep-G8f-2-RED-02350--ringan-vs-bundle-pra-sweep\error-context.md
+
+
+  1 failed
+    tests\g8f2-sweep.spec.ts:257:1 › G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep 
+  1 passed (43.4s)

@@ -1,0 +1,34 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\m8-sisa-smoke.spec.ts:78:1 › M8 sisa: kuitansi PDF + resi lacak + template WA per status
+  1) tests\m8-sisa-smoke.spec.ts:78:1 › M8 sisa: kuitansi PDF + resi lacak + template WA per status 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Kirim pesanan', { exact: true })
+    Expected: visible
+    Timeout: 30000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Kirim pesanan', { exact: true }) with timeout 30000ms
+      - waiting for getByText('Kirim pesanan', { exact: true })
+
+
+      170 |     timeout: 60_000,
+      171 |   });
+    > 172 |   await expect(page.getByText("Kirim pesanan", { exact: true })).toBeVisible({
+          |                                                                  ^
+      173 |     timeout: 30_000,
+      174 |   });
+      175 |   await page
+        at D:\myproject\gerailo-project\tests\m8-sisa-smoke.spec.ts:172:66
+
+    Error Context: test-results\tests-m8-sisa-smoke-M8-sis-8e924-acak-template-WA-per-status\error-context.md
+
+    Error Context: test-results\tests-m8-sisa-smoke-M8-sis-8e924-acak-template-WA-per-status\error-context.md
+
+
+  1 failed
+    tests\m8-sisa-smoke.spec.ts:78:1 › M8 sisa: kuitansi PDF + resi lacak + template WA per status ─

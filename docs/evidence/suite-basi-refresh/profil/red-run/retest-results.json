@@ -1,0 +1,14 @@
+{
+  "stamp": "2026-12-18T13:00:57.322Z",
+  "shotDir": "docs/evidence/suite-basi-refresh/profil/red-run",
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1) + sesi HP",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-BE65o9jS.js",
+  "results": [
+    {
+      "nama": "CEK0 bundle",
+      "lulus": true,
+      "detail": "index-BE65o9jS.js"
+    }
+  ]
+}
