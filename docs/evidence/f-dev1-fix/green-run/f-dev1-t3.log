@@ -1,0 +1,16 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang
+tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang
+PASS GS-F0 bundle pra-fix :: aktual=/assets/index-BE65o9jS.js harap=/assets/index-BE65o9jS.js
+
+PASS GS-F1 console/HTTP 400 = 0 :: consoleErrors=0 orderItems400=0 requests=1 | 200:order_id,product_id,qty,harga_satuan,products(nama,foto_paths),orders!inner(business_id)
+
+PASS GS-F2 produk piutang tampil :: strip="Sambal Uji Terima barang + bayar"
+
+PASS GS-F3 subtotal Rp225.000 (money.ts BIGINT) :: total=Rp225.000 (75000 x 3 = 225000)
+
+PASS GS-F4 foto produk + null graceful :: imgA=1 natural=1 src=https://wdpkhhvxroxfiqkikinb.supabase.co/storage/v1/object/public/katalog-media/siti/sambal-1.jpg | B tanpa img=0 stripB="Produk Tanpa Foto DP Diterima"
+
+  1 passed (14.8s)

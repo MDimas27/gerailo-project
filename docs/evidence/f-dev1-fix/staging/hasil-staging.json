@@ -1,0 +1,59 @@
+{
+  "stamp": "fdev1-fix-staging-18des",
+  "stamp_tanggal": "18 Des 2026",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundlePraFix": "index-C0Oasgmv.js",
+  "bundlePascaFix": "index-BE65o9jS.js",
+  "bundleSumber": "verifikasi HTTP staging live + log build/deploy CI 50204303659",
+  "ciRunT1": {
+    "run": "50202282785",
+    "commit": "36fc4a1",
+    "hasil": "4/4 success (quality, db-tests, db-migrate-staging, deploy-staging)"
+  },
+  "ciRunT2": {
+    "run": "50204303659",
+    "commit": "a5a9151",
+    "hasil": "4/4 success (quality, db-tests, db-migrate-staging, deploy-staging)"
+  },
+  "versionId": "ddb9c3b1-3268-41ad-9fea-d752ab113f83",
+  "rollback": "6f82221f-da0d-46bf-96a9-39de65140b66",
+  "rollbackSumber": "deploy staging CI T1 50202282785 @ 36fc4a1 (bundle index-C0Oasgmv.js)",
+  "t3CommitNote": "T3 = evidence/docs only; di-push setelah file ini. CI staging T3 + Worker Version ID baru (bundle sama index-BE65o9jS.js) dicatat di laporan akhir.",
+  "greenSpec": {
+    "file": "tests/f-dev1-fix.spec.ts",
+    "bundle": "index-BE65o9jS.js",
+    "hasil": "5/5 PASS (GS-F0–GS-F4), 0 FAIL",
+    "detail": "GS-F0 hash cocok; GS-F1 consoleErrors=0 orderItems400=0 requests=1 [200: query kolom valid]; GS-F2 strip='Sambal Uji Terima barang + bayar'; GS-F3 total='Rp225.000' (75000x3 money.ts); GS-F4 imgA=1 natural=1 + produk tanpa foto img=0 graceful."
+  },
+  "realStagingReadOnly": {
+    "file": "docs/evidence/f-dev1-fix/staging/real-staging-readonly.json",
+    "bundle": "index-BE65o9jS.js",
+    "hp": {
+      "consoleErrors": 0,
+      "orderItemsStatuses": [200],
+      "badResponses": [],
+      "itemCount": 77,
+      "productInfoCount": 77,
+      "sample": "Sambal Uji DP Diterima / Rp50.000"
+    },
+    "desktop": {
+      "consoleErrors": 0,
+      "orderItemsStatuses": [200],
+      "badResponses": [],
+      "itemCount": 77,
+      "productInfoCount": 77,
+      "sample": "Sambal Uji DP Diterima / Rp50.000"
+    },
+    "catatan": "Tanpa intercept REST; sesi fresh; 77 item piutang staging semua menampilkan info produk (bukan fallback Order #); imageCount 0 karena produk pada order piutang real staging memiliki foto_paths kosong (fallback ikon graceful) — foto tampil diuji via fixture Siti GS-F4."
+  },
+  "regresi": {
+    "probe-guard-publik-m1x": "10/10 PASS",
+    "smoke-tahap-c-ringan": "18/18 PASS",
+    "lokasi": "docs/evidence/f-dev1-fix/staging/regresi-guard/, docs/evidence/f-dev1-fix/staging/regresi-ringan/"
+  },
+  "angkaKanonik": {
+    "vitest": "548 (76 file)",
+    "pgTAP": "Files=32, Tests=942"
+  },
+  "catatan": "Nol perubahan DB/migrasi/RPC/RLS/jurnal; hanya reports-daily.tsx query fix (T2) + test/evidence/docs. Tidak ada production deploy/tag di T1–T4; T5 menunggu verify founder HP + ACC."
+}

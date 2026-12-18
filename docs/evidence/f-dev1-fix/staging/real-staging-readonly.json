@@ -1,0 +1,43 @@
+{
+  "stamp": "2026-12-18T08:11:38.693Z",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "mode": "read-only real staging (tanpa intercept REST; sesi fresh; serviceWorkers blocked)",
+  "hp": {
+    "viewport": "hp-390x844",
+    "bundle": "index-BE65o9jS.js",
+    "consoleErrors": 0,
+    "consoleErrorSample": [],
+    "orderItemsStatuses": [
+      200
+    ],
+    "badResponses": [],
+    "itemCount": 77,
+    "productInfoCount": 77,
+    "imageCount": 0,
+    "sample": {
+      "strip": "Sambal Uji DP Diterima",
+      "total": "Rp50.000",
+      "imgCount": 0
+    },
+    "screenshot": "screenshots/f-dev1-piutang-ump-hp.png"
+  },
+  "desktop": {
+    "viewport": "desktop-1366x900",
+    "bundle": "index-BE65o9jS.js",
+    "consoleErrors": 0,
+    "consoleErrorSample": [],
+    "orderItemsStatuses": [
+      200
+    ],
+    "badResponses": [],
+    "itemCount": 77,
+    "productInfoCount": 77,
+    "imageCount": 0,
+    "sample": {
+      "strip": "Sambal Uji DP Diterima",
+      "total": "Rp50.000",
+      "imgCount": 0
+    },
+    "screenshot": "screenshots/f-dev1-piutang-ump-desktop.png"
+  }
+}
