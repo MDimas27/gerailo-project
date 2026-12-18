@@ -160,10 +160,20 @@ test("UI-STITCH-1 order flow", async () => {
     "pesan alur DRAFT",
   );
   await page.getByRole("button", { name: "Periksa & konfirmasi" }).click();
-  await expect(page.getByText("Pesanan dikonfirmasi")).toBeVisible({ timeout: 45_000 });
+  // G8h (redesign detail order 11–12 Des 2026): toast live "Order dikonfirmasi." +
+  // stepper D2 dengan badge `data-g8h="d2-badge-langkah"` (teks lama "Pesanan dikonfirmasi"
+  // tidak dirender lagi). Alasan: implementasi live orders-detail.tsx D2.
+  await expect(page.getByText("Order dikonfirmasi.")).toBeVisible({ timeout: 45_000 });
+  await expect(page.locator('[data-g8h="d2-badge-langkah"]')).toBeVisible({ timeout: 45_000 });
   const stepper = await page.locator("ol").innerText();
-  const labelStepper = ["Pesanan dibuat", "Diproses", "Dikirim", "Selesai"].every((t) => stepper.includes(t));
-  catat("O7b stepper 5 tahap", labelStepper, labelStepper ? "label kanonik tampil" : `stepper=${stepper.slice(0, 80)}`);
+  const jumlahTahap = await page.locator("ol > li").count();
+  const labelStepper =
+    jumlahTahap === 5 && ["Pesanan dibuat", "Diproses", "Dikirim", "Selesai"].every((t) => stepper.includes(t));
+  catat(
+    "O7b stepper 5 tahap",
+    labelStepper,
+    labelStepper ? "label kanonik 5 tahap tampil" : `tahap=${jumlahTahap} stepper=${stepper.slice(0, 80)}`,
+  );
 
   // O8 — kartu pelanggan: Chat WA + Telepon + salin alamat; tanpa "order ke-N".
   const adaWa = await page.locator('a[href^="https://wa.me/"]').count();
