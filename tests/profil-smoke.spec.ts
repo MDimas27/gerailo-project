@@ -138,14 +138,21 @@ test("Slice A: form profil + logo + fallback + negatif", async () => {
   paymentsAwal = bayar.data.length;
 
   // === CEK1: form profil tersimpan & tampil ===
-  await page.getByText("Profil usaha & katalog").waitFor({ timeout: 30_000 });
+  // Slice A/G8i: settings dipisah heading "Profil usaha" (businesses) + "Identitas toko"
+  // (store_profiles + logo). Nama usaha disimpan lewat tombol "Simpan profil usaha"
+  // (pesan "Data usaha tersimpan."); deskripsi singkat lewat "Simpan identitas toko".
+  await expect(page.getByRole("heading", { name: "Profil usaha" })).toBeVisible({ timeout: 30_000 });
   const namaBaru = `${restore.nama} Smoke`;
+  const deskripsiBaru = "Smoke Slice A — profil toko";
   await page.getByLabel("Nama usaha").fill(namaBaru);
-  await page.getByLabel(/Deskripsi singkat/).fill("Smoke Slice A — profil toko");
-  await page.getByRole("button", { name: "Simpan profil", exact: true }).click();
-  await expect(page.getByText("Profil usaha tersimpan.")).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Simpan profil usaha", exact: true }).click();
+  await expect(page.getByText("Data usaha tersimpan.")).toBeVisible({ timeout: 30_000 });
+  await page.getByLabel(/Deskripsi singkat/).fill(deskripsiBaru);
+  await page.getByRole("button", { name: "Simpan identitas toko", exact: true }).click();
+  await expect(page.getByText(/Identitas toko tersimpan/)).toBeVisible({ timeout: 30_000 });
   await page.reload({ waitUntil: "domcontentloaded" });
   await expect(page.getByLabel("Nama usaha")).toHaveValue(namaBaru, { timeout: 30_000 });
+  await expect(page.getByLabel(/Deskripsi singkat/)).toHaveValue(deskripsiBaru, { timeout: 30_000 });
   await expect(page.getByText(namaBaru).first()).toBeVisible();
   await page.screenshot({ path: `${EVIDENCE}/CEK1-form-profil.png`, fullPage: true });
   catat("CEK1 form profil", true, "nama & deskripsi tersimpan lalu tampil setelah reload");
@@ -163,7 +170,7 @@ test("Slice A: form profil + logo + fallback + negatif", async () => {
 
   // === CEK3: ganti logo → src berubah ===
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await page.getByText("Profil usaha & katalog").waitFor({ timeout: 30_000 });
+  await expect(page.getByRole("heading", { name: "Identitas toko" })).toBeVisible({ timeout: 30_000 });
   const sebelum = await page.locator('img[alt="Logo toko"]').last().getAttribute("src");
   await page.locator('input[type="file"][accept*="webp"]').setInputFiles(berkasPng);
   await expect(page.getByText("Logo tersimpan.")).toBeVisible({ timeout: 60_000 });
