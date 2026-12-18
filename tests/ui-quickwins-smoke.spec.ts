@@ -124,10 +124,12 @@ test("UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama", async 
   bukti.push({ nama: "CEK3 products", lulus: true, detail: "HeaderToko + CTA Tambah" });
 
   await page.goto(`${baseURL}/settings`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByRole("heading", { name: "Identitas toko" })).toBeVisible({
+  // Slice A (G8i/Slice A): settings dipisah menjadi heading "Profil usaha" (internal)
+  // dan "Identitas toko" (publik) — teks lama "Profil toko" tidak ada lagi.
+  await expect(page.getByRole("heading", { name: "Profil usaha" })).toBeVisible({
     timeout: 20_000,
   });
-  await expect(page.getByText("Profil toko", { exact: true })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "Identitas toko" })).toBeVisible({
     timeout: 20_000,
   });
   await cekHeader("CEK4-settings");
