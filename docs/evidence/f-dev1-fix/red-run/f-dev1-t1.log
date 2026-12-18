@@ -1,0 +1,40 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang
+tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang
+PASS GS-F0 bundle pra-fix :: aktual=/assets/index-C0Oasgmv.js harap=/assets/index-C0Oasgmv.js
+
+FAIL GS-F1 console/HTTP 400 = 0 :: error: consoleErrors=3: Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request)
+
+FAIL GS-F2 produk piutang tampil :: error: strip="Order #ORD-20261218-001 Terima barang + bayar"
+
+FAIL GS-F3 subtotal Rp225.000 (money.ts BIGINT) :: error: total="Rp140.000" harap="Rp225.000" (75000 x 3 via money.ts)
+
+FAIL GS-F4 foto produk + null graceful :: error: img count=0 (harap 1 dari foto_paths[0])
+
+  1) tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang ─────────────────
+
+    Error: [{"nama":"GS-F1 console/HTTP 400 = 0","lulus":false,"detail":"error: consoleErrors=3: Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request)"},{"nama":"GS-F2 produk piutang tampil","lulus":false,"detail":"error: strip=\"Order #ORD-20261218-001 Terima barang + bayar\""},{"nama":"GS-F3 subtotal Rp225.000 (money.ts BIGINT)","lulus":false,"detail":"error: total=\"Rp140.000\" harap=\"Rp225.000\" (75000 x 3 via money.ts)"},{"nama":"GS-F4 foto produk + null graceful","lulus":false,"detail":"error: img count=0 (harap 1 dari foto_paths[0])"}]
+
+    expect(received).toHaveLength(expected)
+
+    Expected length: 0
+    Received length: 4
+    Received array:  [{"detail": "error: consoleErrors=3: Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request)", "lulus": false, "nama": "GS-F1 console/HTTP 400 = 0"}, {"detail": "error: strip=\"Order #ORD-20261218-001 Terima barang + bayar\"", "lulus": false, "nama": "GS-F2 produk piutang tampil"}, {"detail": "error: total=\"Rp140.000\" harap=\"Rp225.000\" (75000 x 3 via money.ts)", "lulus": false, "nama": "GS-F3 subtotal Rp225.000 (money.ts BIGINT)"}, {"detail": "error: img count=0 (harap 1 dari foto_paths[0])", "lulus": false, "nama": "GS-F4 foto produk + null graceful"}]
+
+      412 |
+      413 |   const gagal = hasil.filter((row) => !row.lulus);
+    > 414 |   expect(gagal, JSON.stringify(gagal)).toHaveLength(0);
+          |                                        ^
+      415 | });
+      416 |
+        at D:\myproject\gerailo-project\tests\f-dev1-fix.spec.ts:414:40
+
+    Error Context: test-results\tests-f-dev1-fix-F-DEV1-fi-ac708-0–GS-F4-query-produkPiutang\error-context.md
+
+    Error Context: test-results\tests-f-dev1-fix-F-DEV1-fi-ac708-0–GS-F4-query-produkPiutang\error-context.md
+
+
+  1 failed
+    tests\f-dev1-fix.spec.ts:294:1 › F-DEV1 fix — GS-F0–GS-F4 query produkPiutang ──────────────────

@@ -1,0 +1,32 @@
+{
+  "stamp": "2026-12-18T01:33:11.862Z",
+  "shotDir": "docs/evidence/f-dev1-fix/red-run/",
+  "bundleHarap": "index-C0Oasgmv.js",
+  "hasil": [
+    {
+      "nama": "GS-F0 bundle pra-fix",
+      "lulus": true,
+      "detail": "aktual=/assets/index-C0Oasgmv.js harap=/assets/index-C0Oasgmv.js"
+    },
+    {
+      "nama": "GS-F1 console/HTTP 400 = 0",
+      "lulus": false,
+      "detail": "error: consoleErrors=3: Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request) | Failed to load resource: the server responded with a status of 400 (Bad Request)"
+    },
+    {
+      "nama": "GS-F2 produk piutang tampil",
+      "lulus": false,
+      "detail": "error: strip=\"Order #ORD-20261218-001 Terima barang + bayar\""
+    },
+    {
+      "nama": "GS-F3 subtotal Rp225.000 (money.ts BIGINT)",
+      "lulus": false,
+      "detail": "error: total=\"Rp140.000\" harap=\"Rp225.000\" (75000 x 3 via money.ts)"
+    },
+    {
+      "nama": "GS-F4 foto produk + null graceful",
+      "lulus": false,
+      "detail": "error: img count=0 (harap 1 dari foto_paths[0])"
+    }
+  ]
+}
