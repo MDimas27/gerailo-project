@@ -1,6 +1,7 @@
 // Smoke Task ⑤ W4-LAUNCH-GATE (staging; business uji wajib diawali TEST-).
-// L1/L2 landing statis • L3 consent gate register • L4 onboarding → Trial
-// • L5 pdpr+subscriptions via service-role • L6 restore + fallback docs.
+// L1/L2 Landing v4 OPSI B → register (M1 Auth) • L3 consent gate PDPR → OTP 6 kotak
+// • L4 magic link → /onboarding-cepat (M1 Extended) → Lewati dulu → /onboarding legacy
+// → Trial otomatis • L5 pdpr+subscriptions via service-role • L6 restore + fallback docs.
 import { chromium, expect, test, type Browser, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -52,30 +53,58 @@ test.afterAll(async () => {
 });
 
 test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
-  // L1 — landing statis: 3 blok + footer legal, tanpa login.
+  // L1 — Landing v4 OPSI B (/mulai): hero baru + CTA register + footer legal.
   await page.goto(`${baseURL}/mulai`, { waitUntil: "domcontentloaded", timeout: 60_000 });
-  await expect(page.getByRole("heading", { name: /Dari chat WhatsApp/ })).toBeVisible({ timeout: 45_000 });
+  await expect(
+    page.getByRole("heading", {
+      name: "Mulai & Besarkan Usaha Tanpa Takut Salah Hitung, Tanpa Terlihat Kecil.",
+    }),
+  ).toBeVisible({ timeout: 45_000 });
   const teks = await page.locator("main").innerText();
-  catat("L1 landing", teks.includes("Smart Paste") && teks.includes("Kebijakan Privasi") && teks.includes("Syarat Layanan"), `mulai=200, blok+footer tampil`);
+  catat(
+    "L1 landing",
+    teks.includes("Smart Paste") &&
+      teks.includes("Kebijakan Privasi") &&
+      teks.includes("Syarat Layanan") &&
+      teks.includes("Segera hadir"),
+    "mulai=200, hero+blok+footer legal tampil (Landing v4 OPSI B)",
+  );
   await page.screenshot({ path: `${EVIDENCE}/CEK-L1-landing.png`, fullPage: false });
 
-  // L2 — CTA → /auth/register (perilaku login existing tak berubah).
-  await page.getByRole("link", { name: "Mulai 14 hari" }).click();
+  // L2 — CTA hero → /auth/register (M1 Auth).
+  await page.locator('[data-landing="cta-hero"]').click();
   await expect(page).toHaveURL(/\/auth\/register$/, { timeout: 30_000 });
   const isiRegister = await page.locator("main").innerText();
-  catat("L2 CTA ke register", isiRegister.includes("Buat akun Gerailo") && isiRegister.includes("Kebijakan Privasi"), "checkbox consent + tautan legal tampil");
+  catat(
+    "L2 CTA ke register",
+    isiRegister.includes("Buat Akun Gerailo Gratis") &&
+      isiRegister.includes("Kebijakan Privasi") &&
+      isiRegister.includes("Syarat Layanan"),
+    "checkbox consent + tautan legal tampil (M1 Auth)",
+  );
 
-  // L3 — tanpa consent ditolak (checkbox required → validasi HTML5 native blok
-  // submit sebelum handler; gate tetap aktif); dengan consent → kode dikirim.
-  await page.getByLabel("Email").fill(emailUji);
-  await page.getByRole("button", { name: "Kirim kode" }).click();
-  await page.waitForTimeout(800);
-  const belum = await page.getByText("Kode dikirim ke").count();
-  catat("L3a tanpa consent ditolak", belum === 0, "validasi HTML5 native (checkbox required) memblokir kirim");
-  await page.getByLabel(/Saya menyetujui/).check();
-  await page.getByRole("button", { name: "Kirim kode" }).click();
-  await expect(page.getByText("Kode dikirim ke")).toBeVisible({ timeout: 30_000 });
-  catat("L3b dengan consent", true, `kode dikirim ke ${emailUji}`);
+  // L3 — consent gate PDPR (form noValidate: validasi zod klien menolak consent
+  // kosong sebelum signInWithOtp); dengan consent → OTP 6 kotak /auth/verify.
+  await page.getByLabel("Alamat Email Anda").fill(emailUji);
+  await page.getByRole("button", { name: "Daftar & Kirim Kode Verifikasi" }).click();
+  await expect(
+    page.getByText("Wajib menyetujui Kebijakan Privasi & Syarat Layanan"),
+  ).toBeVisible({ timeout: 15_000 });
+  const belum = await page.getByText("Cek Inbox Email Anda").count();
+  catat(
+    "L3a tanpa consent ditolak",
+    belum === 0 && /\/auth\/register$/.test(page.url()),
+    "validasi consent menolak kirim (tetap di register)",
+  );
+  await page.getByRole("checkbox").check();
+  await page.getByRole("button", { name: "Daftar & Kirim Kode Verifikasi" }).click();
+  await expect(page.getByRole("heading", { name: "Cek Inbox Email Anda" })).toBeVisible({
+    timeout: 45_000,
+  });
+  await expect(page.getByText("Kode Verifikasi 6 Digit")).toBeVisible({ timeout: 15_000 });
+  const otpBoxes = await page.locator('[data-m1="otp-grid"] input').count();
+  await expect(page.getByRole("button", { name: "Verifikasi & Masuk ke Toko" })).toBeVisible();
+  catat("L3b dengan consent", otpBoxes === 6, `kode dikirim ke ${emailUji}; otp=${otpBoxes} kotak`);
 
   // User terbentuk (assert alternatif ACC — metode: admin API service-role).
   const user = await adminUserCari(emailUji);
@@ -132,12 +161,33 @@ test("Task ⑤ launch-gate: landing + consent + trial otomatis", async () => {
       },
     );
     await page.goto(`${baseURL}/`, { waitUntil: "domcontentloaded", timeout: 60_000 });
+    // M1 Extended: user baru tanpa usaha diarahkan ke /onboarding-cepat; tautan
+    // "Lewati dulu" (link) membuka wizard legacy /onboarding.
+    await expect(page.getByRole("heading", { name: "Siapkan Toko WhatsApp Anda" })).toBeVisible({
+      timeout: 45_000,
+    });
+    await expect(page.getByText(/Setup Cepat/).first()).toBeVisible({ timeout: 15_000 });
+    catat("L4a onboarding-cepat", true, "user baru → /onboarding-cepat (M1 Extended step 0)");
+    await page.getByRole("link", { name: "Lewati dulu" }).click();
+    await expect(page).toHaveURL(/\/onboarding$/, { timeout: 30_000 });
     await expect(page.getByText("Langkah 1 dari 3")).toBeVisible({ timeout: 45_000 });
 
     await page.getByLabel("Nama usaha").fill(`TEST-Launch-${stamp}`);
     await page.getByLabel(/Saya setuju dengan/).check();
+    // G8f-2 T11: createBusiness.onSuccess memanggil setStep(2) SEBELUM
+    // invalidateQueries("businesses"); otomasi cepat bisa membaca businesses.data=[]
+    // → stepError "Tidak ada usaha terdaftar". Tunggu refetch GET businesses selesai.
+    const tungguBisnis = page.waitForResponse(
+      (r) =>
+        r.url().includes("/rest/v1/businesses") &&
+        r.request().method() === "GET" &&
+        r.status() === 200,
+      { timeout: 30_000 },
+    );
     await page.getByRole("button", { name: "Simpan dan lanjut" }).click();
+    await tungguBisnis;
     await expect(page.getByText("Langkah 2 dari 3")).toBeVisible({ timeout: 45_000 });
+    await page.waitForTimeout(300);
 
     await page.getByPlaceholder("Contoh: Sambal Cumi Pedas 200g").fill(`TEST-Produk-${stamp}`);
     await page.getByPlaceholder("15000").fill("10000");
