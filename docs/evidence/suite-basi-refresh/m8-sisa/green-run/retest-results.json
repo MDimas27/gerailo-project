@@ -1,0 +1,77 @@
+{
+  "perangkat": "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle_lama": "index-37yR0Fr3.js",
+  "bundle_baru": "index-BE65o9jS.js",
+  "vitest": {
+    "lama": 213,
+    "baru": 228
+  },
+  "pgtap": "Files=18, Tests=557 (tidak berubah — tanpa DB)",
+  "tanggal": "2026-12-18T14:06:53.216Z",
+  "catatan": "Order uji DIKIRIM dipertahankan sebagai bukti (tidak bisa dibatalkan pasca-kirim).",
+  "order_id": "d9ef2560-a031-4efa-a945-66ef1474b9ff",
+  "nomor": "ORD-20261218-003",
+  "teks_wa": "Pesanan ORD-20261218-003 dikirim via J&T resi JP 123/456 — lacak: https://jet.co.id/track?awb=JP%20123%2F456. Pantau di: https://gerailo-staging.mdimas-jobs.workers.dev/t/a5185fe4503f641ab350e7d97c7009ba",
+  "hasil": [
+    {
+      "cek": "CEK0",
+      "hasil": "bundle index-BE65o9jS.js (lama index-37yR0Fr3.js)"
+    },
+    {
+      "cek": "CEK0d",
+      "hasil": "kirim via FORM UI (J&T, resi JP 123/456)"
+    },
+    {
+      "cek": "CEK1",
+      "hasil": "kuitansi PDF ter-render (144 KB)"
+    },
+    {
+      "cek": "CEK2",
+      "hasil": "resi JP 123/456 → https://jet.co.id/track?awb=JP%20123%2F456"
+    },
+    {
+      "cek": "CEK3",
+      "hasil": "Bagikan update via share sheet (fallback WA) + tautan lacak"
+    },
+    {
+      "cek": "CEK4",
+      "hasil": "teks WA tanpa telepon/alamat (rules/00 §13)"
+    }
+  ],
+  "stamp": "2026-12-18T14:06:53.216Z",
+  "shotDir": "docs/evidence/suite-basi-refresh/m8-sisa/green-run",
+  "bundle": "index-BE65o9jS.js",
+  "results": [
+    {
+      "nama": "CEK0",
+      "lulus": true,
+      "detail": "bundle index-BE65o9jS.js (lama index-37yR0Fr3.js)"
+    },
+    {
+      "nama": "CEK0d",
+      "lulus": true,
+      "detail": "kirim via FORM UI (J&T, resi JP 123/456)"
+    },
+    {
+      "nama": "CEK1",
+      "lulus": true,
+      "detail": "kuitansi PDF ter-render (144 KB)"
+    },
+    {
+      "nama": "CEK2",
+      "lulus": true,
+      "detail": "resi JP 123/456 → https://jet.co.id/track?awb=JP%20123%2F456"
+    },
+    {
+      "nama": "CEK3",
+      "lulus": true,
+      "detail": "Bagikan update via share sheet (fallback WA) + tautan lacak"
+    },
+    {
+      "nama": "CEK4",
+      "lulus": true,
+      "detail": "teks WA tanpa telepon/alamat (rules/00 §13)"
+    }
+  ]
+}

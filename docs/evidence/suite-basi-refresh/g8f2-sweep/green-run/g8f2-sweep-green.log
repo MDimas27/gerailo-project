@@ -1,0 +1,6 @@
+
+Running 2 tests using 1 worker
+
+[1/2] tests\g8f2-sweep.spec.ts:94:1 › G8f-2 Tahap A: computed-style GS1-GS10 vs bundle staging
+[2/2] tests\g8f2-sweep.spec.ts:274:1 › G8f-2 Tahap B: GS11-GS14 + auth ringan vs bundle staging
+  2 passed (13.0s)

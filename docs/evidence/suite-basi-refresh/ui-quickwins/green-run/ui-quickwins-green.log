@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\ui-quickwins-smoke.spec.ts:75:1 › UI quick wins: G4 tanpa mojibake + G3 HeaderToko di 4 layar utama
+  1 passed (14.1s)

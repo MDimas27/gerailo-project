@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\legal-smoke.spec.ts:78:1 › Task ① legal PDP: halaman + link
+  1 passed (7.7s)

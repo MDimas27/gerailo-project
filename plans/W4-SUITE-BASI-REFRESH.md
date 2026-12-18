@@ -1,6 +1,6 @@
 # W4-SUITE-BASI-REFRESH — Refresh 8 Suite Smoke Basi (Test Hygiene Lane)
 
-> Dibuat oleh `/ecc-plan` pada 18 Des 2026 · status: **ACC GATE PLAN 18 Des 2026 — EKSEKUSI BERJALAN (T1 RED selesai)**.
+> Dibuat oleh `/ecc-plan` pada 18 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (18 Des 2026)**.
 > (plan disetujui penuh founder 18 Des 2026 sebagai kontrak sesi test hygiene).
 > Prasyarat: **ACC PREP founder 18 Des 2026 — GATE PREP APPROVED (SUITE BASI REFRESH)**.
 > Sifat sesi: **TEST-ONLY test-hygiene lane** (bukan fitur/modul baru; tidak ada M10) —
@@ -127,15 +127,15 @@ implementasi terbaru (G8f-2/G8h/G8i/Slice A/M1 Auth/M1 Extended/Landing v4/F-DEV
 |---|---|---|---|---|---|
 | 0 | **PLAN** — file ini disetujui founder (GATE PLAN ACC); belum ada test/evidence diubah sebelum ACC. | docs/gate | `plans/W4-SUITE-BASI-REFRESH.md` | (di-commit bersama T1) | [x] |
 | 1 | **T1 — RED baseline 8 suite (tanpa edit test)** — siapkan sesi staging fresh + env lengkap; verifikasi bundle staging live via HTTP (diharapkan `index-BE65o9jS.js`). Jalankan 8 spec **lama satu per satu serial** (`--workers=1`, `SMOKE_DESKTOP=1`, `SMOKE_EXPECT_BUNDLE` staging live; `SMOKE_STATE`, `SMOKE_LOGO_PNG`, `SMOKE_QRIS_PNG/TXT`, `SMOKE_TXT` bila perlu, `SMOKE_SESSION_JSON`). Simpan ke `docs/evidence/suite-basi-refresh/<suite>/red-run/`: log/exit code, hasil JSON yang dihasilkan spec, screenshot yang ada, + `RED-README.md` ringkas (assert pertama gagal/aktual + bundle hash). **Nol edit test/aplikasi di T1** (hanya plan + red-run). | test/evidence | `plans/W4-SUITE-BASI-REFRESH.md`, `docs/evidence/suite-basi-refresh/*/red-run/**` | `suite-basi: T1 RED baseline 8 suite` | [x] |
-| 2 | **T2 — Update `tests/order-stitch-smoke.spec.ts`** — update selector/flow detail G8h/G8i (`"Pesanan dikonfirmasi"` → toast/status saat ini & stepper D2, `Buka detail pesanan`, label aksi) + fixture state; pertahankan O1–O10/guard (DP>total guard, tanpa FITUR-BARU, stepper qty, kartu pelanggan/item, micro-card, Tagih WA/Cetak, viewport HP). Run serial GREEN vs bundle staging; push + CI hijau. | test | `tests/order-stitch-smoke.spec.ts` | `suite-basi: T2 refresh order-stitch` | [ ] |
-| 3 | **T3 — Update `tests/legal-smoke.spec.ts`** — **OPSI i**: CEK3 katalog → trust section `"Kenapa Berbelanja di ..."` + sticky CTA `"Chat Toko via WA"`, absence footer lama; pertahankan CEK1 `/privasi`/CEK2 `/syarat`/CEK4 settings links/CEK5 cross-link + restore slug. Run serial GREEN; push + CI. | test | `tests/legal-smoke.spec.ts` | `suite-basi: T3 refresh legal` | [ ] |
-| 4 | **T4 — Update `tests/ui-quickwins-smoke.spec.ts`** — `/settings` heading kini `"Profil usaha"` + `"Identitas toko"` (bukan exact `"Profil toko"`); pertahankan HeaderToko 4 layar (Beranda/Pesanan/Produk/Pengaturan), nama toko, tombol `Keluar`, guard mojibake (0 `Â`/`â€`/`â†`), screenshot 4 layar. Run serial GREEN; push + CI. | test | `tests/ui-quickwins-smoke.spec.ts` | `suite-basi: T4 refresh ui-quickwins` | [ ] |
-| 5 | **T5 — Update `tests/profil-smoke.spec.ts`** — sesuaikan ke seksi `"Profil usaha"` + `"Identitas toko"` (field Nama usaha/Deskripsi singkat, tombol Simpan profil usaha / Simpan identitas toko, toast, logo upload/ganti/hapus di section Identitas toko); pertahankan CEK0–CEK10 guard: logo fallback inisial HeaderToko, validasi file non-gambar, negatif anon storage/tabel/lintas usaha, boundary 200, G7 payments unchanged, restore data. Run serial GREEN; push + CI. | test | `tests/profil-smoke.spec.ts` | `suite-basi: T5 refresh profil` | [ ] |
-| 6 | **T6 — Update `tests/qris-smoke.spec.ts`** — scope `input[type=file]` ke seksi QRIS (`accept="image/jpeg,image/png"`) bukan input logo; pertahankan CEK1 upload/pratinjau, CEK1b validasi UI, CEK2 buyer + lightbox, CEK2b reload, CEK3 nonaktif → endpoint 404 + QR hilang, CEK4 hapus → 404 + cleanup, CEK5 a/b/c negatif anon/storage/lintas usaha, G7 payments unchanged. Run serial GREEN; push + CI. | test | `tests/qris-smoke.spec.ts` | `suite-basi: T6 refresh qris` | [ ] |
-| 7 | **T7 — Update `tests/launch-gate-smoke.spec.ts`** — Landing v4 OPSI B (hero `"Mulai & Besarkan Usaha..."`, CTA `Mulai Gratis`/`Mulai Gratis Sekarang` → `/auth/register`, footer legal) → register consent gate (tanpa consent diblokir; submit `"Daftar & Kirim Kode Verifikasi"`) → layar OTP 6 kotak (`"Kode Verifikasi 6 Digit"`, `"Verifikasi & Masuk ke Toko"`; bukan `"Kode dikirim ke"`) → sesi via admin magic-link → redirect `/onboarding-cepat` (step 0) → `"Lewati dulu"` → `/onboarding` legacy (`Langkah 1 dari 3` …) → `/` → settings `Trial` → verifikasi service-role `pdpr_consent_at` + `subscriptions` TRIAL → cleanup subscriptions + auth user TEST. Run serial GREEN; push + CI. | test | `tests/launch-gate-smoke.spec.ts` | `suite-basi: T7 refresh launch-gate` | [ ] |
-| 8 | **T8 — Update `tests/m8-sisa-smoke.spec.ts`** — sesuaikan alur kirim ke detail G8h/G8i saat ini: form D3 field `"Kurir Pengiriman"` + `"Nomor Resi / Kode"`, CTA live (`"Lanjut ke: Kirim"` / `Tandai dikirim` sesuai hasil T1/live), toast `"Order ditandai dikirim."`; pertahankan CEK0 bundle, setup order/DP/mark_ready via RPC, CEK1 Cetak/PDF print, CEK2 `Lacak paket` href tracking, CEK3 `"Halaman pembeli"` + `"Bagikan update"` fallback WA (tautan `/t/:token` + tracking), CEK4 tanpa PII. Run serial GREEN; push + CI. | test | `tests/m8-sisa-smoke.spec.ts` | `suite-basi: T8 refresh m8-sisa` | [ ] |
-| 9 | **T9 — Update `tests/g8f2-sweep.spec.ts`** — selaraskan selector/assert Tahap A/B ke implementasi live (Beranda/Pesanan/Produk/Pengaturan/Paste computed style GS1–GS10, katalog/pelacakan GS11–GS14, auth/mulai GS-b) dengan nilai target tetap dari `design-tokens.json`/`code.html`/dokumen; guard state-kosong & bundle GS0/GS0b dipertahankan; **tidak menyentuh `g8f2-sweep-tahap-c.spec.ts`**. Run serial GREEN; push + CI. | test | `tests/g8f2-sweep.spec.ts` | `suite-basi: T9 refresh g8f2-sweep` | [ ] |
-| 10 | **T10 — GREEN final serial + regresi + evidence lengkap + review MERGE + docs penutup staging (satu commit)** — jalankan 8 suite final serial `--workers=1` vs staging bundle terverifikasi (ulangi cek HTTP); simpan `green-run/` per suite (log + JSON + screenshot); `screenshots/` HP 390×844 + desktop 1366×900 per suite (PII masked); `retest-results.json` per suite format kanonik `stamp`/`shotDir`/`results[]`; `staging/hasil-staging.json` gabungan (CI run T1–T9/T10, bundle hash, Worker Version ID, rollback baseline); regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18; `/ecc-review` MERGE → `review.json` CEK1–CEK10; `README.md`; update plan `[x]` + `AGENTS.md` + `LESSONS-LEARNED.md` (#146 append-only). Push; CI 4/4 hijau. | evidence/docs/review | `docs/evidence/suite-basi-refresh/**`, `plans/W4-SUITE-BASI-REFRESH.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `suite-basi: T10 GREEN evidence review docs` | [ ] |
+| 2 | **T2 — Update `tests/order-stitch-smoke.spec.ts`** — update selector/flow detail G8h/G8i (`"Pesanan dikonfirmasi"` → toast/status saat ini & stepper D2, `Buka detail pesanan`, label aksi) + fixture state; pertahankan O1–O10/guard (DP>total guard, tanpa FITUR-BARU, stepper qty, kartu pelanggan/item, micro-card, Tagih WA/Cetak, viewport HP). Run serial GREEN vs bundle staging; push + CI hijau. | test | `tests/order-stitch-smoke.spec.ts` | `suite-basi: T2 refresh order-stitch` | [x] |
+| 3 | **T3 — Update `tests/legal-smoke.spec.ts`** — **OPSI i**: CEK3 katalog → trust section `"Kenapa Berbelanja di ..."` + sticky CTA `"Chat Toko via WA"`, absence footer lama; pertahankan CEK1 `/privasi`/CEK2 `/syarat`/CEK4 settings links/CEK5 cross-link + restore slug. Run serial GREEN; push + CI. | test | `tests/legal-smoke.spec.ts` | `suite-basi: T3 refresh legal` | [x] |
+| 4 | **T4 — Update `tests/ui-quickwins-smoke.spec.ts`** — `/settings` heading kini `"Profil usaha"` + `"Identitas toko"` (bukan exact `"Profil toko"`); pertahankan HeaderToko 4 layar (Beranda/Pesanan/Produk/Pengaturan), nama toko, tombol `Keluar`, guard mojibake (0 `Â`/`â€`/`â†`), screenshot 4 layar. Run serial GREEN; push + CI. | test | `tests/ui-quickwins-smoke.spec.ts` | `suite-basi: T4 refresh ui-quickwins` | [x] |
+| 5 | **T5 — Update `tests/profil-smoke.spec.ts`** — sesuaikan ke seksi `"Profil usaha"` + `"Identitas toko"` (field Nama usaha/Deskripsi singkat, tombol Simpan profil usaha / Simpan identitas toko, toast, logo upload/ganti/hapus di section Identitas toko); pertahankan CEK0–CEK10 guard: logo fallback inisial HeaderToko, validasi file non-gambar, negatif anon storage/tabel/lintas usaha, boundary 200, G7 payments unchanged, restore data. Run serial GREEN; push + CI. | test | `tests/profil-smoke.spec.ts` | `suite-basi: T5 refresh profil` | [x] |
+| 6 | **T6 — Update `tests/qris-smoke.spec.ts`** — scope `input[type=file]` ke seksi QRIS (`accept="image/jpeg,image/png"`) bukan input logo; pertahankan CEK1 upload/pratinjau, CEK1b validasi UI, CEK2 buyer + lightbox, CEK2b reload, CEK3 nonaktif → endpoint 404 + QR hilang, CEK4 hapus → 404 + cleanup, CEK5 a/b/c negatif anon/storage/lintas usaha, G7 payments unchanged. Run serial GREEN; push + CI. | test | `tests/qris-smoke.spec.ts` | `suite-basi: T6 refresh qris` | [x] |
+| 7 | **T7 — Update `tests/launch-gate-smoke.spec.ts`** — Landing v4 OPSI B (hero `"Mulai & Besarkan Usaha..."`, CTA `Mulai Gratis`/`Mulai Gratis Sekarang` → `/auth/register`, footer legal) → register consent gate (tanpa consent diblokir; submit `"Daftar & Kirim Kode Verifikasi"`) → layar OTP 6 kotak (`"Kode Verifikasi 6 Digit"`, `"Verifikasi & Masuk ke Toko"`; bukan `"Kode dikirim ke"`) → sesi via admin magic-link → redirect `/onboarding-cepat` (step 0) → `"Lewati dulu"` → `/onboarding` legacy (`Langkah 1 dari 3` …) → `/` → settings `Trial` → verifikasi service-role `pdpr_consent_at` + `subscriptions` TRIAL → cleanup subscriptions + auth user TEST. Run serial GREEN; push + CI. | test | `tests/launch-gate-smoke.spec.ts` | `suite-basi: T7 refresh launch-gate` | [x] |
+| 8 | **T8 — Update `tests/m8-sisa-smoke.spec.ts`** — sesuaikan alur kirim ke detail G8h/G8i saat ini: form D3 field `"Kurir Pengiriman"` + `"Nomor Resi / Kode"`, CTA live (`"Lanjut ke: Kirim"` / `Tandai dikirim` sesuai hasil T1/live), toast `"Order ditandai dikirim."`; pertahankan CEK0 bundle, setup order/DP/mark_ready via RPC, CEK1 Cetak/PDF print, CEK2 `Lacak paket` href tracking, CEK3 `"Halaman pembeli"` + `"Bagikan update"` fallback WA (tautan `/t/:token` + tracking), CEK4 tanpa PII. Run serial GREEN; push + CI. | test | `tests/m8-sisa-smoke.spec.ts` | `suite-basi: T8 refresh m8-sisa` | [x] |
+| 9 | **T9 — Update `tests/g8f2-sweep.spec.ts`** — selaraskan selector/assert Tahap A/B ke implementasi live (Beranda/Pesanan/Produk/Pengaturan/Paste computed style GS1–GS10, katalog/pelacakan GS11–GS14, auth/mulai GS-b) dengan nilai target tetap dari `design-tokens.json`/`code.html`/dokumen; guard state-kosong & bundle GS0/GS0b dipertahankan; **tidak menyentuh `g8f2-sweep-tahap-c.spec.ts`**. Run serial GREEN; push + CI. | test | `tests/g8f2-sweep.spec.ts` | `suite-basi: T9 refresh g8f2-sweep` | [x] |
+| 10 | **T10 — GREEN final serial + regresi + evidence lengkap + review MERGE + docs penutup staging (satu commit)** — jalankan 8 suite final serial `--workers=1` vs staging bundle terverifikasi (ulangi cek HTTP); simpan `green-run/` per suite (log + JSON + screenshot); `screenshots/` HP 390×844 + desktop 1366×900 per suite (PII masked); `retest-results.json` per suite format kanonik `stamp`/`shotDir`/`results[]`; `staging/hasil-staging.json` gabungan (CI run T1–T9/T10, bundle hash, Worker Version ID, rollback baseline); regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18; `/ecc-review` MERGE → `review.json` CEK1–CEK10; `README.md`; update plan `[x]` + `AGENTS.md` + `LESSONS-LEARNED.md` (#146 append-only). Push; CI 4/4 hijau. | evidence/docs/review | `docs/evidence/suite-basi-refresh/**`, `plans/W4-SUITE-BASI-REFRESH.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `suite-basi: T10 GREEN evidence review docs` | [x] |
 
 > **Urutan beku:** T1 → T2 → T3 → T4 → T5 → T6 → T7 → T8 → T9 → T10. T1 RED wajib
 > diarsipkan sebelum T2 di-push. T2–T9 masing-masing hanya satu file spec (commit
@@ -264,31 +264,31 @@ staging untuk GS11–GS14; `SMOKE_DESKTOP=1`; **tidak menyentuh `g8f2-sweep-taha
 
 ## 5. Definition of Done (Staging + review MERGE; tanpa production deploy/tag)
 
-- [ ] **T1 RED terbukti**: 8 spec lama dijalankan vs staging live bundle (`SMOKE_EXPECT_BUNDLE`
+- [x] **T1 RED terbukti**: 8 spec lama dijalankan vs staging live bundle (`SMOKE_EXPECT_BUNDLE`
       diverifikasi HTTP; diharapkan `index-BE65o9jS.js`) sebelum edit; kegagalan nyata
       tersimpan di `docs/evidence/suite-basi-refresh/<suite>/red-run/` (log/JSON/screenshot + RED-README).
-- [ ] **T2–T9 selesai**: 8 suite diupdate satu per satu (1 commit/suite); hanya selector/copy/
+- [x] **T2–T9 selesai**: 8 suite diupdate satu per satu (1 commit/suite); hanya selector/copy/
       fixture beralasan dokumen/implementasi live; guard negatif/PII/consent/trial/cleanup
       dipertahankan; tidak ada suite di luar 8 disentuh.
-- [ ] **T10 GREEN final serial**: 8 suite hijau terhadap staging live bundle terverifikasi;
+- [x] **T10 GREEN final serial**: 8 suite hijau terhadap staging live bundle terverifikasi;
       `green-run/` per suite; `screenshots/` HP 390×844 + desktop 1366×900 per suite (PII masked);
       `retest-results.json` kanonik per suite (`stamp`/`shotDir`/`results[]`).
-- [ ] **Regresi aman**: `scripts/probe-guard-publik-m1x.mjs` **10/10** + `scripts/smoke-tahap-c-ringan.mjs`
+- [x] **Regresi aman**: `scripts/probe-guard-publik-m1x.mjs` **10/10** + `scripts/smoke-tahap-c-ringan.mjs`
       **18/18** hijau (serial, sesi fresh).
-- [ ] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test`
+- [x] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test`
       **548 passed (76 file)**, `pnpm build`, `pnpm check:mojibake` hijau; pgTAP **Files=32,
       Tests=942** tetap (nol DB/migrasi).
-- [ ] **CI staging 4/4 hijau** tiap commit (quality, db-tests, db-migrate-staging, deploy-staging);
+- [x] **CI staging 4/4 hijau** tiap commit (quality, db-tests, db-migrate-staging, deploy-staging);
       provenance gabungan `docs/evidence/suite-basi-refresh/staging/hasil-staging.json` (CI run,
       bundle hash, Worker Version ID, rollback baseline).
-- [ ] **Evidence lengkap** `docs/evidence/suite-basi-refresh/`: 8 subfolder suite
+- [x] **Evidence lengkap** `docs/evidence/suite-basi-refresh/`: 8 subfolder suite
       (`red-run/`, `green-run/`, `screenshots/`, `retest-results.json`), `staging/`,
       `review.json` (MERGE CEK1–CEK10), `README.md`.
-- [ ] **`/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only` hanya berkas lane;
+- [x] **`/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only` hanya berkas lane;
       nol edit area LOCKED/DB/SSoT/desain; nol secret/PII.
-- [ ] **Docs penutup**: plan `[x]` status **SELESAI STAGING — REVIEW MERGE**; `AGENTS.md`
+- [x] **Docs penutup**: plan `[x]` status **SELESAI STAGING — REVIEW MERGE**; `AGENTS.md`
       status lane suite-basi; `LESSONS-LEARNED.md` **#146** append-only; nol edit docs SSoT/desain.
-- [ ] **Rollback**: `git revert` commit T2–T10 (test/evidence/docs saja); staging app tidak
+- [x] **Rollback**: `git revert` commit T2–T10 (test/evidence/docs saja); staging app tidak
       berubah; **tidak ada production deploy/tag**; Go-Publish tetap gate Track D terpisah.
 
 ## 6. Risiko + mitigasi + rollback, dan BACKLOG
@@ -330,8 +330,41 @@ down-migration (nol migrasi).
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T7 launch-gate — race legacy onboarding (G8f-2 T11)**: `createBusiness.onSuccess`
+  memanggil `setStep(2)` sebelum `await invalidateQueries("businesses")`; otomasi cepat
+  membaca `businesses.data=[]` → `stepError "Tidak ada usaha terdaftar"` (0 produk;
+  run pertama timeout 15 mnt menunggu tombol `Lewati dulu`). Mitigasi test: tunggu respons
+  GET `/rest/v1/businesses` setelah klik `Simpan dan lanjut` + settle 300 ms. Aplikasi
+  TIDAK diubah; dicatat backlog kecil (bukan GAP flow manusia).
+- **Concurrency CI**: push beruntun T2→T3→T4 menyebabkan run T2/T3 cancelled
+  (`cancel-in-progress`); keduanya di-rerun berurutan hingga 4/4 hijau; task berikutnya
+  menunggu CI head hijau sebelum push.
+- **T9 g8f2-sweep**: judul test dirapikan (tanpa "RED vs pra-sweep"); `afterAll` menulis
+  `retest-results.json` kanonik (menggantikan `hasil-red.json`); Tahap B diselaraskan ke
+  implementasi live (CTA katalog `a:has-text("Pesan via WA")`, strip `bg-[#edf4ff]/70`,
+  chip kurir `rounded-full bg-secondary-container`, order DIKIRIM ber-kurir, `/auth/login`
+  konteks anon). Tahap A dan `g8f2-sweep-tahap-c.spec.ts` tidak disentuh.
+- **T10 evidence**: `retest-results.json` kanonik untuk `order-stitch`, `legal`,
+  `launch-gate` (spec menulis `hasil-smoke.json`) dan `m8-sisa` (format lama) dibangun
+  dari hasil run asli tanpa mengubah nilai (file asli tetap ada).
+- **Screenshot besar**: `ui-quickwins/red-run|green-run/CEK2-orders.png` fullPage
+  390×79.715 px (5,2 MB) tidak diarsipkan (repo hygiene); hasil CEK2 tetap tercatat.
+- **T1 qris baseline**: input file pertama menulis logo uji; T5 profil CEK4 menghapus logo
+  (fallback inisial) sehingga fixture staging bersih; T6 scope selector QRIS via accept.
+- **Leftover T7 run pertama**: user `test-launch-mxt11tcl@test.local` + bisnis + produk
+  dibersihkan manual setelah run (cascade 200, diverifikasi tidak ada); run GREEN T7
+  berikutnya membersihkan via L6.
 
 ## Review (diisi setelah `/ecc-review`)
 
-- —
+- **Verdict: MERGE** (18 Des 2026) — `docs/evidence/suite-basi-refresh/review.json`
+  CEK1–CEK10 **10/10 lulus**: satu-task-satu-commit (T1 `800cfc8` … T9 `9a30148` + T10),
+  angka kanonik dari log CI (Vitest 548/76 · pgTAP 32/942 · bundle staging
+  `index-BE65o9jS.js` · Worker T9 `4be1e498-…` · rollback `4ea00586-…`), RED-first
+  terbukti (8 `red-run/`), area terlarang nol, OPSI i + deviasi beralasan, PII/secret
+  bersih, guard coverage dipertahankan (112/112 GREEN + regresi 10/10 + 18/18), staging-only
+  evidence lengkap (28 screenshot HP+desktop, `staging/hasil-staging.json`), gates hijau,
+  nol production/tag. Temuan non-blokir: race kecil `setStep(2)` sebelum invalidate di
+  `onboarding.tsx` (dicatat backlog; test menunggu GET businesses), concurrency CI
+  (rerun T2/T3), arsip screenshot fullPage besar dikecualikan, teks_wa m8-sisa memuat
+  tautan token staging (preseden existing).

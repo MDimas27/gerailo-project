@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\profil-smoke.spec.ts:88:1 › Slice A: form profil + logo + fallback + negatif
+  1 passed (20.5s)

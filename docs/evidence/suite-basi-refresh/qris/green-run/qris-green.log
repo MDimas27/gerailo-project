@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\qris-smoke.spec.ts:75:1 › QRIS seller: upload → tampil → nonaktif → hapus + probe negatif
+  1 passed (22.2s)

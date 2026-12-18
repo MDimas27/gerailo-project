@@ -1,0 +1,5 @@
+
+Running 1 test using 1 worker
+
+[1/1] tests\m8-sisa-smoke.spec.ts:78:1 › M8 sisa: kuitansi PDF + resi lacak + template WA per status
+  1 passed (11.9s)

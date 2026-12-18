@@ -1,0 +1,75 @@
+{
+  "stamp": "2026-12-18T14:06:38.299Z",
+  "shotDir": "docs/evidence/suite-basi-refresh/launch-gate/green-run",
+  "perangkat": "desktop chromium 390x844 (SMOKE_DESKTOP=1)",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-BE65o9jS.js",
+  "catatan": "Green final suite-basi T10 vs staging bundle index-BE65o9jS.js; results = hasil asli dari hasil-smoke.json (tanpa perubahan nilai).",
+  "results": [
+    {
+      "nama": "L1 landing",
+      "lulus": true,
+      "detail": "mulai=200, hero+blok+footer legal tampil (Landing v4 OPSI B)"
+    },
+    {
+      "nama": "L2 CTA ke register",
+      "lulus": true,
+      "detail": "checkbox consent + tautan legal tampil (M1 Auth)"
+    },
+    {
+      "nama": "L3a tanpa consent ditolak",
+      "lulus": true,
+      "detail": "validasi consent menolak kirim (tetap di register)"
+    },
+    {
+      "nama": "L3b dengan consent",
+      "lulus": true,
+      "detail": "kode dikirim ke test-launch-mxt2a95q@test.local; otp=6 kotak"
+    },
+    {
+      "nama": "L3c auth user terbentuk",
+      "lulus": true,
+      "detail": "admin API: ada"
+    },
+    {
+      "nama": "L4 prep magic link",
+      "lulus": true,
+      "detail": "status=200"
+    },
+    {
+      "nama": "L4 token magic link",
+      "lulus": true,
+      "detail": "access=true"
+    },
+    {
+      "nama": "L4a onboarding-cepat",
+      "lulus": true,
+      "detail": "user baru → /onboarding-cepat (M1 Extended step 0)"
+    },
+    {
+      "nama": "L4 kartu Trial",
+      "lulus": true,
+      "detail": "kartu Langganan menampilkan TRIAL (RPC trial_start)"
+    },
+    {
+      "nama": "L5a pdpr terisi",
+      "lulus": true,
+      "detail": "pdpr_consent_at=terisi"
+    },
+    {
+      "nama": "L5b subscriptions TRIAL",
+      "lulus": true,
+      "detail": "status=TRIAL"
+    },
+    {
+      "nama": "L6 restore",
+      "lulus": true,
+      "detail": "subscriptions + auth user TEST dihapus"
+    },
+    {
+      "nama": "L6 fallback billing docs",
+      "lulus": true,
+      "detail": "docs/RUNBOOK-PILOT.md B2 (DoD #6)"
+    }
+  ]
+}

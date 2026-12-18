@@ -1,0 +1,50 @@
+{
+  "lingkungan": "staging",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle_staging": "index-BE65o9jS.js",
+  "bundle_verifikasi": "HTTP GET /?b=<ts> T1 (18 Des 2026) dan T10 (18 Des 2026) — app code tidak berubah sepanjang lane (test-only); bundle produksi tidak relevan/di luar lane (index-tqXa-2p9.js)",
+  "worker_version_id_terakhir": "4be1e498-ac2c-4345-95c7-63519db80e9a",
+  "worker_version_keterangan": "deploy-staging CI 50310532937 @ 9a30148 (T9); semua deploy T1-T9 menghasilkan bundle identik index-BE65o9jS.js (kode aplikasi tidak berubah — wrangler tetap membuat versi baru per deploy)",
+  "rollback_baseline": "4ea00586-6097-4693-b9e2-357a1e0dc0d1",
+  "rollback_keterangan": "deploy-staging CI 50309930579 @ 1c4688a (T8, bundle sama index-BE65o9jS.js); rollback lane = git revert commit T2-T10 (test/evidence/docs saja)",
+  "ci_runs": [
+    {"task": "T1", "commit": "800cfc8", "run": "50301818532", "hasil": "success 4/4 (quality, db-tests, db-migrate-staging, deploy-staging)", "workerVersion": "a62b2d40-5f70-49c3-91d2-6c1c6408e0b1"},
+    {"task": "T2", "commit": "6941cbc", "run": "50302720076", "hasil": "success 4/4 (rerun — run pertama cancelled oleh concurrency cancel-in-progress saat push T3)", "workerVersion": ""},
+    {"task": "T3", "commit": "982a9b5", "run": "50302994522", "hasil": "success 4/4 (rerun — run pertama cancelled oleh concurrency saat push T4)", "workerVersion": ""},
+    {"task": "T4", "commit": "3c50e20", "run": "50303310293", "hasil": "success 4/4", "workerVersion": ""},
+    {"task": "T5", "commit": "369c1b7", "run": "50305034193", "hasil": "success 4/4", "workerVersion": "b9b64f66-40e3-4f34-b911-af06cfe8f448"},
+    {"task": "T6", "commit": "e2e88e8", "run": "50305666764", "hasil": "success 4/4", "workerVersion": ""},
+    {"task": "T7", "commit": "b13f4f0", "run": "50309199617", "hasil": "success 4/4", "workerVersion": ""},
+    {"task": "T8", "commit": "1c4688a", "run": "50309930579", "hasil": "success 4/4", "workerVersion": "4ea00586-6097-4693-b9e2-357a1e0dc0d1"},
+    {"task": "T9", "commit": "9a30148", "run": "50310532937", "hasil": "success 4/4", "workerVersion": "4be1e498-ac2c-4345-95c7-63519db80e9a"},
+    {"task": "T10", "commit": "(commit T10)", "run": "dicatat di laporan akhir sesi", "hasil": "CI main 4/4 wajib hijau setelah push", "workerVersion": ""}
+  ],
+  "angka_kanonik_dari_log_ci_T9": {
+    "vitest": "548 passed (76 file)",
+    "pgtap": "Files=32, Tests=942 — Result: PASS",
+    "lint": "0 error (9 warning pre-existing)",
+    "mojibake_guard": "hijau",
+    "build": "hijau"
+  },
+  "green_final_serial": {
+    "mode": "--workers=1 serial, SMOKE_DESKTOP=1, sesi fresh per run (scripts/smoke-sesi.mjs)",
+    "bundle": "index-BE65o9jS.js",
+    "rincian": [
+      {"suite": "order-stitch-smoke", "hasil": "15/15 check lulus (1 passed, 19.1 dtk pada T2; T10 exit 0)"},
+      {"suite": "legal-smoke", "hasil": "5/5 check lulus (OPSI i katalog)"},
+      {"suite": "ui-quickwins-smoke", "hasil": "5/5 lulus"},
+      {"suite": "profil-smoke", "hasil": "14/14 lulus"},
+      {"suite": "qris-smoke", "hasil": "13/13 lulus"},
+      {"suite": "launch-gate-smoke", "hasil": "13/13 lulus"},
+      {"suite": "m8-sisa-smoke", "hasil": "6/6 bukti lulus"},
+      {"suite": "g8f2-sweep", "hasil": "41/41 lulus (Tahap A + Tahap B)"}
+    ],
+    "total": "112 check lulus, 0 fail"
+  },
+  "regresi": {
+    "probe-guard-publik-m1x": "10/10 lulus, 0 FAIL (docs/evidence/suite-basi-refresh/staging/regresi-guard/)",
+    "smoke-tahap-c-ringan": "18/18 lulus, 0 FAIL (docs/evidence/suite-basi-refresh/staging/regresi-ringan/)"
+  },
+  "screenshots": "28 file PNG (14 halaman x HP 390x844 + desktop 1366x900) = 1.636.429 byte; data uji TEST-UI, PII masking",
+  "catatan": "Tidak ada production deploy/tag; Go-Publish tetap gate Track D terpisah. Jurnal/order uji staging permanen #99 tidak dihapus. Data uji launch-gate (subscriptions + auth user TEST) dibersihkan L6 dan diverifikasi."
+}

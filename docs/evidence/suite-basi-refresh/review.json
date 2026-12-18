@@ -1,0 +1,80 @@
+{
+  "stamp": "suite-basi-refresh-review-18dec",
+  "stamp_tanggal": "18 Des 2026",
+  "shotDir": "docs/evidence/suite-basi-refresh/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "18 Des 2026",
+  "ruang_lingkup": "Suite Basi Refresh (8 suite test-only): order-stitch-smoke, legal-smoke, ui-quickwins-smoke, profil-smoke, qris-smoke, launch-gate-smoke, m8-sisa-smoke, g8f2-sweep (Tahap A/B lama; g8f2-sweep-tahap-c TIDAK disentuh). T1 800cfc8 (RED baseline 8 suite + plan) -> T2 6941cbc (order-stitch) -> T3 982a9b5 (legal OPSI i) -> T4 3c50e20 (ui-quickwins) -> T5 369c1b7 (profil) -> T6 e2e88e8 (qris) -> T7 b13f4f0 (launch-gate) -> T8 1c4688a (m8-sisa) -> T9 9a30148 (g8f2-sweep) -> T10 (evidence lengkap + review + docs penutup staging). Hanya tests/*.spec.ts (8 file) + docs/evidence/suite-basi-refresh/** + plans/W4-SUITE-BASI-REFRESH.md + AGENTS.md + LESSONS-LEARNED.md. NOL edit apps/web/**, apps/worker/**, packages/** (termasuk shared/money.ts), migrasi/RPC/RLS/jurnal, @theme/index.css/components/**, vite.config.ts, main.tsx, routing, docs/SSOT/**, design/stitch/**, suite di luar 8.",
+  "bundle": "index-BE65o9jS.js (staging live; diverifikasi HTTP T1 & T10; bukan hash produksi index-tqXa-2p9.js)",
+  "ciRun": "50301818532 @ 800cfc8 (T1), 50302720076 @ 6941cbc (T2 rerun), 50302994522 @ 982a9b5 (T3 rerun), 50303310293 @ 3c50e20 (T4), 50305034193 @ 369c1b7 (T5), 50305666764 @ e2e88e8 (T6), 50309199617 @ b13f4f0 (T7), 50309930579 @ 1c4688a (T8), 50310532937 @ 9a30148 (T9) - semuanya 4/4 hijau; T10 CI dicatat di laporan akhir",
+  "versionId": "4be1e498-ac2c-4345-95c7-63519db80e9a (deploy staging CI 50310532937 @ 9a30148)",
+  "rollback": "4ea00586-6097-4693-b9e2-357a1e0dc0d1 (deploy staging CI 50309930579 @ 1c4688a) / git revert T2-T10",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (log CI 50310532937 - tetap, nol DB/migrasi)",
+    "vitest": "548 passed (76 file) - log CI 50310532937 (nol Vitest baru)",
+    "greenFinal": "order-stitch 15/15 + legal 5/5 + ui-quickwins 5/5 + profil 14/14 + qris 13/13 + launch-gate 13/13 + m8-sisa 6/6 + g8f2-sweep 41/41 = 112/112 lulus, 0 fail (serial --workers=1, SMOKE_DESKTOP=1, sesi fresh, vs staging index-BE65o9jS.js)",
+    "redBaseline": "T1 (spec lama, nol edit) exit 1 semua 8: order-stitch menunggu 'Pesanan dikonfirmasi' (G8h stepper D2); legal menunggu footer (G8i OPSI i); ui-quickwins menunggu exact 'Profil toko'; profil menunggu 'Profil usaha & katalog'; qris salah input file (logo) → 'QRIS tersimpan' timeout; launch-gate menunggu heading 'Dari chat WhatsApp' (Landing v4); m8-sisa menunggu exact 'Kirim pesanan' (D3); g8f2-sweep Tahap B timeout CTA katalog (G8i)",
+    "regresi": "scripts/probe-guard-publik-m1x.mjs 10/10 PASS; scripts/smoke-tahap-c-ringan.mjs 18/18 PASS (serial, sesi fresh)",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing; typecheck/build/check:mojibake OK)"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T1 800cfc8 (plan + RED baseline 8 suite) -> T2 6941cbc -> T3 982a9b5 -> T4 3c50e20 -> T5 369c1b7 -> T6 e2e88e8 -> T7 b13f4f0 -> T8 1c4688a -> T9 9a30148 -> T10 (commit ini). 10 commit staging; plan disertakan di T1; tiap suite 1 commit; nol edit kode aplikasi/DB."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=32, Tests=942; Vitest 548 passed (76 file); bundle staging index-BE65o9jS.js; Worker staging 4be1e498-ac2c-4345-95c7-63519db80e9a (T9) rollback 4ea00586-6097-4693-b9e2-357a1e0dc0d1 (T8) - dari log CI hijau. T2/T3 run pertama cancelled oleh concurrency cancel-in-progress saat push berikutnya, di-rerun berurutan hingga 4/4 hijau (dicatat jujur)."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "red-run/ per suite menyimpan kegagalan nyata spec lama vs staging index-BE65o9jS.js sebelum edit; GREEN final 112/112 pada bundle staging yang sama setelah update T2-T9; tidak ada klaim GREEN tanpa RED tersimpan."
+    },
+    {
+      "nama": "CEK4 area terlarang nol",
+      "lulus": true,
+      "detail": "git diff --name-only 08914cd..9a30148 (T1-T9) = 8 tests/*.spec.ts + plans/W4-SUITE-BASI-REFRESH.md + docs/evidence/suite-basi-refresh/**. T10 = docs/evidence/suite-basi-refresh/** + plans + AGENTS.md + LESSONS-LEARNED.md. Nol pola terlarang (apps/web, apps/worker, packages/supabase, packages/shared, docs/SSOT, design/stitch, vite.config, wrangler, .github) tersentuh. g8f2-sweep-tahap-c.spec.ts dan suite hijau lain tidak disentuh."
+    },
+    {
+      "nama": "CEK5 keputusan OPSI i + deviasi beralasan",
+      "lulus": true,
+      "detail": "(a) legal CEK3 OPSI i: trust section 'Kenapa Berbelanja di ...' + sticky CTA 'Chat Toko via WA' + absence footer (G8i menghapus footer); CEK1/CEK2/CEK4 settings links/CEK5 cross-link tetap. (b) launch-gate flow ACC: Landing v4 OPSI B + M1 Auth (consent gate zod → OTP 6 kotak) + M1 Extended (/onboarding-cepat → link 'Lewati dulu' → /onboarding legacy → / → Trial). (c) g8f2-sweep Tahap B diselaraskan live: CTA katalog 'a:has-text(\"Pesan via WA\")', strip bg-[#edf4ff]/70 (oklab /0.7), chip kurir rounded-full bg-secondary-container, order DIKIRIM ber-kurir, /auth/login di konteks anon, test title + output retest-results.json kanonik. (d) T7: menunggu respons GET /rest/v1/businesses setelah 'Simpan dan lanjut' (G8f-2 T11 memanggil setStep(2) sebelum invalidate business — otomasi cepat membaca businesses.data=[] → stepError 'Tidak ada usaha terdaftar'); tidak mengubah aplikasi. (e) order-stitch menunggu toast live 'Order dikonfirmasi.' + badge data-g8h='d2-badge-langkah' + 5 li; m8-sisa form D3 'Kurir Pengiriman'/'Nomor Resi / Kode' + CTA 'Lanjut ke: Kirim' + assert REST kurir_nama/nomor_resi; profil dua form terpisah (Simpan profil usaha → Data usaha tersimpan.; Simpan identitas toko); qris input accept='image/jpeg,image/png'; ui-quickwins heading Profil usaha + Identitas toko. Semua alasan didokumentasikan di komentar spec + README."
+    },
+    {
+      "nama": "CEK6 PII/secret bersih",
+      "lulus": true,
+      "detail": "Scan evidence baru (json/md/log/txt/ndjson) pola JWT (eyJ...), sb_secret, service_role_key, password= → 0 hit. Fixture TEST-UI-*/TEST-Launch-* sintetis; telepon pembeli buyer masking; token buyer hanya di teks_wa m8-sisa (preseden evidence m8/sisa lama; order uji staging sintetis); sesi/JWT tidak pernah ditulis ke evidence; skrip diagnostik temp dihapus, user uji gagal dibersihkan (cascade 200) dan diverifikasi tidak ada."
+    },
+    {
+      "nama": "CEK7 guard coverage dipertahankan",
+      "lulus": true,
+      "detail": "order-stitch 15/15 (tanpa % karangan, guard DP>total, tanpa FITUR-BARU, stepper 5 tahap, Tagih WA/Cetak nota, viewport HP); legal 5/5 (PDP UU 27/2022, pilot, trust+sticky CTA+absence footer, settings links, cross-link); ui-quickwins 5/5 (bundle hash, 4 layar HeaderToko+Keluar, mojibake guard); profil 14/14 (anon storage 400, anon tabel 401, lintas usaha 0, boundary 200, G7 payments 180→180, restore); qris 13/13 (anon storage 400, anon tabel 401, lintas 0, nonaktif 404, hapus 404 + baris 0, reload signed URL, G7 payments 180→180); launch-gate 13/13 (consent gate menolak + OTP 6 kotak, pdpr_consent_at, subscriptions TRIAL, cleanup subscriptions+user); m8-sisa 6/6 (bundle, form D3, PDF 144 KB, resi lacak href exact, WA share tanpa telepon/nama); g8f2-sweep 41/41 (GS0/GS0b anti-overtake bundle hash, computed-style token desain, state-kosong guard, oklab alpha)."
+    },
+    {
+      "nama": "CEK8 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "Evidence docs/evidence/suite-basi-refresh/: README.md, RED-BASELINE.md, <8 suite>/{red-run/,green-run/,screenshots/,retest-results.json (kanonik stamp/shotDir/results)}, staging/hasil-staging.json (CI runs/bundle/Worker/rollback), staging/regresi-guard (10/10), staging/regresi-ringan (18/18), review.json MERGE. Screenshots 28 PNG HP 390x844 + desktop 1366x900 (1,64 MB) data TEST-UI. ui-quickwins CEK2-orders.png fullPage 79.715 px / 5,2 MB tidak diarsipkan (repo hygiene, hasil CEK2 tetap di retest-results.json + log). Tidak ada production deploy/tag; verify manual founder HP tidak diperlukan (ACC PREP Q4)."
+    },
+    {
+      "nama": "CEK9 DoD gates",
+      "lulus": true,
+      "detail": "pnpm lint 0 error (9 warning pre-existing); pnpm typecheck hijau; pnpm test 548 (76 file) hijau; pnpm build hijau; pnpm check:mojibake hijau; pgTAP Files=32, Tests=942 tetap via CI; CI staging 4/4 tiap commit T1-T9 (T2/T3 rerun setelah cancel concurrency); T10 CI 4/4 setelah push dicatat laporan akhir."
+    },
+    {
+      "nama": "CEK10 rollback / nol production",
+      "lulus": true,
+      "detail": "Nol production deploy, nol tag produksi, nol migrasi/DB; rollback lane = git revert commit T2-T10 (test/evidence/docs saja; staging app tidak berubah — bundle staging tetap index-BE65o9jS.js). Go-Publish tetap gate Track D terpisah. Jurnal/order uji staging permanen #99 tidak dihapus; data launch-gate dibersihkan L6."
+    }
+  ],
+  "temuan_non_blokir": [
+    "Rasio/urutan G8f-2 T11 di apps/web/src/routes/onboarding.tsx: createBusiness.onSuccess memanggil setStep(2) sebelum await invalidateQueries('businesses') → otomasi sangat cepat bisa membaca businesses.data=[] lalu stepError 'Tidak ada usaha terdaftar'. Manusia mengetik >1 dtk sehingga refetch selesai; tidak diubah di lane test-only ini (dicatat backlog perbaikan kecil: setStep(2) setelah invalidate atau pakai data hasil create_business).",
+    "Concurrency GitHub Actions ci-${{ github.ref }} cancel-in-progress: push beruntun membatalkan run commit sebelumnya; mitigasi proses = tunggu CI hijau sebelum push task berikutnya + rerun T2/T3.",
+    "legacy onboarding.tsx langkah opsional (step 2.5) tetap dirender; catatan pembaca: 'Setelah Simpan produk dan lanjut' harus tunggu refetch businesses (lihat temuan 1).",
+    "ui-quickwins CEK2-orders.png fullPage sangat tinggi (79.715 px, 5,2 MB) karena bisnis uji staging ber-order >260 — bukan cacat test; arsip screenshot hanya viewport.",
+    "m8-sisa menambah order DIKIRIM uji permanen (ORD-20261218-002) sesuai aturan #99 (tidak dihapus).",
+    "order-stitch (T1 baseline) sempat mengunggah logo uji ke input logo karena selector file pertama; T5 profil CEK4 menghapus logo (fallback inisial) sehingga tidak ada sisa logo di staging; T6 mengunci selector QRIS via accept."
+  ]
+}
