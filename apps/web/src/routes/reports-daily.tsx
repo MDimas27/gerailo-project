@@ -8,6 +8,7 @@ import {
   CHIP_QUICK,
   SUMBER_PENGELUARAN,
   formatRupiah,
+  moneyMultiply,
   parseRupiah,
   pengeluaranFormSchema,
   tanggalPengeluaranIso,
@@ -106,17 +107,17 @@ export function ReportsDailyPage() {
       const ids = piutangItems.map((r) => r.order_id);
       const { data, error } = await supabase
         .from("order_items")
-        .select("order_id,nama_produk,subtotal,products(foto_paths),orders!inner(business_id)")
+        .select("order_id,product_id,qty,harga_satuan,products(nama,foto_paths),orders!inner(business_id)")
         .in("order_id", ids)
         .eq("orders.business_id", business?.id as string);
       if (error) throw error;
       const map: Record<string, { nama: string; foto: string | null; total: bigint; n: number }> = {};
-      for (const row of (data ?? []) as unknown as { order_id: string; nama_produk: string | null; subtotal: string | number; products: { foto_paths: string[] | null } | null }[]) {
+      for (const row of (data ?? []) as unknown as { order_id: string; product_id: string | null; qty: number; harga_satuan: string | number; products: { nama: string | null; foto_paths: string[] | null } | null }[]) {
         const prev = map[row.order_id];
-        const nama = (row.nama_produk ?? "").trim() || "Produk";
+        const nama = (row.products?.nama ?? "").trim() || "Produk";
         const fotoPath = (row.products?.foto_paths?.[0] as string | undefined) ?? null;
         const foto = fotoPath ? urlGambarPublik(fotoPath) : null;
-        const sub = parseRupiah(row.subtotal ?? "0");
+        const sub = moneyMultiply(row.harga_satuan ?? "0", row.qty);
         if (!prev) map[row.order_id] = { nama, foto, total: sub, n: 1 };
         else { prev.total += sub; prev.n += 1; if (prev.n === 2) prev.nama = prev.nama + " +" + String(prev.n - 1) + " lainnya"; if (prev.n > 2) prev.nama = prev.nama.replace(/ \+\d+ lainnya$/, " +" + String(prev.n - 1) + " lainnya"); if (!prev.foto && foto) prev.foto = foto; }
       }
