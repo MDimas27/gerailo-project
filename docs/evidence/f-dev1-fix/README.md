@@ -1,6 +1,6 @@
 # F-DEV1 FIX — Query `produkPiutang` `reports-daily.tsx` (Bug Fix Console 400)
 
-Status: **SELESAI STAGING** (T1–T3; review/docs T4 menyusul) · 18 Des 2026
+Status: **SELESAI STAGING — REVIEW MERGE** (T1–T4; `review.json` MERGE CEK1–CEK10; T5 production gate terpisah menunggu verify founder HP + ACC) · 18 Des 2026
 Lingkungan: staging `https://gerailo-staging.mdimas-jobs.workers.dev`
 Kontrak sesi: `plans/W4-F-DEV1-FIX.md` (ACC PREP + ACC PLAN 18 Des 2026)
 Sifat: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-daily.tsx`
@@ -57,8 +57,16 @@ Sifat: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-dai
   tab Piutang & UMP staging real (fixture TEST-UI-*, tanpa PII nyata).
 
 ### Verify manual founder — `verify-manual-founder.md`
-- Checklist HP incognito + reload ×2 tersedia; agent-assist desktop viewport PASS;
-  verify founder HP WAJIB sebelum production gate **T5** (terpisah, belum dilakukan).
+- Checklist HP incognito + reload ×2 terisi agent-assist (context baru viewport 390×844 + reload ×2 = PASS, `staging/verify-founder-agent.json`); verify founder HP fisik WAJIB sebelum production gate **T5** (terpisah, belum dilakukan).
+
+## Review `/ecc-review` (T4)
+
+- **Verdict MERGE** — `review.json` CEK1–CEK10, nol temuan blokir. Ruang lingkup final:
+  `apps/web/src/routes/reports-daily.tsx` query fix (+5/-4), `tests/f-dev1-fix.spec.ts`,
+  evidence, plan, `AGENTS.md`, `LESSONS-LEARNED.md`; nol area LOCKED tersentuh.
+  Temuan non-blokir: penyesuaian import/signature `moneyMultiply` (F1), real staging
+  `foto_paths` kosong fallback graceful (F2), Worker docs deploy versi baru bundle sama
+  (F3), verify founder HP + T5 menunggu (F4).
 
 ## Catatan jujur
 
@@ -67,5 +75,5 @@ Sifat: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-dai
   memastikan PostgREST nyata menerima query baru (0 HTTP 400; 77/77 produk tampil).
 - Real staging fixture tidak memiliki foto produk pada order piutang; bukti foto tampil
   berasal dari fixture Siti GS-F4 (join `products(foto_paths)` + storage mock 1×1 PNG).
-- Tidak ada production deploy/tag pada T1–T3; Go-Publish gate Track D terpisah.
-- Review `/ecc-review` + docs penutup staging (T4) menyusul setelah T3.
+- Tidak ada production deploy/tag pada T1–T4; Go-Publish gate Track D terpisah.
+- T5 production gate terpisah menunggu verify founder HP fisik + ACC eksplisit founder.

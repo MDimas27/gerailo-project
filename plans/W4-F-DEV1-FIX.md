@@ -1,6 +1,6 @@
 # W4-F-DEV1-FIX — Perbaikan Query `produkPiutang` di `reports-daily.tsx` (Bug Fix Console 400)
 
-> Dibuat oleh `/ecc-plan` pada 18 Des 2026 · status: **DRAFT — MENUNGGU ACC GATE PLAN**
+> Dibuat oleh `/ecc-plan` pada 18 Des 2026 · status: **DISETUJUI — SELESAI STAGING, REVIEW MERGE** (18 Des 2026; T0–T4 [x]; review.json MERGE CEK1–CEK10; T5 production gate terpisah menunggu verify founder HP + ACC)
 > (belum ada kode/test/evidence ditulis sebelum ACC GATE PLAN).
 > Prasyarat: **ACC PREP founder 18 Des 2026 — GATE PREP APPROVED (F-DEV1 FIX)**.
 > Sifat sesi: **bug fix UI read-only query** — hanya `apps/web/src/routes/reports-daily.tsx`
@@ -104,11 +104,11 @@ menyentuh backend/jurnal/RLS/shared/desain**. Perbaikan hanya pada query read-on
 
 | # | Task | Jenis | File utama | Commit | Selesai |
 |---|---|---|---|---|---|
-| 0 | **PLAN** — file ini disetujui founder (GATE PLAN ACC); belum ada test/kode/evidence sebelum ACC. | docs/gate | `plans/W4-F-DEV1-FIX.md` | (di-commit bersama T1) | [ ] |
-| 1 | **T1 — RED Test `tests/f-dev1-fix.spec.ts` GS-F0–GS-F4 (+ arsip RED)** — tulis spec Playwright: route intercept REST fixture Siti (schema-akurat; `order_items` invalid select → 400 42703, valid select → 200 baris `{order_id, product_id, qty, harga_satuan, products:{nama,foto_paths}}`), fixture `v_piutang_ump`/`businesses`/`orders`/akun laporan, image storage mock 1×1 PNG; sesi staging fresh (`SMOKE_SESSION_JSON`); `SMOKE_DESKTOP=1`. Jalankan **SEBELUM T2 di-push** vs bundle staging pra-fix live (cek HTTP; diharapkan `index-C0Oasgmv.js`; `GS-F0` throw bila hash beda — anti RED-overtake). Arsip `docs/evidence/f-dev1-fix/red-run/`: hasil JSON lengkap (assert dikumpulkan tanpa throw kecuali GS-F0), log, screenshot BEFORE tab Piutang & UMP; catat jumlah console/HTTP 400 aktual (diharapkan 3×), fallback `Order #…`, total salah (Rp140.000 vs Rp225.000), tidak ada img foto. **Nol edit aplikasi di T1** (hanya spec + plan + red-run). | test/evidence | `tests/f-dev1-fix.spec.ts`, `docs/evidence/f-dev1-fix/red-run/**`, `plans/W4-F-DEV1-FIX.md` | `f-dev1: T1 RED GS-F1–F5` | [ ] |
-| 2 | **T2 — Implement Fix query `produkPiutang`** — hanya `apps/web/src/routes/reports-daily.tsx` baris 102–127: import `moneyMultiply` dari `@gerailo/shared`; ubah `.select(...)` menjadi kolom nyata `order_id,product_id,qty,harga_satuan,products(nama,foto_paths),orders!inner(business_id)`; tipe baris schema-akurat (`qty: number; harga_satuan: string|number; products: { nama: string|null; foto_paths: string[]|null }|null`); `nama = (row.products?.nama ?? "").trim() || "Produk"`; `fotoPath = row.products?.foto_paths?.[0] ?? null`; `sub = moneyMultiply(row.harga_satuan ?? "0", row.qty)` (BIGINT, tanpa `Number()` pada uang); pertahankan agregasi multi-item (`+N lainnya`) + fallback `"Produk"`/foto null; **jangan ubah** UI/state/query lain/TanStack/RLS/komponen. Push + CI hijau (catat bundle staging baru untuk T3). | implement (UI query) | `apps/web/src/routes/reports-daily.tsx` | `f-dev1: T2 fix produkPiutang query` | [ ] |
-| 3 | **T3 — GREEN + Evidence Staging** — tunggu CI T2 hijau; verifikasi bundle staging baru via HTTP; jalankan `tests/f-dev1-fix.spec.ts` **GREEN** vs bundle baru → `green-run/` (hasil JSON + log + screenshot AFTER); jalankan **verifikasi read-only real staging** (sesi fresh, `/reports/daily` tab Piutang & UMP: 0 HTTP 400 order_items, kartu produk tidak fallback `Order #`, nilai real dicatat); regresi `scripts/probe-guard-publik-m1x.mjs` 10/10 + `scripts/smoke-tahap-c-ringan.mjs` 18/18 serial; screenshots HP 390×844 + desktop 1366×900 tab Piutang & UMP (PII masked); tulis `staging/hasil-staging.json` (CI run T2, bundle hash, Worker Version ID, rollback baseline, T1/T3 run, bundle pra-fix/pasca-fix); `retest-results.json` kanonik `stamp`/`shotDir`/`results[]`; `verify-manual-founder.md` checklist HP incognito + reload ×2 (terisi status). Nol edit aplikasi selain T2. | evidence/regresi | `docs/evidence/f-dev1-fix/**` | `f-dev1: T3 GREEN evidence staging` | [ ] |
-| 4 | **T4 — Review + Docs Penutup Staging** — `/ecc-review` → `review.json` verdict MERGE (CEK1–CEK10; forbidden areas clean; nol secret/PII; diff hanya `reports-daily.tsx` query + test/evidence/docs); update plan `[x]` + status **SELESAI STAGING — REVIEW MERGE**; `AGENTS.md` status F-DEV1 fix staging; `LESSONS-LEARNED.md` **#145** append-only; nol docs SSoT/desain. Push; CI 4/4 hijau. Setelah sesi: menunggu verify manual founder HP + ACC production T5. | docs/review | `docs/evidence/f-dev1-fix/**`, `plans/W4-F-DEV1-FIX.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `f-dev1: T4 review docs` | [ ] |
+| 0 | **PLAN** — file ini disetujui founder (GATE PLAN ACC); belum ada test/kode/evidence sebelum ACC. | docs/gate | `plans/W4-F-DEV1-FIX.md` | (di-commit bersama T1) | [x] 36fc4a1 |
+| 1 | **T1 — RED Test `tests/f-dev1-fix.spec.ts` GS-F0–GS-F4 (+ arsip RED)** — tulis spec Playwright: route intercept REST fixture Siti (schema-akurat; `order_items` invalid select → 400 42703, valid select → 200 baris `{order_id, product_id, qty, harga_satuan, products:{nama,foto_paths}}`), fixture `v_piutang_ump`/`businesses`/`orders`/akun laporan, image storage mock 1×1 PNG; sesi staging fresh (`SMOKE_SESSION_JSON`); `SMOKE_DESKTOP=1`. Jalankan **SEBELUM T2 di-push** vs bundle staging pra-fix live (cek HTTP; diharapkan `index-C0Oasgmv.js`; `GS-F0` throw bila hash beda — anti RED-overtake). Arsip `docs/evidence/f-dev1-fix/red-run/`: hasil JSON lengkap (assert dikumpulkan tanpa throw kecuali GS-F0), log, screenshot BEFORE tab Piutang & UMP; catat jumlah console/HTTP 400 aktual (diharapkan 3×), fallback `Order #…`, total salah (Rp140.000 vs Rp225.000), tidak ada img foto. **Nol edit aplikasi di T1** (hanya spec + plan + red-run). | test/evidence | `tests/f-dev1-fix.spec.ts`, `docs/evidence/f-dev1-fix/red-run/**`, `plans/W4-F-DEV1-FIX.md` | `f-dev1: T1 RED GS-F1–F5` | [x] 36fc4a1 (CI 50202282785 4/4; RED terbukti) |
+| 2 | **T2 — Implement Fix query `produkPiutang`** — hanya `apps/web/src/routes/reports-daily.tsx` baris 102–127: import `moneyMultiply` dari `@gerailo/shared`; ubah `.select(...)` menjadi kolom nyata `order_id,product_id,qty,harga_satuan,products(nama,foto_paths),orders!inner(business_id)`; tipe baris schema-akurat (`qty: number; harga_satuan: string|number; products: { nama: string|null; foto_paths: string[]|null }|null`); `nama = (row.products?.nama ?? "").trim() || "Produk"`; `fotoPath = row.products?.foto_paths?.[0] ?? null`; `sub = moneyMultiply(row.harga_satuan ?? "0", row.qty)` (BIGINT, tanpa `Number()` pada uang); pertahankan agregasi multi-item (`+N lainnya`) + fallback `"Produk"`/foto null; **jangan ubah** UI/state/query lain/TanStack/RLS/komponen. Push + CI hijau (catat bundle staging baru untuk T3). | implement (UI query) | `apps/web/src/routes/reports-daily.tsx` | `f-dev1: T2 fix produkPiutang query` | [x] a5a9151 (CI 50204303659 4/4; bundle index-BE65o9jS.js) |
+| 3 | **T3 — GREEN + Evidence Staging** — tunggu CI T2 hijau; verifikasi bundle staging baru via HTTP; jalankan `tests/f-dev1-fix.spec.ts` **GREEN** vs bundle baru → `green-run/` (hasil JSON + log + screenshot AFTER); jalankan **verifikasi read-only real staging** (sesi fresh, `/reports/daily` tab Piutang & UMP: 0 HTTP 400 order_items, kartu produk tidak fallback `Order #`, nilai real dicatat); regresi `scripts/probe-guard-publik-m1x.mjs` 10/10 + `scripts/smoke-tahap-c-ringan.mjs` 18/18 serial; screenshots HP 390×844 + desktop 1366×900 tab Piutang & UMP (PII masked); tulis `staging/hasil-staging.json` (CI run T2, bundle hash, Worker Version ID, rollback baseline, T1/T3 run, bundle pra-fix/pasca-fix); `retest-results.json` kanonik `stamp`/`shotDir`/`results[]`; `verify-manual-founder.md` checklist HP incognito + reload ×2 (terisi status). Nol edit aplikasi selain T2. | evidence/regresi | `docs/evidence/f-dev1-fix/**` | `f-dev1: T3 GREEN evidence staging` | [x] 86e8d8b (CI 50255381472 4/4; GREEN 5/5; regresi 10/10+18/18) |
+| 4 | **T4 — Review + Docs Penutup Staging** — `/ecc-review` → `review.json` verdict MERGE (CEK1–CEK10; forbidden areas clean; nol secret/PII; diff hanya `reports-daily.tsx` query + test/evidence/docs); update plan `[x]` + status **SELESAI STAGING — REVIEW MERGE**; `AGENTS.md` status F-DEV1 fix staging; `LESSONS-LEARNED.md` **#145** append-only; nol docs SSoT/desain. Push; CI 4/4 hijau. Setelah sesi: menunggu verify manual founder HP + ACC production T5. | docs/review | `docs/evidence/f-dev1-fix/**`, `plans/W4-F-DEV1-FIX.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | `f-dev1: T4 review docs` | [x] review MERGE + docs; CI T4 dicatat laporan akhir |
 | 5 | **T5 — Production Gate Terpisah (di luar T1–T4; DILARANG sebelum ACC founder)** — verify manual founder HP (incognito + reload ×2, checklist `verify-manual-founder.md`) → ACC eksplisit founder → `production.yml` (approval environment production) → health + smoke produksi `/reports/daily` tab Piutang & UMP (baca `order_items` nyata: 0 console 400; produk/foto/total tampil) → **tag `f-dev1-fix-production-v1` SEBELUM docs penutup produksi (#75)** → evidence `produksi/` (bundle production, Worker Version ID, rollback target, CI run). Go-Publish tetap gate Track D terpisah. | ops (terpisah) | tag + `docs/evidence/f-dev1-fix/produksi/` | `f-dev1: T5 production` (ops/tag) | [ ] |
 
 > **Urutan beku:** T1 → T2 → T3 → T4 → (verify founder + ACC) → T5. T1 RED wajib diarsipkan
@@ -186,31 +186,31 @@ menyentuh backend/jurnal/RLS/shared/desain**. Perbaikan hanya pada query read-on
 
 ## 5. Definition of Done (Staging)
 
-- [ ] **T1 RED terbukti**: `tests/f-dev1-fix.spec.ts` dijalankan vs bundle staging pra-fix
+- [x] **T1 RED terbukti**: `tests/f-dev1-fix.spec.ts` dijalankan vs bundle staging pra-fix
       live (`SMOKE_EXPECT_BUNDLE` staging; diharapkan `index-C0Oasgmv.js`) SEBELUM T2;
       `red-run/` menyimpan GS-F0 PASS + GS-F1–GS-F4 FAIL nyata (console 400, fallback
       `Order #`, total Rp140.000, tanpa img) + log/screenshot BEFORE.
-- [ ] **T2 implement** hanya query `produkPiutang` di `apps/web/src/routes/reports-daily.tsx`
+- [x] **T2 implement** hanya query `produkPiutang` di `apps/web/src/routes/reports-daily.tsx`
       (select schema-akurat + join `products(nama,foto_paths)` + `moneyMultiply`; nol
       perubahan lain); CI T2 4/4 hijau; bundle staging baru dicatat.
-- [ ] **T3 GREEN**: `tests/f-dev1-fix.spec.ts` GS-F0–GS-F4 **GREEN** vs bundle staging
+- [x] **T3 GREEN**: `tests/f-dev1-fix.spec.ts` GS-F0–GS-F4 **GREEN** vs bundle staging
       pasca-fix; verifikasi read-only real staging: 0 HTTP 400 `order_items` + produk tampil;
       regresi `probe-guard-publik-m1x` **10/10** + `smoke-tahap-c-ringan` **18/18**; bukti
       `green-run/`, `retest-results.json` (kanonik `stamp`/`shotDir`/`results[]`), screenshots
       HP 390×844 + desktop 1366×900 tab Piutang & UMP (PII masked), `staging/hasil-staging.json`
       (CI run, bundle hash, Worker Version ID, rollback).
-- [ ] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test`
+- [x] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test`
       **548 passed (76 file)**, `pnpm build`, `pnpm check:mojibake` hijau; pgTAP **Files=32,
       Tests=942** tetap (nol DB/migrasi); Vitest tidak berubah.
-- [ ] **CI staging 4/4 hijau** tiap commit (quality, db-tests, db-migrate-staging, deploy-staging);
+- [x] **CI staging 4/4 hijau** tiap commit (quality, db-tests, db-migrate-staging, deploy-staging);
       provenance dicatat di `staging/hasil-staging.json`.
-- [ ] **Evidence lengkap** `docs/evidence/f-dev1-fix/`: `README.md`, `red-run/`, `green-run/`,
+- [x] **Evidence lengkap** `docs/evidence/f-dev1-fix/`: `README.md`, `red-run/`, `green-run/`,
       `staging/`, `screenshots/`, `retest-results.json`, `review.json` (MERGE), `verify-manual-founder.md`
       (checklist HP incognito + reload ×2; verify founder wajib sebelum production gate T5).
-- [ ] **`/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only` hanya
+- [x] **`/ecc-review` = MERGE**: nol temuan blokir; `git diff --name-only` hanya
       `reports-daily.tsx` (query), `tests/f-dev1-fix.spec.ts`, evidence, plan, docs penutup;
       nol file LOCKED; nol secret/PII.
-- [ ] **Docs penutup staging**: plan `[x]`, `AGENTS.md` status F-DEV1 fix staging,
+- [x] **Docs penutup staging**: plan `[x]`, `AGENTS.md` status F-DEV1 fix staging,
       `LESSONS-LEARNED.md` **#145** append-only; nol edit `docs/SSOT`/desain.
 - [ ] **T5 production terpisah**: verify manual founder HP (incognito + reload ×2) → ACC
       eksplisit → `production.yml` → smoke produksi 0 console 400 + produk/foto/total tampil
@@ -255,8 +255,11 @@ memakai rollback target produce tercatat di evidence produksi.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **Import & argumen `moneyMultiply`:** brief T2 mencontohkan `@/lib/money` (file tidak ada) dan urutan `(qty, harga_satuan)`; implementasi memakai `@gerailo/shared` (existing) dan `moneyMultiply(row.harga_satuan ?? "0", row.qty)` sesuai signature `money.ts` (amount, quantity) — sesuai plan; nol file shared/`money.ts` disentuh.
+- **Real staging fixture tanpa foto:** produk pada order piutang staging `TEST-UI` memiliki `foto_paths` kosong → `imageCount=0` fallback ikon graceful; bukti foto tampil berasal dari fixture Siti GS-F4 (join `products(foto_paths)` + storage mock PNG naturalWidth=1).
+- **T3 docs deploy:** Worker Version ID staging berubah `ddb9c3b1-3268-41ad-9fea-d752ab113f83` → `9d8b5c43-dd30-4723-a78b-0c5e6f171f81` pada deploy docs T3 dengan bundle sama `index-BE65o9jS.js` (perilaku wrangler; pola #133/#134).
+- **Verify manual founder:** agent-assist incognito viewport 390×844 + reload ×2 (3 run identik) hijau; verify founder HP fisik + ACC production T5 tetap gate terpisah.
 
 ## Review (diisi setelah `/ecc-review`)
 
-- —
+- **Verdict: MERGE (18 Des 2026; `docs/evidence/f-dev1-fix/review.json` CEK1–CEK10; nol temuan blokir).** Scope bug fix only `apps/web/src/routes/reports-daily.tsx` query `produkPiutang` (+5/-4) + test/evidence/docs; RED T1 (36fc4a1) vs `index-C0Oasgmv.js` → GREEN T3 (86e8d8b) 5/5 vs `index-BE65o9jS.js`; real staging read-only 0 console 400 + 77/77 info produk; regresi guard 10/10 + smoke ringan 18/18; CI T1–T3 4/4; angka kanonik Vitest 548/76 · pgTAP 32/942 tetap; nol edit area LOCKED; T5 production terpisah menunggu verify founder HP + ACC.

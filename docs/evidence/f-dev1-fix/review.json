@@ -1,0 +1,105 @@
+{
+  "stamp": "fdev1-fix-review-18dec",
+  "stamp_tanggal": "18 Des 2026",
+  "shotDir": "docs/evidence/f-dev1-fix/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "18 Des 2026",
+  "ruang_lingkup": "F-DEV1 FIX (bug fix query produkPiutang console 400) = T1 36fc4a1 (spec RED + plan + red-run) -> T2 a5a9151 (fix query apps/web/src/routes/reports-daily.tsx) -> T3 86e8d8b (GREEN + evidence staging) -> T4 (review + docs penutup staging). Aplikasi HANYA apps/web/src/routes/reports-daily.tsx (import moneyMultiply + query select + row mapping, +5/-4); lainnya tests/f-dev1-fix.spec.ts, docs/evidence/f-dev1-fix/**, plans/W4-F-DEV1-FIX.md, AGENTS.md, LESSONS-LEARNED.md. NOL @theme/index.css/components/**/shared/Worker/packages/migrations/RPC/jurnal/RLS/money.ts/enum/vite.config.ts/main.tsx/routing/docs SSOT/design/stitch/**.",
+  "bundle": "pra-fix index-C0Oasgmv.js (staging) -> pasca-fix index-BE65o9jS.js (staging)",
+  "ciRun": "50202282785 @ 36fc4a1 (T1 4/4) -> 50204303659 @ a5a9151 (T2 4/4) -> 50255381472 @ 86e8d8b (T3 4/4)",
+  "versionId": "ddb9c3b1-3268-41ad-9fea-d752ab113f83 (deploy kode T2); 9d8b5c43-dd30-4723-a78b-0c5e6f171f81 (deploy docs T3, bundle sama)",
+  "rollback": "6f82221f-da0d-46bf-96a9-39de65140b66 (deploy staging CI T1 50202282785 @ 36fc4a1; bundle index-C0Oasgmv.js)",
+  "angka_test": {
+    "pgTAP": "Files=32, Tests=942 (dari log CI 50255381472 - tetap, nol DB/migrasi)",
+    "vitest": "548 passed (76 file) - dari log CI 50255381472 (nol Vitest baru)",
+    "redSpec": "tests/f-dev1-fix.spec.ts GS-F0-GS-F4: GS-F0 PASS; GS-F1 FAIL consoleErrors=3 (400); GS-F2 FAIL fallback Order #ORD-20261218-001; GS-F3 FAIL total Rp140.000 vs Rp225.000; GS-F4 FAIL img count=0 (vs bundle pra-fix index-C0Oasgmv.js)",
+    "greenSpec": "tests/f-dev1-fix.spec.ts GS-F0-GS-F4: 5/5 PASS, 0 FAIL (vs bundle pasca-fix index-BE65o9jS.js; GS-F1 consoleErrors=0 orderItems400=0 request valid 200; GS-F2 Sambal Uji; GS-F3 Rp225.000 75000x3 money.ts; GS-F4 img natural=1 + null graceful)",
+    "realStagingReadOnly": "Tanpa intercept REST; HP 390x844 + desktop 1366x900; consoleErrors 0; order_items [200]; badResponses 0; 77/77 item info produk; sample Sambal Uji DP Diterima / Rp50.000; imageCount 0 karena foto_paths produk order real staging kosong (fallback graceful)",
+    "verifyFounderAgent": "Incognito context baru viewport 390x844 + reload x2 (3 run): identik - bundle index-BE65o9jS.js, consoleErrors 0, order_items [200], badResponses 0, 77/77 info produk",
+    "regresi": "scripts/probe-guard-publik-m1x.mjs 10/10 PASS; scripts/smoke-tahap-c-ringan.mjs 18/18 PASS",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing; typecheck/build/check:mojibake OK)"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T0 plan ikut T1; T1 36fc4a1 (spec + plan + red-run) -> T2 a5a9151 (reports-daily.tsx fix) -> T3 86e8d8b (GREEN evidence staging) -> T4 docs penutup staging. Total 4 commit staging; nol edit kode lain."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=32, Tests=942; Vitest 548 passed (76 file); CI T1 50202282785 @ 36fc4a1 4/4, T2 50204303659 @ a5a9151 4/4, T3 50255381472 @ 86e8d8b 4/4; bundle pra index-C0Oasgmv.js -> pasca index-BE65o9jS.js; Worker ddb9c3b1-... (kode) / 9d8b5c43-... (docs T3, bundle sama); rollback 6f82221f-... - semuanya dari log CI hijau."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "T1 dijalankan SEBELUM T2 di-push vs bundle staging pra-fix index-C0Oasgmv.js: GS-F0 PASS hash cocok; GS-F1 FAIL consoleErrors=3 (HTTP 400); GS-F2 FAIL fallback Order #ORD-20261218-001; GS-F3 FAIL total Rp140.000 vs Rp225.000; GS-F4 FAIL img count=0. Setelah T2, GREEN 5/5 vs bundle baru index-BE65o9jS.js; tidak ada klaim GREEN tanpa RED."
+    },
+    {
+      "nama": "CEK4 scope & area terlarang nol",
+      "lulus": true,
+      "detail": "git diff --name-only 87300b8..86e8d8b + T4 docs: hanya apps/web/src/routes/reports-daily.tsx (T2; +5/-4: import moneyMultiply, select kolom nyata, mapping products).nama/foto_paths[0], moneyMultiply(harga_satuan,qty)), tests/f-dev1-fix.spec.ts, docs/evidence/f-dev1-fix/**, plans/W4-F-DEV1-FIX.md, AGENTS.md, LESSONS-LEARNED.md. Nol apps/worker, packages/**, migrasi/RPC/RLS/jurnal, money.ts, @theme, index.css, components/**, shared, vite.config.ts, main.tsx, routing, docs/SSOT, design/stitch."
+    },
+    {
+      "nama": "CEK5 kualitas fix & aturan uang",
+      "lulus": true,
+      "detail": "Select schema-akurat 0003: order_id,product_id,qty,harga_satuan,products(nama,foto_paths),orders!inner(business_id); nama = (products?.nama ?? '').trim() || 'Produk'; foto = products?.foto_paths?.[0] ?? null -> urlGambarPublik; subtotal = moneyMultiply(harga_satuan ?? '0', qty) via @gerailo/shared/money.ts (BIGINT; tanpa Number() pada uang); agregasi multi-item '+N lainnya' & scope business_id dipertahankan; query read-only."
+    },
+    {
+      "nama": "CEK6 cakupan golden test + real staging",
+      "lulus": true,
+      "detail": "GS-F0-GS-F4 fixture Siti (ACCOUNTING-RULES: 3x75.000=225.000; total 240.000; DP 100.000; piutang 140.000) via route intercept schema-akurat (order_items invalid select -> 400 42703; valid -> 200 tanpa key invalid; storage PNG 1x1). Verifikasi read-only real staging (tanpa intercept) HP+desktop: consoleErrors 0, order_items 200, badResponses 0, 77/77 info produk; foto real fixture kosong -> fallback graceful (foto tampil diuji GS-F4)."
+    },
+    {
+      "nama": "CEK7 PII/secret bersih",
+      "lulus": true,
+      "detail": "Scan evidence/log/JSON: nol nilai kunci/secret, nol JWT, nol URL DB; fixture sintetis (Maya Uji, telepon uji) + staging TEST-UI; screenshot tanpa PII nyata; token/sesi tidak disimpan di repo (file temp)."
+    },
+    {
+      "nama": "CEK8 regresi + gates",
+      "lulus": true,
+      "detail": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18; verify founder agent (incognito + reload x2) 3 run identik 0 error/77 info produk; lint 0 error (9 warning pre-existing), typecheck, build, mojibake hijau; Vitest 548 & pgTAP 32/942 tetap; nol DB/migrasi."
+    },
+    {
+      "nama": "CEK9 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "Evidence docs/evidence/f-dev1-fix/: README.md, red-run/, green-run/ (retest-results.json 5/5 + hasil-green.json + log + AFTER screenshot), staging/hasil-staging.json + real-staging-readonly.json + verify-founder-agent.json + regresi guard/ringan, screenshots/ HP 390x844 + desktop 1366x900, verify-manual-founder.md, review.json MERGE. Tidak ada production deploy/tag; T5 production gate terpisah menunggu verify founder HP + ACC eksplisit."
+    },
+    {
+      "nama": "CEK10 docs penutup + provenance",
+      "lulus": true,
+      "detail": "Plan T0-T4 [x] status SELESAI STAGING, REVIEW MERGE (+ deviasi/review terisi); AGENTS.md status F-DEV1 fix staging; LESSONS-LEARNED.md #145 append-only; nol edit docs/SSOT/desain. T4 CI run dicatat di laporan akhir."
+    }
+  ],
+  "temuan": [
+    {
+      "id": "F1",
+      "jenis": "penyesuaian-implementasi",
+      "blokir": false,
+      "detail": "Brief T2 mencontohkan import moneyMultiply dari '@/lib/money' dan urutan argumen (qty, harga_satuan); file @/lib/money tidak ada dan signature money.ts = moneyMultiply(amount, quantity). Implementasi memakai import existing @gerailo/shared dan memanggil moneyMultiply(row.harga_satuan ?? '0', row.qty) sesuai plan; nol file shared/money.ts disentuh."
+    },
+    {
+      "id": "F2",
+      "jenis": "data-state-fixture",
+      "blokir": false,
+      "detail": "Verifikasi real staging: produk pada order piutang fixture TEST-UI memiliki foto_paths kosong -> imageCount 0 (fallback ikon graceful). Bukti foto tampil berasal dari fixture Siti GS-F4 (join products(foto_paths) + storage mock 1x1 PNG naturalWidth=1)."
+    },
+    {
+      "id": "F3",
+      "jenis": "provenance",
+      "blokir": false,
+      "detail": "Deploy docs T3 (86e8d8b) menghasilkan Worker Version ID baru 9d8b5c43-dd30-4723-a78b-0c5e6f171f81 dengan bundle sama index-BE65o9jS.js (wrangler deploy per push; pola #133/#134)."
+    },
+    {
+      "id": "F4",
+      "jenis": "gate-berikut",
+      "blokir": false,
+      "detail": "Verify manual founder HP fisik (incognito + reload x2) dan production gate T5 belum dilakukan; agent-assist incognito viewport 390x844 + reload x2 hijau (3 run). T5 menunggu verify founder + 'ACC production T5' eksplisit."
+    }
+  ],
+  "catatan_jujur": [
+    "Semua angka dari log CI hijau & run staging aktual; RED T1 tersimpan.",
+    "Tidak ada production deploy/tag di T1-T4; Go-Publish gate Track D terpisah.",
+    "Verifikasi T3 memakai mock schema-akurat + real staging read-only (tanpa intercept) untuk menutup risiko mock-vs-PostgREST."
+  ]
+}

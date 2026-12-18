@@ -1,0 +1,40 @@
+{
+  "stamp": "2026-12-18T08:27:28.830Z",
+  "lingkungan": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "mode": "inspeksi incognito (context baru, SW blocked) viewport 390x844 + reload x2",
+  "runs": [
+    {
+      "run": "awal (incognito viewport 390x844)",
+      "bundle": "index-BE65o9jS.js",
+      "consoleErrors": 0,
+      "orderItemsStatuses": [
+        200
+      ],
+      "badResponses": [],
+      "itemCount": 77,
+      "productInfoCount": 77
+    },
+    {
+      "run": "reload-1",
+      "bundle": "index-BE65o9jS.js",
+      "consoleErrors": 0,
+      "orderItemsStatuses": [
+        200
+      ],
+      "badResponses": [],
+      "itemCount": 77,
+      "productInfoCount": 77
+    },
+    {
+      "run": "reload-2",
+      "bundle": "index-BE65o9jS.js",
+      "consoleErrors": 0,
+      "orderItemsStatuses": [
+        200
+      ],
+      "badResponses": [],
+      "itemCount": 77,
+      "productInfoCount": 77
+    }
+  ]
+}
