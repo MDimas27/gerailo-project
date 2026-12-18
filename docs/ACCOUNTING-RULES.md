@@ -108,3 +108,43 @@ internal (`_journal_event('T9')` → 6-6040), bukan jalur order.
 Gunakan "laporan keuangan **mengacu SAK EMKM**" sampai validasi praktisi (bulan ke-2).
 Laporan wajib SAK EMKM = posisi keuangan + laba rugi + CaLK; arus kas = fitur
 manajerial, bukan bagian klaim kepatuhan.
+
+## Work Order / Jasa & Proyek (Fase 7 — ACC Blueprint v2.9, 19 Des 2026)
+
+> Mengamendemen **khusus modul Work Order**; aturan Order Mode (termasuk pengakuan
+> pendapatan saat `DIKIRIM` pada butir 5) **tidak berubah**. Acuan lengkap:
+> `docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md`.
+
+- **Satu mesin jurnal**: Work Order memakai mesin double-entry yang sama (bukan modul
+  terpisah); jurnal tetap immutable; koreksi/batal/reversi lewat entri reversi; debit =
+  kredit dijaga ganda (assertion RPC + constraint trigger DEFERRED); posting hanya via
+  `post_journal`/`_journal_event` (whitelist kejadian diperluas untuk Tj1–Tj5) —
+  **dilarang menyalin logika `_post_payment`**.
+- **Tanpa akun COA baru**: pemetaan memakai akun existing — `5-5010` = **HPP Jasa**,
+  `6-6020` = **Biaya Tenaga**, `2-2020` = **Utang Supplier**; akun lain mengikuti COA
+  existing (Kas/Bank 1-1010/1-1020, Piutang usaha 1-1030, Persediaan 1-1040, UMP 2-2010,
+  Pendapatan 4-4010, Beban operasional 6-6040).
+- **Pengakuan pendapatan Work Order**: nilai proyek diakui sebagai omzet **HANYA saat
+  status `completed` final — Owner review → `mark completed`** (teknisi dibatasi
+  `in_progress → completed`; aksi final pemicu jurnal adalah Owner/Admin setelah review
+  bukti). **DP bukan pendapatan** — mengendap di UMP `2-2010` sampai completion.
+- **HPP Jasa** = `material_cost` + `technician_fee` (input per work order), tanpa payroll
+  atau stok gudang rumit.
+- **Pembayaran**: `work_payments` = satu-satunya sumber kebenaran (RPC atomik);
+  `work_orders.dp_received` / `payment_status` = cache saja. Status pembayaran
+  independen dari progres kerja (`unpaid`/`dp_received`/`pending`/`paid`).
+
+| Event | Kejadian | Debit | Kredit |
+|---|---|---|---|
+| Tj1 | DP Diterima (Work Order) | Kas/Bank (1-1010/1-1020) | Uang Muka Pelanggan (2-2010) |
+| Tj2 | Selesai & Serah Terima: Revenue (dipicu Owner `mark completed` final) | UMP (2-2010) + Piutang (1-1030) | Pendapatan Jasa (4-4010) |
+| Tj3 | Selesai & Serah Terima: HPP Jasa | HPP Jasa (5-5010) | Persediaan Material (1-1040) / Biaya Tenaga (6-6020) |
+| Tj4 | Pelunasan Diterima | Kas/Bank (1-1010/1-1020) | Piutang Usaha (1-1030) |
+| Tj5 | Biaya Operasional (material, upah teknisi) | HPP Jasa (5-5010) / Beban Operasional (6-6040) | Kas/Bank / Utang Supplier (2-2020) |
+
+- **Koreksi mundur dari `completed`**: jurnal Tj2/Tj3 wajib direversi (entri reversi;
+  tidak pernah UPDATE/DELETE) — detail guard transisi ditetapkan technical spec.
+- **Golden test wajib (di technical spec + implementasi)**: seimbang ganda untuk
+  Tj1–Tj5, DP bukan pendapatan, revenue hanya saat completed final Owner, HPP jasa =
+  material + upah, reversi koreksi mundur, isolasi RLS teknisi/keuangan; fixture angka
+  final ditetapkan technical spec.

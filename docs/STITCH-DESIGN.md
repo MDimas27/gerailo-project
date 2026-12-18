@@ -49,11 +49,11 @@ hanya menyentuh lapisan presentasi.
 | konfirmasi_selesai_pembukuan | **BACKLOG C (freeze)** — interstitial dampak pembukuan | Target omzet + minta ulasan = FITUR-BARU; kartu dampak (kas/piutang) = baca view existing, nanti di G6 |
 | template_pesan_wa | **BACKLOG C - ARSIP (17 Des 2026)** (freeze, bukan SSoT aktif) - pustaka template WhatsApp | Template per-status SUDAH ada (`wa-update.ts`, dipakai tombol share); layar pustaka + template kustom + voucher = TIDAK di blueprint |
 | rating_ulasan_pembeli | **BACKLOG C — non-kanonik §7.4.10 (DITOLAK)** | Rating/ulasan TIDAK ada sumber data ulasan di kit; aset disimpan, tidak diimplementasi |
-| pelacakan_pekerjaan_work_mode | **BACKLOG C — blueprint §5.2 Work Mode (backlog pengembangan berikutnya)** | Tracking pekerjaan untuk bisnis jasa; TIDAK di scope launch |
-| katalog_layanan_work_mode | **BACKLOG C — blueprint §5.2** | Katalog layanan/"mulai dari" untuk bisnis jasa; TIDAK di scope launch |
-| detail_progres_pekerjaan | **BACKLOG C — blueprint §5.2** | Update progres + foto lapangan untuk Work Mode |
-| pekerjaan_selesai_serah_terima | **BACKLOG C — blueprint §5.2** | Serah terima + POD pekerjaan untuk Work Mode |
-| onboarding_cepat_30_detik | **M1 Extended E6 + W4-0033 — diimplementasi** (`/onboarding-cepat`, 16 Des) | 1 layar "Setup Cepat • Cuma 30 Detik" (C1); **3 kartu radio jenis usaha** Jual Produk (`produk`), Jasa & Proyek (`jasa`), Keduanya (Produk + Jasa) (`campur`, badge "Populer") — default terpilih `campur` mengikuti Stitch, whitelist `create_business` 0033 (3 baru + 4 legacy), fitur Work Mode tetap backlog §5.2; tanpa multi metode bayar (C3); checkbox contoh order tidak pre-check; "Lewati dulu" → `/onboarding` (C7); teks marketing ACC 15 Des |
+| pelacakan_pekerjaan_work_mode | **FASE 7 WORK ORDER — SSoT AKTIF (IN; ACC Blueprint v2.9 19 Des 2026)** | Pelacakan Publik `/t/{token}` — Work Order (Jasa/Proyek) masuk MVP publish |
+| katalog_layanan_work_mode | **BACKLOG C — di luar scope Fase 7 (ACC v2.9)** | Katalog Layanan Publik = BACKLOG (keputusan founder #9) |
+| detail_progres_pekerjaan | **FASE 7 WORK ORDER — SSoT AKTIF (IN; ACC Blueprint v2.9 19 Des 2026)** | Detail & Update Progres Pekerjaan — referensi desain; acuan versi final ditetapkan technical spec bersama `detail_update_progres_pekerjaan` |
+| pekerjaan_selesai_serah_terima | **FASE 7 WORK ORDER — SSoT AKTIF (IN; ACC Blueprint v2.9 19 Des 2026)** | Selesai & Serah Terima — foto after wajib ≥1, nama penerima, stempel waktu |
+| onboarding_cepat_30_detik | **M1 Extended E6 + W4-0033 — diimplementasi** (`/onboarding-cepat`, 16 Des) | 1 layar "Setup Cepat • Cuma 30 Detik" (C1); **3 kartu radio jenis usaha** Jual Produk (`produk`), Jasa & Proyek (`jasa`), Keduanya (Produk + Jasa) (`campur`, badge "Populer") — default terpilih `campur` mengikuti Stitch, whitelist `create_business` 0033 (3 baru + 4 legacy), fitur Work Mode diaktifkan sebagai Fase 7 MVP publish via amendemen v2.9 (ACC 19 Des 2026); tanpa multi metode bayar (C3); checkbox contoh order tidak pre-check; "Lewati dulu" → `/onboarding` (C7); teks marketing ACC 15 Des |
 | landing_page_v4 | **BACKLOG C — pascalaunch** | Landing marketing desktop (hero, sebelum-sesudah, 3 pilar, harga Starter/Pro Rp49rb) — pengganti/penyempurna `/mulai` minimal; konten harga = kandidat review legal/billing |
 | design system | **BACKLOG C — tokens** | Instance Design System (DESIGN_V2) tidak terekspor otomatis via MCP (htmlCode n/a); token terbaca dari `code.html` per layar (identik §2 UI-UX) |
 
@@ -70,13 +70,16 @@ hanya menyentuh lapisan presentasi.
 | pusat_notifikasi | **BACKLOG C - ARSIP (17 Des 2026)** (FITUR-BARU, belum ada sumber data) | Tidak diimplementasi; data contoh desain bukan fixture test |
 | konfirmasi_pesanan_ke_whatsapp | Selaras M8/M4 (template WA existing) | Backlog poles |
 | konfirmasi_selesai_update_keuangan | **BACKLOG C** (interstitial dampak pembukuan) | Tidak diimplementasi |
-| form_tambah_produk_layanan_hpp · detail_layanan_quick_brief_wa · detail_update_progres_pekerjaan | **BACKLOG C** (Work Mode §5.2) | Tidak diimplementasi; form produk M2 existing tetap |
+| form_tambah_produk_layanan_hpp · detail_layanan_quick_brief_wa | **BACKLOG C** (di luar scope Fase 7; ACC v2.9) | Tidak diimplementasi; form produk M2 existing tetap (Detail Layanan Quick-Brief = BACKLOG) |
+| detail_update_progres_pekerjaan | **FASE 7 WORK ORDER — SSoT AKTIF (IN; ACC Blueprint v2.9 19 Des 2026)** | Detail & Update Progres Pekerjaan — layar IN Fase 7 |
 | landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm | **BACKLOG C pascalaunch** | `/mulai` minimal tetap |
 | template_pesan_whatsapp_operasional | **BACKLOG C - ARSIP (17 Des 2026)** | Template per-status sudah ada di `wa-update.ts`; tidak diimplementasi ulang |
 | logo_splash_screen_gerailo · favicon_address_bar_gerailo_64x64 · icon_pwa_homescreen_gerailo_512x512 · image_2f71fc.png · screen_e68d36.png | Aset brand (sudah terpasang 23 Nov/7 Des) | Sumber ekspor; tidak memicu perubahan kode |
 | design_system.md · panduan_desain_ui_ux_umkm_whatsapp.md · gerailo_blueprint.md | Dokumen referensi (bukan layar) | Token final = `apps/web/src/index.css @theme` |
 
 **Catatan 17 Des 2026 (ACC founder Gate PREP Opsi C):** `pusat_notifikasi`, `template_pesan_wa`, `template_pesan_whatsapp_operasional` = **ARSIP — BACKLOG C (bukan SSoT aktif)**; tidak diimplementasi dan data contoh desain tidak boleh menjadi fixture test. Buka kembali hanya lewat ACC eksplisit + amendemen blueprint v2.9; badge notifikasi `HeaderToko` tetap DITOLAK; label "Segera hadir" tidak dipakai.
+
+**Catatan 19 Des 2026 (ACC Blueprint v2.9 — Opsi B Expand MVP Scope):** Work Order (Jasa/Proyek) masuk **MVP publish** sebagai Fase 7; acuan lengkap `docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md`. Layar **IN** fase ini: Mode Switcher `/orders` (di layar kelola pesanan existing), Detail & Update Progres (`detail_update_progres_pekerjaan` / referensi `detail_progres_pekerjaan`), Pelacakan Publik `/t/{token}` (`pelacakan_pekerjaan_work_mode`), Selesai & Serah Terima (`pekerjaan_selesai_serah_terima`). **BACKLOG**: Katalog Layanan Publik (`katalog_layanan_work_mode`), Detail Layanan Quick-Brief (`detail_layanan_quick_brief_wa`), `form_tambah_produk_layanan_hpp`. Data contoh desain bukan fixture test (no-fabrication); ikon Lucide only; copy Landing v4 "Segera hadir" Work Mode dipertahankan sampai deploy produksi Work Order.
 
 ### Mapping ikon Material Symbols → Lucide (M1 K11 — dokumentasi, bukan file runtime)
 
