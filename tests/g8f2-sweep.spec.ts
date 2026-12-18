@@ -4,6 +4,10 @@
 // per halaman (presence). RED = catat lulus=false dengan nilai lama eksak.
 // Halaman: Beranda (GS1–GS4) · Pesanan (GS5–GS7) · Produk (GS8) ·
 // Pengaturan (GS9) · Smart Paste (GS10).
+// Refresh suite-basi (ACC 18 Des 2026): Tahap B diselaraskan ke implementasi live —
+// katalog G8i (strip bg-[#edf4ff]/70 + CTA "Pesan via WA" bg-[#005c55]), chip kurir
+// buyer (rounded-full bg-secondary-container), rute auth M1 (/auth/login). Guard
+// bundle GS0/GS0b + state-kosong dipertahankan. Tahap C = file terpisah (tidak disentuh).
 import { chromium, expect, test, type Browser, type Locator, type Page } from "@playwright/test";
 import { mkdirSync, writeFileSync } from "node:fs";
 
@@ -67,15 +71,28 @@ test.beforeAll(async () => {
 
 test.afterAll(async () => {
   writeFileSync(
-    `${EVIDENCE}/hasil-red.json`,
-    JSON.stringify({ mode: "RED-vs-pra-sweep", bundleHarap, hasil }, null, 2),
+    `${EVIDENCE}/retest-results.json`,
+    JSON.stringify(
+      {
+        stamp: new Date().toISOString(),
+        shotDir: EVIDENCE,
+        perangkat: "desktop chromium (SMOKE_DESKTOP=1, viewport 390x844)",
+        lingkungan: baseURL,
+        bundle: bundleHarap,
+        catatan:
+          "G8f-2 Tahap A/B refresh suite-basi (ACC 18 Des 2026) — bundle hash GS0/GS0b + computed-style + fungsi ringan; bukan Tahap C.",
+        results: hasil,
+      },
+      null,
+      2,
+    ),
     "utf8",
   );
   await browser?.close();
 });
 
-test("G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep", async () => {
-  // GS0 — bundle HARUS pra-sweep (RED-overtake guard, #115-1).
+test("G8f-2 Tahap A: computed-style GS1-GS10 vs bundle staging", async () => {
+  // GS0 — bundle HARUS bundle staging yang diverifikasi (anti RED-overtake, #115-1).
   await gotoCachebuster("/");
   await page.evaluate(async () => {
     if ("serviceWorker" in navigator) {
@@ -93,9 +110,9 @@ test("G8f-2 RED Tahap A: computed-style GS1-GS10 vs bundle pra-sweep", async () 
     .first()
     .getAttribute("src");
   const bundleOk = bundleAktual === `/assets/${bundleHarap}`;
-  catat("GS0 bundle pra-sweep", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarap}`);
+  catat("GS0 bundle", bundleOk, `aktual=${bundleAktual} harap=/assets/${bundleHarap}`);
   if (!bundleOk) {
-    throw new Error(`RED-overtake: bundle bukan pra-sweep (${bundleAktual} != ${bundleHarap})`);
+    throw new Error(`Bundle mismatch: ${bundleAktual} != ${bundleHarap}`);
   }
 
   // ===== Beranda =====
@@ -254,14 +271,14 @@ async function restTahapB(metode: string, path: string, jwt: string): Promise<{ 
   return { status: res.status, data: teks.length > 0 ? JSON.parse(teks) : null };
 }
 
-test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () => {
-  // GS0b — bundle HARUS pra-sweep Tahap B (anti RED-overtake).
+test("G8f-2 Tahap B: GS11-GS14 + auth ringan vs bundle staging", async () => {
+  // GS0b — bundle HARUS bundle staging yang diverifikasi (anti RED-overtake).
   await gotoCachebuster("/");
   const bundleAktualB = await page.locator("script[src*='index-']").first().getAttribute("src");
   const bundleOkB = bundleAktualB === `/assets/${bundleHarap}`;
-  catat("GS0b bundle pra-sweep Tahap B", bundleOkB, `aktual=${bundleAktualB} harap=/assets/${bundleHarap}`);
+  catat("GS0b bundle Tahap B", bundleOkB, `aktual=${bundleAktualB} harap=/assets/${bundleHarap}`);
   if (!bundleOkB) {
-    throw new Error(`RED-overtake Tahap B: bundle bukan pra-sweep (${bundleAktualB} != ${bundleHarap})`);
+    throw new Error(`Bundle mismatch Tahap B: ${bundleAktualB} != ${bundleHarap}`);
   }
 
   // jwt + slug + token (dinamis; scope business_id #118-5)
@@ -295,9 +312,12 @@ test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () 
     for (const status of ["DIKIRIM", "SIAP_DIKIRIM", "DP_DITERIMA", "DIKONFIRMASI"]) {
       if (!ids.length) break;
       const inList = `(${ids.join(",")})`;
+      // GS13 chip kurir hanya render saat dalam pengiriman + kurir terisi — pilih
+      // order DIKIRIM ber-kurir (guard state-kosong #117-7).
+      const filterKurir = status === "DIKIRIM" ? "&kurir_nama=not.is.null" : "";
       const o = (await restTahapB(
         "GET",
-        `orders?select=share_token,kurir_nama&business_id=in.${inList}&status=eq.${status}&share_token=not.is.null&order=created_at.desc&limit=1`,
+        `orders?select=share_token,kurir_nama&business_id=in.${inList}&status=eq.${status}&share_token=not.is.null&order=created_at.desc&limit=1${filterKurir}`,
         jwt,
       )) as { data: { share_token: string; kurir_nama: string | null }[] };
       const ord = (o.data ?? [])[0];
@@ -314,7 +334,10 @@ test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () 
   // ===== Katalog publik /toko/:slug =====
   if (slug) {
     await gotoCachebuster(`/toko/${slug}`);
-    const ctaKatalog = page.locator("div[class*='bg-surface-container-low'] a, div[class*='bg-surface-container-low'] button").first();
+    // G8i (katalog fidelity): kartu produk memakai strip bg-[#edf4ff]/70 + CTA
+    // "Pesan via WA" bg-[#005c55] text-white (kelas bg-surface-container-low lama
+    // tidak ada lagi) — selector diselaraskan ke implementasi live (ACC 18 Des 2026).
+    const ctaKatalog = page.locator('a:has-text("Pesan via WA")').first();
     await expect(ctaKatalog).toBeVisible({ timeout: 30_000 });
 
     // GS11 — CTA ringkas kartu: bg-primary text-on-primary font-label-md 13px
@@ -350,12 +373,17 @@ test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () 
   const tokenG = (page as unknown as { __tokenG8f2?: string }).__tokenG8f2;
   if (tokenG) {
     await gotoCachebuster(`/t/${tokenG}`);
-    const kartuStatus = page.locator("div:has(p:text('Status terkini'))").first();
+    // Card = <section> (components/ui/card.tsx) — scope ke section yang memuat
+    // heading "Status terkini" (bukan div ancestor terluar).
+    const kartuStatus = page
+      .locator("section", { has: page.getByText("Status terkini", { exact: true }) })
+      .first();
     await expect(kartuStatus).toBeVisible({ timeout: 30_000 });
 
     // GS13 — chip kurir (kondisional): bg-secondary-container text-on-secondary-container
-    // (pelacakan_pesanan_pembeli/code.html — bg-secondary-container ... uppercase font-semibold).
-    const chipKurir = kartuStatus.locator("span.rounded-md").first();
+    // (pelacakan_pesanan_pembeli/code.html — bg-secondary-container ... uppercase font-semibold;
+    // UI-STITCH-2/G8f-2: chip rounded-full — selector lama span.rounded-md basi).
+    const chipKurir = kartuStatus.locator('span[class~="bg-secondary-container"]').first();
     if ((await chipKurir.count()) > 0) {
       await cekGaya("GS13 chip kurir bg-secondary-container", chipKurir, "backgroundColor", "rgb(189, 236, 226)");
       await cekGaya("GS13 chip kurir teks on-secondary-container", chipKurir, "color", "rgb(65, 108, 101)");
@@ -378,9 +406,20 @@ test("G8f-2 RED Tahap B: GS11-GS14 + auth ringan vs bundle pra-sweep", async () 
   }
 
   // ===== Auth + mulai (fungsi ringan, halaman publik) =====
-  await gotoCachebuster("/auth");
-  const authTeks = (await page.locator("main, body").first().innerText({ timeout: 20_000 }).catch(() => "")) || "";
+  // M1 Auth: rute login kini /auth/login (rute /auth lama → NotFound). Konteks utama
+  // sudah punya sesi (AuthPage → redirect "/"), jadi uji halaman auth di konteks anon baru.
+  const ctxAnon = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const pageAnon = await ctxAnon.newPage();
+  await pageAnon.goto(`${baseURL}/auth/login?b=${Date.now()}`, {
+    waitUntil: "domcontentloaded",
+    timeout: 60_000,
+  });
+  await expect(pageAnon.getByRole("button", { name: /Kirim Kode Masuk/ })).toBeVisible({
+    timeout: 20_000,
+  });
+  const authTeks = (await pageAnon.locator("main, body").first().innerText().catch(() => "")) || "";
   catat("GS-b auth halaman render", authTeks.trim().length > 40, `panjang teks=${authTeks.length}`);
+  await ctxAnon.close();
   await gotoCachebuster("/mulai");
   const mulaiTeks = (await page.locator("main, body").first().innerText({ timeout: 20_000 }).catch(() => "")) || "";
   catat("GS-b mulai halaman render", mulaiTeks.trim().length > 20, `panjang teks=${mulaiTeks.length}`);
