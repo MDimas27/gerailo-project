@@ -1,0 +1,16 @@
+{
+  "stamp": "084117",
+  "shotDir": "screenshots",
+  "results": [
+    {
+      "nama": "CEK0 bundle staging",
+      "lulus": true,
+      "detail": "index-UHCWVzxZ.js"
+    },
+    {
+      "nama": "CEK1 mode switcher tampil",
+      "lulus": false,
+      "detail": "teks=\"\""
+    }
+  ]
+}
