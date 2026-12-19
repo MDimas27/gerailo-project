@@ -14,6 +14,8 @@ import { Card } from "@/components/ui/card";
 import { HeaderToko } from "@/components/header-toko";
 import { usePrimaryBusiness } from "@/hooks/use-primary-business";
 import { useOrders, type OrderRecord } from "@/hooks/use-orders";
+import { useWorkOrderMembers } from "@/hooks/use-work-orders";
+import { useAuth } from "@/lib/auth";
 import { urlGambarPublik } from "@/lib/katalog-media";
 import {
   labelWorkLane,
@@ -23,6 +25,7 @@ import {
   workLane,
   type FilterLane,
 } from "@/lib/order-presentation";
+import { TabWorkOrders } from "./tab-work-orders";
 
 /** Nomor wa.me dari telepon bebas format (pola sama dengan halaman transaksi). */
 function nomorWhatsApp(kontak: string): string | null {
@@ -204,48 +207,16 @@ function OrderCard({ order }: { order: OrderRecord }) {
   );
 }
 
-export function OrdersPage() {
-  const { business, isPending, error } = usePrimaryBusiness();
+/** Mode Produk/Semua: perilaku daftar pesanan existing TIDAK berubah. */
+function DaftarPesananProduk({ businessId }: { businessId: string | undefined }) {
   const [lane, setLane] = useState<FilterLane>("SEMUA");
   const [cari, setCari] = useState("");
-  const orders = useOrders(business?.id, { status: "SEMUA" });
-
-  if (isPending) {
-    return <p className="p-6 font-body-sm text-body-sm text-text-secondary">Memuat usaha...</p>;
-  }
-
-  if (error) {
-    return (
-      <p role="alert" className="p-6 font-body-md font-medium text-status-danger">
-        Gagal memuat data usaha. Coba muat ulang halaman.
-      </p>
-    );
-  }
-
-  if (!business) {
-    return <Navigate to="/onboarding" replace />;
-  }
-
+  const orders = useOrders(businessId, { status: "SEMUA" });
   const semuaOrder = orders.data ?? [];
   const daftar = saringPesanan(semuaOrder, { lane, kataKunci: cari });
 
   return (
-    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
-      <HeaderToko
-        judul="Pesanan"
-        deskripsi="Kerjakan pesanan satu per satu, dari baru sampai selesai"
-        kembali={{ to: "/", label: "← Beranda" }}
-        aksi={
-          <Link
-            className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
-            to="/orders/new"
-          >
-            <Plus aria-hidden="true" className="size-4" />
-            Order baru
-          </Link>
-        }
-      />
-
+    <section className="flex flex-col gap-5" data-testid="order-mode-heading">
       <label className="relative block">
         <Search
           aria-hidden="true"
@@ -323,6 +294,110 @@ export function OrdersPage() {
           <OrderCard key={order.id} order={order} />
         ))}
       </div>
+    </section>
+  );
+}
+
+type ModePesanan = "semua" | "produk" | "jasa";
+
+const MODE: { key: ModePesanan; label: string }[] = [
+  { key: "semua", label: "Semua" },
+  { key: "produk", label: "Produk" },
+  { key: "jasa", label: "Jasa & Proyek" },
+];
+
+export function OrdersPage() {
+  const { business, isPending, error } = usePrimaryBusiness();
+  const { session } = useAuth();
+  const members = useWorkOrderMembers();
+  const [mode, setMode] = useState<ModePesanan>("produk");
+
+  const peran =
+    (members.data ?? []).find((m) => m.user_id === session?.user?.id)?.role ??
+    (business ? "owner" : null);
+  const adalahTeknisi = peran === "technician";
+
+  if (isPending || members.isPending) {
+    return <p className="p-6 font-body-sm text-body-sm text-text-secondary">Memuat usaha...</p>;
+  }
+
+  if (error) {
+    return (
+      <p role="alert" className="p-6 font-body-md font-medium text-status-danger">
+        Gagal memuat data usaha. Coba muat ulang halaman.
+      </p>
+    );
+  }
+
+  if (!business && !adalahTeknisi) {
+    return <Navigate to="/onboarding" replace />;
+  }
+
+  const modeAktif: ModePesanan = adalahTeknisi ? "jasa" : mode;
+
+  return (
+    <main className="mx-auto flex min-h-dvh w-full max-w-3xl flex-col gap-5 px-5 py-8">
+      <HeaderToko
+        judul="Pesanan"
+        deskripsi={
+          adalahTeknisi
+            ? "Daftar pekerjaan lapangan yang ditugaskan kepada Anda"
+            : "Kerjakan pesanan satu per satu, dari baru sampai selesai"
+        }
+        kembali={{ to: "/", label: "← Beranda" }}
+        aksi={
+          !adalahTeknisi ? (
+            <Link
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg bg-primary px-4 font-label-md text-label-md text-on-primary"
+              to="/orders/new"
+            >
+              <Plus aria-hidden="true" className="size-4" />
+              Order baru
+            </Link>
+          ) : undefined
+        }
+      />
+
+      {!adalahTeknisi ? (
+        <div
+          className="inline-flex w-fit flex-wrap gap-1 rounded-full bg-surface-container p-1"
+          data-testid="mode-switcher"
+          role="tablist"
+          aria-label="Mode pekerjaan"
+        >
+          {MODE.map((opsi) => {
+            const aktif = modeAktif === opsi.key;
+            return (
+              <button
+                aria-selected={aktif}
+                className={`inline-flex min-h-9 items-center rounded-full px-3.5 font-label-md text-label-md ${
+                  aktif
+                    ? "bg-primary-container text-on-primary shadow-sm"
+                    : "text-on-surface-variant hover:bg-surface"
+                }`}
+                data-testid={`mode-${opsi.key}`}
+                key={opsi.key}
+                onClick={() => setMode(opsi.key)}
+                role="tab"
+                type="button"
+              >
+                {opsi.label}
+              </button>
+            );
+          })}
+        </div>
+      ) : null}
+
+      {modeAktif === "jasa" ? (
+        <TabWorkOrders businessId={business?.id ?? null} peran={peran} />
+      ) : modeAktif === "semua" ? (
+        <div className="flex flex-col gap-6">
+          <DaftarPesananProduk businessId={business?.id} />
+          <TabWorkOrders businessId={business?.id ?? null} peran={peran} />
+        </div>
+      ) : (
+        <DaftarPesananProduk businessId={business?.id} />
+      )}
     </main>
   );
 }

@@ -18,6 +18,8 @@ import { LegalPage, NotFoundPage } from "./routes/legal.js";
 import { OnboardingPage } from "./routes/onboarding.js";
 import { OrderDetailPage } from "./routes/orders-detail.js";
 import { OrderNewPage } from "./routes/orders-new.js";
+import { WorkOrderDetailPage } from "./routes/work-order-detail.js";
+import { WorkOrderNewPage } from "./routes/work-order-new.js";
 import { OrdersPage } from "./routes/orders.js";
 import { PasteConfirmPage } from "./routes/paste-confirm.js";
 import { PastePage } from "./routes/paste.js";
@@ -81,6 +83,8 @@ const router = createBrowserRouter([
       { path: "/paste/confirm", element: <PasteConfirmPage /> },
       { path: "/orders/new", element: <OrderNewPage /> },
       { path: "/orders/:id", element: <OrderDetailPage /> },
+      { path: "/work-orders/new", element: <WorkOrderNewPage /> },
+      { path: "/work-orders/:id", element: <WorkOrderDetailPage /> },
       { path: "/products/new", element: <ProductFormPage mode="create" /> },
       { path: "/products/:id/edit", element: <ProductFormPage mode="edit" /> },
       { path: "/customers/:id", element: <CustomerDetailPage /> },
