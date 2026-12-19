@@ -1,0 +1,72 @@
+{
+  "stamp": "work-order-dev-review-19dec",
+  "stamp_tanggal": "19 Des 2026",
+  "shotDir": "docs/evidence/work-order-dev/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "19 Des 2026",
+  "ruang_lingkup": "Fase 7 Work Order (Jasa & Proyek) — Blueprint v2.9 Opsi B; plan plans/W4-WORK-ORDER.md ACC 19 Des 2026. T1.1 f983919 (0034) -> T2.1 a85ec84 (0035 + zod) -> T3.1 9a784b9 (0036) -> T4.1 97aeb71 (0037 + RPC completion/payment/public + reversal + types) -> T5.1 eb567a6 (template WA) -> T6.1 8dfcc78 (smoke RED) -> T6.2 3aad15c (presentasi/kompresi + Worker endpoint + hooks) -> T6.3 949b9f6 (UI seller/teknisi) -> T6.4 eb98712 (publik /t/wrk_) -> T6.5a f84318f (fix rate limit persisten + smoke stabil). Staging-only; production/tag TIDAK dilakukan (gate terpisah setelah verify manual founder HP).",
+  "bundle": "pra-UI index-UHCWVzxZ.js -> final staging index-Z1Tx-mqm.js",
+  "ciRun": "T4.1 50465704455 @ 97aeb71 4/4; T5.1 50466227904 @ eb567a6 4/4; T6.1 50466582519 @ 8dfcc78 4/4; T6.2 50467071019 @ 3aad15c 4/4; T6.3 50467669585 @ 949b9f6 4/4 (rerun infra db-tests Docker 54324); T6.4 50468355949 @ eb98712 4/4; T6.5a 50469014757 @ f84318f 4/4; T6.5 docs dicatat laporan akhir",
+  "versionId": "ac0b946d-c191-406d-be61-94befacdc274 (T6.5a staging; bundle index-Z1Tx-mqm.js)",
+  "rollback": "b10a5d7f-6036-45d3-bc42-f0a938c4b78b (T6.4 staging)",
+  "angka_test": {
+    "pgTAP": "Files=36, Tests=1194 (baseline 32/942 + 0034 32 + 0035 97 + 0036 42 + 0037 81 assertion)",
+    "vitest": "597 passed (81 file) — baseline 548/76 + zod 23 + WA 8 + T6.2 18",
+    "smoke": "tests/work-order-smoke.spec.ts 1 passed 48.4 dtk — 48/48 CEK (retest-results.json)",
+    "red": "T6.1 CEK0 bundle cocok index-UHCWVzxZ.js; CEK1 FAIL mode-switcher belum ada; pgTAP/Vitest RED logs per-task tersimpan di red-run/",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18; katalog-pelacakan 22/22; order-stitch 15/15",
+    "gates": "lint 0 error (9 warning pre-existing); typecheck OK; build OK; check:mojibake OK"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T1.1 f983919, T2.1 a85ec84, T3.1 9a784b9, T4.1 97aeb71, T5.1 eb567a6, T6.1 8dfcc78, T6.2 3aad15c, T6.3 949b9f6, T6.4 eb98712, T6.5a f84318f, T6.5 docs penutup; tiap task test+implementasi dalam commit sama kecuali RED T6.1 terpisah (sesuai plan)."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=36 Tests=1194 (T4.1 CI db-tests + lokal); Vitest 597/81 file (lokal + CI quality); smokes & regresi dijalankan langsung ke staging bundle index-Z1Tx-mqm.js; bundle/Worker/rollback dari log CI deploy-staging hijau."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "Setiap fase: pgTAP RED vs DB pra-migrasi (0034–0037: relasi/fungsi belum ada) tersimpan red-run lalu GREEN setelah migrasi; Vitest WA & T6.2 RED modul belum ada; Playwright T6.1 RED CEK1 vs staging pra-UI index-UHCWVzxZ.js; tidak ada klaim GREEN tanpa RED."
+    },
+    {
+      "nama": "CEK4 scope & area terlarang nol",
+      "lulus": true,
+      "detail": "Hanya file Work Order sesuai plan: migrasi 0034–0037 (baru; 0001–0033 tidak disentuh), tests 0034–0037 + penyesuaian signature 0010/0025/0026 ke post_journal 8-arg, types/db.ts (regenerated), shared work-order-wa + index export, apps/worker route work-order.ts + registrasi + lib helper, apps/web hooks/lib/routes Work Order + mode switcher orders.tsx + main.tsx route, tests/work-order-smoke.spec.ts, evidence/docs. Nol edit: money.ts, parser, policy tabel existing, @theme/index.css, components shared, docs/SSOT, design/stitch, vite.config.ts, migrasi lama."
+    },
+    {
+      "nama": "CEK5 kualitas DB/RLS/jurnal & aturan uang",
+      "lulus": true,
+      "detail": "5 tabel baru + 4 enum + journal_entries.work_order_id; post_journal 8-arg drop 7-arg (default null; pemanggil lama regresi hijau); whitelist T1..T14+Tj1..Tj5, T0 ditolak; builder _journal_work_event (tanpa salin _post_payment) → post_journal; Tj1 DP→UMP, Tj2/Tj3 hanya Owner/Admin mark_completed (UMP+Piutang/Pendapatan; HPP/Persediaan+6-6020), Tj4 pelunasan, Tj5 biaya (5-5010/6-6040; KAS/BANK/UTANG_SUPPLIER); reversal koreksi mundur completed→in_progress via post_journal p_reversi_dari_id (SUDAH_DIREVERSI); single source work_payments + cache refresh; RLS teknisi DENY journal_*/payments/work_payments/accounts/products/order lain (0 baris), hanya SELECT/UPDATE(progress_note) assigned; get_public_work_order SECURITY DEFINER masking/whitelist/404 parity; uang BIGINT string di UI via money.ts/presentation (tanpa Number() pada uang)."
+    },
+    {
+      "nama": "CEK6 golden test & staging green",
+      "lulus": true,
+      "detail": "0037 golden Siti (DP 100k, Tj1–Tj5, pelunasan 400k, overpay/otorisasi/cache, publik masking/rotate/reversal) + 0034–0036 suite hijau; smoke 48/48 CEK lulus vs bundle index-Z1Tx-mqm.js; foto before/after terunggah+lunas; WA 4 template dicek isi & tanpa PII/HPP; publik signed URL & masking; rate limit 30/menit → 429 (keep-alive)."
+    },
+    {
+      "nama": "CEK7 PII/secret bersih",
+      "lulus": true,
+      "detail": "Token work order penuh tidak dicetak ke log/evidence (prefix wrk_****); email/JWT/sesi hanya di env/temp; screenshot memakai fixture sintetis TEST (Siti Smoke/Budi Smoke/Ibu Ratna); .env* tidak di-commit; rate limit token uji fiktif; tidak ada service_role di bundle browser (Worker-only)."
+    },
+    {
+      "nama": "CEK8 regresi + gates",
+      "lulus": true,
+      "detail": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18; katalog-pelacakan 22/22 (1 passed); order-stitch 15/15 (1 passed); pgTAP 36/1194 regresi penuh; Vitest 597/81 file; lint 0 error (9 warning pre-existing), typecheck, build, check:mojibake hijau."
+    },
+    {
+      "nama": "CEK9 evidence lengkap + docs sync",
+      "lulus": true,
+      "detail": "red-run/ & green-run/ per task; retest-results.json 48/48 (stamp/shotDir/results); screenshots HP 390×844 + desktop 1366×900 6 layar; staging/hasil-staging.json; regresi dirs; API-CONTRACTS (route + 8 RPC + post_journal 8-arg), DATA-MODEL (Fase 7 diterapkan), ACCOUNTING-RULES (implementasi 0037 + catatan v_pnl_bulan), AGENTS, LESSONS #148, plan T6.5 [x]; catatan deviasi di README (reopen_work_order tidak ditambah sesuai plan; test legacy 8-arg; expenses absen; rate limit keep-alive)."
+    },
+    {
+      "nama": "CEK10 staging-only & gate produksi terpisah",
+      "lulus": true,
+      "detail": "Tidak ada deploy/tag production Work Order; production terakhir tetap F-DEV1; verify-manual-founder.md tersedia (status BELUM diverifikasi founder); Go-Publish Track D tetap gate terpisah."
+    }
+  ]
+}

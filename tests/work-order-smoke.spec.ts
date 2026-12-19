@@ -11,8 +11,28 @@
 //        screenshot HP 390x844 & desktop 1366x900 di <SMOKE_EVIDENCE>/screenshots.
 // PII/token: email & token penuh TIDAK dicetak ke log/evidence (prefix saja).
 import { chromium, test, type Browser, type BrowserContext, type Page } from "@playwright/test";
+import http from "node:http";
+import https from "node:https";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+
+/** GET status via satu koneksi keep-alive (isolate Worker konsisten). */
+function statusKeepAlive(urlStr: string, agent: http.Agent): Promise<number> {
+  return new Promise((resolve, reject) => {
+    const u = new URL(urlStr);
+    const lib = u.protocol === "https:" ? https : http;
+    const req = lib.request(
+      u,
+      { method: "GET", agent, headers: { Accept: "application/json" } },
+      (res) => {
+        res.resume();
+        res.on("end", () => resolve(res.statusCode ?? 0));
+      },
+    );
+    req.on("error", reject);
+    req.end();
+  });
+}
 
 const baseURL = process.env.PWA_BASE_URL ?? "https://gerailo-staging.mdimas-jobs.workers.dev";
 const supabaseUrl = process.env.SMOKE_SUPABASE_URL ?? "";
@@ -675,17 +695,25 @@ test("WO: Work Mode owner + teknisi + pelacakan publik /t/wrk_ (CEK0-CEK13)", as
   );
 
   // Rate limit 30/menit (ip+token): token valid-format tak terdaftar (kunci terpisah).
+  // Limiter in-memory per isolate Worker → gunakan satu koneksi keep-alive agar
+  // request konsisten mencapai isolate yang sama (pola fallback public-order).
   const tokenUjiLimit = "wrk_ffffffffffffffffffffffffffffffff";
+  const agentLimit = new https.Agent({ keepAlive: true, maxSockets: 1 });
   let kenaLimit = 0;
   let statusAkhir = 0;
-  for (let i = 0; i < 34; i += 1) {
-    const r = await fetch(`${baseURL}/api/public/work-order/${tokenUjiLimit}`, {
-      headers: { Accept: "application/json" },
-    });
-    statusAkhir = r.status;
-    if (r.status === 429) {
-      kenaLimit += 1;
+  try {
+    for (let i = 0; i < 34; i += 1) {
+      const status = await statusKeepAlive(
+        `${baseURL}/api/public/work-order/${tokenUjiLimit}`,
+        agentLimit,
+      );
+      statusAkhir = status;
+      if (status === 429) {
+        kenaLimit += 1;
+      }
     }
+  } finally {
+    agentLimit.destroy();
   }
   cek(
     "CEK15 rate limit 30/menit → 429",

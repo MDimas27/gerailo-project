@@ -176,35 +176,44 @@ masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
   docs/ACCOUNTING-RULES.md (0026: + 4-4030 Pendapatan lain-lain); usaha lama
   di-backfill oleh migrasi `0026`.
 
-## Fase 7 Work Order (ACC Blueprint v2.9 19 Des 2026 — target; migrasi belum dibuat)
+## Fase 7 Work Order (ACC Blueprint v2.9 19 Des 2026 — DITERAPKAN; migrasi 0034–0037, staging 19 Des 2026)
 
-> **Status: rencana/target yang disepakati di amendemen v2.9** (`docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md`).
-> **MIGRASI = SSoT**: kolom/enum/policy final mengikuti migrasi saat implementasi
-> (technical spec menetapkan kontrak RPC); bagian ini disinkronkan kembali setelah
-> migrasi terapkan. `work_orders` adalah **tabel baru** (terpisah dari `orders`).
+> **Status: diterapkan di staging via migrasi `0034_business_members.sql` → `0035_work_order_core.sql` → `0036_work_order_field_ops.sql` → `0037_work_order_jurnal.sql`** (forward-only/additive; `supabase gen types` di commit sama). **MIGRASI = SSoT**: kolom/enum/policy final mengikuti migrasi; `supabase gen types` (`packages/supabase/types/db.ts`) adalah bayangan tipe. `work_orders` adalah **tabel baru** (terpisah dari `orders`). Kontrak RPC detail: `docs/API-CONTRACTS.md` §Work Order.
 
 | Tabel (baru) | Kolom kunci | Catatan |
 |---|---|---|
-| `business_members` | `business_id`, `user_id`, `role` (`owner`/`admin`/`technician`), `invited_at`, `accepted_at` | Unik per (`business_id`,`user_id`); owner existing di-backfill dari `businesses.owner_id`; RLS `business_id` deny-by-default |
-| `work_orders` | `id`, `business_id`, `customer_id`, `nomor` (#WRK-XXXX unik per usaha), `share_token` (acak ≥128-bit unik), `status` (`survey`/`scheduled`/`in_progress`/`completed`), `title`, `description`, `location`, `pic_name`, `pic_phone`, `assigned_technician_id` → `business_members`, `target_date`, `target_time`, `estimated_total` BIGINT, `dp_received` BIGINT (cache), `payment_status` (`unpaid`/`dp_received`/`pending`/`paid`; cache), `material_cost` BIGINT, `technician_fee` BIGINT, `received_by`, `received_at`, `created_by`, `created_at`, `updated_at` | Tabel baru; metadata serah terima/review detail final technical spec |
-| `work_checklists` | `id`, `work_order_id`, `title`, `is_custom` boolean, `order_index`, `is_done`, `done_at`, `done_by` | Checklist dinamis per work order |
-| `work_photos` | `id`, `work_order_id`, `type` (`before`/`progress`/`after`), `storage_path`, `caption`, `uploaded_by`, `uploaded_at` | Bucket privat terpisah (technical spec); foto `after` ≥1 wajib sebelum penyelesaian; kompresi browser |
-| `work_payments` | `id`, `work_order_id`, `type` (`dp`/`payment`), `amount` BIGINT, `method`, `received_at`, `recorded_by` | **Single source of truth** pembayaran Work Order; RPC atomik; `dp_received`/`payment_status` hanya cache (update via RPC/trigger) |
+| `business_members` | `id`, `business_id`, `user_id`, `nama`, `role` (`owner`/`admin`/`technician` enum `work_role`), `invited_at`, `accepted_at`, `created_at`, `updated_at` | Unik per (`business_id`,`user_id`); owner existing di-backfill dari `businesses.owner_id` + trigger owner otomatis untuk bisnis baru; guard hapus owner terakhir `OWNER_TERAKHIR`; RLS `business_id` (owner/admin CRUD member usaha; teknisi hanya SELECT baris dirinya; tanpa INSERT/UPDATE/DELETE) — dipakai **hanya** Work Order, policy tabel existing tidak disentuh (0034) |
+| `work_orders` | `id`, `business_id`, `customer_id`, `nomor` (`WRK-YYYYMMDD-###` unik per usaha per hari WIB), `share_token` (`wrk_`+32 hex 128-bit unik), `status` (`survey`/`scheduled`/`in_progress`/`completed` enum `work_order_status`), `title`, `description`, `location`, `pic_name`, `pic_phone`, `assigned_technician_id` → `business_members`, `target_date`, `target_time`, `estimated_total` BIGINT, `material_cost` BIGINT, `technician_fee` BIGINT, `dp_received` BIGINT (cache), `payment_status` (`unpaid`/`dp_received`/`pending`/`paid` enum `payment_status`; cache), `progress_note`, `proof_submitted_at`, `proof_submitted_by`, `received_by`, `received_at`, `completed_at`, `completed_by`, `created_by`, `created_at`, `updated_at` | Tabel baru; nomor + token di-set trigger `set_work_order_nomor_token()`; FK teknisi komposit `(assigned_technician_id, business_id)` → `business_members`; index status/target/teknisi/created; RLS per role (0035) |
+| `work_checklists` | `id`, `work_order_id`, `title`, `is_custom` boolean, `order_index`, `is_done`, `done_at`, `done_by`, `created_at`, `updated_at` | Checklist dinamis per work order; tulis hanya via `update_work_progress` (0035/0036) |
+| `work_photos` | `id`, `work_order_id`, `type` (`before`/`progress`/`after` enum `photo_type`), `storage_path`, `caption`, `uploaded_by`, `uploaded_at`, `created_at` | Bucket privat `work-order-photos` (1 MB, jpeg/png/webp) + 4 storage policy; trigger validasi path `{business_id}/{work_order_id}/{uuid}.{ext}`; foto `after` ≥1 wajib sebelum `submit_completion_proof` (0035/0036) |
+| `work_payments` | `id`, `work_order_id`, `type` (`dp`/`payment`/`expense`), `amount` BIGINT, `method`, `sumber` (`KAS`/`BANK`/`UTANG_SUPPLIER`), `beban_kode` (`5-5010`/`6-6040`), `keterangan`, `received_at`, `recorded_by`, `created_at` | **Single source of truth** pembayaran Work Order; komposisi CHECK: `expense` wajib `beban_kode`+method null; `dp`/`payment` wajib method+sumber KAS/BANK; `dp_received`/`payment_status` hanya cache (refresh via `_work_refresh_payment_cache` di RPC); RLS owner/admin baca, teknisi 0 baris (0035/0037) |
+| `journal_entries.work_order_id` | kolom baru nullable FK `work_orders(id)` ON DELETE RESTRICT + index `(business_id, work_order_id, kejadian)` | 0037; `post_journal` **8-arg** (drop overload 7-arg; default null); CHECK kejadian diperluas `Tj1..Tj5`; Tj* wajib `work_order_id` milik business; `post_journal` internal (REVOKE klien) |
 
 - **RLS multi-role**: Owner/Admin akses penuh semua data usaha; Teknisi hanya
-  `SELECT/UPDATE` work order yang di-assign kepadanya (progres/catatan/checklist/foto)
-  dan **DENY** `journal_*`, `payments`, `work_payments`, `expenses`, `accounts`,
-  products/HPP, serta work order lain; deny-by-default; helper role `SECURITY DEFINER`;
-  uji negatif lintas usaha + lintas role wajib.
-- **RPC/endpoint baru (kontrak final di technical spec)**: `get_public_work_order(p_token)`
-  (SECURITY DEFINER, whitelist field aman + masking PII; token salah = 404 parity),
-  RPC Work Order atomik (status/checklist/foto/pembayaran + posting jurnal lewat
-  `post_journal`/`_journal_event` whitelist Tj1–Tj5). Route publik `/t/{token}` dengan
-  rate limit + `no-store` (tanpa cache SW `/t/*`).
+  `SELECT/UPDATE (progress_note)` work order yang di-assign kepadanya + SELECT
+  checklist/foto parent assigned, dan **DENY** `journal_*`, `payments`, `work_payments`,
+  `accounts`, products/HPP, serta work order lain; WRITE semua tabel work hanya via RPC
+  SECURITY DEFINER (tabel REVOKE tulis langsung; grant selektif authenticated);
+  deny-by-default; helper role `_work_is_owner_admin`, `_work_member_id`,
+  `_work_is_assigned_technician`, `_work_can_read_order`; uji negatif lintas usaha +
+  lintas role di 0034/0035/0036/0037.
+- **RPC final (8 RPC)**: `create_work_order`, `assign_technician`,
+  `rotate_work_share_token`, `update_work_progress` (termasuk koreksi mundur
+  `completed→in_progress` + reversal Tj2/Tj3), `submit_completion_proof`,
+  `mark_completed` (Owner/Admin → Tj2+Tj3), `record_work_payment` (dp/payment/expense
+  → Tj1/Tj4/Tj5), `get_public_work_order` (SECURITY DEFINER whitelist aman + masking PII;
+  token salah/rotasi = NULL → Worker 404 paritas). Helper internal jurnal:
+  `_journal_work_event`, `_work_reverse_entry`, `_work_insert_expense`,
+  `_work_refresh_payment_cache`, `_work_reverse_completion` (REVOKE klien).
+- **Publik `/t/{token}`**: resolver prefix `wrk_` (`public-token.tsx`) → Worker
+  `GET /api/public/work-order/:token` (rate limit 30/menit ip+token, `no-store`, foto
+  signed URL TTL 600 dtk via service_role di Worker, `storage_path` mentah dibuang) →
+  tampilan pelacakan 4 tahap/checklist/foto/serah terima/sisa tagihan; token order M8
+  (32-hex) tidak berubah (tanpa cache SW `/t/*`).
 - **Jurnal**: Tj1–Tj5 mengikuti `docs/ACCOUNTING-RULES.md` §Work Order (COA existing
   `5-5010` HPP Jasa, `6-6020` Biaya Tenaga, `2-2020` Utang Supplier; pendapatan diakui
-  hanya saat `completed` final Owner review → `mark completed`).
-- **Urutan migrasi (dependensi keputusan founder)**: `business_members` dibuat lebih dulu
-  dari `work_orders` (FK `assigned_technician_id`); penomoran file berurutan numerik:
-  `0034_business_members.sql` → `0035_work_order_core.sql` → `0036_work_order_jurnal.sql`
-  (additive/forward-only + `supabase gen types`).
+  hanya saat `completed` final Owner review → `mark_completed`; catatan dampak
+  `v_pnl_bulan` beban −100k akibat kredit `6-6020`—view tidak diubah).
+- **Urutan migrasi (dependensi)**: `0034_business_members.sql` → `0035_work_order_core.sql`
+  → `0036_work_order_field_ops.sql` → `0037_work_order_jurnal.sql` (additive/forward-only
+  + `supabase gen types`; 4 file ACC GATE PLAN 3 keputusan teknis #1).

@@ -1,0 +1,246 @@
+{
+  "stamp": "091615",
+  "shotDir": "screenshots",
+  "results": [
+    {
+      "nama": "CEK0 bundle staging",
+      "lulus": true,
+      "detail": "index-Z1Tx-mqm.js"
+    },
+    {
+      "nama": "CEK0b bundle = CI",
+      "lulus": true,
+      "detail": "index-Z1Tx-mqm.js vs index-Z1Tx-mqm.js"
+    },
+    {
+      "nama": "CEK1 mode switcher tampil",
+      "lulus": true,
+      "detail": "teks=\"Semua Produk Jasa & Proyek\""
+    },
+    {
+      "nama": "CEK1b mode Produk existing utuh",
+      "lulus": true,
+      "detail": "heading mode order existing tampil"
+    },
+    {
+      "nama": "CEK2 dashboard Jasa & Proyek + Jadwal Hari Ini",
+      "lulus": true,
+      "detail": "teks=\"Jadwal Hari Ini Kelola pekerjaan jasa & proyek lapangan dari survei sampai serah terima. B\""
+    },
+    {
+      "nama": "CEK2b owner melihat work order usaha sendiri",
+      "lulus": true,
+      "detail": "work order milik usaha tampil di dashboard owner"
+    },
+    {
+      "nama": "CEK3 form buat work order tampil",
+      "lulus": true,
+      "detail": "form /work-orders/new"
+    },
+    {
+      "nama": "CEK3b checklist awal 2 item",
+      "lulus": true,
+      "detail": "2 item checklist tampil di form"
+    },
+    {
+      "nama": "CEK4 work order tersimpan + navigasi detail",
+      "lulus": true,
+      "detail": "id=04bf3b38…"
+    },
+    {
+      "nama": "CEK4b row DB: nomor WRK- + token wrk_ + status survey",
+      "lulus": true,
+      "detail": "WRK-20261219-002 status=survey token=wrk_****"
+    },
+    {
+      "nama": "CEK5 detail work order tampil",
+      "lulus": true,
+      "detail": "halaman /work-orders/:id"
+    },
+    {
+      "nama": "CEK5b status awal survey",
+      "lulus": true,
+      "detail": "data-status=survey"
+    },
+    {
+      "nama": "CEK5c nomor + judul tampil",
+      "lulus": true,
+      "detail": "WRK-20261219-002"
+    },
+    {
+      "nama": "CEK5d WA penawaran: estimasi Rp500.000 + DP + link, tanpa PII/HPP",
+      "lulus": true,
+      "detail": "Halo, berikut penawaran untuk Servis AC Siti Smoke (WRK-20261219-002). Estimasi total: Rp500.000. Rencana mulai: 21 Des 2026 pukul 10:00. DP"
+    },
+    {
+      "nama": "CEK6 assign teknisi → scheduled",
+      "lulus": true,
+      "detail": "data-status=scheduled"
+    },
+    {
+      "nama": "CEK6b WA dijadwalkan: jadwal + teknisi Budi Smoke + link",
+      "lulus": true,
+      "detail": "Halo, pekerjaan Servis AC Siti Smoke (WRK-20261219-002) sudah dijadwalkan. Jadwal: tanggal 21 Des 2026, pukul 10:00. Teknisi: Budi Smoke. Pa"
+    },
+    {
+      "nama": "CEK7 modal pembayaran tampil",
+      "lulus": true,
+      "detail": "modal catat pembayaran"
+    },
+    {
+      "nama": "CEK7b DP tercatat → payment_status dp_received",
+      "lulus": true,
+      "detail": "data-payment-status=dp_received"
+    },
+    {
+      "nama": "CEK8 teknisi melihat tugasnya saja (RLS UI)",
+      "lulus": true,
+      "detail": "hanya work order assigned tampil"
+    },
+    {
+      "nama": "CEK8b teknisi TANPA menu/angka Keuangan/HPP",
+      "lulus": true,
+      "detail": "nol elemen keuangan di dashboard teknisi"
+    },
+    {
+      "nama": "CEK8c detail teknisi tampil",
+      "lulus": true,
+      "detail": "halaman detail teknisi"
+    },
+    {
+      "nama": "CEK8d fokus lokasi + PIC; tanpa panel keuangan owner",
+      "lulus": true,
+      "detail": "lokasi/PIC tampil; panel keuangan absen"
+    },
+    {
+      "nama": "CEK8e teknisi mulai kerja → in_progress",
+      "lulus": true,
+      "detail": "data-status=in_progress"
+    },
+    {
+      "nama": "CEK9 checklist kustom tersimpan",
+      "lulus": true,
+      "detail": "item 'Pasang pipa' tampil"
+    },
+    {
+      "nama": "CEK9b foto before + after terunggah (≥2 item)",
+      "lulus": true,
+      "detail": "2 item foto lapangan"
+    },
+    {
+      "nama": "CEK10 Ajukan Selesai: proof_submitted + status tetap in_progress",
+      "lulus": true,
+      "detail": "proof_submitted_at terisi"
+    },
+    {
+      "nama": "CEK10b teknisi tidak punya aksi Tandai Selesai",
+      "lulus": true,
+      "detail": "tombol owner absen"
+    },
+    {
+      "nama": "CEK11 owner melihat tombol Tandai Selesai",
+      "lulus": true,
+      "detail": "tombol owner tampil"
+    },
+    {
+      "nama": "CEK11b status completed",
+      "lulus": true,
+      "detail": "data-status=completed"
+    },
+    {
+      "nama": "CEK11c Serah terima (Ibu Ratna + stempel waktu) + panel keuangan owner",
+      "lulus": true,
+      "detail": "received_by + completed_at + panel keuangan"
+    },
+    {
+      "nama": "CEK11d WA selesai: Ibu Ratna + stempel waktu + sisa Rp400.000 + link",
+      "lulus": true,
+      "detail": "Servis AC Siti Smoke (WRK-20261219-002) selesai dan sudah diserahkan kepada Ibu Ratna pada 19 Des 2026, 16.15. Bukti foto tersedia di: https://gerailo-staging.m"
+    },
+    {
+      "nama": "CEK11e WA progres: checklist selesai/total + link",
+      "lulus": true,
+      "detail": "Progres Servis AC Siti Smoke (WRK-20261219-002): 1/3 checklist selesai. Foto lapangan terbaru tersedia di: https://gerailo-staging.mdimas-jo"
+    },
+    {
+      "nama": "CEK12 pelunasan → payment_status paid",
+      "lulus": true,
+      "detail": "data-payment-status=paid"
+    },
+    {
+      "nama": "CEK12b modal catat biaya tampil",
+      "lulus": true,
+      "detail": "modal biaya operasional"
+    },
+    {
+      "nama": "CEK12c biaya operasional tercatat (Tj5) tanpa ubah status paid",
+      "lulus": true,
+      "detail": "baris biaya Transport tampil"
+    },
+    {
+      "nama": "CEK12d status pembayaran tetap paid setelah expense",
+      "lulus": true,
+      "detail": "data-payment-status=paid"
+    },
+    {
+      "nama": "CEK13 halaman publik /t/wrk_… tampil",
+      "lulus": true,
+      "detail": "root wo-tracking"
+    },
+    {
+      "nama": "CEK13b status completed + 4 tahap",
+      "lulus": true,
+      "detail": "progress 4 tahap"
+    },
+    {
+      "nama": "CEK13c checklist + penerima Ibu Ratna + lunas",
+      "lulus": true,
+      "detail": "serah terima + checklist + lunas"
+    },
+    {
+      "nama": "CEK13d telepon PIC termasking 0812-****-7890",
+      "lulus": true,
+      "detail": "masking telepon"
+    },
+    {
+      "nama": "CEK13e foto signed URL (bukan path mentah) tampil ≥2",
+      "lulus": true,
+      "detail": "foto=2 signed=true"
+    },
+    {
+      "nama": "CEK13f TANPA HPP/material/alamat/telepon penuh/keuangan internal",
+      "lulus": true,
+      "detail": "nol data internal/PII penuh"
+    },
+    {
+      "nama": "CEK13g Worker GET /api/public/work-order/:token 200 + no-store",
+      "lulus": true,
+      "detail": "status=200 cache=no-store"
+    },
+    {
+      "nama": "CEK13h respons API: foto signed (storage_path dibuang) + tanpa HPP/alamat/HP penuh",
+      "lulus": true,
+      "detail": "photos=2 signed=true"
+    },
+    {
+      "nama": "CEK13i token invalid → 404 JSON (paritas)",
+      "lulus": true,
+      "detail": "status=404"
+    },
+    {
+      "nama": "CEK13j rotasi token: lama 404 + baru 200 (format wrk_ 32 hex)",
+      "lulus": true,
+      "detail": "format=true lama=404 baru=200"
+    },
+    {
+      "nama": "CEK14 zero console/page error alur utama",
+      "lulus": true,
+      "detail": "0 error"
+    },
+    {
+      "nama": "CEK15 rate limit 30/menit → 429",
+      "lulus": true,
+      "detail": "429=4 status_akhir=429"
+    }
+  ]
+}

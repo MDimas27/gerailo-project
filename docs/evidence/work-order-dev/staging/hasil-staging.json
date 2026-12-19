@@ -1,0 +1,40 @@
+{
+  "stamp": "work-order-staging-2026-12-19",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-Z1Tx-mqm.js",
+  "workerVersionId": "ac0b946d-c191-406d-be61-94befacdc274",
+  "rollbackWorkerVersionId": "b10a5d7f-6036-45d3-bc42-f0a938c4b78b",
+  "angka_test": {
+    "pgTAP": "Files=36, Tests=1194",
+    "vitest": "597 passed (81 file)",
+    "smokeWorkOrder": "1 passed (48.4 dtk) — 48/48 CEK",
+    "guardPublik": "10/10 lulus",
+    "smokeRingan": "18/18 lulus",
+    "regresiKatalogPelacakan": "1 passed (14.9 dtk) — 22/22 hasil",
+    "regresiOrderStitch": "1 passed (19.7 dtk) — 15/15 hasil",
+    "gates": "lint 0 error (9 warning pre-existing), typecheck OK, build OK, check:mojibake OK"
+  },
+  "ci": {
+    "T4.1": "50465704455 @ 97aeb71 4/4",
+    "T5.1": "50466227904 @ eb567a6 4/4",
+    "T6.1": "50466582519 @ 8dfcc78 4/4",
+    "T6.2": "50467071019 @ 3aad15c 4/4",
+    "T6.3": "50467669585 @ 949b9f6 4/4 (rerun job db-tests infra Docker 54324)",
+    "T6.4": "50468355949 @ eb98712 4/4",
+    "T6.5a": "50469014757 @ f84318f 4/4"
+  },
+  "smoke": {
+    "file": "retest-results.json",
+    "lulus": 48,
+    "gagal": 0,
+    "screenshotDir": "screenshots",
+    "bundle": "index-Z1Tx-mqm.js"
+  },
+  "regresi": {
+    "probeGuardPublikM1x": { "total": 10, "lulus": 10, "gagal": 0, "dir": "staging/regresi-guard" },
+    "smokeTahapCRingan": { "total": 18, "lulus": 18, "gagal": 0, "dir": "staging/regresi-ringan-c" },
+    "katalogPelacakan": { "total": 22, "lulus": 22, "gagal": 0, "dir": "staging/regresi-katalog-pelacakan" },
+    "orderStitch": { "total": 15, "lulus": 15, "gagal": 0, "dir": "staging/regresi-order-stitch" }
+  },
+  "production": "BELUM — gate terpisah (verify manual founder HP wajib sebelum production deploy/tag)"
+}

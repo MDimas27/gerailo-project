@@ -148,3 +148,16 @@ manajerial, bukan bagian klaim kepatuhan.
   Tj1–Tj5, DP bukan pendapatan, revenue hanya saat completed final Owner, HPP jasa =
   material + upah, reversi koreksi mundur, isolasi RLS teknisi/keuangan; fixture angka
   final ditetapkan technical spec.
+- **Implementasi 19 Des 2026 (migrasi 0037)**: `post_journal` **8-arg** (`p_work_order_id`
+  default null; overload 7-arg di-drop), `journal_entries.work_order_id` terisi untuk
+  seluruh entri `Tj*`; helper `_journal_work_event` membangun lines Tj1–Tj5 lalu memanggil
+  `post_journal` (tanpa menyalin `_post_payment`); `submit_completion_proof` hanya
+  menandai bukti + Tj5 biaya tambahan (status tetap `in_progress`); `mark_completed`
+  Owner/Admin memposting Tj2+Tj3; `koreksi mundur` (`update_work_progress`
+  `completed→in_progress`) me-reverse Tj2/Tj3 aktif via `post_journal`
+  `p_reversi_dari_id` (guard `SUDAH_DIREVERSI`; Tj1 DP tetap di UMP); `record_work_payment`
+  `dp`→Tj1, `payment`→Tj4 (wajib `completed`), `expense`→Tj5 (`5-5010`/`6-6040`; sumber
+  `KAS`/`BANK`/`UTANG_SUPPLIER`; tanpa ubah cache). Catatan dampak view: kredit `6-6020`
+  (Biaya Tenaga) menurunkan beban `v_pnl_bulan` sebesar `technician_fee` saat completion —
+  view tidak diubah (keputusan ACC GATE PLAN; golden menjamin laba kotor 250.000 dari
+  pendapatan 500.000 − HPP Jasa 250.000).
