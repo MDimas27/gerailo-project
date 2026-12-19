@@ -31,7 +31,7 @@ import { ReportsPnlPage } from "./routes/reports-pnl.js";
 import { ReportsReceivablesPage } from "./routes/reports-receivables.js";
 import { SharePage } from "./routes/share.js";
 import { SettingsPage } from "./routes/settings.js";
-import { TransactionPage } from "./routes/transaction.js";
+import { PublicTokenPage } from "./routes/public-token.js";
 import { StockAdjustPage } from "./routes/stock-adjust.js";
 import { StockPage } from "./routes/stock.js";
 import { AppShell } from "./components/app-shell.js";
@@ -105,9 +105,10 @@ const router = createBrowserRouter([
   },
   { path: "/daftar", element: <Navigate to="/auth/register" replace /> },
   {
-    // M8: halaman pembeli publik ber-token — TANPA RequireAuth (rules/00 §13).
+    // M8/M9/Work Order: halaman publik ber-token — TANPA RequireAuth
+    // (rules/00 §13). Resolver prefix `wrk_` → Work Order; 32-hex → M8.
     path: "/t/:token",
-    element: <TransactionPage />,
+    element: <PublicTokenPage />,
   },
   {
     // M9: katalog publik toko — TANPA RequireAuth (rules/00 §14).
