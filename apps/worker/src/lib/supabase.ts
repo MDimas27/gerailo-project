@@ -424,6 +424,42 @@ export async function fetchPublicOrder(
   return (data ?? null) as Record<string, unknown> | null;
 }
 
+export async function fetchPublicWorkOrder(
+  env: WorkerEnv,
+  token: string,
+): Promise<Record<string, unknown> | null> {
+  // Halaman pelacakan publik Work Order (Fase 7): klien anon + RPC SECURITY
+  // DEFINER `get_public_work_order` (masking PII diuji pgTAP 0037). Token
+  // tidak di-log; hasil null = 404 paritas.
+  const klien = klienDasar(env);
+  const { data, error } = await klien.rpc("get_public_work_order", {
+    p_token: token,
+  });
+
+  if (error) {
+    throw new Error(`PUBLIC_WORK_ORDER_GAGAL: ${error.message}`);
+  }
+
+  return (data ?? null) as Record<string, unknown> | null;
+}
+
+export async function signWorkPhoto(
+  env: WorkerEnv,
+  storagePath: string,
+): Promise<string | null> {
+  // Bucket privat `work-order-photos`: signed URL TTL 600 dtk via service_role
+  // (hanya di Worker; path mentah tidak pernah diteruskan ke browser).
+  const { data, error } = await klienServiceRole(env)
+    .storage.from("work-order-photos")
+    .createSignedUrl(storagePath, 10 * 60);
+
+  if (error || !data?.signedUrl) {
+    return null;
+  }
+
+  return data.signedUrl;
+}
+
 export async function laporPembayaranBuyer(
   env: WorkerEnv,
   token: string,

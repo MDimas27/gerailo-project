@@ -16,7 +16,7 @@ import {
 import { createSnapToken, verifyMidtransSignature, type SnapEnvironment } from "./lib/midtrans.js";
 import { parserMetricsHandler } from "./routes/admin.js";
 import { exportHandler } from "./routes/export.js";
-import { fetchExportReport, fetchPublicOrder, laporPembayaranBuyer, ambilQrisPublik, ambilKatalogPublik } from "./lib/supabase.js";
+import { fetchExportReport, fetchPublicOrder, fetchPublicWorkOrder, laporPembayaranBuyer, ambilQrisPublik, ambilKatalogPublik, signWorkPhoto } from "./lib/supabase.js";
 import {
   midtransWebhookHandler,
   snapTokenHandler,
@@ -27,6 +27,7 @@ import {
 } from "./routes/smart-paste.js";
 import { paymentReportHandler, publicOrderHandler } from "./routes/public-order.js";
 import { qrisHandler } from "./routes/qris.js";
+import { publicWorkOrderHandler } from "./routes/work-order.js";
 import { katalogHandler } from "./routes/katalog.js";
 import { katalogOgHandler } from "./routes/katalog-og.js";
 import { createLlmCompleter, extractWithAi } from "./services/parser/llm.js";
@@ -172,6 +173,18 @@ app.get("/api/public/order/:token/qris", (c) =>
     ratelimit: ratelimitInMemory(30, 60_000),
   })(
     c as Parameters<ReturnType<typeof qrisHandler>>[0],
+  ),
+);
+
+// Work Order publik (Fase 7): rate limit 30/menit (ip+token), no-store,
+// 404 paritas, foto signed URL TTL 600 dtk (storage_path dibuang).
+app.get("/api/public/work-order/:token", (c) =>
+  publicWorkOrderHandler({
+    fetchWorkOrder: (token) => fetchPublicWorkOrder(c.env, token),
+    signPhoto: (path) => signWorkPhoto(c.env, path),
+    ratelimit: ratelimitInMemory(30, 60_000),
+  })(
+    c as Parameters<ReturnType<typeof publicWorkOrderHandler>>[0],
   ),
 );
 
