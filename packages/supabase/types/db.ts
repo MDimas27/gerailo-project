@@ -199,14 +199,14 @@ isOneToOne: true
                   ]
                 },"journal_entries": {
                   Row: {
-                    "business_id": string,"created_at": string,"id": string,"kejadian": string,"keterangan": string | null,"order_id": string | null,"reversi_dari_id": string | null,"tanggal": string
+                    "business_id": string,"created_at": string,"id": string,"kejadian": string,"keterangan": string | null,"order_id": string | null,"reversi_dari_id": string | null,"tanggal": string,"work_order_id": string | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"id"?: string,"kejadian": string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
+                    "business_id": string,"created_at"?: string,"id"?: string,"kejadian": string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string,"work_order_id"?: string | null
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"id"?: string,"kejadian"?: string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string
+                    "business_id"?: string,"created_at"?: string,"id"?: string,"kejadian"?: string,"keterangan"?: string | null,"order_id"?: string | null,"reversi_dari_id"?: string | null,"tanggal"?: string,"work_order_id"?: string | null
                   }
                   Relationships: [
                     {
@@ -232,6 +232,12 @@ isOneToOne: false
       columns: ["reversi_dari_id"]
 isOneToOne: false
       referencedRelation: "journal_entries"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "journal_entries_work_order_id_fkey"
+      columns: ["work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
       referencedColumns: ["id"]
     }
                   ]
@@ -877,6 +883,9 @@ isOneToOne: false
 "_journal_event":
 { Args: { "p_biaya": number,"p_business_id": string,"p_dp": number,"p_hpp": number,"p_kejadian": string,"p_ongkir": number,"p_order_id": string,"p_tanggal": string,"p_total": number }; Returns: string
                            },
+"_journal_work_event":
+{ Args: { "p_business_id": string,"p_kejadian": string,"p_keterangan"?: string,"p_konteks": Json,"p_reversi_dari_id"?: string,"p_tanggal": string,"p_work_order_id": string }; Returns: string
+                           },
 "_mask_telepon":
 { Args: { "p_telepon": string }; Returns: string
                            },
@@ -895,6 +904,9 @@ isOneToOne: false
 "_work_can_read_order":
 { Args: { "p_work_order_id": string }; Returns: boolean
                            },
+"_work_insert_expense":
+{ Args: { "p_beban_kode": string,"p_business_id": string,"p_jumlah": number,"p_keterangan": string,"p_recorded_by": string,"p_sumber": string,"p_tanggal": string,"p_work_order_id": string }; Returns: Json
+                           },
 "_work_is_assigned_technician":
 { Args: { "p_work_order_id": string }; Returns: boolean
                            },
@@ -903,6 +915,15 @@ isOneToOne: false
                            },
 "_work_member_id":
 { Args: { "p_business_id": string }; Returns: string
+                           },
+"_work_refresh_payment_cache":
+{ Args: { "p_work_order_id": string }; Returns: Json
+                           },
+"_work_reverse_completion":
+{ Args: { "p_work_order_id": string }; Returns: Json
+                           },
+"_work_reverse_entry":
+{ Args: { "p_entry_id": string,"p_keterangan"?: string,"p_tanggal": string,"p_work_order_id": string }; Returns: string
                            },
 "add_payment_report":
 { Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
@@ -986,6 +1007,9 @@ isOneToOne: false
               "image_path": string
             }[]
                            },
+"get_public_work_order":
+{ Args: { "p_token": string }; Returns: Json
+                           },
 "hapus_customer":
 { Args: { "p_customer_id": string }; Returns: undefined
                            },
@@ -1001,6 +1025,9 @@ isOneToOne: false
 "log_payment_event":
 { Args: { "p_event_id": string,"p_payload": Json,"p_provider": string,"p_signature_status": string }; Returns: string
                            },
+"mark_completed":
+{ Args: { "p_work_order_id": string }; Returns: Json
+                           },
 "mark_extraction_corrected":
 { Args: { "p_log_id": string }; Returns: undefined
                            },
@@ -1014,7 +1041,7 @@ isOneToOne: false
 { Args: { "p_telepon": string }; Returns: string
                            },
 "post_journal":
-{ Args: { "p_business_id": string,"p_kejadian": string,"p_keterangan"?: string,"p_lines": Json,"p_order_id": string,"p_reversi_dari_id": string,"p_tanggal": string }; Returns: string
+{ Args: { "p_business_id": string,"p_kejadian": string,"p_keterangan"?: string,"p_lines": Json,"p_order_id": string,"p_reversi_dari_id": string,"p_tanggal": string,"p_work_order_id"?: string }; Returns: string
                            },
 "receive_order":
 { Args: { "p_order_id": string }; Returns: undefined
@@ -1024,6 +1051,9 @@ isOneToOne: false
                            },
 "record_stock_move":
 { Args: { "p_order_id"?: string,"p_product_id": string,"p_qty": number,"p_reason"?: string,"p_type": string,"p_unit_price"?: number }; Returns: string
+                           },
+"record_work_payment":
+{ Args: { "p_beban_kode"?: string,"p_jumlah": number,"p_keterangan"?: string,"p_metode"?: string,"p_sumber"?: string,"p_tipe": string,"p_work_order_id": string }; Returns: Json
                            },
 "resolve_payment_report":
 { Args: { "p_report_id": string,"p_status": string }; Returns: undefined
@@ -1048,6 +1078,9 @@ isOneToOne: false
                            },
 "ship_order":
 { Args: { "p_biaya_kurir"?: number,"p_kurir_nama"?: string,"p_nomor_resi"?: string,"p_order_id": string }; Returns: undefined
+                           },
+"submit_completion_proof":
+{ Args: { "p_biaya_tambahan"?: Json,"p_received_by": string,"p_work_order_id": string }; Returns: Json
                            },
 "trial_start":
 { Args: Record<PropertyKey, never>; Returns: {

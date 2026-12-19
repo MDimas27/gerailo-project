@@ -74,25 +74,25 @@ select throws_ok(
   'kejadian T0 tetap ditolak CHECK (posisi jurnal konsep)'
 );
 
--- ============ #6-#8: post_journal whitelist + signature 0025 tetap ============
+-- ============ #6-#8: post_journal whitelist + signature 0037 tetap ============
 select is(
   (select pg_get_functiondef(
-     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)'::regprocedure)
+     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)'::regprocedure)
      like '%''T14''%'),
   true,
   'whitelist post_journal memuat T14'
 );
 select is(
   (select pg_get_functiondef(
-     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)'::regprocedure)
+     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)'::regprocedure)
      like '%''T13''%'),
   true,
   'whitelist post_journal memuat T13'
 );
 select has_function(
   'public', 'post_journal',
-  array['uuid', 'text', 'timestamp with time zone', 'uuid', 'uuid', 'jsonb', 'text'],
-  'post_journal 7-arg (signature 0025) tetap ada'
+  array['uuid', 'text', 'timestamp with time zone', 'uuid', 'uuid', 'jsonb', 'text', 'uuid'],
+  'post_journal 8-arg (signature 0037) tersedia'
 );
 
 -- ============ #9-#14: catat_pemasukan ada + atribut + grants (K2) ============

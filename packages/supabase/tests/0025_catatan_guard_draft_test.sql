@@ -49,11 +49,11 @@ select is(
   'CHECK keterangan (≤200) ada'
 );
 
--- ============ #3–#8: post_journal 7-arg (fungsi BARU — N1) ============
+-- ============ #3–#8: post_journal 8-arg (0037 p_work_order_id trailing) ============
 select has_function(
   'public', 'post_journal',
-  array['uuid', 'text', 'timestamp with time zone', 'uuid', 'uuid', 'jsonb', 'text'],
-  'post_journal 7-arg ada (p_keterangan trailing)'
+  array['uuid', 'text', 'timestamp with time zone', 'uuid', 'uuid', 'jsonb', 'text', 'uuid'],
+  'post_journal 8-arg ada (p_work_order_id trailing)'
 );
 select hasnt_function(
   'public', 'post_journal',
@@ -62,32 +62,32 @@ select hasnt_function(
 );
 select is(
   (select pg_get_functiondef(
-     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)'::regprocedure)
+     'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)'::regprocedure)
      like '%SET search_path TO ''public''%'),
   true,
-  'search_path post_journal 7-arg ter-pin (N1)'
+  'search_path post_journal 8-arg ter-pin'
 );
 select ok(
   (select prosecdef
    from pg_proc
-   where oid = 'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)'::regprocedure),
-  'post_journal 7-arg SECURITY DEFINER (N1)'
+   where oid = 'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)'::regprocedure),
+  'post_journal 8-arg SECURITY DEFINER'
 );
 select is(
   has_function_privilege(
     'authenticated',
-    'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)',
+    'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)',
     'EXECUTE'),
   false,
-  'authenticated TIDAK punya EXECUTE post_journal 7-arg (internal)'
+  'authenticated TIDAK punya EXECUTE post_journal 8-arg (internal)'
 );
 select is(
   has_function_privilege(
     'anon',
-    'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text)',
+    'public.post_journal(uuid,text,timestamptz,uuid,uuid,jsonb,text,uuid)',
     'EXECUTE'),
   false,
-  'anon TIDAK punya EXECUTE post_journal 7-arg'
+  'anon TIDAK punya EXECUTE post_journal 8-arg'
 );
 
 -- ============ #9–#15: catat_pengeluaran 5-arg (fungsi BARU — N1/K2) ============
