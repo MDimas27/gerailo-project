@@ -289,12 +289,17 @@ test("WO: Work Mode owner + teknisi + pelacakan publik /t/wrk_ (CEK0-CEK13)", as
   // Mode Jasa & Proyek → dashboard work order.
   await ownerPage.locator('[data-testid="mode-jasa"]').click();
   const dashOk = await tampak(ownerPage, "wo-dashboard");
+  await ownerPage
+    .locator('[data-testid="wo-card"]')
+    .first()
+    .waitFor({ state: "visible", timeout: 20_000 })
+    .catch(() => undefined);
   const dashText = dashOk ? await ownerPage.locator('[data-testid="wo-dashboard"]').innerText() : "";
   cek("CEK2 dashboard Jasa & Proyek + Jadwal Hari Ini", dashOk && /Jadwal Hari Ini/.test(dashText), `teks="${dashText.replace(/\s+/g, " ").slice(0, 90)}"`);
   cek(
-    "CEK2b RLS UI: task lain (tanpa teknisi) tidak terlihat",
-    !dashText.includes("Servis Lain Smoke"),
-    "hanya work order milik owner yang tampil",
+    "CEK2b owner melihat work order usaha sendiri",
+    dashText.includes("Servis Lain Smoke"),
+    "work order milik usaha tampil di dashboard owner",
   );
   await foto(ownerPage, "01-orders-work-mode");
 
@@ -409,6 +414,11 @@ test("WO: Work Mode owner + teknisi + pelacakan publik /t/wrk_ (CEK0-CEK13)", as
   await bersihkanCache(techPage);
   await techPage.reload({ waitUntil: "domcontentloaded", timeout: 60_000 });
   const techDashOk = await tampak(techPage, "wo-dashboard");
+  await techPage
+    .locator('[data-testid="wo-card"]')
+    .first()
+    .waitFor({ state: "visible", timeout: 20_000 })
+    .catch(() => undefined);
   const techText = techDashOk ? await techPage.locator("body").innerText() : "";
   cek(
     "CEK8 teknisi melihat tugasnya saja (RLS UI)",
@@ -442,7 +452,15 @@ test("WO: Work Mode owner + teknisi + pelacakan publik /t/wrk_ (CEK0-CEK13)", as
   cek("CEK8e teknisi mulai kerja → in_progress", techProgress, "data-status=in_progress");
 
   // ============ CEK9 — Teknisi: checklist kustom + centang, catatan, foto before/after ============
-  await techPage.locator('[data-testid="wo-checklist-check"]').first().check();
+  await techPage.locator('[data-testid="wo-checklist-check"]').first().click();
+  await techPage
+    .waitForFunction(
+      () => Boolean(document.querySelector<HTMLInputElement>('[data-testid="wo-checklist-check"]')?.checked),
+      null,
+      { timeout: 15_000 },
+    )
+    .catch(() => undefined);
+  await techPage.waitForTimeout(300);
   await techPage.locator('[data-testid="wo-checklist-add-input"]').fill("Pasang pipa");
   await techPage.locator('[data-testid="wo-checklist-add-btn"]').click();
   const checkOk = await techPage

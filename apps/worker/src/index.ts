@@ -178,11 +178,14 @@ app.get("/api/public/order/:token/qris", (c) =>
 
 // Work Order publik (Fase 7): rate limit 30/menit (ip+token), no-store,
 // 404 paritas, foto signed URL TTL 600 dtk (storage_path dibuang).
+// Satu instance limiter per isolate (bukan dibuat ulang tiap request).
+const ratelimitWorkOrderPublik = ratelimitInMemory(30, 60_000);
+
 app.get("/api/public/work-order/:token", (c) =>
   publicWorkOrderHandler({
     fetchWorkOrder: (token) => fetchPublicWorkOrder(c.env, token),
     signPhoto: (path) => signWorkPhoto(c.env, path),
-    ratelimit: ratelimitInMemory(30, 60_000),
+    ratelimit: ratelimitWorkOrderPublik,
   })(
     c as Parameters<ReturnType<typeof publicWorkOrderHandler>>[0],
   ),
