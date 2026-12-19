@@ -5,3 +5,4 @@ export * from "./product.js";
 export * from "./reports.js";
 export * from "./smart-paste.js";
 export * from "./stock.js";
+export * from "./work-order.js";

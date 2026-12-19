@@ -1,0 +1,117 @@
+
+> @gerailo/supabase@0.0.0 db:test D:\myproject\gerailo-project\packages\supabase
+> supabase test db --workdir ..
+
+Connecting to local database...
+psql:/myproject/gerailo-project/packages/supabase/tests/0001_create_business_test.sql:5: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0001_create_business_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0002_products_stock_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql:4: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0003_m3_smart_paste_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0004_multi_metode_bayar_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0005_m4_manual_payments_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0006_m4_manual_order_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0007_m4_midtrans_events_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0008_m4_midtrans_verifications_test.sql .. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0009_m4_receive_order_test.sql ........... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0010_m4_journal_core_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0011_m4_journal_integration_test.sql ..... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0012_m4_failed_shipment_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql:3: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0013_m4_cod_only_completion_test.sql ..... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0014_m5_stock_test.sql ................... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql:7: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0015_m7_reports_test.sql ................. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql:6: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0016_m6_customers_test.sql ............... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql ......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql ................ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql ............... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql:11: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql .......... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql ................ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql ............. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql ........ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0026_catat_uang_masuk_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0026_catat_uang_masuk_test.sql ........... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0027_saldo_akun_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0027_saldo_akun_test.sql ................. ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0028_bukti_transaksi_test.sql:12: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0028_bukti_transaksi_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0029_laba_produk_test.sql:18: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0029_laba_produk_test.sql ................ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0030_onboarding_step_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0030_onboarding_step_test.sql ............ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0031_create_sample_order_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0031_create_sample_order_test.sql ........ ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0033_onboarding_jenis_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0033_onboarding_jenis_test.sql ........... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0034_business_members_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+/myproject/gerailo-project/packages/supabase/tests/0034_business_members_test.sql ........... ok
+psql:/myproject/gerailo-project/packages/supabase/tests/0035_work_order_core_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+psql:/myproject/gerailo-project/packages/supabase/tests/0035_work_order_core_test.sql:112: ERROR:  relation "public.work_orders" does not exist
+LINE 4:      'public.work_orders'::regclass,
+             ^
+/myproject/gerailo-project/packages/supabase/tests/0035_work_order_core_test.sql ............ 
+# Failed test 1: "enum work_order_status = survey,scheduled,in_progress,completed"
+#         have: NULL
+#         want: survey,scheduled,in_progress,completed
+# Failed test 2: "enum payment_status = unpaid,dp_received,pending,paid"
+#         have: NULL
+#         want: unpaid,dp_received,pending,paid
+# Failed test 3: "enum photo_type = before,progress,after"
+#         have: NULL
+#         want: before,progress,after
+# Failed test 4: "tabel work_orders ada"
+# Failed test 5: "tabel work_checklists ada"
+# Failed test 6: "tabel work_photos ada"
+# Failed test 7: "tabel work_payments ada"
+# Failed test 8: "kolom work_orders lengkap & final"
+#         have: NULL
+#         want: assigned_technician_id,business_id,completed_at,completed_by,created_at,created_by,customer_id,description,dp_received,estimated_total,id,location,material_cost,nomor,payment_status,pic_name,pic_phone,progress_note,proof_submitted_at,proof_submitted_by,received_at,received_by,share_token,status,target_date,target_time,technician_fee,title,updated_at
+# Failed test 9: "kolom work_checklists lengkap"
+#         have: NULL
+#         want: created_at,done_at,done_by,id,is_custom,is_done,order_index,title,updated_at,work_order_id
+# Failed test 10: "kolom work_photos lengkap"
+#         have: NULL
+#         want: caption,created_at,id,storage_path,type,uploaded_at,uploaded_by,work_order_id
+# Failed test 11: "kolom work_payments lengkap"
+#         have: NULL
+#         want: amount,beban_kode,created_at,id,keterangan,method,received_at,recorded_by,sumber,type,work_order_id
+Dubious, test returned 3 (wstat 768, 0x300)
+Failed 97/97 subtests 
+
+Test Summary Report
+-------------------
+/myproject/gerailo-project/packages/supabase/tests/0035_work_order_core_test.sql          (Wstat: 768 (exited 3) Tests: 11 Failed: 11)
+  Failed tests:  1-11
+  Non-zero exit status: 3
+  Parse errors: Bad plan.  You planned 97 tests but ran 11.
+Files=34, Tests=985, 10 wallclock secs ( 0.45 usr  0.16 sys +  0.91 cusr  0.65 csys =  2.17 CPU)
+Result: FAIL
+error running container: exit 1
+D:\myproject\gerailo-project\packages\supabase:
+ ERR_PNPM_RECURSIVE_RUN_FIRST_FAIL  @gerailo/supabase@0.0.0 db:test: `supabase test db --workdir ..`
+Exit status 1
+ WARN   Local package.json exists, but node_modules missing, did you mean to install?

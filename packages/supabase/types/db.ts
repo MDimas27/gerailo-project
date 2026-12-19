@@ -675,6 +675,98 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"work_checklists": {
+                  Row: {
+                    "created_at": string,"done_at": string | null,"done_by": string | null,"id": string,"is_custom": boolean,"is_done": boolean,"order_index": number,"title": string,"updated_at": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"done_at"?: string | null,"done_by"?: string | null,"id"?: string,"is_custom"?: boolean,"is_done"?: boolean,"order_index"?: number,"title": string,"updated_at"?: string,"work_order_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"done_at"?: string | null,"done_by"?: string | null,"id"?: string,"is_custom"?: boolean,"is_done"?: boolean,"order_index"?: number,"title"?: string,"updated_at"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_checklists_work_order_id_fkey"
+      columns: ["work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_orders": {
+                  Row: {
+                    "assigned_technician_id": string | null,"business_id": string,"completed_at": string | null,"completed_by": string | null,"created_at": string,"created_by": string,"customer_id": string | null,"description": string | null,"dp_received": number,"estimated_total": number,"id": string,"location": string | null,"material_cost": number,"nomor": string,"payment_status": Database["public"]['Enums']["payment_status"],"pic_name": string,"pic_phone": string,"progress_note": string | null,"proof_submitted_at": string | null,"proof_submitted_by": string | null,"received_at": string | null,"received_by": string | null,"share_token": string,"status": Database["public"]['Enums']["work_order_status"],"target_date": string | null,"target_time": string | null,"technician_fee": number,"title": string,"updated_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "assigned_technician_id"?: string | null,"business_id": string,"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by": string,"customer_id"?: string | null,"description"?: string | null,"dp_received"?: number,"estimated_total": number,"id"?: string,"location"?: string | null,"material_cost"?: number,"nomor": string,"payment_status"?: Database["public"]['Enums']["payment_status"],"pic_name": string,"pic_phone": string,"progress_note"?: string | null,"proof_submitted_at"?: string | null,"proof_submitted_by"?: string | null,"received_at"?: string | null,"received_by"?: string | null,"share_token": string,"status"?: Database["public"]['Enums']["work_order_status"],"target_date"?: string | null,"target_time"?: string | null,"technician_fee"?: number,"title": string,"updated_at"?: string
+                  }
+                  Update: {
+                    "assigned_technician_id"?: string | null,"business_id"?: string,"completed_at"?: string | null,"completed_by"?: string | null,"created_at"?: string,"created_by"?: string,"customer_id"?: string | null,"description"?: string | null,"dp_received"?: number,"estimated_total"?: number,"id"?: string,"location"?: string | null,"material_cost"?: number,"nomor"?: string,"payment_status"?: Database["public"]['Enums']["payment_status"],"pic_name"?: string,"pic_phone"?: string,"progress_note"?: string | null,"proof_submitted_at"?: string | null,"proof_submitted_by"?: string | null,"received_at"?: string | null,"received_by"?: string | null,"share_token"?: string,"status"?: Database["public"]['Enums']["work_order_status"],"target_date"?: string | null,"target_time"?: string | null,"technician_fee"?: number,"title"?: string,"updated_at"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_orders_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "work_orders_customer_fkey"
+      columns: ["customer_id","business_id"]
+isOneToOne: false
+      referencedRelation: "customers"
+      referencedColumns: ["id","business_id"]
+    },{
+      foreignKeyName: "work_orders_technician_fkey"
+      columns: ["assigned_technician_id","business_id"]
+isOneToOne: false
+      referencedRelation: "business_members"
+      referencedColumns: ["id","business_id"]
+    }
+                  ]
+                },"work_payments": {
+                  Row: {
+                    "amount": number,"beban_kode": string | null,"created_at": string,"id": string,"keterangan": string | null,"method": string | null,"received_at": string,"recorded_by": string,"sumber": string,"type": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "amount": number,"beban_kode"?: string | null,"created_at"?: string,"id"?: string,"keterangan"?: string | null,"method"?: string | null,"received_at"?: string,"recorded_by": string,"sumber": string,"type": string,"work_order_id": string
+                  }
+                  Update: {
+                    "amount"?: number,"beban_kode"?: string | null,"created_at"?: string,"id"?: string,"keterangan"?: string | null,"method"?: string | null,"received_at"?: string,"recorded_by"?: string,"sumber"?: string,"type"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_payments_work_order_id_fkey"
+      columns: ["work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"work_photos": {
+                  Row: {
+                    "caption": string | null,"created_at": string,"id": string,"storage_path": string,"type": Database["public"]['Enums']["photo_type"],"uploaded_at": string,"uploaded_by": string,"work_order_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "caption"?: string | null,"created_at"?: string,"id"?: string,"storage_path": string,"type": Database["public"]['Enums']["photo_type"],"uploaded_at"?: string,"uploaded_by": string,"work_order_id": string
+                  }
+                  Update: {
+                    "caption"?: string | null,"created_at"?: string,"id"?: string,"storage_path"?: string,"type"?: Database["public"]['Enums']["photo_type"],"uploaded_at"?: string,"uploaded_by"?: string,"work_order_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "work_photos_work_order_id_fkey"
+      columns: ["work_order_id"]
+isOneToOne: false
+      referencedRelation: "work_orders"
+      referencedColumns: ["id"]
+    }
+                  ]
                 }
           }
           Views: {
@@ -800,8 +892,17 @@ isOneToOne: false
 "_reverse_journal":
 { Args: { "p_entry_id": string }; Returns: string
                            },
+"_work_can_read_order":
+{ Args: { "p_work_order_id": string }; Returns: boolean
+                           },
+"_work_is_assigned_technician":
+{ Args: { "p_work_order_id": string }; Returns: boolean
+                           },
 "_work_is_owner_admin":
 { Args: { "p_business_id": string }; Returns: boolean
+                           },
+"_work_member_id":
+{ Args: { "p_business_id": string }; Returns: string
                            },
 "add_payment_report":
 { Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
@@ -831,6 +932,9 @@ isOneToOne: false
                            },
 "apply_payment_event":
 { Args: { "p_event_id": string,"p_fraud_status"?: string,"p_gross_amount": number,"p_provider_order_id": string,"p_status_code": string,"p_transaction_status": string }; Returns: string
+                           },
+"assign_technician":
+{ Args: { "p_target_date": string,"p_target_time": string,"p_technician_member_id": string,"p_work_order_id": string }; Returns: Json
                            },
 "cancel_order":
 { Args: { "p_order_id": string }; Returns: undefined
@@ -864,6 +968,9 @@ isOneToOne: false
                            },
 "create_sample_order":
 { Args: Record<PropertyKey, never>; Returns: string
+                           },
+"create_work_order":
+{ Args: { "p_business_id": string,"p_checklist"?: Json,"p_customer_id": string,"p_description": string,"p_estimated_total": number,"p_location": string,"p_material_cost"?: number,"p_pic_name": string,"p_pic_phone": string,"p_target_date": string,"p_target_time": string,"p_technician_fee"?: number,"p_title": string }; Returns: Json
                            },
 "gagal_kirim":
 { Args: { "p_order_id": string }; Returns: undefined
@@ -927,6 +1034,9 @@ isOneToOne: false
 "rotate_share_token":
 { Args: { "p_order_id": string }; Returns: string
                            },
+"rotate_work_share_token":
+{ Args: { "p_work_order_id": string }; Returns: string
+                           },
 "set_customer_aktif":
 { Args: { "p_aktif": boolean,"p_customer_id": string }; Returns: undefined
                            },
@@ -965,7 +1075,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_type": "ASET"|"LIABILITAS"|"EKUITAS"|"PENDAPATAN"|"HPP"|"BEBAN","order_status": "DRAFT"|"DIKONFIRMASI"|"DP_DITERIMA"|"SIAP_DIKIRIM"|"DIKIRIM"|"SELESAI"|"BATAL","stock_movement_type": "MASUK"|"KELUAR"|"PENYESUAIAN","work_role": "owner"|"admin"|"technician"
+            "account_type": "ASET"|"LIABILITAS"|"EKUITAS"|"PENDAPATAN"|"HPP"|"BEBAN","order_status": "DRAFT"|"DIKONFIRMASI"|"DP_DITERIMA"|"SIAP_DIKIRIM"|"DIKIRIM"|"SELESAI"|"BATAL","payment_status": "unpaid"|"dp_received"|"pending"|"paid","photo_type": "before"|"progress"|"after","stock_movement_type": "MASUK"|"KELUAR"|"PENYESUAIAN","work_order_status": "survey"|"scheduled"|"in_progress"|"completed","work_role": "owner"|"admin"|"technician"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1085,7 +1195,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["ASET", "LIABILITAS", "EKUITAS", "PENDAPATAN", "HPP", "BEBAN"],"order_status": ["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"],"stock_movement_type": ["MASUK", "KELUAR", "PENYESUAIAN"],"work_role": ["owner", "admin", "technician"]
+            "account_type": ["ASET", "LIABILITAS", "EKUITAS", "PENDAPATAN", "HPP", "BEBAN"],"order_status": ["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"],"payment_status": ["unpaid", "dp_received", "pending", "paid"],"photo_type": ["before", "progress", "after"],"stock_movement_type": ["MASUK", "KELUAR", "PENYESUAIAN"],"work_order_status": ["survey", "scheduled", "in_progress", "completed"],"work_role": ["owner", "admin", "technician"]
           }
         }
 } as const
