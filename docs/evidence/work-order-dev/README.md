@@ -1,8 +1,11 @@
 # Evidence Fase 7 Work Order (Jasa & Proyek) — dev/staging
 
 > 19 Des 2026 · ACC Blueprint v2.9 (Opsi B Expand MVP Scope) · plan `plans/W4-WORK-ORDER.md`.
-> **Status: STAGING selesai — REVIEW MERGE; BELUM production deploy/tag.**
-> Production gate TERPISAH: verify manual founder HP (`verify-manual-founder.md`) → approval → `production.yml` → tag.
+> **Status: PRODUKSI INTERNAL BETA 19 Des 2026 — tag `work-order-production-v1` → `87219c8`**
+> (lihat `produksi/README.md`; CI produksi `50508135662`, migrasi 0034–0037 applied,
+> bundle production `index-D5OXR_SS.js`, Worker `26e468df-a70a-44c3-bf16-b99562b544f4`,
+> rollback `366334ee-536b-4e4f-b110-9cdebb9462f0`, smoke produksi read-only 10/10 PASS).
+> Sebelumnya staging: REVIEW MERGE; Go-Publish tetap gate Track D terpisah.
 
 ## Ringkasan eksekusi (serial, 1 task 1 commit)
 

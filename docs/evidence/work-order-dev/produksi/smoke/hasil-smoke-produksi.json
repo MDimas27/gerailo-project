@@ -1,0 +1,83 @@
+{
+  "stamp": "2026-12-19T16:10:40.679Z",
+  "domainA": "https://gerailo-production.mdimas-jobs.workers.dev",
+  "domainB": "https://app.gerailo.com",
+  "bundle": "index-D5OXR_SS.js",
+  "bundles": {
+    "gerailo-production.mdimas-jobs.workers.dev": {
+      "status": 200,
+      "bundle": "index-D5OXR_SS.js"
+    },
+    "app.gerailo.com": {
+      "status": 200,
+      "bundle": "index-D5OXR_SS.js"
+    }
+  },
+  "health": {
+    "gerailo-production.mdimas-jobs.workers.dev": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}"
+    },
+    "app.gerailo.com": {
+      "status": 200,
+      "body": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}"
+    }
+  },
+  "mode": "read-only production (nol tulis DB; tanpa submit form)",
+  "catatan_console": "Console network log 404 dari uji token invalid publik dikecualikan (HTTP 404 sengaja; halaman menampilkan 'Pekerjaan tidak ditemukan.' tanpa exception).",
+  "consoleErrors": [],
+  "pageErrors": [],
+  "badResponses": [],
+  "hasil": [
+    {
+      "nama": "C0 bundle production kedua domain = CI",
+      "lulus": true,
+      "detail": "gerailo-production.mdimas-jobs.workers.dev=index-D5OXR_SS.js; app.gerailo.com=index-D5OXR_SS.js"
+    },
+    {
+      "nama": "C1 health 200 kedua domain",
+      "lulus": true,
+      "detail": "gerailo-production.mdimas-jobs.workers.dev=200; app.gerailo.com=200"
+    },
+    {
+      "nama": "C2 Worker GET /api/public/work-order invalid token → 404 JSON",
+      "lulus": true,
+      "detail": "status=404 error=WORK_ORDER_TIDAK_DITEMUKAN"
+    },
+    {
+      "nama": "C2b token format salah → 404 paritas",
+      "lulus": true,
+      "detail": "status=404"
+    },
+    {
+      "nama": "C3 Mode Switcher production tampil",
+      "lulus": true,
+      "detail": "teks=\"Semua Produk Jasa & Proyek\""
+    },
+    {
+      "nama": "C3b mode Produk existing utuh",
+      "lulus": true,
+      "detail": "heading daftar pesanan existing tampil"
+    },
+    {
+      "nama": "C3c dashboard Jasa & Proyek production tampil",
+      "lulus": true,
+      "detail": "teks=\"Jadwal Hari Ini Kelola pekerjaan jasa & proyek lapangan dari survei sampai serah\""
+    },
+    {
+      "nama": "C4 form buat work order production tampil (tanpa submit)",
+      "lulus": true,
+      "detail": "field form lengkap; nol aksi tulis"
+    },
+    {
+      "nama": "C5 halaman publik token invalid → 'Pekerjaan tidak ditemukan.'",
+      "lulus": true,
+      "detail": "404 parity UI; tanpa menu internal"
+    },
+    {
+      "nama": "C6 zero console/page error + bad response",
+      "lulus": true,
+      "detail": "console=0 page=0 bad=0"
+    }
+  ]
+}
