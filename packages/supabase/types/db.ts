@@ -1070,6 +1070,9 @@ isOneToOne: false
 "update_customer":
 { Args: { "p_alamat"?: string,"p_catatan"?: string,"p_customer_id": string,"p_nama": string,"p_telepon": string }; Returns: undefined
                            },
+"update_work_progress":
+{ Args: { "p_checklist"?: Json,"p_payment_status"?: string,"p_photos"?: Json,"p_progress_note"?: string,"p_status"?: string,"p_target_date"?: string,"p_target_time"?: string,"p_work_order_id": string }; Returns: Json
+                           },
 "upsert_customer":
 { Args: { "p_alamat"?: string,"p_catatan"?: string,"p_nama": string,"p_telepon": string }; Returns: string
                            }
