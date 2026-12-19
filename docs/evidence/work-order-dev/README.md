@@ -82,6 +82,20 @@ rotasi token lama 404/baru 200; CEK14 zero console/page error; CEK15 rate limit 
 5. **Production/Track D** tidak disentuh sesi ini; production terakhir tetap F-DEV1 (`f-dev1-fix-production-v1`).
    Verify manual founder HP wajib sebelum gate production Work Order.
 
+## Verifikasi Device HP (agent-assisted, 19 Des 2026)
+
+- HP `e8c955c3` · Chrome/159.0.8154.107 (`com.android.chrome`) · tab incognito · raw CDP 9223 (tanpa
+  `adb shell input`/uiautomator) · staging bundle `index-Z1Tx-mqm.js`.
+- Script: `scripts/device-verify-work-order.mjs`; hasil **36/36 assertion PASS** →
+  `device/hasil-device-verifikasi.json` + 10 screenshot `device/V*-hp.png`.
+- Cakupan V0–V10: bundle, Mode Switcher, dashboard Jasa & Proyek, buat work order via form HP, assign +
+  WA + DP, sesi teknisi (RLS UI, tanpa keuangan/HPP, checklist/catatan/2 foto, Ajukan Selesai), owner
+  `Tandai Selesai` + serah terima + panel keuangan + WA selesai + jurnal `Tj1,Tj2,Tj3` seimbang,
+  pelunasan + biaya Tj5, pelacakan publik `/t/wrk_…` (foto signed, masking, tanpa data internal), rotasi
+  token (lama 404/baru 200), zero console/page/bad response.
+- Checklist `verify-manual-founder.md` terisi; **bukan verifikasi personal founder** — ACC production
+  tetap keputusan founder setelah meninjau evidence.
+
 ## Dokumen sinkron
 
 `docs/API-CONTRACTS.md` (route + 8 RPC Work Order + `post_journal` 8-arg), `docs/DATA-MODEL.md`

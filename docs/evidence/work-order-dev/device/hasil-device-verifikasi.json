@@ -1,0 +1,191 @@
+{
+  "stamp": "2026-12-19T15:27:54.603Z",
+  "device": "e8c955c3",
+  "browser": "Chrome/159.0.8154.107 (com.android.chrome)",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-Z1Tx-mqm.js",
+  "metode": "agent-assisted raw CDP 9223 (tab incognito, tanpa adb shell input); sesi disuntik localStorage (akun uji sintetis); foto via File/DataTransfer PNG 1x1",
+  "catatan": "Bukan verifikasi personal founder; ACC production tetap keputusan founder.",
+  "hasil": [
+    {
+      "nama": "V0a device CDP Android Chrome",
+      "lulus": true,
+      "detail": "com.android.chrome Chrome/159.0.8154.107"
+    },
+    {
+      "nama": "V0 bundle staging",
+      "lulus": true,
+      "detail": "index-Z1Tx-mqm.js"
+    },
+    {
+      "nama": "V1 Mode Switcher tampil",
+      "lulus": true,
+      "detail": "teks=\"Semua Produk Jasa & Proyek\""
+    },
+    {
+      "nama": "V1b mode Produk existing utuh",
+      "lulus": true,
+      "detail": "heading pesanan existing tampil"
+    },
+    {
+      "nama": "V2 Dashboard Jasa & Proyek + Jadwal Hari Ini",
+      "lulus": true,
+      "detail": "kartu=1; teks=\"Jadwal Hari Ini Kelola pekerjaan jasa & proyek lapangan dari survei sampai serah terima. B\""
+    },
+    {
+      "nama": "V2b filter status kerja tampil",
+      "lulus": true,
+      "detail": "filter Semua..Selesai tampil"
+    },
+    {
+      "nama": "V3 work order tersimpan + detail",
+      "lulus": true,
+      "detail": "id=c7b8fd73… nomor=WRK-20261219-002"
+    },
+    {
+      "nama": "V3b nomor WRK- + token wrk_ + status survey",
+      "lulus": true,
+      "detail": "nomor=WRK-20261219-002 status=survey token=wrk_****"
+    },
+    {
+      "nama": "V3c status awal survey di UI",
+      "lulus": true,
+      "detail": "data-status=survey + nomor tampil"
+    },
+    {
+      "nama": "V4 pilih teknisi Budi Device tersedia",
+      "lulus": true,
+      "detail": "select teknisi"
+    },
+    {
+      "nama": "V4 assign teknisi → Dijadwalkan",
+      "lulus": true,
+      "detail": "data-status=scheduled"
+    },
+    {
+      "nama": "V4b WA penawaran berisi estimasi Rp500.000 + DP + link, tanpa PII/HPP",
+      "lulus": true,
+      "detail": "Halo, berikut penawaran untuk Servis AC Siti Device (WRK-20261219-002). Estimasi total: Rp500.000. Rencana mulai: 21 Des"
+    },
+    {
+      "nama": "V4c WA dijadwalkan berisi jadwal + Budi Device + link",
+      "lulus": true,
+      "detail": "Halo, pekerjaan Servis AC Siti Device (WRK-20261219-002) sudah dijadwalkan. Jadwal: tanggal 21 Des 2026, pukul 10:00. Te"
+    },
+    {
+      "nama": "V4d DP 100.000 tercatat → DP Diterima",
+      "lulus": true,
+      "detail": "data-payment-status=dp_received"
+    },
+    {
+      "nama": "V5 teknisi hanya melihat tugasnya (RLS UI)",
+      "lulus": true,
+      "detail": "hanya work order assigned tampil"
+    },
+    {
+      "nama": "V5b teknisi TANPA menu/angka Keuangan/Laba Rugi/HPP",
+      "lulus": true,
+      "detail": "nol elemen keuangan di dashboard teknisi"
+    },
+    {
+      "nama": "V5c detail teknisi: lokasi + PIC tampil, tanpa panel keuangan owner",
+      "lulus": true,
+      "detail": "lokasi/PIC tampil; panel keuangan absen"
+    },
+    {
+      "nama": "V5d Mulai Kerjakan → Sedang Dikerjakan",
+      "lulus": true,
+      "detail": "data-status=in_progress"
+    },
+    {
+      "nama": "V5e foto before terpasang",
+      "lulus": true,
+      "detail": "File PNG 1x1 dikirim ke input foto sebelum"
+    },
+    {
+      "nama": "V5f foto after terpasang",
+      "lulus": true,
+      "detail": "File PNG 1x1 dikirim ke input foto sesudah"
+    },
+    {
+      "nama": "V5g foto before + after terunggah & terdaftar",
+      "lulus": true,
+      "detail": "foto item=2"
+    },
+    {
+      "nama": "V5h Ajukan Selesai: bukti terkirim, status tetap in_progress, tanpa aksi owner",
+      "lulus": true,
+      "detail": "proof_submitted + status in_progress + tombol owner absen"
+    },
+    {
+      "nama": "V6 Tandai Selesai → Selesai & Serah Terima (Ibu Ratna + timestamp)",
+      "lulus": true,
+      "detail": "received_by Ibu Ratna + completed_at tampil"
+    },
+    {
+      "nama": "V6b panel keuangan owner tampil (estimasi Rp500.000)",
+      "lulus": true,
+      "detail": "panel keuangan owner-only + Rp500.000"
+    },
+    {
+      "nama": "V6c WA selesai: Ibu Ratna + stempel waktu + sisa Rp400.000 + link",
+      "lulus": true,
+      "detail": "Servis AC Siti Device (WRK-20261219-002) selesai dan sudah diserahkan kepada Ibu Ratna pada 19 Des 2026, 22.27. Bukti foto tersedi"
+    },
+    {
+      "nama": "V6d jurnal Tj1 (DP) + Tj2/Tj3 (completion) terbentuk & seimbang",
+      "lulus": true,
+      "detail": "kejadian=Tj1,Tj2,Tj3; seimbang=true"
+    },
+    {
+      "nama": "V7 pelunasan 400.000 → Lunas",
+      "lulus": true,
+      "detail": "data-payment-status=paid"
+    },
+    {
+      "nama": "V7b biaya operasional 50.000 tercatat, status tetap Lunas",
+      "lulus": true,
+      "detail": "baris Transport tampil; data-payment-status=paid"
+    },
+    {
+      "nama": "V8 pelacakan publik /t/wrk_: status completed + 4 tahap + checklist",
+      "lulus": true,
+      "detail": "data-status=completed; stepper + checklist tampil"
+    },
+    {
+      "nama": "V8b foto signed tampil ≥2 (bukan path mentah)",
+      "lulus": true,
+      "detail": "[{\"ok\":true,\"signed\":true},{\"ok\":true,\"signed\":true}]"
+    },
+    {
+      "nama": "V8c masking telepon + penerima + lunas",
+      "lulus": true,
+      "detail": "masking 0812-****-7890 + Ibu Ratna + Lunas + jadwal + teknisi"
+    },
+    {
+      "nama": "V8d tanpa HPP/material/alamat/telepon penuh/keuangan internal",
+      "lulus": true,
+      "detail": "nol data internal/PII penuh"
+    },
+    {
+      "nama": "V9 Worker API 200 + no-store + foto signed tanpa storage_path",
+      "lulus": true,
+      "detail": "status=200 photos=2"
+    },
+    {
+      "nama": "V9b token invalid → 404 paritas",
+      "lulus": true,
+      "detail": "status=404"
+    },
+    {
+      "nama": "V9c rotasi token: format wrk_ 32-hex + lama 404 + baru 200",
+      "lulus": true,
+      "detail": "formatOk=true lama=404 baru=200"
+    },
+    {
+      "nama": "V10 zero console error / page error / bad response alur utama",
+      "lulus": true,
+      "detail": "console=0 page=0 bad=0"
+    }
+  ]
+}

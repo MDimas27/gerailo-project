@@ -66,7 +66,7 @@
     {
       "nama": "CEK10 staging-only & gate produksi terpisah",
       "lulus": true,
-      "detail": "Tidak ada deploy/tag production Work Order; production terakhir tetap F-DEV1; verify-manual-founder.md tersedia (status BELUM diverifikasi founder); Go-Publish Track D tetap gate terpisah."
+      "detail": "Tidak ada deploy/tag production Work Order; production terakhir tetap F-DEV1; verify device HP agent-assisted 19 Des (raw CDP 9223 HP e8c955c3 incognito, bundle index-Z1Tx-mqm.js) V0–V10 36/36 PASS (device/hasil-device-verifikasi.json + 10 screenshot; jurnal Tj1/Tj2/Tj3 seimbang, foto signed, masking, rotasi token, zero console/page/bad) — checklist verify-manual-founder.md terisi; bukan verifikasi personal founder; ACC production tetap keputusan founder; Go-Publish Track D tetap gate terpisah."
     }
   ]
 }
