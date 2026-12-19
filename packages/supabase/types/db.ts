@@ -117,6 +117,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"business_members": {
+                  Row: {
+                    "accepted_at": string | null,"business_id": string,"created_at": string,"id": string,"invited_at": string | null,"nama": string | null,"role": Database["public"]['Enums']["work_role"],"updated_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "accepted_at"?: string | null,"business_id": string,"created_at"?: string,"id"?: string,"invited_at"?: string | null,"nama"?: string | null,"role"?: Database["public"]['Enums']["work_role"],"updated_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "accepted_at"?: string | null,"business_id"?: string,"created_at"?: string,"id"?: string,"invited_at"?: string | null,"nama"?: string | null,"role"?: Database["public"]['Enums']["work_role"],"updated_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "business_members_business_id_fkey"
+      columns: ["business_id"]
+isOneToOne: false
+      referencedRelation: "businesses"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"businesses": {
                   Row: {
                     "created_at": string,"id": string,"jenis": string,"metode_bayar": string,"nama": string,"onboarding_selesai": boolean,"onboarding_step": number,"owner_id": string,"pdpr_consent_at": string | null,"plan": string,"updated_at": string
@@ -780,6 +800,9 @@ isOneToOne: false
 "_reverse_journal":
 { Args: { "p_entry_id": string }; Returns: string
                            },
+"_work_is_owner_admin":
+{ Args: { "p_business_id": string }; Returns: boolean
+                           },
 "add_payment_report":
 { Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
                            },
@@ -942,7 +965,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "account_type": "ASET"|"LIABILITAS"|"EKUITAS"|"PENDAPATAN"|"HPP"|"BEBAN","order_status": "DRAFT"|"DIKONFIRMASI"|"DP_DITERIMA"|"SIAP_DIKIRIM"|"DIKIRIM"|"SELESAI"|"BATAL","stock_movement_type": "MASUK"|"KELUAR"|"PENYESUAIAN"
+            "account_type": "ASET"|"LIABILITAS"|"EKUITAS"|"PENDAPATAN"|"HPP"|"BEBAN","order_status": "DRAFT"|"DIKONFIRMASI"|"DP_DITERIMA"|"SIAP_DIKIRIM"|"DIKIRIM"|"SELESAI"|"BATAL","stock_movement_type": "MASUK"|"KELUAR"|"PENYESUAIAN","work_role": "owner"|"admin"|"technician"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -1062,7 +1085,7 @@ export const Constants = {
           }
         },"public": {
           Enums: {
-            "account_type": ["ASET", "LIABILITAS", "EKUITAS", "PENDAPATAN", "HPP", "BEBAN"],"order_status": ["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"],"stock_movement_type": ["MASUK", "KELUAR", "PENYESUAIAN"]
+            "account_type": ["ASET", "LIABILITAS", "EKUITAS", "PENDAPATAN", "HPP", "BEBAN"],"order_status": ["DRAFT", "DIKONFIRMASI", "DP_DITERIMA", "SIAP_DIKIRIM", "DIKIRIM", "SELESAI", "BATAL"],"stock_movement_type": ["MASUK", "KELUAR", "PENYESUAIAN"],"work_role": ["owner", "admin", "technician"]
           }
         }
 } as const
