@@ -12,6 +12,7 @@ const baseURL =
 const bundleHarap = process.env.SMOKE_EXPECT_BUNDLE ?? "";
 const EVIDENCE =
   process.env.SMOKE_EVIDENCE ?? "docs/evidence/fase-0-landing-v4/red-run";
+const SHOT_DIR = process.env.SMOKE_SHOT_DIR ?? EVIDENCE;
 const NAMA_HASIL = process.env.SMOKE_EVIDENCE_FILE ?? "hasil-red.json";
 const SHOT_PREFIX = process.env.SMOKE_SHOT_PREFIX ?? "BEFORE";
 
@@ -76,7 +77,19 @@ async function ukuran(page: Page, selector: string): Promise<{ w: number; h: num
 
 async function potret(page: Page, nama: string): Promise<void> {
   try {
-    await page.screenshot({ path: `${EVIDENCE}/${nama}`, fullPage: true });
+    await page.screenshot({ path: `${SHOT_DIR}/${nama}`, fullPage: true });
+  } catch {
+    // screenshot pelengkap
+  }
+}
+
+async function potretElemen(page: Page, selector: string, nama: string): Promise<void> {
+  try {
+    const el = page.locator(selector).first();
+    if ((await el.count()) === 0) return;
+    await el.scrollIntoViewIfNeeded().catch(() => undefined);
+    await page.waitForTimeout(120);
+    await el.screenshot({ path: `${SHOT_DIR}/${nama}` });
   } catch {
     // screenshot pelengkap
   }
@@ -84,6 +97,7 @@ async function potret(page: Page, nama: string): Promise<void> {
 
 test.beforeAll(async () => {
   mkdirSync(EVIDENCE, { recursive: true });
+  mkdirSync(SHOT_DIR, { recursive: true });
   browser = await chromium.launch();
   const ctxDesktop = await browser.newContext({ viewport: { width: 1366, height: 900 } });
   const ctxHp = await browser.newContext({ viewport: { width: 390, height: 844 } });
@@ -268,7 +282,10 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
     );
   });
 
-  // ===== GS-L5 — pilar solusi + label Work Mode =====
+  await potretElemen(desktop, "#sebelum-sesudah", "CEK3-sesudah-tanpa-segera-hadir-desktop.png");
+  await potretElemen(hp, "#sebelum-sesudah", "CEK3-sesudah-tanpa-segera-hadir-hp.png");
+
+  // ===== GS-L5 — pilar solusi + Work Mode live (pasca Work Order produksi) =====
   await cek("GS-L5a heading pilar solusi", async () => {
     const t = await desktop.locator("#pilar-solusi").innerText().catch(() => "");
     catat(
@@ -291,15 +308,22 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
       `cards=${n} judul=${judul.map((j) => t.includes(j)).join(",")}`,
     );
   });
-  await cek("GS-L5c label Segera hadir Work Mode", async () => {
+  await cek("GS-L5c Pilar 3 Work Mode live tanpa Segera hadir", async () => {
     const t = await desktop.locator("#pilar-solusi").innerText().catch(() => "");
     const badge = await jumlah(desktop, '#pilar-solusi [data-landing="segera-hadir"]');
+    const liveOk =
+      /jasa & proyek/i.test(t) &&
+      /checklist/i.test(t) &&
+      /foto progres/i.test(t) &&
+      /serah terima/i.test(t);
     catat(
-      "GS-L5c label Segera hadir Work Mode",
-      badge > 0 && /Segera hadir/i.test(t) && /(foto progres|serah terima)/i.test(t),
-      `badge=${badge} segara=${/Segera hadir/i.test(t)} workMode=${/(foto progres|serah terima)/i.test(t)}`,
+      "GS-L5c Pilar 3 Work Mode live tanpa Segera hadir",
+      badge === 0 && !/Segera hadir/i.test(t) && liveOk,
+      `badge=${badge} segera=${/Segera hadir/i.test(t)} jasaProyek=${/jasa & proyek/i.test(t)} live=${liveOk}`,
     );
   });
+  await potretElemen(desktop, "#pilar-solusi", "CEK1-pilar-workmode-live-desktop.png");
+  await potretElemen(hp, "#pilar-solusi", "CEK1-pilar-workmode-live-hp.png");
 
   // ===== GS-L6 — kredibilitas / contoh perhitungan =====
   await cek("GS-L6a heading kredibilitas", async () => {
@@ -403,6 +427,23 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
       `pro=${/Pro/i.test(pro)} badge=${badge} tag=${ctaTag} anchor=${ctaProAnchor} ariaDisabled=${ariaDisabled} text="${ctaText}"`,
     );
   });
+  await cek("GS-L8e fitur Pro Work Mode live (tanpa Segera hadir)", async () => {
+    const items = await desktop
+      .locator('#harga [data-landing="harga-pro"] li')
+      .evaluateAll((els) => els.map((e) => (e.textContent ?? "").replace(/\s+/g, " ").trim()))
+      .catch(() => [] as string[]);
+    const item = items.find((x) => /Foto progres pengerjaan/i.test(x)) ?? "";
+    const ok =
+      item.includes("Foto progres pengerjaan, bukti serah terima & multi-status") &&
+      !/Segera hadir/i.test(item);
+    catat(
+      "GS-L8e fitur Pro Work Mode live (tanpa Segera hadir)",
+      ok,
+      `item="${item.slice(0, 90)}"`,
+    );
+  });
+  await potretElemen(desktop, '#harga [data-landing="harga-pro"]', "CEK2-harga-pro-segera-hadir-desktop.png");
+  await potretElemen(hp, '#harga [data-landing="harga-pro"]', "CEK2-harga-pro-segera-hadir-hp.png");
 
   // ===== GS-L9 — CTA akhir + footer legal =====
   await cek("GS-L9a CTA akhir + catatan", async () => {
@@ -454,9 +495,16 @@ test("Landing v4 — GS-L0–GS-L15 vs /mulai minimal pra-implementasi", async (
     const bocor = terlarang.filter(([, re]) => re.test(t)).map(([n]) => n);
     catat("GS-L10a klaim/numerik/nama terlarang absen", bocor.length === 0, `bocor=${bocor.join(", ") || "0"}`);
   });
-  await cek("GS-L10b badge Segera hadir cukup", async () => {
+  await cek("GS-L10b badge Segera hadir hanya area harga (Starter+Pro)", async () => {
     const n = await jumlah(desktop, '[data-landing="segera-hadir"]');
-    catat("GS-L10b badge Segera hadir cukup", n >= 3, `count=${n} (harap >=3)`);
+    const harga = await jumlah(desktop, '#harga [data-landing="segera-hadir"]');
+    const pilar = await jumlah(desktop, '#pilar-solusi [data-landing="segera-hadir"]');
+    const sesudah = await jumlah(desktop, '[data-landing="sesudah"] [data-landing="segera-hadir"]');
+    catat(
+      "GS-L10b badge Segera hadir hanya area harga (Starter+Pro)",
+      n === 2 && harga === 2 && pilar === 0 && sesudah === 0,
+      `count=${n} harga=${harga} pilar=${pilar} sesudah=${sesudah} (harap 2/2/0/0)`,
+    );
   });
 
   // ===== GS-L11 — guard ikon Lucide =====
