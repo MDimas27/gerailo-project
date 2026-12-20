@@ -137,7 +137,7 @@ export const SEBELUM_SESUDAH = {
         "Pembeli ragu karena transaksi hanya berupa chat polos tanpa katalog, tanpa rincian tagihan rapi, dan harus tanya manual progresnya.",
       sesudah:
         "Usaha langsung punya katalog publik, halaman transaksi resmi, & link tracking tanpa login lengkap dengan foto progres dan bukti serah terima.",
-      badgeSesudah: true,
+      badgeSesudah: false,
     },
     {
       nomor: "3. Operasional",
@@ -146,7 +146,7 @@ export const SEBELUM_SESUDAH = {
         "Order menumpuk di chat WA, salah catat detail pesanan, dan lupa urutan pengerjaan karena tidak ada daftar kerja yang terstruktur.",
       sesudah:
         "Salin chat WA ke Smart Paste → draft order jadi dalam hitungan detik. Status pengerjaan berjalan bertahap rapi hingga bukti serah terima.",
-      badgeSesudah: true,
+      badgeSesudah: false,
     },
     {
       nomor: "4. Pembayaran",
@@ -186,10 +186,10 @@ export const PILAR_SOLUSI = {
       badge: "Pilar 3 • Operasional Rapi & Luwes",
       ikon: "tune" as NamaIkonLanding,
       judul: "Kelola Pesanan & Pengerjaan Bertahap dalam Satu Pintu",
-      isi: "Ubah chat WA jadi pesanan dalam hitungan detik lewat Smart Paste. Alur pengerjaan dijaga berurutan agar tidak meloncat, tetap luwes dengan status bayar terpisah (COD/DP), foto progres, dan bukti serah terima resmi.",
+      isi: "Ubah chat WA jadi pesanan dalam hitungan detik lewat Smart Paste. Untuk pekerjaan jasa & proyek, kelola alur kerja bertahap—checklist, catatan progres, status bayar terpisah (COD/DP), foto progres, hingga bukti serah terima resmi.",
       bawah: "Plus foto progres & bukti serah terima",
       badgeSekunder: "bg-tertiary-fixed text-tertiary",
-      workMode: true,
+      workMode: false,
     },
   ],
 } as const;
@@ -243,7 +243,7 @@ export const HARGA = {
     fitur: [
       "Hitung HPP & Laporan Estimasi Laba (Export CSV)",
       "Kapasitas order & katalog lebih besar — Segera hadir",
-      "Foto progres pengerjaan, bukti serah terima & multi-status — Segera hadir",
+      "Foto progres pengerjaan, bukti serah terima & multi-status",
     ],
   },
   akhir: {

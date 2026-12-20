@@ -95,4 +95,16 @@ describe("landing-konten v4 — konten statis Landing v4", () => {
     expect(teks).toContain("segera hadir");
     expect(teks).toContain("contoh alur");
   });
+
+  it("L4: label Segera hadir hanya area harga; Work Mode live tanpa badge", () => {
+    const pilar = JSON.stringify(PILAR_SOLUSI).toLowerCase();
+    expect(JSON.stringify(PILAR_SOLUSI)).not.toContain('"workMode":true');
+    expect(pilar).toContain("jasa & proyek");
+    expect(SEBELUM_SESUDAH.baris.every((b) => b.badgeSesudah === false)).toBe(true);
+    const proFitur = HARGA.pro.fitur.find((f) => /foto progres/i.test(f)) ?? "";
+    expect(proFitur).toContain("Foto progres pengerjaan, bukti serah terima & multi-status");
+    expect(proFitur).not.toMatch(/segera hadir/i);
+    expect(JSON.stringify(HARGA).toLowerCase()).toContain("segera hadir");
+    expect(JSON.stringify(TRUST).toLowerCase()).not.toContain("foto progres");
+  });
 });
