@@ -1,0 +1,18 @@
+{"nama":"2029 tab count 4","lulus":true,"detail":"count=4"}
+{"nama":"tab arus-kas chip ada","lulus":true,"detail":"count=1"}
+{"nama":"tab laba-rugi chip ada","lulus":true,"detail":"count=1"}
+{"nama":"tab piutang-ump chip ada","lulus":true,"detail":"count=1"}
+{"nama":"tab rekap-harian chip ada","lulus":true,"detail":"count=1"}
+{"nama":"tab default arus-kas aktif","lulus":true,"detail":"aria-selected=true"}
+{"nama":"tab arus-kas → panel tampil","lulus":true,"detail":"aria-selected=true panel=arus-kas len=379"}
+{"nama":"tab laba-rugi → panel tampil","lulus":true,"detail":"aria-selected=true panel=laba-rugi len=570"}
+{"nama":"tab piutang-ump → panel tampil","lulus":true,"detail":"aria-selected=true panel=piutang-ump len=13080"}
+{"nama":"tab rekap-harian → panel tampil","lulus":true,"detail":"aria-selected=true panel=rekap-harian len=891"}
+{"nama":"auth/login input email tampil","lulus":true,"detail":"input[type=email] visible"}
+{"nama":"auth/login tombol kirim kode","lulus":true,"detail":"panjang teks=434"}
+{"nama":"katalog-publik h1","lulus":true,"detail":"Katalog Produk"}
+{"nama":"katalog-publik produk tampil","lulus":true,"detail":"nama produk API tampil di halaman"}
+{"nama":"katalog-publik CTA pesan","lulus":true,"detail":"CTA WA ter-render"}
+{"nama":"katalog-publik trust section","lulus":true,"detail":"trust section + sticky CTA (desain G8i)"}
+{"nama":"katalog-publik tanpa keranjang/angka stok","lulus":true,"detail":"0 pola keranjang + 0 angka stok"}
+{"nama":"katalog-publik tanpa rating/Estimasi/HPP/Bukti","lulus":true,"detail":"0 pola terlarang"}

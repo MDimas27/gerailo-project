@@ -1,0 +1,30 @@
+{
+  "stamp": "landing-v4-copy-staging-20dec",
+  "tanggal": "20 Des 2026",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-CFfQ0gfN.js",
+  "bundlePra": "index-Z1Tx-mqm.js",
+  "workerVersionId": "78971cbf-f7cb-43a2-9d86-d3ef0f20957c",
+  "rollbackWorkerVersionId": "1a79af59-cce6-4043-8e62-0dac5993e788",
+  "angka_test": {
+    "playwright": "tests/landing-v4.spec.ts 1 passed (58.2 dtk) — 42/42 assertion lulus",
+    "vitest": "598 passed (81 file)",
+    "pgTAP": "Files=36, Tests=1194 (tetap; nol DB)",
+    "gates": "lint 0 error (9 warning pre-existing), typecheck OK, build OK, check:mojibake OK",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18"
+  },
+  "ci": {
+    "T1": "50580469638 @ 69d0f28 4/4 (bundle tetap index-Z1Tx-mqm.js; Worker staging 1a79af59-cce6-4043-8e62-0dac5993e788)",
+    "T2": "50581138438 @ 92b3525 4/4 (bundle index-CFfQ0gfN.js; Worker staging 78971cbf-f7cb-43a2-9d86-d3ef0f20957c)"
+  },
+  "red": {
+    "playwright": "red-run/hasil-red.json — 42 assertion, 3 FAIL: GS-L5c (badge=2), GS-L8e (sufiks Segera hadir), GS-L10b (count=6 vs 2); GS-L7c PASS",
+    "vitest": "red-run/vitest-red.log — L4 FAIL (1 failed | 3 passed)"
+  },
+  "green": {
+    "playwright": "green-run/hasil-green.json — 42/42 lulus vs index-CFfQ0gfN.js",
+    "vitest": "green-run/vitest-green.log — 598 passed (81 file)",
+    "screenshots": "screenshots/CEK1-pilar-workmode-live-{hp,desktop}.png, CEK2-harga-pro-segera-hadir-{hp,desktop}.png, CEK3-sesudah-tanpa-segera-hadir-{hp,desktop}.png"
+  },
+  "productionGate": "T4 TERPISAH — belum dijalankan (menunggu verify founder HP + ACC produksi; pola #75)"
+}

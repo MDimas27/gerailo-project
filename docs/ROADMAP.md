@@ -140,9 +140,12 @@ Track D (bisnis + security) + Uji Penerimaan — lihat ROADMAP L2. **#13 freeze*
 - **Backlog C — Rule Refresh re-baseline (project Stitch aktif `9722280792257201400`,
   ekspor in-place 7 Des)**: **Work Mode (Fase 7) DIPINDAHKAN KE MVP PUBLISH** via amendemen blueprint v2.9 (ACC founder 19 Des 2026, Opsi B) — bukan backlog lagi: layar IN = Mode Switcher `/orders`, Detail & Update Progres, Pelacakan Publik `/t/{token}`, Selesai & Serah Terima; **BACKLOG** = Katalog Layanan Publik + Detail Layanan Quick-Brief (lihat `docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md`); **Onboarding Cepat 30 Detik**
   (1 layar + pilihan mode Produk/Jasa/Keduanya) = kandidat poles M1 pasca-launch
-  (M1 3-langkah produksi tetap); **Landing Page v4** (desktop: hero/sebelum-sesudah/
-  3 pilar/harga Starter-Gratis & Pro-Rp49rb) = pascalaunch — konten harga wajib
-  review legal/billing; **Rating & Ulasan** = non-kanonik §7.4.10 (DITOLAK, aset
+  (M1 3-langkah produksi tetap); **Landing Page v4** (`/mulai`) = sudah diimplementasi
+  **PRODUKSI INTERNAL BETA 17 Des 2026** (OPSI B: harga/paket/Pro tetap "Segera hadir"
+  tanpa angka); **20 Des 2026 copy Work Mode disinkronkan** (hapus "Segera hadir" Work
+  Mode pasca deploy Work Order 19 Des; plan `W4-LANDING-V4-COPY.md`; staging REVIEW MERGE,
+  production gate terpisah) — harga nyata/Pro tetap menunggu review legal/billing;
+  **Rating & Ulasan** = non-kanonik §7.4.10 (DITOLAK, aset
   disimpan); **Design System instance** = tokens tidak terekspor via MCP (dibaca
   dari code.html layar). Desain baru katalog sudah TANPA keranjang/angka stok
   (selaras putusan B + §14); "Estimasi Tiba" tetap ada di desain pelacakan → tetap

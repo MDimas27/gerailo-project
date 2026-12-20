@@ -29,8 +29,7 @@ anonim, paket dengan label jujur "Segera hadir", CTA akhir, footer legal.
   Pro belum ada.
 - **Testimoni bernama** layar lama (Bu Rena/Hendra/Nadia) **dipotong**; gunakan
   "Contoh Alur" anonim dari layar baru (tanpa nama/angka).
-- Klaim **Work Mode/Garansi/foto progres/serah terima/multi-status** diberi badge
-  "Segera hadir".
+- Klaim **Work Mode** pasca deploy produksi Work Order (19 Des 2026) **tidak lagi berlabel "Segera hadir"** dan memakai frasa **"jasa & proyek"** (Blueprint v2.9 amendemen #10; plan `W4-LANDING-V4-COPY.md`): Pilar 3, baris Sesudah Kredibilitas/Operasional, dan fitur Pro Work Mode. Klaim **Garansi/harga/Pro/kuota/trial** tetap "Segera hadir" tanpa angka.
 - Klaim permanen ("Gratis selamanya", "Gratis 100%", "Mulai 14 hari", "Coba Pro Gratis",
   "Tanpa kartu kredit") tidak dipakai; ganti dengan frasa ACC M1 ("Mulai Gratis") /
   fakta blueprint ("Pembayaran langsung ke rekeningmu").
@@ -57,16 +56,22 @@ Work Mode, Garansi) → berhenti, tanya founder; klaim tanpa ACC → STOP.
   anon): bundle hash CEK0, section/anchor, copy OPSI B, guard klaim terlarang, guard
   Lucide, token computed, responsif, static/no-DB, `/daftar` redirect.
 - `apps/web/src/lib/landing-konten.ts` + `landing-konten.test.ts` diperbarui (3 test;
-  Vitest tetap 548 / 76 file; pgTAP tetap 32/942).
+  Vitest tetap 548 / 76 file; pgTAP tetap 32/942). **20 Des 2026**: test L4 baru
+  (label "Segera hadir" hanya area harga; Work Mode live tanpa badge) → Vitest
+  **598 passed (81 file)**; Playwright **42/42 assertion** GREEN vs staging
+  `index-CFfQ0gfN.js`; evidence `docs/evidence/landing-v4-copy/`; pgTAP 36/1194 tetap.
 - Evidence `docs/evidence/fase-0-landing-v4/` (red-run, green-run, staging, screenshots,
   retest-results.json, review.json, verify-manual-founder.md, README.md); production
   gate T5 terpisah + tag `fase-0-landing-v4-production-v1` sebelum docs penutup produksi.
+  Evidence copy pasca Work Order: `docs/evidence/landing-v4-copy/` (production gate T4 terpisah).
 
 ## Di luar scope
 
-Paket/harga/Pro/kuota/trial nyata (butuh keputusan bisnis + billing cycle terpisah),
-Work Mode/Garansi (#5.2 backlog), desain lama 7 Des (`landing_page_v4` = arsip), refresh
-suite basi `launch-gate-smoke`/`g8f2-sweep.spec`, F-DEV1 `reports-daily`, Go-Publish
+Paket/harga/Pro/kuota/trial nyata (butuh keputusan bisnis + billing cycle terpisah;
+label "Segera hadir" dipertahankan; review legal/billing = backlog), Garansi (#5.2
+backlog; Work Mode sudah live production 19 Des & copy disinkronkan 20 Des staging),
+desain lama 7 Des (`landing_page_v4` = arsip), refresh suite basi
+`launch-gate-smoke`/`g8f2-sweep.spec`, F-DEV1 `reports-daily`, Go-Publish
 Track D terpisah.
 
 ## Riwayat
@@ -92,3 +97,13 @@ Track D terpisah.
   (nol migrasi); health 200 workers.dev & app.gerailo.com; smoke produksi `/mulai`
   **41/41 PASS**; tag `fase-0-landing-v4-production-v1` dibuat SEBELUM docs penutup
   produksi (#75); evidence `docs/evidence/fase-0-landing-v4/produksi/`.
+- 20 Des 2026 — **Sinkron copy Work Mode live (staging MERGE; production gate T4 terpisah)**:
+  setelah Work Order (Fase 7) produksi 19 Des (`work-order-production-v1`), label "Segera
+  hadir" pada Work Mode dihapus (Pilar 3 `workMode:false` + copy "jasa & proyek"/fitur live;
+  `SEBELUM_SESUDAH` baris 2–3 `badgeSesudah:false`; fitur Pro Work Mode tanpa sufiks
+  "Segera hadir"); harga/Pro/kuota/trial tetap "Segera hadir" tanpa angka; `TRUST` & guard
+  GS-L7c tetap. Plan `plans/W4-LANDING-V4-COPY.md` (ACC PLAN 20 Des); T0 `88f5f66` →
+  T1 `69d0f28` → T2 `92b3525`; RED 3 FAIL vs `index-Z1Tx-mqm.js` + L4 FAIL → GREEN
+  **42/42** vs staging `index-CFfQ0gfN.js` (Worker `78971cbf-f7cb-43a2-9d86-d3ef0f20957c`);
+  Vitest **598 (81 file)**; review `docs/evidence/landing-v4-copy/review.json` MERGE
+  CEK1–CEK10; production deploy/tag `landing-v4-copy-production-v1` = **gate terpisah**.

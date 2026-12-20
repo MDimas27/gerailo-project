@@ -1,6 +1,6 @@
 # W4-LANDING-V4-COPY — Sinkron copy Landing v4 "Segera hadir" Work Mode pasca deploy Work Order
 
-> Dibuat oleh `/ecc-plan` pada 20 Des 2026 · status: **DISETUJUI — ACC PLAN founder 20 Des 2026; EXECUTE T1**
+> Dibuat oleh `/ecc-plan` pada 20 Des 2026 · status: **DISETUJUI — ACC PLAN founder 20 Des 2026; SELESAI STAGING T0–T3 — REVIEW MERGE; T4 production gate terpisah**
 > Prasyarat: **GATE PREP ACC founder 20 Des 2026** (5 keputusan default Q1–Q5) + `docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md` keputusan #10: *"Segera hadir" Work Mode dipertahankan sampai deploy produksi Work Order; **perubahan copy menyusul dengan ACC tersendiri***.
 > SSoT visual: `design/stitch/landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm/code.html` (15 Des 2026; project aktif `9722280792257201400`).
 > SSoT fungsional: `docs/SSOT/Gerailo_Blueprint.md` v2.9 + `docs/MODULES/FASE0-LANDING-V4.md`.
@@ -63,7 +63,7 @@ Kondisi staging setelah sesi selesai:
 | T0 | PLAN — kontrak copy + golden matrix + lane (file ini) | docs/gate | `plans/W4-LANDING-V4-COPY.md` | [ ] |
 | T1 | Golden test MERAH — update `tests/landing-v4.spec.ts` (GS-L5c, GS-L8e baru, GS-L10b) + `apps/web/src/lib/landing-konten.test.ts` (L4 baru; L1–L3 regresi); jalankan vs staging live `index-Z1Tx-mqm.js` + vitest RED; arsip `docs/evidence/landing-v4-copy/red-run/` | test | `tests/landing-v4.spec.ts`, `apps/web/src/lib/landing-konten.test.ts`, `docs/evidence/landing-v4-copy/red-run/**` | [ ] |
 | T2 | Implement copy — `landing-konten.ts` (Pilar 3 `workMode:false` + isi "jasa & proyek"/fitur live; `SEBELUM_SESUDAH` baris 2–3 `badgeSesudah:false`; `HARGA.pro.fitur[2]` tanpa sufiks "Segera hadir"; harga/trust tetap); `mulai.tsx` hanya bila perlu (diharapkan tidak); vitest lokal hijau; commit; push; **CI 4/4**; catat bundle staging baru | kode UI | `apps/web/src/lib/landing-konten.ts` (+`apps/web/src/routes/mulai.tsx` bila perlu) | [x] |
-| T3 | GREEN final + evidence + docs + review — jalankan `tests/landing-v4.spec.ts` vs bundle staging pasca T2 (`SMOKE_EXPECT_BUNDLE` baru) + `vitest` penuh + regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18; evidence `docs/evidence/landing-v4-copy/` (green-run, screenshots HP+desktop, `retest-results.json`, `staging/hasil-staging.json`, `review.json` MERGE CEK1–CEK10, README); docs sync `docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md` (docs-only), `AGENTS.md`, `LESSONS-LEARNED.md` #151, plan `[x]`; commit; push; CI 4/4 | evidence/docs/review | `docs/evidence/landing-v4-copy/**`, `docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md`, `plans/W4-LANDING-V4-COPY.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | [ ] |
+| T3 | GREEN final + evidence + docs + review — jalankan `tests/landing-v4.spec.ts` vs bundle staging pasca T2 (`SMOKE_EXPECT_BUNDLE` baru) + `vitest` penuh + regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18; evidence `docs/evidence/landing-v4-copy/` (green-run, screenshots HP+desktop, `retest-results.json`, `staging/hasil-staging.json`, `review.json` MERGE CEK1–CEK10, README); docs sync `docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md` (docs-only), `AGENTS.md`, `LESSONS-LEARNED.md` #151, plan `[x]`; commit; push; CI 4/4 | evidence/docs/review | `docs/evidence/landing-v4-copy/**`, `docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md`, `plans/W4-LANDING-V4-COPY.md`, `AGENTS.md`, `LESSONS-LEARNED.md` | [x] |
 | T4 | **PRODUCTION GATE TERPISAH (DI LUAR SESI INI)** — setelah verify manual founder HP + ACC produksi: `production.yml` → smoke produksi read-only `tests/landing-v4.spec.ts` vs bundle production → tag `landing-v4-copy-production-v1` SEBELUM docs penutup (#75) | ops/gate | — | [ ] |
 
 > Urutan beku: T0 (ACC) → T1 → T2 → T3 → GATE PRODUKSI TERPISAH (T4). Tidak ada task paralel yang menulis file sama; test & implementasi tidak boleh di-commit bersamaan (T1 RED tersimpan sebelum T2).
@@ -140,8 +140,19 @@ Kondisi staging setelah sesi selesai:
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **T1/L4 commit**: `landing-konten.test.ts` L4 di-commit bersama implementasi di T2 (bukan T1) agar CI tiap commit hijau; RED L4 tetap dibuktikan & log diarsipkan di T1 (`red-run/vitest-red.log`, 1 failed | 3 passed).
+- **`mulai.tsx` tidak diubah** (data-driven flags `workMode`/`badgeSesudah`/`HARGA`) — sesuai perkiraan plan; hanya `landing-konten.ts` yang berubah.
+- **Nama screenshot aktual** (lebih deskriptif): `CEK1-pilar-workmode-live-{hp,desktop}.png`, `CEK2-harga-pro-segera-hadir-{hp,desktop}.png`, `CEK3-sesudah-tanpa-segera-hadir-{hp,desktop}.png` (+ `AFTER-mulai-{hp,desktop}.png`) — tersimpan di `screenshots/`.
+- **Angka Vitest aktual 598 (81 file)** sesuai log CI/lokal (target prediksi cocok; dicatat sebagai angka aktual).
+- **Docs sync** (`docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md`) dilakukan docs-only di T3 tanpa mengubah `docs/SSOT` (Blueprint v2.9 #10 sudah menjadi dasar).
+- **T3 gabungan** GREEN + regresi + evidence + docs + review dalam 1 commit (sesuai catatan arsitek ACC PLAN).
 
 ## Review (diisi setelah `/ecc-review`)
 
-- —
+- **Verdict: MERGE** — `docs/evidence/landing-v4-copy/review.json` CEK1–CEK10 **10/10 lulus** (20 Des 2026).
+- **Golden test**: RED vs staging `index-Z1Tx-mqm.js` → **3 FAIL** (GS-L5c badge=2, GS-L8e sufiks Segera hadir, GS-L10b count=6 vs 2) + Vitest L4 FAIL; GREEN vs staging `index-CFfQ0gfN.js` → **42/42 assertion, 0 FAIL** (58.2 dtk).
+- **Angka kanonik**: Vitest **598 passed (81 file)**; pgTAP **Files=36, Tests=1194 tetap** (nol DB); gates lint 0 error (9 warning pre-existing), typecheck, build, `check:mojibake` hijau; regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18.
+- **Commit/CI**: T0 `88f5f66` → T1 `69d0f28` (CI `50580469638` 4/4) → T2 `92b3525` (CI `50581138438` 4/4) → T3 penutup (CI dicatat laporan akhir). Staging bundle `index-CFfQ0gfN.js`, Worker staging `78971cbf-f7cb-43a2-9d86-d3ef0f20957c`, rollback `1a79af59-cce6-4043-8e62-0dac5993e788`.
+- **Scope**: hanya `apps/web/src/lib/landing-konten.ts` + `landing-konten.test.ts` + `tests/landing-v4.spec.ts` + evidence/docs; nol area LOCKED/DB/SSOT.
+- **Evidence**: `docs/evidence/landing-v4-copy/` (red-run, green-run, screenshots CEK1–CEK3 HP+desktop, retest-results.json 42 results, staging/hasil-staging.json, review.json, README.md).
+- **T4 production gate terpisah**: BELUM — menunggu verify founder HP + ACC produksi; tag `landing-v4-copy-production-v1` sebelum docs penutup (#75).

@@ -72,7 +72,7 @@ hanya menyentuh lapisan presentasi.
 | konfirmasi_selesai_update_keuangan | **BACKLOG C** (interstitial dampak pembukuan) | Tidak diimplementasi |
 | form_tambah_produk_layanan_hpp · detail_layanan_quick_brief_wa | **BACKLOG C** (di luar scope Fase 7; ACC v2.9) | Tidak diimplementasi; form produk M2 existing tetap (Detail Layanan Quick-Brief = BACKLOG) |
 | detail_update_progres_pekerjaan | **FASE 7 WORK ORDER — SSoT AKTIF (IN; ACC Blueprint v2.9 19 Des 2026)** | Detail & Update Progres Pekerjaan — layar IN Fase 7 |
-| landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm | **BACKLOG C pascalaunch** | `/mulai` minimal tetap |
+| landing_page_v4_solusi_bisnis_kredibilitas_keuangan_umkm | **PRODUKSI INTERNAL BETA 17 Des 2026 + copy Work Mode live staging 20 Des** | `/mulai` Landing v4 production (`fase-0-landing-v4-production-v1`); harga/paket/Pro tetap "Segera hadir" (review legal/billing backlog); copy pasca Work Order 20 Des (plan `W4-LANDING-V4-COPY.md`; production gate T4 terpisah) |
 | template_pesan_whatsapp_operasional | **BACKLOG C - ARSIP (17 Des 2026)** | Template per-status sudah ada di `wa-update.ts`; tidak diimplementasi ulang |
 | logo_splash_screen_gerailo · favicon_address_bar_gerailo_64x64 · icon_pwa_homescreen_gerailo_512x512 · image_2f71fc.png · screen_e68d36.png | Aset brand (sudah terpasang 23 Nov/7 Des) | Sumber ekspor; tidak memicu perubahan kode |
 | design_system.md · panduan_desain_ui_ux_umkm_whatsapp.md · gerailo_blueprint.md | Dokumen referensi (bukan layar) | Token final = `apps/web/src/index.css @theme` |

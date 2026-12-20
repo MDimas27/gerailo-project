@@ -1,0 +1,73 @@
+{
+  "stamp": "landing-v4-copy-review-20dec",
+  "stamp_tanggal": "20 Des 2026",
+  "shotDir": "docs/evidence/landing-v4-copy/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "20 Des 2026",
+  "ruang_lingkup": "Sinkron copy Landing v4 (/mulai) 'Segera hadir' Work Mode pasca Work Order produksi 19 Des 2026 — dasar Blueprint v2.9 Amendemen #10. T0 88f5f66 (plan ACC) -> T1 69d0f28 (Playwright GS-L5c/GS-L8e/GS-L10b + red-run) -> T2 92b3525 (landing-konten.ts + landing-konten.test.ts L4) -> T3 commit penutup (evidence/docs/review). UI statis saja: apps/web/src/lib/landing-konten.ts + test; mulai.tsx TIDAK berubah; nol DB/migrasi/RPC/jurnal/RLS/Worker/money.ts/enum/routing/SSOT/desain.",
+  "bundle": "pra index-Z1Tx-mqm.js -> pasca staging index-CFfQ0gfN.js",
+  "ciRun": "T1 50580469638 @ 69d0f28 4/4; T2 50581138438 @ 92b3525 4/4; T3 dicatat laporan akhir",
+  "versionId": "78971cbf-f7cb-43a2-9d86-d3ef0f20957c (T2 staging)",
+  "rollback": "1a79af59-cce6-4043-8e62-0dac5993e788 (T1 staging, bundle index-Z1Tx-mqm.js)",
+  "angka_test": {
+    "playwright": "tests/landing-v4.spec.ts 1 passed (58.2 dtk) — 42/42 assertion lulus",
+    "vitest": "598 passed (81 file)",
+    "pgTAP": "Files=36, Tests=1194 (tetap; nol DB)",
+    "red": "red-run/hasil-red.json: 3 FAIL (GS-L5c badge=2; GS-L8e sufiks Segera hadir; GS-L10b count=6 vs 2) vs index-Z1Tx-mqm.js; red-run/vitest-red.log: L4 FAIL (1 failed | 3 passed)",
+    "green": "green-run/hasil-green.json: 42/42 lulus vs index-CFfQ0gfN.js; green-run/vitest-green.log: 598 passed (81 file)",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "gates": "lint 0 error (9 warning pre-existing); typecheck OK; build OK; check:mojibake OK"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T0 88f5f66, T1 69d0f28, T2 92b3525, T3 commit penutup; T0/T1/T2 terpisah; L4 unit test ikut T2 bersama implementasi agar CI tiap commit hijau (RED L4 diarsipkan T1) — deviasi minor dicatat di plan."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=36 Tests=1194 (tetap, nol DB); Vitest 598 passed (81 file) dari log CI T2/T3 & lokal; Playwright 42/42 dari hasil-green.json vs bundle staging index-CFfQ0gfN.js (CI deploy T2 50581138438 @ 92b3525 4/4)."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "T1 dijalankan SEBELUM T2 vs staging live index-Z1Tx-mqm.js: GS-L5c FAIL (badge=2, segera=true, jasaProyek=false), GS-L8e FAIL (item masih '… — Segera hadir'), GS-L10b FAIL (count=6 vs harap 2); GS-L7c tetap PASS. Vitest L4 FAIL sebelum implementasi. Setelah T2: GREEN 42/42 + L4 pass."
+    },
+    {
+      "nama": "CEK4 scope & area terlarang nol",
+      "lulus": true,
+      "detail": "File dikode: hanya apps/web/src/lib/landing-konten.ts (copy/flags) + landing-konten.test.ts (L4) + tests/landing-v4.spec.ts; mulai.tsx TIDAK berubah; nol apps/worker, packages/**, migrasi/RPC/RLS/jurnal, money.ts, @theme/index.css, components/**, shared, main.tsx routing, index.html, vite.config.ts, .github, docs/SSOT, design/stitch."
+    },
+    {
+      "nama": "CEK5 kualitas copy & guard",
+      "lulus": true,
+      "detail": "Pilar 3 tanpa badge 'Segera hadir' + menyebut 'jasa & proyek' dan fitur live (checklist, catatan progres, foto progres, serah terima); SEBELUM_SESUDAH baris 2–3 badge false; HARGA Pro fitur Work Mode tanpa sufiks 'Segera hadir'; badge/judul harga Starter/Pro tetap 'Segera hadir' tanpa angka; TRUST tidak berubah (GS-L7c); frasa 'Mode Jasa' tetap absen (GS-L10a); Lucide/L10 guards utuh."
+    },
+    {
+      "nama": "CEK6 golden test & staging green",
+      "lulus": true,
+      "detail": "tests/landing-v4.spec.ts GS-L0–GS-L15 42/42 lulus vs bundle index-CFfQ0gfN.js (58.2 dtk; screenshot HP 390×844 + desktop 1366×900 disimpan; nol error console/page/REST); Vitest full 598 passed (81 file); regresi guard 10/10 + ringan 18/18."
+    },
+    {
+      "nama": "CEK7 PII/secret bersih",
+      "lulus": true,
+      "detail": "Landing statis anonim tanpa query; nol token/secret/JWT/email di evidence/log; screenshot publik marketing tanpa data pribadi; evidence JSON sesuai format docs/evidence/README.md."
+    },
+    {
+      "nama": "CEK8 docs sync & evidence kanonik",
+      "lulus": true,
+      "detail": "docs/evidence/landing-v4-copy/{README.md,retest-results.json,staging/hasil-staging.json,review.json,red-run/,green-run/,screenshots/,staging/regresi-*}; docs/MODULES/FASE0-LANDING-V4.md, docs/STITCH-DESIGN.md, docs/ROADMAP.md disinkronkan; AGENTS.md status; LESSONS-LEARNED.md #151; plan T0–T3 [x] + deviasi + review."
+    },
+    {
+      "nama": "CEK9 CI 4/4 tiap task",
+      "lulus": true,
+      "detail": "T1 CI 50580469638 @ 69d0f28 4/4; T2 CI 50581138438 @ 92b3525 4/4; T3 CI dicatat di laporan akhir (docs-only)."
+    },
+    {
+      "nama": "CEK10 production gate terpisah & Go-Publish aman",
+      "lulus": true,
+      "detail": "Tidak ada production deploy/tag di sesi ini; T4 menunggu verify founder HP + ACC produksi (tag landing-v4-copy-production-v1 sebelum docs penutup #75); Go-Publish Track D tidak disentuh."
+    }
+  ]
+}

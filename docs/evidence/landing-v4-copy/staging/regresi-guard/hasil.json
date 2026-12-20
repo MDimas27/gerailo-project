@@ -1,0 +1,63 @@
+{
+  "mode": "GREEN",
+  "stamp": "2026-12-20T04:36:08.577Z",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "catatan": "Probe read-only guard publik (CEK6) — pengganti sementara katalog-smoke/g8-smoke yang basi sejak G8h; lihat regresi-catatan.md.",
+  "hasil": [
+    {
+      "nama": "CEK6-anon products ditolak",
+      "lulus": true,
+      "detail": "status 401"
+    },
+    {
+      "nama": "CEK6-anon journal_bukti ditolak",
+      "lulus": true,
+      "detail": "status 401"
+    },
+    {
+      "nama": "katalog-publik h1 render",
+      "lulus": true,
+      "detail": "Katalog Produk"
+    },
+    {
+      "nama": "katalog-publik tanpa keranjang",
+      "lulus": true,
+      "detail": "0 pola keranjang"
+    },
+    {
+      "nama": "katalog-publik tanpa angka stok",
+      "lulus": true,
+      "detail": "0 angka stok"
+    },
+    {
+      "nama": "katalog-publik tanpa rating/Estimasi Tiba/HPP",
+      "lulus": true,
+      "detail": "0 pola rating/estimasi/HPP"
+    },
+    {
+      "nama": "katalog-publik tanpa Bukti",
+      "lulus": true,
+      "detail": "0 bocor bukti"
+    },
+    {
+      "nama": "buyer-page tampil",
+      "lulus": true,
+      "detail": "render"
+    },
+    {
+      "nama": "buyer-page masking telepon",
+      "lulus": true,
+      "detail": "pola mask tampil"
+    },
+    {
+      "nama": "buyer-page tanpa Bukti",
+      "lulus": true,
+      "detail": "0 bocor bukti"
+    }
+  ],
+  "ringkasan": {
+    "total": 10,
+    "lulus": 10,
+    "gagal": 0
+  }
+}

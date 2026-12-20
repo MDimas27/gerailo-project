@@ -1,0 +1,231 @@
+{
+  "stamp": "113342",
+  "shotDir": "screenshots",
+  "device": "desktop 1366x900 + HP 390x844 (Playwright anon, tanpa sesi)",
+  "bundle": "index-CFfQ0gfN.js",
+  "ciRun": "50581138438 (T2 kode) / 50580469638 (T1 spec)",
+  "versionId": "78971cbf-f7cb-43a2-9d86-d3ef0f20957c",
+  "results": [
+    {
+      "nama": "GS-L0 bundle pra-implementasi",
+      "lulus": true,
+      "detail": "aktual=/assets/index-CFfQ0gfN.js harap=/assets/index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "GS-L1a header sticky + brand",
+      "lulus": true,
+      "detail": "header=1 position=sticky brandHref=/mulai logo=/icons/icon-192.png/natural=192"
+    },
+    {
+      "nama": "GS-L1b nav anchors lengkap",
+      "lulus": true,
+      "detail": "#akar-masalah=true #sebelum-sesudah=true #pilar-solusi=true #harga=true"
+    },
+    {
+      "nama": "GS-L1c link Masuk & CTA header",
+      "lulus": true,
+      "detail": "masuk=/auth/login cta=/auth/register text=\"Mulai Gratis\" visibleHp=true"
+    },
+    {
+      "nama": "GS-L2a hero H1 + subteks",
+      "lulus": true,
+      "detail": "h1=\"Mulai & Besarkan Usaha Tanpa Takut Salah Hitung, Tanpa Terlihat Kecil.\" sub=Tidak perlu jago akuntansi atau punya website mahal. Dari satu aplikasi ringan, "
+    },
+    {
+      "nama": "GS-L2b badge trust hero",
+      "lulus": true,
+      "detail": "trustExcel=true trustBayar=true"
+    },
+    {
+      "nama": "GS-L2c CTA hero + sekunder",
+      "lulus": true,
+      "detail": "cta=/auth/register text=\"Mulai Gratis Sekarang\" lihat=#sebelum-sesudah"
+    },
+    {
+      "nama": "GS-L3a heading akar masalah",
+      "lulus": true,
+      "detail": "akarMasalah=1"
+    },
+    {
+      "nama": "GS-L3b tiga kartu masalah",
+      "lulus": true,
+      "detail": "cards=3 judul=true,true,true"
+    },
+    {
+      "nama": "GS-L4a heading sebelum-sesudah",
+      "lulus": true,
+      "detail": "sebelumSesudah=1"
+    },
+    {
+      "nama": "GS-L4b kolom sebelum + sesudah",
+      "lulus": true,
+      "detail": "sebelum=4 sesudah=4"
+    },
+    {
+      "nama": "GS-L5a heading pilar solusi",
+      "lulus": true,
+      "detail": "pilar=1"
+    },
+    {
+      "nama": "GS-L5b tiga kartu pilar",
+      "lulus": true,
+      "detail": "cards=3 judul=true,true,true"
+    },
+    {
+      "nama": "GS-L5c Pilar 3 Work Mode live tanpa Segera hadir",
+      "lulus": true,
+      "detail": "badge=0 segera=false jasaProyek=true live=true"
+    },
+    {
+      "nama": "GS-L6a heading kredibilitas",
+      "lulus": true,
+      "detail": "ada=true heading=true"
+    },
+    {
+      "nama": "GS-L6b contoh perhitungan statis",
+      "lulus": true,
+      "detail": "contoh=true angka=true/true/true"
+    },
+    {
+      "nama": "GS-L7a heading trust",
+      "lulus": true,
+      "detail": "ada=1"
+    },
+    {
+      "nama": "GS-L7b tiga kartu Contoh Alur",
+      "lulus": true,
+      "detail": "cards=3 labelCount=3"
+    },
+    {
+      "nama": "GS-L7c tanpa testimoni bernama / foto progres",
+      "lulus": true,
+      "detail": "namaLama=false fotoProgresTrust=false"
+    },
+    {
+      "nama": "GS-L8a heading harga OPSI B",
+      "lulus": true,
+      "detail": "harga=1"
+    },
+    {
+      "nama": "GS-L8b tanpa angka/harga spesifik",
+      "lulus": true,
+      "detail": "bocor=0"
+    },
+    {
+      "nama": "GS-L8c kartu Starter + CTA",
+      "lulus": true,
+      "detail": "starter=true badge=1 cta=/auth/register"
+    },
+    {
+      "nama": "GS-L8d kartu Pro Segera hadir + CTA non-link",
+      "lulus": true,
+      "detail": "pro=true badge=1 tag=BUTTON anchor=0 ariaDisabled=true text=\"Pro — Segera hadir\""
+    },
+    {
+      "nama": "GS-L8e fitur Pro Work Mode live (tanpa Segera hadir)",
+      "lulus": true,
+      "detail": "item=\"Foto progres pengerjaan, bukti serah terima & multi-status\""
+    },
+    {
+      "nama": "GS-L9a CTA akhir + catatan",
+      "lulus": true,
+      "detail": "href=/auth/register text=\"Buat Toko Pertama Anda\" catatan=\"Bisa langsung coba dengan data contoh\""
+    },
+    {
+      "nama": "GS-L9b footer legal",
+      "lulus": true,
+      "detail": "privasi=1 syarat=1 copy=true"
+    },
+    {
+      "nama": "GS-L9c tanpa dead link",
+      "lulus": true,
+      "detail": "dead=0"
+    },
+    {
+      "nama": "GS-L10a klaim/numerik/nama terlarang absen",
+      "lulus": true,
+      "detail": "bocor=0"
+    },
+    {
+      "nama": "GS-L10b badge Segera hadir hanya area harga (Starter+Pro)",
+      "lulus": true,
+      "detail": "count=2 harga=2 pilar=0 sesudah=0 (harap 2/2/0/0)"
+    },
+    {
+      "nama": "GS-L11a nol Material Symbols",
+      "lulus": true,
+      "detail": "material=0 any=0"
+    },
+    {
+      "nama": "GS-L11b Lucide data-icon + tanpa ligatur",
+      "lulus": true,
+      "detail": "lucide=28 ligatur=0"
+    },
+    {
+      "nama": "GS-L12a H1 token",
+      "lulus": true,
+      "detail": "color=rgb(18, 28, 38) size=46 weight=800"
+    },
+    {
+      "nama": "GS-L12b CTA token + tinggi",
+      "lulus": true,
+      "detail": "bg=rgb(15, 118, 110) color=rgb(255, 255, 255) h=48"
+    },
+    {
+      "nama": "GS-L12c background + hero surface",
+      "lulus": true,
+      "detail": "landing=rgb(247, 248, 250) hero=rgb(255, 255, 255)"
+    },
+    {
+      "nama": "GS-L12d teks sekunder + border",
+      "lulus": true,
+      "detail": "sub=rgb(102, 112, 133) border=rgb(230, 233, 237)"
+    },
+    {
+      "nama": "GS-L13a desktop tanpa overflow",
+      "lulus": true,
+      "detail": "scrollW=1366 innerW=1366 anchors=1111"
+    },
+    {
+      "nama": "GS-L13b HP tanpa overflow + CTA terlihat",
+      "lulus": true,
+      "detail": "scrollW=390 innerW=390 cta=true footer=true"
+    },
+    {
+      "nama": "GS-L14a anon tanpa sesi tetap render",
+      "lulus": true,
+      "detail": "path=/mulai h1=1 favicon=true/true/true splashNormal=none splashStandalone=block splashBg=url(\"https://gerailo-staging.mdimas-jobs.workers.dev/branding/splash.png?v=20261"
+    },
+    {
+      "nama": "GS-L14b nol request REST/RPC",
+      "lulus": true,
+      "detail": "restRpc=0 sample=-"
+    },
+    {
+      "nama": "GS-L14c nol pageerror/console error",
+      "lulus": true,
+      "detail": "pageErrors=0 consoleErrors=0 rawConsole=0"
+    },
+    {
+      "nama": "GS-L15a anchor link berfungsi",
+      "lulus": true,
+      "detail": "ada=true target=true hash=#akar-masalah"
+    },
+    {
+      "nama": "GS-L15b /daftar tetap redirect /auth/register",
+      "lulus": true,
+      "detail": "path=/auth/register"
+    }
+  ],
+  "catatan": "RED vs staging index-Z1Tx-mqm.js: 3 FAIL (GS-L5c, GS-L8e, GS-L10b) + Vitest L4 FAIL — lihat red-run/. GREEN 42/42 vs index-CFfQ0gfN.js. Regresi guard 10/10, ringan 18/18. Vitest 598 (81 file); pgTAP 36/1194 tetap.",
+  "regresi": {
+    "guard": {
+      "total": 10,
+      "lulus": 10
+    },
+    "ringan": {
+      "total": 18,
+      "lulus": 18
+    }
+  }
+}
