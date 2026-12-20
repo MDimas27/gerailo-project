@@ -239,7 +239,19 @@ async function main() {
 
   writeFileSync(
     `${EVIDENCE}/retest-results.json`,
-    JSON.stringify({ stamp: new Date().toISOString().slice(11, 19).replace(/:/g, ""), shotDir: "smoke", results: hasil }, null, 2),
+    JSON.stringify(
+      {
+        stamp: new Date().toISOString().slice(11, 19).replace(/:/g, ""),
+        shotDir: "smoke",
+        bundle: EXPECT_BUNDLE,
+        ciRun: "50508135662 (production) / 50509335274 (docs penutup)",
+        versionId: "26e468df-a70a-44c3-bf16-b99562b544f4",
+        tag: "work-order-production-v1 -> 87219c8",
+        results: hasil,
+      },
+      null,
+      2,
+    ),
   );
   writeFileSync(
     `${SHOT_DIR}/hasil-smoke-produksi.json`,

@@ -341,16 +341,16 @@ Komponen pendukung: `apps/web/src/hooks/use-work-orders.ts` (TanStack Query + pa
 
 ## 7. Definition of Done (staging + review MERGE; production gate terpisah)
 
-- [ ] **Migrasi & tipe**: `0034_business_members.sql`, `0035_work_order_core.sql`, `0036_work_order_field_ops.sql`, `0037_work_order_jurnal.sql` (atau sesuai ACC GATE PLAN atas penomoran §2.10) diterapkan di staging via CI; `packages/supabase/types/db.ts` di-commit tiap migrasi; CI `db-tests` hijau (regresi penuh existing).
-- [ ] **Golden test hijau**: seluruh matriks WO-01–WO-20 lulus (pgTAP baru 4 file + Vitest WA/skema/presentasi + Playwright smoke); baseline pgTAP 32/942 dan Vitest 548/76 tetap hijau (angka final baru dari log CI dicatat di LAPORAN + LESSONS; tidak ada test existing dilonggarkan).
-- [ ] **RED-first terbukti**: log MERAH tiap fase/guard tersimpan di `docs/evidence/work-order-dev/red-run/` sebelum implementasi; tidak ada klaim hijau tanpa RED.
-- [ ] **Regresi**: `scripts/probe-guard-publik-m1x.mjs` 10/10; `scripts/smoke-tahap-c-ringan.mjs` 18/18; suite Playwright terkait (M8/order-stitch/legal/profil/qris dll.) hijau; existing Order Mode/RLS/table tidak berubah.
-- [ ] **Smoke staging & UI**: `tests/work-order-smoke.spec.ts` hijau serial vs bundle staging terverifikasi; alur Siti end-to-end owner+teknisi+publik; screenshot HP 390×844 + desktop 1366×900 (data uji sintetis, PII masked).
-- [ ] **CI staging 4/4 tiap commit** + provenance gabungan `docs/evidence/work-order-dev/staging/hasil-staging.json` (CI run, bundle, Worker version, rollback); **tidak ada production deploy/tag di sesi ini** (verify manual founder HP = prasyarat gate produksi terpisah).
-- [ ] **Evidence kanonik** `docs/evidence/work-order-dev/`: `red-run/`, `green-run/`, `screenshots/`, `retest-results.json` (`stamp`/`shotDir`/`results[]`), `staging/hasil-staging.json`, `review.json` MERGE CEK1–CEK10, `verify-manual-founder.md` (checklist untuk verify founder HP wajib sebelum production gate).
-- [ ] **Review `/ecc-review` = MERGE**: CEK1–CEK10 lulus; `git diff --name-only` hanya berkas lane; nol edit area LOCKED/backlog/arsip; nol secret/PII.
-- [ ] **Docs penutup**: sync `docs/API-CONTRACTS.md` (RPC/endpoint baru), `docs/DATA-MODEL.md` (migrasi final = SSoT), `docs/ACCOUNTING-RULES.md` bila final berbeda dari draft; `AGENTS.md` status; `LESSONS-LEARNED.md` entri baru (#148+); plan `[x]` + deviasi + review.
-- [ ] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test` (angka baru), `pnpm build`, `pnpm check:mojibake` hijau; pgTAP angka baru dari CI hijau.
+- [x] **Migrasi & tipe**: `0034_business_members.sql`, `0035_work_order_core.sql`, `0036_work_order_field_ops.sql`, `0037_work_order_jurnal.sql` (atau sesuai ACC GATE PLAN atas penomoran §2.10) diterapkan di staging via CI; `packages/supabase/types/db.ts` di-commit tiap migrasi; CI `db-tests` hijau (regresi penuh existing).
+- [x] **Golden test hijau**: seluruh matriks WO-01–WO-20 lulus (pgTAP baru 4 file + Vitest WA/skema/presentasi + Playwright smoke); baseline pgTAP 32/942 dan Vitest 548/76 tetap hijau (angka final baru dari log CI dicatat di LAPORAN + LESSONS; tidak ada test existing dilonggarkan).
+- [x] **RED-first terbukti**: log MERAH tiap fase/guard tersimpan di `docs/evidence/work-order-dev/red-run/` sebelum implementasi; tidak ada klaim hijau tanpa RED.
+- [x] **Regresi**: `scripts/probe-guard-publik-m1x.mjs` 10/10; `scripts/smoke-tahap-c-ringan.mjs` 18/18; suite Playwright terkait (M8/order-stitch/legal/profil/qris dll.) hijau; existing Order Mode/RLS/table tidak berubah.
+- [x] **Smoke staging & UI**: `tests/work-order-smoke.spec.ts` hijau serial vs bundle staging terverifikasi; alur Siti end-to-end owner+teknisi+publik; screenshot HP 390×844 + desktop 1366×900 (data uji sintetis, PII masked).
+- [x] **CI staging 4/4 tiap commit** + provenance gabungan `docs/evidence/work-order-dev/staging/hasil-staging.json` (CI run, bundle, Worker version, rollback); **production gate terpisah dieksekusi setelah ACC founder 19 Des 2026**: `production.yml` run `50508135662` @ `87219c8` (approval env production `28735554315`), tag annotated `work-order-production-v1` → `87219c8` (SEBELUM docs penutup #75), migrasi `0034`–`0037` ter-apply production, bundle production `index-D5OXR_SS.js`, Worker `26e468df-a70a-44c3-bf16-b99562b544f4`, rollback `366334ee-536b-4e4f-b110-9cdebb9462f0`, smoke produksi read-only 10/10 PASS, evidence `docs/evidence/work-order-dev/produksi/`; commit penutup produksi `204c9d6` CI `50509335274` 4/4.
+- [x] **Evidence kanonik** `docs/evidence/work-order-dev/`: `red-run/`, `green-run/`, `screenshots/`, `retest-results.json` (`stamp`/`shotDir`/`results[]`), `staging/hasil-staging.json`, `review.json` MERGE CEK1–CEK10, `verify-manual-founder.md` (checklist untuk verify founder HP wajib sebelum production gate).
+- [x] **Review `/ecc-review` = MERGE**: CEK1–CEK10 lulus; `git diff --name-only` hanya berkas lane; nol edit area LOCKED/backlog/arsip; nol secret/PII.
+- [x] **Docs penutup**: sync `docs/API-CONTRACTS.md` (RPC/endpoint baru), `docs/DATA-MODEL.md` (migrasi final = SSoT), `docs/ACCOUNTING-RULES.md` bila final berbeda dari draft; `AGENTS.md` status; `LESSONS-LEARNED.md` entri baru (#148+); plan `[x]` + deviasi + review.
+- [x] **Gates**: `pnpm lint` 0 error (9 warning pre-existing), `pnpm typecheck`, `pnpm test` (angka baru), `pnpm build`, `pnpm check:mojibake` hijau; pgTAP angka baru dari CI hijau.
 
 ## 8. Risiko + mitigasi + rollback + BACKLOG
 
@@ -378,7 +378,13 @@ Komponen pendukung: `apps/web/src/hooks/use-work-orders.ts` (TanStack Query + pa
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **Brief T4.1 vs plan ACC**: brief menyebut `reopen_work_order`; plan ACC memakai `update_work_progress(completed→in_progress)` + reversal Tj2/Tj3 — implementasi mengikuti plan (tetap 8 RPC kontrak); dicatat di `docs/evidence/work-order-dev/README.md`.
+- **Test legacy 0010/0025/0026** mengikat signature `post_journal` 7-arg → diperbarui ke **8-arg** (drop 7-arg, keputusan teknis ACC #2); pemanggil 7-posisional existing tetap lolos via default `p_work_order_id=null` (regresi pgTAP penuh hijau).
+- **`public.expenses` tidak ada** di skema → assertion RLS `expenses` di 0037 dihapus; tabel existing lain tetap diuji (payments/accounts/products/journal_lines).
+- **Rate limit route Work Order** satu instance modul per isolate (bukan per request); uji ambang 30/menit→429 memakai satu koneksi keep-alive (curl/https.Agent). Route publik existing masih membuat limiter per request = temuan pre-existing, tidak diubah (backlog).
+- **T5.1 guard PII** regex `0\d{8,}` false-positive pada token heksadesimal URL → diganti pola telepon spesifik; **T6.1 smoke** disesuaikan (wait kartu, `.click()` checkbox async, keep-alive CEK15).
+- **Device verify** dijalankan agent-assisted via raw CDP 9223 HP `e8c955c3` incognito (sesi localStorage + foto File/DataTransfer) — `verify-manual-founder.md` terisi, **bukan verifikasi personal founder**; ACC production tetap keputusan founder.
+- **Production smoke read-only** (nol tulis DB, tanpa membuat Work Order uji production karena jurnal immutable); alur tulis penuh terverifikasi staging 48/48 + device HP 36/36; console network log 404 dari uji token invalid publik dikecualikan & dicatat. Copy Landing v4 "Segera hadir" Work Mode belum diubah (di luar scope T6.5; backlog).
 
 ## Review (diisi setelah `/ecc-review`)
 

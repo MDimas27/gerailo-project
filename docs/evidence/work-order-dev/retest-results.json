@@ -242,5 +242,9 @@
       "lulus": true,
       "detail": "429=4 status_akhir=429"
     }
-  ]
+  ],
+  "device": "staging browser HP 390x844 + desktop 1366x900 (Playwright; device HP verify terpisah di device/hasil-device-verifikasi.json)",
+  "bundle": "index-Z1Tx-mqm.js",
+  "ciRun": "50469014757 (T6.5a) / 50470327153 (docs T6.5)",
+  "versionId": "ac0b946d-c191-406d-be61-94befacdc274"
 }

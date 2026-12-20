@@ -1,6 +1,10 @@
 {
-  "stamp": "161040",
+  "stamp": "030929",
   "shotDir": "smoke",
+  "bundle": "index-D5OXR_SS.js",
+  "ciRun": "50508135662 (production) / 50509335274 (docs penutup)",
+  "versionId": "26e468df-a70a-44c3-bf16-b99562b544f4",
+  "tag": "work-order-production-v1 -> 87219c8",
   "results": [
     {
       "nama": "C0 bundle production kedua domain = CI",
