@@ -388,4 +388,11 @@ Komponen pendukung: `apps/web/src/hooks/use-work-orders.ts` (TanStack Query + pa
 
 ## Review (diisi setelah `/ecc-review`)
 
-- —
+- **Verdict: MERGE** — `docs/evidence/work-order-dev/review.json` CEK1–CEK10 **10/10 lulus** (19 Des 2026).
+- **Angka kanonik**: pgTAP **Files=36, Tests=1194** (baseline 32/942) · Vitest **597 passed (81 file)** (baseline 548/76) · smoke staging `tests/work-order-smoke.spec.ts` **48/48 CEK** (48.4 dtk) vs `index-Z1Tx-mqm.js` · regresi guard 10/10 · ringan 18/18 · katalog-pelacakan 22/22 · order-stitch 15/15 · gates lint 0 error (9 warning pre-existing), typecheck, build, check:mojibake hijau.
+- **Commit**: T1.1 `f983919` → T2.1 `a85ec84` → T3.1 `9a784b9` → T4.1 `97aeb71` → T5.1 `eb567a6` → T6.1 `8dfcc78` → T6.2 `3aad15c` → T6.3 `949b9f6` → T6.4 `eb98712` → T6.5a `f84318f` → T6.5 `01981d7` → device verify `87219c8` → penutup produksi `204c9d6` → penutup sesi `e380d5d` → backup restore fix `7bc0116`.
+- **Staging**: CI 4/4 tiap task (T6.3 `50467669585` rerun infra Docker 54324); bundle `index-Z1Tx-mqm.js`, Worker final staging `ac0b946d-c191-406d-be61-94befacdc274` (T6.5a; rollback `b10a5d7f-6036-45d3-bc42-f0a938c4b78b`), docs T6.5 Worker `83aaa169-fb34-42be-8c7f-e2dbef3e8b9e`.
+- **Produksi (ACC 19 Des 2026)**: tag `work-order-production-v1` → `87219c8` (tag object `a5bfbf97017692537dec54e3c997b0dc3310e4e3`); run `50508135662` 2/2 success; migrasi 0034–0037 applied; bundle `index-D5OXR_SS.js` (CSS `index-De7tLWPC.css`), Worker `26e468df-a70a-44c3-bf16-b99562b544f4`, rollback `366334ee-536b-4e4f-b110-9cdebb9462f0`; health 200 kedua domain; smoke produksi read-only 10/10 PASS; penutup produksi `204c9d6` CI `50509335274` 4/4; `docs/evidence/work-order-dev/produksi/`.
+- **Device HP staging**: `device/hasil-device-verifikasi.json` V0–V10 **36/36 PASS** (raw CDP 9223 HP `e8c955c3`, 10 screenshot).
+- **Temuan pasca-produksi (20 Des 2026)**: backup harian run `50544249821` — `backup-staging`/`backup-production` success, **`restore-test-staging` gagal** karena stub `auth.users` hanya `owner_id` sementara FK baru Work Order (`business_members.user_id` dkk) butuh user non-owner. Fix `7bc0116` (`backup.yml`: restore 2 tahap pre-data+data → seed `auth.users` dari semua kolom user public → post-data; sanity `work_orders`/`business_members`/`member_orphan=0`); uji `workflow_dispatch target=staging` run `50574547732` → **`restore-test-staging: success`**; CI `50574541264` 4/4; LESSONS **#150**.
+- **Go-Publish (Track D)**: BELUM — gate terpisah.

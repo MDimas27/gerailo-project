@@ -67,6 +67,25 @@
   checklist `../verify-manual-founder.md` terisi; **bukan verifikasi personal founder**.
 - Angka kanonik tetap: pgTAP **Files=36, Tests=1194** · Vitest **597 passed (81 file)**.
 
+## Temuan & perbaikan pasca-deploy (20 Des 2026)
+
+- Backup harian run **`50544249821`** (02:00 WIB): `backup-staging` success,
+  `backup-production` success, **`restore-test-staging` failure** —
+  `business_members_user_id_fkey` (FK baru 0034–0037 ke `auth.users`) menolak
+  `user_id` teknisi karena stub `auth.users` restore-test hanya diisi dari
+  `businesses.owner_id`.
+- Fix **`7bc0116`** (`fix(backup): restore test stub auth.users dari semua kolom
+  user (Work Order + billing) — restore 2 tahap`): `pg_restore --section=pre-data
+  --section=data` → seed stub `auth.users` dari seluruh kolom user public
+  (owner, `app_admins`, `subscriptions`, `business_members`, `work_orders`,
+  `work_checklists`, `work_photos`, `work_payments`) → `pg_restore
+  --section=post-data`; sanity tambah `work_orders`, `business_members`,
+  `member_orphan=0`.
+- Verifikasi: `workflow_dispatch target=staging` run **`50574547732`** →
+  `backup-staging` success, **`restore-test-staging` success**
+  (`backup-production` skipped sesuai target); CI `7bc0116` run
+  **`50574541264` 4/4 success**. Dicatat LESSONS **#150**.
+
 ## Catatan
 
 - Copy Landing v4 "Segera hadir" Work Mode **tidak diubah** di sesi ini (di luar scope
