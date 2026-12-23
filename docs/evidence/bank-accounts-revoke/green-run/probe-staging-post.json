@@ -1,0 +1,23 @@
+{
+  "mode": "green",
+  "stamp": "2026-12-23T05:01:35.706Z",
+  "env": ".env.staging",
+  "host": "wdpkhhvxroxfiqkikinb.supabase.co",
+  "catatan": "Probe read-only status HTTP anon REST (bank_accounts + v_rekap_harian); nol tulis DB; nol data/PII/secret disimpan.",
+  "hasil": [
+    {
+      "nama": "anon GET bank_accounts (green)",
+      "lulus": true,
+      "detail": "status=401 kode=42501 baris_terlihat=- harap=401/403",
+      "status": 401,
+      "harap": "401/403"
+    },
+    {
+      "nama": "anon GET v_rekap_harian (postur view)",
+      "lulus": true,
+      "detail": "status=401 kode=42501 harap=401/403",
+      "status": 401,
+      "harap": "401/403"
+    }
+  ]
+}

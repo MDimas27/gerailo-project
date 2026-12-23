@@ -1,0 +1,43 @@
+{
+  "stamp": "2026-12-23T05:05:00.000Z",
+  "tahap": "Cycle B-1 staging (T2)",
+  "commit": "f77f77e08d2838f91c99f1528e7ac22c45e8e78f",
+  "ciRun": "51251654229",
+  "ciJobs": {
+    "quality": "success",
+    "db-tests": "success",
+    "db-migrate-staging": "success",
+    "deploy-staging": "success"
+  },
+  "migrasi": ["0038_wib_revoke.sql"],
+  "bundle": "index-CFfQ0gfN.js",
+  "workerVersionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6",
+  "rollbackVersionId": "de501585-27e4-46b1-af03-5628f0a4efbf",
+  "pgtap": "Files=37, Tests=1217 (lokal hijau; CI db-tests hijau)",
+  "gates": {
+    "lint": "0 errors (9 warning pre-existing)",
+    "typecheck": "hijau",
+    "vitest": "598 passed (81 file)",
+    "build": "hijau",
+    "checkMojibake": "hijau",
+    "genTypes": "identik (nol drift)"
+  },
+  "smoke": {
+    "spec": "tests/wib-rekap-smoke.spec.ts",
+    "hasil": "6/6 PASS (CEK0-CEK5)",
+    "evidence": "docs/evidence/wib-rekap/green-run/retest-results.json",
+    "screenshots": [
+      "screenshots/CEK1-rekap-harian-hp.png",
+      "screenshots/CEK1-rekap-harian-desktop.png"
+    ]
+  },
+  "regresi": {
+    "probeGuardPublikM1x": "10/10 lulus",
+    "smokeTahapCRingan": "18/18 lulus",
+    "log": [
+      "staging/regresi-guard.log",
+      "staging/regresi-ringan.log"
+    ]
+  },
+  "catatan": "Smoke staging read-only terhadap bundle staging terverifikasi (CEK0). Bukti pergeseran tanggal WIB = pgTAP 0038 fixture timestamp tetap (data staging tidak punya baris jurnal 17:00-24:00 UTC; dinyatakan jujur)."
+}

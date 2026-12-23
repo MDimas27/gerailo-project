@@ -1,0 +1,21 @@
+{
+  "stamp": "2026-12-23T05:01:35.706Z",
+  "shotDir": "",
+  "device": "REST anon probe (read-only, Node fetch)",
+  "bundle": "index-CFfQ0gfN.js",
+  "ciRun": "51251654229",
+  "versionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6",
+  "catatan": "Turunan kanonik dari green-run/probe-staging-post.json (probe anon REST pasca 0038; nol tulis DB; nol data/PII/secret).",
+  "results": [
+    {
+      "nama": "Probe anon GET bank_accounts pasca REVOKE 0038",
+      "lulus": true,
+      "detail": "status=401 kode=42501 (harap 401/403)"
+    },
+    {
+      "nama": "Probe anon GET v_rekap_harian (postur view)",
+      "lulus": true,
+      "detail": "status=401 kode=42501 (harap 401/403)"
+    }
+  ]
+}

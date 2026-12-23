@@ -1,0 +1,46 @@
+{
+  "stamp": "2026-12-23T05:07:16.567Z",
+  "shotDir": "docs/evidence/wib-rekap/green-run",
+  "device": "Playwright HP 390x844 + desktop 1366x900 (read-only)",
+  "bundle": "index-CFfQ0gfN.js",
+  "ciRun": "51251654229",
+  "versionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6",
+  "catatan": "Smoke staging Cycle B-1 (0038): tab Rekap Harian + export CSV rekap-harian + jalur anon buyer/katalog + anon REST bank_accounts ditolak. Read-only, nol tulis DB; token buyer di-mask.",
+  "results": [
+    {
+      "nama": "CEK0 bundle staging",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "CEK1 tab Rekap Harian + tabel rekap bulanan",
+      "lulus": true,
+      "detail": "panel ok; baris_tanggal=13 sampel=2026-12-18; panjang=951"
+    },
+    {
+      "nama": "CEK2 export CSV rekap-harian",
+      "lulus": true,
+      "detail": "bulan=2026-12 header_ok baris_data=13 sampel_tanggal=2026-12-05"
+    },
+    {
+      "nama": "CEK3 buyer /t/:token + katalog /toko/:slug (anon)",
+      "lulus": true,
+      "detail": "katalog=test-ui-mxckjjl0 status=200; buyer token_len=32 suffix=8776 status_api=200"
+    },
+    {
+      "nama": "CEK4 anon REST bank_accounts ditolak",
+      "lulus": true,
+      "detail": "status=401 kode=42501"
+    },
+    {
+      "nama": "CEK5 console & page errors",
+      "lulus": true,
+      "detail": "consoleErrors=0 pageErrors=0"
+    }
+  ],
+  "ringkasan": {
+    "total": 6,
+    "lulus": 6,
+    "gagal": 0
+  }
+}

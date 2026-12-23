@@ -1,0 +1,23 @@
+{
+  "stamp": "2026-12-23T05:05:00.000Z",
+  "tahap": "Cycle B-1 staging (T2)",
+  "commit": "f77f77e08d2838f91c99f1528e7ac22c45e8e78f",
+  "ciRun": "51251654229",
+  "ciJobs": {
+    "quality": "success",
+    "db-tests": "success",
+    "db-migrate-staging": "success",
+    "deploy-staging": "success"
+  },
+  "migrasi": ["0038_wib_revoke.sql"],
+  "bundle": "index-CFfQ0gfN.js",
+  "workerVersionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6",
+  "rollbackVersionId": "de501585-27e4-46b1-af03-5628f0a4efbf",
+  "probe": {
+    "green": "docs/evidence/bank-accounts-revoke/green-run/probe-staging-post.json",
+    "hasil": "2/2 lulus (anon GET bank_accounts status=401 kode=42501; anon GET v_rekap_harian status=401 kode=42501)"
+  },
+  "pgtapRed": "13/23 FAIL pra-0038 (A1-A8, A15-A16, A18-A19, A23) — docs/evidence/bank-accounts-revoke/red-run/T1-0038-red.log",
+  "pgtapGreen": "Files=37, Tests=1217 PASS — docs/evidence/bank-accounts-revoke/green-run/T1-0038-green.log",
+  "catatan": "Deviasi jujur: probe live pra-migrasi ke staging TIDAK tertangkap (migrasi 0038 ter-apply CI sebelum skrip probe selesai ditulis); bukti RED pra-migrasi = pgTAP lokal (A15/A16 has_table_privilege true; A18/A19 tidak melempar; A23 authenticated DELETE true)."
+}

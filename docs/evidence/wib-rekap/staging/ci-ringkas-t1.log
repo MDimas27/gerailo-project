@@ -1,0 +1,16 @@
+# Ringkasan log CI (disanitasi — hanya baris relevan, tanpa URL/secret) — run 51251654229 @ f77f77e
+# db-migrate-staging:
+Connecting to remote database...
+Do you want to push these migrations to the remote database?
+ • 0038_wib_revoke.sql
+ [Y/n] y
+Applying migration 0038_wib_revoke.sql...
+Finished supabase db push.
+# deploy-staging:
+dist/assets/index-De7tLWPC.css      64.04 kB
+dist/assets/index-CFfQ0gfN.js    1,346.23 kB
+Uploaded gerailo-staging (3.62 sec)
+Current Version ID: bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6
+# rollback target (deploy staging sebelumnya, run 51243495387 @ 5ae351e):
+Current Version ID: de501585-27e4-46b1-af03-5628f0a4efbf
+# catatan: raw log gh run view TIDAK disimpan (memuat credential URL — LESSONS #118-6).
