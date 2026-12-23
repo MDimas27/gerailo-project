@@ -76,7 +76,7 @@ select public.ship_order((select id from test_ids where key = 'order_siti'), 'JN
 select is(
   (select pendapatan::bigint from public.v_pnl_bulan
    where business_id = (select id from test_ids where key = 'biz_a')
-     and bulan = date_trunc('month', now())::date),
+     and bulan = date_trunc('month', now() at time zone 'Asia/Jakarta')::date),
   240000::bigint,
   'G1 pendapatan bulan berjalan 240000'
 );
@@ -84,7 +84,7 @@ select is(
 select is(
   (select hpp::bigint from public.v_pnl_bulan
    where business_id = (select id from test_ids where key = 'biz_a')
-     and bulan = date_trunc('month', now())::date),
+     and bulan = date_trunc('month', now() at time zone 'Asia/Jakarta')::date),
   165000::bigint,
   'G1 HPP bulan berjalan 165000'
 );
@@ -92,7 +92,7 @@ select is(
 select is(
   (select laba_kotor::bigint from public.v_pnl_bulan
    where business_id = (select id from test_ids where key = 'biz_a')
-     and bulan = date_trunc('month', now())::date),
+     and bulan = date_trunc('month', now() at time zone 'Asia/Jakarta')::date),
   75000::bigint,
   'G1 laba kotor bulan berjalan 75000'
 );
@@ -100,7 +100,7 @@ select is(
 select is(
   (select beban::bigint from public.v_pnl_bulan
    where business_id = (select id from test_ids where key = 'biz_a')
-     and bulan = date_trunc('month', now())::date),
+     and bulan = date_trunc('month', now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'G1 beban bulan berjalan 0 (tanpa T9 di fixture)'
 );
@@ -128,7 +128,7 @@ select public.receive_order((select id from test_ids where key = 'order_siti'));
 select is(
   (select pendapatan::bigint from public.v_pnl_bulan
    where business_id = (select id from test_ids where key = 'biz_a')
-     and bulan = date_trunc('month', now())::date),
+     and bulan = date_trunc('month', now() at time zone 'Asia/Jakarta')::date),
   240000::bigint,
   'G1 pelunasan tidak mengubah pendapatan'
 );
@@ -152,7 +152,7 @@ select is(
 select is(
   (select coalesce(sum(masuk), 0)::bigint from public.v_arus_kas
    where business_id = (select id from test_ids where key = 'biz_a')
-     and tanggal = current_date),
+     and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   240000::bigint,
   'G2 kas masuk 240000 (T1 100000 + T4 140000)'
 );
@@ -160,7 +160,7 @@ select is(
 select is(
   (select coalesce(sum(keluar), 0)::bigint from public.v_arus_kas
    where business_id = (select id from test_ids where key = 'biz_a')
-     and tanggal = current_date),
+     and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'G2 kas keluar 0 di fixture'
 );
@@ -168,7 +168,7 @@ select is(
 select is(
   (select count(*)::int from public.v_arus_kas
    where business_id = (select id from test_ids where key = 'biz_a')
-     and tanggal = current_date
+     and tanggal = (now() at time zone 'Asia/Jakarta')::date
      and akun_kode not in ('1-1010', '1-1020')),
   0,
   'G2 tidak ada akun non-kas/bank di arus kas'

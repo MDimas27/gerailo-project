@@ -277,10 +277,11 @@ select throws_ok(
   'G6 anon ditolak SELECT store_profiles (REVOKE 0020; postur #74 lebih kuat dari RLS 0-baris)'
 );
 
-select is(
-  (select count(*)::int from public.bank_accounts),
-  0,
-  'G6 anon tidak bisa SELECT bank_accounts'
+select throws_ok(
+  $$ select count(*)::int from public.bank_accounts $$,
+  '42501',
+  null,
+  'G6 anon ditolak SELECT bank_accounts (REVOKE 0038; postur #74 lebih kuat dari RLS 0-baris)'
 );
 
 select throws_ok(

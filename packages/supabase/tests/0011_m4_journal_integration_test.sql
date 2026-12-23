@@ -280,37 +280,37 @@ select is(
 );
 
 select is(
-  (select pendapatan::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select pendapatan::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   240000::bigint,
   'rekap harian pendapatan Siti 240000'
 );
 
 select is(
-  (select hpp::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select hpp::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   165000::bigint,
   'rekap harian HPP Siti 165000'
 );
 
 select is(
-  (select laba_kotor::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select laba_kotor::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   75000::bigint,
   'rekap harian laba kotor Siti 75000'
 );
 
 select is(
-  (select kas_masuk::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select kas_masuk::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   240000::bigint,
   'rekap harian kas masuk Siti 240000'
 );
 
 select is(
-  (select piutang::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select piutang::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'rekap harian piutang Siti nol'
 );
 
 select is(
-  (select uang_muka::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = current_date),
+  (select uang_muka::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz_a') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'rekap harian UMP Siti nol'
 );

@@ -171,37 +171,37 @@ select is(
 );
 
 select is(
-  (select pendapatan::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select pendapatan::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'pendapatan hantu hilang dari rekap harian'
 );
 
 select is(
-  (select hpp::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select hpp::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'HPP hantu hilang dari rekap harian'
 );
 
 select is(
-  (select piutang::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select piutang::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'piutang kembali nol'
 );
 
 select is(
-  (select uang_muka::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select uang_muka::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   100000::bigint,
   'uang muka DP tetap sebagai liabilitas sampai direfund'
 );
 
 select is(
-  (select beban::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select beban::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   0::bigint,
   'beban tetap nol'
 );
 
 select is(
-  (select kas_masuk::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = current_date),
+  (select kas_masuk::bigint from public.v_rekap_harian where business_id = (select id from test_ids where key = 'biz') and tanggal = (now() at time zone 'Asia/Jakarta')::date),
   100000::bigint,
   'kas DP masih tercatat sebagai liabilitas sampai direfund'
 );
