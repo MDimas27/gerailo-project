@@ -312,3 +312,20 @@ Ringkasan untuk ACC:
 - **Lane**: 1 lane serial (workflow+evidence → docs penutup); nol area terlarang.
 
 **GATE PLAN: MENUNGGU ACC**
+
+## Production gate (T5 — terpisah, ACC founder 23 Des 2026 "ACC PRODUCTION TRACK B-1")
+
+| Item | Hasil |
+|---|---|
+| ACC + dispatch | "ACC PRODUCTION TRACK B-1" → `production.yml` run **`51309992081`** @ `b4798fb` (quality + deploy-production success; approval env production `28735554315` via API `pending_deployments` JSON integer, deployment `8784231293`) |
+| Migrasi | `0038_wib_revoke.sql` ter-apply produksi (`Applying migration 0038_wib_revoke.sql... Finished supabase db push.`) |
+| Bundle / CSS | `index-DOy5rJQc.js` / `index-De7tLWPC.css` — identik bundle produksi sebelumnya (nol perubahan source web; beda dari staging `index-CFfQ0gfN.js` env build) |
+| Worker / rollback | `34d15bbc-5226-4d31-8bcc-d1d1340c859d` / `b3cb4620-336d-4aa6-900c-3fc06a448a09` |
+| Health + HTML | 200 ok kedua domain (`gerailo-production.mdimas-jobs.workers.dev` & `app.gerailo.com`); HTML keduanya `/assets/index-DOy5rJQc.js` |
+| Smoke produksi | **READ-ONLY 15/15 PASS** (`scripts/wib-rekap-produksi-smoke.mjs`; Rekap Harian WIB = REST 7=7, export CSV 7 baris = view, anon `bank_accounts` 401/42501, console/page 0, info katalog `test-ui-mxcohejx` 200 + buyer `/t/:token` API 200) + probe anon 2/2 (`wib-revoke-probe.mjs --env .env.production`) |
+| Evidence | `docs/evidence/wib-rekap/produksi/{hasil-produksi.json,retest-results.json,screenshots/,README.md}` + `docs/evidence/bank-accounts-revoke/produksi/{probe-produksi.json,hasil-produksi.json}` |
+| Tag | annotated **`track-b1-production-v1` → `7c44da0`** dibuat SEBELUM docs penutup (#75); docs penutup = commit terpisah setelah tag |
+| Angka kanonik | pgTAP **Files=37, Tests=1217** · Vitest **598 (81 file)** tetap |
+| Sisa | Go-Publish Track D gate terpisah; Cycle B-2 infra R2 `gerailo-backups` + `restore-test-production` (plan terpisah `/ecc-prep` baru) |
+
+**GATE PLAN: MENUNGGU ACC**
