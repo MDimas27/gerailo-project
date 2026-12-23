@@ -11,7 +11,7 @@
 |---|---|---|
 | businesses | Profil usaha | id, owner_id (auth.users), nama, jenis (whitelist `create_business` 0033: `produk`/`jasa`/`campur` + legacy `makanan`/`fashion`/`kerajinan`/`lainnya`; onboarding cepat default `campur`), metode_bayar, plan, onboarding_selesai, onboarding_step (0030: 0=belum, 1=cepat, 2=legacy), pdpr_consent_at (izin simpan teks chat) |
 | store_profiles | Identitas toko: halaman pembeli (M8) & katalog publik (M9) | business_id unique, nama_toko, logo_path, kontak, alamat_singkat, slug (unique, katalog), katalog_aktif |
-| bank_accounts | Rekening tampil di instruksi pembayaran (M8) | id, business_id, bank, nomor_rekening, atas_nama, aktif |
+| bank_accounts | Rekening tampil di instruksi pembayaran (M8) | id, business_id, bank, nomor_rekening, atas_nama, aktif; RLS owner + grant `authenticated` select/insert/update saja; REVOKE `public`/`anon`/`service_role`/`authenticated` lalu grant ulang (0038 — celah default privileges #74/#89); baca anon buyer HANYA via RPC SECURITY DEFINER `get_public_order` |
 | payment_qris | QRIS opsional seller (M8, ACC 1 Des) | id, business_id unique (FK cascade), image_path (bucket privat `qris-seller`, JPG/PNG ≤1 MB), aktif; RLS owner; baca publik via RPC `get_public_qris` |
 | products | Master produk (+ data katalog publik M9) | id, business_id, nama, harga_jual BIGINT, harga_promo BIGINT?, hpp_rata_rata BIGINT (default 0), foto_paths text[] (max 3), deskripsi_singkat, kategori, tampil_katalog (default false), stok_min, aktif |
 | product_aliases | Alias nama untuk parser M3 (unik case-insensitive per usaha) | id, business_id, product_id, alias |
@@ -36,7 +36,7 @@
 | app_admins | Admin platform (guard RPC billing) | user_id → auth.users (PK), created_at; REVOKE dari klien — hanya RPC SECURITY DEFINER yang membaca |
 | app_settings | Pengaturan usaha | kuota_ai_terpakai, kuota_ai_periode (reset bulanan lazy), preferensi export, retensi log |
 | journal_bukti | Lampiran bukti jurnal kas (0028) | id, business_id (FK cascade), entry_id **unique** → journal_entries **ON DELETE RESTRICT**, bukti_path (bucket privat `bukti-transaksi`, ≤300 char, CHECK path = `{business_id}/{entry_id}/{uuid}.{ext}`), dibuat_pada; RLS owner; **mutable** (hapus/ganti bebas) — imutabilitas HANYA journal_entries/journal_lines; baca privat seller via supabase-js `createSignedUrl` (JWT owner, TTL 10 mnt) — TANPA endpoint publik |
-| v_rekap_harian | View ringkasan harian minimal (M7) | turunan `journal_lines` per business_id+tanggal: pendapatan, HPP, laba kotor, kas masuk, piutang, UMP, beban; `security_invoker = on` |
+| v_rekap_harian | View ringkasan harian minimal (M7) | turunan `journal_lines` per business_id+tanggal **WIB** (`timezone('Asia/Jakarta', jl.tanggal)::date`, 0038): pendapatan, HPP, laba kotor, kas masuk, piutang, UMP, beban; `security_invoker = on` |
 
 ## Relasi & aturan integritas
 
@@ -136,9 +136,13 @@
 
 ## Views laporan (M7 — tanpa agregat paralel)
 
-`v_rekap_harian` sudah ada (slice 3); `v_pnl_bulan`, `v_arus_kas`, `v_piutang_ump`
-masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
-`security_invoker = on` agar mengikuti RLS.
+`v_rekap_harian` (0011), `v_pnl_bulan` + `v_arus_kas` (0015), `v_piutang_ump`
+(0015) — semuanya SQL murni atas journal_lines/orders dengan `security_invoker = on`
+agar mengikuti RLS. **Basis tanggal/bulan = WIB (`Asia/Jakarta`) sejak 0038**
+(`v_rekap_harian`, `v_arus_kas`, `v_pnl_bulan`; menggantikan `jl.tanggal::date` /
+`date_trunc('month', jl.tanggal)` UTC; kolom & agregat identik; koreksi baca
+historis 00:00-07:00 WIB dinyatakan di LESSONS #153). `v_piutang_ump` tidak
+di-bucket per tanggal (per order).
 
 - `v_saldo_akun` (0027 — Saldo Operasional): `business_id, akun_kode,
   akun_nama, saldo bigint = Σ(debit − kredit)` untuk akun **1-1010/1-1020**
@@ -158,8 +162,9 @@ masih target M7 — semuanya SQL murni atas journal_lines/orders dengan
   penjualan tunai T14 (0026, tanpa order_id) tidak masuk. Perluasan §Views
   ACC GATE PREP Q2 (per-produk tidak bisa dari journal_lines — T3 tidak
   menyimpan product_id); `security_invoker = on`; grants authenticated +
-  service_role; delta bulan WIB vs `v_pnl_bulan` UTC dinyatakan (utang
-  penyatuan WIB = Track B).
+  service_role; basis bulan WIB — penyatuan WIB dengan `v_pnl_bulan` +
+  `v_rekap_harian` + `v_arus_kas` selesai di 0038 (sebelumnya delta bulan WIB
+  vs `v_pnl_bulan` UTC = Track B, LESSONS #118).
 
 ## Enum & nilai awal penting
 

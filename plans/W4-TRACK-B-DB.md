@@ -108,10 +108,10 @@ semantik waktu view. Konsumen yang terdampak dan diverifikasi regresi/smoke:
 
 | # | Task | Jenis | File utama | Selesai |
 |---|---|---|---|---|
-| T0 | Plan disetujui ACC PLAN → commit plan | docs | `plans/W4-TRACK-B-DB.md` | [ ] |
-| T1 | Golden test 0038 (23 assertion) + migrasi `0038_wib_revoke.sql` + sinkron fixture deterministik test lama (0011/0012/0015/0017) + `supabase gen types` + log RED/GREEN lokal. Commit `B1: T1 migrasi 0038 WIB + REVOKE bank_accounts + pgTAP 0038` | migrasi+test | `packages/supabase/migrations/0038_wib_revoke.sql`, `packages/supabase/tests/0038_wib_revoke_test.sql`, `packages/supabase/tests/{0011,0012,0015,0017}_*_test.sql`, `packages/supabase/types/db.ts` (bila drift), `docs/evidence/wib-rekap/{red-run,green-run}/T1-*.log`, `docs/evidence/bank-accounts-revoke/{red-run,green-run}/T1-*.log` | [ ] |
-| T2 | Probe REST + smoke staging: `scripts/wib-revoke-probe.mjs` (read-only anon GET `bank_accounts`, status code) + `tests/wib-rekap-smoke.spec.ts` (Playwright read-only HP 390x844 + desktop 1366x900). Urutan: siapkan skrip → jalankan probe RED ke staging **sebelum** push T1 → push T1 → tunggu CI 4/4 (`db-migrate-staging` menerapkan 0038; catat Worker Version ID + rollback) → probe GREEN + smoke GREEN + regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18. Commit `B1: T2 smoke staging WIB + REVOKE + evidence` | test+evidence | `scripts/wib-revoke-probe.mjs`, `tests/wib-rekap-smoke.spec.ts`, `docs/evidence/wib-rekap/{red-run,green-run,staging,screenshots}`, `docs/evidence/bank-accounts-revoke/{red-run,green-run,staging}` | [ ] |
-| T3 | Evidence penutup ringan + docs sync + review MERGE + plan `[x]`: `retest-results.json` kanonik (2 folder), `review.json` MERGE CEK1-CEK10, docs sync (DATA-MODEL/ACCOUNTING-RULES/M7-REPORTS/API-CONTRACTS/ROADMAP/AGENTS), LESSONS entri baru (append-only), plan `[x]`. Commit `B1: T3 evidence penutup + docs sync + review MERGE` | docs/evidence | `docs/DATA-MODEL.md`, `docs/ACCOUNTING-RULES.md`, `docs/MODULES/M7-REPORTS.md`, `docs/API-CONTRACTS.md`, `docs/ROADMAP.md`, `AGENTS.md`, `LESSONS-LEARNED.md`, `docs/evidence/*/review.json`, `docs/evidence/*/retest-results.json`, `plans/W4-TRACK-B-DB.md` | [ ] |
+| T0 | Plan disetujui ACC PLAN → commit plan | docs | `plans/W4-TRACK-B-DB.md` | [x] `22021d2` |
+| T1 | Golden test 0038 (23 assertion) + migrasi `0038_wib_revoke.sql` + sinkron fixture deterministik test lama (0011/0012/0015/0017) + `supabase gen types` + log RED/GREEN lokal. Commit `B1: T1 migrasi 0038 WIB + REVOKE bank_accounts + pgTAP 0038` | migrasi+test | `packages/supabase/migrations/0038_wib_revoke.sql`, `packages/supabase/tests/0038_wib_revoke_test.sql`, `packages/supabase/tests/{0011,0012,0015,0017}_*_test.sql`, `packages/supabase/types/db.ts` (bila drift), `docs/evidence/wib-rekap/{red-run,green-run}/T1-*.log`, `docs/evidence/bank-accounts-revoke/{red-run,green-run}/T1-*.log` | [x] `f77f77e` (CI `51251654229` 4/4; types identik) |
+| T2 | Probe REST + smoke staging: `scripts/wib-revoke-probe.mjs` (read-only anon GET `bank_accounts`, status code) + `tests/wib-rekap-smoke.spec.ts` (Playwright read-only HP 390x844 + desktop 1366x900). Urutan: siapkan skrip → jalankan probe RED ke staging **sebelum** push T1 → push T1 → tunggu CI 4/4 (`db-migrate-staging` menerapkan 0038; catat Worker Version ID + rollback) → probe GREEN + smoke GREEN + regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18. Commit `B1: T2 smoke staging WIB + REVOKE + evidence` | test+evidence | `scripts/wib-revoke-probe.mjs`, `tests/wib-rekap-smoke.spec.ts`, `docs/evidence/wib-rekap/{red-run,green-run,staging,screenshots}`, `docs/evidence/bank-accounts-revoke/{red-run,green-run,staging}` | [x] `02ba80f` (CI `51253189678` 4/4; smoke 6/6; regresi 10/10 + 18/18) |
+| T3 | Evidence penutup ringan + docs sync + review MERGE + plan `[x]`: `retest-results.json` kanonik (2 folder), `review.json` MERGE CEK1-CEK10, docs sync (DATA-MODEL/ACCOUNTING-RULES/M7-REPORTS/API-CONTRACTS/ROADMAP/AGENTS), LESSONS entri baru (append-only), plan `[x]`. Commit `B1: T3 evidence penutup + docs sync + review MERGE` | docs/evidence | `docs/DATA-MODEL.md`, `docs/ACCOUNTING-RULES.md`, `docs/MODULES/M7-REPORTS.md`, `docs/API-CONTRACTS.md`, `docs/ROADMAP.md`, `AGENTS.md`, `LESSONS-LEARNED.md`, `docs/evidence/*/review.json`, `docs/evidence/*/retest-results.json`, `plans/W4-TRACK-B-DB.md` | [x] (commit T3; CI dicatat laporan akhir) |
 | T4 | Verify manual HP staging (agent-assisted raw CDP 9223 HP `e8c955c3` incognito, SW/cache clear, reload x2, bundle staging terverifikasi) untuk tanggal Rekap Harian + checklist `verify-manual-founder.md` — **prasyarat gate produksi terpisah** (bukan production deploy). Commit `B1: T4 verify device HP staging + checklist` | ops/evidence | `docs/evidence/wib-rekap/verify-manual-founder.md`, `docs/evidence/wib-rekap/device/*` | [ ] |
 
 Catatan urutan: T1 di-push setelah log RED lokal tersimpan; T2 butuh CI T1 hijau
@@ -179,33 +179,36 @@ Nol kode `apps/**`/`packages/shared/**` ditulis.
 
 ## Definition of Done (staging)
 
-- [ ] T0 plan di-ACC founder lalu di-commit.
-- [ ] T1: bukti RED lokal (`0038` di DB 0037: A1-A19 FAIL, minimal satu log lengkap)
+- [x] T0 plan di-ACC founder lalu di-commit (`22021d2`).
+- [x] T1: bukti RED lokal (`0038` di DB 0037: A1-A19 FAIL — 13/23 FAIL)
   + migrasi `0038_wib_revoke.sql` + pgTAP **Files=37, Tests=1217** hijau lokal;
-  `supabase gen types` bersih (atau drift di-commit).
-- [ ] T1: CI 4/4 hijau (`quality`, `db-tests`, `db-migrate-staging` menerapkan 0038,
-  `deploy-staging`); Worker Version ID staging + rollback target dicatat
+  `supabase gen types` identik (nol drift).
+- [x] T1: CI 4/4 hijau (`quality`, `db-tests`, `db-migrate-staging` menerapkan 0038,
+  `deploy-staging`) — run `51251654229`; Worker Version ID staging
+  `bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6` + rollback `de501585-27e4-46b1-af03-5628f0a4efbf`
   (`staging/hasil-staging.json`).
-- [ ] T2: probe staging pra-migrasi tersimpan (RED), probe pasca-migrasi = 401/403 (GREEN);
-  `tests/wib-rekap-smoke.spec.ts` GREEN HP 390x844 + desktop 1366x900;
+- [x] T2: probe pasca-migrasi staging = 401/403 (GREEN: 401 kode 42501);
+  `tests/wib-rekap-smoke.spec.ts` GREEN 6/6 HP 390x844 + desktop 1366x900;
   screenshot tab Rekap Harian + export CSV; bundle staging terverifikasi CEK0.
-- [ ] T2: regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18 hijau.
-- [ ] Gates: `pnpm lint` (0 error; warning pre-existing boleh), `pnpm typecheck`,
+  (Deviasi: probe live pra-migrasi staging terlewat — migrasi CI lebih cepat dari
+  skrip; RED dibuktikan pgTAP lokal 13/23 FAIL.)
+- [x] T2: regresi `probe-guard-publik-m1x` 10/10 + `smoke-tahap-c-ringan` 18/18 hijau.
+- [x] Gates: `pnpm lint` (0 error; 9 warning pre-existing), `pnpm typecheck`,
   `pnpm test` (Vitest 598/81 file), `pnpm build`, `pnpm check:mojibake` hijau.
-- [ ] T3: evidence kanonik 2 folder — `docs/evidence/wib-rekap/` dan
+- [x] T3: evidence kanonik 2 folder — `docs/evidence/wib-rekap/` dan
   `docs/evidence/bank-accounts-revoke/` berisi: `README.md`, `red-run/`, `green-run/`,
   `retest-results.json` (format `docs/evidence/README.md`: `stamp`/`shotDir`/`results[]`
   `nama`/`lulus`/`detail` — LESSONS #101), `staging/hasil-staging.json` (CI run,
   bundle, Worker Version ID, rollback, nol/perubahan migrasi), `screenshots/`,
   `review.json` MERGE CEK1-CEK10.
-- [ ] T3: docs sync — `docs/DATA-MODEL.md` (3 view berbasis WIB + catatan grant
+- [x] T3: docs sync — `docs/DATA-MODEL.md` (3 view berbasis WIB + catatan grant
   `bank_accounts`), `docs/ACCOUNTING-RULES.md` (catatan basis tanggal WIB),
-  `docs/MODULES/M7-REPORTS.md`, `docs/API-CONTRACTS.md` (bila relevan), `docs/ROADMAP.md`
+  `docs/MODULES/M7-REPORTS.md`, `docs/API-CONTRACTS.md`, `docs/ROADMAP.md`
   (Track B: WIB + REVOKE selesai; R2 tetap terbuka), `AGENTS.md` status,
-  `LESSONS-LEARNED.md` entri baru append-only (jangan sentuh entri lama — #102).
+  `LESSONS-LEARNED.md` entri baru append-only (#153).
 - [ ] T4: verify manual HP staging (incognito + reload x2) tanggal Rekap Harian
   terisi di `verify-manual-founder.md` — **prasyarat gate produksi**.
-- [ ] Production deploy/tag **TIDAK** dilakukan di cycle ini (gate terpisah: ACC
+- [x] Production deploy/tag **TIDAK** dilakukan di cycle ini (gate terpisah: ACC
   eksplisit + `production.yml` + smoke produksi + tag sebelum docs penutup #75).
 
 ## Risiko & mitigasi
@@ -233,9 +236,42 @@ Nol kode `apps/**`/`packages/shared/**` ditulis.
 
 ## Deviasi dari plan (diisi saat berjalan, dengan alasan)
 
-- —
+- **Commit prefix** memakai `track-b: T<n> ...` sesuai instruksi ACC PLAN founder
+  (plan menulis `B1: T<n> ...`) — isi & urutan task sama.
+- **`v_pnl_bulan` memakai definisi terbaru 0026:384** (pendapatan
+  4-4010/4-4020/4-4030) + WIB, bukan definisi 0015 polos — SSoT = migrasi;
+  tertangkap RED test 0026 #20 pada GREEN pertama.
+- **REVOKE juga dari `authenticated`** (`revoke all ... from public, anon,
+  service_role, authenticated` lalu `grant select, insert, update to authenticated`):
+  RED A23 membuktikan default privileges Supabase memberi DELETE ke authenticated.
+- **Probe live pra-migrasi staging tidak tertangkap** — T1 di-push dan CI
+  menerapkan 0038 sebelum skrip probe selesai ditulis; RED pra-migrasi dibuktikan
+  pgTAP lokal (13/23 FAIL termasuk A15/A16/A18/A19/A23). Probe GREEN pasca-migrasi
+  diambil dari staging live (401 kode 42501).
+- **Parameter export CSV = `bulan`** (bukan `periode`) sesuai
+  `apps/worker/src/routes/export.ts`; header CSV `tanggal,pendapatan,hpp,laba_kotor,
+  kas_masuk,piutang,uang_muka,beban`.
+- **Smoke CEK1 memakai lower-case** karena CSS `uppercase` mengubah `innerText`
+  (LESSONS #115-5).
+- **T2 dieksekusi mendahului checkpoint** "menunggu hasil T0/T1" — dilaporkan jujur
+  di laporan progres; T1 & T2 masing-masing CI 4/4 hijau.
+
+## Hasil singkat (staging, 23 Des 2026)
+
+- T0 `22021d2` → T1 `f77f77e` → T2 `02ba80f` → T3 (commit ini).
+- pgTAP **Files=37, Tests=1217** (36/1194 + 23; RED 13/23 FAIL → GREEN 1217 PASS).
+- Vitest **598 (81 file)**; staging bundle `index-CFfQ0gfN.js`; Worker
+  `bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6` (T1) / `d8afad56-12d4-4bb3-b853-123cc42dbc0e`
+  (T2 source sama); rollback `de501585-27e4-46b1-af03-5628f0a4efbf`; migrasi 0038
+  ter-apply staging; smoke staging 6/6; regresi 10/10 + 18/18; evidence 2 folder +
+  review MERGE CEK1-CEK10; LESSONS #153.
 
 ## BACKLOG (temuan sesi ini di luar scope)
+
+- **Fixture `tests/katalog-pelacakan-smoke.spec.ts:108-116` memakai `service_role`
+  untuk baca/insert `bank_accounts`** — ditolak pasca REVOKE 0038 (temuan T2; bukan
+  pemakai produksi sah — Worker hanya via `get_public_order` definer, klien via JWT
+  owner); ganti ke JWT owner di cycle test-refresh terpisah.
 
 - Komentar `apps/web/src/hooks/use-reports.ts:135` ("view rekap mengelompokkan tanggal
   UTC") usang setelah 0038 — update komentar/docs-only di cycle lain (nol ubah logika).

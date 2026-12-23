@@ -1,0 +1,56 @@
+{
+  "stamp": "2026-12-23T05:20:00.000Z",
+  "shotDir": "docs/evidence/wib-rekap/green-run/screenshots",
+  "device": "Playwright HP 390x844 + desktop 1366x900 (staging, read-only) + pgTAP lokal",
+  "bundle": "index-CFfQ0gfN.js",
+  "ciRun": "51251654229 (T1) / 51253189678 (T2)",
+  "versionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6 (T1) / d8afad56-12d4-4bb3-b853-123cc42dbc0e (T2, source sama)",
+  "catatan": "Cycle B-1 (DB: WIB 3 view) — bukti kanonik. Smoke staging read-only vs bundle staging terverifikasi (CEK0); pergeseran tanggal WIB dibuktikan pgTAP fixture timestamp tetap (data staging tidak punya baris jurnal 17:00-24:00 UTC — dinyatakan jujur). Token buyer di-mask.",
+  "results": [
+    {
+      "nama": "CEK0 bundle staging",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "CEK1 tab Rekap Harian + tabel rekap bulanan",
+      "lulus": true,
+      "detail": "panel ok (Tutup Kas Hari Ini); baris_tanggal=13 sampel=2026-12-18; screenshot CEK1-rekap-harian-hp.png + CEK1-rekap-harian-desktop.png"
+    },
+    {
+      "nama": "CEK2 export CSV rekap-harian",
+      "lulus": true,
+      "detail": "GET /api/export/rekap-harian?bulan=2026-12 JWT owner status=200 text/csv; header=tanggal,pendapatan,hpp,laba_kotor,kas_masuk,piutang,uang_muka,beban; baris_data=13 sampel_tanggal=2026-12-05; screenshot CEK2-export-rekap-csv.png"
+    },
+    {
+      "nama": "CEK3 buyer /t/:token + katalog /toko/:slug (anon)",
+      "lulus": true,
+      "detail": "katalog=test-ui-mxckjjl0 status=200; buyer token_len=32 suffix=8776 status_api=200 (jalur definer get_public_order tidak putus setelah REVOKE)"
+    },
+    {
+      "nama": "CEK4 anon REST bank_accounts ditolak",
+      "lulus": true,
+      "detail": "status=401 kode=42501 (REVOKE 0038)"
+    },
+    {
+      "nama": "CEK5 console & page errors",
+      "lulus": true,
+      "detail": "consoleErrors=0 pageErrors=0"
+    },
+    {
+      "nama": "T1 pgTAP RED-first 0038",
+      "lulus": true,
+      "detail": "DB 0037 (pra-0038): 13/23 FAIL (A1-A8, A15-A16, A18-A19, A23) — docs/evidence/wib-rekap/red-run/T1-0038-red.log"
+    },
+    {
+      "nama": "T1 pgTAP GREEN 0038 + regresi",
+      "lulus": true,
+      "detail": "Files=37, Tests=1217 PASS (1194 + 23) — docs/evidence/wib-rekap/green-run/T1-0038-green.log"
+    },
+    {
+      "nama": "Regresi staging",
+      "lulus": true,
+      "detail": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18"
+    }
+  ]
+}

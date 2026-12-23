@@ -145,7 +145,12 @@ ditutup dari akses langsung (termasuk `service_role`).
   `v_saldo_akun` (0027 — Saldo Operasional: 2 baris Kas/Bank per usaha;
   `saldo bigint = Σ(debit − kredit)`; hero Total Saldo = Σ kedua akun,
   **termasuk T13 modal/financing per N4** — bukan angka pendapatan; ikon mata
-  = toggle privasi semua angka saldo, pure UI).
+  = toggle privasi semua angka saldo, pure UI). Sejak 0038 (`0038_wib_revoke`):
+  `v_rekap_harian`/`v_arus_kas`/`v_pnl_bulan` berbasis tanggal/bulan **WIB**
+  (`timezone('Asia/Jakarta', jl.tanggal)`; kolom/tipe tidak berubah; export CSV
+  Worker memakai query `bulan=YYYY-MM`) dan `bank_accounts` di-REVOKE dari
+  `public`/`anon`/`service_role`/`authenticated` → grant `authenticated`
+  select/insert/update saja (baca buyer hanya via `get_public_order` definer).
 - `journal_bukti` (0028 — Bukti Struk/Nota & Bukti Transfer): **TANPA RPC dan
   TANPA endpoint Worker** — lampiran via INSERT/DELETE tabel langsung dengan
   RLS owner (operasi sederhana tanpa atomisitas multi-tabel); storage upload/

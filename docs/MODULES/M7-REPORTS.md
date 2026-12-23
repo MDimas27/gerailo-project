@@ -27,15 +27,20 @@ tidak ada angka paralel. Export CSV/PDF untuk akuntan/pembeli potensial.
   `/reports/receivables`; tombol export di tiap laporan.
 - Data: query views `v_rekap_harian`, `v_pnl_bulan`, `v_arus_kas`, `v_piutang_ump`
   via supabase-js (views `security_invoker` → RLS otomatis; `docs/DATA-MODEL.md` §Views).
-- Export CSV: route Worker `GET /api/export/:jenis?periode=...` (streaming, RFC-4180
-  + BOM UTF-8, auth JWT). PDF: cetak dari browser (window.print + CSS cetak) untuk
-  MVP — render PDF server = ADR terpisah jika benar-benar dibutuhkan.
+- Export CSV: route Worker `GET /api/export/:jenis?bulan=YYYY-MM` (streaming, RFC-4180
+  + BOM UTF-8, auth JWT; `jenis` = `rekap-harian`/`pnl`/`arus-kas`/`piutang-ump`/
+  `persediaan`; kode `apps/worker/src/routes/export.ts`). PDF: cetak dari browser
+  (window.print + CSS cetak) untuk MVP — render PDF server = ADR terpisah jika
+  benar-benar dibutuhkan.
 
 ## Aturan khusus
 - NERACA & CaLK BUKAN MVP (bulan ke-2, SSoT 6.2) — jangan tampilkan setengah jadi.
 - Laba rugi akrual sederhana: pendapatan saat DIKIRIM (bukan kas); beban saat dibuat.
 - Arus kas = metode langsung dari jurnal kas; posisi keuangan menunggu bulan ke-2.
 - Label copywriting: "mengacu SAK EMKM" (rules/01 §11).
+- Basis tanggal/bulan view laporan (rekap harian, arus kas, laba rugi) = **WIB**
+  (`Asia/Jakarta`) sejak migrasi 0038 — kolom `tanggal`/`bulan` view dan export CSV
+  mengikuti WIB (sebelumnya UTC; koreksi baca LESSONS #153). `v_piutang_ump` per order.
 - Performa: index journal_lines (business_id, account_id, tanggal); BIGINT → string
   di klien diformat via `money.ts`.
 

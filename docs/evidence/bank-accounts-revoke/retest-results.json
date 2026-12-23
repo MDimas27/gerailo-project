@@ -1,0 +1,41 @@
+{
+  "stamp": "2026-12-23T05:20:00.000Z",
+  "shotDir": "",
+  "device": "REST anon probe (read-only, Node fetch) + pgTAP lokal",
+  "bundle": "index-CFfQ0gfN.js",
+  "ciRun": "51251654229 (T1) / 51253189678 (T2)",
+  "versionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6 (T1) / d8afad56-12d4-4bb3-b853-123cc42dbc0e (T2, source sama)",
+  "catatan": "Cycle B-1 (DB: REVOKE bank_accounts) — bukti kanonik. RED pra-migrasi = pgTAP lokal (DB 0037); probe live pra-migrasi staging tidak tertangkap karena migrasi CI lebih cepat dari penulisan skrip (deviasi jujur). Probe GREEN pasca-migrasi diambil dari staging live. Nol data/PII/secret disimpan.",
+  "results": [
+    {
+      "nama": "Probe anon GET bank_accounts pasca REVOKE 0038",
+      "lulus": true,
+      "detail": "staging: status=401 kode=42501 (harap 401/403) — green-run/probe-staging-post.json"
+    },
+    {
+      "nama": "Probe anon GET v_rekap_harian (postur view)",
+      "lulus": true,
+      "detail": "staging: status=401 kode=42501 (harap 401/403)"
+    },
+    {
+      "nama": "T1 pgTAP RED-first REVOKE (A15-A19, A23)",
+      "lulus": true,
+      "detail": "DB 0037: A15 has_table_privilege(anon,SELECT)=true; A16 service_role=true; A18/A19 throws_ok tidak melempar; A23 authenticated DELETE=true → FAIL; total 13/23 FAIL — red-run/T1-0038-red.log"
+    },
+    {
+      "nama": "T1 pgTAP GREEN REVOKE + WIB",
+      "lulus": true,
+      "detail": "Files=37, Tests=1217 PASS; A15-A19/A23 hijau (anon/service_role 42501, authenticated select/insert/update saja, tanpa DELETE); 0017 G6 anon → throws_ok 42501 — green-run/T1-0038-green.log"
+    },
+    {
+      "nama": "T1 gen types",
+      "lulus": true,
+      "detail": "supabase gen types --local identik (nol drift); types/db.ts tidak berubah"
+    },
+    {
+      "nama": "Jalur anon sah tidak putus",
+      "lulus": true,
+      "detail": "A22 pgTAP anon get_public_order(token) mengembalikan rekening BCA (definer); smoke CEK3 buyer API 200 + katalog 200; regresi probe-guard-publik-m1x 10/10"
+    }
+  ]
+}

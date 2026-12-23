@@ -101,6 +101,11 @@ internal (`_journal_event('T9')` → 6-6040), bukan jalur order.
 - **Gagal kirim setelah kirim** → `gagal_kirim`: status `DIKIRIM→BATAL`, reversi T2/T3
   (+T4/T5/T6/T7 yang relevan), `stock_movements` MASUK pengembalian. DP T1 tetap di UMP
   sampai direfund/dicatat manual, jadi UMP `2-2010` tidak ikut net-zero.
+- **Basis tanggal laporan = WIB** — view `v_rekap_harian`, `v_arus_kas`, dan
+  `v_pnl_bulan` mengelompokkan `journal_lines.tanggal` memakai
+  `timezone('Asia/Jakarta', jl.tanggal)` (migrasi 0038); `journal_lines.tanggal`
+  tetap `timestamptz` (instan UTC) — hanya bucket tanggal/bulan laporannya WIB
+  (koreksi baca historis 00:00-07:00 WIB dinyatakan di LESSONS #153).
 - **Saldo awal** (bulan ke-2): wizard mengisi akun via jurnal pembuka terpisah.
 
 ## Label kepatuhan (copywriting produk)

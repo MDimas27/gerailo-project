@@ -1,0 +1,79 @@
+{
+  "stamp": "track-b-cycle-b1-review-23dec",
+  "stamp_tanggal": "23 Des 2026",
+  "shotDir": "docs/evidence/wib-rekap/ + docs/evidence/bank-accounts-revoke/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "23 Des 2026",
+  "ruang_lingkup": "Track B Cycle B-1 (DB: WIB 3 view + REVOKE bank_accounts): migrasi 0038_wib_revoke.sql (v_rekap_harian, v_arus_kas, v_pnl_bulan berbasis WIB + revoke bank_accounts dari public/anon/service_role/authenticated + grant authenticated select/insert/update), pgTAP 0038_wib_revoke_test.sql 23 assertion + sinkron 21 assertion lama (0011/0012/0015/0017), probe scripts/wib-revoke-probe.mjs, smoke tests/wib-rekap-smoke.spec.ts, evidence docs/evidence/wib-rekap/** + docs/evidence/bank-accounts-revoke/**, docs sync (DATA-MODEL, ACCOUNTING-RULES, M7-REPORTS, API-CONTRACTS, ROADMAP), AGENTS.md, LESSONS-LEARNED.md #153, plans/W4-TRACK-B-DB.md. T0 22021d2 -> T1 f77f77e -> T2 02ba80f -> T3 (commit ini). NOL edit apps/web/**, apps/worker/**, packages/shared/**, packages/supabase/types (identik), RPC/jurnal/post_journal/_post_payment/money.ts, @theme/index.css/components, vite.config.ts, main.tsx, routing, docs/SSOT/**, design/stitch/**, .github/workflows/**. Bukan Cycle B-2 (R2/restore test produksi); bukan production deploy/tag.",
+  "bundle": "index-CFfQ0gfN.js (staging live; bukan hash produksi index-DOy5rJQc.js)",
+  "ciRun": "51251654229 @ f77f77e (T1 4/4: quality, db-tests, db-migrate-staging terapkan 0038, deploy-staging); 51253189678 @ 02ba80f (T2 4/4); T3 CI dicatat di laporan akhir",
+  "versionId": "bd89d0cc-1af1-4588-9bd3-ca09e7cedcf6 (T1) / d8afad56-12d4-4bb3-b853-123cc42dbc0e (T2, source sama, bundle sama)",
+  "rollback": "de501585-27e4-46b1-af03-5628f0a4efbf (deploy staging sebelumnya, run 51243495387 @ 5ae351e); DB forward-only -> migrasi 0039 (belum ditulis kecuali insiden)",
+  "angka_test": {
+    "pgtap": "Files=37, Tests=1217 (kanonik baru: 36/1194 + 23) — lokal hijau + CI db-tests hijau",
+    "vitest": "598 passed (81 file) — tetap",
+    "redFirst": "13/23 FAIL pra-0038 (DB 0037): A1-A8 (view UTC), A15-A16 (anon/service_role SELECT=true), A18-A19 (tidak melempar), A23 (authenticated DELETE=true)",
+    "smoke": "tests/wib-rekap-smoke.spec.ts 6/6 PASS (CEK0-CEK5) vs staging index-CFfQ0gfN.js",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "lint_typecheck_build_mojibake_types": "lint 0 error (9 warning pre-existing); typecheck hijau; build hijau; check:mojibake hijau; gen types identik nol drift"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T0 22021d2 (plan) -> T1 f77f77e (migrasi 0038 + pgTAP 0038 + sinkron test lama + log RED/GREEN) -> T2 02ba80f (probe + smoke staging + evidence staging) -> T3 (evidence penutup + docs sync + review). Nol edit kode aplikasi; tiap task CI 4/4 (T1/T2); T3 CI dicatat laporan akhir."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "pgTAP Files=37, Tests=1217; Vitest 598 (81 file); migrasi 0038 ter-apply staging (log 'Applying migration 0038_wib_revoke.sql... Finished supabase db push.'); bundle staging index-CFfQ0gfN.js; Worker bd89d0cc (T1) / d8afad56 (T2 source sama); rollback de501585; CI 51251654229 & 51253189678 4/4 — semua dari log CI/run nyata."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "RED lokal pra-0038 13/23 FAIL tersimpan di red-run/T1-0038-red.log (A1-A8, A15-A16, A18-A19, A23); GREEN 1217 PASS di green-run/T1-0038-green.log. Probe GREEN staging anon bank_accounts 401/42501. Deviasi jujur: probe live pra-migrasi staging terlewat (migrasi CI lebih cepat dari penulisan skrip) — RED dibuktikan pgTAP lokal, dicatat di README + hasil-staging.json."
+    },
+    {
+      "nama": "CEK4 area terlarang nol",
+      "lulus": true,
+      "detail": "git diff --name-only 5ae351e..T2 = packages/supabase/migrations/0038_wib_revoke.sql, packages/supabase/tests/{0011,0012,0015,0017,0038}_*.sql, scripts/wib-revoke-probe.mjs, tests/wib-rekap-smoke.spec.ts, docs/evidence/**, plans/W4-TRACK-B-DB.md. T3 = docs/evidence/**, docs/{DATA-MODEL,ACCOUNTING-RULES,API-CONTRACTS,ROADMAP}.md, docs/MODULES/M7-REPORTS.md, AGENTS.md, LESSONS-LEARNED.md, plans. Nol apps/web/**, apps/worker/**, packages/shared/**, packages/supabase/types (identik), jurnal/RPC/money.ts, @theme/components, vite.config, main.tsx, docs/SSOT, design/stitch, .github."
+    },
+    {
+      "nama": "CEK5 keputusan/adaptasi beralasan",
+      "lulus": true,
+      "detail": "(a) v_pnl_bulan memakai definisi TERBARU 0026:384 (pendapatan 4-4010/4-4020/4-4030) + WIB — bukan 0015 polos (tertangkap RED test 0026 #20 saat GREEN pertama); (b) REVOKE juga dari authenticated karena RED A23 membuktikan default privileges memberi DELETE; grant ulang select/insert/update; (c) fixture WIB timestamp tetap via post_journal p_tanggal; test lama 0011/0012/0015 memakai (now() at time zone 'Asia/Jakarta')::date / date_trunc('month', now() at time zone 'Asia/Jakarta')::date — deterministik karena now() konstan per transaksi pgTAP (begin..rollback), tidak flaky jam UTC 17-24; (d) parameter export CSV = bulan (bukan periode) sesuai routes/export.ts; (e) smoke CEK1 lower-case karena CSS uppercase (#115-5); (f) smoke CEK2 mencatat header + jumlah baris + sampel tanggal tanpa data PII."
+    },
+    {
+      "nama": "CEK6 PII/secret bersih",
+      "lulus": true,
+      "detail": "Raw log CI (gh run view) berisi credential URL -> TIDAK di-commit (dihapus, diganti ringkasan tersanitasi ci-ringkas-t1.log). Scan evidence (json/md/log/txt/ndjson) pola JWT eyJ/sb_secret/postgresql:// /password= -> 0 hit. Sesi/JWT tidak ditulis ke evidence; token buyer di-mask (len + suffix); screenshot data uji staging tanpa nama/telepon pembeli."
+    },
+    {
+      "nama": "CEK7 guard coverage dipertahankan",
+      "lulus": true,
+      "detail": "pgTAP 0038 23 assertion: A1-A8 pergeseran tanggal/bulan WIB (hari & bulan, batas 16:59:59Z tetap, 17:30Z geser); A9-A13 security_invoker + grant view; A14 RLS lintas usaha 3 view; A15-A19+A23 REVOKE bank_accounts (anon/service_role 42501, authenticated 3 hak tanpa DELETE); A20-A21 RLS owner + negatif; A22 anon get_public_order definer tetap mengembalikan rekening. Test lama 0011 (6), 0012 (6), 0015 (8), 0017 (1) disinkronkan. Smoke 6/6; regresi guard 10/10 + ringan 18/18."
+    },
+    {
+      "nama": "CEK8 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "docs/evidence/wib-rekap/ + docs/evidence/bank-accounts-revoke/ masing-masing: README.md, red-run/T1-0038-red.log, green-run/T1-0038-green.log (+ probe-staging-post.json & retest-results.json di bank-accounts-revoke; retest-results.json + screenshots CEK1 HP/desktop + CEK2 export CSV di wib-rekap), staging/hasil-staging.json (+ ci-ringkas-t1.log + regresi-guard/regresi-ringan di wib-rekap), retest-results.json kanonik di root, review.json ini. Nol production deploy/tag; verify manual HP staging = T4 terpisah (prasyarat gate produksi)."
+    },
+    {
+      "nama": "CEK9 DoD gates",
+      "lulus": true,
+      "detail": "pnpm lint 0 error (9 warning pre-existing); pnpm typecheck hijau; pnpm test 598 (81 file) hijau; pnpm build hijau; pnpm check:mojibake hijau; supabase gen types identik; pgTAP lokal Files=37, Tests=1217 PASS; CI staging 4/4 T1 & T2."
+    },
+    {
+      "nama": "CEK10 rollback / nol production",
+      "lulus": true,
+      "detail": "Nol production deploy, nol tag produksi, nol migrasi production (production DB belum 0038 — gate terpisah). Rollback DB = migrasi forward-only 0039 (definisi UTC asal 0011:639-674 + 0015:8-54 [+ 4-4030 0026:384] + regrant bila perlu) — belum ditulis kecuali insiden. Rollback Worker staging = de501585-27e4-46b1-af03-5628f0a4efbf; nol perubahan source aplikasi sehingga rollback aplikasi tidak relevan. Go-Publish tetap gate Track D terpisah."
+    }
+  ],
+  "temuan_non_blokir": [
+    "Tests fixture katalog-pelacakan-smoke.spec.ts:108-116 memakai service_role untuk baca/insert bank_accounts -> akan ditolak pasca REVOKE 0038; perlu pindah ke JWT owner (test-only; bukan pemakai produksi sah — Worker hanya via get_public_order definer, klien via JWT owner). Dicatat backlog, tidak diubah di cycle ini.",
+    "Komentar apps/web/src/hooks/use-reports.ts:135 ('view rekap mengelompokkan tanggal UTC') menjadi usang setelah 0038 — update komentar/docs-only di cycle lain.",
+    "Probe live pra-migrasi staging tidak tertangkap (T1 push -> CI menerapkan 0038 sebelum skrip probe selesai ditulis); RED dibuktikan pgTAP lokal (13/23 FAIL). Dinyatakan jujur di README + hasil-staging.json.",
+    "Worker Version ID staging berubah pada deploy T2 (d8afad56) walau source/bundle sama (index-CFfQ0gfN.js) — catat jujur sesuai LESSONS #89-5.",
+    "Verify manual HP staging (incognito + reload x2, tanggal Rekap Harian) = T4 terpisah sebelum production gate; bukan bagian review staging ini."
+  ]
+}
