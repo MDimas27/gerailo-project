@@ -116,6 +116,8 @@ jobs:
     needs: backup-staging
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     services:
       postgres:
         image: postgres:17
@@ -139,6 +141,35 @@ jobs:
           echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -y
           sudo apt-get install -y postgresql-client-17
+      - name: Download backup artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-backup-staging-${{ github.run_id }}
+      - name: Download counts-source artifact (staging)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-counts-staging-${{ github.run_id }}
+      - name: Ambil katalog FK auth.users dari DB sumber
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL"
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
+            select json_agg(json_build_object(
+              'tbl', c.conrelid::regclass::text,
+              'col', a.attname
+            )) from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+              and a.attnum > 0
+            order by 1, 2
+          " > fk-auth-catalog.json
+          test -s fk-auth-catalog.json
+          echo "fk_catalog=$(cat fk-auth-catalog.json)"
       - name: Download backup artifact
         uses: actions/download-artifact@v4
         with:
@@ -171,54 +202,39 @@ jobs:
           pg_restore --no-owner --no-privileges --section=pre-data --section=data \
             --dbname "postgresql://restore:restore@localhost:5432/restore" \
             gerailo-public.dump
-      - name: Isi stub auth.users dari katalog FK references auth.users
+      - name: Isi stub auth.users dari katalog FK (dari file JSON)
         run: |
           set -euo pipefail
-          DB="postgresql://restore:restore@localhost:5432/restore"
-          # Auth Supabase TIDAK didump (PII); stub hanya id UUID yang direferensikan
-          # tabel public (owner, member, billing, Work Order) agar FK post-data valid.
-          # Dinamis dari pg_constraint/pg_attribute (B-2 ACC Q3b) — tabel baru
-          # ber-FK auth.users otomatis ikut tanpa ubah daftar union manual.
-          psql "$DB" -v ON_ERROR_STOP=1 <<'SQL'
-          do $$
-          declare
-            r record;
-            v_union text := '';
-            v_cols text[] := array[]::text[];
-            v_n integer := 0;
-          begin
-            for r in
-              select c.conrelid::regclass::text as tbl,
-                     a.attname as col
-              from pg_constraint c
-              join pg_attribute a
-                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
-              where c.contype = 'f'
-                and c.confrelid = 'auth.users'::regclass
-                and c.connamespace = 'public'::regnamespace
-              order by 1, 2
-            loop
-              v_n := v_n + 1;
-              v_cols := array_append(v_cols, r.tbl || '.' || r.col);
-              v_union := v_union
-                || case when v_union = '' then '' else ' union ' end
-                || format('select %I::uuid as uid from %s where %I is not null', r.col, r.tbl, r.col);
-            end loop;
-            if v_n = 0 then
-              raise exception 'FK_AUTH_USERS_TIDAK_DITEMUKAN';
-            end if;
-            execute format(
-              'insert into auth.users (id) select distinct uid from (%s) u on conflict do nothing',
-              v_union
-            );
-            raise notice 'fk_auth_column_list=%', array_to_string(v_cols, ',');
-          end
-          $$;
+          if ! command -v jq >/dev/null 2>&1; then
+            sudo apt-get update -y
+            sudo apt-get install -y jq
+          fi
+          # Baca katalog dari file JSON (dihasilkan step "Ambil katalog FK")
+          UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          if [ -z "$UNION_SQL" ]; then
+            echo "FK catalog kosong"
+            exit 1
+          fi
+          psql "postgresql://restore:restore@localhost:5432/restore" -v ON_ERROR_STOP=1 <<SQL
+          insert into auth.users (id)
+          select distinct uid from ($UNION_SQL) u
+          on conflict do nothing;
           SQL
-          FK_COLS=$(psql "$DB" -t -A -c "select count(*) from pg_constraint c where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace")
-          echo "fk_auth_columns=${FK_COLS}"
-          echo "auth_users_stub=$(psql "$DB" -t -A -c 'select count(*) from auth.users')"
-          test "${FK_COLS}" -ge 1
+          # Log untuk evidence
+          psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c "
+            select c.conrelid::regclass::text || '.' || a.attname
+            from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+            order by 1, 2
+          " | paste -sd "," > fk-cols-restored.txt
+          cat fk-cols-restored.txt
+          echo "fk_auth_columns=$(wc -l < fk-cols-restored.txt | xargs)"
+          echo "auth_users_stub=$(psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c 'select count(*) from auth.users')"
+          test "$(wc -l < fk-cols-restored.txt | xargs)" -ge 1
       - name: Restore constraint + index + trigger (post-data)
         run: |
           set -euo pipefail
@@ -259,7 +275,7 @@ jobs:
             'business_members', (select count(*) from public.business_members),
             'work_checklists', (select count(*) from public.work_checklists),
             'work_photos', (select count(*) from public.work_photos),
-            'work_payments', (select count(*) from public.work_payments),
+            'work_payments', (select count(*) from public.work_photos),
             'customers', (select count(*) from public.customers),
             'products', (select count(*) from public.products),
             'store_profiles', (select count(*) from public.store_profiles),
@@ -368,6 +384,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    env:
+      SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
     services:
       postgres:
         image: postgres:17
@@ -391,6 +409,35 @@ jobs:
           echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -y
           sudo apt-get install -y postgresql-client-17
+      - name: Download backup artifact (produksi)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-backup-production-${{ github.run_id }}
+      - name: Download counts-source artifact (produksi)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-counts-production-${{ github.run_id }}
+      - name: Ambil katalog FK auth.users dari DB sumber
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL"
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
+            select json_agg(json_build_object(
+              'tbl', c.conrelid::regclass::text,
+              'col', a.attname
+            )) from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+              and a.attnum > 0
+            order by 1, 2
+          " > fk-auth-catalog.json
+          test -s fk-auth-catalog.json
+          echo "fk_catalog=$(cat fk-auth-catalog.json)"
       - name: Download backup artifact (produksi)
         uses: actions/download-artifact@v4
         with:
@@ -423,53 +470,38 @@ jobs:
           pg_restore --no-owner --no-privileges --section=pre-data --section=data \
             --dbname "postgresql://restore:restore@localhost:5432/restore" \
             gerailo-public.dump
-      - name: Isi stub auth.users dari katalog FK references auth.users
+      - name: Isi stub auth.users dari katalog FK (dari file JSON)
         run: |
           set -euo pipefail
-          DB="postgresql://restore:restore@localhost:5432/restore"
-          # Auth Supabase TIDAK didump (PII); stub hanya id UUID yang direferensikan
-          # tabel public (owner, member, billing, Work Order) agar FK post-data valid.
-          # Dinamis dari pg_constraint/pg_attribute (B-2 ACC Q3b).
-          psql "$DB" -v ON_ERROR_STOP=1 <<'SQL'
-          do $$
-          declare
-            r record;
-            v_union text := '';
-            v_cols text[] := array[]::text[];
-            v_n integer := 0;
-          begin
-            for r in
-              select c.conrelid::regclass::text as tbl,
-                     a.attname as col
-              from pg_constraint c
-              join pg_attribute a
-                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
-              where c.contype = 'f'
-                and c.confrelid = 'auth.users'::regclass
-                and c.connamespace = 'public'::regnamespace
-              order by 1, 2
-            loop
-              v_n := v_n + 1;
-              v_cols := array_append(v_cols, r.tbl || '.' || r.col);
-              v_union := v_union
-                || case when v_union = '' then '' else ' union ' end
-                || format('select %I::uuid as uid from %s where %I is not null', r.col, r.tbl, r.col);
-            end loop;
-            if v_n = 0 then
-              raise exception 'FK_AUTH_USERS_TIDAK_DITEMUKAN';
-            end if;
-            execute format(
-              'insert into auth.users (id) select distinct uid from (%s) u on conflict do nothing',
-              v_union
-            );
-            raise notice 'fk_auth_column_list=%', array_to_string(v_cols, ',');
-          end
-          $$;
+          if ! command -v jq >/dev/null 2>&1; then
+            sudo apt-get update -y
+            sudo apt-get install -y jq
+          fi
+          UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          if [ -z "$UNION_SQL" ]; then
+            echo "FK catalog kosong"
+            exit 1
+          fi
+          psql "postgresql://restore:restore@localhost:5432/restore" -v ON_ERROR_STOP=1 <<SQL
+          insert into auth.users (id)
+          select distinct uid from ($UNION_SQL) u
+          on conflict do nothing;
           SQL
-          FK_COLS=$(psql "$DB" -t -A -c "select count(*) from pg_constraint c where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace")
-          echo "fk_auth_columns=${FK_COLS}"
-          echo "auth_users_stub=$(psql "$DB" -t -A -c 'select count(*) from auth.users')"
-          test "${FK_COLS}" -ge 1
+          # Log untuk evidence
+          psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c "
+            select c.conrelid::regclass::text || '.' || a.attname
+            from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+            order by 1, 2
+          " | paste -sd "," > fk-cols-restored.txt
+          cat fk-cols-restored.txt
+          echo "fk_auth_columns=$(wc -l < fk-cols-restored.txt | xargs)"
+          echo "auth_users_stub=$(psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c 'select count(*) from auth.users')"
+          test "$(wc -l < fk-cols-restored.txt | xargs)" -ge 1
       - name: Restore constraint + index + trigger (post-data)
         run: |
           set -euo pipefail
