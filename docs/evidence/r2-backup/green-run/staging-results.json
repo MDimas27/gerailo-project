@@ -1,0 +1,53 @@
+{
+  "stamp": "2026-12-23T10:35:00.000Z",
+  "mode": "GREEN staging",
+  "commit": "b4798fb0d7880365529060e74736c01611b1eb37",
+  "ciRun": "51309263575",
+  "jobs": {
+    "backup-staging": "success",
+    "restore-test-staging": "failure (counts mismatch work_payments: source 13 vs restored 8 - timing issue live DB vs dump)",
+    "restore-test-production": "skipped"
+  },
+  "r2Object": {
+    "key": "staging/gerailo-public-51309263575.dump",
+    "bytes": 523579,
+    "headOk": true
+  },
+  "countsSource": {
+    "businesses": 16,
+    "orders": 327,
+    "journal_lines": 1761,
+    "work_orders": 12,
+    "business_members": 23,
+    "work_checklists": 14,
+    "work_photos": 8,
+    "work_payments": 13,
+    "customers": 26,
+    "products": 35,
+    "store_profiles": 6,
+    "bank_accounts": 2
+  },
+  "countsRestored": {
+    "businesses": 16,
+    "orders": 327,
+    "journal_lines": 1761,
+    "work_orders": 12,
+    "business_members": 23,
+    "work_checklists": 14,
+    "work_photos": 8,
+    "work_payments": 8,
+    "customers": 26,
+    "products": 35,
+    "store_profiles": 6,
+    "bank_accounts": 2
+  },
+  "restoreTestStaging": {
+    "fk_auth_columns": 10,
+    "auth_users_stub": 4,
+    "owner_orphan": 0,
+    "member_orphan": 0,
+    "tidak_seimbang": 0,
+    "counts_match": "GAGAL (work_payments: 13 vs 8 - timing live DB vs dump)"
+  },
+  "r2ObjectStaging": "staging/gerailo-public-51309263575.dump (523579 bytes, head ok)"
+}

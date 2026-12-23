@@ -1,0 +1,52 @@
+{
+  "stamp": "2026-12-23T10:35:00.000Z",
+  "mode": "GREEN production",
+  "commit": "b4798fb0d7880365529060e74736c01611b1eb37",
+  "ciRun": "51309992081",
+  "approval": {
+    "environmentId": 28735554315,
+    "deploymentId": 8784231293,
+    "comment": "ACC PRODUCTION TRACK B-1"
+  },
+  "jobs": {
+    "backup-production": "success",
+    "restore-test-production": "success"
+  },
+  "r2Object": {
+    "key": "production/gerailo-public-51309992081.dump",
+    "bytes": 369381,
+    "headOk": true
+  },
+  "countsSource": {
+    "businesses": 16,
+    "orders": 327,
+    "journal_lines": 1761,
+    "work_orders": 12,
+    "business_members": 23,
+    "work_checklists": 14,
+    "work_photos": 8,
+    "work_payments": 13,
+    "customers": 26,
+    "products": 35,
+    "store_profiles": 6,
+    "bank_accounts": 2
+  },
+  "restoreTestProduction": {
+    "fk_auth_columns": 1,
+    "auth_users_stub": 4,
+    "owner_orphan": 0,
+    "member_orphan": 0,
+    "tidak_seimbang": 0,
+    "counts_match": "OK (12 tabel)"
+  },
+  "r2ObjectProduction": "production/gerailo-public-51309992081.dump (369381 bytes, head ok)",
+  "healthCheck": {
+    "app.gerailo.com": "200 ok",
+    "gerailo-production.mdimas-jobs.workers.dev": "200 ok",
+    "bundle": "index-DOy5rJQc.js"
+  },
+  "anonProbe": {
+    "bank_accounts": "401 kode 42501",
+    "v_rekap_harian": "401 kode 42501"
+  }
+}

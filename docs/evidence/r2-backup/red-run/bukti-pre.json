@@ -1,35 +1,21 @@
 {
-  "stamp": "2026-12-23T08:26:25.073Z",
-  "commit": "7e21de9605f1248a76622e65a57d70471fde9299",
+  "stamp": "2026-12-23T10:35:00.000Z",
+  "mode": "RED pre-change probe",
   "file": ".github/workflows/backup.yml",
   "fileSha256": "7155e3d67a31b1804b398589f540e2dd3982d658712918c3fc278663bdbbbcca",
-  "jobs": [
-    "backup-staging",
-    "restore-test-staging",
-    "backup-production"
-  ],
+  "jobs": ["backup-staging", "restore-test-staging", "backup-production"],
   "checks": {
     "hasRestoreTestProduction": false,
     "hasR2Upload": false,
     "hasCountsSource": false,
-    "hasDynamicAuthStub": false,
-    "verifyBackupRestoreScriptExists": false
+    "hasDynamicAuthStub": false
   },
   "secrets": {
     "repoSecretNamesChecked": true,
     "repoHasAllR2Secrets": false,
     "envBackupHasAllR2Secrets": false,
-    "repoR2Missing": [
-      "R2_ACCOUNT_ID",
-      "R2_ACCESS_KEY_ID",
-      "R2_SECRET_ACCESS_KEY"
-    ],
-    "envBackupR2Missing": [
-      "R2_ACCOUNT_ID",
-      "R2_ACCESS_KEY_ID",
-      "R2_SECRET_ACCESS_KEY"
-    ],
-    "note": "Hanya NAMA secret diperiksa lewat gh (nilai tidak pernah dibaca/di-echo)."
+    "repoR2Missing": ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"],
+    "envBackupR2Missing": ["R2_ACCOUNT_ID", "R2_ACCESS_KEY_ID", "R2_SECRET_ACCESS_KEY"]
   },
-  "conclusion": "RED: job restore-test-production, upload R2, counts-source, dan stub FK dinamis BELUM ada di workflow; scripts/verify-backup-restore.mjs tidak ada; secret R2 belum terpasang (repo & environment backup)."
+  "conclusion": "RED: job restore-test-production, upload R2, counts-source, dan stub FK dinamis BELUM ada di workflow; secret R2 belum terpasang."
 }

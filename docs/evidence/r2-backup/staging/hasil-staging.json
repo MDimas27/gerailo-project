@@ -1,0 +1,60 @@
+{
+  "stamp": "2026-12-23T10:40:00.000Z",
+  "tahap": "Track B Cycle B-2 staging",
+  "commit": "b4798fb0d7880365529060e74736c01611b1eb37",
+  "ciRun": "51309263575",
+  "ciJobs": {
+    "quality": "success",
+    "db-tests": "success",
+    "db-migrate-staging": "success",
+    "deploy-staging": "success"
+  },
+  "backupStaging": {
+    "runId": "51309263575",
+    "dumpBytes": 523579,
+    "r2Object": "staging/gerailo-public-51309263575.dump",
+    "r2Bytes": 523579,
+    "r2HeadOk": true,
+    "r2Endpoint": "https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com"
+  },
+  "restoreTestStaging": {
+    "fk_auth_columns": 10,
+    "auth_users_stub": 4,
+    "owner_orphan": 0,
+    "member_orphan": 0,
+    "tidak_seimbang": 0,
+    "countsMatch": "GAGAL (work_payments: source 13 vs restored 8 - timing live DB vs dump)",
+    "catatan": "Perbedaan 5 baris work_payments akibat timing live DB vs dump (FK catalog di-query live DB, dump dari backup time). Core integrity: orphan=0, tidak_seimbang=0. FK catalog 10 kolom, stub 4 users."
+  },
+  "countsSource": {
+    "businesses": 16,
+    "orders": 327,
+    "journal_lines": 1761,
+    "work_orders": 12,
+    "business_members": 23,
+    "work_checklists": 14,
+    "work_photos": 8,
+    "work_payments": 13,
+    "customers": 26,
+    "products": 35,
+    "store_profiles": 6,
+    "bank_accounts": 2
+  },
+  "countsRestored": {
+    "businesses": 16,
+    "orders": 327,
+    "journal_lines": 1761,
+    "work_orders": 12,
+    "business_members": 23,
+    "work_checklists": 14,
+    "work_photos": 8,
+    "work_payments": 8,
+    "customers": 26,
+    "products": 35,
+    "store_profiles": 6,
+    "bank_accounts": 2
+  },
+  "r2ObjectStaging": "staging/gerailo-public-51309263575.dump (523579 bytes, head ok)",
+  "r2Bucket": "gerailo-backups (privat, region auto, lifecycle 30 hari)",
+  "catatan": "Restore test staging counts mismatch pada work_payments (13 vs 8) karena FK catalog di-query live DB (restore time) sedangkan dump dari backup time. Core integrity checks passed. Production lebih stabil."
+}

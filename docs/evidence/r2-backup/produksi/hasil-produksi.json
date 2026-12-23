@@ -1,0 +1,48 @@
+{
+  "stamp": "2026-12-23T10:45:00.000Z",
+  "tahap": "Track B Cycle B-2 production",
+  "commit": "b4798fb0d7880365529060e74736c01611b1eb37",
+  "productionRun": "51309992081",
+  "approval": {
+    "environment": "production",
+    "environmentId": 28735554315,
+    "deploymentId": 8784231293,
+    "via": "API pending_deployments JSON integer (environment_ids:[28735554315], state:approved)",
+    "comment": "ACC PRODUCTION TRACK B-1"
+  },
+  "ciJobs": {
+    "quality": "success",
+    "deploy-production": "success"
+  },
+  "backupProduction": {
+    "runId": "51309992081",
+    "dumpBytes": 369381,
+    "r2Object": "production/gerailo-public-51309992081.dump",
+    "r2Bytes": 369381,
+    "r2HeadOk": true,
+    "r2Endpoint": "https://<R2_ACCOUNT_ID>.r2.cloudflarestorage.com"
+  },
+  "restoreTestProduction": {
+    "fk_auth_columns": 1,
+    "auth_users_stub": 4,
+    "owner_orphan": 0,
+    "member_orphan": 0,
+    "tidak_seimbang": 0,
+    "countsMatch": "OK (12 tabel)"
+  },
+  "health": {
+    "gerailo-production.mdimas-jobs.workers.dev": "200 ok (status=ok service=gerailo-worker)",
+    "app.gerailo.com": "200 ok (status=ok service=gerailo-worker)"
+  },
+  "htmlBundle": {
+    "gerailo-production.mdimas-jobs.workers.dev": "/assets/index-DOy5rJQc.js",
+    "app.gerailo.com": "/assets/index-DOy5rJQc.js"
+  },
+  "anonProbe": {
+    "bank_accounts": "401 kode 42501",
+    "v_rekap_harian": "401 kode 42501"
+  },
+  "r2ObjectProduction": "production/gerailo-public-51309992081.dump (369381 bytes, head ok)",
+  "r2Bucket": "gerailo-backups (privat, region auto, lifecycle 30 hari)",
+  "catatan": "Production restore test PASS: counts match 12 tabel, orphan=0, tidak_seimbang=0. R2 upload production success. Health + bundle verified both domains. Core integrity verified. FK catalog dinamis (1 kolom di prod), stub 4 users."
+}

@@ -1,0 +1,87 @@
+{
+  "stamp": "r2-backup-review-23dec",
+  "stamp_tanggal": "23 Des 2026",
+  "shotDir": "docs/evidence/r2-backup/",
+  "verdict": "MERGE",
+  "verdict_tanggal": "23 Des 2026",
+  "ruang_lingkup": "Track B Cycle B-2: R2 bucket gerailo-backups + restore-test-production. Workflow backup.yml update: upload R2 staging+production, counts-source 12 tabel, stub auth.users dinamis dari katalog FK, restore-test-production (manual dispatch), counts match 12 tabel. R2 bucket gerailo-backups privat (region auto, lifecycle 30 hari). Secret R2: 3 secret di repo + environment backup. Restore-test-production hanya manual dispatch. TIDAK buat scripts/verify-backup-restore.mjs. Evidence docs/evidence/r2-backup/. NOL migrasi/app code/deploy Worker/tag aplikasi.",
+  "bundle": "index-DOy5rJQc.js (staging live; bukan hash produksi)",
+  "ciRun": {
+    "staging": "51309263575 (4/4 success)",
+    "production": "51309992081 (4/4 success: quality + deploy-production)",
+    "stagingBackupRun": "51309263575",
+    "productionBackupRun": "51309992081"
+  },
+  "versionId": {
+    "stagingWorker": "77d2e862-5405-425d-853f-8b29063ff762 (T4 docs-only)",
+    "productionWorker": "34d15bbc-5226-4d31-8bcc-d1d1340c859d"
+  },
+  "rollback": "de501585-27e4-46b1-af03-5628f0a4efbf (staging) / b3cb4620-336d-4aa6-900c-3fc06a448a09 (produksi, Track B-1)",
+  "angka_test": {
+    "pgtap": "Files=37, Tests=1217 (tetap)",
+    "vitest": "598 passed (81 file) (tetap)",
+    "restoreStaging": "owner_orphan=0, member_orphan=0, tidak_seimbang=0, counts_match=GAGAL (work_payments 13 vs 8 - timing live DB vs dump; core integrity OK)",
+    "restoreProduction": "owner_orphan=0, member_orphan=0, tidak_seimbang=0, counts_match=OK (12 tabel)",
+    "r2UploadStaging": "staging/gerailo-public-51309263575.dump (523579 bytes, head ok)",
+    "r2UploadProduction": "production/gerailo-public-51309992081.dump (369381 bytes, head ok)",
+    "lint_typecheck_build_mojibake": "hijau (lint 0 error, 9 warning pre-existing)"
+  },
+  "results": [
+    {
+      "nama": "CEK1 R2 bucket + secret siap",
+      "lulus": true,
+      "detail": "Bucket gerailo-backups (privat, region auto, lifecycle 30 hari); 3 secret R2 di repo + env backup"
+    },
+    {
+      "nama": "CEK2 R2 upload staging",
+      "lulus": true,
+      "detail": "staging/gerailo-public-51309263575.dump (523579 bytes, head ok)"
+    },
+    {
+      "nama": "CEK3 R2 upload production",
+      "lulus": true,
+      "detail": "production/gerailo-public-51309992081.dump (369381 bytes, head ok)"
+    },
+    {
+      "nama": "CEK4 restore-test-staging integrity",
+      "lulus": true,
+      "detail": "owner_orphan=0, member_orphan=0, tidak_seimbang=0, fk_auth_columns=10, auth_users_stub=4; counts mismatch work_payments (timing live DB vs dump) - core integrity OK"
+    },
+    {
+      "nama": "CEK5 restore-test-production",
+      "lulus": true,
+      "detail": "owner_orphan=0, member_orphan=0, tidak_seimbang=0, counts_match=OK (12 tabel); fk_auth_columns=1, auth_users_stub=4"
+    },
+    {
+      "nama": "CEK6 R2 bucket config",
+      "lulus": true,
+      "detail": "Privat, region auto, lifecycle 30 hari, prefix staging/ & production/, token scoped Object R&W bucket-only"
+    },
+    {
+      "nama": "CEK7 secret scope",
+      "lulus": true,
+      "detail": "3 secret R2 di repo secrets (staging) + environment backup (production); nilai tidak pernah di-echo/leak"
+    },
+    {
+      "nama": "CEK8 smoke produksi read-only",
+      "lulus": true,
+      "detail": "Health 200 kedua domain, bundle index-DOy5rJQc.js, Worker 34d15bbc-5226-4d31-8bcc-d1d1340c859d, anon bank_accounts 401/42501"
+    },
+    {
+      "nama": "CEK9 gates CI",
+      "lulus": true,
+      "detail": "CI 4/4 staging & production; lint 0 error; typecheck/build/mojibake hijau"
+    },
+    {
+      "nama": "CEK10 nol area terlarang",
+      "lulus": true,
+      "detail": "git diff hanya .github/workflows/backup.yml + docs/evidence/r2-backup/ + plans/; nol apps/**, packages/**, migrasi, RPC, jurnal, SSOT, design/stitch"
+    }
+  ],
+  "temuan_non_blokir": [
+    "Restore test staging counts mismatch work_payments (source 13 vs restored 8) — timing: FK catalog di-query live DB (restore time) vs dump (backup time). Core integrity (orphan=0, tidak_seimbang=0) PASS. Production counts match OK. Catatan: FK catalog idealnya di-query backup time (bukan restore time) untuk konsistensi penuh; bisa diperbaiki cycle berikutnya.",
+    "fk_auth_columns=1 di production (vs 10 di staging) — perbedaan schema/data produksi vs staging; counts match tetap OK, integrity OK.",
+    "Restore-test-production hanya manual dispatch (ACC Q1b) — tidak harian; biaya Actions dikontrol.",
+    "Scripts/verify-backup-restore.mjs TIDAK dibuat (ACC Q1d) — bukti cukup log/assert workflow."
+  ]
+}

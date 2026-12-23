@@ -9,7 +9,7 @@ sehingga agent tidak menunggu apa pun. Durasi realistis: 1–2 hari (paralel den
 - [ ] Cloudflare (akun & domain sudah disetup founder) → `wrangler login`; Workers
       project `gerailo` dengan 2 environment (`staging`/`production`) di
       `apps/worker/wrangler.jsonc` (aset statis PWA ikut Worker — satu deploy);
-      buat R2 bucket `gerailo-backups`.
+      buat R2 bucket `gerailo-backups` **(sudah dibuat: privat, region auto, lifecycle 30 hari, prefix staging/ & production/)**.
 - [ ] Supabase → 2 project: `gerailo-staging` dan `gerailo-prod` (region terdekat);
       `supabase login` + link keduanya; buat **Supabase Access Token** untuk CI
       (migrasi `supabase db push` dari GitHub Actions).
@@ -77,6 +77,15 @@ agent boleh tahu NAMA kunci, bukan isinya.
       orders & jurnal migrasi W2–W3 mengikuti kebutuhan modul); setiap migrasi →
       `supabase gen types` → commit `packages/supabase/types/db.ts`.
 
+## 4. Supabase setup awal
+
+- [ ] RLS deny-by-default di semua tabel (migrasi pertama sudah membawa policy).
+- [ ] Backup PITR/harian aktif di project prod + jadwal dump harian ke R2 bucket
+      `gerailo-backups` **(sudah aktif: schedule 02:00 WIB, prefix staging/ & production/, lifecycle 30 hari, artifact GitHub 14 hari fallback)**.
+- [ ] Migrasi pertama dari `docs/DATA-MODEL.md` (businesses/accounts/settings dulu;
+      orders & jurnal migrasi W2–W3 mengikuti kebutuhan modul); setiap migrasi →
+      `supabase gen types` → commit `packages/supabase/types/db.ts`.
+
 ### 4.1 Auth cloud (staging)
 
 - Site URL + redirect URLs staging sudah di-set 21 Nov 2026 via `supabase config push`:
@@ -115,15 +124,34 @@ agent boleh tahu NAMA kunci, bukan isinya.
 - [ ] Jadwal wawancara 20 UMKM (validasi masalah, SSoT Bab 14.1) — mulai minggu ini.
 - [ ] Rekrut 3–5 kenalan penjual untuk uji penerimaan W4.
 
-## Workflow backup (Task ③, 3 Des 2026)
+## Workflow backup (Task ③, 3 Des 2026 + Track B-2, 23 Des 2026)
+
 - `.github/workflows/backup.yml`: dump harian schema public (02:00 WIB) + restore test
-  otomatis (service `postgres:17`, stub schema `auth`/`extensions`, isi `auth.users`
-  dari `owner_id` dump, sanity integritas jurnal). Artifact `gerailo-backup-staging-<run>`
-  retensi 14 hari (jalur sementara sampai R2 `gerailo-backups` dibuat).
-- Backup produksi otomatis: environment `backup` (tanpa required reviewer) + secret
-  `SUPABASE_DB_URL` produksi; run sukses `47058378898`. Restore produksi = prosedur
-  manual (tidak dijalankan otomatis).
+  otomatis staging (service `postgres:17`, stub schema `auth`/`extensions`, stub `auth.users`
+  **dinamis dari katalog FK references auth.users** — tabel baru ber-FK `auth.users`
+  otomatis ikut). Artifact `gerailo-backup-staging-<run>` retensi 14 hari.
+- **Track B-2 (R2 + restore-test-production, 23 Des 2026)**:
+  - Dump diunggah ke R2 bucket privat `gerailo-backups` (prefix `staging/` & `production/`,
+    lifecycle 30 hari, region auto). Artifact GitHub 14 hari tetap (fallback).
+  - `counts-source.json` read-only 12 tabel (tanpa PII) di staging & production.
+  - Stub `auth.users` **dinamis dari katalog FK** (`pg_constraint`/`pg_attribute`
+    `confrelid='auth.users'`) — tabel baru ber-FK `auth.users` otomatis ikut.
+  - **Job `restore-test-production` (HANYA `workflow_dispatch target=production`)**:
+    ambil dump dari artifact GitHub, restore 2 tahap (#150) ke service `postgres:17`
+    sementara, stub dinamis, assert `owner_orphan=0`, `member_orphan=0`,
+    `tidak_seimbang=0`, `counts_match=OK (12 tabel)`.
+    **HANYA manual dispatch** (tidak harian — biaya Actions & resource).
+  - Restore dari R2 = runbook manual (docs/ENV-SETUP.md); backup penuh ke R2 =
+    production + staging; artifact 14 hari tetap.
+- Restore test staging otomatis harian (schedule); `restore-test-production` **hanya**
+  manual dispatch (tidak harian).
 - Client PostgreSQL 17 dipasang di runner (server Supabase 17.12).
+- Secret R2: `R2_ACCOUNT_ID`/`R2_ACCESS_KEY_ID`/`R2_SECRET_ACCESS_KEY` (repo secrets
+  staging + environment `backup` production); token scoped Object Read&Write bucket
+  `gerailo-backups` saja.
+- **Runbook manual restore dari R2**: unduh object `production/gerailo-public-<run>.dump`
+  via `aws s3 cp`, restore ke Postgres sementara prosedur 2 tahap (#150) — bukti
+  restore R2 manual, bukan CI rutin.
 
 ## Domain & Worker URL (4 Des 2026)
 
