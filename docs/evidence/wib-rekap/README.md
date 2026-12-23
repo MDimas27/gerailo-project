@@ -26,7 +26,12 @@
   10/10, `smoke-tahap-c-ringan` 18/18.
 - `retest-results.json` (root) — format kanonik gabungan.
 - `review.json` — verdict MERGE CEK1-CEK10 + temuan non-blokir.
-- `verify-manual-founder.md` — T4 (verify manual HP staging, prasyarat gate produksi).
+- `device/` — T4 verify device HP staging (agent-assisted raw CDP 9223 HP
+  `e8c955c3` Chrome 159 incognito id `288`, SW/cache clear, reload ×2):
+  `hasil-device-verifikasi.json` **15/15 PASS** + screenshot
+  `CEK-D1-rekap-harian-top.png`, `CEK-D2-rekap-harian-tabel.png`,
+  `CEK-D3-setelah-reload2.png`; checklist `verify-manual-founder.md` terisi
+  (bukan verifikasi personal founder — sign-off founder terpisah).
 
 ## Catatan jujur
 

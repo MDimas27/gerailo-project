@@ -1,0 +1,93 @@
+{
+  "stamp": "2026-12-23T07:23:52.862Z",
+  "device": "e8c955c3 (Android Chrome 159.0.8154.112, tab incognito id 288)",
+  "mode": "agent-assisted raw CDP 9223 (bukan verifikasi personal founder)",
+  "url": "https://gerailo-staging.mdimas-jobs.workers.dev/reports/daily",
+  "bundle": "index-CFfQ0gfN.js",
+  "workerVersionId": "02820cfb-33a7-4868-8ebf-5e647246c3bc",
+  "labelWib": "Rabu, 23 Desember 2026",
+  "bulanWib": "2026-12",
+  "tanggalWib": "2026-12-23",
+  "hasil": [
+    {
+      "nama": "V0 device CDP Android Chrome",
+      "lulus": true,
+      "detail": "com.android.chrome Chrome/159.0.8154.112"
+    },
+    {
+      "nama": "V0b tab incognito",
+      "lulus": true,
+      "detail": "id=288 title=Gerailo host=gerailo-staging.mdimas-jobs.workers.dev"
+    },
+    {
+      "nama": "V1 bundle staging",
+      "lulus": true,
+      "detail": "aktual=/assets/index-CFfQ0gfN.js harap=/assets/index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "V2 panel Rekap Harian tampil",
+      "lulus": true,
+      "detail": "len=812"
+    },
+    {
+      "nama": "V2 label tanggal = WIB hari ini (Asia/Jakarta)",
+      "lulus": true,
+      "detail": "harap=\"Rabu, 23 Desember 2026\" ada=true"
+    },
+    {
+      "nama": "V2 kartu Tutup Kas punya data-nilai BIGINT",
+      "lulus": true,
+      "detail": "masuk=0 keluar=0 selisih=0"
+    },
+    {
+      "nama": "V3 tabel rekap tanggal valid (YYYY-MM-DD)",
+      "lulus": true,
+      "detail": "baris=13 tanggal=13 sampel=2026-12-05,2026-12-06,2026-12-07"
+    },
+    {
+      "nama": "V3 tanggal UI = REST v_rekap_harian WIB (bulan berjalan)",
+      "lulus": true,
+      "detail": "REST status=200 baris_view=13 baris_ui=13 view_sampel=2026-12-05,2026-12-06,2026-12-07 ui_sampel=2026-12-05,2026-12-06,2026-12-07"
+    },
+    {
+      "nama": "V4 export CSV rekap-harian OK (header + tanggal WIB)",
+      "lulus": true,
+      "detail": "status=200 header_ok=true baris=13 setara_view=true sampel=2026-12-05,2026-12-06,2026-12-07"
+    },
+    {
+      "nama": "V5 reload x1 incognito (bundle + label WIB)",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CFfQ0gfN.js label_wib=true"
+    },
+    {
+      "nama": "V5 reload x2 incognito (bundle + label WIB)",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CFfQ0gfN.js label_wib=true"
+    },
+    {
+      "nama": "V6 console errors = 0",
+      "lulus": true,
+      "detail": "consoleErrors=0"
+    },
+    {
+      "nama": "V6 page errors = 0",
+      "lulus": true,
+      "detail": "pageErrors=0"
+    },
+    {
+      "nama": "V6 bad responses = 0",
+      "lulus": true,
+      "detail": "bad=0"
+    },
+    {
+      "nama": "V7 info WIB vs UTC (kejujuran)",
+      "lulus": true,
+      "detail": "waktu verifikasi: UTC=2026-12-23T07:23:52.861Z WIB tanggal=2026-12-23 label=\"Rabu, 23 Desember 2026\"; pada jam ini tanggal UTC = tanggal WIB sehingga pembeda utama WIB tetap bukti pgTAP fixture 17:30Z; device membuktikan UI = view WIB (V2/V3/V4)."
+    }
+  ],
+  "ringkasan": {
+    "total": 15,
+    "lulus": 15,
+    "gagal": 0
+  }
+}
