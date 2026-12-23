@@ -1,0 +1,19 @@
+{
+  "stamp": "2026-12-23T08:27:00.000Z",
+  "mode": "uji lokal katalog FK references auth.users (DB lokal supabase 127.0.0.1:54322, migrasi 0038)",
+  "query": "select c.conrelid::regclass::text || '.' || a.attname from pg_constraint c join pg_attribute a on a.attrelid = c.conrelid and a.attnum = any(c.conkey) where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace order by 1",
+  "columns": [
+    "app_admins.user_id",
+    "business_members.user_id",
+    "businesses.owner_id",
+    "subscriptions.dibuat_oleh",
+    "work_checklists.done_by",
+    "work_orders.completed_by",
+    "work_orders.created_by",
+    "work_orders.proof_submitted_by",
+    "work_payments.recorded_by",
+    "work_photos.uploaded_by"
+  ],
+  "count": 10,
+  "catatan": "Plan sempat menyebut 9 kolom — koreksi: katalog aktual 10 kolom (app_admins + businesses + business_members + subscriptions + 3 work_orders + work_checklists + work_photos + work_payments). Stub dinamis tidak men-hardcode daftar ini; log restore akan melaporkan fk_auth_columns=10."
+}

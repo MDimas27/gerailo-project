@@ -1,8 +1,14 @@
 name: Backup database
 
-# Task ③ W4-BACKUP-SENTRY: dump harian schema public (data usaha/jurnal/order)
-# + restore test otomatis (staging). Auth Supabase TIDAK didump ke artifact GitHub
-# (PII); backup penuh ke R2 = backlog menunggu ACC resource.
+# Task ③ W4-BACKUP-SENTRY + Track B-2 (ACC "GATE PLAN TRACK B-2"):
+# dump harian schema public (data usaha/jurnal/order) 02:00 WIB + restore test
+# otomatis (staging). Auth Supabase TIDAK didump (PII); dump hanya schema public.
+# Track B-2: dump diunggah ke R2 bucket privat `gerailo-backups` (prefix staging/
+# & production/, lifecycle 30 hari dikelola founder), counts-source.json read-only
+# 12 tabel (tanpa PII), stub auth.users DINAMIS dari katalog FK references
+# auth.users, dan job `restore-test-production` (HANYA workflow_dispatch target=
+# production; dump dari artifact GitHub; restore dari R2 = runbook manual
+# docs/ENV-SETUP.md). Artifact GitHub tetap 14 hari (fallback/restore CI).
 on:
   schedule:
     - cron: "0 19 * * *" # 02:00 WIB
@@ -33,6 +39,28 @@ jobs:
           echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -y
           sudo apt-get install -y postgresql-client-17
+      - name: Hitung counts sumber (read-only, staging)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL"
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "select json_build_object(
+            'businesses', (select count(*) from public.businesses),
+            'orders', (select count(*) from public.orders),
+            'journal_lines', (select count(*) from public.journal_lines),
+            'work_orders', (select count(*) from public.work_orders),
+            'business_members', (select count(*) from public.business_members),
+            'work_checklists', (select count(*) from public.work_checklists),
+            'work_photos', (select count(*) from public.work_photos),
+            'work_payments', (select count(*) from public.work_payments),
+            'customers', (select count(*) from public.customers),
+            'products', (select count(*) from public.products),
+            'store_profiles', (select count(*) from public.store_profiles),
+            'bank_accounts', (select count(*) from public.bank_accounts)
+          )" > counts-source.json
+          test -s counts-source.json
+          cat counts-source.json
       - name: Dump schema public
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
@@ -49,6 +77,40 @@ jobs:
           name: gerailo-backup-staging-${{ github.run_id }}
           path: gerailo-public.dump
           retention-days: 14
+      - name: Upload counts-source artifact (staging)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gerailo-counts-staging-${{ github.run_id }}
+          path: counts-source.json
+          retention-days: 14
+      - name: Upload dump ke R2 (staging)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID"
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+            unzip -q awscliv2.zip
+            sudo ./aws/install
+          fi
+          aws --version
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          KEY="staging/gerailo-public-${GITHUB_RUN_ID}.dump"
+          aws s3 cp gerailo-public.dump "s3://gerailo-backups/${KEY}" \
+            --endpoint-url "$ENDPOINT" --only-show-errors
+          BYTES=$(aws s3api head-object --bucket gerailo-backups --key "$KEY" \
+            --endpoint-url "$ENDPOINT" --query ContentLength --output text)
+          echo "r2_object_key=${KEY}"
+          echo "r2_object_bytes=${BYTES}"
+          echo "r2_head_ok=true"
+          test "${BYTES}" -gt 0
 
   restore-test-staging:
     needs: backup-staging
@@ -81,6 +143,10 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: gerailo-backup-staging-${{ github.run_id }}
+      - name: Download counts-source artifact (staging)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-counts-staging-${{ github.run_id }}
       - name: Siapkan role + schema pendukung (auth/extensions) + public dihapus
         run: |
           set -euo pipefail
@@ -105,30 +171,54 @@ jobs:
           pg_restore --no-owner --no-privileges --section=pre-data --section=data \
             --dbname "postgresql://restore:restore@localhost:5432/restore" \
             gerailo-public.dump
-      - name: Isi stub auth.users dari seluruh kolom user di dump
+      - name: Isi stub auth.users dari katalog FK references auth.users
         run: |
           set -euo pipefail
           DB="postgresql://restore:restore@localhost:5432/restore"
           # Auth Supabase TIDAK didump (PII); stub hanya id UUID yang direferensikan
           # tabel public (owner, member, billing, Work Order) agar FK post-data valid.
+          # Dinamis dari pg_constraint/pg_attribute (B-2 ACC Q3b) — tabel baru
+          # ber-FK auth.users otomatis ikut tanpa ubah daftar union manual.
           psql "$DB" -v ON_ERROR_STOP=1 <<'SQL'
-          insert into auth.users (id)
-          select distinct uid from (
-            select owner_id as uid from public.businesses
-            union select user_id from public.app_admins
-            union select dibuat_oleh from public.subscriptions
-            union select user_id from public.business_members
-            union select created_by from public.work_orders
-            union select proof_submitted_by from public.work_orders
-            union select completed_by from public.work_orders
-            union select done_by from public.work_checklists
-            union select uploaded_by from public.work_photos
-            union select recorded_by from public.work_payments
-          ) u
-          where uid is not null
-          on conflict do nothing;
+          do $$
+          declare
+            r record;
+            v_union text := '';
+            v_cols text[] := array[]::text[];
+            v_n integer := 0;
+          begin
+            for r in
+              select c.conrelid::regclass::text as tbl,
+                     a.attname as col
+              from pg_constraint c
+              join pg_attribute a
+                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+              where c.contype = 'f'
+                and c.confrelid = 'auth.users'::regclass
+                and c.connamespace = 'public'::regnamespace
+              order by 1, 2
+            loop
+              v_n := v_n + 1;
+              v_cols := array_append(v_cols, r.tbl || '.' || r.col);
+              v_union := v_union
+                || case when v_union = '' then '' else ' union ' end
+                || format('select %I::uuid as uid from %s where %I is not null', r.col, r.tbl, r.col);
+            end loop;
+            if v_n = 0 then
+              raise exception 'FK_AUTH_USERS_TIDAK_DITEMUKAN';
+            end if;
+            execute format(
+              'insert into auth.users (id) select distinct uid from (%s) u on conflict do nothing',
+              v_union
+            );
+            raise notice 'fk_auth_column_list=%', array_to_string(v_cols, ',');
+          end
+          $$;
           SQL
+          FK_COLS=$(psql "$DB" -t -A -c "select count(*) from pg_constraint c where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace")
+          echo "fk_auth_columns=${FK_COLS}"
           echo "auth_users_stub=$(psql "$DB" -t -A -c 'select count(*) from auth.users')"
+          test "${FK_COLS}" -ge 1
       - name: Restore constraint + index + trigger (post-data)
         run: |
           set -euo pipefail
@@ -153,6 +243,38 @@ jobs:
           TIDAK_SEIMBANG=$(psql "$DB" -t -A -c "select count(*) from (select entry_id from journal_lines group by entry_id having sum(debit) <> sum(kredit)) x")
           echo "tidak_seimbang=$TIDAK_SEIMBANG"
           test "$TIDAK_SEIMBANG" = "0"
+      - name: Verifikasi counts match 12 tabel (staging)
+        run: |
+          set -euo pipefail
+          DB="postgresql://restore:restore@localhost:5432/restore"
+          if ! command -v jq >/dev/null 2>&1; then
+            sudo apt-get update -y
+            sudo apt-get install -y jq
+          fi
+          psql "$DB" -v ON_ERROR_STOP=1 -At -c "select json_build_object(
+            'businesses', (select count(*) from public.businesses),
+            'orders', (select count(*) from public.orders),
+            'journal_lines', (select count(*) from public.journal_lines),
+            'work_orders', (select count(*) from public.work_orders),
+            'business_members', (select count(*) from public.business_members),
+            'work_checklists', (select count(*) from public.work_checklists),
+            'work_photos', (select count(*) from public.work_photos),
+            'work_payments', (select count(*) from public.work_payments),
+            'customers', (select count(*) from public.customers),
+            'products', (select count(*) from public.products),
+            'store_profiles', (select count(*) from public.store_profiles),
+            'bank_accounts', (select count(*) from public.bank_accounts)
+          )" > counts-restored.json
+          echo "counts_source=$(cat counts-source.json)"
+          echo "counts_restored=$(cat counts-restored.json)"
+          jq -S . counts-source.json > counts-source.norm.json
+          jq -S . counts-restored.json > counts-restored.norm.json
+          if diff -u counts-source.norm.json counts-restored.norm.json; then
+            echo "counts_match=OK (12 tabel)"
+          else
+            echo "counts_match=GAGAL"
+            exit 1
+          fi
 
   backup-production:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.target == 'production')
@@ -168,6 +290,28 @@ jobs:
           echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -y
           sudo apt-get install -y postgresql-client-17
+      - name: Hitung counts sumber (read-only, produksi)
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+        run: |
+          set -euo pipefail
+          test -n "$SUPABASE_DB_URL"
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "select json_build_object(
+            'businesses', (select count(*) from public.businesses),
+            'orders', (select count(*) from public.orders),
+            'journal_lines', (select count(*) from public.journal_lines),
+            'work_orders', (select count(*) from public.work_orders),
+            'business_members', (select count(*) from public.business_members),
+            'work_checklists', (select count(*) from public.work_checklists),
+            'work_photos', (select count(*) from public.work_photos),
+            'work_payments', (select count(*) from public.work_payments),
+            'customers', (select count(*) from public.customers),
+            'products', (select count(*) from public.products),
+            'store_profiles', (select count(*) from public.store_profiles),
+            'bank_accounts', (select count(*) from public.bank_accounts)
+          )" > counts-source.json
+          test -s counts-source.json
+          cat counts-source.json
       - name: Dump schema public (produksi)
         env:
           SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
@@ -184,3 +328,201 @@ jobs:
           name: gerailo-backup-production-${{ github.run_id }}
           path: gerailo-public.dump
           retention-days: 14
+      - name: Upload counts-source artifact (produksi)
+        uses: actions/upload-artifact@v4
+        with:
+          name: gerailo-counts-production-${{ github.run_id }}
+          path: counts-source.json
+          retention-days: 14
+      - name: Upload dump ke R2 (produksi)
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_DEFAULT_REGION: auto
+          AWS_EC2_METADATA_DISABLED: "true"
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$R2_ACCOUNT_ID"
+          test -n "$AWS_ACCESS_KEY_ID"
+          test -n "$AWS_SECRET_ACCESS_KEY"
+          if ! command -v aws >/dev/null 2>&1; then
+            curl -fsSL "https://awscli.amazonaws.com/awscli-exe-linux-x86_64.zip" -o awscliv2.zip
+            unzip -q awscliv2.zip
+            sudo ./aws/install
+          fi
+          aws --version
+          ENDPOINT="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
+          KEY="production/gerailo-public-${GITHUB_RUN_ID}.dump"
+          aws s3 cp gerailo-public.dump "s3://gerailo-backups/${KEY}" \
+            --endpoint-url "$ENDPOINT" --only-show-errors
+          BYTES=$(aws s3api head-object --bucket gerailo-backups --key "$KEY" \
+            --endpoint-url "$ENDPOINT" --query ContentLength --output text)
+          echo "r2_object_key=${KEY}"
+          echo "r2_object_bytes=${BYTES}"
+          echo "r2_head_ok=true"
+          test "${BYTES}" -gt 0
+
+  restore-test-production:
+    needs: backup-production
+    if: github.event_name == 'workflow_dispatch' && inputs.target == 'production'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: restore
+          POSTGRES_PASSWORD: restore
+          POSTGRES_DB: restore
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U restore -d restore"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 12
+    steps:
+      - name: Install PostgreSQL client 17
+        run: |
+          set -euo pipefail
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -y
+          sudo apt-get install -y postgresql-client-17
+      - name: Download backup artifact (produksi)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-backup-production-${{ github.run_id }}
+      - name: Download counts-source artifact (produksi)
+        uses: actions/download-artifact@v4
+        with:
+          name: gerailo-counts-production-${{ github.run_id }}
+      - name: Siapkan role + schema pendukung (auth/extensions) + public dihapus
+        run: |
+          set -euo pipefail
+          psql "postgresql://restore:restore@localhost:5432/restore" -v ON_ERROR_STOP=1 <<'SQL'
+          drop schema if exists public cascade;
+          create schema if not exists extensions;
+          create extension if not exists pg_trgm with schema extensions;
+          create schema if not exists auth;
+          create table if not exists auth.users (id uuid primary key, email text);
+          create or replace function auth.uid() returns uuid language sql stable as 'select null::uuid';
+          do $$
+          begin
+            if not exists (select 1 from pg_roles where rolname = 'anon') then create role anon nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'authenticated') then create role authenticated nologin; end if;
+            if not exists (select 1 from pg_roles where rolname = 'service_role') then create role service_role nologin; end if;
+          end
+          $$;
+          SQL
+      - name: Restore skema + data (tanpa constraint/index/trigger)
+        run: |
+          set -euo pipefail
+          pg_restore --no-owner --no-privileges --section=pre-data --section=data \
+            --dbname "postgresql://restore:restore@localhost:5432/restore" \
+            gerailo-public.dump
+      - name: Isi stub auth.users dari katalog FK references auth.users
+        run: |
+          set -euo pipefail
+          DB="postgresql://restore:restore@localhost:5432/restore"
+          # Auth Supabase TIDAK didump (PII); stub hanya id UUID yang direferensikan
+          # tabel public (owner, member, billing, Work Order) agar FK post-data valid.
+          # Dinamis dari pg_constraint/pg_attribute (B-2 ACC Q3b).
+          psql "$DB" -v ON_ERROR_STOP=1 <<'SQL'
+          do $$
+          declare
+            r record;
+            v_union text := '';
+            v_cols text[] := array[]::text[];
+            v_n integer := 0;
+          begin
+            for r in
+              select c.conrelid::regclass::text as tbl,
+                     a.attname as col
+              from pg_constraint c
+              join pg_attribute a
+                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+              where c.contype = 'f'
+                and c.confrelid = 'auth.users'::regclass
+                and c.connamespace = 'public'::regnamespace
+              order by 1, 2
+            loop
+              v_n := v_n + 1;
+              v_cols := array_append(v_cols, r.tbl || '.' || r.col);
+              v_union := v_union
+                || case when v_union = '' then '' else ' union ' end
+                || format('select %I::uuid as uid from %s where %I is not null', r.col, r.tbl, r.col);
+            end loop;
+            if v_n = 0 then
+              raise exception 'FK_AUTH_USERS_TIDAK_DITEMUKAN';
+            end if;
+            execute format(
+              'insert into auth.users (id) select distinct uid from (%s) u on conflict do nothing',
+              v_union
+            );
+            raise notice 'fk_auth_column_list=%', array_to_string(v_cols, ',');
+          end
+          $$;
+          SQL
+          FK_COLS=$(psql "$DB" -t -A -c "select count(*) from pg_constraint c where c.contype = 'f' and c.confrelid = 'auth.users'::regclass and c.connamespace = 'public'::regnamespace")
+          echo "fk_auth_columns=${FK_COLS}"
+          echo "auth_users_stub=$(psql "$DB" -t -A -c 'select count(*) from auth.users')"
+          test "${FK_COLS}" -ge 1
+      - name: Restore constraint + index + trigger (post-data)
+        run: |
+          set -euo pipefail
+          pg_restore --single-transaction --no-owner --no-privileges --section=post-data \
+            --dbname "postgresql://restore:restore@localhost:5432/restore" \
+            gerailo-public.dump
+      - name: Sanity query (data + integritas)
+        run: |
+          set -euo pipefail
+          DB="postgresql://restore:restore@localhost:5432/restore"
+          psql "$DB" -t -A -c "select 'businesses=' || count(*) from businesses"
+          psql "$DB" -t -A -c "select 'orders=' || count(*) from orders"
+          psql "$DB" -t -A -c "select 'journal_lines=' || count(*) from journal_lines"
+          psql "$DB" -t -A -c "select 'work_orders=' || count(*) from work_orders"
+          psql "$DB" -t -A -c "select 'business_members=' || count(*) from business_members"
+          ORPHAN=$(psql "$DB" -t -A -c "select count(*) from businesses b left join auth.users u on u.id = b.owner_id where u.id is null")
+          echo "owner_orphan=$ORPHAN"
+          test "$ORPHAN" = "0"
+          MEMBER_ORPHAN=$(psql "$DB" -t -A -c "select count(*) from business_members m left join auth.users u on u.id = m.user_id where u.id is null")
+          echo "member_orphan=$MEMBER_ORPHAN"
+          test "$MEMBER_ORPHAN" = "0"
+          TIDAK_SEIMBANG=$(psql "$DB" -t -A -c "select count(*) from (select entry_id from journal_lines group by entry_id having sum(debit) <> sum(kredit)) x")
+          echo "tidak_seimbang=$TIDAK_SEIMBANG"
+          test "$TIDAK_SEIMBANG" = "0"
+      - name: Verifikasi counts match 12 tabel (produksi)
+        run: |
+          set -euo pipefail
+          DB="postgresql://restore:restore@localhost:5432/restore"
+          if ! command -v jq >/dev/null 2>&1; then
+            sudo apt-get update -y
+            sudo apt-get install -y jq
+          fi
+          psql "$DB" -v ON_ERROR_STOP=1 -At -c "select json_build_object(
+            'businesses', (select count(*) from public.businesses),
+            'orders', (select count(*) from public.orders),
+            'journal_lines', (select count(*) from public.journal_lines),
+            'work_orders', (select count(*) from public.work_orders),
+            'business_members', (select count(*) from public.business_members),
+            'work_checklists', (select count(*) from public.work_checklists),
+            'work_photos', (select count(*) from public.work_photos),
+            'work_payments', (select count(*) from public.work_payments),
+            'customers', (select count(*) from public.customers),
+            'products', (select count(*) from public.products),
+            'store_profiles', (select count(*) from public.store_profiles),
+            'bank_accounts', (select count(*) from public.bank_accounts)
+          )" > counts-restored.json
+          echo "counts_source=$(cat counts-source.json)"
+          echo "counts_restored=$(cat counts-restored.json)"
+          jq -S . counts-source.json > counts-source.norm.json
+          jq -S . counts-restored.json > counts-restored.norm.json
+          if diff -u counts-source.norm.json counts-restored.norm.json; then
+            echo "counts_match=OK (12 tabel)"
+          else
+            echo "counts_match=GAGAL"
+            exit 1
+          fi
