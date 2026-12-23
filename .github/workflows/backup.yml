@@ -210,7 +210,13 @@ jobs:
             sudo apt-get install -y jq
           fi
           # Baca katalog dari file JSON (dihasilkan step "Ambil katalog FK")
+          echo "=== DEBUG: isi fk-auth-catalog.json ==="
+          cat fk-auth-catalog.json
+          echo "=== END DEBUG ==="
           UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          echo "=== DEBUG: UNION_SQL ==="
+          echo "$UNION_SQL"
+          echo "=== END DEBUG ==="
           if [ -z "$UNION_SQL" ]; then
             echo "FK catalog kosong"
             exit 1
@@ -477,7 +483,14 @@ jobs:
             sudo apt-get update -y
             sudo apt-get install -y jq
           fi
+          # Baca katalog dari file JSON (dihasilkan step "Ambil katalog FK")
+          echo "=== DEBUG: isi fk-auth-catalog.json ==="
+          cat fk-auth-catalog.json
+          echo "=== END DEBUG ==="
           UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          echo "=== DEBUG: UNION_SQL ==="
+          echo "$UNION_SQL"
+          echo "=== END DEBUG ==="
           if [ -z "$UNION_SQL" ]; then
             echo "FK catalog kosong"
             exit 1
