@@ -228,7 +228,18 @@ jobs:
           echo "=== DEBUG: isi fk-auth-catalog.json ==="
           cat fk-auth-catalog.json
           echo "=== END DEBUG ==="
-          UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          # Bangun UNION_SQL dengan while loop (lebih reliable dari paste)
+          UNION_SQL=""
+          while IFS= read -r line; do
+            tbl=$(echo "$line" | jq -r '.tbl')
+            col=$(echo "$line" | jq -r '.col')
+            part="select $col::uuid as uid from $tbl where $col is not null"
+            if [ -z "$UNION_SQL" ]; then
+              UNION_SQL="$part"
+            else
+              UNION_SQL="$UNION_SQL union $part"
+            fi
+          done < <(jq -c '.[]' fk-auth-catalog.json)
           echo "=== DEBUG: UNION_SQL ==="
           echo "$UNION_SQL"
           echo "=== END DEBUG ==="
@@ -517,7 +528,18 @@ jobs:
           echo "=== DEBUG: isi fk-auth-catalog.json ==="
           cat fk-auth-catalog.json
           echo "=== END DEBUG ==="
-          UNION_SQL=$(jq -r '.[] | "select \(.col)::uuid as uid from \(.tbl) where \(.col) is not null"' fk-auth-catalog.json | paste -sd " union " -)
+          # Bangun UNION_SQL dengan while loop (lebih reliable dari paste)
+          UNION_SQL=""
+          while IFS= read -r line; do
+            tbl=$(echo "$line" | jq -r '.tbl')
+            col=$(echo "$line" | jq -r '.col')
+            part="select $col::uuid as uid from $tbl where $col is not null"
+            if [ -z "$UNION_SQL" ]; then
+              UNION_SQL="$part"
+            else
+              UNION_SQL="$UNION_SQL union $part"
+            fi
+          done < <(jq -c '.[]' fk-auth-catalog.json)
           echo "=== DEBUG: UNION_SQL ==="
           echo "$UNION_SQL"
           echo "=== END DEBUG ==="
