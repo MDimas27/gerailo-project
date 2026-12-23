@@ -59,6 +59,23 @@ Catatan: L4 (`landing-konten.test.ts`) di-commit di T2 bersama implementasi agar
 
 `review.json` — **MERGE CEK1–CEK10** (10/10 lulus).
 
+## Verifikasi Device HP (agent-assisted, 23 Des 2026)
+
+- HP `e8c955c3` · Chrome/159.0.8154.112 (`com.android.chrome`) · tab incognito id `287` · raw CDP 9223
+  (tanpa `adb shell input`/uiautomator) · anon tanpa sesi · SW/cache dibersihkan + reload ·
+  staging bundle `index-CFfQ0gfN.js`.
+- Script: `scripts/device-verify-landing-copy.mjs`; hasil **17/17 PASS** →
+  `device/hasil-device-verifikasi.json` + screenshot `device/V1-mulai-full-hp.png`,
+  `device/CEK1-pilar-workmode-live-hp.png`, `device/CEK2-harga-pro-segera-hadir-hp.png`,
+  `device/CEK2-harga-section-hp.png`, `device/CEK3-sesudah-tanpa-segera-hadir-hp.png`.
+- Cakupan: V0 bundle/path anon; V1 copy Work Mode live + guard klaim terlarang; V1c badge
+  "Segera hadir" hanya 2 di area harga; V2 Pilar 3 tanpa badge + fitur live; V3 baris Sesudah
+  tanpa badge; V4 fitur Pro tanpa sufiks; V4b badge/CTA Pro tetap; V4c judul harga tanpa angka;
+  V5 trust tanpa "foto progres"; V5b CTA/legal/anchor; V6 Lucide 28 / Material 0; V7 static
+  (0 REST/RPC) + tanpa overflow HP (406×807 dpr 3); V8 zero console/page/bad response.
+- Checklist `verify-manual-founder.md` terisi; **bukan verifikasi personal founder** — ACC
+  production T4 tetap keputusan founder.
+
 ## Catatan / di luar scope
 
 - **T4 production deploy/tag** (`landing-v4-copy-production-v1`) **belum dilakukan** — gate terpisah menunggu verify founder HP + ACC produksi (pola #75: tag sebelum docs penutup produksi).

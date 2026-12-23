@@ -1,0 +1,104 @@
+{
+  "stamp": "2026-12-23T03:44:51.700Z",
+  "device": "e8c955c3",
+  "browser": "Chrome/159.0.8154.112 (com.android.chrome)",
+  "target": "incognito id=287",
+  "domain": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "url": "https://gerailo-staging.mdimas-jobs.workers.dev/mulai",
+  "bundle": "/assets/index-CFfQ0gfN.js",
+  "metode": "agent-assisted raw CDP 9223 (tab incognito, anon tanpa sesi); SW/cache dibersihkan + reload; interaksi DOM via Runtime.evaluate; screenshot Page.captureScreenshot",
+  "catatan": "Bukan verifikasi personal founder; ACC production tetap keputusan founder.",
+  "viewport": {
+    "sw": 406,
+    "iw": 406,
+    "ih": 807,
+    "dpr": 3
+  },
+  "hasil": [
+    {
+      "nama": "V0a device CDP Android Chrome",
+      "lulus": true,
+      "detail": "com.android.chrome Chrome/159.0.8154.112"
+    },
+    {
+      "nama": "V0b bundle staging = CI",
+      "lulus": true,
+      "detail": "bundle=/assets/index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "V0c buka /mulai (anon, tanpa redirect)",
+      "lulus": true,
+      "detail": "path=/mulai"
+    },
+    {
+      "nama": "V1 copy Work Mode live (jasa & proyek/checklist/foto progres/serah terima)",
+      "lulus": true,
+      "detail": "jasaProyek=true checklist=true foto=true serah=true"
+    },
+    {
+      "nama": "V1b guard klaim/numerik/nama terlarang absen",
+      "lulus": true,
+      "detail": "bocor=0"
+    },
+    {
+      "nama": "V1c badge Segera hadir hanya area harga (2) — Pilar 3/Sesudah 0",
+      "lulus": true,
+      "detail": "total=2 harga=2 pilar=0 sesudah=0"
+    },
+    {
+      "nama": "V2 Pilar 3 tanpa badge Segera hadir + fitur live",
+      "lulus": true,
+      "detail": "cards=3 badge=0 jasaProyek=true"
+    },
+    {
+      "nama": "V3 baris Sesudah Kredibilitas/Operasional tanpa badge Segera hadir",
+      "lulus": true,
+      "detail": "count=4 badge=0"
+    },
+    {
+      "nama": "V4 fitur Pro Work Mode live tanpa sufiks Segera hadir",
+      "lulus": true,
+      "detail": "item=\"Foto progres pengerjaan, bukti serah terima & multi-status\""
+    },
+    {
+      "nama": "V4b kartu Starter & Pro tetap badge Segera hadir; CTA Pro non-link disabled",
+      "lulus": true,
+      "detail": "starterBadge=1 proBadge=1 cta=\"Pro — Segera hadir\" tag=BUTTON aria=true"
+    },
+    {
+      "nama": "V4c judul harga tetap Segera hadir tanpa angka",
+      "lulus": true,
+      "detail": "judul harga Starter/Pro = Segera hadir"
+    },
+    {
+      "nama": "V5 trust tetap tanpa 'foto progres'",
+      "lulus": true,
+      "detail": "trust=719 chars"
+    },
+    {
+      "nama": "V5b CTA/legal/anchor utuh",
+      "lulus": true,
+      "detail": "cta=/auth/register masuk=/auth/login legal=/privasi//syarat anchors=true,true,true,true"
+    },
+    {
+      "nama": "V6 Lucide data-icon banyak, Material/ligatur 0",
+      "lulus": true,
+      "detail": "icons=28 material=0/0 ligatur=0"
+    },
+    {
+      "nama": "V7 nol request REST/RPC",
+      "lulus": true,
+      "detail": "restRpc=0"
+    },
+    {
+      "nama": "V7b HP tanpa overflow horizontal",
+      "lulus": true,
+      "detail": "scrollW=406 innerW=406 h=807 dpr=3"
+    },
+    {
+      "nama": "V8 zero console/page/bad response",
+      "lulus": true,
+      "detail": "console=0 page=0 bad=0"
+    }
+  ]
+}

@@ -146,6 +146,7 @@ Kondisi staging setelah sesi selesai:
 - **Angka Vitest aktual 598 (81 file)** sesuai log CI/lokal (target prediksi cocok; dicatat sebagai angka aktual).
 - **Docs sync** (`docs/MODULES/FASE0-LANDING-V4.md`, `docs/STITCH-DESIGN.md`, `docs/ROADMAP.md`) dilakukan docs-only di T3 tanpa mengubah `docs/SSOT` (Blueprint v2.9 #10 sudah menjadi dasar).
 - **T3 gabungan** GREEN + regresi + evidence + docs + review dalam 1 commit (sesuai catatan arsitek ACC PLAN).
+- **Device verify HP 23 Des 2026 (agent-assisted)**: raw CDP 9223 HP `e8c955c3` Chrome/159.0.8154.112 tab incognito id `287`, anon tanpa sesi, SW/cache dibersihkan + reload, bundle `index-CFfQ0gfN.js` → **V0–V8 17/17 PASS** (`docs/evidence/landing-v4-copy/device/hasil-device-verifikasi.json` + 5 screenshot; `scripts/device-verify-landing-copy.mjs`); `verify-manual-founder.md` terisi; **bukan verifikasi personal founder**; T4 production belum.
 
 ## Review (diisi setelah `/ecc-review`)
 
@@ -155,4 +156,4 @@ Kondisi staging setelah sesi selesai:
 - **Commit/CI**: T0 `88f5f66` → T1 `69d0f28` (CI `50580469638` 4/4) → T2 `92b3525` (CI `50581138438` 4/4) → T3 penutup (CI dicatat laporan akhir). Staging bundle `index-CFfQ0gfN.js`, Worker staging `78971cbf-f7cb-43a2-9d86-d3ef0f20957c`, rollback `1a79af59-cce6-4043-8e62-0dac5993e788`.
 - **Scope**: hanya `apps/web/src/lib/landing-konten.ts` + `landing-konten.test.ts` + `tests/landing-v4.spec.ts` + evidence/docs; nol area LOCKED/DB/SSOT.
 - **Evidence**: `docs/evidence/landing-v4-copy/` (red-run, green-run, screenshots CEK1–CEK3 HP+desktop, retest-results.json 42 results, staging/hasil-staging.json, review.json, README.md).
-- **T4 production gate terpisah**: BELUM — menunggu verify founder HP + ACC produksi; tag `landing-v4-copy-production-v1` sebelum docs penutup (#75).
+- **T4 production gate terpisah**: BELUM — device verify agent-assisted 23 Des **17/17 PASS** (bukan personal founder); menunggu tinjauan/verifikasi founder HP + ACC produksi; tag `landing-v4-copy-production-v1` sebelum docs penutup (#75).
