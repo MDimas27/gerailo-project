@@ -156,17 +156,17 @@ jobs:
           set -euo pipefail
           test -n "$SUPABASE_DB_URL"
           psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
-            select json_agg(json_build_object(
-              'tbl', c.conrelid::regclass::text,
-              'col', a.attname
-            )) from pg_constraint c
-            join pg_attribute a
-              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
-            where c.contype = 'f'
-              and c.confrelid = 'auth.users'::regclass
-              and c.connamespace = 'public'::regnamespace
-              and a.attnum > 0
-            order by 1, 2
+            select json_agg(to_jsonb(t)) from (
+              select c.conrelid::regclass::text as tbl, a.attname as col
+              from pg_constraint c
+              join pg_attribute a
+                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+              where c.contype = 'f'
+                and c.confrelid = 'auth.users'::regclass
+                and c.connamespace = 'public'::regnamespace
+                and a.attnum > 0
+              order by 1, 2
+            ) t
           " > fk-auth-catalog.json
           test -s fk-auth-catalog.json
           echo "fk_catalog=$(cat fk-auth-catalog.json)"
@@ -424,17 +424,17 @@ jobs:
           set -euo pipefail
           test -n "$SUPABASE_DB_URL"
           psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
-            select json_agg(json_build_object(
-              'tbl', c.conrelid::regclass::text,
-              'col', a.attname
-            )) from pg_constraint c
-            join pg_attribute a
-              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
-            where c.contype = 'f'
-              and c.confrelid = 'auth.users'::regclass
-              and c.connamespace = 'public'::regnamespace
-              and a.attnum > 0
-            order by 1, 2
+            select json_agg(to_jsonb(t)) from (
+              select c.conrelid::regclass::text as tbl, a.attname as col
+              from pg_constraint c
+              join pg_attribute a
+                on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+              where c.contype = 'f'
+                and c.confrelid = 'auth.users'::regclass
+                and c.connamespace = 'public'::regnamespace
+                and a.attnum > 0
+              order by 1, 2
+            ) t
           " > fk-auth-catalog.json
           test -s fk-auth-catalog.json
           echo "fk_catalog=$(cat fk-auth-catalog.json)"
