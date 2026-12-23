@@ -254,14 +254,14 @@ jobs:
           SQL
           # Log untuk evidence
           psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c "
-            select c.conrelid::regclass::text || '.' || a.attname
+            select c.conrelid::regclass::text || '.' || a.attname as fk_col
             from pg_constraint c
             join pg_attribute a
               on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
             where c.contype = 'f'
               and c.confrelid = 'auth.users'::regclass
               and c.connamespace = 'public'::regnamespace
-            order by 1, 2
+            order by 1
           " | paste -sd "," > fk-cols-restored.txt
           cat fk-cols-restored.txt
           echo "fk_auth_columns=$(wc -l < fk-cols-restored.txt | xargs)"
@@ -554,14 +554,14 @@ jobs:
           SQL
           # Log untuk evidence
           psql "postgresql://restore:restore@localhost:5432/restore" -t -A -c "
-            select c.conrelid::regclass::text || '.' || a.attname
+            select c.conrelid::regclass::text || '.' || a.attname as fk_col
             from pg_constraint c
             join pg_attribute a
               on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
             where c.contype = 'f'
               and c.confrelid = 'auth.users'::regclass
               and c.connamespace = 'public'::regnamespace
-            order by 1, 2
+            order by 1
           " | paste -sd "," > fk-cols-restored.txt
           cat fk-cols-restored.txt
           echo "fk_auth_columns=$(wc -l < fk-cols-restored.txt | xargs)"
