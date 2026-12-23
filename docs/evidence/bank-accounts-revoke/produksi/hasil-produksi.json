@@ -1,0 +1,30 @@
+{
+  "stamp": "2026-12-23T07:52:00.000Z",
+  "cycle": "Track B Cycle B-1 (REVOKE bank_accounts)",
+  "status": "PRODUKSI INTERNAL BETA — tag track-b1-production-v1",
+  "commit": "7c44da0ea13cfd39d909c90e52df35c2d17c05ef",
+  "productionRun": "51278441088",
+  "approval": {
+    "environmentId": 28735554315,
+    "deploymentId": 8784231293,
+    "comment": "ACC PRODUCTION TRACK B-1"
+  },
+  "migrasi": ["0038_wib_revoke.sql ter-apply produksi"],
+  "bundleProduction": "index-DOy5rJQc.js",
+  "workerVersionId": "34d15bbc-5226-4d31-8bcc-d1d1340c859d",
+  "rollback": "b3cb4620-336d-4aa6-900c-3fc06a448a09",
+  "probeProduksi": {
+    "file": "produksi/probe-produksi.json",
+    "hasil": "2/2 lulus — anon GET bank_accounts 401 kode 42501; anon GET v_rekap_harian 401 kode 42501 (nol tulis DB; nol data/PII/secret)"
+  },
+  "jalurAnonSah": {
+    "bukti": "docs/evidence/wib-rekap/produksi/retest-results.json CEK6 — katalog publik production (slug test-ui-mxcohejx) 200; buyer /t/:token API /api/public/order/ 200",
+    "catatan": "get_public_order (SECURITY DEFINER) tidak terputus oleh REVOKE; RLS owner aplikasi web via JWT tidak diuji ulang di produksi kecuali halaman Rekap Harian (JWT owner) yang lulus"
+  },
+  "tag": {
+    "name": "track-b1-production-v1",
+    "target": "7c44da0ea13cfd39d909c90e52df35c2d17c05ef",
+    "annotated": true,
+    "dibuatSebelumDocsPenutup": true
+  }
+}

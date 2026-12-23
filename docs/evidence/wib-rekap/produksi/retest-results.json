@@ -1,0 +1,94 @@
+{
+  "stamp": "2026-12-23T07:50:48.867Z",
+  "shotDir": "docs/evidence/wib-rekap/produksi/screenshots",
+  "device": "Production smoke read-only — Playwright HP 390x844 + desktop 1366x900 + REST/Worker",
+  "bundle": "index-DOy5rJQc.js",
+  "ciRun": "51278441088",
+  "versionId": "34d15bbc-5226-4d31-8bcc-d1d1340c859d",
+  "catatan": "Smoke produksi read-only pasca migrasi 0038_wib_revoke (ACC PRODUCTION TRACK B-1): Rekap Harian tanggal WIB = view REST, export CSV, anon bank_accounts 401/42501, health+bundle kedua domain. Nol tulis DB/data; sesi smoke produksi tidak disimpan; nilai rupiah tidak ditulis ke JSON.",
+  "results": [
+    {
+      "nama": "CEK0 health app.gerailo.com",
+      "lulus": true,
+      "detail": "status=200 body={\"status\":\"ok\",\"service\":\"gerailo-worker\"}"
+    },
+    {
+      "nama": "CEK0 HTML app.gerailo.com menyajikan bundle production",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DOy5rJQc.js harap=/assets/index-DOy5rJQc.js"
+    },
+    {
+      "nama": "CEK0 health workers.dev",
+      "lulus": true,
+      "detail": "status=200 body={\"status\":\"ok\",\"service\":\"gerailo-worker\"}"
+    },
+    {
+      "nama": "CEK0 HTML workers.dev menyajikan bundle production",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DOy5rJQc.js harap=/assets/index-DOy5rJQc.js"
+    },
+    {
+      "nama": "CEK1 bundle production di halaman",
+      "lulus": true,
+      "detail": "aktual=/assets/index-DOy5rJQc.js"
+    },
+    {
+      "nama": "CEK1 panel Rekap Harian tampil",
+      "lulus": true,
+      "detail": "len=779"
+    },
+    {
+      "nama": "CEK1 label tanggal = WIB hari ini (Asia/Jakarta)",
+      "lulus": true,
+      "detail": "harap=\"Rabu, 23 Desember 2026\" ada=true"
+    },
+    {
+      "nama": "CEK1 kartu Tutup Kas data-nilai BIGINT",
+      "lulus": true,
+      "detail": "masuk=0 keluar=0 selisih=0"
+    },
+    {
+      "nama": "CEK2 tanggal UI = REST v_rekap_harian WIB (bulan berjalan)",
+      "lulus": true,
+      "detail": "REST status=200 baris_view=7 baris_ui=7 sampel=2026-12-05,2026-12-06,2026-12-07"
+    },
+    {
+      "nama": "CEK3 export CSV rekap-harian (Worker production)",
+      "lulus": true,
+      "detail": "status=200 header_ok=true baris=7 setara_view=true sampel=2026-12-05,2026-12-06,2026-12-07"
+    },
+    {
+      "nama": "CEK4 anon REST bank_accounts ditolak",
+      "lulus": true,
+      "detail": "status=401 kode=42501"
+    },
+    {
+      "nama": "CEK5 console errors = 0",
+      "lulus": true,
+      "detail": "consoleErrors=0"
+    },
+    {
+      "nama": "CEK5 page errors = 0",
+      "lulus": true,
+      "detail": "pageErrors=0"
+    },
+    {
+      "nama": "CEK6 katalog publik production (info)",
+      "lulus": true,
+      "detail": "slug=test-ui-mxcohejx status=200"
+    },
+    {
+      "nama": "CEK6 buyer /t/:token production (info)",
+      "lulus": true,
+      "detail": "status_api=200 token_suffix=a8cd"
+    }
+  ],
+  "info": {
+    "business_ref": "TEST-UI-mxcohejx"
+  },
+  "ringkasan": {
+    "total": 15,
+    "lulus": 15,
+    "gagal": 0
+  }
+}

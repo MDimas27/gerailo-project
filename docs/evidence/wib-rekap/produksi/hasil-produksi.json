@@ -1,0 +1,68 @@
+{
+  "stamp": "2026-12-23T07:52:00.000Z",
+  "cycle": "Track B Cycle B-1 (DB: WIB 3 view + REVOKE bank_accounts)",
+  "status": "PRODUKSI INTERNAL BETA — tag track-b1-production-v1",
+  "commit": "7c44da0ea13cfd39d909c90e52df35c2d17c05ef",
+  "productionRun": "51278441088",
+  "approval": {
+    "environment": "production",
+    "environmentId": 28735554315,
+    "deploymentId": 8784231293,
+    "via": "API pending_deployments JSON integer (environment_ids:[28735554315], state:approved)",
+    "comment": "ACC PRODUCTION TRACK B-1",
+    "approvedAt": "2026-12-23T07:42:37Z"
+  },
+  "ciJobs": {
+    "quality": "success",
+    "deploy-production": "success"
+  },
+  "migrasi": {
+    "applied": ["0038_wib_revoke.sql"],
+    "log": "Applying migration 0038_wib_revoke.sql... Finished supabase db push.",
+    "sifat": "additive, forward-only; nol tabel/kolom enum baru"
+  },
+  "bundleProduction": "index-DOy5rJQc.js",
+  "cssProduction": "index-De7tLWPC.css",
+  "bundleCatatan": "IDENTIK dengan bundle production sebelumnya (nol perubahan source aplikasi web sejak landing-v4-copy production 23 Des) — BEDA dari staging index-CFfQ0gfN.js karena env build (#56/#134). HTML kedua domain terverifikasi menyajikan /assets/index-DOy5rJQc.js.",
+  "workerVersionId": "34d15bbc-5226-4d31-8bcc-d1d1340c859d",
+  "rollback": "b3cb4620-336d-4aa6-900c-3fc06a448a09 (production sebelumnya, bundle index-DOy5rJQc.js)",
+  "health": {
+    "gerailo-production.mdimas-jobs.workers.dev": "200 ok (status=ok service=gerailo-worker)",
+    "app.gerailo.com": "200 ok (status=ok service=gerailo-worker)"
+  },
+  "htmlBundle": {
+    "gerailo-production.mdimas-jobs.workers.dev": "/assets/index-DOy5rJQc.js",
+    "app.gerailo.com": "/assets/index-DOy5rJQc.js"
+  },
+  "smokeProduksi": {
+    "script": "scripts/wib-rekap-produksi-smoke.mjs",
+    "evidence": "docs/evidence/wib-rekap/produksi/retest-results.json",
+    "hasil": "15/15 PASS (read-only, nol tulis DB/data)",
+    "isi": [
+      "CEK0 health + HTML bundle kedua domain",
+      "CEK1 bundle production di halaman + panel Rekap Harian + label tanggal WIB (Rabu, 23 Desember 2026) + data-nilai BIGINT",
+      "CEK2 tanggal UI = REST v_rekap_harian WIB (7 = 7 baris, sampel 2026-12-05,2026-12-06,2026-12-07)",
+      "CEK3 export CSV rekap-harian: 200 text/csv, header eksak, 7 baris = view",
+      "CEK4 anon REST bank_accounts ditolak 401 kode 42501",
+      "CEK5 console errors 0, page errors 0",
+      "CEK6 info katalog publik production (slug test-ui-mxcohejx 200) + buyer /t/:token API 200"
+    ],
+    "screenshots": [
+      "screenshots/CEK1-rekap-harian-hp.png",
+      "screenshots/CEK2-rekap-harian-tabel-hp.png",
+      "screenshots/CEK2-rekap-harian-tabel-desktop.png"
+    ],
+    "sesi": "sesi smoke produksi dihasilkan scripts/smoke-sesi.mjs --env .env.production (tidak disimpan); data uji production TEST-UI-mxcohejx"
+  },
+  "probeAnonProduksi": {
+    "evidence": "docs/evidence/bank-accounts-revoke/produksi/probe-produksi.json",
+    "hasil": "2/2 lulus — anon GET bank_accounts 401 kode 42501; anon GET v_rekap_harian 401 kode 42501"
+  },
+  "tag": {
+    "name": "track-b1-production-v1",
+    "target": "7c44da0ea13cfd39d909c90e52df35c2d17c05ef",
+    "annotated": true,
+    "dibuatSebelumDocsPenutup": true
+  },
+  "catatan": "Production gate terpisah sesuai ACC founder 'ACC PRODUCTION TRACK B-1'. Smoke produksi READ-ONLY: nol tulis DB/data; tidak membuat Work Order/order/jurnal uji di production. Go-Publish (Track D) tetap gate terpisah. Cycle B-2 (R2 + restore test production) belum dimulai."
+}
