@@ -155,6 +155,18 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SUPABASE_DB_URL"
+          echo "=== DEBUG: query FK catalog ke DB sumber ==="
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c "
+            select c.conrelid::regclass::text as tbl, a.attname as col
+            from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+              and a.attnum > 0
+            order by 1, 2
+          "
           psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
             select json_agg(to_jsonb(t)) from (
               select c.conrelid::regclass::text as tbl, a.attname as col
@@ -169,6 +181,9 @@ jobs:
             ) t
           " > fk-auth-catalog.json
           test -s fk-auth-catalog.json
+          echo "=== DEBUG: isi fk-auth-catalog.json ==="
+          cat fk-auth-catalog.json
+          echo "=== END DEBUG ==="
           echo "fk_catalog=$(cat fk-auth-catalog.json)"
       - name: Download backup artifact
         uses: actions/download-artifact@v4
@@ -429,6 +444,18 @@ jobs:
         run: |
           set -euo pipefail
           test -n "$SUPABASE_DB_URL"
+          echo "=== DEBUG: query FK catalog ke DB sumber ==="
+          psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -c "
+            select c.conrelid::regclass::text as tbl, a.attname as col
+            from pg_constraint c
+            join pg_attribute a
+              on a.attrelid = c.conrelid and a.attnum = any(c.conkey)
+            where c.contype = 'f'
+              and c.confrelid = 'auth.users'::regclass
+              and c.connamespace = 'public'::regnamespace
+              and a.attnum > 0
+            order by 1, 2
+          "
           psql "$SUPABASE_DB_URL" -v ON_ERROR_STOP=1 -At -c "
             select json_agg(to_jsonb(t)) from (
               select c.conrelid::regclass::text as tbl, a.attname as col
@@ -443,6 +470,9 @@ jobs:
             ) t
           " > fk-auth-catalog.json
           test -s fk-auth-catalog.json
+          echo "=== DEBUG: isi fk-auth-catalog.json ==="
+          cat fk-auth-catalog.json
+          echo "=== END DEBUG ==="
           echo "fk_catalog=$(cat fk-auth-catalog.json)"
       - name: Download backup artifact (produksi)
         uses: actions/download-artifact@v4
