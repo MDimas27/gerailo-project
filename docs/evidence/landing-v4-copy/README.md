@@ -1,6 +1,10 @@
 # Evidence Landing v4 Copy — Sinkron "Segera hadir" Work Mode (20 Des 2026)
 
-> **Status: SELESAI STAGING — REVIEW MERGE** · production gate **T4 TERPISAH** (belum dijalankan).
+> **Status: SELESAI STAGING — REVIEW MERGE 20 Des 2026 · PRODUKSI INTERNAL BETA 23 Des 2026**
+> (tag **`landing-v4-copy-production-v1`** → `4fd0499`; Worker production
+> `b3cb4620-336d-4aa6-900c-3fc06a448a09`, bundle production `index-DOy5rJQc.js`,
+> smoke produksi read-only 42/42 PASS — lihat `produksi/README.md`).
+> Production gate **T4 selesai 23 Des**; Go-Publish Track D tetap gate terpisah.
 > Plan: `plans/W4-LANDING-V4-COPY.md` · ACC PLAN founder 20 Des 2026.
 > Dasar: `docs/SSOT/Blueprint_v2.9_Amendment_WorkOrder.md` keputusan #10 ("Segera hadir" Work Mode dipertahankan sampai deploy produksi Work Order; perubahan copy menyusul dengan ACC tersendiri) — Work Order sudah **PRODUKSI INTERNAL BETA 19 Des 2026** (`work-order-production-v1` → `87219c8`).
 

@@ -106,4 +106,18 @@ Track D terpisah.
   T1 `69d0f28` → T2 `92b3525`; RED 3 FAIL vs `index-Z1Tx-mqm.js` + L4 FAIL → GREEN
   **42/42** vs staging `index-CFfQ0gfN.js` (Worker `78971cbf-f7cb-43a2-9d86-d3ef0f20957c`);
   Vitest **598 (81 file)**; review `docs/evidence/landing-v4-copy/review.json` MERGE
-  CEK1–CEK10; production deploy/tag `landing-v4-copy-production-v1` = **gate terpisah**.
+  CEK1–CEK10; production deploy/tag = gate terpisah saat itu.
+- 23 Des 2026 — **PRODUKSI INTERNAL BETA copy Work Mode live (T4)**: ACC founder
+  "ACC PRODUCTION LANDING V4 COPY" setelah device verify HP staging 17/17 PASS
+  (agent-assisted raw CDP 9223 HP `e8c955c3` incognito id `287`, bundle
+  `index-CFfQ0gfN.js`); `production.yml` run **`51242615891`** @ `4fd0499`
+  quality + deploy-production success (approval env production `28735554315` via
+  `pending_deployments` JSON integer); migrasi **`Remote database is up to date.`**
+  (nol migrasi); bundle production **`index-DOy5rJQc.js`** (CSS `index-De7tLWPC.css`),
+  Worker production **`b3cb4620-336d-4aa6-900c-3fc06a448a09`**, rollback
+  **`26e468df-a70a-44c3-bf16-b99562b544f4`** (Work Order, bundle `index-D5OXR_SS.js`);
+  health 200 + HTML kedua domain menyajikan bundle baru; smoke produksi read-only
+  `tests/landing-v4.spec.ts` vs `app.gerailo.com` **42/42 PASS** (21.1 dtk, console/page/
+  REST 0); tag annotated **`landing-v4-copy-production-v1`** → `4fd0499` dibuat SEBELUM
+  docs penutup (#75); evidence `docs/evidence/landing-v4-copy/produksi/`. Go-Publish
+  Track D tetap terpisah.

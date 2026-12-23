@@ -143,8 +143,10 @@ Track D (bisnis + security) + Uji Penerimaan — lihat ROADMAP L2. **#13 freeze*
   (M1 3-langkah produksi tetap); **Landing Page v4** (`/mulai`) = sudah diimplementasi
   **PRODUKSI INTERNAL BETA 17 Des 2026** (OPSI B: harga/paket/Pro tetap "Segera hadir"
   tanpa angka); **20 Des 2026 copy Work Mode disinkronkan** (hapus "Segera hadir" Work
-  Mode pasca deploy Work Order 19 Des; plan `W4-LANDING-V4-COPY.md`; staging REVIEW MERGE,
-  production gate terpisah) — harga nyata/Pro tetap menunggu review legal/billing;
+  Mode pasca deploy Work Order 19 Des; plan `W4-LANDING-V4-COPY.md`; staging REVIEW MERGE
+  20 Des → **PRODUKSI INTERNAL BETA 23 Des** `landing-v4-copy-production-v1` → `4fd0499`,
+  smoke produksi 42/42; production gate T4 selesai, Go-Publish tetap terpisah) — harga
+  nyata/Pro tetap menunggu review legal/billing;
   **Rating & Ulasan** = non-kanonik §7.4.10 (DITOLAK, aset
   disimpan); **Design System instance** = tokens tidak terekspor via MCP (dibaca
   dari code.html layar). Desain baru katalog sudah TANPA keranjang/angka stok
