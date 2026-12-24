@@ -1,0 +1,120 @@
+{
+  "stamp": "241604",
+  "shotDir": "docs/evidence/backlog-teknis-track-b/green-run/ev",
+  "device": "playwright-chromium (390x844)",
+  "bundle": "index-CFfQ0gfN.js (staging, tidak berubah)",
+  "versionId": "d4985cab-07da-4b05-a030-9ec6d3b52783",
+  "ciRun": "CI main (lihat review.json T5)",
+  "results": [
+    {
+      "nama": "S1 bundle staging",
+      "lulus": true,
+      "detail": "index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "S1b bundle = CI",
+      "lulus": true,
+      "detail": "index-CFfQ0gfN.js vs index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "S2 header toko",
+      "lulus": true,
+      "detail": "nama toko + tombol Chat Toko (kontak) tampil"
+    },
+    {
+      "nama": "S3 daftar 1 kolom vertikal HP",
+      "lulus": true,
+      "detail": "lebar kartu 358px"
+    },
+    {
+      "nama": "S4 harga promo dicoret",
+      "lulus": true,
+      "detail": "Rp8.000 + harga lama dicoret"
+    },
+    {
+      "nama": "S5 tanpa angka stok",
+      "lulus": true,
+      "detail": "regex angka stok tidak muncul"
+    },
+    {
+      "nama": "S6 tanpa rating",
+      "lulus": true,
+      "detail": "regex rating tidak muncul"
+    },
+    {
+      "nama": "S7 tanpa keranjang",
+      "lulus": true,
+      "detail": "bottom bar keranjang tidak ada"
+    },
+    {
+      "nama": "S8 teks WA single-item",
+      "lulus": true,
+      "detail": "Pesanan dari katalog TEST-UI-mxckjjl0 | Produk: Sambal Uji | Qty: 1 | Sumber: https://gerailo-staging.mdimas-jobs.worker"
+    },
+    {
+      "nama": "S9 trust section + sticky CTA (footer dihapus G8i - OPSI i)",
+      "lulus": true,
+      "detail": "trust section + sticky CTA Chat Toko via WA; footer lama tidak ada"
+    },
+    {
+      "nama": "S10a API katalog no-store",
+      "lulus": true,
+      "detail": "cache-control: no-store"
+    },
+    {
+      "nama": "S10b og preview WA",
+      "lulus": true,
+      "detail": "og:title + og:url ada (og:image kondisional: fixture tanpa logo/foto)"
+    },
+    {
+      "nama": "S11 stepper 5 tahap",
+      "lulus": true,
+      "detail": "Status terkini + 5 label"
+    },
+    {
+      "nama": "S12 rekening + salin",
+      "lulus": true,
+      "detail": "kartu BCA (uji) + tombol Salin → Tersalin"
+    },
+    {
+      "nama": "S13 panel DP kondisional",
+      "lulus": true,
+      "detail": "tanpa DP: instruksi tampil, panel DP tidak"
+    },
+    {
+      "nama": "S14 pengiriman kondisional",
+      "lulus": true,
+      "detail": "tanpa kurir/resi karangan"
+    },
+    {
+      "nama": "S15 masking PII",
+      "lulus": true,
+      "detail": "telepon/alamat pembeli tidak tampil"
+    },
+    {
+      "nama": "S16 tanpa Estimasi",
+      "lulus": true,
+      "detail": "tidak ada ETA karangan"
+    },
+    {
+      "nama": "S17 CTA WA",
+      "lulus": true,
+      "detail": "CTA template tetap"
+    },
+    {
+      "nama": "S18 badge aman",
+      "lulus": true,
+      "detail": "badge + footer"
+    },
+    {
+      "nama": "S19 tombol cetak",
+      "lulus": true,
+      "detail": "tombol cetak ada"
+    },
+    {
+      "nama": "S20 API order no-store",
+      "lulus": true,
+      "detail": "cache-control: no-store"
+    }
+  ]
+}

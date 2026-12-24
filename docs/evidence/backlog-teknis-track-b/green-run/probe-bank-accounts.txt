@@ -1,0 +1,6 @@
+target: https://gerailo-staging.mdimas-jobs.workers.dev (bundle index-CFfQ0gfN.js, 0038 ter-apply)
+path: /rest/v1/bank_accounts?business_id=eq.<state.businessId>&select=id
+srHeaders() [kode lama baris 109]: HTTP 403 object(code=42501)
+userHeaders() [JWT owner, perbaikan]: HTTP 200 array(1)
+anon: anon: HTTP 401 object(code=42501)
+catatan: spec lama memakai if (Array.isArray(rek) && rek.length === 0) -> object error 42501 diabaikan; S12 lolos karena baris rekening sudah ada di fixture staging.

@@ -105,13 +105,15 @@ async function enrichFixture() {
   }
 
   // Rekening aktif (S12): idempoten — cek dulu, insert bila kosong.
+  // 0038_wib_revoke.sql:112-113 mencabut grant service_role & memberi
+  // select/insert/update kepada authenticated (RLS owner) -> JWT owner.
   const rek = await fetch(`${supabaseUrl}/rest/v1/bank_accounts?business_id=eq.${state.businessId}&select=id`, {
-    headers: srHeaders(),
+    headers: userHeaders(),
   }).then((r) => r.json());
   if (Array.isArray(rek) && rek.length === 0) {
     await fetch(`${supabaseUrl}/rest/v1/bank_accounts`, {
       method: "POST",
-      headers: { ...srHeaders(), Prefer: "return=minimal" },
+      headers: { ...userHeaders(), Prefer: "return=minimal" },
       body: JSON.stringify({ business_id: state.businessId, bank: "BCA (uji)", nomor_rekening: "777888999", atas_nama: "TEST UI" }),
     });
   }

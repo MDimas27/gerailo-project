@@ -1,0 +1,11 @@
+=== CMD: pnpm exec playwright test tests/katalog-pelacakan-smoke.spec.ts --workers=1 --reporter=list ===
+=== EXIT: 0 ===
+
+Running 1 test using 1 worker
+
+  ✓  1 tests\katalog-pelacakan-smoke.spec.ts:139:1 › UI-STITCH-2: poles katalog + pelacakan (S1-S20) (10.2s)
+
+  1 passed (17.9s)
+
+(node:27956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
