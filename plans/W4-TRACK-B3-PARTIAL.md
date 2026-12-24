@@ -63,7 +63,7 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 | **T8** | **HIJAU Vitest** — implementasi migrasi + RPC update + test passing | migrasi+test | `packages/supabase/migrations/0039_opsi_custom.sql`, `apps/web/src/lib/otp-template.test.ts`, `apps/web/src/lib/opsi-custom.test.ts` | [x] `54eb8bb` (12/12) |
 | **T9** | **Smoke OTP Custom** — `tests/otp-custom-smoke.spec.ts` 4 CEK: <br>CEK1: Email OTP diterima (test account, subject "Kode Verifikasi Gerailo") <br>CEK2: Input 6 digit → validasi berhasil, toast "Verifikasi berhasil" <br>CEK3: Redirect ke `/onboarding-cepat` (step 0) <br>CEK4: Kode salah → error "Kode tidak valid", stay on `/auth/verify` | test | `tests/otp-custom-smoke.spec.ts` | [x] `0d612cf` (4/4; CEK2 sesi terbentuk + redirect langsung tanpa toast sesuai UI existing) |
 | **T10** | **Smoke OPSI Custom** — `tests/opsi-custom-smoke.spec.ts` 3 CEK: <br>CEK1: Owner STARTER lihat "Kuota AI: 0/hari" di Pengaturan <br>CEK2: Admin upgrade ke Pro (via `/admin/billing` set metadata) → owner lihat kuota >0 + feature flags toggle visible <br>CEK3: `work_mode_enabled=false` → Mode Switcher `/orders` tidak tampil | test | `tests/opsi-custom-smoke.spec.ts` | [~] `2749e70` (3/3 **DB/REST** per ACC "DB+OTP saja": OP-7/8/9 UI/toggle/gating sengaja tidak diimplementasi) |
-| **T11** | **CI staging** — `pnpm lint+typecheck+test+build` hijau, deploy staging, smoke 2 suite PASS | ops | — | [x] CI `51480072236` 4/4 · Vitest 610 (83 file) · pgTAP Files=37, Tests=1217 · smoke 7/7 |
+| **T11** | **CI staging** — `pnpm lint+typecheck+test+build` hijau, deploy staging, smoke 2 suite PASS | ops | — | [x] CI `51483068911` 4/4 (pra-T8b `51480072236`) · Vitest 610 (83 file) · pgTAP Files=37, Tests=1217 · smoke 7/7 |
 | **T12** | **Evidence penutup** — `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`; docs sync (`AGENTS.md`, `LESSONS-LEARNED.md` #156, `ROADMAP.md`, `docs/ENV-SETUP.md`), sanitasi log | docs/evidence | `docs/evidence/**`, `AGENTS.md`, `LESSONS-LEARNED.md`, `ROADMAP.md`, `docs/ENV-SETUP.md` | [x] commit penutup |
 | **T13** | **Review MERGE** — CEK1–CEK10, nol area terlarang, angka test kanonik dicatat | review | `docs/evidence/**/review.json` | [x] MERGE di kedua folder |
 
@@ -128,7 +128,7 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 - [x] **Verify manual 5 menit di HP** (T8: agent-assisted raw CDP 9223, incognito + reload ×2 → `device/hasil-device-verifikasi.json`; checklist founder di `verify-manual-founder.md`)
 - [x] **Review MERGE** (CEK1–CEK10: lint 0 error/9 warning pre-existing, typecheck, build, mojibake, secret-scan, forbidden areas clean, pgTAP/Vitest kanonik, evidence kanonik, docs sync; tanpa tag production)
 - [x] **Evidence kanonik**: `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`
-- [x] **Provenance deploy**: CI `51480072236` @ `2749e70`, bundle staging `index-CFfQ0gfN.js` (quality job tanpa env: `index-B0U9hEe5.js`), Worker `b942c430-288c-4e06-9461-e46ca786e13c`, `supabase gen types` commit `55d4e58`
+- [x] **Provenance deploy**: CI `51483068911` @ `6903846` (pra-T8b `51480072236` @ `2749e70`), bundle staging `index-CFfQ0gfN.js` (quality job tanpa env: `index-B0U9hEe5.js`), Worker `d4985cab-07da-4b05-a030-9ec6d3b52783` (pra-T8b `b942c430-288c-4e06-9461-e46ca786e13c`), `supabase gen types` commit `55d4e58`
 - [x] **Status updated**: `AGENTS.md`, `LESSONS-LEARNED.md` #156, `ROADMAP.md`, `docs/ENV-SETUP.md` §4.1
 - [x] **Tidak ada `production.yml` dispatch** — cycle ini internal beta only (Rule Refresh soak ≥2 hari)
 
@@ -197,7 +197,7 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 ## 11. Penutup eksekusi (24 Des 2026)
 
 - **Commit serial (1 task 1 commit):** `aa2ab23` T0 plan → `55d4e58` T1 migrasi 0039 + types → `ac890b6` T2 config Auth OTP → `ee82043` T3 Vitest OTP → `54eb8bb` T4 Vitest OPSI → `0d612cf` T5 smoke OTP → `2749e70` T6 smoke OPSI.
-- **CI staging `51480072236` @ `2749e70` = 4/4** (`quality`, `db-tests`, `db-migrate-staging` terapkan `0039_opsi_custom.sql`, `deploy-staging`). Bundle `index-CFfQ0gfN.js`, Worker `b942c430-288c-4e06-9461-e46ca786e13c`.
+- **CI staging `51483068911` @ `6903846` = 4/4 (pra-T8b `51480072236` @ `2749e70`)** (`quality`, `db-tests`, `db-migrate-staging` terapkan `0039_opsi_custom.sql`, `deploy-staging`). Bundle `index-CFfQ0gfN.js`, Worker `d4985cab-07da-4b05-a030-9ec6d3b52783` (pra-T8b `b942c430-288c-4e06-9461-e46ca786e13c`).
 - **Angka kanonik:** pgTAP **Files=37, Tests=1217** · Vitest **610 (83 file)** · smoke **7/7** · regresi guard **10/10** + ringan **18/18**.
 - **Deviasi jujur ACC "DB+OTP saja (Recommended)"** menimpa OP-7/8/9: smoke OPSI menguji DB/REST JSONB + admin RPC 6-arg, **tanpa** UI "Kuota AI: 0/hari", **tanpa** toggle `feature_flags` di `/settings`, **tanpa** gating Mode Switcher `/orders`. OT-6 sesi langsung terbentuk + redirect tanpa toast "Verifikasi berhasil" (UI existing `/auth/verify`).
 - **OTP dashboard cloud**: template lokal terverifikasi via local Supabase Mailpit; remote staging/production Supabase **belum** diubah agent (aksi manual founder di `docs/ENV-SETUP.md` §4.1).

@@ -1,10 +1,10 @@
 {
   "stamp": "track-b3p-opsi-custom-24dec",
   "verdict": "MERGE",
-  "source": "HEAD=2749e70ec110c8d18a05d5e6b1b43e6469ae7d79",
-  "ci": "51480072236 @ 2749e70 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
-  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-CFfQ0gfN.js; produksi index-DOy5rJQc.js)",
-  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "source": "HEAD=690384663ed19ebfb65f8746aaf03bab642fc12c",
+  "ci": "51483068911 @ 6903846 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-B0U9hEe5.js; produksi index-DOy5rJQc.js)",
+  "versionId": "d4985cab-07da-4b05-a030-9ec6d3b52783",
   "angka": {
     "pgtap": "Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke)",
     "vitest": "610 passed (83 file) — 598 (81 file) + 12 golden baru (OT-1..4, OP-1..6, NE-3, NE-4)",
@@ -117,5 +117,6 @@
       "lulus": true,
       "bukti": "git log 1b24b3c..2749e70"
     }
-  ]
+  ],
+  "ciPraT8b": "51480072236 @ 2749e70 (Worker b942c430-288c-4e06-9461-e46ca786e13c)"
 }

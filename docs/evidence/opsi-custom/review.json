@@ -3,9 +3,9 @@
   "verdict": "MERGE",
   "verdict_tanggal": "24 Des 2026",
   "ruang_lingkup": "Track B-3 Partial - OPSI Custom: migrasi additive 0039_opsi_custom.sql (app_settings.ai_quota_daily bigint default 0 CHECK >=0, app_settings.feature_flags jsonb tepat work_mode_enabled & advanced_reports boolean, subscriptions.metadata jsonb, admin_aktifkan_langganan 6-arg drop 4-arg), types regenerated, apps/web/src/lib/opsi-custom.test.ts (OP-1..6 + NE-3/4), tests/opsi-custom-smoke.spec.ts (CEK1-3 DB/REST), docs/evidence/opsi-custom/**. NOL Billing Gateway/Midtrans/Xendit/RPC baru/enum baru/UI kuota AI/gating Mode Switcher/production deploy/tag.",
-  "ciRun": "51480072236 @ 2749e70 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
-  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-CFfQ0gfN.js; produksi index-DOy5rJQc.js)",
-  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "ciRun": "51483068911 @ 6903846 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-B0U9hEe5.js; produksi index-DOy5rJQc.js)",
+  "versionId": "d4985cab-07da-4b05-a030-9ec6d3b52783",
   "rollback": "b3cb4620-336d-4aa6-900c-3fc06a448a09 (Worker produksi terakhir Track B-2; staging rollback = deploy sebelum 2749e70)",
   "angka": {
     "pgtap": "Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke)",
@@ -65,5 +65,6 @@
       "lulus": true,
       "detail": "plans/W4-TRACK-B3-PARTIAL.md [x] seluruh task T0-T8; docs/ENV-SETUP.md §4.1; docs/ROADMAP.md Track B-3 Partial; AGENTS.md status 24 Des; LESSONS-LEARNED.md #156; docs/evidence/{otp-custom,opsi-custom}/ lengkap."
     }
-  ]
+  ],
+  "ciPraT8b": "51480072236 @ 2749e70 (Worker b942c430-288c-4e06-9461-e46ca786e13c)"
 }

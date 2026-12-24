@@ -3,9 +3,9 @@
   "verdict": "MERGE",
   "verdict_tanggal": "24 Des 2026",
   "ruang_lingkup": "Track B-3 Partial - OTP Custom: packages/supabase/config.toml ([auth.email.template.magic_link] subject 'Kode Verifikasi Gerailo', otp_length=6, otp_expiry=600), packages/supabase/templates/magic_link.html (<h2>{{ .Token }}</h2>), docs/ENV-SETUP.md §4.1, apps/web/src/lib/otp-template.test.ts (OT-1..4), tests/otp-custom-smoke.spec.ts (CEK1-4), docs/evidence/otp-custom/**. NOL migrasi OTP, NOL kode aplikasi, NOL Worker route/RPC, NOL production deploy/tag.",
-  "ciRun": "51480072236 @ 2749e70 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
-  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-CFfQ0gfN.js; produksi index-DOy5rJQc.js)",
-  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "ciRun": "51483068911 @ 6903846 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-B0U9hEe5.js; produksi index-DOy5rJQc.js)",
+  "versionId": "d4985cab-07da-4b05-a030-9ec6d3b52783",
   "rollback": "b3cb4620-336d-4aa6-900c-3fc06a448a09 (Worker produksi terakhir Track B-2; staging rollback = deploy sebelum 2749e70)",
   "angka": {
     "pgtap": "Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke)",
@@ -65,5 +65,6 @@
       "lulus": true,
       "detail": "plans/W4-TRACK-B3-PARTIAL.md [x] seluruh task T0-T8; docs/ENV-SETUP.md §4.1; docs/ROADMAP.md Track B-3 Partial; AGENTS.md status 24 Des; LESSONS-LEARNED.md #156; docs/evidence/{otp-custom,opsi-custom}/ lengkap."
     }
-  ]
+  ],
+  "ciPraT8b": "51480072236 @ 2749e70 (Worker b942c430-288c-4e06-9461-e46ca786e13c)"
 }
