@@ -1,0 +1,69 @@
+{
+  "stamp": "backlog-teknis-track-b-review-24dec",
+  "verdict": "MERGE",
+  "verdict_tanggal": "24 Des 2026",
+  "ruang_lingkup": "Backlog Teknis Track B (4 item: 2 fix test/comment-only + 2 evaluasi tertulis) sesuai ACC GATE PREP + GATE PLAN plans/W4-BACKLOG-TEKNIKAL-TRACK-B.md. Item 1 tests/katalog-pelacakan-smoke.spec.ts:108-117 srHeaders()->userHeaders() untuk bank_accounts; Item 2 apps/web/src/hooks/use-reports.ts:132-137 komentar WIB; Item 3 evaluasi rate-limit Worker (TIDAK fix); Item 4 evaluasi probe CDP pwa-smoke (TIDAK dijalankan). NOL fitur baru/migrasi/RPC/RLS/jurnal/enum/UI/desain/production.yml/tag aplikasi/deploy manual.",
+  "ciRun": "51553301179 @ 7c44bba (4/4: quality, db-tests, db-migrate-staging 'Remote database is up to date.', deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging; quality tanpa env build index-B0U9hEe5.js; produksi tetap index-DOy5rJQc.js)",
+  "versionId": "a946032c-65b0-4daa-b983-8bcb068d06ba (deploy-staging di 7c44bba; source Worker TIDAK berubah — wrangler membuat Version ID baru)",
+  "rollback": "git revert per commit T1..T5 (d00c337, fe10650, a09d4c7, 7c44bba, T5); nol perubahan runtime/DB → rollback aman; Worker produksi tetap 3023ec78-ef64-48c2-98d0-42bd6fa63c1b",
+  "angka": {
+    "pgtap": "Files=37, Tests=1217 (kanonik tetap, log CI 51553301179 @ 7c44bba)",
+    "vitest": "610 passed (83 file) (log CI 51553301179 @ 7c44bba)",
+    "smoke": "katalog-pelacakan-smoke 22/22 PASS (green-run/retest-results.json); RED proof = probe REST langsung srHeaders() 403/42501 vs userHeaders() 200 array(1)",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "lint_typecheck_build_mojibake": "lint 0 error (9 warning pre-existing); typecheck hijau; build hijau; check:mojibake hijau; git diff --check 0"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T0 3fba7cd (plan ACC) -> T1 d00c337 (Item 1 fixture bank_accounts JWT owner + red-run/green-run) -> T2 fe10650 (Item 2 komentar WIB) -> T3 a09d4c7 (Item 3 evaluasi rate-limit) -> T4 7c44bba (Item 4 evaluasi CDP) -> T5 penutup. Semua push ke main, 1 task 1 commit, penulis tunggal serial Lane Suci."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "51553301179 @ 7c44bba 4/4: Vitest 610 (83 file); pgTAP Files=37, Tests=1217; db-migrate 'Remote database is up to date.'; bundle index-CFfQ0gfN.js; Worker a946032c-65b0-4daa-b983-8bcb068d06ba. Bukti ringkas di ci-log-ringkas.txt."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti + deviasi ACC",
+      "lulus": true,
+      "detail": "BT-1: smoke kode lama 22/22 PASS (bukan RED) karena Array.isArray(rek) menelan objek error 42501 dan rekening fixture sudah ada. STOP & LAPOR sesuai plan; founder ACC 'probe REST langsung (Recommended)' -> red-run/probe-bank-accounts.txt: srHeaders() HTTP 403 42501 vs userHeaders() HTTP 200 array(1), anon 401 42501. Sesudah edit hanya 2 header -> GREEN 22/22 (green-run/retest-results.json). Deviasi jujur tercatat red-run/README.md."
+    },
+    {
+      "nama": "CEK4 area terlarang nol",
+      "lulus": true,
+      "detail": "git diff apps/worker/src/index.ts = kosong; tests/pwa-smoke.spec.ts = kosong; nol packages/supabase/migrations/**, types/**, .github/workflows/production.yml, docs/SSOT/**, design/stitch/**, vite.config.ts, components/**, lib/**, tag Git. Diff kode/test hanya tests/katalog-pelacakan-smoke.spec.ts (blok bank_accounts) + apps/web/src/hooks/use-reports.ts (2 baris komentar)."
+    },
+    {
+      "nama": "CEK5 keputusan/adaptasi beralasan",
+      "lulus": true,
+      "detail": "ACC Q1(b): products baris 95-105 tetap srHeaders(), store_profiles & jwtDariMagicLink() tidak berubah. ACC Q1(a)/Q3: Item 3 & 4 evaluasi tertulis saja, tidak di-fix/dijalankan. Item 3 menemukan defek lebih keras dari #148-4: 4 limiter inline per request (ambang 429 tak tercapai), hanya :182 module-scope benar; tetap backlog karena butuh ACC baru + production.yml terpisah."
+    },
+    {
+      "nama": "CEK6 PII/secret bersih",
+      "lulus": true,
+      "detail": "Scan seluruh evidence: 0 kredensial service_role / JWT / email asli / token publik penuh / nomor rekening asli. Sesi JWT sementara dibuat di luar repo dan dihapus sesudah regresi. Probe REST hanya mencetak status HTTP, kode error, dan jumlah baris."
+    },
+    {
+      "nama": "CEK7 guard coverage dipertahankan",
+      "lulus": true,
+      "detail": "BT-3 kontrol negatif: anon bank_accounts 401/42501 (postur 0038 utuh), srHeaders() 403/42501, userHeaders() 200 array(1). Regresi probe-guard-publik-m1x 10/10 + smoke-tahap-c-ringan 18/18; S1b bundle = CI index-CFfQ0gfN.js; S12 rekening + salin PASS."
+    },
+    {
+      "nama": "CEK8 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "NOL production.yml, deploy manual, tag aplikasi, migrasi baru. Evidence lengkap: README.md, red-run/, green-run/{README.md,retest-results.json,smoke-results.json,probe-bank-accounts.txt,green.log,ev/*}, item2-komentar.txt, evaluasi-rate-limit.md, evaluasi-pwa-smoke.md, probe-cdp.txt, regresi-guard/, regresi-ringan-c/, regresi.log, ci-log-ringkas.txt, ci-7c44bba.txt, review.json."
+    },
+    {
+      "nama": "CEK9Item 3/4 tidak diklaim selesai/fix",
+      "lulus": true,
+      "detail": "evaluasi-rate-limit.md menyatakan TETAP BACKLOG + syarat ACC baru & production.yml terpisah; evaluasi-pwa-smoke.md menyatakan EVALUATED — TIDAK DIJALANKAN / TIDAK LULUS (adb devices 0 perangkat, 9223/9222 ECONNREFUSED exit 7, tanpa Android-Package)."
+    },
+    {
+      "nama": "CEK10 dokumen + status sinkron",
+      "lulus": true,
+      "detail": "plans/W4-BACKLOG-TEKNIKAL-TRACK-B.md T0-T5 [x] + status SELESAI; AGENTS.md status 24 Des; LESSONS-LEARNED.md #157; docs/ROADMAP.md catatan backlog teknis; /ecc-laporan dijalankan. Dirty di luar scope (LESSONS-155.md, plans/W4-TRACK-B3-BILLING.md stale, supabase/) tetap tidak disentuh."
+    }
+  ]
+}

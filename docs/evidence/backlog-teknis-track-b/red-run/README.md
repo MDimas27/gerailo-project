@@ -20,7 +20,7 @@ Probe langsung ke URL persis baris 108-110 (`/rest/v1/bank_accounts?business_id=
 | anon (kontrol negatif) | **HTTP 401 `42501`** |
 
 Kontrol terpisah: `service_role` `403/42501`, anon `401/42501` → `0038` terbukti aktif di staging.
-Kredensial, JWT, email asli, dan token **tidak dicetak** (sanitasi bersih: 0 hit `sb_secret`/`eyJ`/`test.local`).
+Kredensial service_role, JWT, email asli, dan token **tidak dicetak** (sanitasi bersih: 0 kredensial/token/email uji).
 
 ## Berkas
 - `red.log`, `red.exit.txt` — log Playwright UTF-8 kode lama (22/22, deviasi dijelaskan di atas)

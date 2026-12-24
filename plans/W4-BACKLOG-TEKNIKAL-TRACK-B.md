@@ -1,6 +1,6 @@
 # W4-BACKLOG-TEKNIKAL-TRACK-B — Backlog Teknis Track B (4 Item: 2 Fix Test/Komentar + 2 Evaluasi Tertulis)
 
-> dibuat 24 Des 2026 · status: **DRAFT — MENUNGGU ACC GATE PLAN**
+> dibuat 24 Des 2026 · status: **SELESAI STAGING — REVIEW MERGE (24 Des 2026; TANPA production deploy/tag)**
 > ACC GATE PREP: `ACC GRANTED — GATE PREP APPROVED (BACKLOG TEKNIS TRACK B)` (keputusan founder atas Q1–Q5, 24 Des 2026)
 > Tag pola #75: **TIDAK ADA deploy `production.yml`, tag aplikasi, atau migrasi di cycle ini** — staging only (internal beta, CI `main`).
 > Penulis tunggal serial: DeepSeek 4.1 Flash (Lane Suci).
@@ -53,12 +53,12 @@ Sesi ini menuntaskan **4 item utang teknis Track B** yang tercatat di `LESSONS-L
 
 | # | Task | Jenis | File utama (kepemilikan) | Selesai |
 |---|------|-------|--------------------------|---------|
-| **T0** | Plan ini disetujui ACC GATE PLAN | docs | `plans/W4-BACKLOG-TEKNIKAL-TRACK-B.md` | [ ] menunggu ACC |
-| **T1** | **Item 1 — RED probe dulu, lalu fixture JWT owner** | test-only | `tests/katalog-pelacakan-smoke.spec.ts:108-117`, `docs/evidence/backlog-teknis-track-b/red-run/*`, `green-run/retest-results.json` | [ ] |
-| **T2** | **Item 2 — hapus/perbarui komentar basi UTC** | comment-only | `apps/web/src/hooks/use-reports.ts:132-137`, `docs/evidence/backlog-teknis-track-b/item2-komentar.txt` | [ ] |
-| **T3** | **Item 3 — evaluasi tertulis rate-limit (TIDAK fix)** | evaluasi | `docs/evidence/backlog-teknis-track-b/evaluasi-rate-limit.md` | [ ] |
-| **T4** | **Item 4 — evaluasi tertulis probe CDP `pwa-smoke` (TIDAK fix)** | evaluasi | `docs/evidence/backlog-teknis-track-b/evaluasi-pwa-smoke.md` | [ ] |
-| **T5** | **Evidence penutup + review MERGE CEK1–CEK10 + docs sync** | docs/evidence | `docs/evidence/backlog-teknis-track-b/{README.md,review.json,green-run/*}`, `AGENTS.md`, `LESSONS-LEARNED.md`, `docs/ROADMAP.md` | [ ] |
+| **T0** | Plan ini disetujui ACC GATE PLAN | docs | `plans/W4-BACKLOG-TEKNIKAL-TRACK-B.md` | [x] `3fba7cd` |
+| **T1** | **Item 1 — RED probe dulu, lalu fixture JWT owner** | test-only | `tests/katalog-pelacakan-smoke.spec.ts:108-117`, `docs/evidence/backlog-teknis-track-b/red-run/*`, `green-run/retest-results.json` | [x] `d00c337` (RED = probe REST langsung ACC; GREEN 22/22) |
+| **T2** | **Item 2 — hapus/perbarui komentar basi UTC** | comment-only | `apps/web/src/hooks/use-reports.ts:132-137`, `docs/evidence/backlog-teknis-track-b/item2-komentar.txt` | [x] `fe10650` |
+| **T3** | **Item 3 — evaluasi tertulis rate-limit (TIDAK fix)** | evaluasi | `docs/evidence/backlog-teknis-track-b/evaluasi-rate-limit.md` | [x] `a09d4c7` |
+| **T4** | **Item 4 — evaluasi tertulis probe CDP `pwa-smoke` (TIDAK fix)** | evaluasi | `docs/evidence/backlog-teknis-track-b/evaluasi-pwa-smoke.md` | [x] `7c44bba` |
+| **T5** | **Evidence penutup + review MERGE CEK1–CEK10 + docs sync** | docs/evidence | `docs/evidence/backlog-teknis-track-b/{README.md,review.json,green-run/*}`, `AGENTS.md`, `LESSONS-LEARNED.md`, `docs/ROADMAP.md` | [x] T5 (CI `51553301179` @ `7c44bba` 4/4) |
 
 ### Detail eksekusi per task
 
@@ -117,15 +117,15 @@ Sesi ini menuntaskan **4 item utang teknis Track B** yang tercatat di `LESSONS-L
 
 ## 6. Definition of Done (semua wajib)
 
-- [ ] **Item 1**: RED `bank_accounts` `401/42501` terbukti → GREEN **22/22** (`katalog-pelacakan-smoke`) dengan JWT owner; `products` (`srHeaders()`) tidak berubah.
-- [ ] **Item 2**: komentar basi UTC = 0 hit; `git diff` comment-only; komentar baru menyebut `0038_wib_revoke.sql` WIB.
-- [ ] **Item 3 & 4**: `evaluasi-rate-limit.md` dan `evaluasi-pwa-smoke.md` tertulis; **tidak ada klaim fix/lulus**; `pwa-smoke` dinyatakan tidak dijalankan bila CDP absen.
-- [ ] **Angka test kanonik tetap**: Vitest **610 (83 file)** · pgTAP **Files=37, Tests=1217** (CI hijau terakhir `51483068911` @ `6903846`) · lint 0 error (9 warning pre-existing), typecheck, build, `check:mojibake` hijau · `git diff --check` 0.
-- [ ] **Regresi**: `probe-guard-publik-m1x` 10/10 · `smoke-tahap-c-ringan` 18/18 · CI `main` **4/4** (quality, db-tests, db-migrate-staging "up to date", deploy-staging).
-- [ ] **Review MERGE** CEK1–CEK10 di `docs/evidence/backlog-teknis-track-b/review.json` (format mengikuti `docs/evidence/opsi-custom/review.json`).
-- [ ] **Evidence kanonik**: `docs/evidence/backlog-teknis-track-b/{README.md,red-run/,green-run/retest-results.json,screenshot bila relevan,item2-komentar.txt,evaluasi-rate-limit.md,evaluasi-pwa-smoke.md,review.json}`; **nol** `service_role`/JWT/email asli/token publik penuh di log atau evidence.
-- [ ] **Provenance staging**: CI run id, commit, bundle `index-CFfQ0gfN.js`, Worker `d4985cab-07da-4b05-a030-9ec6d3b52783`; **nol `production.yml`, nol tag aplikasi, nol deploy manual**.
-- [ ] **Status updated**: `AGENTS.md`, `LESSONS-LEARNED.md` (#157), `docs/ROADMAP.md`; `/ecc-laporan` dijalankan.
+- [x] **Item 1**: RED `bank_accounts` `401/42501` terbukti lewat probe REST langsung (ACC atas deviasi suite 22/22) → GREEN **22/22** (`katalog-pelacakan-smoke`) dengan JWT owner; `products` (`srHeaders()`) tidak berubah.
+- [x] **Item 2**: komentar basi UTC = 0 hit; `git diff` comment-only; komentar baru menyebut `0038_wib_revoke.sql` WIB.
+- [x] **Item 3 & 4**: `evaluasi-rate-limit.md` dan `evaluasi-pwa-smoke.md` tertulis; **tidak ada klaim fix/lulus**; `pwa-smoke` dinyatakan tidak dijalankan bila CDP absen.
+- [x] **Angka test kanonik tetap**: Vitest **610 (83 file)** · pgTAP **Files=37, Tests=1217** (CI `51553301179` @ `7c44bba`) · lint 0 error (9 warning pre-existing), typecheck, build, `check:mojibake` hijau · `git diff --check` 0.
+- [x] **Regresi**: `probe-guard-publik-m1x` 10/10 · `smoke-tahap-c-ringan` 18/18 · CI `main` **4/4** (quality, db-tests, db-migrate-staging "up to date", deploy-staging).
+- [x] **Review MERGE** CEK1–CEK10 di `docs/evidence/backlog-teknis-track-b/review.json` (format mengikuti `docs/evidence/opsi-custom/review.json`).
+- [x] **Evidence kanonik**: `docs/evidence/backlog-teknis-track-b/{README.md,red-run/,green-run/retest-results.json,screenshot bila relevan,item2-komentar.txt,evaluasi-rate-limit.md,evaluasi-pwa-smoke.md,review.json}`; **nol** `service_role`/JWT/email asli/token publik penuh di log atau evidence.
+- [x] **Provenance staging**: CI `51553301179` @ `7c44bba`, bundle `index-CFfQ0gfN.js`, Worker `a946032c-65b0-4daa-b983-8bcb068d06ba` (source Worker tak berubah); **nol `production.yml`, nol tag aplikasi, nol deploy manual**.
+- [x] **Status updated**: `AGENTS.md`, `LESSONS-LEARNED.md` (#157), `docs/ROADMAP.md`; `/ecc-laporan` dijalankan.
 
 ---
 
@@ -157,4 +157,4 @@ Sesi ini menuntaskan **4 item utang teknis Track B** yang tercatat di `LESSONS-L
 - **Lane**: 1 Lane Suci serial, penulis tunggal DeepSeek 4.1 Flash; Lane Aman read-only.
 - **Produksi**: TIDAK ADA (`production.yml`, tag, migrasi, deploy manual = nol).
 
-`GATE PLAN: MENUNGGU ACC`
+`GATE PLAN: ACC 24 Des 2026 — SELESAI STAGING (review MERGE; tanpa production deploy/tag)`

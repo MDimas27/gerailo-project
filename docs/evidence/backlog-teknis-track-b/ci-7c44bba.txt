@@ -1,0 +1,4 @@
+159331234580	deploy-staging	in_progress		https://github.com/MDimas27/gerailo-project/actions/runs/51553301179/job/159331234580
+159331234423	db-migrate-staging	completed	success	https://github.com/MDimas27/gerailo-project/actions/runs/51553301179/job/159331234423
+159330490965	db-tests	in_progress		https://github.com/MDimas27/gerailo-project/actions/runs/51553301179/job/159330490965
+159330490324	quality	completed	success	https://github.com/MDimas27/gerailo-project/actions/runs/51553301179/job/159330490324

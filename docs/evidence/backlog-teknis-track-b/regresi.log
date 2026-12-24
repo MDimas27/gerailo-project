@@ -1,0 +1,44 @@
+=== smoke-sesi ===
+EXIT=0
+OK sesi -> C:\Users\mdima\AppData\Local\Temp\opencode\sesi-bt-t5.json | bisnis=uji(order=263) | pemilik=test*** | domain=https://gerailo-staging.mdimas-jobs.workers.dev
+
+
+
+=== probe-guard-publik-m1x ===
+EXIT=0
+PASS CEK6-anon products ditolak :: status 401
+PASS CEK6-anon journal_bukti ditolak :: status 401
+PASS katalog-publik h1 render :: Katalog Produk
+PASS katalog-publik tanpa keranjang :: 0 pola keranjang
+PASS katalog-publik tanpa angka stok :: 0 angka stok
+PASS katalog-publik tanpa rating/Estimasi Tiba/HPP :: 0 pola rating/estimasi/HPP
+PASS katalog-publik tanpa Bukti :: 0 bocor bukti
+PASS buyer-page tampil :: render
+PASS buyer-page masking telepon :: pola mask tampil
+PASS buyer-page tanpa Bukti :: 0 bocor bukti
+PROBE GUARD: 10/10 lulus, 0 FAIL
+
+
+
+=== smoke-tahap-c-ringan ===
+EXIT=0
+PASS 2029 tab count 4 :: count=4
+PASS tab arus-kas chip ada :: count=1
+PASS tab laba-rugi chip ada :: count=1
+PASS tab piutang-ump chip ada :: count=1
+PASS tab rekap-harian chip ada :: count=1
+PASS tab default arus-kas aktif :: aria-selected=true
+PASS tab arus-kas → panel tampil :: aria-selected=true panel=arus-kas len=400
+PASS tab laba-rugi → panel tampil :: aria-selected=true panel=laba-rugi len=570
+PASS tab piutang-ump → panel tampil :: aria-selected=true panel=piutang-ump len=13080
+PASS tab rekap-harian → panel tampil :: aria-selected=true panel=rekap-harian len=826
+PASS auth/login input email tampil :: input[type=email] visible
+PASS auth/login tombol kirim kode :: panjang teks=434
+PASS katalog-publik h1 :: Katalog Produk
+PASS katalog-publik produk tampil :: nama produk API tampil di halaman
+PASS katalog-publik CTA pesan :: CTA WA ter-render
+PASS katalog-publik trust section :: trust section + sticky CTA (desain G8i)
+PASS katalog-publik tanpa keranjang/angka stok :: 0 pola keranjang + 0 angka stok
+PASS katalog-publik tanpa rating/Estimasi/HPP/Bukti :: 0 pola terlarang
+SMOKE RINGAN: 18/18 lulus, 0 FAIL
+

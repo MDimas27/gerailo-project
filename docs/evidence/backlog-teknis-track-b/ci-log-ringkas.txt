@@ -1,0 +1,37 @@
+=== quality (159330490324) ===
+2026-12-24T09:15:04.1483974Z Lockfile is up to date, resolution step is skipped
+2026-12-24T09:15:40.6535705Z [2m   Duration [22m 14.37s[2m (transform 2.04s, setup 0ms, collect 10.37s, tests 1.44s, environment 22ms, prepare 10.90s)[22m
+2026-12-24T09:15:55.0382225Z apps/web build: dist/assets/index-B0U9hEe5.js    364.07 kB │ gzip: 112.08 kB
+
+=== db-tests (159330490965) ===
+2026-12-24T09:16:54.2925945Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0017_m8_public_order_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.3583688Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0018_m8_payment_reports_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.4147794Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0019_qris_seller_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.4758011Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0020_profil_usaha_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.5193081Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0021_katalog_publik_test.sql:11: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.5714159Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0022_billing_langganan_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.6165904Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0023_trial_start_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.6570577Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0024_g8_uang_keluar_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.7106211Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0025_catatan_guard_draft_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.7644524Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0026_catat_uang_masuk_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.8288310Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0027_saldo_akun_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.8831041Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0028_bukti_transaksi_test.sql:12: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:54.9355026Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0029_laba_produk_test.sql:18: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.0464288Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0030_onboarding_step_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.0890832Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0031_create_sample_order_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.1449028Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0033_onboarding_jenis_test.sql:9: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.1849444Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0034_business_members_test.sql:8: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.2371615Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0035_work_order_core_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.3296418Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0036_work_order_field_ops_test.sql:10: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.4027887Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0037_work_order_jurnal_test.sql:12: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.5057845Z psql:/home/runner/work/gerailo-project/gerailo-project/packages/supabase/tests/0038_wib_revoke_test.sql:17: NOTICE:  extension "pgtap" already exists, skipping
+2026-12-24T09:16:55.5473113Z Files=37, Tests=1217,  2 wallclock secs ( 0.15 usr  0.06 sys +  0.24 cusr  0.16 csys =  0.61 CPU)
+
+=== db-migrate-staging (159331234423) ===
+2026-12-24T09:16:16.7039198Z Remote database is up to date.
+
+=== deploy-staging (159331234580) ===
+2026-12-24T09:16:38.4919922Z Lockfile is up to date, resolution step is skipped
+2026-12-24T09:16:51.6039502Z dist/assets/index-CFfQ0gfN.js    1,346.23 kB │ gzip: 369.98 kB
+2026-12-24T09:16:59.9034152Z Uploaded gerailo-staging (3.01 sec)
+2026-12-24T09:17:00.4101942Z Current Version ID: a946032c-65b0-4daa-b983-8bcb068d06ba
