@@ -79,14 +79,14 @@ isOneToOne: false
                   ]
                 },"app_settings": {
                   Row: {
-                    "business_id": string,"created_at": string,"kuota_ai_periode": string,"kuota_ai_terpakai": number,"preferensi_export": NonNullable<Json>,"retensi_log_hari": number,"updated_at": string
+                    "ai_quota_daily": number,"business_id": string,"created_at": string,"feature_flags": NonNullable<Json>,"kuota_ai_periode": string,"kuota_ai_terpakai": number,"preferensi_export": NonNullable<Json>,"retensi_log_hari": number,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "business_id": string,"created_at"?: string,"kuota_ai_periode"?: string,"kuota_ai_terpakai"?: number,"preferensi_export"?: NonNullable<Json>,"retensi_log_hari"?: number,"updated_at"?: string
+                    "ai_quota_daily"?: number,"business_id": string,"created_at"?: string,"feature_flags"?: NonNullable<Json>,"kuota_ai_periode"?: string,"kuota_ai_terpakai"?: number,"preferensi_export"?: NonNullable<Json>,"retensi_log_hari"?: number,"updated_at"?: string
                   }
                   Update: {
-                    "business_id"?: string,"created_at"?: string,"kuota_ai_periode"?: string,"kuota_ai_terpakai"?: number,"preferensi_export"?: NonNullable<Json>,"retensi_log_hari"?: number,"updated_at"?: string
+                    "ai_quota_daily"?: number,"business_id"?: string,"created_at"?: string,"feature_flags"?: NonNullable<Json>,"kuota_ai_periode"?: string,"kuota_ai_terpakai"?: number,"preferensi_export"?: NonNullable<Json>,"retensi_log_hari"?: number,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -663,14 +663,14 @@ isOneToOne: true
                   ]
                 },"subscriptions": {
                   Row: {
-                    "berakhir": string,"business_id": string,"catatan": string | null,"created_at": string,"dibuat_oleh": string | null,"id": string,"mulai": string,"paket": string,"status": string
+                    "berakhir": string,"business_id": string,"catatan": string | null,"created_at": string,"dibuat_oleh": string | null,"id": string,"metadata": NonNullable<Json>,"mulai": string,"paket": string,"status": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "berakhir": string,"business_id": string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"mulai"?: string,"paket"?: string,"status": string
+                    "berakhir": string,"business_id": string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"metadata"?: NonNullable<Json>,"mulai"?: string,"paket"?: string,"status": string
                   }
                   Update: {
-                    "berakhir"?: string,"business_id"?: string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"mulai"?: string,"paket"?: string,"status"?: string
+                    "berakhir"?: string,"business_id"?: string,"catatan"?: string | null,"created_at"?: string,"dibuat_oleh"?: string | null,"id"?: string,"metadata"?: NonNullable<Json>,"mulai"?: string,"paket"?: string,"status"?: string
                   }
                   Relationships: [
                     {
@@ -929,13 +929,14 @@ isOneToOne: false
 { Args: { "p_catatan": string,"p_jumlah": number,"p_tanggal"?: string,"p_token": string,"p_url_bukti"?: string }; Returns: string
                            },
 "admin_aktifkan_langganan":
-{ Args: { "p_business_id": string,"p_catatan"?: string,"p_durasi_hari": number,"p_status": string }; Returns: {
+{ Args: { "p_business_id": string,"p_catatan"?: string,"p_durasi_hari": number,"p_feature_flags"?: Json,"p_kuota_ai_daily"?: number,"p_status": string }; Returns: {
               "berakhir": string,
 "business_id": string,
 "catatan": string | null,
 "created_at": string,
 "dibuat_oleh": string | null,
 "id": string,
+"metadata": NonNullable<Json>,
 "mulai": string,
 "paket": string,
 "status": string
@@ -1090,6 +1091,7 @@ isOneToOne: false
 "created_at": string,
 "dibuat_oleh": string | null,
 "id": string,
+"metadata": NonNullable<Json>,
 "mulai": string,
 "paket": string,
 "status": string
