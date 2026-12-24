@@ -1,0 +1,69 @@
+{
+  "stamp": "track-b3p-otp-review-24dec",
+  "verdict": "MERGE",
+  "verdict_tanggal": "24 Des 2026",
+  "ruang_lingkup": "Track B-3 Partial - OTP Custom: packages/supabase/config.toml ([auth.email.template.magic_link] subject 'Kode Verifikasi Gerailo', otp_length=6, otp_expiry=600), packages/supabase/templates/magic_link.html (<h2>{{ .Token }}</h2>), docs/ENV-SETUP.md §4.1, apps/web/src/lib/otp-template.test.ts (OT-1..4), tests/otp-custom-smoke.spec.ts (CEK1-4), docs/evidence/otp-custom/**. NOL migrasi OTP, NOL kode aplikasi, NOL Worker route/RPC, NOL production deploy/tag.",
+  "ciRun": "51480072236 @ 2749e70 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-CFfQ0gfN.js; produksi index-DOy5rJQc.js)",
+  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "rollback": "b3cb4620-336d-4aa6-900c-3fc06a448a09 (Worker produksi terakhir Track B-2; staging rollback = deploy sebelum 2749e70)",
+  "angka": {
+    "pgtap": "Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke)",
+    "vitest": "610 passed (83 file) — 598 (81 file) + 12 golden baru (OT-1..4, OP-1..6, NE-3, NE-4)",
+    "smoke": "7/7 PASS (otp-custom-smoke 4 CEK + opsi-custom-smoke 3 CEK), lokal Supabase + staging CI",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "lint_typecheck_build_mojibake": "lint 0 error (9 warning pre-existing); typecheck hijau; build hijau; check:mojibake hijau"
+  },
+  "results": [
+    {
+      "nama": "CEK1 satu-task-satu-commit",
+      "lulus": true,
+      "detail": "T0 aa2ab23 (plan ACC) -> T1 55d4e58 (0039_opsi_custom.sql + types regenerated UTF-8) -> T2 ac890b6 (config.toml subject/otp_expiry + templates/magic_link.html + ENV-SETUP §4.1) -> T3 ee82043 (Vitest OTP RED->GREEN) -> T4 54eb8bb (Vitest OPSI RED->GREEN) -> T5 0d612cf (smoke OTP) -> T6 2749e70 (smoke OPSI). Satu task satu commit; T0-T6 push ke main; CI T6 4/4."
+    },
+    {
+      "nama": "CEK2 angka kanonik dari log CI",
+      "lulus": true,
+      "detail": "51480072236 @ 2749e70: Vitest 610 (83 file); pgTAP Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke); Applying migration 0039_opsi_custom.sql... Finished; bundle index-CFfQ0gfN.js; Worker b942c430-288c-4e06-9461-e46ca786e13c. Angka diambil dari log CI nyata (gh run view 51480072236)."
+    },
+    {
+      "nama": "CEK3 RED-first terbukti",
+      "lulus": true,
+      "detail": "REF=aa2ab23 (pra-T1): red-run/vitest-red.log 11 failed | 1 passed (12) -> green-run/vitest-green.log 12 passed (12). Terpisah: OTP 3 failed | 1 passed (OT-2 baseline) -> 4/4; OPSI 8/8 failed -> 8/8. Probe email lokal: SUBJECT 'Kode Verifikasi Gerailo', HTML '<h2>171433</h2>', tanpa {{ .ConfirmationURL }}."
+    },
+    {
+      "nama": "CEK4 area terlarang nol",
+      "lulus": true,
+      "detail": "NOL Billing Gateway / Midtrans / Xendit / Worker route baru / RPC baru / enum-status baru / Worker secret baru / production.yml. Diff T1..T6 hanya: packages/supabase/migrations/0039_opsi_custom.sql, packages/supabase/types/db.ts, packages/supabase/config.toml, packages/supabase/templates/magic_link.html, docs/ENV-SETUP.md, apps/web/src/lib/{otp-template,opsi-custom}.test.ts, tests/{otp-custom,opsi-custom}-smoke.spec.ts, plans/W4-TRACK-B3-PARTIAL.md, docs/evidence/{otp-custom,opsi-custom}/**."
+    },
+    {
+      "nama": "CEK5 keputusan/adaptasi beralasan",
+      "lulus": true,
+      "detail": "Founder ACC 'DB+OTP saja (Recommended)' menimpa OP-7/8/9: smoke OPSI menguji DB/REST JSONB + admin RPC 6-arg + absennya gating UI /orders; TIDAK ada UI 'Kuota AI: 0/hari' di /settings, TIDAK ada toggle feature_flags, TIDAK ada gating Mode Switcher. Menjaga ruling UI-STITCH-4 (kuota AI dibuang dari UI) + Work Order Fase 7 live. Deviasi OP-7/8/9 dicatat jujur di README + LESSONS #156. Migrasi 0039 memakai drop function if exists admin_aktifkan_langganan(text,int,text) sebelum 6-arg (signature RPC berubah, caller existing 4-arg aman via default)."
+    },
+    {
+      "nama": "CEK6 PII/secret bersih",
+      "lulus": true,
+      "detail": "Token OTP yang dikirim di-evidence hanya berbentuk '******' / '<h2>6 digit</h2>'; email uji Pattern b3otp-*@gerailo.test; tidak ada JWT / sb_secret / password di evidence. Screenshot HP/desktop menampilkan UI 6 kotak kosong / /orders tanpa data pribadi pembeli."
+    },
+    {
+      "nama": "CEK7 guard coverage dipertahankan",
+      "lulus": true,
+      "detail": "OT-1..4 (template {{ .Token }} tanpa ConfirmationURL, 6 digit, expiry <=600 dtk, subjek + redirect); OP-1..6 (default 0, admin >0, tepat 2 flag, metadata terisi, paket/kuota, features object); NE-3 (non-admin 42501/403), NE-4 (kuota negatif ditolak CHECK). Smoke OTP CEK1-4 + OPSI CEK1-3; regresi guard publik 10/10 + ringan 18/18."
+    },
+    {
+      "nama": "CEK8 staging-only + evidence lengkap",
+      "lulus": true,
+      "detail": "NOL production deploy / tag / production.yml. Soak >=2 hari berlaku; internal beta via CI staging saja. Evidence lengkap: red-run/, green-run/, staging/hasil-smoke.json + screenshot HP 390x844 & desktop 1366x900, staging/regresi-guard/ + regresi-ringan/, retest-results.json, review.json, README.md, verify-manual-founder.md."
+    },
+    {
+      "nama": "CEK9 OTP Custom dashboard cloud = aksi founder",
+      "lulus": true,
+      "detail": "Template lokal config.toml + magic_link.html terverifikasi lewat local Supabase Mailpit (RED->GREEN). Dashboard staging Supabase (SMTP kustom Resend) belum diubah oleh agent: langkah manual founder tercatat di docs/ENV-SETUP.md §4.1. Produksi tetap default Magic Link sampai ACC produksi terpisah. CEK ini jujur bukan klaim remote staging sudah berubah."
+    },
+    {
+      "nama": "CEK10 dokumen + status sinkron",
+      "lulus": true,
+      "detail": "plans/W4-TRACK-B3-PARTIAL.md [x] seluruh task T0-T8; docs/ENV-SETUP.md §4.1; docs/ROADMAP.md Track B-3 Partial; AGENTS.md status 24 Des; LESSONS-LEARNED.md #156; docs/evidence/{otp-custom,opsi-custom}/ lengkap."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "stamp": "2026-12-24T01:08:30.605Z",
+  "baseURL": "http://127.0.0.1:5174",
+  "supabaseUrl": "http://127.0.0.1:54321",
+  "hasil": [
+    {
+      "nama": "CEK1 STARTER default ai_quota_daily=0 + 2 flag false",
+      "lulus": true,
+      "detail": "status=200 data={\"ai_quota_daily\":0,\"feature_flags\":{\"advanced_reports\":false,\"work_mode_enabled\":false}}"
+    },
+    {
+      "nama": "CEK2 admin RPC 6-arg -> metadata + app_settings (non-admin 42501)",
+      "lulus": true,
+      "detail": "non-admin=403 admin=200 metadata={\"paket\":\"STARTER\",\"berakhir\":\"2027-01-23T01:08:25.862985+00:00\",\"features\":{\"advanced_reports\":false,\"work_mode_enabled\":true},\"kuota_ai\":25} app_settings={\"ai_quota_daily\":25,\"feature_flags\":{\"advanced_reports\":false,\"work_mode_enabled\":true}}"
+    },
+    {
+      "nama": "CEK3 flag work_mode_enabled=false tanpa gating UI",
+      "lulus": true,
+      "detail": "url=/orders switcher visible=true (DB+OTP saja)"
+    }
+  ]
+}

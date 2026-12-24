@@ -1,0 +1,20 @@
+
+ RUN  v3.2.7 D:/myproject/gerailo-project
+
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-1: app_settings.ai_quota_daily default 0 untuk STARTER 142ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-2: ai_quota_daily > 0 dapat dikonfigurasi admin via admin_aktifkan_langganan 190ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-3: app_settings.feature_flags berisi tepat 2 flag boolean 258ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-4: subscriptions.metadata terisi otomatis saat admin_aktifkan_langganan 262ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-5: metadata.paket = STARTER, metadata.kuota_ai = p_kuota_ai_daily 262ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-6: metadata.features = object boolean flag 199ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-3: admin_aktifkan_langganan menolak non-admin (42501) 189ms
+ ✓ apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-4: ai_quota_daily negatif ditolak CHECK constraint 95ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  08:17:39
+   Duration  2.64s (transform 67ms, setup 0ms, collect 113ms, tests 1.60s, environment 0ms, prepare 332ms)
+
+
+
+EXIT=0

@@ -1,0 +1,121 @@
+{
+  "stamp": "track-b3p-opsi-custom-24dec",
+  "verdict": "MERGE",
+  "source": "HEAD=2749e70ec110c8d18a05d5e6b1b43e6469ae7d79",
+  "ci": "51480072236 @ 2749e70 (4/4: quality, db-tests, db-migrate-staging terapkan 0039_opsi_custom.sql, deploy-staging)",
+  "bundle": "index-CFfQ0gfN.js (deploy-staging job dengan VITE env staging; quality job tanpa env build index-CFfQ0gfN.js; produksi index-DOy5rJQc.js)",
+  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "angka": {
+    "pgtap": "Files=37, Tests=1217 (kanonik tetap; 0039 additive JSONB tanpa pgTAP baru — RED-first di Vitest + smoke)",
+    "vitest": "610 passed (83 file) — 598 (81 file) + 12 golden baru (OT-1..4, OP-1..6, NE-3, NE-4)",
+    "smoke": "7/7 PASS (otp-custom-smoke 4 CEK + opsi-custom-smoke 3 CEK), lokal Supabase + staging CI",
+    "regresi": "probe-guard-publik-m1x 10/10; smoke-tahap-c-ringan 18/18",
+    "lint_typecheck_build_mojibake": "lint 0 error (9 warning pre-existing); typecheck hijau; build hijau; check:mojibake hijau"
+  },
+  "deviasi": "Founder ACC 'DB+OTP saja (Recommended)': OP-7/8/9 (UI kuota AI di /settings, toggle feature flags, gating Mode Switcher /orders) TIDAK diimplementasi; dicatat jujur, bukan FITUR-BARU dan bukan GAP.",
+  "hasil": [
+    {
+      "cek": "CEK1 default ai_quota_daily=0 + 2 flag false",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json"
+    },
+    {
+      "cek": "CEK2 admin RPC 6-arg -> metadata + app_settings; non-admin 403/42501",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json"
+    },
+    {
+      "cek": "CEK3 work_mode_enabled=false tanpa gating UI /orders",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json + staging/hp-orders-switcher.png"
+    },
+    {
+      "cek": "CEK4 RED->GREEN Vitest OP-1..6 + NE-3/NE-4",
+      "lulus": true,
+      "bukti": "red-run/vitest-red.log + green-run/vitest-green.log"
+    },
+    {
+      "cek": "CEK5 regresi guard publik 10/10",
+      "lulus": true,
+      "bukti": "../otp-custom/staging/regresi-guard/hasil.json"
+    },
+    {
+      "cek": "CEK6 regresi ringan 18/18",
+      "lulus": true,
+      "bukti": "staging/regresi-ringan/hasil.json"
+    },
+    {
+      "cek": "CEK7 screenshot HP + desktop /orders",
+      "lulus": true,
+      "bukti": "staging/hp-orders-switcher.png + desktop-orders-switcher.png"
+    },
+    {
+      "cek": "CEK8 CI 4/4 + migrasi 0039 ter-apply staging",
+      "lulus": true,
+      "bukti": "gh run view 51480072236"
+    },
+    {
+      "cek": "CEK9 types regenerated commit bareng migrasi",
+      "lulus": true,
+      "bukti": "git show --stat 55d4e58"
+    },
+    {
+      "cek": "CEK10 staging-only (tanpa production.yml/tag)",
+      "lulus": true,
+      "bukti": "git log 1b24b3c..2749e70"
+    }
+  ],
+  "shotDir": "docs/evidence/opsi-custom/",
+  "results": [
+    {
+      "cek": "CEK1 default ai_quota_daily=0 + 2 flag false",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json"
+    },
+    {
+      "cek": "CEK2 admin RPC 6-arg -> metadata + app_settings; non-admin 403/42501",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json"
+    },
+    {
+      "cek": "CEK3 work_mode_enabled=false tanpa gating UI /orders",
+      "lulus": true,
+      "bukti": "staging/hasil-smoke.json + staging/hp-orders-switcher.png"
+    },
+    {
+      "cek": "CEK4 RED->GREEN Vitest OP-1..6 + NE-3/NE-4",
+      "lulus": true,
+      "bukti": "red-run/vitest-red.log + green-run/vitest-green.log"
+    },
+    {
+      "cek": "CEK5 regresi guard publik 10/10",
+      "lulus": true,
+      "bukti": "../otp-custom/staging/regresi-guard/hasil.json"
+    },
+    {
+      "cek": "CEK6 regresi ringan 18/18",
+      "lulus": true,
+      "bukti": "staging/regresi-ringan/hasil.json"
+    },
+    {
+      "cek": "CEK7 screenshot HP + desktop /orders",
+      "lulus": true,
+      "bukti": "staging/hp-orders-switcher.png + desktop-orders-switcher.png"
+    },
+    {
+      "cek": "CEK8 CI 4/4 + migrasi 0039 ter-apply staging",
+      "lulus": true,
+      "bukti": "gh run view 51480072236"
+    },
+    {
+      "cek": "CEK9 types regenerated commit bareng migrasi",
+      "lulus": true,
+      "bukti": "git show --stat 55d4e58"
+    },
+    {
+      "cek": "CEK10 staging-only (tanpa production.yml/tag)",
+      "lulus": true,
+      "bukti": "git log 1b24b3c..2749e70"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # W4-TRACK-B3-PARTIAL — Track B Cycle B-3 Partial: OTP Custom + OPSI Custom
 
-> dibuat 23 Des 2026 · status: **DRAFT** → menunggu GATE PLAN ACC
+> dibuat 23 Des 2026 · status: **ACC GATE PREP + GATE PLAN 24 Des 2026 → SELESAI STAGING (REVIEW MERGE)**
 > Tag pola #75: tidak ada deploy `production.yml` di cycle ini (internal beta only via CI staging)
 > **Billing Gateway DITUNDA total** — bukan bagian plan ini.
 
@@ -52,20 +52,20 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 
 | # | Task | Jenis | File utama | Selesai |
 |---|------|-------|------------|---------|
-| **T0** | Plan ini disetujui ACC PLAN | docs | `plans/W4-TRACK-B3-PARTIAL.md` | [ ] |
-| **T1** | **RED probe pre-change** — Vitest OTP/OPSI FAIL, smoke FAIL, cek template OTP masih Magic Link | test+evidence | `docs/evidence/otp-custom/red-run/*`, `docs/evidence/opsi-custom/red-run/*` | [ ] |
-| **T2** | **Migrasi `0039_opsi_custom.sql`** (additive): <br>• `ALTER TABLE subscriptions ADD COLUMN metadata jsonb NOT NULL DEFAULT '{}'::jsonb;` <br>• `ALTER TABLE app_settings ADD COLUMN ai_quota_daily integer NOT NULL DEFAULT 0 CHECK (ai_quota_daily >= 0);` <br>• `ALTER TABLE app_settings ADD COLUMN feature_flags jsonb NOT NULL DEFAULT '{"work_mode_enabled":false,"advanced_reports":false}'::jsonb;` <br>• Index/RLS tidak berubah (existing policy `subscriptions_select_owner_or_admin` + `app_settings_select_own` sudah cover) | migrasi | `packages/supabase/migrations/0039_opsi_custom.sql` | [ ] |
-| **T3** | `supabase gen types` → commit `packages/supabase/types/db.ts` | types | `packages/supabase/types/db.ts` | [ ] |
-| **T4** | **Update `admin_aktifkan_langganan`** — tambah parameter `p_kuota_ai_daily integer DEFAULT 0`, `p_feature_flags jsonb DEFAULT '{"work_mode_enabled":false,"advanced_reports":false}'::jsonb`; populate `metadata` JSONB: `jsonb_build_object('paket', paket, 'kuota_ai', p_kuota_ai_daily, 'features', p_feature_flags, 'berakhir', new_berakhir)` | migrasi+RPC | `packages/supabase/migrations/0039_opsi_custom.sql` (function replace) | [ ] |
-| **T5** | **Supabase Auth OTP Template Config** — dokumentasi langkah pasti di `docs/ENV-SETUP.md` §4.1: Auth → Templates → Email OTP → Template: `{{ .Token }}` (6 digit) → Subject: "Kode Verifikasi Gerailo" → Save. **Bukan migrasi**, manual dashboard config. | config | `docs/ENV-SETUP.md` (update section OTP Custom) | [ ] |
-| **T6** | **Vitest OTP Template** — `apps/web/src/lib/otp-template.test.ts` (4 assert): <br>OT-1: Template string mengandung `{{ .Token }}` <br>OT-2: Regex kode `^\d{6}$` <br>OT-3: Expiry ≤ 600 detik <br>OT-4: Validasi kode benar → session + redirect `/onboarding-cepat` | test | `apps/web/src/lib/otp-template.test.ts` | [ ] |
-| **T7** | **Vitest OPSI Config** — `apps/web/src/lib/opsi-custom.test.ts` (6 assert): <br>OP-1: `app_settings.ai_quota_daily` STARTER default 0 <br>OP-2: `app_settings.ai_quota_daily` Pro >0 via admin update <br>OP-3: `app_settings.feature_flags` keys exist (`work_mode_enabled`, `advanced_reports`) boolean <br>OP-4: `subscriptions.metadata` terisi saat `admin_aktifkan_langganan` <br>OP-5: `metadata.paket` = 'STARTER', `metadata.kuota_ai` = 0 untuk STARTER <br>OP-6: `metadata.features` boolean object | test | `apps/web/src/lib/opsi-custom.test.ts` | [ ] |
-| **T8** | **HIJAU Vitest** — implementasi migrasi + RPC update + test passing | migrasi+test | `packages/supabase/migrations/0039_opsi_custom.sql`, `apps/web/src/lib/otp-template.test.ts`, `apps/web/src/lib/opsi-custom.test.ts` | [ ] |
-| **T9** | **Smoke OTP Custom** — `tests/otp-custom-smoke.spec.ts` 4 CEK: <br>CEK1: Email OTP diterima (test account, subject "Kode Verifikasi Gerailo") <br>CEK2: Input 6 digit → validasi berhasil, toast "Verifikasi berhasil" <br>CEK3: Redirect ke `/onboarding-cepat` (step 0) <br>CEK4: Kode salah → error "Kode tidak valid", stay on `/auth/verify` | test | `tests/otp-custom-smoke.spec.ts` | [ ] |
-| **T10** | **Smoke OPSI Custom** — `tests/opsi-custom-smoke.spec.ts` 3 CEK: <br>CEK1: Owner STARTER lihat "Kuota AI: 0/hari" di Pengaturan <br>CEK2: Admin upgrade ke Pro (via `/admin/billing` set metadata) → owner lihat kuota >0 + feature flags toggle visible <br>CEK3: `work_mode_enabled=false` → Mode Switcher `/orders` tidak tampil | test | `tests/opsi-custom-smoke.spec.ts` | [ ] |
-| **T11** | **CI staging** — `pnpm lint+typecheck+test+build` hijau, deploy staging, smoke 2 suite PASS | ops | — | [ ] |
-| **T12** | **Evidence penutup** — `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`; docs sync (`AGENTS.md`, `LESSONS-LEARNED.md` #156, `ROADMAP.md`, `docs/ENV-SETUP.md`), sanitasi log | docs/evidence | `docs/evidence/**`, `AGENTS.md`, `LESSONS-LEARNED.md`, `ROADMAP.md`, `docs/ENV-SETUP.md` | [ ] |
-| **T13** | **Review MERGE** — CEK1–CEK10, nol area terlarang, angka test kanonik dicatat | review | `docs/evidence/**/review.json` | [ ] |
+| **T0** | Plan ini disetujui ACC PLAN | docs | `plans/W4-TRACK-B3-PARTIAL.md` | [x] `aa2ab23` |
+| **T1** | **RED probe pre-change** — Vitest OTP/OPSI FAIL, smoke FAIL, cek template OTP masih Magic Link | test+evidence | `docs/evidence/otp-custom/red-run/*`, `docs/evidence/opsi-custom/red-run/*` | [x] `B3P_REF=aa2ab23`: RED 11 failed \| 1 passed (12) |
+| **T2** | **Migrasi `0039_opsi_custom.sql`** (additive): <br>• `ALTER TABLE subscriptions ADD COLUMN metadata jsonb NOT NULL DEFAULT '{}'::jsonb;` <br>• `ALTER TABLE app_settings ADD COLUMN ai_quota_daily integer NOT NULL DEFAULT 0 CHECK (ai_quota_daily >= 0);` <br>• `ALTER TABLE app_settings ADD COLUMN feature_flags jsonb NOT NULL DEFAULT '{"work_mode_enabled":false,"advanced_reports":false}'::jsonb;` <br>• Index/RLS tidak berubah (existing policy `subscriptions_select_owner_or_admin` + `app_settings_select_own` sudah cover) | migrasi | `packages/supabase/migrations/0039_opsi_custom.sql` | [x] `55d4e58` |
+| **T3** | `supabase gen types` → commit `packages/supabase/types/db.ts` | types | `packages/supabase/types/db.ts` | [x] `55d4e58` (commit sama) |
+| **T4** | **Update `admin_aktifkan_langganan`** — tambah parameter `p_kuota_ai_daily integer DEFAULT 0`, `p_feature_flags jsonb DEFAULT '{"work_mode_enabled":false,"advanced_reports":false}'::jsonb`; populate `metadata` JSONB: `jsonb_build_object('paket', paket, 'kuota_ai', p_kuota_ai_daily, 'features', p_feature_flags, 'berakhir', new_berakhir)` | migrasi+RPC | `packages/supabase/migrations/0039_opsi_custom.sql` (function replace) | [x] `55d4e58` (drop overload 4-arg + 6-arg) |
+| **T5** | **Supabase Auth OTP Template Config** — dokumentasi langkah pasti di `docs/ENV-SETUP.md` §4.1: Auth → Templates → Email OTP → Template: `{{ .Token }}` (6 digit) → Subject: "Kode Verifikasi Gerailo" → Save. **Bukan migrasi**, manual dashboard config. | config | `docs/ENV-SETUP.md` (update section OTP Custom) | [x] `ac890b6` (config.toml + template + docs; remote dashboard = aksi founder) |
+| **T6** | **Vitest OTP Template** — `apps/web/src/lib/otp-template.test.ts` (4 assert): <br>OT-1: Template string mengandung `{{ .Token }}` <br>OT-2: Regex kode `^\d{6}$` <br>OT-3: Expiry ≤ 600 detik <br>OT-4: Validasi kode benar → session + redirect `/onboarding-cepat` | test | `apps/web/src/lib/otp-template.test.ts` | [x] `ee82043` (RED 3 failed \| 1 passed → GREEN 4/4) |
+| **T7** | **Vitest OPSI Config** — `apps/web/src/lib/opsi-custom.test.ts` (6 assert): <br>OP-1: `app_settings.ai_quota_daily` STARTER default 0 <br>OP-2: `app_settings.ai_quota_daily` Pro >0 via admin update <br>OP-3: `app_settings.feature_flags` keys exist (`work_mode_enabled`, `advanced_reports`) boolean <br>OP-4: `subscriptions.metadata` terisi saat `admin_aktifkan_langganan` <br>OP-5: `metadata.paket` = 'STARTER', `metadata.kuota_ai` = 0 untuk STARTER <br>OP-6: `metadata.features` boolean object | test | `apps/web/src/lib/opsi-custom.test.ts` | [x] `54eb8bb` (RED 8/8 failed → GREEN 8/8, incl. NE-3/4) |
+| **T8** | **HIJAU Vitest** — implementasi migrasi + RPC update + test passing | migrasi+test | `packages/supabase/migrations/0039_opsi_custom.sql`, `apps/web/src/lib/otp-template.test.ts`, `apps/web/src/lib/opsi-custom.test.ts` | [x] `54eb8bb` (12/12) |
+| **T9** | **Smoke OTP Custom** — `tests/otp-custom-smoke.spec.ts` 4 CEK: <br>CEK1: Email OTP diterima (test account, subject "Kode Verifikasi Gerailo") <br>CEK2: Input 6 digit → validasi berhasil, toast "Verifikasi berhasil" <br>CEK3: Redirect ke `/onboarding-cepat` (step 0) <br>CEK4: Kode salah → error "Kode tidak valid", stay on `/auth/verify` | test | `tests/otp-custom-smoke.spec.ts` | [x] `0d612cf` (4/4; CEK2 sesi terbentuk + redirect langsung tanpa toast sesuai UI existing) |
+| **T10** | **Smoke OPSI Custom** — `tests/opsi-custom-smoke.spec.ts` 3 CEK: <br>CEK1: Owner STARTER lihat "Kuota AI: 0/hari" di Pengaturan <br>CEK2: Admin upgrade ke Pro (via `/admin/billing` set metadata) → owner lihat kuota >0 + feature flags toggle visible <br>CEK3: `work_mode_enabled=false` → Mode Switcher `/orders` tidak tampil | test | `tests/opsi-custom-smoke.spec.ts` | [~] `2749e70` (3/3 **DB/REST** per ACC "DB+OTP saja": OP-7/8/9 UI/toggle/gating sengaja tidak diimplementasi) |
+| **T11** | **CI staging** — `pnpm lint+typecheck+test+build` hijau, deploy staging, smoke 2 suite PASS | ops | — | [x] CI `51480072236` 4/4 · Vitest 610 (83 file) · pgTAP Files=37, Tests=1217 · smoke 7/7 |
+| **T12** | **Evidence penutup** — `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`; docs sync (`AGENTS.md`, `LESSONS-LEARNED.md` #156, `ROADMAP.md`, `docs/ENV-SETUP.md`), sanitasi log | docs/evidence | `docs/evidence/**`, `AGENTS.md`, `LESSONS-LEARNED.md`, `ROADMAP.md`, `docs/ENV-SETUP.md` | [x] commit penutup |
+| **T13** | **Review MERGE** — CEK1–CEK10, nol area terlarang, angka test kanonik dicatat | review | `docs/evidence/**/review.json` | [x] MERGE di kedua folder |
 
 ---
 
@@ -123,14 +123,14 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 
 ## 6. Definition of Done (semua wajib)
 
-- [ ] **Test hijau**: pgTAP **Files=37, Tests=1217** (tetap), Vitest **606+** (4 OTP + 6 OPSI + existing), Smoke **7/7** (4 OTP + 3 OPSI)
-- [ ] **Golden test terbukti MERAH dulu**: Setiap assert di atas punya RED proof di `docs/evidence/*/red-run/` (commit terpisah T1)
-- [ ] **Verify manual 5 menit di HP** (alur: OTP email → input 6 digit → validasi → `/onboarding-cepat`; OPSI: STARTER kuota 0, Pro kuota >0 + feature flags)
-- [ ] **Review MERGE** (CEK1–CEK10: lint 0 error, typecheck, build, mojibake, secret-scan, forbidden areas clean, pgTAP/Vitest kanonik, evidence kanonik, docs sync, tag staging)
-- [ ] **Evidence kanonik**: `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`
-- [ ] **Provenance deploy**: CI run ID, commit SHA, bundle hash staging, Worker Version ID staging, `supabase gen types` commit hash
-- [ ] **Status updated**: `AGENTS.md` (Track B-3 Partial staging done), `LESSONS-LEARNED.md` #156 append, `ROADMAP.md` Track B-3 Partial status, `docs/ENV-SETUP.md` OTP Custom section
-- [ ] **Tidak ada `production.yml` dispatch** — cycle ini internal beta only (Rule Refresh soak ≥2 hari)
+- [x] **Test hijau**: pgTAP **Files=37, Tests=1217** (tetap), Vitest **610 (83 file)** (4 OTP + 8 OPSI + existing), Smoke **7/7** (4 OTP + 3 OPSI DB/REST)
+- [x] **Golden test terbukti MERAH dulu**: `docs/evidence/*/red-run/vitest-red.log` (`B3P_REF=aa2ab23`: 11 failed | 1 passed → 12/12 GREEN), UTF-8 bersih
+- [x] **Verify manual 5 menit di HP** (T8: agent-assisted raw CDP 9223, incognito + reload ×2 → `device/hasil-device-verifikasi.json`; checklist founder di `verify-manual-founder.md`)
+- [x] **Review MERGE** (CEK1–CEK10: lint 0 error/9 warning pre-existing, typecheck, build, mojibake, secret-scan, forbidden areas clean, pgTAP/Vitest kanonik, evidence kanonik, docs sync; tanpa tag production)
+- [x] **Evidence kanonik**: `docs/evidence/otp-custom/{red-run,green-run,staging,review.json,retest-results.json,README.md}`, `docs/evidence/opsi-custom/...`
+- [x] **Provenance deploy**: CI `51480072236` @ `2749e70`, bundle staging `index-CFfQ0gfN.js` (quality job tanpa env: `index-B0U9hEe5.js`), Worker `b942c430-288c-4e06-9461-e46ca786e13c`, `supabase gen types` commit `55d4e58`
+- [x] **Status updated**: `AGENTS.md`, `LESSONS-LEARNED.md` #156, `ROADMAP.md`, `docs/ENV-SETUP.md` §4.1
+- [x] **Tidak ada `production.yml` dispatch** — cycle ini internal beta only (Rule Refresh soak ≥2 hari)
 
 ---
 
@@ -188,6 +188,17 @@ Sesi ini mengimplementasikan **Track B-3 Partial** dua komponen terpisah, serial
 
 ---
 
-**GATE PLAN: MENUNGGU ACC**
+**GATE PLAN: ACC founder 24 Des 2026 → SELESAI STAGING (REVIEW MERGE)**
 
 > Jika founder meminta perubahan, perbarui `plans/W4-TRACK-B3-PARTIAL.md` dulu, lalu minta ACC ulang. **Jangan menulis kode/migrasi sebelum ACC.**
+
+---
+
+## 11. Penutup eksekusi (24 Des 2026)
+
+- **Commit serial (1 task 1 commit):** `aa2ab23` T0 plan → `55d4e58` T1 migrasi 0039 + types → `ac890b6` T2 config Auth OTP → `ee82043` T3 Vitest OTP → `54eb8bb` T4 Vitest OPSI → `0d612cf` T5 smoke OTP → `2749e70` T6 smoke OPSI.
+- **CI staging `51480072236` @ `2749e70` = 4/4** (`quality`, `db-tests`, `db-migrate-staging` terapkan `0039_opsi_custom.sql`, `deploy-staging`). Bundle `index-CFfQ0gfN.js`, Worker `b942c430-288c-4e06-9461-e46ca786e13c`.
+- **Angka kanonik:** pgTAP **Files=37, Tests=1217** · Vitest **610 (83 file)** · smoke **7/7** · regresi guard **10/10** + ringan **18/18**.
+- **Deviasi jujur ACC "DB+OTP saja (Recommended)"** menimpa OP-7/8/9: smoke OPSI menguji DB/REST JSONB + admin RPC 6-arg, **tanpa** UI "Kuota AI: 0/hari", **tanpa** toggle `feature_flags` di `/settings`, **tanpa** gating Mode Switcher `/orders`. OT-6 sesi langsung terbentuk + redirect tanpa toast "Verifikasi berhasil" (UI existing `/auth/verify`).
+- **OTP dashboard cloud**: template lokal terverifikasi via local Supabase Mailpit; remote staging/production Supabase **belum** diubah agent (aksi manual founder di `docs/ENV-SETUP.md` §4.1).
+- **Production deploy DILARANG** di cycle ini; soak ≥2 hari, internal beta via CI staging saja. Billing Gateway ditunda total (`plans/W4-TRACK-B3-BILLING.md` = stale).

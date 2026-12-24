@@ -1,0 +1,188 @@
+
+ RUN  v3.2.7 D:/myproject/gerailo-project
+
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-1: app_settings.ai_quota_daily default 0 untuk STARTER 64ms
+   → expected '' to match /add column if not exists ai_quota_da…/i
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-2: ai_quota_daily > 0 dapat dikonfigurasi admin via admin_aktifkan_langganan 51ms
+   → expected '' to contain 'p_kuota_ai_daily integer default 0'
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-3: app_settings.feature_flags berisi tepat 2 flag boolean 49ms
+   → expected '' to match /add column if not exists feature_fla…/i
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-4: subscriptions.metadata terisi otomatis saat admin_aktifkan_langganan 49ms
+   → expected '' to match /add column if not exists metadata js…/i
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-5: metadata.paket = STARTER, metadata.kuota_ai = p_kuota_ai_daily 52ms
+   → expected '' to contain 'v_paket text := \'STARTER\''
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-6: metadata.features = object boolean flag 51ms
+   → expected '' to contain '\'features\', p_feature_flags'
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-3: admin_aktifkan_langganan menolak non-admin (42501) 52ms
+   → expected '' to match /not public\.is_app_admin\(\) then[\s\…/
+ × apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-4: ai_quota_daily negatif ditolak CHECK constraint 53ms
+   → expected '' to match /check \(ai_quota_daily >= 0\)/
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  08:17:32
+   Duration  1.15s (transform 43ms, setup 0ms, collect 58ms, tests 423ms, environment 0ms, prepare 209ms)
+
+
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+fatal: path 'packages/supabase/migrations/0039_opsi_custom.sql' exists on disk, but not in 'aa2ab23'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-1: app_settings.ai_quota_daily default 0 untuk STARTER
+AssertionError: expected '' to match /add column if not exists ai_quota_da…/i
+
+- Expected: 
+/add column if not exists ai_quota_daily integer not null default 0/i
+
++ Received: 
+""
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:27:19
+     25| describe("OPSI Custom (JSONB kuota AI + feature flags)", () => {
+     26|   it("OP-1: app_settings.ai_quota_daily default 0 untuk STARTER", () =…
+     27|     expect(sql()).toMatch(
+       |                   ^
+     28|       /add column if not exists ai_quota_daily integer not null defaul…
+     29|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-2: ai_quota_daily > 0 dapat dikonfigurasi admin via admin_aktifkan_langganan
+AssertionError: expected '' to contain 'p_kuota_ai_daily integer default 0'
+
+- Expected
++ Received
+
+- p_kuota_ai_daily integer default 0
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:34:19
+     32| 
+     33|   it("OP-2: ai_quota_daily > 0 dapat dikonfigurasi admin via admin_akt…
+     34|     expect(sql()).toContain("p_kuota_ai_daily integer default 0");
+       |                   ^
+     35|     expect(sql()).toContain("set ai_quota_daily = p_kuota_ai_daily");
+     36|     expect(sql()).toMatch(/if p_kuota_ai_daily < 0 then[\s\S]*?KUOTA_A…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-3: app_settings.feature_flags berisi tepat 2 flag boolean
+AssertionError: expected '' to match /add column if not exists feature_fla…/i
+
+- Expected: 
+/add column if not exists feature_flags jsonb not null default/i
+
++ Received: 
+""
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:40:19
+     38| 
+     39|   it("OP-3: app_settings.feature_flags berisi tepat 2 flag boolean", (…
+     40|     expect(sql()).toMatch(/add column if not exists feature_flags json…
+       |                   ^
+     41|     expect(sql()).toContain('"work_mode_enabled":false');
+     42|     expect(sql()).toContain('"advanced_reports":false');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-4: subscriptions.metadata terisi otomatis saat admin_aktifkan_langganan
+AssertionError: expected '' to match /add column if not exists metadata js…/i
+
+- Expected: 
+/add column if not exists metadata jsonb not null default '\{\}'::jsonb/i
+
++ Received: 
+""
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:47:19
+     45| 
+     46|   it("OP-4: subscriptions.metadata terisi otomatis saat admin_aktifkan…
+     47|     expect(sql()).toMatch(
+       |                   ^
+     48|       /add column if not exists metadata jsonb not null default '\{\}'…
+     49|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-5: metadata.paket = STARTER, metadata.kuota_ai = p_kuota_ai_daily
+AssertionError: expected '' to contain 'v_paket text := \'STARTER\''
+
+- Expected
++ Received
+
+- v_paket text := 'STARTER'
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:58:19
+     56| 
+     57|   it("OP-5: metadata.paket = STARTER, metadata.kuota_ai = p_kuota_ai_d…
+     58|     expect(sql()).toContain("v_paket text := 'STARTER'");
+       |                   ^
+     59|     expect(sql()).toContain("'paket', v_paket");
+     60|     expect(sql()).toContain("'kuota_ai', p_kuota_ai_daily");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > OP-6: metadata.features = object boolean flag
+AssertionError: expected '' to contain '\'features\', p_feature_flags'
+
+- Expected
++ Received
+
+- 'features', p_feature_flags
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:65:19
+     63| 
+     64|   it("OP-6: metadata.features = object boolean flag", () => {
+     65|     expect(sql()).toContain("'features', p_feature_flags");
+       |                   ^
+     66|     expect(sql()).toContain("jsonb_typeof(p_feature_flags) <> 'object'…
+     67|     expect(sql()).toMatch(/FEATURE_FLAGS_TIDAK_SAH/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-3: admin_aktifkan_langganan menolak non-admin (42501)
+AssertionError: expected '' to match /not public\.is_app_admin\(\) then[\s\…/
+
+- Expected: 
+/not public\.is_app_admin\(\) then[\s\S]*?BUKAN_ADMIN/
+
++ Received: 
+""
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:71:19
+     69| 
+     70|   it("NE-3: admin_aktifkan_langganan menolak non-admin (42501)", () =>…
+     71|     expect(sql()).toMatch(/not public\.is_app_admin\(\) then[\s\S]*?BU…
+       |                   ^
+     72|     expect(sql()).toMatch(/errcode = '42501'/);
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  apps/web/src/lib/opsi-custom.test.ts > OPSI Custom (JSONB kuota AI + feature flags) > NE-4: ai_quota_daily negatif ditolak CHECK constraint
+AssertionError: expected '' to match /check \(ai_quota_daily >= 0\)/
+
+- Expected: 
+/check \(ai_quota_daily >= 0\)/
+
++ Received: 
+""
+
+ ❯ apps/web/src/lib/opsi-custom.test.ts:76:19
+     74| 
+     75|   it("NE-4: ai_quota_daily negatif ditolak CHECK constraint", () => {
+     76|     expect(sql()).toMatch(/check \(ai_quota_daily >= 0\)/);
+       |                   ^
+     77|   });
+     78| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+EXIT=1

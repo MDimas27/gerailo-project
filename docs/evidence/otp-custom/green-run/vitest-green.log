@@ -1,0 +1,16 @@
+
+ RUN  v3.2.7 D:/myproject/gerailo-project
+
+ ✓ apps/web/src/lib/otp-template.test.ts > OTP Custom (template 6 digit {{ .Token }}) > OT-1: template email mengandung {{ .Token }} tanpa {{ .ConfirmationURL }} 65ms
+ ✓ apps/web/src/lib/otp-template.test.ts > OTP Custom (template 6 digit {{ .Token }}) > OT-2: kode OTP tepat 6 digit numerik 71ms
+ ✓ apps/web/src/lib/otp-template.test.ts > OTP Custom (template 6 digit {{ .Token }}) > OT-3: expiry OTP ≤ 600 detik (10 menit) 66ms
+ ✓ apps/web/src/lib/otp-template.test.ts > OTP Custom (template 6 digit {{ .Token }}) > OT-4: subjek template + redirect pasca-verifikasi ke /onboarding-cepat 129ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  08:17:35
+   Duration  1.63s (transform 195ms, setup 0ms, collect 611ms, tests 333ms, environment 0ms, prepare 202ms)
+
+
+
+EXIT=0

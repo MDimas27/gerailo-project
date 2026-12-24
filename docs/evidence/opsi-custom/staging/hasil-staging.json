@@ -1,0 +1,10 @@
+{
+  "stamp": "24 Des 2026",
+  "ciRun": "51480072236 @ 2749e70",
+  "bundle": "index-CFfQ0gfN.js",
+  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "migrasi": "0039_opsi_custom.sql ter-apply staging (log 'Applying migration 0039_opsi_custom.sql... Finished supabase db push.')",
+  "envSmoke": "local Supabase REST/RPC + UI staging bundle",
+  "hasilSmoke": "3/3 PASS (CEK1..CEK3)",
+  "regresi": "10/10 guard publik + 18/18 ringan"
+}

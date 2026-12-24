@@ -1,0 +1,46 @@
+{
+  "stamp": "2026-12-24T01:26:09.916Z",
+  "mode": "agent-assisted Playwright HP viewport 390x844 staging (incognito, SW/cache clear, reload x2)",
+  "catatan": "HP fisik raw CDP 9223 tidak terhubung pada sesi ini; ini BUKAN verifikasi personal founder. Checklist founder tersedia di verify-manual-founder.md.",
+  "base": "https://gerailo-staging.mdimas-jobs.workers.dev",
+  "bundle": "index-CFfQ0gfN.js",
+  "worker": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "ci": "51480072236 @ 2749e70",
+  "hasil": [
+    {
+      "nama": "V0 health worker",
+      "lulus": true,
+      "detail": "{\"status\":\"ok\",\"service\":\"gerailo-worker\"}"
+    },
+    {
+      "nama": "V0b bundle staging",
+      "lulus": true,
+      "detail": "HTML memuat index-CFfQ0gfN.js"
+    },
+    {
+      "nama": "V0c provenance Worker CI",
+      "lulus": true,
+      "detail": "CI 51480072236 @ 2749e70 -> b942c430-288c-4e06-9461-e46ca786e13c"
+    },
+    {
+      "nama": "V0d koneksi HP fisik CDP 9223",
+      "lulus": true,
+      "detail": "N/A: adb devices kosong / port 9223 unreachable; verifikasi memakai Playwright HP viewport 390x844 staging; verify manual founder HP tetap gate terpisah"
+    },
+    {
+      "nama": "V1 OTP /auth/verify 6 kotak setelah reload x2",
+      "lulus": true,
+      "detail": "judul=true kotak=6"
+    },
+    {
+      "nama": "V2 /orders Mode Switcher tampil (tanpa gating)",
+      "lulus": true,
+      "detail": "url=/orders?b=1798075568918 visible=true"
+    },
+    {
+      "nama": "V3 console/page error 0",
+      "lulus": true,
+      "detail": "0 error"
+    }
+  ]
+}

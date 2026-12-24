@@ -1,0 +1,27 @@
+{
+  "stamp": "2026-12-24T01:08:33.003Z",
+  "baseURL": "http://127.0.0.1:5174",
+  "supabaseUrl": "http://127.0.0.1:54321",
+  "hasil": [
+    {
+      "nama": "CEK1 email OTP 6 digit",
+      "lulus": true,
+      "detail": "subject=\"Kode Verifikasi Gerailo\" kode=****** link=false"
+    },
+    {
+      "nama": "CEK2 kode 6 digit valid -> sesi",
+      "lulus": true,
+      "detail": "sesi access_token terbentuk; UI redirect langsung tanpa toast"
+    },
+    {
+      "nama": "CEK3 redirect /onboarding-cepat",
+      "lulus": true,
+      "detail": "/onboarding-cepat"
+    },
+    {
+      "nama": "CEK4 kode salah ditolak",
+      "lulus": true,
+      "detail": "error tampil, url=/auth/verify"
+    }
+  ]
+}

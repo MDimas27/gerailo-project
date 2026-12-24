@@ -1,0 +1,10 @@
+{
+  "stamp": "24 Des 2026",
+  "ciRun": "51480072236 @ 2749e70",
+  "bundle": "index-CFfQ0gfN.js",
+  "versionId": "b942c430-288c-4e06-9461-e46ca786e13c",
+  "envSmoke": "local Supabase (config.toml + templates/magic_link.html) + UI staging bundle",
+  "catatan": "Email OTP 6 digit terverifikasi via local Supabase Mailpit. Dashboard staging Supabase (SMTP Resend) memerlukan aksi manual founder per docs/ENV-SETUP.md §4.1; agent tidak mengubah remote auth template.",
+  "hasilSmoke": "4/4 PASS (CEK1..CEK4)",
+  "regresi": "10/10 guard publik + 18/18 ringan"
+}
