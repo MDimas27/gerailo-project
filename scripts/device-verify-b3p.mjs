@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+/* eslint-disable no-undef */
 // T8 — verify HP viewport staging untuk Track B-3 Partial (OTP Custom + OPSI Custom).
 // Incognito context (Playwright), SW/cache clear, reload x2, bundle + console/page 0,
 // screenshot HP 390x844. BUKAN raw CDP 9223 HP fisik: bila perangkat tidak terhubung,
