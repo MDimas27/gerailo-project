@@ -132,8 +132,8 @@ export function useRekapHarian(businessId: string | null | undefined) {  return 
 /**
  * Pendapatan HARI INI menurut batas tanggal WIB (bukan UTC).
  * Rumus akun identik `v_rekap_harian` (4-4010/4-4020, kredit − debit; reversi negatif).
- * Catatan: view rekap mengelompokkan tanggal UTC; query ini memakai rentang WIB eksak
- * tanpa migrasi (keputusan PLAN G2 §3; perbaikan view = backlog forward-only).
+ * View rekap (0038_wib_revoke.sql) sudah mengelompokkan tanggal WIB (Asia/Jakarta);
+ * query ini memakai rentang WIB eksak untuk pendapatan hari ini.
  */
 export function usePendapatanHariIni(businessId: string | null | undefined) {
   return useQuery({
