@@ -1,0 +1,10 @@
+probe: 24 Des 2026 (UTF-8, tanpa secret)
+
+$ adb devices
+exit=0 stdout=List of devices attached stderr=(kosong)
+
+$ curl -s --max-time 3 http://127.0.0.1:9223/json/version
+exit=7 stdout=(kosong) stderr=(kosong)
+
+$ curl -s --max-time 3 http://127.0.0.1:9222/json/version
+exit=7 stdout=(kosong) stderr=(kosong)
