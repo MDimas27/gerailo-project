@@ -100,9 +100,13 @@ agent boleh tahu NAMA kunci, bukan isinya.
   digit saja, **tanpa** `{{ .ConfirmationURL }}`) → Save. Set `otp_length = 6`,
   `otp_expiry = 600` (10 menit) di Auth → Providers → Email (atau via
   `supabase config push` setelah `config diff`). Sumber SSoT lokal:
-  `packages/supabase/config.toml` + `packages/supabase/templates/magic_link.html`.
-  Produksi masih memakai default Magic Link (`{{ .ConfirmationURL }}`) sampai
-  founder memberi ACC produksi terpisah (Rule Refresh soak ≥2 hari).
+  `packages/supabase/config.toml` + `packages/supabase/templates/magic_link.html`
+  (token-only `{{ .Token }}`, tanpa `{{ .ConfirmationURL }}`).
+  **ACC founder Opsi A 24 Des 2026:** dashboard cloud **staging dan produksi**
+  dilaporkan sudah custom 6 digit + link aktif (per founder; agent tidak mengubah
+  maupun memverifikasi isi dashboard cloud — bukti agent hanya probe lokal Mailpit).
+  Tidak perlu ubah template dashboard; gate produksi Track B-3 Partial tetap
+  menunggu soak ≥2 hari (earliest 26 Des 2026) + ACC produksi terpisah.
 - Kredensial SMTP hanya di dashboard Supabase (secret), jangan masuk repo. Field
   `[auth.email.smtp]` sengaja tidak dideklarasikan di `config.toml`; `config push`
   tidak mengubah properti remote yang tidak dideklarasikan.

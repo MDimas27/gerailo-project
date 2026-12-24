@@ -7,4 +7,4 @@
 
 **T8 24 Des 2026 (agent-assisted):** `scripts/device-verify-b3p.mjs` **7/7 PASS** — `/orders` Mode Switcher tampil tanpa gating setelah reload ×2, console/page error 0; screenshot `device/hp-orders-switcher.png`. **Jujur:** HP fisik `adb devices` kosong / raw CDP 9223 unreachable → Playwright HP viewport 390×844 staging, bukan verifikasi personal founder, checklist V0–V3 tetap menunggu founder.
 
-Catatan: UI "Kuota AI: 0/hari", toggle flags, dan gating Mode Switcher **sengaja tidak ada** sesuai ACC founder "DB+OTP saja (Recommended)" (deviasi OP-7/8/9). ACC produksi = keputusan founder terpisah.
+Catatan: UI "Kuota AI: 0/hari", toggle flags, dan gating Mode Switcher **sengaja tidak ada** sesuai ACC founder "DB+OTP saja (Recommended)" (deviasi OP-7/8/9). **ACC founder Opsi A 24 Des 2026**: template OTP staging+produksi dilaporkan sudah 6 digit + link aktif (tidak perlu ubah dashboard); gate produksi menunggu soak ≥2 hari dari 24 Des (earliest **26 Des**) + trigger ACC `"ACC PRODUCTION TRACK B-3 PARTIAL"` terpisah; **belum ada `production.yml`/tag**.
