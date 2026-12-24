@@ -1,0 +1,67 @@
+{
+  "stamp": "2026-12-24T07:48:00.000Z",
+  "cycle": "Track B Cycle B-3 Partial (OTP Custom + OPSI Custom)",
+  "status": "PRODUKSI INTERNAL BETA 24 Des 2026 — tag track-b3-partial-production-v1",
+  "commit": "6fb710cb05553fc9e433620e137e2f977776e35f",
+  "tag": "track-b3-partial-production-v1 (annotated 12663e245b34ccf4cbc6f6d6211e3276f977c5fd, dibuat SEBELUM docs penutup #75)",
+  "productionRun": "51538476709",
+  "approval": {
+    "environment": "production",
+    "environmentId": 28735554315,
+    "deploymentId": 8814916618,
+    "via": "API pending_deployments JSON integer (environment_ids:[28735554315], state:approved)",
+    "comment": "OVERRIDE SOAK - ACC PRODUCTION TRACK B-3 PARTIAL",
+    "accFounder": [
+      "ACC PRODUCTION TRACK B-3 PARTIAL",
+      "OVERRIDE SOAK — DEPLOY TRACK B-3 PARTIAL PRODUKSI SEKARANG"
+    ],
+    "deviasiGate": "Founder menimpa eksplisit aturan soak >=2 hari Rule Refresh pada 24 Des 2026; dicatat jujur"
+  },
+  "ciJobs": {
+    "quality": "success",
+    "deploy-production": "success"
+  },
+  "angkaKanonik": {
+    "vitest": "610 passed (83 file)",
+    "pgtap": "Files=37, Tests=1217 (dari CI staging 51483068911 @ 6903846; production.yml tidak menjalankan pgTAP)",
+    "lint": "0 error (9 warning pre-existing)",
+    "typecheck": "ok",
+    "build": "ok",
+    "checkMojibake": "ok"
+  },
+  "migrasi": {
+    "applied": ["0039_opsi_custom.sql"],
+    "log": "Applying migration 0039_opsi_custom.sql... Finished supabase db push.",
+    "sifat": "additive JSONB forward-only; NOL tabel/kolom/enum/status baru di luar 3 kolom + metadata; NOL RPC baru"
+  },
+  "bundleProduction": "index-DOy5rJQc.js",
+  "cssProduction": "index-De7tLWPC.css",
+  "bundleCatatan": "IDENTIK dengan bundle produksi Track B-2 (nol perubahan source aplikasi web sejak Landing v4 Copy production; perubahan cycle ini di migrasi/config Auth/test/evidence). BEDA dari staging index-CFfQ0gfN.js karena env build (#56/#134). HTML kedua domain terverifikasi menyajikan /assets/index-DOy5rJQc.js.",
+  "workerVersionId": "3023ec78-ef64-48c2-98d0-42bd6fa63c1b",
+  "rollback": "34d15bbc-5226-4d31-8bcc-d1d1340c859d (Worker produksi terakhir Track B-2); DB forward-only",
+  "health": {
+    "gerailo-production.mdimas-jobs.workers.dev": "200 ok",
+    "app.gerailo.com": "200 ok"
+  },
+  "smokeProduksi": {
+    "script": "scripts/b3p-produksi-smoke.mjs",
+    "evidence": "docs/evidence/track-b3p-produksi/retest-results.json",
+    "hasil": "9/9 PASS (read-only, nol tulis DB, nol kirim OTP/email)",
+    "isi": [
+      "CEK0 health 200 + HTML bundle index-DOy5rJQc.js di kedua domain",
+      "CEK1 /auth/verify 6 kotak OTP + label 6 digit + judul Cek Inbox Email Anda",
+      "CEK2 anon app_settings select ai_quota_daily,feature_flags -> 200 [] (kolom ada di schema PostgREST produksi, 0 baris anon)",
+      "CEK3 anon admin_aktifkan_langganan 6-arg -> 401/42501 permission denied for function",
+      "CEK3b anon subscriptions.metadata -> 401/42501",
+      "CEK4 regresi anon bank_accounts -> 401/42501",
+      "CEK5 regresi anon v_rekap_harian -> 401/42501",
+      "CEK6 consoleErrors=0, pageErrors=0"
+    ]
+  },
+  "catatanJujur": [
+    "Template Auth dashboard cloud staging/production TIDAK diubah agent; ACC founder Opsi A 24 Des melaporkan sudah 6 digit + link aktif di kedua lingkungan. Agent hanya membuktikan template lokal via local Supabase Mailpit.",
+    "SSoT lokal packages/supabase/templates/magic_link.html tetap token-only <h2>{{ .Token }}</h2> tanpa {{ .ConfirmationURL }}.",
+    "Smoke produksi read-only tidak mengirim email OTP dan tidak menguji alur owner/admin terautentikasi; keduanya dibuktikan di staging (smoke 7/7) + Vitest golden 12/12.",
+    "Verifikasi manual founder di HP produksi tetap gate terpisah; Go-Publish (Track D) tetap gate terpisah."
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "stamp": "2026-12-24T07:51:11.434Z",
+  "cycle": "Track B-3 Partial — PRODUKSI read-only",
+  "verdict": "MERGE",
+  "shotDir": "screenshots",
+  "bundle": "index-DOy5rJQc.js",
+  "domain": [
+    "https://gerailo-production.mdimas-jobs.workers.dev",
+    "https://app.gerailo.com"
+  ],
+  "results": [
+    {
+      "nama": "CEK0-https://gerailo-production.mdimas-jobs.workers.dev",
+      "lulus": true,
+      "detail": "health=200, bundle index-DOy5rJQc.js=true"
+    },
+    {
+      "nama": "CEK0-https://app.gerailo.com",
+      "lulus": true,
+      "detail": "health=200, bundle index-DOy5rJQc.js=true"
+    },
+    {
+      "nama": "CEK1-OTP-UI-6-kotak",
+      "lulus": true,
+      "detail": "kotak=6, judul=[\"Cek Inbox Email Anda\"], label 6 digit=true"
+    },
+    {
+      "nama": "CEK2-anon-app_settings-kolom-plus-RLS",
+      "lulus": true,
+      "detail": "status=200, body=[] (kolom ada, 0 baris anon)"
+    },
+    {
+      "nama": "CEK3-anon-admin_aktifkan_langganan-6arg",
+      "lulus": true,
+      "detail": "status=401, body={\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function admin_aktifkan_langganan\"}"
+    },
+    {
+      "nama": "CEK3b-anon-subscriptions-metadata",
+      "lulus": true,
+      "detail": "status=401, body={\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.subscriptions TO anon;\",\"message\":\"permission denied for table subscriptions\"}"
+    },
+    {
+      "nama": "CEK4-regresi-anon-bank_accounts",
+      "lulus": true,
+      "detail": "status=401, body={\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role with: GRANT SELECT ON public.bank_accounts TO anon;\",\"message\":\"permission denied for table bank_accounts\"}"
+    },
+    {
+      "nama": "CEK5-regresi-anon-v_rekap_harian",
+      "lulus": true,
+      "detail": "status=401, body={\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for view v_rekap_harian\"}"
+    },
+    {
+      "nama": "CEK6-nol-console-page-error",
+      "lulus": true,
+      "detail": "consoleErrors=0, pageErrors=0"
+    }
+  ],
+  "catatanJujur": "Read-only: tidak mengirim OTP/email, tidak menulis DB produksi, tidak membuat akun/order/jurnal. Verifikasi email 6 digit via Mailpit + alur OPSI autentikasi (owner/admin) dibuktikan di staging & lokal; dashboard Auth cloud mengikuti deklarasi founder Opsi A (agent tidak memverifikasi isi dashboard)."
+}

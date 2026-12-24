@@ -105,8 +105,7 @@ agent boleh tahu NAMA kunci, bukan isinya.
   **ACC founder Opsi A 24 Des 2026:** dashboard cloud **staging dan produksi**
   dilaporkan sudah custom 6 digit + link aktif (per founder; agent tidak mengubah
   maupun memverifikasi isi dashboard cloud — bukti agent hanya probe lokal Mailpit).
-  Tidak perlu ubah template dashboard; gate produksi Track B-3 Partial tetap
-  menunggu soak ≥2 hari (earliest 26 Des 2026) + ACC produksi terpisah.
+  Tidak perlu ubah template dashboard; **ACC `"ACC PRODUCTION TRACK B-3 PARTIAL"` + `"OVERRIDE SOAK — DEPLOY TRACK B-3 PARTIAL PRODUKSI SEKARANG"` diterima 24 Des 2026** → produksi internal beta 24 Des via `production.yml` run `51538476709` @ `6fb710c`, tag `track-b3-partial-production-v1`, bukti `docs/evidence/track-b3p-produksi/` (agent tidak mengubah/verifikasi isi dashboard cloud).
 - Kredensial SMTP hanya di dashboard Supabase (secret), jangan masuk repo. Field
   `[auth.email.smtp]` sengaja tidak dideklarasikan di `config.toml`; `config push`
   tidak mengubah properti remote yang tidak dideklarasikan.
