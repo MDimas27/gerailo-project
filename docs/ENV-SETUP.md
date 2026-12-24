@@ -93,8 +93,16 @@ agent boleh tahu NAMA kunci, bukan isinya.
   `enable_confirmations=false`.
 - Staging memakai **SMTP kustom Resend** sejak 21 Nov 2026 (`smtp.resend.com:465`,
   sender `noreply@gerailo.com`). Free tier baru mengizinkan ubah template setelah
-  SMTP kustom aktif; template `magic_link.html` + subject "Kode masuk Gerailo"
-  sudah di-push. Email berisi **kode 6 digit** + tautan masuk.
+  SMTP kustom aktif.
+- **OTP Custom (Track B-3 Partial, ACC founder 24 Des 2026):** dashboard Supabase
+  → Authentication → Templates → **Email OTP / Magic Link** → subject
+  `"Kode Verifikasi Gerailo"` dan isi template `<h2>{{ .Token }}</h2>` (kode 6
+  digit saja, **tanpa** `{{ .ConfirmationURL }}`) → Save. Set `otp_length = 6`,
+  `otp_expiry = 600` (10 menit) di Auth → Providers → Email (atau via
+  `supabase config push` setelah `config diff`). Sumber SSoT lokal:
+  `packages/supabase/config.toml` + `packages/supabase/templates/magic_link.html`.
+  Produksi masih memakai default Magic Link (`{{ .ConfirmationURL }}`) sampai
+  founder memberi ACC produksi terpisah (Rule Refresh soak ≥2 hari).
 - Kredensial SMTP hanya di dashboard Supabase (secret), jangan masuk repo. Field
   `[auth.email.smtp]` sengaja tidak dideklarasikan di `config.toml`; `config push`
   tidak mengubah properti remote yang tidak dideklarasikan.
